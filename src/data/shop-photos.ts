@@ -1,7 +1,7 @@
 // Real photos of the shops on the Library's "Shops & boutiques" shelf (Lisa, 27 Nov 2026: "shops and boutiques need
 // pictures ... cover pictures also"). Only pictures that are free to use - Wikimedia Commons public domain / CC0 /
 // CC BY / CC BY-SA - never paid for, never Bill Bernstein, each credited on the cover's page. Kept on this site
-// (src/assets/shops/), keyed by the shop's card slug. A shop without one gets a Gemini-made polaroid of its front on a Schiele-style street (SHOP_DRAWINGS).
+// (src/assets/shops/), keyed by the shop's card slug. A shop without one gets a Gemini-made polaroid of its front (SHOP_DRAWINGS).
 
 export type ShopPhoto = {
   src: string;
@@ -94,10 +94,9 @@ const PHOTOS: Record<string, ShopPhoto> = Object.fromEntries(
 
 // Lisa, 28 Nov 2026 ("we need to find cover designs for all boxes for designers and shops"): every shop with no free photo
 // gets a picture made with Gemini from the facts in shop-facts.ts (brief: library-fashion/shop-drawings-brief.csv in the
-// project files). After several style rounds Lisa picked "M2": the shopfront as a black-and-white photo, cut out as a
-// polaroid on the RIGHT, over a street drawn in Egon Schiele's manner, all in the site's pink photocopy look
-// (scripts/polaroid-box.py --width 0.56 --head 0.2 --cx 0.64). Captioned as made with Gemini. A free photo, when one
-// turns up, goes above and wins.
+// project files). After several style rounds Lisa settled on "a simple polaroid for all 23 shops and now onwards": a
+// realistic black-and-white shopfront framed as a plain instant print with the shop's name, street and year
+// (scripts/shop-polaroid.py). Captioned as made with Gemini. A free photo, when one turns up, goes above and wins.
 const DRAWINGS: [slug: string, alt: string, note: string][] = [
   ["patricia-field-store-8th-street", "Polaroid-style picture of Patricia Field, 8th Street made with Gemini, not a photo: Narrow Greenwich Village shopfront on East 8th Street: big window crowded with wigs on foam heads and club clothes, hand-painted sign \"Patricia Field\", club kids at the door", "Patricia Field, 8th Street as it might have looked around 1985 - no free photo of it has turned up yet."],
   ["patricia-field-store-bowery", "Polaroid-style picture of Patricia Field, Bowery made with Gemini, not a photo: 306 Bowery: wide shopfront with wigs, sequins and colourful clothes in the windows, graffiti-style sign, Bowery street with fire escapes", "Patricia Field, Bowery as it might have looked around 2005 - no free photo of it has turned up yet."],
@@ -127,7 +126,7 @@ const DRAWINGS: [slug: string, alt: string, note: string][] = [
 export const SHOP_DRAWINGS: Record<string, ShopPhoto> = Object.fromEntries(
   DRAWINGS.map(([slug, alt, note]) => [
     slug,
-    { src: pic(`drawings/${slug}.webp`), alt, note, credit: "Made with Gemini, not a real photo: the shopfront after a Gemini photo, the street behind after a Gemini drawing in Egon Schiele's manner, both in our photocopy style.", source: "", drawing: true },
+    { src: pic(`drawings/${slug}.webp`), alt, note, credit: "Made with Gemini, not a real photo: the shopfront as it might have looked, framed as a polaroid.", source: "", drawing: true },
   ]),
 );
 
