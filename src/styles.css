@@ -1570,3 +1570,9 @@ main.episode-page a.map-btn:not([class*="bg-"]):not([class~="border"]):not([clas
 @keyframes rn-spin { from { transform: translateY(-30%); } to { transform: translateY(30%); } }
 @keyframes rn-blur { 0%, 100% { filter: blur(1px); } 50% { filter: blur(2.5px); } }
 @media (prefers-reduced-motion: reduce) { .rn-spinning .rn-win, .rn-spinning .rn-win > * { animation: none; } }
+
+/* A look with a real photo on a designer's page (Lisa, 28 Nov 2026): the whole outfit, so the picture is tall. */
+.look-real .art-more-pic { aspect-ratio: 3 / 4; }
+.look-real .art-more-pic img { width: 100%; height: 100%; object-fit: contain; }
+.look-real figcaption { display: flex; flex-direction: column; gap: 4px; }
+.look-real-note { font-size: 12px; line-height: 1.4; color: var(--color-muted-foreground, #555); }
