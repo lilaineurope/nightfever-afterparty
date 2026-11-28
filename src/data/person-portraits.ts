@@ -809,6 +809,8 @@ import davidShorePhoto from "@/assets/people/david-shore-photo.webp";
 import davidShorePolaroid from "@/assets/people/david-shore-polaroid.webp";
 import hughLauriePhoto from "@/assets/people/hugh-laurie-photo.webp";
 import hughLauriePolaroid from "@/assets/people/hugh-laurie-polaroid.webp";
+import chrisSteinPhoto from "@/assets/people/chris-stein-photo.webp";
+import chrisSteinPolaroid from "@/assets/people/chris-stein-polaroid.webp";
 
 export type PersonPortrait = {
   photo: string;
@@ -1249,4 +1251,5 @@ export const PERSON_PORTRAITS: Record<string, PersonPortrait> = {
   "brad-pitt": { photo: bradPittPhoto, polaroid: bradPittPolaroid, focus: "30%", credit: "Portrait after a photo by Harald Krichel, 2024 (CC BY-SA 4.0), in our photocopy style" },
   "david-shore": { photo: davidShorePhoto, polaroid: davidShorePolaroid, focus: "30%", credit: "Portrait after a photo by Kristin Dos Santos, 2009 (CC BY-SA 2.0), in our photocopy style" },
   "hugh-laurie": { photo: hughLauriePhoto, polaroid: hughLauriePolaroid, focus: "30%", credit: "Portrait after a photo by Kristin Dos Santos, 2009 (CC BY-SA 2.0), in our photocopy style" },
+  "chris-stein": { photo: chrisSteinPhoto, polaroid: chrisSteinPolaroid, focus: "30%", credit: "Portrait after a photo by Anna Hanks, 2014 (CC BY 2.0), in our photocopy style" },
 };
