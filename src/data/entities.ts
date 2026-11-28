@@ -8,6 +8,7 @@ import { WRITTEN_BY } from "./written-by";
 import { OTHER_WORKS } from "./made-by";
 import { PERSON_PROFILES } from "./person-profiles";
 import { MEMORIAM } from "./memoriam";
+import { ALSO_GUEST } from "./afterparty-of";
 
 // One overview card per name, place, book, song, look... Every page links here.
 
@@ -305,9 +306,7 @@ export const isThinCard = (e: Entity): boolean =>
   e.events.length === 0 &&
   e.inGuestStories.length === 0;
 
-/** A guest's other name with its own card (Tish Gervais = Brian Belovitch, Lisa 27 Nov 2026, "B2a"): it forwards to the
- *  guest's episode page like the guest's own card, is left out of the sitemap, and every link to it goes straight there. */
-const ALSO_GUEST: Record<string, NonNullable<Ref["episode"]>> = { "tish-gervais": "s02e10" };
+// ALSO_GUEST (a guest's other name with its own card) lives in src/data/afterparty-of.ts, shared with the light name links.
 
 /** One page per guest (Lisa, 1 Nov 2026): a guest whose AFTERPARTY is on the site has ONE page, the episode page.
  *  Their A–Z card address forwards there and every name link goes straight there. Guests without an AFTERPARTY
