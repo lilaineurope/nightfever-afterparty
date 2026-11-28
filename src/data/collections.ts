@@ -4,37 +4,9 @@ import { DIARY_NAME, entities, entityFor, slugify, type Entity, type Ref } from 
 import { episodeById } from "./episodes";
 import { WRITTEN_BY } from "./written-by";
 
-export type Shelf = { key: string; label: string };
-
-export type CollectionItem = {
-  slug: string;
-  name: string;
-  shelf: string;
-  link: string;
-  mentions: number;
-  moments: { episodeId: string; code: string; guest: string; time: string; context: string }[];
-  /** Spotify URI (spotify:track:… / album / artist) for the Jukebox player, when one exists */
-  spotify?: string | undefined;
-  /** A book no guest has dropped yet, by someone on the site (src/data/written-by.ts): its cover says "by <name>". */
-  by?: { slug: string; name: string } | undefined;
-  /** Cover art & posters shelf (src/data/cover-art.ts): the picture, what it is, its credit and who designed it. */
-  art?: ArtPiece | undefined;
-};
-
-/** A picture on a picture shelf (Cover art & posters): what it is ("Sleeve", "Poster", a club's flyer...), its credit, and who
- *  designed it when the sleeve's or poster's own credits name them. */
-export type ArtPiece = {
-  src: string;
-  piece: string;
-  credit: string;
-  href?: string | undefined;
-  designers: string[];
-  /** Its own page: /library/art/<page> (Lisa, 24 Nov 2026). */
-  page: string;
-  alt?: string | undefined;
-  w?: number | undefined;
-  h?: number | undefined;
-};
+export type { Shelf, CollectionItem, ArtPiece } from "./collections-light";
+import type { CollectionItem } from "./collections-light";
+export { BOOK_SHELVES, SPOTIFY_PLAYLIST_URL } from "./collections-light";
 
 const hasCat = (e: Entity, cats: string[]) => cats.includes(e.category) || e.refs.some((r) => cats.includes(r.category));
 
@@ -59,13 +31,6 @@ export function toItem(e: Entity, shelf: string, cats: string[]): CollectionItem
 const byMentions = (a: CollectionItem, b: CollectionItem) => b.mentions - a.mentions || a.name.localeCompare(b.name);
 
 // ---------- Library (was the Book Club) ----------
-export const BOOK_SHELVES: Shelf[] = [
-  { key: "books", label: "Books" },
-  { key: "magazines", label: "Magazines" },
-  { key: "newspapers", label: "Newspapers" },
-  { key: "columns", label: "Columns & articles" },
-  { key: "diaries", label: "Diaries" },
-];
 
 // Lisa, 21 Nov 2026: diaries the guests kept get their own shelf, not Books.
 // Journals count too - only for books, so The Wall Street Journal stays a newspaper.
@@ -470,8 +435,6 @@ const SPOTIFY: Record<string, string> = {
   "Scissor Sisters": "spotify:track:1q9l6c8bAzqWcvO3DM6FsR",
 };
 
-/** Lisa's public Spotify playlist with every playable Jukebox entry (artists and albums as their best-known song), most mentioned first. */
-export const SPOTIFY_PLAYLIST_URL = "https://open.spotify.com/playlist/4RGIXkJLnDLZvSIagpUU3p";
 const SOUNDS = /^(electroclash|goth|industrial music|glitter rock|london punk|nyc dance music|hip-hop|disco|jazz|house music|punk|new romantic|samba|the charleston|theremin|new wave|reggae|grunge|square dance|world music|merengue|rockabilly|john peel sessions|no wave|motown|riot grrrl|acid house|latin freestyle|show tunes)$/i;
 const STAGE = /^(jesus christ superstar|hedwig and the angry inch|flora the red menace|victor\/victoria.*|positive me|cats: the jellicle ball|hairspray|the music man|lady, be good)$/i;
 const SONG = /['‘’"“”]|–|^(fade to grey|the lady in red|too funky|warm leatherette|bedtime stories|presence.*|elements of vogue|deep in vogue|vogue \(madonna song\)|silent night \(stevie nicks\)|fans \(malcolm mclaren\)|duck rock|buffalo gals|the wedding album|ordinary world|sugar kane|your cassette pet|back in time for tea|see jungle!.*|blah-blah-blah|divine thing.*|i want candy|kick|need you tonight|rapture|real wild child|searching \(inxs\)|searching for the young soul rebels|video killed the radio star|white lines \(duran duran\)|white man in hammersmith palais|you oughta know|ghost cat|my hair looks fierce|champagne \(amanda lepore\)|starbooty \(rupaul\))$/i;

@@ -1135,6 +1135,11 @@ export const SEASONS = [1, 2, 3, 4, 5, 6];
 /** The name a guest goes by: "Jenny Dembrow aka Jenny Talia" -> "Jenny Talia". */
 export const stageName = (guest: string) => guest.replace(/ aka .*/, "").replace(/^Jenny Dembrow$/, "Jenny Talia");
 /** "s01e02" -> "S1 E2" */
+/** "S6E1" style short label for an episode id. */
+export const episodeShort = (id: string): string => {
+  const ep = episodes.find((x) => x.id === id);
+  return ep ? `S${ep.season}E${ep.episode}${ep.part ?? ""}` : id;
+};
 export const episodeCode = (id: string) => `S${Number(id.slice(1, 3))} E${Number(id.slice(4, 6))}${id.slice(6).toUpperCase()}`;
 
 /** "Season 5, Episode 7" -> "s05e07"; a two-interview episode's part letter is kept ("Season 5, Episode 7A" -> "s05e07a"). */

@@ -5,7 +5,7 @@ import { SiteFooter } from "@/components/site-footer";
 import { Timestamp } from "@/components/episode-player";
 import { episodePortraits } from "@/components/episode-block";
 import { episodes, episodePath, type Episode, episodeCode } from "@/data/episodes";
-import { entityFor } from "@/data/entities";
+import { getTrailDrops } from "@/lib/trails.functions";
 import { GUEST_LINES } from "@/data/guest-lines";
 
 // Follow the Names - a playable first draft of the discovery-journey game (Lisa, 24 Oct 2026).
@@ -13,6 +13,8 @@ import { GUEST_LINES } from "@/data/guest-lines";
 // Unlinked for now: not in the menu, search or sitemap, and noindex. See UNLINKED_PAGES in src/lib/pages.ts.
 export const Route = createFileRoute("/trail")({
   staticData: { sitemap: false }, // unlinked for now (Lisa, 24 Oct 2026) - see UNLINKED_PAGES in src/lib/pages.ts
+  // Who drops whom comes from the server (src/lib/trails.server.ts, page weight 28 Nov 2026).
+  loader: () => getTrailDrops(),
   component: TrailPage,
   head: () =>
     pageHead({
@@ -29,24 +31,14 @@ const STORE = "nf-trail-v1";
 
 type Drop = { to: Episode; time: string; context: string };
 
-// Every name-drop of an Afterparty guest inside another Afterparty episode.
+// Every name-drop of an Afterparty guest inside another Afterparty episode (worked out on the server).
 function useDrops() {
+  const raw = Route.useLoaderData();
   return useMemo(() => {
     const drops: Record<string, Drop[]> = {};
-    for (const e of episodes) drops[e.id] = [];
-    for (const g of episodes) {
-      const names = [g.guest, ...g.guest.split(" & ")];
-      const refs = names.flatMap((n) => entityFor(n)?.refs ?? []);
-      const seen = new Set<string>();
-      for (const r of refs) {
-        if (!r.episode || r.episode === g.id || seen.has(r.episode) || !drops[r.episode]) continue;
-        seen.add(r.episode);
-        drops[r.episode]!.push({ to: g, time: r.time, context: r.context });
-      }
-    }
-    for (const id in drops) drops[id]!.sort((a, b) => a.time.localeCompare(b.time));
+    for (const [id, list] of Object.entries(raw)) drops[id] = list.map((d) => ({ ...d, to: episodes.find((e) => e.id === d.to)! }));
     return drops;
-  }, []);
+  }, [raw]);
 }
 
 // Lisa's own route: the order she published the Afterparties, and the episode where she found each name.

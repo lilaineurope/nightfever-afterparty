@@ -62,7 +62,8 @@ export type FashionItem = CollectionItem & {
   };
 };
 
-export const isFashionItem = (it: CollectionItem): it is FashionItem => "fashion" in it;
+import { isFashionItem } from "./collections-light";
+export { isFashionItem };
 
 // ---------- the rule-fixers (add a name here when the automatic rule gets one wrong) ----------
 
@@ -427,8 +428,9 @@ export const fashionShelf: FashionItem[] = [...FASHION_DESIGNERS, ...FASHION_SHO
 
 // Outfits and on-camera looks are still in development (Lisa, 28 Nov 2026: "we don't show outfits in guest libaries or
 // anywhere and on camera anymore. in libary, take outfits and on camera off"). The data stays here for the Wardrobe;
-// the site shows only the shelves below. Set LOOKS_SHOWN to true to bring them (and the look pages) back.
-export const LOOKS_SHOWN = false;
+// the site shows only the shelves below. Set LOOKS_SHOWN (src/data/collections-light.ts) to true to bring them back.
+import { LOOKS_SHOWN } from "./collections-light";
+export { LOOKS_SHOWN };
 const HIDDEN_SHELVES = new Set(LOOKS_SHOWN ? [] : ["on-camera", "looks"]);
 /** The Fashion shelves the Library and the guest Libraries show. */
 export const LIBRARY_FASHION_SHELVES: Shelf[] = FASHION_SHELVES.filter((s) => !HIDDEN_SHELVES.has(s.key));

@@ -1,19 +1,18 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { episodeHead } from "@/lib/seo";
-import { EpisodePage, type Ref } from "@/components/episode-page";
-import { refsOf } from "@/data/episode-refs";
-
-const refs: Ref[] = refsOf("s03e02");
+import { EpisodePage } from "@/components/episode-page";
+import { getEpisodeView } from "@/lib/episode-view.functions";
 
 export const Route = createFileRoute("/episodes/s03e02")({
   staticData: { sitemap: true },
   // The reference count for the title loads with the episode data, not with every page (page weight, 16 Nov 2026).
-  loader: async () => (await import("@/data/episode-stats")).episodeStats("s03e02").references,
-  head: ({ loaderData }) => episodeHead("s03e02", loaderData ?? 0),
+  // The reference list and the guest's header parts come from the server (page weight, 28 Nov 2026).
+  loader: () => getEpisodeView({ data: "s03e02" }),
+  head: ({ loaderData }) => episodeHead("s03e02", loaderData?.references ?? 0),
   component: () => (
     <EpisodePage
       id="s03e02"
-      refs={refs}
+      view={Route.useLoaderData()!}
       title="Martha Wash"
       subtitle="Singer, songwriter and dance-music voice · The Weather Girls · Black Box · Carry On"
       released="Released 22 Jun 2023 · 49:06 as a podcast"

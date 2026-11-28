@@ -6,21 +6,18 @@ import { Timestamp, openEpisodePlayer, pauseEpisode } from "@/components/episode
 import { VideoScreen } from "@/components/video-screen";
 import { loadApi } from "@/components/jukebox-player";
 import { ShareButton } from "@/components/share-button";
-import { BOOK_SHELVES, SPOTIFY_PLAYLIST_URL, bookClub, listenLinks, type CollectionItem } from "@/data/collections";
+import { BOOK_SHELVES, SPOTIFY_PLAYLIST_URL, type CollectionItem } from "@/data/collections-light";
+import { listenLinks } from "@/lib/listen-links";
 import { episodes, episodeById, episodePath, stageName } from "@/data/episodes";
-import { episodeStats } from "@/data/episode-stats";
 import { episodePortraits, polaroidThumb } from "@/components/episode-block";
 import { JUKEBOX_YOUTUBE_URL, SPOTIFY_SONGS, YOUTUBE_VIDEOS, episodeSpotifyUrl } from "@/data/episode-spotify";
 import { YEARS } from "@/data/jukebox-years";
 import { NO_EMBED, YOUTUBE } from "@/data/jukebox-videos";
-import { EntityLink } from "@/components/entity-link";
-import { EntityBox } from "@/components/entity-box";
+import { RemoteEntityBox } from "@/components/remote-entity-box";
 import { plainClick } from "@/components/moments-box";
-import { entityBySlug, entityFor } from "@/data/entities";
 import { seededRandom } from "@/lib/random";
 import { toSeconds } from "@/lib/time";
 import { CLUB_NIGHTS, KIND_LABEL as CLUB_KIND, playlistUrl, type ClubNight, type ClubSong } from "@/data/club-nights";
-import "@/lib/full-links"; // EntityLink / EntityText link every name here (src/lib/link-index.tsx)
 
 /** The rest of an Afterparty's YouTube playlist (Lisa, 28 Oct 2026): the people, clubs, nights, films and TV from the
  * episode, each tied to its reference (A–Z card + timestamp). One JSON per episode, loaded only when it is picked. */
@@ -154,6 +151,9 @@ function clipCats(c: Clip, musicNames: Set<string>): EpCat[] {
 
 export function JukeboxMachine({
   items,
+  books,
+  stats,
+  clipSlugs,
   initialEpisode,
   onPickEpisode,
   initialFilter,
@@ -161,6 +161,13 @@ export function JukeboxMachine({
   onPickClub,
 }: {
   items: CollectionItem[];
+  /** The Library's publications, for each AFTERPARTY's Publications section. */
+  books: CollectionItem[];
+  /** Box totals per AFTERPARTY. */
+  stats: Record<string, { references: number; mentions: number }>;
+  /** Card slug of every name in the YouTube playlists (null: no card). The lists come from the server with the page
+   *  (src/lib/jukebox-page.server.ts, page weight 28 Nov 2026), so the Jukebox no longer downloads the whole A–Z. */
+  clipSlugs: Record<string, string | null>;
   /** From a shared link (/jukebox?afterparty=s05e04): open on that Afterparty and cue its first song. */
   initialEpisode?: string | undefined;
   onPickEpisode?: (id: string) => void;
@@ -303,7 +310,7 @@ export function JukeboxMachine({
   const pubs = useMemo(() => {
     if (filter !== "episodes" || !episodeId) return [];
     const at = (it: CollectionItem) => it.moments.find((m) => m.episodeId === episodeId);
-    return bookClub
+    return books
       .filter((it) => at(it))
       .map((it) => {
         // Its own video, or a video about it ("The Rise and Fall of Details Magazine").
@@ -345,7 +352,7 @@ export function JukeboxMachine({
     });
     const catOf = new Map(cl.map((c) => [c, clipCats(c, musicNames)]));
     const order = new Map(episodes.map((e, i) => [e.id, i]));
-    const pb = bookClub
+    const pb = books
       .map((it) => {
         const m = [...it.moments].sort((a, b) => (order.get(a.episodeId) ?? 99) - (order.get(b.episodeId) ?? 99) || toSeconds(a.time) - toSeconds(b.time))[0];
         const n = normName(it.name);
@@ -487,15 +494,15 @@ export function JukeboxMachine({
       {label}
     </Link>
   );
-  const entityOf = (e: Entry) => (e.kind === "song" || e.kind === "pub" ? entityBySlug[e.it.slug] : entityFor(e.c.name));
+  const slugOf = (e: Entry) => (e.kind === "song" || e.kind === "pub" ? e.it.slug : clipSlugs[e.c.name]);
   const entryStrip = (e: Entry, ep: { id: string; season: number; episode: number; part?: string }) => {
-    const ent = entityOf(e);
+    const slug = slugOf(e);
     return (
       <Fragment key={e.key}>
         {entryStripRow(e, ep)}
-        {openKey === e.key && ent && (
+        {openKey === e.key && slug && (
           <li className="jbx-detail">
-            <EntityBox entity={ent} onClose={() => setOpenKey(null)} />
+            <RemoteEntityBox slug={slug} onClose={() => setOpenKey(null)} />
           </li>
         )}
       </Fragment>
@@ -585,7 +592,7 @@ export function JukeboxMachine({
           </button>
         )}
         <div className="jbx-tt">
-          {entityFor(c.name) ? nameLink(entityFor(c.name)!.slug, e.key, c.name) : <EntityLink name={c.name} className="jbx-name" />}
+          {clipSlugs[c.name] ? nameLink(clipSlugs[c.name]!, e.key, c.name) : <span className="jbx-name">{c.name}</span>}
           <i>
             {c.cat === "Person" && restCats.get(c)?.includes("music") ? "Musician" : c.cat === "Mood" ? "Look" : c.cat} · {c.title}
           </i>
@@ -824,7 +831,7 @@ export function JukeboxMachine({
               <div className="jbx-ep-links jbx-ep-top">
                 <Link to={episodePath(ep.id)}>
                   The Afterparty
-                  <span className="jbx-count" title={`${episodeStats(ep.id).references} references and ${episodeStats(ep.id).mentions} mentions`}>{episodeStats(ep.id).references + episodeStats(ep.id).mentions}</span> →
+                  <span className="jbx-count" title={`${stats[ep.id]?.references ?? 0} references and ${stats[ep.id]?.mentions ?? 0} mentions`}>{(stats[ep.id]?.references ?? 0) + (stats[ep.id]?.mentions ?? 0)}</span> →
                 </Link>
                 <ShareButton className="jbx-share" path={`/jukebox?afterparty=${ep.id}`} title={`${stageName(ep.guest)}'s AFTERPARTY playlist – Night Fever Jukebox`} />
               </div>

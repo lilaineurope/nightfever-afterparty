@@ -3,14 +3,15 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { SiteFooter } from "@/components/site-footer";
 import { Timestamp } from "@/components/episode-player";
 import { polaroidThumb } from "@/components/episode-block";
-import { episodes, episodePath, episodeCode } from "@/data/episodes";
-import { entityFor } from "@/data/entities";
-import { useMemo } from "react";
+import { episodePath, episodeCode } from "@/data/episodes";
+import { getLisasTrail } from "@/lib/trails.functions";
 
 // Games - the ideas board for turning the fan page into a game (Lisa, 24 Oct 2026).
 // Unlinked for now: not in the menu, search or sitemap, and noindex. See UNLINKED_PAGES in src/lib/pages.ts.
 export const Route = createFileRoute("/games")({
   staticData: { sitemap: false }, // unlinked for now (Lisa, 24 Oct 2026) - see UNLINKED_PAGES in src/lib/pages.ts
+  // Lisa's trail comes from the server (src/lib/trails.server.ts, page weight 28 Nov 2026).
+  loader: () => getLisasTrail(),
   component: GamesPage,
   head: () =>
     pageHead({
@@ -143,30 +144,8 @@ const STATUS_STYLE: Record<Status, string> = {
   Later: "bg-muted text-muted-foreground",
 };
 
-type Step = { id: string; guest: string; date: string; by?: { id: string; guest: string; time: string; context: string } | undefined };
-
-// Lisa's real trail: the Afterparties in the order she published them, each with the earlier episode that first dropped
-// that guest's name. Built from the data, so it grows with every new Afterparty.
-function useTrail(): Step[] {
-  return useMemo(() => {
-    const ordered = [...episodes].sort((a, b) => a.afterpartyPublished.localeCompare(b.afterpartyPublished));
-    return ordered.map((e, i) => {
-      const earlier = ordered.slice(0, i);
-      const refs = entityFor(e.guest)?.refs ?? [];
-      const prior = earlier.map((p) => ({ p, r: refs.find((r) => r.episode === p.id) })).find((x) => x.r);
-      return {
-        id: e.id,
-        guest: e.guest,
-        date: e.afterpartyPublished.slice(0, 10),
-        by: prior ? { id: prior.p.id, guest: prior.p.guest, time: prior.r!.time, context: prior.r!.context } : undefined,
-      };
-    });
-  }, []);
-}
-
-
 function LisasTrail() {
-  const trail = useTrail();
+  const trail = Route.useLoaderData();
   return (
     <section className="px-6 pb-12">
       <div className="mx-auto max-w-4xl rounded-2xl border border-pink/50 bg-card p-6">

@@ -1,27 +1,21 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
-import { Fragment, useMemo, useState, type CSSProperties } from "react";
+import { Fragment, useEffect, useMemo, useState, type CSSProperties } from "react";
 import { MomentsBox } from "@/components/moments-box";
 import { StillToMakeBox } from "@/components/still-to-make";
 import { SiteFooter } from "@/components/site-footer";
 import stacks from "@/assets/library-stacks.webp";
 import stacksPhone from "@/assets/library-stacks-phone.webp";
-import { type CollectionItem } from "@/data/collections";
+import { isFashionItem, isScreenItem, LOOKS_SHOWN, type CollectionItem } from "@/data/collections-light";
 import { DEFAULT_CATEGORY } from "@/data/library-category-default";
-import {
-  LIBRARY_CATEGORIES,
-  categoryOf,
-  droppedInAfterparty,
-  firstTimeIn,
-  inEpisode,
-} from "@/data/library-categories";
+import { droppedInAfterparty, firstTimeIn, inEpisode } from "@/data/library-filters";
+import { getLibraryMoments, getLibraryPage } from "@/lib/library-page.functions";
+import type { LibraryPage as LibraryData } from "@/lib/library-page.server";
 import { afterpartyNumber, episodeById, episodePath, episodes, stageName } from "@/data/episodes";
-import { episodeShort } from "@/data/entities";
+import { episodeShort } from "@/data/episodes";
 import { polaroidThumb } from "@/lib/polaroids";
 import { coverFor } from "@/data/library-covers";
 import { CoverCard } from "@/components/library-cover";
 import { FashionNote } from "@/components/fashion-cover";
-import { isFashionItem, LOOKS_SHOWN } from "@/data/library-fashion";
-import { isScreenItem } from "@/data/moving-images";
 import { abs, jsonLd, pageHead } from "@/lib/seo";
 
 // The Library (Lisa, 29 Oct 2026 - was the Book Club at /book-club, which now redirects here): every book, magazine,
@@ -44,35 +38,11 @@ export const Route = createFileRoute("/library")({
     ...(s["view"] === "afterparty" ? { view: "afterparty" as const } : {}),
     ...(typeof s["ep"] === "string" && EPISODE_IDS.has(s["ep"]) ? { ep: s["ep"] } : {}),
   }),
-  // The shelf data loads with the Library (page weight, 16 Nov 2026); the head only needs the counts and the first 50 items.
-  loader: async () => {
-    const [{ bookClub }, { coverArt }, { cardPath }] = await Promise.all([
-      import("@/data/collections"),
-      import("@/data/cover-art"),
-      import("@/lib/card-link"),
-    ]);
-    const books = bookClub.filter((b) => b.shelf === "books").length;
-    return {
-      books,
-      press: bookClub.length - books,
-      art: coverArt.length,
-      total: bookClub.length + coverArt.length,
-      first: bookClub
-        .slice(0, 50)
-        .map((b) => ({
-          type:
-            b.shelf === "books" || b.shelf === "diaries"
-              ? "Book"
-              : b.shelf === "columns"
-                ? "Article"
-                : "Periodical",
-          name: b.name,
-          url: abs(cardPath(b.slug)),
-        })),
-    };
-  },
+  // The shelves come from the server (src/lib/library-page.server.ts, page weight 28 Nov 2026), once per visit: the
+  // category and AFTERPARTY picks change the address but don't fetch them again.
+  loader: () => loadPage(),
   head: ({ loaderData }) => {
-    const d = loaderData ?? { books: 0, press: 0, art: 0, total: 0, first: [] };
+    const d = loaderData ?? { books: 0, press: 0, art: 0, total: 0, first: [] as LibraryData["first"] };
     const description = `Every book, magazine and column the Night Fever guests mention - ${d.books} books, ${d.press} papers and magazines and ${d.art} sleeves, posters and flyers, pinned up like a newsstand. Grab one!`;
     return {
       ...pageHead({
@@ -100,6 +70,13 @@ export const Route = createFileRoute("/library")({
   component: LibraryPage,
 });
 
+let pageData: Promise<LibraryData> | undefined;
+const loadPage = () =>
+  (pageData ??= getLibraryPage().catch((err: unknown) => {
+    pageData = undefined;
+    throw err;
+  }));
+
 const CHIP = "season-chip rounded-full";
 // The AFTERPARTY switch and picker look like the Map's AFTERPARTY picker.
 const apChip = (on: boolean) =>
@@ -117,7 +94,8 @@ const keyOf = (it: CollectionItem) => (it.art ? `${it.slug}#${it.art.src}` : it.
 function LibraryPage() {
   const search = Route.useSearch();
   const navigate = useNavigate({ from: "/library" });
-  const cat = categoryOf(search.cat);
+  const { cats: LIBRARY_CATEGORIES } = Route.useLoaderData();
+  const cat = LIBRARY_CATEGORIES.find((c) => c.key === search.cat) ?? LIBRARY_CATEGORIES[0]!;
   const ep = search.ep;
   const only = !!ep || search.view === "afterparty";
   // A guest's AFTERPARTY opens with every category selected (Lisa, 28 Nov 2026: "by default - when you open the guest's
@@ -405,7 +383,7 @@ function Grid({
             </li>
             {open === k && (
               <li className="lib-detail">
-                <Detail item={it} onClose={close} />
+                <Detail item={it} cat={prefix} onClose={close} />
               </li>
             )}
           </Fragment>
@@ -415,7 +393,26 @@ function Grid({
   );
 }
 
-function Detail({ item, onClose }: { item: CollectionItem; onClose: () => void }) {
+// What each moment says comes from the server when a box opens (page weight, 28 Nov 2026); opened boxes stay remembered.
+const said = new Map<string, CollectionItem["moments"]>();
+
+function Detail({ item: shelfItem, cat, onClose }: { item: CollectionItem; cat: string; onClose: () => void }) {
+  const key = `${cat}:${keyOf(shelfItem)}`;
+  const [moments, setMoments] = useState(() => said.get(key));
+  useEffect(() => {
+    if (said.has(key)) return setMoments(said.get(key));
+    let live = true;
+    getLibraryMoments({ data: { cat, key: keyOf(shelfItem) } })
+      .then((m) => {
+        said.set(key, m);
+        if (live) setMoments(m);
+      })
+      .catch(() => live && setMoments(shelfItem.moments));
+    return () => {
+      live = false;
+    };
+  }, [key, cat, shelfItem]);
+  const item = moments ? { ...shelfItem, moments } : shelfItem;
   const cover = coverFor(item.name);
   const art = item.art;
   const note = art ? (

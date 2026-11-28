@@ -1,19 +1,18 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { episodeHead } from "@/lib/seo";
-import { EpisodePage, type Ref } from "@/components/episode-page";
-import { refsOf } from "@/data/episode-refs";
-
-const refs: Ref[] = refsOf("s06e05");
+import { EpisodePage } from "@/components/episode-page";
+import { getEpisodeView } from "@/lib/episode-view.functions";
 
 export const Route = createFileRoute("/episodes/s06e05")({
   staticData: { sitemap: true },
   // The reference count for the title loads with the episode data, not with every page (page weight, 16 Nov 2026).
-  loader: async () => (await import("@/data/episode-stats")).episodeStats("s06e05").references,
-  head: ({ loaderData }) => episodeHead("s06e05", loaderData ?? 0),
+  // The reference list and the guest's header parts come from the server (page weight, 28 Nov 2026).
+  loader: () => getEpisodeView({ data: "s06e05" }),
+  head: ({ loaderData }) => episodeHead("s06e05", loaderData?.references ?? 0),
   component: () => (
     <EpisodePage
       id="s06e05"
-      refs={refs}
+      view={Route.useLoaderData()!}
       title="Nora Burns"
       subtitle="Writer, performer and comedian · Unitard and the Nellie Olesons · Host of Candied Camera · David's Friend and The Village!"
       released="Released 16 Sep 2026 · 59:01 as a podcast"

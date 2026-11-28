@@ -2,13 +2,9 @@ import { Timestamp, useEpisodePlayer } from "@/components/episode-player";
 import { linkPlace, showsReadMore } from "@/lib/link-label";
 import { Link } from "@tanstack/react-router";
 import { useEffect, useMemo, useState, type CSSProperties } from "react";
-import { guests } from "@/data/guests";
-import { sceneEvents } from "@/data/scene";
 import { Button } from "@/components/ui/button";
 import { EntityLink } from "@/components/entity-link";
 import { EntityText } from "@/components/entity-text";
-import { namedOnCount } from "@/lib/name-links";
-import { entityFor, guestOfEpisode, isPlace, totalMentions } from "@/data/entities";
 import { GuestAboutBox, headerColumns } from "@/components/guest-about";
 import { cardTo } from "@/lib/card-link";
 import { episodeById, stageName } from "@/data/episodes";
@@ -18,45 +14,18 @@ import { isOtherShowGuest } from "@/lib/show-guests";
 import { ShareButton } from "@/components/share-button";
 import { formatDate, toSeconds } from "@/lib/time";
 import { polaroidThumb } from "@/lib/polaroids";
-import { mentorTreeOf } from "@/lib/mentor-rank";
 import { MentorTree } from "@/components/mentor-tree";
 import { TREE_ON_PAGE } from "@/lib/mentor-tree";
 import { ConnectorBadge, HallOfFameBadge } from "@/components/badges";
-import { connectorRank } from "@/lib/connector-rank";
-import { libraryOf } from "@/lib/works";
 import { RoomsMapSection } from "@/components/map-sections";
 import { getEpisodeMap } from "@/lib/episode-map.functions";
 import type { RoomsMap } from "@/lib/map-view";
-import "@/lib/full-links"; // EntityLink / EntityText link every name here (src/lib/link-index.tsx)
+import { LinkDataProvider } from "@/lib/link-index";
+import { isPlace } from "@/data/categories";
+import type { EpisodeView, Ref } from "@/lib/guest-about";
 
-/** One row of an episode's reference JSON (src/data/s<nn>e<nn>.json). */
-export type Ref = {
-  rank: number;
-  mentions: number;
-  category: string;
-  name: string;
-  heard: string;
-  time: string;
-  context: string;
-  link: string;
-  status: string;
-  fashion?: string;
-  colours?: string[];
-};
+export type { Ref };
 
-
-// How often a name comes up across the rest of the show (guests + scene timeline)
-function crossLinks(name: string) {
-  const n = name.toLowerCase();
-  const guest = guests.find((g) => g.name.toLowerCase() === n);
-  const events = sceneEvents.filter(
-    (e) =>
-      e.figures.some((f) => f.toLowerCase() === n) ||
-      (guest && e.people.includes(guest.slug)) ||
-      e.place.toLowerCase().includes(n),
-  );
-  return { guest, events };
-}
 
 type Sort = "mentions" | "all" | "time";
 
@@ -68,9 +37,11 @@ const NIGHT_FEVER = "Night Fever";
 /** The reference list's Map view, next to the category buttons. */
 const MAP_VIEW = "Map";
 
-export function EpisodePage({ id, refs, title, subtitle, released, blurb }: {
+export function EpisodePage({ id, view, title, subtitle, released, blurb }: {
   id: string;
-  refs: Ref[];
+  /** The reference list and the guest's About parts with their cross-links, worked out on the server
+   *  (src/lib/episode-view.server.ts, page weight 28 Nov 2026), so the page doesn't download the whole A–Z. */
+  view: EpisodeView;
   /** The guest's name as the page heading. */
   title: string;
   /** One line under the name (what the guest is known for). */
@@ -85,13 +56,12 @@ export function EpisodePage({ id, refs, title, subtitle, released, blurb }: {
   // The guest's polaroid photo fills the header box, text on paper cards on top (Lisa, 2 Nov 2026, option B).
   const photo = polaroidThumb(id, 1024);
   // One page per guest (Lisa, 1 Nov 2026): the guest's A–Z card lives on this page too.
-  const guestCard = guestOfEpisode(id);
-  const about = guestCard?.guest ? guestCard : undefined;
-  const tree = about ? mentorTreeOf(about.slug) : null;
-  const connector = about ? connectorRank(about.slug) : null;
+  const refs = view.refs;
+  const about = view.about ?? undefined;
+  const { tree, connector } = view;
   // "Visit <guest>'s Library" (Lisa, 22 Nov 2026, option B): what they made and what was dropped on this AFTERPARTY, on
   // their own Library page (src/routes/library_.$slug.tsx), from a button next to the Jukebox.
-  const hasLibrary = useMemo(() => (about ? (({ works, picks, ideas, tips }) => works.length + picks.length + ideas.length + tips.length > 0)(libraryOf(about.slug)) : false), [about]);
+  const hasLibrary = view.hasLibrary;
   // Mentor score and Top of the drop go under whichever column is shorter, so neither side ends in a blank (Lisa, 2 Nov 2026).
   const columns = useMemo(
     () => (about ? headerColumns(about, id, blurb ?? thisEpisode.blurb ?? "") : { left: [], right: [] }),
@@ -118,18 +88,7 @@ export function EpisodePage({ id, refs, title, subtitle, released, blurb }: {
     document.getElementById("nights-out")?.scrollIntoView({ behavior: "smooth", block: "start" });
   };
 
-  const enriched = useMemo(
-    () =>
-      refs.map((r) => {
-        const card = entityFor(r.name);
-        return {
-          ...r,
-          ...crossLinks(r.name),
-          everywhere: card ? totalMentions(card) : r.mentions,
-        };
-      }),
-    [refs],
-  );
+  const enriched = refs;
 
   const cats = ["All", ...Array.from(new Set(refs.map((r) => r.category)))];
   const list = enriched
@@ -158,6 +117,7 @@ export function EpisodePage({ id, refs, title, subtitle, released, blurb }: {
     }`;
 
   return (
+    <LinkDataProvider value={view.links}>
     <main className="episode-page min-h-screen bg-background text-foreground">
       <section className="relative px-6 pb-12 pt-14">
         <div className={`relative z-10 mx-auto overflow-hidden border-2 border-gold bg-card px-6 py-8 text-center shadow-[6px_8px_0_var(--color-gold)] sm:px-10 ${about ? "max-w-6xl md:grid md:grid-cols-[3fr_2fr] md:gap-10" : "max-w-4xl"} ${photo ? "ep-photo-head" : ""}`}
@@ -208,14 +168,14 @@ export function EpisodePage({ id, refs, title, subtitle, released, blurb }: {
           {/* Mentor score and Top of the drop: here or under the Timeline, whichever column is shorter (headerColumns). */}
           {about && columns.left.length > 0 && (
             <div className="mt-8 border-t-2 border-gold pt-6 empty:hidden">
-              <GuestAboutBox e={about} episode={id} parts={columns.left} />
+              <GuestAboutBox a={about} parts={columns.left} />
             </div>
           )}
           </div>
           {/* One page per guest (Lisa, 1 Nov 2026, option B): the guest's A–Z card is a side column inside the AFTERPARTY header box (below the buttons on phones). */}
           {about && (
             <div id="about-guest" className="ep-head-side relative mt-8 border-t-2 border-gold pt-6 md:mt-0 md:border-l-2 md:border-t-0 md:pl-8 md:pt-0">
-              <GuestAboutBox e={about} episode={id} parts={columns.right} />
+              <GuestAboutBox a={about} parts={columns.right} />
             </div>
           )}
         </div>
@@ -307,14 +267,14 @@ export function EpisodePage({ id, refs, title, subtitle, released, blurb }: {
                   {r.heard && r.heard !== r.name && r.heard !== "—" && (
                     <p className="mt-1 text-xs italic text-muted-foreground/70">Heard as &ldquo;{r.heard}&rdquo;</p>
                   )}
-                  {(r.guest || r.events.length > 0) && (
+                  {(r.guestSlug || r.events.length > 0) && (
                     <div className="mt-2 flex flex-wrap gap-2 text-xs">
-                      {r.guest && (
-                        <Link {...cardTo(r.guest.slug)} className="rounded-full border border-pink/50 px-2.5 py-0.5 text-pink hover:bg-pink hover:text-pink-foreground">
+                      {r.guestSlug && (
+                        <Link {...cardTo(r.guestSlug)} className="rounded-full border border-pink/50 px-2.5 py-0.5 text-pink hover:bg-pink hover:text-pink-foreground">
                           A Night Fever guest &rarr;
                         </Link>
                       )}
-                      {r.events.slice(0, 3).map((e) => (
+                      {r.events.map((e) => (
                         <Link key={e.id} to="/timeline" hash={`ev-${e.id}`} className="rounded-full border border-border px-2.5 py-0.5 text-muted-foreground hover:text-gold">
                           {e.year}: {e.title}
                         </Link>
@@ -329,7 +289,7 @@ export function EpisodePage({ id, refs, title, subtitle, released, blurb }: {
                     <div className="mt-1 text-xs text-gold">{r.everywhere} across all</div>
                   )}
                   {r.everywhere > 0 && r.everywhere === r.mentions && (
-                    <div className="mt-1 text-xs text-muted-foreground/70">{namedOnCount(r.name) > 0 ? `only counted here · named on ${namedOnCount(r.name)} more card${namedOnCount(r.name) > 1 ? "s" : ""}` : "this episode only"}</div>
+                    <div className="mt-1 text-xs text-muted-foreground/70">{r.namedOn > 0 ? `only counted here · named on ${r.namedOn} more card${r.namedOn > 1 ? "s" : ""}` : "this episode only"}</div>
                   )}
                 </div>
               </li>
@@ -345,5 +305,6 @@ export function EpisodePage({ id, refs, title, subtitle, released, blurb }: {
       </section>
       <SiteFooter />
     </main>
+    </LinkDataProvider>
   );
 }

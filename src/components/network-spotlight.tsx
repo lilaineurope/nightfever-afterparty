@@ -2,8 +2,8 @@ import { cardTo } from "@/lib/card-link";
 import { useEffect, useMemo, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { episodes, episodePath } from "@/data/episodes";
-import { CATEGORIES } from "@/data/entities";
-import { episodeEntities, type EpisodeEntity } from "@/data/episode-connections";
+import { CATEGORIES } from "@/data/categories";
+import type { NetNode } from "@/lib/network-page";
 
 /**
  * The Network "Spotlight" (Lisa, 23 Oct 2026 - it replaced the force graph, which got unreadable at ~2,000 dots):
@@ -36,7 +36,7 @@ function starPoints(cx: number, cy: number, r: number) {
 const code = (ep: Ep) => `S${ep.season}E${ep.episode}${ep.part ?? ""}`;
 const newest = [...episodes].sort((a, b) => b.afterpartyPublished.localeCompare(a.afterpartyPublished))[0]!;
 
-export function NetworkSpotlight() {
+export function NetworkSpotlight({ nodes: episodeEntities }: { nodes: NetNode[] }) {
   const [focusId, setFocusId] = useState<string>(newest.id);
   const [pairId, setPairId] = useState<string | null>(null);
   const [cat, setCat] = useState("All");
@@ -52,13 +52,13 @@ export function NetworkSpotlight() {
 
   const names = useMemo(
     () => episodeEntities.filter((p) => !EVERYWHERE.has(p.name) && (cat === "All" || p.categories.includes(cat))),
-    [cat],
+    [cat, episodeEntities],
   );
   const catCounts = useMemo(() => {
     const c: Record<string, number> = {};
     for (const p of episodeEntities) if (!EVERYWHERE.has(p.name) && p.episodeIds.length > 1) for (const k of p.categories) c[k] = (c[k] ?? 0) + 1;
     return c;
-  }, []);
+  }, [episodeEntities]);
 
   const focus = episodes.find((e) => e.id === focusId) ?? newest;
   const ring = useMemo(() => {
@@ -240,7 +240,7 @@ export function NetworkSpotlight() {
               </p>
               {pair.shared.length ? (
                 <ul className="mt-3 flex max-h-[420px] flex-wrap gap-2 overflow-y-auto pr-1">
-                  {pair.shared.map((p: EpisodeEntity) => (
+                  {pair.shared.map((p: NetNode) => (
                     <li key={p.slug}>
                       <Link
                         {...cardTo(p.slug)}

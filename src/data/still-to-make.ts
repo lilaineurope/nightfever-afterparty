@@ -413,3 +413,12 @@ export const FILMS_TO_MAKE: StillToMake[] = [
     status: "Not made yet - Boob lives on in Thairin Smothers's footage and the club kids' memories, not in a film (checked 23 Nov 2026).",
   },
 ];
+
+/** The A–Z card of each item's Library name (`library` above), so the box links to it without loading the whole A–Z
+ *  (page weight, 28 Nov 2026). src/data/still-to-make.test.ts checks it against the A–Z: a new `library` name needs a line. */
+export const LIBRARY_CARDS: Record<string, string> = {
+  "Man Parrish Stories – Volume One (Man Parrish)": "man-parrish-stories-volume-one",
+  "The My Comrade Anthology": "my-comrade-anthology",
+  "Dustin Pittman: New York After Dark": "dustin-pittman-new-york-after-dark",
+  "Playing With Dolls (Pearl Martin)": "playing-with-dolls",
+};

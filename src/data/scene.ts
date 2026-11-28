@@ -722,4 +722,4 @@ const afterpartyMoments: SceneEvent[] = afterpartyIndexes.flatMap((ep) =>
 
 export const sceneEvents: SceneEvent[] = [...curatedEvents, ...guestMilestones, ...afterpartyMoments];
 
-export const decades = ["1960s", "1970s", "1980s", "1990s", "2000s", "2010s", "2020s"] as const;
+export { decades } from "./categories";

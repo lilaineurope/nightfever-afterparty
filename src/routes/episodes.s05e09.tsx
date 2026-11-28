@@ -1,18 +1,17 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { episodeHead } from "@/lib/seo";
-import { EpisodePage, type Ref } from "@/components/episode-page";
-import { refsOf } from "@/data/episode-refs";
-
-const refs: Ref[] = refsOf("s05e09");
+import { EpisodePage } from "@/components/episode-page";
+import { getEpisodeView } from "@/lib/episode-view.functions";
 
 export const Route = createFileRoute("/episodes/s05e09")({
   staticData: { sitemap: true },
-  loader: async () => (await import("@/data/episode-stats")).episodeStats("s05e09").references,
-  head: ({ loaderData }) => episodeHead("s05e09", loaderData ?? 0),
+  // The reference list and the guest's header parts come from the server (page weight, 28 Nov 2026).
+  loader: () => getEpisodeView({ data: "s05e09" }),
+  head: ({ loaderData }) => episodeHead("s05e09", loaderData?.references ?? 0),
   component: () => (
     <EpisodePage
       id="s05e09"
-      refs={refs}
+      view={Route.useLoaderData()!}
       title="Screamin' Rachael Cain"
       subtitle="The Queen of House"
       released="Released 13 Aug 2025 · 54:49 as a podcast"

@@ -2,15 +2,19 @@ import { cardTo } from "@/lib/card-link";
 import { pageHead } from "@/lib/seo";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Fragment, useMemo, useState, type CSSProperties } from "react";
-import { CATEGORIES, categoryMentions, entities, totalMentions, type Entity } from "../data/entities";
+import { getExploreIndex } from "@/lib/explore-index.functions";
+import { CATEGORIES } from "@/data/categories";
+import type { AzCard } from "@/lib/explore-index.server";
 import { SiteFooter } from "@/components/site-footer";
-import { EntityBox } from "@/components/entity-box";
+import { RemoteEntityBox } from "@/components/remote-entity-box";
 import { plainClick } from "@/components/moments-box";
 import letterpress from "@/assets/explore-letterpress.webp";
 import letterpressPhone from "@/assets/explore-letterpress-phone.webp";
 
 export const Route = createFileRoute("/explore/")({
   staticData: { sitemap: true },
+  // The stickers come from the server (src/lib/explore-index.server.ts, page weight 28 Nov 2026).
+  loader: () => getExploreIndex(),
   head: () => pageHead({ path: "/explore", title: "Everything A–Z – every name, club & look from Night Fever", description: "Every person, club, song, book, film and look mentioned around Night Fever - each with its very own card. Dive in!", image: "/og/explore.jpg" }),
   component: ExplorePage,
 });
@@ -25,6 +29,7 @@ const letterOf = (name: string) => {
   return /[A-Z]/.test(c) ? c : "#";
 };
 const NO_BIG = new Set(["Michael Alig"]);
+type Entity = AzCard;
 const sizeOf = (e: Entity, m: number) => (NO_BIG.has(e.name) ? 1 : m >= 60 ? 4 : m >= 20 ? 3 : m >= 6 ? 2 : 1);
 const KIND: Record<string, string> = {
   Person: "az-ink", Organisation: "az-ink", Podcast: "az-ink",
@@ -38,7 +43,7 @@ const PUBLICATION = new Set(["Book", "Diary", "Publication"]);
 const azCategory = (e: Entity) => (PUBLICATION.has(e.category) ? "Publication" : e.category);
 // The Publication chip sits where Book was.
 const AZ_CATEGORIES = CATEGORIES.filter((c) => c !== "Diary" && c !== "Publication").map((c) => (c === "Book" ? "Publication" : c));
-const azMentions = (c: string) =>
+const azMentions = (categoryMentions: Record<string, number>, c: string) =>
   c === "Publication" ? [...PUBLICATION].reduce((n, x) => n + (categoryMentions[x] ?? 0), 0) : (categoryMentions[c] ?? 0);
 const kindOf = (e: Entity) => KIND[azCategory(e)] ?? "az-paper";
 // The chips say the plural (Lisa, 22 Nov 2026: "update every category into plural eg locations"); each sticker keeps
@@ -49,22 +54,23 @@ const PLURAL: Record<string, string> = {
 };
 
 function ExplorePage() {
+  const { cards: entities, categoryMentions } = Route.useLoaderData();
   const [cat, setCat] = useState<string>("All");
   // Tap a sticker and its moments open in a box right under it, like the Library covers (Lisa, 29 Oct 2026);
   // cmd/ctrl-click still opens the card itself.
   const [sel, setSel] = useState<string | null>(null);
   const byLetter = useMemo(() => {
     const shown = entities.filter((e) =>
-      cat === "All" ? true : cat === "Fashion" ? e.refs.some((r) => r.fashion) : azCategory(e) === cat,
+      cat === "All" ? true : cat === "Fashion" ? !!e.fashion : azCategory(e) === cat,
     );
     const out = new Map<string, { e: Entity; m: number }[]>();
     for (const e of shown) {
       const l = letterOf(e.name);
       if (!out.has(l)) out.set(l, []);
-      out.get(l)!.push({ e, m: totalMentions(e) });
+      out.get(l)!.push({ e, m: e.m });
     }
     return out;
-  }, [cat]);
+  }, [cat, entities]);
 
   return (
     <main
@@ -93,7 +99,7 @@ function ExplorePage() {
               onClick={() => setCat(c)}
             >
               {c === "All" ? "Everything" : (PLURAL[c] ?? c)}
-              <small>{azMentions(c)}</small>
+              <small>{azMentions(categoryMentions, c)}</small>
             </button>
           ))}
         </div>
@@ -135,7 +141,7 @@ function ExplorePage() {
                     </Link>
                     {sel === e.slug && (
                       <div className="az-detail">
-                        <EntityBox entity={e} note={azCategory(e)} onClose={() => setSel(null)} />
+                        <RemoteEntityBox slug={e.slug} note={azCategory(e)} onClose={() => setSel(null)} />
                       </div>
                     )}
                   </Fragment>
