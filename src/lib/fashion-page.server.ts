@@ -3,11 +3,12 @@
 // the server (src/lib/fashion-page.functions.ts), drawn by src/components/fashion-name-page.tsx through the routes
 // /library/designer/$slug and /library/shop/$slug. Every word comes from the episode rows, src/data/shop-facts.ts and
 // the photo credits - nothing guessed.
-import { FASHION_DESIGNERS, FASHION_SHOPS, SHOWN_LOOKS, type FashionItem, type FashionLook } from "@/data/library-fashion";
+import { FASHION_DESIGNERS, FASHION_LOOKS as ALL_LOOKS, FASHION_SHOPS, SHOWN_LOOKS, type FashionItem, type FashionLook } from "@/data/library-fashion";
+import { LOOK_PHOTOS, type LookPhoto } from "@/data/look-photos";
 // Outfits are off while in development (Lisa, 28 Nov 2026), so the designer and shop pages list no looks for now.
 const FASHION_LOOKS = SHOWN_LOOKS;
 import { SHOP_FACTS } from "@/data/shop-facts";
-import { SHOP_PHOTOS, type ShopPhoto } from "@/data/shop-photos";
+import { LABEL_PICTURES, SHOP_PHOTOS, type ShopPhoto } from "@/data/shop-photos";
 import { PERSON_PORTRAITS } from "@/data/person-portraits";
 import { afterpartyOf, entityBySlug, entityFor } from "@/data/entities";
 import { episodeById } from "@/data/episodes";
@@ -39,7 +40,7 @@ export type FashionPageView = {
   about?: string | undefined;
   band?: MapBand | null;
   /** Looks on the shelf that name this designer (or that they wore), or that were bought, worn or seen at this shop. */
-  looks: { slug: string; name: string; who?: string | undefined; outfit: FashionLook["outfit"]; palette: string[] }[];
+  looks: { slug: string; name: string; who?: string | undefined; outfit: FashionLook["outfit"]; palette: string[]; photo?: LookPhoto | undefined }[];
   /** Names in the episode lines that have a page (people, clubs, places, designers). */
   tags: LookNamed[];
   moments: { episodeId: string; short: string; guest: string; time: string; context: string; polaroid?: string | undefined }[];
@@ -66,7 +67,9 @@ function faceOf(it: FashionItem, size: 1024 | 512 | 240): { src?: string | undef
   const f = it.fashion;
   if (f.polaroidEpisode) return { src: polaroidThumb(f.polaroidEpisode, size), credit: "Their AFTERPARTY polaroid" };
   const p = f.face ? PERSON_PORTRAITS[f.face] : undefined;
-  return p ? { src: p.polaroid, credit: p.credit } : {};
+  if (p) return { src: p.polaroid, credit: p.credit };
+  const l = LABEL_PICTURES[it.slug];
+  return l ? { src: l.src, credit: l.credit } : {};
 }
 
 /** Words to find a shop by in the looks' stories: its name without the bracket, and "Pat Field" for Patricia Field's. */
@@ -94,7 +97,17 @@ const lookCard = (x: FashionItem) => ({
   who: x.fashion.look!.who?.name,
   outfit: x.fashion.look!.outfit,
   palette: x.fashion.look!.palette,
+  photo: LOOK_PHOTOS[x.slug],
 });
+
+// Lisa, 28 Nov 2026: "let's try to add looks to the designer's pages - only show looks where we have real photos of. do a
+// test here /library/designer/patricia-field". While outfits are off (LOOKS_SHOWN), these designer pages still show the
+// looks that have a real, free photo (src/data/look-photos.ts) - the photo, never a mannequin or a made picture.
+const PHOTO_LOOK_DESIGNERS = new Set(["patricia-field", "vivienne-westwood"]);
+const photoLooksOf = (slug: string) =>
+  PHOTO_LOOK_DESIGNERS.has(slug)
+    ? ALL_LOOKS.filter((l) => LOOK_PHOTOS[l.slug] && (l.fashion.look?.designers.some((d) => d.slug === slug) || l.fashion.look?.who?.slug === slug))
+    : [];
 
 function base(it: FashionItem, kind: "designer" | "shop") {
   const e = entityBySlug[it.slug];
@@ -128,7 +141,8 @@ export function designerPageData(slug: string): FashionPageView | null {
       ...FASHION_LOOKS.filter((l) => l.fashion.look?.who?.slug === slug && !l.fashion.look.designers.some((d) => d.slug === slug)),
     ]
       .slice(0, 24)
-      .map(lookCard),
+      .map(lookCard)
+      .concat(FASHION_LOOKS.length ? [] : photoLooksOf(slug).map(lookCard)),
     tags: tagsOf(it, new Set([slug, maker?.slug ?? ""])),
     more: FASHION_DESIGNERS.filter((d) => d.slug !== slug)
       .slice(0, 12)

@@ -3,7 +3,7 @@ import type { CSSProperties } from "react";
 import { cardTo } from "@/lib/card-link";
 import { polaroidThumb } from "@/lib/polaroids";
 import { PERSON_PORTRAITS } from "@/data/person-portraits";
-import { SHOP_PHOTOS } from "@/data/shop-photos";
+import { LABEL_PICTURES, SHOP_PHOTOS } from "@/data/shop-photos";
 import { Mannequin } from "@/components/mannequin";
 import type { FashionItem } from "@/data/library-fashion";
 
@@ -66,7 +66,9 @@ export function FashionCover({ item }: { item: FashionItem }) {
   }
 
   // A designer's or label's face: their AFTERPARTY polaroid, else their person polaroid, else the label's maker's.
-  const polaroid = f.polaroidEpisode ? polaroidThumb(f.polaroidEpisode, 512) : f.face ? PERSON_PORTRAITS[f.face]?.polaroid : undefined;
+  const polaroid = f.polaroidEpisode
+    ? polaroidThumb(f.polaroidEpisode, 512)
+    : (f.face ? PERSON_PORTRAITS[f.face]?.polaroid : undefined) ?? (f.kind === "designer" ? LABEL_PICTURES[item.slug]?.src : undefined);
   if (polaroid)
     return (
       <span className="lib-cv lib-book lib-diary-cover fsh-face">
@@ -80,7 +82,7 @@ export function FashionCover({ item }: { item: FashionItem }) {
       </span>
     );
 
-  // A shop with a free photo of it shows the photo (Lisa, 27 Nov 2026: "cover pictures also"); the rest keep the bag.
+  // A shop shows its free photo (Lisa, 27 Nov 2026: "cover pictures also"), else its Gemini-made shopfront polaroid (28 Nov); the bag is the fallback.
   const shopPhoto = f.kind === "shop" ? SHOP_PHOTOS[item.slug] : undefined;
   if (shopPhoto)
     return (

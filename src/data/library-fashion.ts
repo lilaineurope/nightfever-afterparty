@@ -18,13 +18,12 @@ import { episodeById } from "./episodes";
 import { DESIGNERS, slotOf, type Slot } from "./fashion-words";
 import { LOOK_OUTFITS, LOOK_PHOTO_COLOURS } from "./look-outfits";
 
+// Lisa, 28 Nov 2026: "take off on camera and rooms, move looks to the bottom of the list". The on-camera looks stay in
+// FASHION_LOOKS for the Wardrobe; the Library shows only the looks told in the stories (LIBRARY_LOOKS).
 export const FASHION_SHELVES: Shelf[] = [
-  { key: "on-camera", label: "On camera" },
-  { key: "looks", label: "Looks & outfits" },
   { key: "designers", label: "Designers & labels" },
   { key: "shops", label: "Shops & boutiques" },
-  // Lisa, 24 Nov 2026 ("what about moods?"): the moods that aren't worn - rooms, décor, moments - so every mood is here once.
-  { key: "rooms", label: "Rooms, décor & moments" },
+  { key: "looks", label: "Looks & outfits" },
 ];
 
 export type FashionLook = {
@@ -364,6 +363,16 @@ const LABEL_MAKERS: Record<string, string> = {
   poplux: "richie-rich",
   "house-of-field": "patricia-field",
   "house-of-mugler": "thierry-mugler",
+  "polo-jeans": "ralph-lauren",
+};
+/** Labels whose founder has no card of their own: label slug -> the founder's person polaroid (PERSON_PORTRAITS) and
+ * name (Lisa, 28 Nov 2026: "designers & labels need cover pictures"). */
+const LABEL_FOUNDERS: Record<string, { face: string; name: string }> = {
+  chanel: { face: "coco-chanel", name: "Coco Chanel" },
+  gucci: { face: "guccio-gucci", name: "Guccio Gucci" },
+  balenciaga: { face: "cristobal-balenciaga", name: "Cristóbal Balenciaga" },
+  "comme-des-garc-ons": { face: "rei-kawakubo", name: "Rei Kawakubo" },
+  bodymap: { face: "stevie-stewart-and-david-holah", name: "Stevie Stewart & David Holah" },
 };
 /** Labels whose makers are a guest pair or a guest known by a first name: the label slug -> that AFTERPARTY. */
 const LABEL_AFTERPARTY: Record<string, { episode: string; name: string }> = {
@@ -378,6 +387,8 @@ function faceOf(e: Entity): Pick<FashionItem["fashion"], "polaroidEpisode" | "fa
   if (by) return { polaroidEpisode: by.episode, maker: { name: by.name } };
   const m = LABEL_MAKERS[e.slug] ? entityBySlug[LABEL_MAKERS[e.slug]!] : undefined;
   if (m) return { polaroidEpisode: withPolaroid(m), face: m.slug, maker: { slug: m.slug, name: m.name } };
+  const f = LABEL_FOUNDERS[e.slug];
+  if (f) return { face: f.face, maker: { name: f.name } };
   return { face: e.slug };
 }
 
@@ -405,11 +416,14 @@ export const FASHION_SHOPS: FashionItem[] = (() => {
     .sort(byMentions);
 })();
 
-/** The Fashion & outfits shelf of the Library, shelf by shelf. */
+/** The looks on the Library's shelf and with a page of their own: the outfits in the stories (not the on-camera looks). */
+export const LIBRARY_LOOKS: FashionItem[] = FASHION_LOOKS.filter((l) => l.shelf === "looks");
+
 /** The moods that aren't worn: rooms, décor, objects and moments (Club USA's giant slide, Dalí's pool of dead lobsters). */
 export const FASHION_MOODS: FashionItem[] = moods.filter((e) => !e.refs.some((r) => r.time === "On camera") && !isWorn(e)).map((e) => lookItem(e, "rooms")).sort(byMentions);
 
-export const fashionShelf: FashionItem[] = [...FASHION_LOOKS, ...FASHION_DESIGNERS, ...FASHION_SHOPS, ...FASHION_MOODS];
+/** The Fashion & outfits shelf of the Library, shelf by shelf. */
+export const fashionShelf: FashionItem[] = [...FASHION_DESIGNERS, ...FASHION_SHOPS, ...LIBRARY_LOOKS];
 
 // Outfits and on-camera looks are still in development (Lisa, 28 Nov 2026: "we don't show outfits in guest libaries or
 // anywhere and on camera anymore. in libary, take outfits and on camera off"). The data stays here for the Wardrobe;
@@ -421,4 +435,4 @@ export const LIBRARY_FASHION_SHELVES: Shelf[] = FASHION_SHELVES.filter((s) => !H
 /** The Fashion items the Library and the guest Libraries show. */
 export const libraryFashion: FashionItem[] = fashionShelf.filter((i) => !HIDDEN_SHELVES.has(i.shelf));
 /** The looks the site links to and lists (none while LOOKS_SHOWN is false). */
-export const SHOWN_LOOKS: FashionItem[] = LOOKS_SHOWN ? FASHION_LOOKS : [];
+export const SHOWN_LOOKS: FashionItem[] = LOOKS_SHOWN ? LIBRARY_LOOKS : [];

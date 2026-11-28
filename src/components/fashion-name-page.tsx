@@ -48,9 +48,15 @@ function Picture({ v }: { v: FashionPageView }) {
         </div>
         <figcaption>
           {v.photo.note}{" "}
-          <a href={v.photo.source} className="art-name" rel="noreferrer">
-            {v.photo.credit}
-          </a>
+          {v.photo.source ? (
+            <a href={v.photo.source} className="art-name" rel="noreferrer">
+              {v.photo.credit}
+            </a>
+          ) : (
+            <>
+              {v.photo.credit} Got a photo of it, or know who took one? Tell me in the box at the bottom of the page.
+            </>
+          )}
         </figcaption>
       </figure>
     );
@@ -177,7 +183,27 @@ export function FashionNamePage({ v }: { v: FashionPageView }) {
               {v.kind === "shop" ? "Looks that came from here" : "Their looks in the episodes"}
             </h2>
             <ul className="art-more mt-5">
-              {v.looks.map((m) => (
+              {v.looks.map((m) =>
+                m.photo ? (
+                  // A look with a real photo (Lisa, 28 Nov 2026: "only show looks where we have real photos"): the photo
+                  // and its credit, no mannequin - and no link while the look pages are off.
+                  <li key={m.slug} className="look-real">
+                    <figure>
+                      <span className="art-more-pic">
+                        <img src={m.photo.src} alt={m.photo.alt} loading="lazy" decoding="async" />
+                      </span>
+                      <figcaption>
+                        <span className="art-name">{m.name}</span>
+                        <span className="look-real-note">
+                          {m.photo.note}{" "}
+                          <a href={m.photo.source} className="art-name" rel="noreferrer">
+                            {m.photo.credit}
+                          </a>
+                        </span>
+                      </figcaption>
+                    </figure>
+                  </li>
+                ) : (
                 <li key={m.slug}>
                   <Link to="/library/look/$slug" params={{ slug: m.slug }} className="art-more-hit">
                     <span className="look-more-pic">
@@ -187,7 +213,8 @@ export function FashionNamePage({ v }: { v: FashionPageView }) {
                     <span className="art-name">{m.name}</span>
                   </Link>
                 </li>
-              ))}
+                ),
+              )}
             </ul>
           </section>
         )}
@@ -247,7 +274,8 @@ export function FashionNamePage({ v }: { v: FashionPageView }) {
                     <span className="art-name">{m.name}</span>
                   </Link>
                 </li>
-              ))}
+                ),
+              )}
             </ul>
           </section>
         )}

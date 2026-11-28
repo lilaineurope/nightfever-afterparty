@@ -39,7 +39,7 @@ export const LIBRARY_CATEGORIES: LibraryCategory[] = [
     // Outfits and on-camera looks are off while they are in development (Lisa, 28 Nov 2026) - see LOOKS_SHOWN.
     label: "Fashion",
     blurb:
-      "The designers, labels and shops the guests drop, and the rooms and moments of the episodes' mood boards. Tap one for every moment.",
+      "The designers and labels and the shops and boutiques the guests drop - each in its own colours. Tap one for every moment.",
     shelves: LIBRARY_FASHION_SHELVES,
     items: libraryFashion,
   },
