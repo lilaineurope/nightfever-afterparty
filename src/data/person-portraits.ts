@@ -1166,9 +1166,9 @@ export const PERSON_PORTRAITS: Record<string, PersonPortrait> = {
   // Real pictures, no Gemini needed (Lisa, 28 Nov 2026 on the House of Xtravaganza page: "love ball and voguing needs a picture
   // and a page"; "Haoui Montaug no entiendes needs picture and it's own page").
   "colleen-weinstein": { photo: colleenWeinsteinPhoto, polaroid: colleenWeinsteinPolaroid, focus: "30%", credit: "Illustration made with Gemini, not a photo" },
-  // Gemini, 28 Nov 2026 (Lisa: "Michael Tron needs a polaroid", "paul morrissey needs a polaroid", "the family ... junior ... needs a picture").
+  // Gemini, 28 Nov 2026 (Lisa: "Michael Tronn needs a polaroid", "paul morrissey needs a polaroid", "the family ... junior ... needs a picture").
   // Option A wired; Lisa picks A or B for Michael and Junior. Paul: A only (a second take was refused).
-  "michael-tron": { photo: michaelTronPhoto, polaroid: michaelTronPolaroid, focus: "30%", credit: "Illustration made with Gemini, not a photo" },
+  "michael-tronn": { photo: michaelTronPhoto, polaroid: michaelTronPolaroid, focus: "30%", credit: "Illustration made with Gemini, not a photo" },
   "junior-vasquez": { photo: juniorVasquezPhoto, polaroid: juniorVasquezPolaroid, focus: "30%", credit: "Illustration made with Gemini, not a photo" },
   "paul-morrissey": { photo: paulMorrisseyPhoto, polaroid: paulMorrisseyPolaroid, focus: "30%", credit: "Illustration made with Gemini from the 1967 public-domain photo by James Kavallines, not a photo" },
   // Lisa: "house of xtravaganza needs a background header picture and a polaroid". No faces: an empty Harlem ballroom and the judges' table.

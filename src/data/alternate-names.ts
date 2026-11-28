@@ -20,7 +20,7 @@ export const ALTERNATE_NAMES: Record<string, string[]> = {
   jefferson: ["The Jefferson", "Jefferson Theatre", "Arthur Weinstein's Jefferson"],
   continental: ["The Continental", "Arthur Weinstein's Continental"],
   "julie-jewels": ["Julie Jules"],
-  "michael-tron": ["Michael Tronn", "Mikel Tron"],
+  "michael-tronn": ["Michael Tron", "Mikel Tron"],
   "howie-pyro": ["Howard Kusten"],
 };
 
