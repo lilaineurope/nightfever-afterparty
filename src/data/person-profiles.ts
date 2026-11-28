@@ -365,17 +365,17 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
     also: { heading: "The Tunnel kids", names: ["Really Denise", "Jenny Go-Getter", "Michael Tron", "Magenta", "Julie Jewels", "Oliver Twisted", "Harley Quinn (Tunnel kid)", "Zaldy"] },
   },
 
-  // Facts: Wikipedia (Mario Testino). Alive. Living-people rule: nothing beyond his work (the 2018 allegations stay off the page).
+  // Facts: Wikipedia (Mario Testino); the Paris ball: Museum at FIT, Fashion Underground (Ballade de l'Amour, Oct 1992). Alive. Living-people rule: nothing beyond his work (the 2018 allegations stay off the page).
   "mario-testino": {
     first: "Mario",
     story:
-      "The Peruvian fashion photographer who went from Lima to London in 1976, waited tables while he assisted in other people's studios, and became the man behind the Vogue covers, the Gucci campaigns with Tom Ford and Princess Diana's last portraits. At Susanne Bartsch's Love Ball in Paris, at the Folies Bergère, he swapped the camera for a dress: he came in drag, strutting around with five supermodels.",
+      "The Peruvian fashion photographer who went from Lima to London in 1976, waited tables while he assisted in other people's studios, and became the man behind the Vogue covers, the Gucci campaigns with Tom Ford and Princess Diana's last portraits. At the Ballade de l'Amour, Susanne Bartsch's Paris Love Ball at the Folies Bergère in October 1992, he swapped the camera for a dress: he came in drag, strutting around with five supermodels.",
     timeline: [
       ["30 Oct 1954", "Born in Lima, Peru"],
       ["1976", "Leaves economics behind and moves to London to study photography; assists in John Vickers' and Paul Nugent's studios and works as a waiter"],
       ["1983", "His first pictures in Vogue"],
       ["Mid-1990s", "Gucci campaigns with Tom Ford and Carine Roitfeld"],
-      ["Early 1990s", "Susanne Bartsch's Love Ball at the Folies Bergère in Paris: he comes in drag with five supermodels"],
+      ["Oct 1992", "The Ballade de l'Amour, Susanne Bartsch's AIDS benefit at the Folies Bergère in Paris (RuPaul hosts, Boy George sings): he comes in drag with five supermodels"],
       ["1997", "Photographs Diana, Princess of Wales, for Vanity Fair"],
       ["2002", "Portraits at the National Portrait Gallery in London"],
       ["2012", "Opens MATE, his non-profit museum and association in Lima"],
