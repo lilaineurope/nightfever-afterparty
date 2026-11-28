@@ -5,8 +5,8 @@ import tablePic from "@/assets/afterparty-table.webp";
 import tablePhone from "@/assets/afterparty-table-phone.webp";
 import { episodes, SEASONS } from "@/data/episodes";
 import { EpisodeBlock } from "@/components/episode-block";
-import { episodeStats } from "@/data/episode-stats"; // component only - the head gets the ranking from the loader
-import "@/lib/full-links"; // the boxes' top names link to their cards (src/lib/link-index.tsx)
+import { getEpisodesPage } from "@/lib/episodes-page.functions";
+import { LinkDataProvider } from "@/lib/link-index";
 import { SiteFooter } from "@/components/site-footer";
 
 export const Route = createFileRoute("/episodes/")({
@@ -14,12 +14,9 @@ export const Route = createFileRoute("/episodes/")({
   // Named "Night Fever AFTERPARTY", never "Night Fever podcast" (Lisa, 27 Nov 2026: "it should be called night fever
   // afterparty so it doesn't compete with night fever podcast original"). Google gets this page as our collection of
   // AFTERPARTY pages ABOUT the podcast - not as the podcast itself, which stays World of Wonder's.
-  // The ranking needs every episode's reference rows (2.9 MB), so it runs in the loader and only this page pulls them in -
-  // in the head it pulled them into every page's first download (clean-up, 28 Nov 2026).
-  loader: async () => {
-    const { episodeStats } = await import("@/data/episode-stats");
-    return byMostMentioned(episodeStats).map((e) => e.id);
-  },
+  // The ranking and the box totals need every episode's reference rows (2.9 MB), so the server works them out and the page
+  // gets only the numbers and the top names' links (src/lib/episodes-page.server.ts, page weight 28 Nov 2026).
+  loader: () => getEpisodesPage(),
   head: ({ loaderData }) => ({
     ...pageHead({ path: "/episodes", title: "Night Fever AFTERPARTY – every episode, timestamped", description: "My fan AFTERPARTY for every Night Fever episode - every name, club, song and look the guests drop, counted and timestamped. Most mentioned AFTERPARTY first!", image: "/og/episodes.jpg" }),
     scripts: [
@@ -31,7 +28,7 @@ export const Route = createFileRoute("/episodes/")({
         about: { "@type": "PodcastSeries", name: "Night Fever", url: "https://www.wowpresentsplus.com/night-fever" },
         mainEntity: {
           "@type": "ItemList",
-          itemListElement: (loaderData ?? []).map((id) => episodes.find((e) => e.id === id)!).map((e, i) => ({
+          itemListElement: (loaderData?.ranked ?? []).map((id) => episodes.find((e) => e.id === id)!).map((e, i) => ({
             "@type": "ListItem",
             position: i + 1,
             name: `${e.guest} - Night Fever AFTERPARTY S${e.season}E${e.episode}${e.part ?? ""}`,
@@ -45,24 +42,12 @@ export const Route = createFileRoute("/episodes/")({
 });
 
 
-/** S06E01 James St. James, the host in the guest chair: always first on the AFTERPARTY page (Lisa, 28 Nov 2026). */
-const PINNED_ON_TOP = "s06e01";
-
-// Most mentioned first (Lisa, 28 Nov 2026): ranked by the mentions on each polaroid (every timestamped mention in
-// that AFTERPARTY, episodeStats), with the host's own episode, S06E01 James St. James, always pinned on top.
-const byMostMentioned = (stats: typeof episodeStats) =>
-  [...episodes].sort(
-    (a, b) =>
-      Number(b.id === PINNED_ON_TOP) - Number(a.id === PINNED_ON_TOP) ||
-      stats(b.id).mentions - stats(a.id).mentions ||
-      a.season - b.season ||
-      a.episode - b.episode,
-  );
-
 function EpisodesPage() {
   const [season, setSeason] = useState<number | null>(null);
-  const ranked = byMostMentioned(episodeStats);
+  const { ranked: order, stats, links } = Route.useLoaderData();
+  const ranked = order.map((id) => episodes.find((e) => e.id === id)!);
   return (
+    <LinkDataProvider value={links}>
     <main
       className="page-sky min-h-screen bg-background text-foreground"
       style={{ "--sky": `url(${tablePic})`, "--sky-phone": `url(${tablePhone})` } as CSSProperties}
@@ -97,12 +82,13 @@ function EpisodesPage() {
         </div>
         <div className="mx-auto flex max-w-5xl flex-col gap-6">
           {ranked.filter((ep) => season === null || ep.season === season).map((ep) => (
-            <EpisodeBlock key={ep.id} ep={ep} stats={episodeStats(ep.id)} showDates headingLevel={2} />
+            <EpisodeBlock key={ep.id} ep={ep} stats={stats[ep.id]!} showDates headingLevel={2} />
           ))}
         </div>
       </section>
 
       <SiteFooter />
     </main>
+    </LinkDataProvider>
   );
 }

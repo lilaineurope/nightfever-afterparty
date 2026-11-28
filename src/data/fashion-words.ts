@@ -4,14 +4,9 @@ import { entities } from "./entities";
 // rails, the garment words that put a piece on a rail, and the designers. Kept apart from closet.ts so the Library can read
 // them without building every Wardrobe piece.
 
-export type Slot = "head" | "top" | "bottom" | "feet" | "extra";
-export const SLOTS: { id: Slot; label: string }[] = [
-  { id: "head", label: "Hair, hats & face" },
-  { id: "top", label: "Tops, dresses & jackets" },
-  { id: "bottom", label: "Skirts, trousers & legs" },
-  { id: "feet", label: "Shoes & boots" },
-  { id: "extra", label: "The finishing touch" },
-];
+import { SLOTS, type Slot } from "./fashion-slots";
+
+export { SLOTS, type Slot };
 
 const KW: [Slot, RegExp, boolean?][] = [
   // Words where "top" is not a top: a top hat, a flat-top haircut, high-top sneakers.

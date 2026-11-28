@@ -5,7 +5,9 @@ import { createContext, useContext, useEffect, useMemo, useState } from "react";
 import { SiteFooter } from "@/components/site-footer";
 import { Timestamp } from "@/components/episode-player";
 import { episodes } from "@/data/episodes";
-import { MODES, PIECES, SLOTS, options, piecesFor, verdict, type Mode, type Piece, type Slot } from "@/data/closet";
+import { SLOTS, type Slot } from "@/data/fashion-slots";
+import { MODES, verdict, type Mode, type WardrobePiece as Piece } from "@/data/wardrobe-light";
+import { getWardrobePage, getWardrobePool } from "@/lib/wardrobe-page.functions";
 import vt323 from "@/assets/fonts/vt323.woff2?url";
 import leopard from "@/assets/leopard.svg?url";
 import makos from "@/assets/cards/guestbook.jpg";
@@ -15,6 +17,8 @@ import makos from "@/assets/cards/guestbook.jpg";
 // wardrobe computer: beige monitor, leopard panels, white screen, chunky bevelled buttons, pixel font).
 export const Route = createFileRoute("/wardrobe")({
   staticData: { sitemap: false }, // unlinked for now (Lisa, 22 Oct 2026) - see UNLINKED_PAGES in src/lib/pages.ts
+  // The pieces come from the server (src/lib/wardrobe-page.server.ts, page weight 28 Nov 2026).
+  loader: () => getWardrobePage(),
   component: ClosetPage,
   head: () =>
     pageHead({
@@ -107,8 +111,11 @@ const epLabel = (id: string) => {
   return e ? `S${String(e.season).padStart(2, "0")}E${String(e.episode).padStart(2, "0")}${e.part ?? ""}` : id.toUpperCase();
 };
 const rnd = (n: number) => Math.floor(Math.random() * n);
+// A choice's pieces, once fetched (as places in the page's piece list).
+const pools = new Map<string, number[]>();
 
 function ClosetPage() {
+  const { pieces: PIECES, options: OPTIONS } = Route.useLoaderData();
   const [style, setStyle] = useState<StyleId>("afterparty");
   useEffect(() => {
     try {
@@ -130,8 +137,25 @@ function ClosetPage() {
 
   const [mode, setMode] = useState<Mode>("all");
   const [pick, setPick] = useState("");
-  const opts = useMemo(() => options(mode), [mode]);
-  const pool = useMemo(() => piecesFor(mode, pick), [mode, pick]);
+  const opts = OPTIONS[mode];
+  const poolKey = mode === "all" || !pick ? "" : `${mode}|${pick}`;
+  const [poolIds, setPoolIds] = useState<number[] | null>(null);
+  useEffect(() => {
+    if (!poolKey) return setPoolIds(null);
+    const hit = pools.get(poolKey);
+    if (hit) return setPoolIds(hit);
+    let live = true;
+    getWardrobePool({ data: { mode, id: pick } })
+      .then((ids) => {
+        pools.set(poolKey, ids);
+        if (live) setPoolIds(ids);
+      })
+      .catch(() => {});
+    return () => {
+      live = false;
+    };
+  }, [poolKey]); // eslint-disable-line react-hooks/exhaustive-deps
+  const pool = useMemo(() => (poolIds ? poolIds.map((i) => PIECES[i]!) : PIECES), [poolIds, PIECES]);
   const rails = useMemo(() => {
     const out = {} as Record<Slot, { items: Piece[]; borrowed: boolean }>;
     for (const s of SLOTS) {
@@ -139,7 +163,7 @@ function ClosetPage() {
       out[s.id] = own.length ? { items: own, borrowed: false } : { items: PIECES.filter((p) => p.slot === s.id), borrowed: true };
     }
     return out;
-  }, [pool]);
+  }, [pool, PIECES]);
   const [idx, setIdx] = useState<Record<Slot, number>>({ head: 0, top: 0, bottom: 0, feet: 0, extra: 0 });
   const [locked, setLocked] = useState<Record<Slot, boolean>>({ head: false, top: false, bottom: false, feet: false, extra: false });
   const [view, setView] = useState<"dressed" | "browse">("dressed");
@@ -216,7 +240,7 @@ function ClosetPage() {
                   type="button"
                   onClick={() => {
                     setMode(m.id);
-                    setPick(m.id === "all" ? "" : (options(m.id)[0]?.id ?? ""));
+                    setPick(m.id === "all" ? "" : (OPTIONS[m.id][0]?.id ?? ""));
                     setFocus(null);
                   }}
                   className={`border px-3 py-1 text-xs font-semibold transition ${style === "clueless" ? "rounded-sm" : "rounded-full"} ${mode === m.id ? "border-pink bg-pink text-pink-foreground" : "border-border text-cream hover:border-gold"}`}

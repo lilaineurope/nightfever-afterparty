@@ -21,13 +21,11 @@ import { RoomsMapSection } from "@/components/map-sections";
 import { getEpisodeMap } from "@/lib/episode-map.functions";
 import type { RoomsMap } from "@/lib/map-view";
 import { LinkDataProvider } from "@/lib/link-index";
+import { isPlace } from "@/data/categories";
 import type { EpisodeView, Ref } from "@/lib/guest-about";
 
 export type { Ref };
 
-
-// Clubs and places get a map stop (the same test as src/data/entities.ts isPlace).
-const isPlace = (category: string) => category === "Club" || category === "Location";
 
 type Sort = "mentions" | "all" | "time";
 

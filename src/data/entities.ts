@@ -259,12 +259,8 @@ export function relatedTo(e: Entity): Entity[] {
   return [...out.values()];
 }
 
-export const CATEGORIES = [
-  "Person", "Music", "Organisation", "Mood", "Club", "Location", "Book", "Diary", "Event",
-  "Publication", "Podcast", "TV", "Film", "Fashion",
-] as const;
-
-export const isPlace = (category: string) => category === "Club" || category === "Location";
+export { CATEGORIES, isPlace } from "./categories";
+import { CATEGORIES } from "./categories";
 
 /** Total mentions of one entity across all episode reference lists. */
 export const totalMentions = (e: Entity): number =>

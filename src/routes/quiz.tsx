@@ -2,7 +2,8 @@ import { cardTo } from "@/lib/card-link";
 import { pageHead } from "@/lib/seo";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
-import { generateQuiz, type QuizQuestion } from "@/lib/quiz";
+import type { QuizQuestion } from "@/lib/quiz";
+import { getQuiz } from "@/lib/quiz.functions";
 import { SiteFooter } from "@/components/site-footer";
 
 export const Route = createFileRoute("/quiz")({
@@ -17,12 +18,15 @@ function QuizPage() {
   const [picked, setPicked] = useState<Record<string, string>>({});
   const [reveal, setReveal] = useState(false);
 
+  // The questions are made on the server (page weight, 28 Nov 2026): the quiz needs the whole A–Z.
   const newQuiz = (n = count) => {
-    setQuestions(generateQuiz(Math.floor(Math.random() * 1e9), n));
-    setPicked({});
-    setReveal(false);
+    void getQuiz({ data: { seed: Math.floor(Math.random() * 1e9), count: n } }).then((q) => {
+      setQuestions(q);
+      setPicked({});
+      setReveal(false);
+    });
   };
-  useEffect(() => newQuiz(10), []);
+  useEffect(() => newQuiz(10), []); // eslint-disable-line react-hooks/exhaustive-deps
 
   const score = questions.filter((q) => picked[q.id] === q.answer).length;
 

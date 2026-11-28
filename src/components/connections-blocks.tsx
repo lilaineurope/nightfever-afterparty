@@ -1,6 +1,6 @@
 import { cardTo } from "@/lib/card-link";
 import { Link } from "@tanstack/react-router";
-import { bestInFashion, popularPlaces, type EpisodeEntity } from "@/data/episode-connections";
+import type { NetName } from "@/lib/network-page";
 
 /** Just the two numbers: connections (episodes the name links to) and mentions. */
 const plural = (n: number, word: string) => `${n} ${word}${n === 1 ? "" : "s"}`;
@@ -8,7 +8,7 @@ function Stats({ item }: { item: { episodeIds: string[]; mentions: number } }) {
   return <>{plural(item.episodeIds.length, "connection")} · {plural(item.mentions, "mention")}</>;
 }
 
-function Card({ item, note }: { item: EpisodeEntity; note?: string | undefined }) {
+function Card({ item, note }: { item: NetName; note?: string | undefined }) {
   return (
     <li>
       <Link
@@ -55,13 +55,13 @@ function Block({
   );
 }
 
-export function PopularPlaces() {
+export function PopularPlaces({ places }: { places: NetName[] }) {
   return (
     <TopTen
       title="Most popular"
       highlight="clubs"
       blurb="The top 10 clubs the gang keeps going back to - counted by how often they get named. Which one would you sneak into?"
-      items={popularPlaces.map((p) => ({ slug: p.slug, name: p.name, episodeIds: p.episodeIds, mentions: p.mentions }))}
+      items={places}
     />
   );
 }
@@ -108,15 +108,15 @@ export function TopTen({
   );
 }
 
-export function BestInFashion() {
+export function BestInFashion({ fashion }: { fashion: (NetName & { note?: string | undefined })[] }) {
   return (
     <Block
       title="Best in"
       highlight="fashion"
       blurb="What the episodes themselves say about the looks - the exact words used when the name came up. Love it!"
     >
-      {bestInFashion.map((f) => (
-        <Card key={f.slug} item={f} note={f.fashionNotes[0]} />
+      {fashion.map((f) => (
+        <Card key={f.slug} item={f} note={f.note} />
       ))}
     </Block>
   );

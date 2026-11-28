@@ -1,12 +1,11 @@
 import { cardTo } from "@/lib/card-link";
 import { Link } from "@tanstack/react-router";
 import { Fragment, useState } from "react";
-import { EntityBox } from "@/components/entity-box";
+import { RemoteEntityBox } from "@/components/remote-entity-box";
 import { plainClick } from "@/components/moments-box";
-import { entityBySlug, entityFor } from "@/data/entities";
 import { CLUB_NIGHTS, playlistUrl } from "@/data/club-nights";
-import { clubsMentioned } from "@/data/collections";
-import { HOME_HINTS, LOCATIONS } from "@/data/locations";
+import { HOME_HINTS } from "@/data/locations";
+import type { Club, ClubBlock } from "@/lib/clubs-page.server";
 import { CLUB_TICKETS } from "@/data/club-tickets";
 import type { CSSProperties } from "react";
 
@@ -16,54 +15,14 @@ import type { CSSProperties } from "react";
 // (cmd/ctrl-click opens the A–Z card). Areas come from src/data/locations.ts - a club without coordinates lands in "Bring us home"
 // (Lisa, 22 Nov 2026): tagged with yellow tape, with what we know and a way to tell us where it was - never a guessed pin.
 
-type Club = (typeof clubsMentioned)[number];
+// The clubs and their blocks come from the server (src/lib/clubs-page.server.ts, page weight 28 Nov 2026).
+const HOME = "Bring us home";
 const NIGHTS = new Set(CLUB_NIGHTS.map((c) => c.slug));
 const size = (m: number) => (m >= 60 ? 4 : m >= 20 ? 3 : m >= 6 ? 2 : 1);
 
-// Small neighbourhoods folded into their neighbours so each block has a few clubs.
-const NYC: Record<string, string> = {
-  "East Village": "East Village", "Alphabet City": "East Village",
-  Flatiron: "Flatiron", "Union Square": "Union Square",
-  Meatpacking: "Meatpacking", "Meatpacking District": "Meatpacking",
-  Chelsea: "Chelsea", "Hudson Yards": "Hell's Kitchen", "Hell's Kitchen": "Hell's Kitchen",
-  "Times Square": "Times Square", Midtown: "Midtown", "Midtown East": "Midtown", "Sutton Place": "Midtown",
-  Tribeca: "Tribeca & Hudson Square", "Hudson Square": "Tribeca & Hudson Square",
-  SoHo: "SoHo", Bowery: "Bowery & NoHo", NoHo: "Bowery & NoHo",
-  "West Village": "The Village", "Greenwich Village": "The Village",
-  "Upper East Side": "Uptown", "Upper West Side": "Uptown", "Bay Ridge": "Brooklyn", Brooklyn: "Brooklyn",
-};
-const LA = new Set(["Sunset Strip", "Beverly Hills", "West Hollywood", "Hollywood", "Los Angeles"]);
-// By card, not by spelling, so "Roxy" finds the pin called "The Roxy" - the same match the map uses.
-const areaOf = new Map(LOCATIONS.map((l) => [entityFor(l.name)?.slug, l.area]));
-const HOME = "Bring us home";
-
-type Block = { city: string; area: string; clubs: Club[]; weight: number };
-export const clubBlocks: Block[] = (() => {
-  const m = new Map<string, Block>();
-  for (const c of clubsMentioned) {
-    const raw = areaOf.get(c.slug);
-    const [city, area] = !raw
-      ? [HOME, "Where was it?"]
-      : NYC[raw]
-        ? ["New York", NYC[raw]!]
-        : LA.has(raw)
-          ? ["Los Angeles", "Los Angeles"]
-          : raw === "London" || raw === "Paris"
-            ? [raw, raw]
-            : ["Elsewhere", "Elsewhere"];
-    const k = `${city}|${area}`;
-    if (!m.has(k)) m.set(k, { city, area, clubs: [], weight: 0 });
-    const b = m.get(k)!;
-    b.clubs.push(c);
-    b.weight += c.mentions;
-  }
-  const order = ["New York", "London", "Paris", "Los Angeles", "Elsewhere", HOME];
-  return [...m.values()].sort((a, b) => order.indexOf(a.city) - order.indexOf(b.city) || b.weight - a.weight);
-})();
-
 /** The flyer wall behind the Inside the Clubs title: every club's name pasted up, biggest first, mixed by a fixed shuffle. */
-export function ClubWall() {
-  const names = [...clubsMentioned]
+export function ClubWall({ clubs }: { clubs: Club[] }) {
+  const names = [...clubs]
     .map((c, i) => ({ c, k: (i * 7919) % 157 }))
     .sort((a, b) => a.k - b.k)
     .map((x) => x.c);
@@ -81,7 +40,7 @@ export function ClubWall() {
   );
 }
 
-export function ClubsShelf() {
+export function ClubsShelf({ clubs, blocks }: { clubs: Club[]; blocks: ClubBlock[] }) {
   const [open, setOpen] = useState<string | null>(null);
   let lastCity = "";
   return (
@@ -122,14 +81,14 @@ export function ClubsShelf() {
         ))}
       </ul>
 
-      <h2 className="cc-h2">Every club, street by street <small>{clubsMentioned.length} clubs</small></h2>
+      <h2 className="cc-h2">Every club, street by street <small>{clubs.length} clubs</small></h2>
       <p className="cc-sub">
         Every club ever mentioned in the Afterparties, where it stood. The bigger the sticker, the more it&rsquo;s dropped. Tap a club to
         step inside: every moment it comes up on the show, timestamped, with its own card. ♫ means you can hear a whole night there on the
         Jukebox.{" "}
         <Link to="/jukebox" search={{ show: "clubs" }} className="text-gold">Watch the clubs on video &rarr;</Link>
       </p>
-      {clubBlocks.map((b) => {
+      {blocks.map((b) => {
         const head = b.city !== lastCity && b.city !== b.area ? b.city : null;
         lastCity = b.city;
         const sel = b.clubs.find((c) => c.slug === open);
@@ -157,7 +116,7 @@ export function ClubsShelf() {
                     title={`${c.episodes} ${c.episodes === 1 ? "episode" : "episodes"} · ${c.mentions} ${c.mentions === 1 ? "mention" : "mentions"}`}
                     aria-expanded={open === c.slug}
                     onClick={(ev) => {
-                      if (!plainClick(ev) || !entityBySlug[c.slug]) return;
+                      if (!plainClick(ev)) return;
                       ev.preventDefault();
                       setOpen((o) => (o === c.slug ? null : c.slug));
                     }}
@@ -168,9 +127,9 @@ export function ClubsShelf() {
                     <small>{c.mentions}</small>
                   </Link>
                 ))}
-                {sel && entityBySlug[sel.slug] && (
+                {sel && (
                   <div className="az-detail">
-                    <EntityBox entity={entityBySlug[sel.slug]!} onClose={() => setOpen(null)} />
+                    <RemoteEntityBox slug={sel.slug} onClose={() => setOpen(null)} />
                     {home && (
                       <>
                         {HOME_HINTS[sel.name] && <p className="cc-home-hint">What we know: {HOME_HINTS[sel.name]}</p>}

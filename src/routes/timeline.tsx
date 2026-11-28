@@ -5,32 +5,36 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useMemo, useEffect, useState, type CSSProperties } from "react";
 import { EntityLink } from "../components/entity-link";
 import { guestBySlug, WOW_URL } from "../data/guests";
-import { decades, sceneEvents } from "../data/scene";
+import { decades } from "@/data/categories";
+import { getTimelinePage } from "@/lib/timeline-page.functions";
+import { LinkDataProvider } from "@/lib/link-index";
 import { EntityText } from "../components/entity-text";
 import { SiteFooter } from "@/components/site-footer";
-import { EntityBox } from "@/components/entity-box";
+import { RemoteEntityBox } from "@/components/remote-entity-box";
 import { plainClick } from "@/components/moments-box";
-import { entityBySlug, entityFor } from "@/data/entities";
 import skyline from "@/assets/timeline-skyline.webp";
 import skylinePhone from "@/assets/timeline-skyline-phone.webp";
-import "@/lib/full-links"; // EntityLink / EntityText link every name here (src/lib/link-index.tsx)
 
 // "<N> years of one long night" counts itself (Lisa, 28 Oct 2026): from the earliest moment on the Timeline to today, in tens.
 const WORDS: Record<number, string> = { 40: "Forty", 50: "Fifty", 60: "Sixty", 70: "Seventy", 80: "Eighty", 90: "Ninety", 100: "A hundred" };
 // Worked out at render time, never at module load: the live server (Cloudflare) reads its clock as 1970 outside a request, which gave "0 years".
-const FIRST_YEAR = Math.min(...sceneEvents.map((e) => e.year));
-const spanWord = () => {
-  const tens = Math.floor((new Date().getFullYear() - FIRST_YEAR) / 10) * 10;
+const spanWord = (firstYear: number) => {
+  const tens = Math.floor((new Date().getFullYear() - firstYear) / 10) * 10;
   return WORDS[tens] ?? "Sixty";
 };
 
 export const Route = createFileRoute("/timeline")({
   staticData: { sitemap: true },
+  // The moments and their chips come from the server (src/lib/timeline-page.server.ts, page weight 28 Nov 2026).
+  loader: () => getTimelinePage(),
   component: TimelinePage,
   head: () => pageHead({ path: "/timeline", title: "New York nightlife timeline, decade by decade | Night Fever AFTERPARTY", description: "The nightlife scene behind Night Fever, year by year - CBGB, Studio 54, Danceteria, Limelight, Wigstock, Drag Race. Grab a drink!", image: "/og/timeline.jpg" }),
 });
 
 function TimelinePage() {
+  const { events: sorted, figures, people, links } = Route.useLoaderData();
+  const sceneEvents = sorted;
+  const hasCard = useMemo(() => new Set(people), [people]);
   const [decade, setDecade] = useState<string>("all");
   // Year chips elsewhere (episode pages) link to /timeline#ev-<event id>: show every decade, jump there, mark it (Lisa, 23 Oct 2026)
   const [target, setTarget] = useState<string | null>(null);
@@ -50,16 +54,13 @@ function TimelinePage() {
     return () => window.removeEventListener("hashchange", jump);
   }, []);
 
-  const sorted = useMemo(
-    () => [...sceneEvents].sort((a, b) => a.year - b.year),
-    [],
-  );
   const shown = useMemo(
     () => (decade === "all" ? sorted : sorted.filter((e) => e.decade === decade)),
     [sorted, decade],
   );
 
   return (
+    <LinkDataProvider value={links}>
     <main
       className="timeline-sky min-h-screen bg-background text-foreground"
       style={{ "--sky": `url(${skyline})`, "--sky-phone": `url(${skylinePhone})` } as CSSProperties}
@@ -70,7 +71,7 @@ function TimelinePage() {
       <section className="timeline-head relative px-4">
         <div className="timeline-head-in">
           <h1 className="timeline-title">
-            <span className="timeline-strip timeline-strip-ink">{spanWord()} years of</span>
+            <span className="timeline-strip timeline-strip-ink">{spanWord(sorted[0]?.year ?? 1970)} years of</span>
             <br />
             <span className="timeline-strip timeline-strip-pink">one long night</span>
           </h1>
@@ -131,7 +132,7 @@ function TimelinePage() {
                     {...cardTo(slug)}
                     aria-expanded={open === `${e.id}|${slug}`}
                     onClick={(ev) => {
-                      if (!plainClick(ev) || !entityBySlug[slug]) return;
+                      if (!plainClick(ev) || !hasCard.has(slug)) return;
                       ev.preventDefault();
                       setOpen((o) => (o === `${e.id}|${slug}` ? null : `${e.id}|${slug}`));
                     }}
@@ -153,14 +154,14 @@ function TimelinePage() {
                         {f}
                       </a>
                     );
-                  const ent = entityFor(f);
+                  const slug = figures[f];
                   const cls = "tl-chip rounded-full border border-border bg-secondary px-3 py-1 text-xs text-secondary-foreground transition hover:border-pink hover:bg-pink hover:text-pink-foreground";
-                  if (!ent) return <EntityLink key={f} name={f} className={cls} />;
-                  const key = `${e.id}|${ent.slug}`;
+                  if (!slug) return <span key={f} className={cls}>{f}</span>;
+                  const key = `${e.id}|${slug}`;
                   return (
                     <Link
                       key={f}
-                      {...cardTo(ent.slug)}
+                      {...cardTo(slug)}
                       aria-expanded={open === key}
                       onClick={(ev) => {
                         if (!plainClick(ev)) return;
@@ -174,9 +175,9 @@ function TimelinePage() {
                   );
                 })}
               </div>
-              {open?.startsWith(`${e.id}|`) && entityBySlug[open.slice(e.id.length + 1)] && (
+              {open?.startsWith(`${e.id}|`) && (
                 <div className="mt-4">
-                  <EntityBox entity={entityBySlug[open.slice(e.id.length + 1)]!} onClose={() => setOpen(null)} />
+                  <RemoteEntityBox slug={open.slice(e.id.length + 1)} onClose={() => setOpen(null)} />
                 </div>
               )}
             </li>
@@ -186,6 +187,7 @@ function TimelinePage() {
 
       <SiteFooter />
     </main>
+    </LinkDataProvider>
   );
 }
 
