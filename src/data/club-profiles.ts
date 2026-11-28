@@ -171,7 +171,7 @@ const TUNNEL_CREDIT =
 const PYRAMID_CREDIT = "Photo: Americasroof, 101 Avenue A in 2009, via Wikimedia Commons, CC BY 3.0. Polaroid: Girlstown every Tuesday card, Pyramid - Gallery 98";
 const PALLADIUM_CREDIT =
   "Photo: Bernard Gotfryd, Keith Haring painting the Palladium backdrop, May 1985, Library of Congress via Wikimedia Commons, public domain. Polaroid: Liberace party card, Palladium, 1986 - Gallery 98";
-const BOY_BAR_CREDIT = "Header: a Boy Bar night drawn for the AFTERPARTY. Polaroid: Georges Piette photograph opening party card, Boybar, 15 St. Marks, 1984 - Gallery 98";
+const BOY_BAR_CREDIT = "Header: a Boy Bar night drawn for the AFTERPARTY. Polaroid: the upstairs stage, drawn for the AFTERPARTY";
 const CLUB_57_CREDIT = "Photo: Americasroof, 57 St. Mark's Place in 2009, via Wikimedia Commons, CC BY 3.0. Polaroid: Swingin' Singles Party card with John Sex and Wendy Wild, Club 57, 1982 - Gallery 98";
 const NELLS_CREDIT = "Header: a Nell's night drawn for the AFTERPARTY. Polaroid: the black key Nell's mailed to its regulars, drawn for the AFTERPARTY";
 const PARADISE_GARAGE_CREDIT = "Header: a Paradise Garage night drawn for the AFTERPARTY. Polaroid: Vito and Roman's car stub invitation, Paradise Garage, 1984 - Gallery 98";
