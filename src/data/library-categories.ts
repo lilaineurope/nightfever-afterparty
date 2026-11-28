@@ -8,6 +8,7 @@ import { BOOK_SHELVES, bookClub, type CollectionItem, type Shelf } from "./colle
 import { ART_SHELVES, coverArt } from "./cover-art";
 import { LIBRARY_FASHION_SHELVES, libraryFashion } from "./library-fashion";
 import { SCREEN_SHELVES, movingImages } from "./moving-images";
+import { DEFAULT_CATEGORY } from "./library-category-default";
 
 export type LibraryCategory = {
   key: string;
@@ -53,12 +54,10 @@ export const LIBRARY_CATEGORIES: LibraryCategory[] = [
   },
 ];
 
-export const DEFAULT_CATEGORY = LIBRARY_CATEGORIES[0]!.key;
+export { DEFAULT_CATEGORY };
+if (LIBRARY_CATEGORIES[0]!.key !== DEFAULT_CATEGORY) throw new Error("DEFAULT_CATEGORY must be the first Library category");
 export const categoryOf = (key: string | undefined): LibraryCategory =>
   LIBRARY_CATEGORIES.find((c) => c.key === key) ?? LIBRARY_CATEGORIES[0]!;
-/** Every item in every category (the Library's head and share card count them all). */
-export const libraryCount = (): number =>
-  LIBRARY_CATEGORIES.reduce((n, c) => n + c.items.length, 0);
 
 // AFTERPARTY filter (Lisa, 28 Nov 2026: "on library, do a setup where we can sort on afterparty only and select per
 // episode"). Every item carries the moments it comes up in, each with its episode, so these read straight off them.

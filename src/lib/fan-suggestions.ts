@@ -105,4 +105,3 @@ export const FAN_BOX: Record<FanBox, FanBoxConfig> = {
   },
 };
 
-export const isFanBox = (v: unknown): v is FanBox => typeof v === "string" && (FAN_BOXES as readonly string[]).includes(v);

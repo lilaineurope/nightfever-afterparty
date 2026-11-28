@@ -200,7 +200,8 @@ export function episodeHead(id: string, references: number) {
         description,
         image: abs(`/og/${id}.jpg`),
         // When the AFTERPARTY went up, so Google doesn't date the page by the podcast's air date (SEO check, 4 Nov 2026).
-        ...(publishedDay(ep.afterpartyPublished) ? { datePublished: publishedDay(ep.afterpartyPublished) } : {}),
+        // The real day (afterpartyLive), never the ordering date, which runs ahead of the calendar (clean-up, 28 Nov 2026).
+        ...(publishedDay(ep.afterpartyLive) ? { datePublished: publishedDay(ep.afterpartyLive) } : {}),
         isPartOf: { "@type": "WebSite", name: SITE_NAME, url: SITE },
         about: episode,
         mainEntity: episode,
@@ -214,10 +215,17 @@ export function episodeHead(id: string, references: number) {
 const NOTE = /\b(wikipedia|links? (is )?to|link goes to|not (found|confirmed) online|no page|page of (its|his|her|their) own|has no page)\b/i;
 
 /** Drop research notes and "Likewise"-style openers from a story line; "" when nothing readable is left. */
+// A full stop after "St." (St. Marks Place), "Dr.", "Mr.", "No." or an initial ("J. Edgar") doesn't end a sentence - the
+// split used to cut Boy Bar's line to "A gay bar on St." (clean-up, 28 Nov 2026).
+const SHORT = String.raw`\b(?:St|Mt|Dr|Mr|Mrs|Ms|Jr|Sr|Ave|No|vs|Vol|Inc|Co|Bros|Ft|[A-Z])`;
+/** The gap after a sentence (or a ";" clause), not after an abbreviation. */
+const SENTENCE_GAP = new RegExp(String.raw`(?<=[.;!?])(?<!${SHORT}\.)\s+`);
+const firstSentence = (text: string): string => text.split(new RegExp(String.raw`(?<=[.!?])(?<!${SHORT}\.)\s+`))[0]!;
+
 export function cleanStory(story: string): string {
   const parts = story
     .replace(/^(likewise|ditto|same here|same)\b[\s.,:;–-]*/i, "")
-    .split(/(?<=[.;!?])\s+/)
+    .split(SENTENCE_GAP)
     .filter((part) => part.trim() && !NOTE.test(part));
   const text = parts.join(" ").trim().replace(/[;,:\s–-]+$/, "");
   if (!text) return "";
@@ -229,17 +237,25 @@ export function cleanStory(story: string): string {
 export function clip(text: string, max: number): string {
   if (text.length <= max) return text;
   const cut = text.slice(0, max);
-  const end = Math.max(cut.lastIndexOf(". "), cut.lastIndexOf("! "), cut.lastIndexOf("? "));
+  const ends = [...cut.matchAll(new RegExp(String.raw`(?<!${SHORT})[.!?] `, "g"))].map((m) => m.index!);
+  const end = ends.length ? ends[ends.length - 1]! : -1;
   if (end >= max * 0.5) return cut.slice(0, end + 1);
   const clause = cut.lastIndexOf("; ");
   if (clause >= max * 0.5) return `${cut.slice(0, clause)}.`;
   return cut.slice(0, max - 1).replace(/[\s,;:–-]+\S*$/, "") + "…";
 }
 
+/** "S5E1, S2E2" -> "S2E2, S5E1": episode codes in the order of the show (clean-up, 28 Nov 2026). */
+const showKey = (code: string) => {
+  const m = /S(\d+)E(\d+)/i.exec(code);
+  return m ? Number(m[1]) * 1000 + Number(m[2]) : 0;
+};
+const inShowOrder = (codes: string[]) => [...codes].sort((a, b) => showKey(a) - showKey(b) || a.localeCompare(b));
+
 /** Search description for an A–Z card: a clean story line plus where it comes up, about 155 characters at most. */
 export function cardDescription(name: string, story: string, episodeCodes: string[]): string {
   const n = episodeCodes.length;
-  const where = n === 0 ? "" : n <= 3 ? ` Mentioned in Night Fever ${episodeCodes.join(", ")}.` : ` Mentioned in ${n} Night Fever episodes.`;
+  const where = n === 0 ? "" : n <= 3 ? ` Mentioned in Night Fever ${inShowOrder(episodeCodes).join(", ")}.` : ` Mentioned in ${n} Night Fever episodes.`;
   const clean = cleanStory(story);
   const lead = clean ? `${name}: ${clean}` : `${name} in the Night Fever podcast - every story, night and connection.`;
   const withWhere = clip(lead, 158 - where.length) + where;
@@ -256,10 +272,10 @@ export function cardDescription(name: string, story: string, episodeCodes: strin
 export function pageDescription(name: string, story: string, episodeCodes: string[]): string {
   const clean = cleanStory(story);
   if (!clean) return cardDescription(name, story, episodeCodes);
-  const first = clean.split(/(?<=[.!?])\s+/)[0]!;
+  const first = firstSentence(clean);
   const lead = `${name}: ${first}`;
   if (lead.length > 230) return cardDescription(name, story, episodeCodes);
   const n = episodeCodes.length;
-  const where = n === 0 ? "" : n <= 3 ? ` Mentioned in Night Fever ${episodeCodes.join(", ")}.` : ` Mentioned in ${n} Night Fever episodes.`;
+  const where = n === 0 ? "" : n <= 3 ? ` Mentioned in Night Fever ${inShowOrder(episodeCodes).join(", ")}.` : ` Mentioned in ${n} Night Fever episodes.`;
   return lead.length + where.length <= 158 ? lead + where : lead;
 }

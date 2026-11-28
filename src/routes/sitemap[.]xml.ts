@@ -29,7 +29,7 @@ export const Route = createFileRoute("/sitemap.xml")({
         // lastmod (SEO check, 4 Nov 2026): an episode page changes when its AFTERPARTY goes up; Home and the
         // Afterparty list change with the newest one. Other pages have no reliable date, so they go without.
         const dated = episodes.flatMap((e) => {
-          const day = publishedDay(e.afterpartyPublished);
+          const day = publishedDay(e.afterpartyLive); // the real day, not the ordering date (clean-up, 28 Nov 2026)
           return day ? [[episodePath(e.id), day] as [string, string]] : [];
         });
         const lastmod = new Map<string, string>(dated);

@@ -6,8 +6,8 @@ import { SiteFooter } from "@/components/site-footer";
 import stacks from "@/assets/library-stacks.webp";
 import stacksPhone from "@/assets/library-stacks-phone.webp";
 import { type CollectionItem } from "@/data/collections";
+import { DEFAULT_CATEGORY } from "@/data/library-category-default";
 import {
-  DEFAULT_CATEGORY,
   LIBRARY_CATEGORIES,
   categoryOf,
   droppedInAfterparty,
