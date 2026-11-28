@@ -45,7 +45,7 @@ const byMentions = (a: CollectionItem, b: CollectionItem) => b.mentions - a.ment
 
 export const movingImages: CollectionItem[] = entities
   .filter((e) => (has(e, "Film") || has(e, "TV")) && !NOT_SCREEN.has(e.name))
-  .map((e) => toItem(e, shelfOf(e), ["Film", "TV"]))
+  .map((e) => ({ ...toItem(e, shelfOf(e), ["Film", "TV"]), screen: true as const }))
   .sort(byMentions);
 
 /** Every film and show by its A–Z slug (its page: /library/moving-images/<slug>). */

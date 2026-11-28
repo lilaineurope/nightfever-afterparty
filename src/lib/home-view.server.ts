@@ -1,7 +1,7 @@
 // Server side of the home page (page weight, 17 Nov 2026): works out the few things the home page shows from the whole
 // A–Z - the Daily pick AFTERPARTIES and their totals, the Hall of Fame, the interview tips' boxes and the "More to explore" counts -
 // with every name -> card answer their links need. Only the server and home-view.functions.ts load this file.
-import { entityFor, totalMentions, entities, type Entity } from "@/data/entities";
+import { entityFor, entities } from "@/data/entities";
 import { episodes } from "@/data/episodes";
 import { seededRandom } from "@/lib/random";
 import { episodeStats } from "@/data/episode-stats";
@@ -10,19 +10,11 @@ import { INTERVIEW_PEOPLE } from "@/data/interview-next";
 import { interviewedOn, type Interviewed } from "@/lib/interviewed.server";
 import { bookClub, clubsMentioned, jukebox } from "@/data/collections";
 import { sceneEvents } from "@/data/scene";
-import { momentsOf } from "@/components/moments-box";
 import { linkRecorder } from "@/lib/link-recorder.server";
 import type { BoxData, HomeView } from "@/lib/home-view";
 
-/** EntityBox's contents (src/components/entity-box.tsx). */
-export const boxOf = (e: Entity): BoxData => ({
-  name: e.name,
-  slug: e.slug,
-  mentions: totalMentions(e),
-  moments: momentsOf(e),
-  link: e.link,
-  note: e.guest ? "Night Fever guest" : e.category,
-});
+export { boxOf } from "@/lib/entity-box.server";
+import { boxOf } from "@/lib/entity-box.server";
 
 /** Daily pick (Lisa, 28 Nov 2026: "turn it into 'daily pick' and then shuffle 3 episodes daily"): three AFTERPARTIES,
  *  the same for everyone all day (Stockholm date), new ones at midnight. The days walk through a shuffled order of every

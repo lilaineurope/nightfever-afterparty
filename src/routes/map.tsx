@@ -2,10 +2,10 @@ import { cardTo } from "@/lib/card-link";
 import { pageHead } from "@/lib/seo";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { HOME_HINTS, LOCATIONS } from "@/data/locations";
-import { EVENT_PLACES, NO_SINGLE_PLACE } from "@/data/event-places";
-import { entities, entityFor, isPlace, totalMentions, type Entity } from "@/data/entities";
-import { episodeShort } from "@/data/entities";
+import { HOME_HINTS } from "@/data/locations";
+import { episodeShort } from "@/data/episodes";
+import { getMapPage, getSpotLines } from "@/lib/map-page.functions";
+import type { MapLine, MapPlace, MapSpot } from "@/lib/map-page.server";
 import { episodeById, episodePath, episodes, stageName } from "@/data/episodes";
 import { Timestamp } from "@/components/episode-player";
 import { SiteFooter } from "@/components/site-footer";
@@ -30,6 +30,7 @@ export const Route = createFileRoute("/map")({
     // afterparty").
     ...(typeof s["ep"] === "string" && BUILT.has(s["ep"]) ? { ep: s["ep"] } : {}),
   }),
+  loader: () => getMapPage(),
   component: MapPage,
   head: () =>
     pageHead({
@@ -41,139 +42,9 @@ export const Route = createFileRoute("/map")({
     }),
 });
 
-// Relaunch (Lisa, 22 Nov 2026, Option A "place cards + map"): one pin per card, the map drawn in the paper look of the
-// place pages - clubs black, places open - with Clubs / Places / World layers and a decade filter from the Timeline.
-type Spot = {
-  key: string;
-  lat: number;
-  lng: number;
-  area: string;
-  places: Entity[];
-  club: boolean;
-  /** An event pin (Lisa, 22 Nov 2026): the parties, shows and balls held at one club or place, drawn yellow. */
-  event?: boolean;
-  /** For an event pin: the club or place it happened at. */
-  venue?: Entity | undefined;
-  /** An event venue with no card of its own (Cannes, Burning Man) - just its name. */
-  venueName?: string;
-  world: boolean;
-  episodes: number;
-  mentions: number;
-  decades: string[];
-  tip?: string;
-};
-
-const inNewYork = (lat: number, lng: number) =>
-  lat > 40.49 && lat < 40.92 && lng > -74.27 && lng < -73.68;
-const decadeOf = (when: string) => {
-  const y = when.match(/\b(19|20)\d\d\b/)?.[0];
-  if (!y) return null;
-  const d = Number(y.slice(0, 3)) * 10;
-  return d >= 2000 ? "2000s" : `${d}s`;
-};
+// The pins, their boxes and the Bring us home list are worked out on the server (src/lib/map-page.server.ts, page weight
+// 28 Nov 2026): only what the page shows reaches the browser, not the whole A–Z.
 const DECADES = ["1960s", "1970s", "1980s", "1990s", "2000s"];
-
-function buildSpots(): Spot[] {
-  const byCoord = new Map<string, Spot>();
-  for (const l of LOCATIONS) {
-    const e = entityFor(l.name);
-    if (!e) continue;
-    const key = `${l.lat.toFixed(4)},${l.lng.toFixed(4)}`;
-    let s = byCoord.get(key);
-    if (!s) {
-      s = {
-        key,
-        lat: l.lat,
-        lng: l.lng,
-        area: l.area,
-        places: [],
-        club: false,
-        world: !inNewYork(l.lat, l.lng),
-        episodes: 0,
-        mentions: 0,
-        decades: [],
-      };
-      byCoord.set(key, s);
-    }
-    if (!s.places.some((p) => p.slug === e.slug)) s.places.push(e);
-    if (l.tip) s.tip = l.tip;
-  }
-  for (const s of byCoord.values()) {
-    // The club (or the most talked-about place) names the pin; its nights and neighbours at the same door follow.
-    s.places.sort(
-      (a, b) =>
-        Number(b.category === "Club") - Number(a.category === "Club") ||
-        totalMentions(b) - totalMentions(a),
-    );
-    s.club = s.places.some((p) => p.category === "Club");
-    s.episodes = new Set(
-      s.places.flatMap((p) => p.refs.map((r) => r.episode).filter(Boolean)),
-    ).size;
-    s.mentions = s.places.reduce((n, p) => n + totalMentions(p), 0);
-    s.decades = [
-      ...new Set(
-        s.places.flatMap((p) =>
-          (p.events ?? []).map((ev) => decadeOf(ev.when)).filter((d): d is string => !!d),
-        ),
-      ),
-    ];
-  }
-  return [...byCoord.values()].sort((a, b) => b.mentions - a.mentions);
-}
-
-const coordKey = (lat: number, lng: number) => `${lat.toFixed(4)},${lng.toFixed(4)}`;
-
-/** Event pins: every event in src/data/event-places.ts on its venue's pin, one yellow pin per venue. */
-function buildEventSpots(): Spot[] {
-  const pinOf = new Map(LOCATIONS.map((l) => [entityFor(l.name)?.slug, l]));
-  const byVenue = new Map<string, Spot>();
-  for (const p of EVENT_PLACES) {
-    const e = entityFor(p.event);
-    const venue = p.lat === undefined ? entityFor(p.at) : undefined;
-    const l =
-      p.lat !== undefined && p.lng !== undefined
-        ? { lat: p.lat, lng: p.lng, area: p.area ?? p.at }
-        : venue && pinOf.get(venue.slug);
-    if (!e || !l) continue;
-    const key = `ev:${coordKey(l.lat, l.lng)}`;
-    let s = byVenue.get(key);
-    if (!s) {
-      s = {
-        key,
-        lat: l.lat,
-        lng: l.lng,
-        area: l.area,
-        places: [],
-        club: false,
-        event: true,
-        venue,
-        venueName: p.at,
-        world: !inNewYork(l.lat, l.lng),
-        episodes: 0,
-        mentions: 0,
-        decades: [],
-      };
-      byVenue.set(key, s);
-    }
-    if (!s.places.some((x) => x.slug === e.slug)) s.places.push(e);
-    if (p.tip && s.places.length === 1) s.tip = p.tip;
-  }
-  for (const s of byVenue.values()) {
-    s.places.sort((a, b) => totalMentions(b) - totalMentions(a));
-    s.episodes = new Set(
-      s.places.flatMap((p) => p.refs.map((r) => r.episode).filter(Boolean)),
-    ).size;
-    s.mentions = s.places.reduce((n, p) => n + totalMentions(p), 0);
-    s.decades = [
-      ...new Set(
-        s.places.flatMap((p) =>
-          (p.events ?? []).map((ev) => decadeOf(ev.when)).filter((d): d is string => !!d),
-        ),
-      ),
-    ];
-  }
-  return [...byVenue.values()].sort((a, b) => b.mentions - a.mentions);
-}
 
 declare global {
   interface Window {
@@ -191,31 +62,7 @@ const CREDIT =
 
 const BRING_HOME = "Bring us home";
 
-/** Places named in the episodes that have no pin yet - Lisa's "Bring us home" list. */
-// Lisa, 23 Nov 2026: "Apply this to all categories - if you can't pin them to the map and/or location missing, move to
-// bring us home." Clubs, events and places alike: no pin means it's on this list.
-const HOME_ORDER = ["Club", "Event", "Location"];
 const HOME_HEADS: Record<string, string> = { Club: "Clubs", Event: "Events", Location: "Places" };
-function homelessPlaces(): Entity[] {
-  const pinned = new Set(LOCATIONS.map((l) => entityFor(l.name)?.slug).filter(Boolean));
-  for (const p of EVENT_PLACES) pinned.add(entityFor(p.event)?.slug);
-  for (const n of NO_SINGLE_PLACE) pinned.add(entityFor(n)?.slug);
-  return (
-    entities
-      .filter(
-        (e) =>
-          (isPlace(e.category) || e.category === "Event") &&
-          (e.refs.length > 0 || e.category !== "Location") &&
-          !pinned.has(e.slug),
-      )
-      // Clubs first, then events, then places
-      .sort(
-        (a, b) =>
-          HOME_ORDER.indexOf(a.category) - HOME_ORDER.indexOf(b.category) ||
-          a.name.localeCompare(b.name),
-      )
-  );
-}
 
 /** How many places the list draws at first, and how many more each time it is scrolled to the end. */
 const LIST_STEP = 40;
@@ -223,7 +70,7 @@ const LIST_STEP = 40;
 type Layer = "All" | "Clubs" | "Events" | "Places" | "World" | typeof BRING_HOME;
 const LAYERS: Layer[] = ["All", "Clubs", "Events", "Places", "World"];
 // Events sit on their club's own pin, so they get a layer of their own; everywhere else the club's box lists them.
-const inLayer = (s: Spot, l: Layer) =>
+const inLayer = (s: MapSpot, l: Layer) =>
   l === "Events"
     ? !!s.event
     : s.event
@@ -246,14 +93,13 @@ const chip = (on: boolean) =>
   }`;
 
 function MapPage() {
-  const spots = useMemo(() => [...buildSpots(), ...buildEventSpots()], []);
+  const { spots, homeless } = Route.useLoaderData();
   // What happened at each pin, for the "Events here" line in its box.
   const eventsAt = useMemo(() => {
-    const m = new Map<string, Entity[]>();
+    const m = new Map<string, MapPlace[]>();
     for (const s of spots) if (s.event) m.set(s.key.slice(3), s.places);
     return m;
   }, [spots]);
-  const homeless = useMemo(homelessPlaces, []);
   const headerPins = useMemo(
     () =>
       spots.map((s) => ({
@@ -284,6 +130,18 @@ function MapPage() {
   const [layer, setLayer] = useState<Layer>(search.layer === "home" ? BRING_HOME : "All");
   const [decade, setDecade] = useState<string>("any");
   const [active, setActive] = useState<string | null>(null);
+  // A pin's "In the episodes" lines load when its box opens (page weight, 28 Nov 2026).
+  const [spotLines, setSpotLines] = useState<Record<string, MapLine[]>>({});
+  useEffect(() => {
+    if (!active || spotLines[active]) return;
+    let live = true;
+    getSpotLines({ data: active })
+      .then((l) => live && setSpotLines((m) => ({ ...m, [active]: l })))
+      .catch(() => undefined);
+    return () => {
+      live = false;
+    };
+  }, [active, spotLines]);
   const mapEl = useRef<HTMLDivElement>(null);
   const mapRef = useRef<any>(null);
   const markers = useRef<any[]>([]);
@@ -292,7 +150,7 @@ function MapPage() {
   const [limit, setLimit] = useState(LIST_STEP);
   useEffect(() => setLimit(LIST_STEP), [layer, decade]);
 
-  const inDecade = (s: Spot) => decade === "any" || s.decades.includes(decade);
+  const inDecade = (s: MapSpot) => decade === "any" || s.decades.includes(decade);
   const visible = useMemo(
     () => (layer === BRING_HOME ? [] : spots.filter((s) => inLayer(s, layer) && inDecade(s))),
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -411,7 +269,7 @@ function MapPage() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [ready, visible, active, ep, epMap]);
 
-  const focus = (s: Spot) => {
+  const focus = (s: MapSpot) => {
     setActive(s.key);
     mapRef.current?.setView([s.lat, s.lng], Math.max(mapRef.current.getZoom(), 15));
   };
@@ -607,11 +465,7 @@ function MapPage() {
                       >
                         {e.name}
                       </Link>
-                      <span className="text-xs text-muted-foreground">
-                        {[...new Set(e.refs.map((r) => (r.episode ? episodeShort(r.episode) : "")))]
-                          .filter(Boolean)
-                          .join(" · ")}
-                      </span>
+                      <span className="text-xs text-muted-foreground">{e.eps.join(" · ")}</span>
                     </div>
                     {HOME_HINTS[e.name] && (
                       <p className="mt-0.5 text-xs italic text-muted-foreground">
@@ -657,20 +511,7 @@ function MapPage() {
               {visible.slice(0, limit).map((s) => {
                 // Click a card and its box opens underneath (Lisa, 22 Nov 2026); the headline itself goes to the page.
                 const open = active === s.key;
-                const lines = s.places
-                  .flatMap((p) =>
-                    p.refs
-                      .filter((r) => r.episode && r.context)
-                      .map((r) => ({
-                        ep: r.episode!,
-                        context: r.context,
-                        mentions: r.mentions,
-                        time: r.time,
-                      })),
-                  )
-                  .sort((x, y) => y.mentions - x.mentions)
-                  .filter((x, i, all) => all.findIndex((y) => y.ep === x.ep) === i)
-                  .slice(0, 3);
+                const lines = open ? (spotLines[s.key] ?? []) : [];
                 return (
                   <li
                     key={s.key}

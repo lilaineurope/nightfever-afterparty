@@ -8,16 +8,16 @@ import {
   FILMS_TO_MAKE,
   type MadeYet,
   type StillToMake,
+  LIBRARY_CARDS,
 } from "@/data/still-to-make";
 import { Timestamp } from "@/components/episode-player";
 import { coverFor } from "@/data/library-covers";
-import { entityFor } from "@/data/entities";
 
 /** The Library item page a made item links to (Lisa, 22 Nov 2026: "make the headlines clickable and connect to their pages"):
  *  its A–Z card, else the card of its Library name. Undefined while it has no page of its own. */
 function pageOf(it: StillToMake): string | undefined {
   if (it.source?.card) return it.source.card;
-  return it.library ? entityFor(it.library)?.slug : undefined;
+  return it.library ? LIBRARY_CARDS[it.library] : undefined;
 }
 
 // "Still to be made" box on the Library page, headline "Publish this" (Lisa, 4 Nov 2026 evening; box first added that morning): the books

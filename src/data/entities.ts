@@ -283,11 +283,8 @@ export const categoryMentions: Record<string, number> = (() => {
   return out;
 })();
 
-/** "S6E1" style short label for an episode id. */
-export const episodeShort = (id: string): string => {
-  const ep = episodes.find((x) => x.id === id);
-  return ep ? `S${ep.season}E${ep.episode}${ep.part ?? ""}` : id;
-};
+/** "S6E1" style short label for an episode id (lives in episodes.ts so light pages can use it without the A–Z). */
+export { episodeShort } from "./episodes";
 
 /** A card that appears in only one episode with nothing else around it: kept for visitors,
  * but left out of the sitemap and marked noindex so Google sees the rich cards instead. */

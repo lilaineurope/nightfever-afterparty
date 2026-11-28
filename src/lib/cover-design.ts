@@ -1,8 +1,8 @@
 import type { CollectionItem } from "@/data/collections";
 import { coverFor } from "@/data/library-covers";
 import { polaroidThumb } from "@/lib/polaroids";
-import { isScreenItem } from "@/data/moving-images";
-import { isFashionItem, type FashionItem } from "@/data/library-fashion";
+import { isFashionItem, isScreenItem } from "@/data/collections-light";
+import type { FashionItem } from "@/data/library-fashion";
 import { FULL_WATCH } from "@/data/screen-full";
 import headPaper from "@/assets/library/col-head-paper.webp";
 import headOutweek from "@/assets/library/col-head-outweek.webp";
