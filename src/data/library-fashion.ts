@@ -412,3 +412,15 @@ export const FASHION_MOODS: FashionItem[] = moods.filter((e) => !e.refs.some((r)
 
 /** The Fashion & outfits shelf of the Library, shelf by shelf. */
 export const fashionShelf: FashionItem[] = [...FASHION_DESIGNERS, ...FASHION_SHOPS, ...LIBRARY_LOOKS];
+
+// Outfits and on-camera looks are still in development (Lisa, 28 Nov 2026: "we don't show outfits in guest libaries or
+// anywhere and on camera anymore. in libary, take outfits and on camera off"). The data stays here for the Wardrobe;
+// the site shows only the shelves below. Set LOOKS_SHOWN to true to bring them (and the look pages) back.
+export const LOOKS_SHOWN = false;
+const HIDDEN_SHELVES = new Set(LOOKS_SHOWN ? [] : ["on-camera", "looks"]);
+/** The Fashion shelves the Library and the guest Libraries show. */
+export const LIBRARY_FASHION_SHELVES: Shelf[] = FASHION_SHELVES.filter((s) => !HIDDEN_SHELVES.has(s.key));
+/** The Fashion items the Library and the guest Libraries show. */
+export const libraryFashion: FashionItem[] = fashionShelf.filter((i) => !HIDDEN_SHELVES.has(i.shelf));
+/** The looks the site links to and lists (none while LOOKS_SHOWN is false). */
+export const SHOWN_LOOKS: FashionItem[] = LOOKS_SHOWN ? LIBRARY_LOOKS : [];

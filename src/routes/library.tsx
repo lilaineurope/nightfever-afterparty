@@ -20,7 +20,7 @@ import { polaroidThumb } from "@/lib/polaroids";
 import { coverFor } from "@/data/library-covers";
 import { CoverCard } from "@/components/library-cover";
 import { FashionNote } from "@/components/fashion-cover";
-import { isFashionItem } from "@/data/library-fashion";
+import { isFashionItem, LOOKS_SHOWN } from "@/data/library-fashion";
 import { isScreenItem } from "@/data/moving-images";
 import { abs, jsonLd, pageHead } from "@/lib/seo";
 
@@ -442,7 +442,7 @@ function Detail({ item, onClose }: { item: CollectionItem; onClose: () => void }
           <Link to="/library/art/$slug" params={{ slug: art.page }} className="font-semibold text-pink hover:text-foreground">
             The {art.piece.toLowerCase().startsWith("sleeve") || art.piece.length > 20 ? "artwork" : art.piece.toLowerCase()}&rsquo;s own page &rarr;
           </Link>
-        ) : isFashionItem(item) && item.fashion.look ? (
+        ) : LOOKS_SHOWN && isFashionItem(item) && item.fashion.look ? (
           // A look's own page (Lisa, 24 Nov 2026): the mannequin, what was worn, whose look, the moment.
           <Link to="/library/look/$slug" params={{ slug: item.slug }} className="font-semibold text-pink hover:text-foreground">
             The look&rsquo;s own page &rarr;

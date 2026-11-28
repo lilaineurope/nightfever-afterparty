@@ -175,6 +175,9 @@ function EntityPage() {
   const placeMap = place?.map ?? undefined;
   // A club's night or party on its own page (Lisa, 27 Nov 2026): the club's header picture, the club on the name card.
   const nightPage = e.nightPage ?? undefined;
+  // An event, party or night with its own story (Lisa, 28 Nov 2026, petting zoo party): story, then one "What the guests
+  // say" wall holding its quotes, then the story box - all above the map.
+  const profileOnTop = profile && !club && (!!e.wall || !!nightPage) ? profile : undefined;
 
   return (
     <LinkDataProvider value={e.links}>
@@ -338,14 +341,27 @@ function EntityPage() {
             faces={e.faces}
           />
         )}
+        {/* An event with its own story (Lisa, 28 Nov 2026, petting zoo party: "move to the top"): the story opens the page,
+            right above the wall. */}
+        {profileOnTop && (
+          <div className="pt-4 text-center">
+            <p className="mx-auto max-w-2xl text-card-foreground/85"><EntityText text={profileOnTop.story} self={e.name} /></p>
+          </div>
+        )}
         {nightPage && <NightPageSections v={nightPage} name={e.name} />}
         {/* An event (or a club with no page of its own) shows its guests' words first, like a night (Lisa, 28 Nov 2026). */}
         {e.wall && !club && <SaidWall items={e.wall} name={e.name} id="card-said" />}
+        {/* ... and its story box right under the wall, above the map ("the petting zoo party's story above the map box"). */}
+        {profileOnTop && <PersonProfileSections m={profileOnTop} name={e.name} faces={e.faces} saidOnTop part="story" />}
         {/* The map (Lisa, 27 Nov 2026): "Around the block" right after a club's story box (first on a plain club or event
             card), the yellow tape block where there is no pin, a living person's rooms under their story. */}
         {e.mapBand && <AroundTheBlock b={e.mapBand} slug={e.slug} />}
         {e.mapHome && <BringUsHome m={e.mapHome} />}
-        {profile && <PersonProfileSections m={profile} name={e.name} faces={e.faces} more={e.saidMore ?? []} />}
+        {profile && (profileOnTop ? (
+          <PersonProfileSections m={profile} name={e.name} faces={e.faces} saidOnTop part="media" />
+        ) : (
+          <PersonProfileSections m={profile} name={e.name} faces={e.faces} more={e.saidMore ?? []} />
+        ))}
         {profile && e.rooms && <RoomsMapSection r={e.rooms} first={profile.first ?? e.name.split(" ")[0]!} />}
         {/* "<first>'s work" (Lisa, 22 Nov 2026): their books, papers, films, TV, podcasts and music, under their story. */}
         <TheirWork works={e.works} first={mem || profile ? ((mem ?? profile)!.first ?? e.name.split(" ")[0]!) : e.name.replace(/\s*\(.*\)$/, "")} />

@@ -44,11 +44,12 @@ function columnsOf<T extends { quote?: string | undefined; context?: string | un
 
 /** Person pages (Lisa, 20 Nov 2026, Kim Hastreiter first): story, "What the guests say" wall, and their story box -
  *  the In memoriam layout for people who are still with us. Sits above the usual A–Z card sections. */
-export function PersonProfileSections({ m, name, faces, more = [] }: { m: PersonProfile; name: string; faces?: Record<string, { src: string; framed?: boolean; mast?: "light" | "dark" }>; more?: SaidBox[] }) {
+export function PersonProfileSections({ m, name, faces, more = [], saidOnTop = false, part = "all" }: { m: PersonProfile; name: string; faces?: Record<string, { src: string; framed?: boolean; mast?: "light" | "dark" }>; more?: SaidBox[]; saidOnTop?: boolean; part?: "all" | "story" | "media" }) {
   const first = m.first ?? name.split(" ")[0];
   // Every episode that talks about them is a box (Lisa, 28 Nov 2026): their quotes first, then each other mention with
   // what was said, labelled "On the show" like the club and event walls.
-  const said: { episode: string; who: string; time: string; quote?: string | undefined; context?: string | undefined; mentions?: number | undefined; onShow?: boolean }[] = [
+  // An event or night page shows its quotes on the one wall at the top instead (saidOnTop, Lisa 28 Nov 2026, petting zoo party).
+  const said: { episode: string; who: string; time: string; quote?: string | undefined; context?: string | undefined; mentions?: number | undefined; onShow?: boolean }[] = saidOnTop ? [] : [
     ...m.said,
     ...more.map((b) => ({ episode: b.episode, who: b.who, time: b.time, context: b.context, mentions: b.mentions, onShow: true })),
   ];
@@ -56,9 +57,11 @@ export function PersonProfileSections({ m, name, faces, more = [] }: { m: Person
   const shown = all ? said : said.slice(0, SHOW);
   return (
     <>
-      <div className="pt-4 text-center">
-        <p className="mx-auto max-w-2xl text-card-foreground/85"><EntityText text={m.story} self={name} /></p>
-      </div>
+      {!saidOnTop && (
+        <div className="pt-4 text-center">
+          <p className="mx-auto max-w-2xl text-card-foreground/85"><EntityText text={m.story} self={name} /></p>
+        </div>
+      )}
 
       {said.length > 0 && (
         <section>
@@ -124,6 +127,9 @@ export function PersonProfileSections({ m, name, faces, more = [] }: { m: Person
         </section>
       )}
 
+      {/* An event page splits it (Lisa, 28 Nov 2026, petting zoo party: "the story above the map box"): part "story" is the
+          story box, part "media" the films and Jukebox under the map. */}
+      {part !== "media" && (
       <section className="grid gap-8 rounded-2xl border-2 border-[#111] bg-card p-6 shadow-[6px_7px_0_#111] md:grid-cols-2">
         <div>
           <h2 className={h}>{first}'s story</h2>
@@ -163,9 +169,10 @@ export function PersonProfileSections({ m, name, faces, more = [] }: { m: Person
           )}
         </div>
       </section>
+      )}
 
-      {m.videos && m.videos.length > 0 && <ProfileVideos videos={m.videos} playlist={m.playlist} first={first!} />}
-      {m.jukebox && <ProfileJukebox episode={m.jukebox} first={first!} />}
+      {part !== "story" && m.videos && m.videos.length > 0 && <ProfileVideos videos={m.videos} playlist={m.playlist} first={first!} />}
+      {part !== "story" && m.jukebox && <ProfileJukebox episode={m.jukebox} first={first!} />}
     </>
   );
 }

@@ -6,7 +6,7 @@
 // chosen category's shelf chips and its EVERYTHING count, and keeps the choice in the address (/library?cat=<key>).
 import { BOOK_SHELVES, bookClub, type CollectionItem, type Shelf } from "./collections";
 import { ART_SHELVES, coverArt } from "./cover-art";
-import { FASHION_SHELVES, fashionShelf } from "./library-fashion";
+import { LIBRARY_FASHION_SHELVES, libraryFashion } from "./library-fashion";
 import { SCREEN_SHELVES, movingImages } from "./moving-images";
 
 export type LibraryCategory = {
@@ -36,11 +36,12 @@ export const LIBRARY_CATEGORIES: LibraryCategory[] = [
   },
   {
     key: "fashion",
-    label: "Fashion & outfits",
+    // Outfits and on-camera looks are off while they are in development (Lisa, 28 Nov 2026) - see LOOKS_SHOWN.
+    label: "Fashion",
     blurb:
-      "The designers and labels, the shops and boutiques, and every outfit told in the stories - each in its own colours. Tap one for every moment.",
-    shelves: FASHION_SHELVES,
-    items: fashionShelf,
+      "The designers and labels and the shops and boutiques the guests drop - each in its own colours. Tap one for every moment.",
+    shelves: LIBRARY_FASHION_SHELVES,
+    items: libraryFashion,
   },
   {
     key: "moving-images",

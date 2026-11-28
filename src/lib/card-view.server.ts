@@ -234,7 +234,8 @@ function nightPageOf(e: Entity): NightPageView | null {
   const near = (a: { episode?: string | undefined; time?: string | undefined }, b: { episode?: string | undefined; time?: string | undefined }) =>
     a.episode === b.episode && !!a.time && !!b.time && a.time !== "On camera" && b.time !== "On camera" && Math.abs(toSec(a.time) - toSec(b.time)) <= 90;
   // The guests' own words: hand-picked transcript quotes first, then the club wall's quotes said around the night's rows.
-  const hand = NIGHT_QUOTES[e.slug] ?? [];
+  // A night with its own page story (PERSON_PROFILES, Lisa 28 Nov 2026, petting zoo party) puts those quotes on this wall too.
+  const hand = [...(PERSON_PROFILES[e.slug]?.said ?? []), ...(NIGHT_QUOTES[e.slug] ?? [])];
   const wall = c.said.filter((q) => e.refs.some((r) => near(r, q)) && !hand.some((h) => near(h, q)));
   const quotes = [...hand, ...wall].map((q) => ({ episode: q.episode, code: episodeShort(q.episode), who: q.who, time: q.time, quote: q.quote }));
   // Every other moment of the night gets its box too, with what was said.
@@ -422,12 +423,18 @@ function cardView(e: Entity): CardView {
           ...club.said.map((q) => ({ episode: q.episode, code: episodeShort(q.episode), who: q.who, time: q.time, quote: q.quote, label: q.context })),
           ...e.refs.filter((r) => r.episode && !(parts?.names ?? []).includes(r.name) && !club.said.some((q) => q.episode === r.episode)).map(mentionBox),
         ]
-      : e.category === "Event" || e.category === "Club" ? e.refs.filter((r) => r.episode).map(mentionBox)
+      : e.category === "Event" || e.category === "Club"
+        ? [
+            // One wall on top (Lisa, 28 Nov 2026, petting zoo party: "what the guest say and quote to merge together on
+            // top"): the page's own hand-picked quotes first, then a box for every mention they don't already cover.
+            ...(profile?.said ?? []).map((q) => ({ episode: q.episode, code: episodeShort(q.episode), who: q.who, time: q.time, quote: q.quote, label: q.context })),
+            ...e.refs.filter((r) => r.episode && !(profile?.said ?? []).some((q) => q.episode === r.episode)).map(mentionBox),
+          ]
       : null;
   for (const q of wall ?? []) if (q.context) L.text(q.context, e.name);
   // Person pages (Lisa, 28 Nov 2026, Calvin Klein: "show all mentions as quote boxes"): every episode that talks about them
   // gets a box on the quote wall - its quote, or what was said, labelled "On the show" - in place of "In the episodes".
-  const saidMore: SaidBox[] | null = profile
+  const saidMore: SaidBox[] | null = profile && !wall?.length
     ? e.refs
         .filter((r, i, all) => r.episode && !profile.said.some((q) => q.episode === r.episode) && all.findIndex((x) => x.episode === r.episode) === i)
         .map(mentionBox)
