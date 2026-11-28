@@ -10,6 +10,7 @@ import { pageHead } from "@/lib/seo";
 import { Item as IdeaItem } from "@/components/still-to-make";
 import { Timestamp } from "@/components/episode-player";
 import { getGuestLibrary } from "@/lib/guest-library.functions";
+import { madeIt } from "@/lib/made-it";
 import type { GuestCategory, GuestTile, MadeTile, TileLink } from "@/lib/guest-library.server";
 
 // A guest's own Library (Lisa, 22 Nov 2026: "visit Lauren's library and then show the library page with her selections",
@@ -133,12 +134,16 @@ function CategoryShelf({ c, name }: { c: GuestCategory; name: string }) {
 function GuestLibrary() {
   const v = Route.useLoaderData();
   const { slug, name, episode, polaroid, made, categories, ideas, tips } = v;
-  const onShow = made.filter((m) => !m.work.offShow);
-  const off = made.filter((m) => m.work.offShow);
+  // What they made, then what they are inside (Lisa, 28 Nov 2026: "made by raja should be raja inside").
+  const byThem = made.filter((m) => madeIt(m.work));
+  const inside = made.filter((m) => !madeIt(m.work));
+  const onShow = byThem.filter((m) => !m.work.offShow);
+  const off = byThem.filter((m) => m.work.offShow);
   const suggested = ideas.length + tips.length;
   // The summary row (Lisa, 28 Nov 2026): every category of the Library with how much of it is theirs.
   const summary = [
-    { id: "shelf-made", label: `Made by ${name}`, n: made.length },
+    { id: "shelf-made", label: `Made by ${name}`, n: byThem.length },
+    ...(inside.length ? [{ id: "shelf-inside", label: `${name} inside`, n: inside.length }] : []),
     ...categories.map((c) => ({
       id: `shelf-${c.key}`,
       label: c.label,
@@ -221,13 +226,25 @@ function GuestLibrary() {
             ))}
           </ul>
         </nav>
-        {made.length > 0 && (
+        {byThem.length > 0 && (
           <section aria-labelledby="shelf-made">
             <h2 id="shelf-made" className={H2}>
-              Made by {name} <span className="text-pink">{made.length}</span>
+              Made by {name} <span className="text-pink">{byThem.length}</span>
             </h2>
             <ul className="lib-grid">
               {[...onShow, ...off].map((m) => (
+                <MadeItem key={m.key} m={m} />
+              ))}
+            </ul>
+          </section>
+        )}
+        {inside.length > 0 && (
+          <section aria-labelledby="shelf-inside">
+            <h2 id="shelf-inside" className={H2}>
+              {name} inside <span className="text-pink">{inside.length}</span>
+            </h2>
+            <ul className="lib-grid">
+              {[...inside.filter((m) => !m.work.offShow), ...inside.filter((m) => m.work.offShow)].map((m) => (
                 <MadeItem key={m.key} m={m} />
               ))}
             </ul>
