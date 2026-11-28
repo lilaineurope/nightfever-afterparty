@@ -1071,4 +1071,3 @@ export const CLUB_NIGHTS: ClubNight[] = [pg, s54, dt, ar, mc, ll, tn, pd, bb, c5
 
 export const clubNightFor = (slug: string) => CLUB_NIGHTS.find((c) => c.slug === slug);
 export { KIND_LABEL, playlistUrl } from "./club-night-labels";
-export const trackUrl = (id: string) => `https://open.spotify.com/track/${id}`;

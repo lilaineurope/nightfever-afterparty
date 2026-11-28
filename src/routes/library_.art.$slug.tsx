@@ -26,7 +26,11 @@ export const Route = createFileRoute("/library_/art/$slug")({
     const v = loaderData;
     return pageHead({
       path: `/library/art/${v.page}`,
-      title: `${v.name} – ${v.kind.toLowerCase()} | Night Fever AFTERPARTY Library`,
+      // A club piece leads with the piece itself, like its page does - two Palladium posters had the same title (clean-up, 28 Nov 2026).
+      title:
+        v.piece !== v.name && v.kind.startsWith("Club")
+          ? `${v.piece} | Night Fever AFTERPARTY Library`
+          : `${v.name} – ${v.kind.toLowerCase()} | Night Fever AFTERPARTY Library`,
       description: `${v.forWhat} Who made it, everyone credited on it and what the Night Fever guests said about it.`,
       image: "/og/library.jpg",
     });

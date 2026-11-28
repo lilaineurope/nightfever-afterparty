@@ -288,12 +288,6 @@ export const episodeShort = (id: string): string => {
   return ep ? `S${ep.season}E${ep.episode}${ep.part ?? ""}` : id;
 };
 
-/** Mentions of one entity inside a single episode. */
-export const mentionsIn = (e: Entity, episode: string): number =>
-  e.refs
-    .filter((r) => r.episode === episode)
-    .reduce((sum, r) => sum + r.mentions, 0);
-
 /** A card that appears in only one episode with nothing else around it: kept for visitors,
  * but left out of the sitemap and marked noindex so Google sees the rich cards instead. */
 /** Sitemap (Lisa, 27 Oct 2026): thin cards stay out, so Google spends its visits on the strongest pages first.

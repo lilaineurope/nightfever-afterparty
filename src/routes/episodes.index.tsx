@@ -5,7 +5,7 @@ import tablePic from "@/assets/afterparty-table.webp";
 import tablePhone from "@/assets/afterparty-table-phone.webp";
 import { episodes, SEASONS } from "@/data/episodes";
 import { EpisodeBlock } from "@/components/episode-block";
-import { episodeStats } from "@/data/episode-stats";
+import { episodeStats } from "@/data/episode-stats"; // component only - the head gets the ranking from the loader
 import "@/lib/full-links"; // the boxes' top names link to their cards (src/lib/link-index.tsx)
 import { SiteFooter } from "@/components/site-footer";
 
@@ -14,7 +14,13 @@ export const Route = createFileRoute("/episodes/")({
   // Named "Night Fever AFTERPARTY", never "Night Fever podcast" (Lisa, 27 Nov 2026: "it should be called night fever
   // afterparty so it doesn't compete with night fever podcast original"). Google gets this page as our collection of
   // AFTERPARTY pages ABOUT the podcast - not as the podcast itself, which stays World of Wonder's.
-  head: () => ({
+  // The ranking needs every episode's reference rows (2.9 MB), so it runs in the loader and only this page pulls them in -
+  // in the head it pulled them into every page's first download (clean-up, 28 Nov 2026).
+  loader: async () => {
+    const { episodeStats } = await import("@/data/episode-stats");
+    return byMostMentioned(episodeStats).map((e) => e.id);
+  },
+  head: ({ loaderData }) => ({
     ...pageHead({ path: "/episodes", title: "Night Fever AFTERPARTY – every episode, timestamped", description: "My fan AFTERPARTY for every Night Fever episode - every name, club, song and look the guests drop, counted and timestamped. Most mentioned AFTERPARTY first!", image: "/og/episodes.jpg" }),
     scripts: [
       jsonLd({
@@ -25,7 +31,7 @@ export const Route = createFileRoute("/episodes/")({
         about: { "@type": "PodcastSeries", name: "Night Fever", url: "https://www.wowpresentsplus.com/night-fever" },
         mainEntity: {
           "@type": "ItemList",
-          itemListElement: byMostMentioned.map((e, i) => ({
+          itemListElement: (loaderData ?? []).map((id) => episodes.find((e) => e.id === id)!).map((e, i) => ({
             "@type": "ListItem",
             position: i + 1,
             name: `${e.guest} - Night Fever AFTERPARTY S${e.season}E${e.episode}${e.part ?? ""}`,
@@ -44,16 +50,18 @@ const PINNED_ON_TOP = "s06e01";
 
 // Most mentioned first (Lisa, 28 Nov 2026): ranked by the mentions on each polaroid (every timestamped mention in
 // that AFTERPARTY, episodeStats), with the host's own episode, S06E01 James St. James, always pinned on top.
-const byMostMentioned = [...episodes].sort(
-  (a, b) =>
-    Number(b.id === PINNED_ON_TOP) - Number(a.id === PINNED_ON_TOP) ||
-    episodeStats(b.id).mentions - episodeStats(a.id).mentions ||
-    a.season - b.season ||
-    a.episode - b.episode,
-);
+const byMostMentioned = (stats: typeof episodeStats) =>
+  [...episodes].sort(
+    (a, b) =>
+      Number(b.id === PINNED_ON_TOP) - Number(a.id === PINNED_ON_TOP) ||
+      stats(b.id).mentions - stats(a.id).mentions ||
+      a.season - b.season ||
+      a.episode - b.episode,
+  );
 
 function EpisodesPage() {
   const [season, setSeason] = useState<number | null>(null);
+  const ranked = byMostMentioned(episodeStats);
   return (
     <main
       className="page-sky min-h-screen bg-background text-foreground"
@@ -88,7 +96,7 @@ function EpisodesPage() {
           })}
         </div>
         <div className="mx-auto flex max-w-5xl flex-col gap-6">
-          {byMostMentioned.filter((ep) => season === null || ep.season === season).map((ep) => (
+          {ranked.filter((ep) => season === null || ep.season === season).map((ep) => (
             <EpisodeBlock key={ep.id} ep={ep} stats={episodeStats(ep.id)} showDates headingLevel={2} />
           ))}
         </div>
