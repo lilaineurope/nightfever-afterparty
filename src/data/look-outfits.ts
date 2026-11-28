@@ -31,6 +31,32 @@ export const LOOK_OUTFITS: Record<string, PhotoOutfit> = {
     top: { label: "Soundsuit of straw-yellow and purple raffia to the floor", hex: "#E6DFAE", full: true, hem: "#3C2068" },
     extra: { label: "coral beads under the mask", hex: "#D9533F" },
   },
+  // Lacroix Spring-Summer 1988: strapless bodice of red roses, puffed rose-print short skirt, green heels.
+  "gilded-set-s-flamboyant-couture": {
+    top: { label: "strapless bodice of red silk roses", hex: "#D81B3C" },
+    bottom: { label: "puffed rose-print pouf skirt", hex: "#E9A3B4" },
+    feet: { label: "green heels", hex: "#3E8E4E" },
+  },
+  // Gaultier fall 1984: strapless orange ruched velvet dress with a cone-bra bust, to the knee.
+  "corsets-and-bustiers-worn-as-tops": {
+    top: { label: "strapless orange cone-bra dress to the knee", hex: "#E58A1F", full: true },
+  },
+  // Alaïa 1986-87: floor-length grey-green acetate knit dress, orange boots.
+  "alai-a-dress-worn-backwards": {
+    top: { label: "floor-length clinging Alaïa dress with long sleeves", hex: "#7E8B74", full: true },
+    feet: { label: "orange boots", hex: "#C9552B" },
+  },
+  // Mugler motorcycle bustier, Montreal 2019: fire-orange wig, chrome-and-fire corset, short red fringe, fire boots. ("flame" would read as lamé.)
+  "zaldy-s-mugler-look": {
+    head: { label: "long fire-orange wig", hex: "#E0582A" },
+    top: { label: "motorcycle corset with chrome and fire paint", hex: "#1A1A1A" },
+    bottom: { label: "short red fringe skirt", hex: "#D23A2A" },
+    feet: { label: "fire-painted boots", hex: "#E07A2A" },
+  },
+  // Westwood super-elevated platforms: blue mock-croc with ribbon laces.
+  "westwood-heels-in-the-snow": {
+    feet: { label: "blue mock-croc super-elevated platforms", hex: "#3B3A9E" },
+  },
 };
 
 // The colours a photo look's swatch strips and colour chips show, picked from its photo so card, page and picture match
@@ -44,4 +70,9 @@ export const LOOK_PHOTO_COLOURS: Record<string, string[]> = {
   "westwood-s-polka-dot-hoop-mini-skirts": ["#C23F14", "#8E2A0E", "#1D160B"],
   // Straw-yellow and purple raffia, the blue ears, the coral beads on the mask.
   "nick-cave-s-soundsuits": ["#E6DFAE", "#3C2068", "#2F4E8C", "#D9533F"],
+  "gilded-set-s-flamboyant-couture": ["#D81B3C", "#E9A3B4", "#3E8E4E", "#8E8B86"],
+  "corsets-and-bustiers-worn-as-tops": ["#E58A1F", "#9E5414", "#5A5A5E"],
+  "alai-a-dress-worn-backwards": ["#7E8B74", "#C9552B", "#E4E2DC"],
+  "zaldy-s-mugler-look": ["#1A1A1A", "#E0582A", "#D23A2A", "#2B3F6E"],
+  "westwood-heels-in-the-snow": ["#3B3A9E", "#1E1E2A", "#C08A5A"],
 };
