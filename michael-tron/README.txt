@@ -1,1 +1,3 @@
 Michael Tron(n): Gemini drew him from a reference (chat https://gemini.google.com/app/5b3c7d89fff685ab), no refusal. A = white sunglasses, spiked hair, mesh top; B = spiked hair, leather jacket, grin. Labels THE TUNNEL | UPPER EAST SIDE | 1988 | CLUB KIDS; 7 MENTIONS; "Tunnel kid · original club kid". Credit: Illustration made with Gemini, not a photo.
+
+28 Nov 2026: quotes.json - 6 quotes, max 2 per speaker (Zaldy x2, Really Denise, Lincoln Palsgrove IV x2, James St. James). Name spelled Michael Tronn (Wikipedia Club Kids, Retro Room video); transcripts write "Tron". Left out Really Denise's sculpture story. Also mentioned (not quoted): S03E08 00:05:33 James lists him among Club Kids; S06E06 00:18:55 James - Michael was in Miami too.
