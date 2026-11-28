@@ -190,11 +190,13 @@ const MARS_CREDIT = "Header and polaroid: a night at Mars drawn for the AFTERPAR
 const ROBOTS_CREDIT = "Header: a Save the Robots morning drawn for the AFTERPARTY. Polaroid: Save the Robots after-hours Saturdays card - Gallery 98";
 // No free period picture of Régine's New York exists (Commons has only today's building; the NIGHT Magazine 1978 Régine's issue
 // at Gallery 98 shows real faces), so both are drawn (Lisa, 28 Nov 2026: "regine needs a background picture and a polaroid").
-const REGINES_CREDIT = "Header: a night at Régine's drawn for the AFTERPARTY. Polaroid: the Delmonico canopy on Park Avenue, drawn for the AFTERPARTY";
+const REGINES_CREDIT = "Header: a night at Régine's drawn for the AFTERPARTY. Polaroid: the Régine's canopy at 502 Park Avenue, drawn for the AFTERPARTY after a period photo (new faces)";
 const EL_MOROCCO_CREDIT = "Photo: Constance Bennett, Richard Brown and Eva Gabor on the zebra banquettes at El Morocco, February 1965, by Wally Heim for United Artists, via Wikimedia Commons, public domain; our photocopy versions too";
 // No period picture of either club is free to use (Commons: nothing for Le Club, only a 2014 Jimmy'z), so both are drawn (28 Nov 2026).
-const LE_CLUB_CREDIT = "Header: a night at Le Club in the 60s drawn for the AFTERPARTY. Polaroid: the door on East 55th Street, drawn for the AFTERPARTY";
-const JIMMYZ_CREDIT = "Header: Jimmy'z by the sea in the 70s drawn for the AFTERPARTY. Polaroid: the lantern-lit lake, drawn for the AFTERPARTY";
+// Polaroids redrawn 28 Nov 2026 by Gemini after period photos Lisa found (reference only, never shown): Régine's canopy, Le Club's
+// 416 East 55 St canopy, the Jimmy'z door (Archives Monte-Carlo SBM). Lisa picked A, B (night), D.
+const LE_CLUB_CREDIT = "Header: a night at Le Club in the 60s drawn for the AFTERPARTY. Polaroid: the canopy at 416 East 55th Street at night, drawn for the AFTERPARTY after a period photo";
+const JIMMYZ_CREDIT = "Header: Jimmy'z by the sea in the 70s drawn for the AFTERPARTY. Polaroid: a champagne toast at the Jimmy'z door, drawn for the AFTERPARTY after a period photo (new faces)";
 // No Disco 2000 flyer at Gallery 98 or on Commons (28 Nov 2026), so both are drawn.
 const DISCO_2000_CREDIT = "Header: a Disco 2000 Wednesday at the Limelight drawn for the AFTERPARTY. Polaroid: Club Kids on the Limelight steps, drawn for the AFTERPARTY";
 const XENON_CREDIT = "Header: a night at Xenon drawn for the AFTERPARTY. Polaroid: Everybody Hates Punk poster, Xenon, 1978 - Gallery 98";
