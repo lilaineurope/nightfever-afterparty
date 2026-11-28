@@ -352,7 +352,16 @@ function EntityPage() {
         {/* An event (or a club with no page of its own) shows its guests' words first, like a night (Lisa, 28 Nov 2026). */}
         {e.wall && !club && <SaidWall items={e.wall} name={e.name} id="card-said" />}
         {/* ... and its story box right under the wall, above the map ("the petting zoo party's story above the map box"). */}
-        {profileOnTop && <PersonProfileSections m={profileOnTop} name={e.name} faces={e.faces} saidOnTop part="story" />}
+        {profileOnTop && (
+          <PersonProfileSections
+            m={profileOnTop}
+            name={e.name}
+            faces={e.faces}
+            saidOnTop
+            part="story"
+            read={e.eventLib?.own?.reads.length ? <ClubLibrary v={{ posters: [], reads: e.eventLib.own.reads }} name={e.name} /> : undefined}
+          />
+        )}
         {/* The map (Lisa, 27 Nov 2026): "Around the block" right after a club's story box (first on a plain club or event
             card), the yellow tape block where there is no pin, a living person's rooms under their story. */}
         {e.mapBand && <AroundTheBlock b={e.mapBand} slug={e.slug} />}
@@ -381,7 +390,8 @@ function EntityPage() {
         )}
         <CardSections v={e} skipRefs={!!item || !!place || !!nightPage || !!e.wall || (!!profile && e.refs.every((r) => r.episode))} skipEvents={!!place} />
         {nightPage && <NightPageOthers v={nightPage} />}
-        {e.eventLib && <EventLibrary v={e.eventLib} name={e.name} />}
+        {/* With its own story box, an event's reading list sits in that box; the foot keeps the venue's Library box. */}
+        {e.eventLib && <EventLibrary v={profileOnTop ? { ...e.eventLib, own: e.eventLib.own?.posters.length ? { ...e.eventLib.own, reads: [] } : null } : e.eventLib} name={e.name} />}
       </div>
           <SiteFooter />
 </main>
