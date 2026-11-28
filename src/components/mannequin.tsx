@@ -36,6 +36,10 @@ const isGown = (l: string) => /gown|ball ?dress|evening dress|bias|corset|crinol
 const isUpdo = (l: string) => /piled|pinned up|\bup\b|bun\b|bouffant|beehive|gibson|chignon|top ?knot|updo/i.test(l);
 const isFace = (l: string) => /lip|rouge|eyeliner|mascara|lash|make-?up|paint|frames|glasses|sunglasses|shades|lens|mask|beauty|eye/i.test(l);
 const isDrape = (l: string) => /boa|feather|fur|mink|stole|shawl|scarf|scarves|cape/i.test(l);
+/** No straps or sleeves - a strapless bodice, bustier or corset worn as a top (Lisa 28 Nov 2026: match the real photos). */
+const isStrapless = (l: string) => /strapless|bustier|corset|cone-bra|bodice/i.test(l);
+/** Sleeves to the wrist. */
+const isLongSleeved = (l: string) => /long-sleeved|long sleeves/i.test(l);
 const isNecklace = (l: string) => /pearl|bead|necklace|chain|choker|collar|rhinestone|crystal|jewel|brooch/i.test(l);
 
 function Patterns({ id }: { id: string }) {
@@ -92,6 +96,15 @@ export function Mannequin({ outfit, ink = "#111", className, label }: { outfit: 
         // A suit, tuxedo or catsuit: the same cloth on the legs as on the body.
         <Fill id={id} ink={ink} garb={top} d="M76 192L124 192L127 378L105 378L100 238L95 378L73 378Z" />
       )}
+      <defs>
+        {/* A strapless top shows bare shoulders and arms: the cloth starts at the chest. Below the waist a dress keeps its skirt. */}
+        <clipPath id={`${id}-strapless`}>
+          <rect x="74" y="100" width="52" height="80" />
+          <rect x="0" y="172" width="200" height="248" />
+        </clipPath>
+      </defs>
+      {top && (
+        <g clipPath={isStrapless(top.label) ? `url(#${id}-strapless)` : undefined}>
       {top &&
         (full && isSuit(top.label) ? (
           <Fill id={id} ink={ink} garb={top} d="M64 92Q100 80 136 92L148 150L132 154L128 128L126 206L74 206L72 128L68 154L52 150Z" />
@@ -108,6 +121,15 @@ export function Mannequin({ outfit, ink = "#111", className, label }: { outfit: 
         ) : (
           <Fill id={id} ink={ink} garb={top} d="M64 92Q100 80 136 92L148 150L132 154L128 128L126 200L74 200L72 128L68 154L52 150Z" />
         ))}
+          {isStrapless(top.label) && <path d="M74 100L126 100" stroke={ink} strokeWidth="1.6" />}
+          {isLongSleeved(top.label) && (
+            <>
+              <Fill id={id} ink={ink} garb={top} d="M66 92L75 102L74 122L66 192L53 190Z" />
+              <Fill id={id} ink={ink} garb={top} d="M134 92L125 102L126 122L134 192L147 190Z" />
+            </>
+          )}
+        </g>
+      )}
       {feet && (
         <>
           <Fill id={id} ink={ink} garb={feet} d="M70 378L96 378L97 392L66 394Q64 386 70 378Z" />

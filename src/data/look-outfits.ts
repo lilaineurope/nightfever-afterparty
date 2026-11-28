@@ -37,21 +37,21 @@ export const LOOK_OUTFITS: Record<string, PhotoOutfit> = {
     bottom: { label: "puffed rose-print pouf skirt", hex: "#E9A3B4" },
     feet: { label: "green heels", hex: "#3E8E4E" },
   },
-  // Gaultier fall 1984: orange ruched velvet dress with a cone-bra corset bust, knee length.
+  // Gaultier fall 1984: strapless orange ruched velvet dress with a cone-bra bust, to the knee.
   "corsets-and-bustiers-worn-as-tops": {
-    top: { label: "orange cone-bra corset dress", hex: "#E58A1F", full: true },
+    top: { label: "strapless orange cone-bra dress to the knee", hex: "#E58A1F", full: true },
   },
   // Alaïa 1986-87: floor-length grey-green acetate knit dress, orange boots.
   "alai-a-dress-worn-backwards": {
-    top: { label: "floor-length clinging Alaïa dress", hex: "#7E8B74", full: true },
+    top: { label: "floor-length clinging Alaïa dress with long sleeves", hex: "#7E8B74", full: true },
     feet: { label: "orange boots", hex: "#C9552B" },
   },
-  // Mugler motorcycle bustier, Montreal 2019: flame wig, chrome-and-flame corset, red fringe, black tights, flame boots.
+  // Mugler motorcycle bustier, Montreal 2019: fire-orange wig, chrome-and-fire corset, short red fringe, fire boots. ("flame" would read as lamé.)
   "zaldy-s-mugler-look": {
-    head: { label: "flame-coloured wig", hex: "#E0582A" },
-    top: { label: "motorcycle corset with chrome and flames", hex: "#1A1A1A" },
-    bottom: { label: "red fringe over black tights", hex: "#D23A2A" },
-    feet: { label: "flame boots", hex: "#E07A2A" },
+    head: { label: "long fire-orange wig", hex: "#E0582A" },
+    top: { label: "motorcycle corset with chrome and fire paint", hex: "#1A1A1A" },
+    bottom: { label: "short red fringe skirt", hex: "#D23A2A" },
+    feet: { label: "fire-painted boots", hex: "#E07A2A" },
   },
   // Westwood super-elevated platforms: blue mock-croc with ribbon laces.
   "westwood-heels-in-the-snow": {
