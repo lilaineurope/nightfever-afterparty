@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import { Link } from "@tanstack/react-router";
 import { Timestamp } from "@/components/episode-player";
 import { EntityLink } from "@/components/entity-link";
@@ -44,7 +44,7 @@ function columnsOf<T extends { quote?: string | undefined; context?: string | un
 
 /** Person pages (Lisa, 20 Nov 2026, Kim Hastreiter first): story, "What the guests say" wall, and their story box -
  *  the In memoriam layout for people who are still with us. Sits above the usual A–Z card sections. */
-export function PersonProfileSections({ m, name, faces, more = [], saidOnTop = false, part = "all" }: { m: PersonProfile; name: string; faces?: Record<string, { src: string; framed?: boolean; mast?: "light" | "dark" }>; more?: SaidBox[]; saidOnTop?: boolean; part?: "all" | "story" | "media" }) {
+export function PersonProfileSections({ m, name, faces, more = [], saidOnTop = false, part = "all", read }: { m: PersonProfile; name: string; faces?: Record<string, { src: string; framed?: boolean; mast?: "light" | "dark" }>; more?: SaidBox[]; saidOnTop?: boolean; part?: "all" | "story" | "media"; read?: ReactNode }) {
   const first = m.first ?? name.split(" ")[0];
   // Every episode that talks about them is a box (Lisa, 28 Nov 2026): their quotes first, then each other mention with
   // what was said, labelled "On the show" like the club and event walls.
@@ -128,7 +128,7 @@ export function PersonProfileSections({ m, name, faces, more = [], saidOnTop = f
       )}
 
       {/* An event page splits it (Lisa, 28 Nov 2026, petting zoo party: "the story above the map box"): part "story" is the
-          story box, part "media" the films and Jukebox under the map. */}
+          story box and its films, part "media" the Jukebox under the map. */}
       {part !== "media" && (
       <section className="grid gap-8 rounded-2xl border-2 border-[#111] bg-card p-6 shadow-[6px_7px_0_#111] md:grid-cols-2">
         <div>
@@ -168,10 +168,14 @@ export function PersonProfileSections({ m, name, faces, more = [], saidOnTop = f
             </>
           )}
         </div>
+        {/* "Read about it" inside the story box (Lisa, 28 Nov 2026, Love Ball: "move 'read about' into the 'love ball story'
+            box"): the books and papers a guest ties to it, across the box under the story. */}
+        {read && <div className="border-t border-[#111]/20 pt-6 md:col-span-2">{read}</div>}
       </section>
       )}
 
-      {part !== "story" && m.videos && m.videos.length > 0 && <ProfileVideos videos={m.videos} playlist={m.playlist} first={first!} />}
+      {/* On film right under the story box, above the map (Lisa, 28 Nov 2026: "love ball on film above map"). */}
+      {part !== "media" && m.videos && m.videos.length > 0 && <ProfileVideos videos={m.videos} playlist={m.playlist} first={first!} />}
       {part !== "story" && m.jukebox && <ProfileJukebox episode={m.jukebox} first={first!} />}
     </>
   );
