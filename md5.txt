@@ -1,0 +1,31 @@
+a043f9c4ad5032b88cd016e8c0c36d5e  ./Adam Sandler/00 Adam Sandler polaroid.jpg
+c43d27fa0449706df9bf7eaa068f714e  ./Adam Sandler/01 Adam Sandler polaroid photo (for the site).jpg
+c093959ba7f86dab4468e5fc392a140d  ./Adam Sandler/02 Adam Sandler polaroid B (Berlinale 2024, not used).jpg
+ccd24fc24a0882ff7275b2b4adba9b1a  ./Adam Sandler/03 Adam Sandler source - Commons Adam Sandler 6818 (Franz Richter (User:FRZ), 2009, CC BY-SA 3.0).jpg
+68dceb5857c5123c139c210768611f84  ./Adam Sandler/04 Adam Sandler source B - Commons Berlinale 2024 (not used).jpg
+463072300985d2860f37051d3504e8aa  ./Andrew Lloyd Webber/00 Andrew Lloyd Webber polaroid.jpg
+cb35f21c7f2a0e2e875168f676be5c6e  ./Andrew Lloyd Webber/01 Andrew Lloyd Webber polaroid photo (for the site).jpg
+bdaa3981334a681cbfb13c48eb4f93b0  ./Andrew Lloyd Webber/02 Andrew Lloyd Webber polaroid B (Eurovision 2009, not used).jpg
+5f0d0b4b8aa28d3d335e2bd193a6b072  ./Andrew Lloyd Webber/03 Andrew Lloyd Webber source - Commons Andrew Lloyd Webber 04550 (Bernard Gotfryd, 21 Jan 1988 (Library of Congress, public domain)).jpg
+f5e25c7575edc757266fe7244914347f  ./Andrew Lloyd Webber/04 Andrew Lloyd Webber source B - Commons Eurovision 2009 (not used).jpg
+f6350ee4a155937e3f4ffa27a050d655  ./Barbra Streisand/00 Barbra Streisand polaroid.jpg
+c54c736dfa3ab6eade2baccefee327c2  ./Barbra Streisand/01 Barbra Streisand polaroid photo (for the site).jpg
+10dabd7773a2a31994a2497c0951894d  ./Barbra Streisand/03 Barbra Streisand source - Commons Barbra Streisand My Name is Barbra television special 1965 (CBS Television publicity photo, 1965 (public domain)).jpg
+31c406cbf89a068227f367de0a29c4a0  ./Bill Clinton/00 Bill Clinton polaroid.jpg
+83f07748ed7b6e58a7d18d6e28c21a42  ./Bill Clinton/01 Bill Clinton polaroid photo (for the site).jpg
+5f15562caa2572732dcc76b5db19072a  ./Bill Clinton/03 Bill Clinton source - Commons 44 Bill Clinton 3x4 (official portrait by Bob McNeely, The White House, 1993 (public domain)).jpg
+ea01c8bcea6f4bdcf67d357db18e72ee  ./Bob Hope/00 Bob Hope polaroid.jpg
+0a06acdd1aeef82482868ce0bb2837a8  ./Bob Hope/01 Bob Hope polaroid photo (for the site).jpg
+a0a9b4bae5d99327c710865f82c15866  ./Bob Hope/03 Bob Hope source - Commons Bob Hope 1969 Publicity Photo (NBC Television, 1969 (public domain; small 406x565 original)).jpg
+d2829b7dbe863ab5026aeacce29bff19  ./Brad Pitt/00 Brad Pitt polaroid.jpg
+edc269ee8f1c5d99d7c817908eae982c  ./Brad Pitt/01 Brad Pitt polaroid photo (for the site).jpg
+e5c253c790cb54a10e1eee3dcaa5ad80  ./Brad Pitt/03 Brad Pitt source - Commons Brad Pitt-69858 (Harald Krichel, Venice 2024, CC BY-SA 4.0).jpg
+d2c31df711b337b0c830e3bffd60f59f  ./Chris Stein/00 Chris Stein polaroid.jpg
+e4dbf66184b787c464a4d79e1efd2d58  ./Chris Stein/01 Chris Stein polaroid photo (for the site).jpg
+bb073818d86011f009b972eff0e763a2  ./Chris Stein/03 Chris Stein source - Commons Chris Stein 2014 (Anna Hanks, 2014, CC BY 2.0).jpg
+efc9b8ee7f2a0f8a8f0b04e079376b2b  ./David Shore/00 David Shore polaroid.jpg
+3c50d47831e98ad9e2ec51f3e6d7bf8f  ./David Shore/01 David Shore polaroid photo (for the site).jpg
+10024f46a708c7dc1826720c34eef3de  ./David Shore/03 David Shore source - Commons David Shore 2009 (Kristin Dos Santos, 2009, CC BY-SA 2.0).jpg
+9198d15bf53666a835049d0692f63bd0  ./Hugh Laurie/00 Hugh Laurie polaroid.jpg
+cbd9435501c9587e5b5cdd2afd6888d3  ./Hugh Laurie/01 Hugh Laurie polaroid photo (for the site).jpg
+50e3a3e1b4553bcd0ea8607db14ba0b4  ./Hugh Laurie/03 Hugh Laurie source - Commons Hugh Laurie 2009 (Kristin Dos Santos, 2009, CC BY-SA 2.0).jpg
