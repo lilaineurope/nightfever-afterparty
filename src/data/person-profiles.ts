@@ -341,6 +341,30 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
     also: { heading: "The Tunnel kids", names: ["Really Denise", "Jenny Go-Getter", "Michael Tron", "Magenta", "Julie Jewels", "Oliver Twisted", "Harley Quinn (Tunnel kid)", "Zaldy"] },
   },
 
+  // Facts: Wikipedia (Mario Testino). Alive. Living-people rule: nothing beyond his work (the 2018 allegations stay off the page).
+  "mario-testino": {
+    first: "Mario",
+    story:
+      "The Peruvian fashion photographer who went from Lima to London in 1976, waited tables while he assisted in other people's studios, and became the man behind the Vogue covers, the Gucci campaigns with Tom Ford and Princess Diana's last portraits. At Susanne Bartsch's Love Ball in Paris, at the Folies Bergère, he swapped the camera for a dress: he came in drag, strutting around with five supermodels.",
+    timeline: [
+      ["30 Oct 1954", "Born in Lima, Peru"],
+      ["1976", "Leaves economics behind and moves to London to study photography; assists in John Vickers' and Paul Nugent's studios and works as a waiter"],
+      ["1983", "His first pictures in Vogue"],
+      ["Mid-1990s", "Gucci campaigns with Tom Ford and Carine Roitfeld"],
+      ["Early 1990s", "Susanne Bartsch's Love Ball at the Folies Bergère in Paris: he comes in drag with five supermodels"],
+      ["1997", "Photographs Diana, Princess of Wales, for Vanity Fair"],
+      ["2002", "Portraits at the National Portrait Gallery in London"],
+      ["2012", "Opens MATE, his non-profit museum and association in Lima"],
+      ["2014", "Honorary OBE"],
+    ],
+    liftedUp: [],
+    rooms: ["Love Ball", "Vogue magazine"],
+    said: [
+      { episode: "s02e03", who: "Susanne Bartsch", time: "00:46:40", context: "Susanne on her Love Ball in Paris, at the Folies Bergère", quote: "Well, everything was... Mario Testino came as like in drag. Mario Testino was in drag with five supermodels just strutting around." },
+    ],
+    also: { heading: "At the Love Ball", names: ["Susanne Bartsch", "Willi Ninja", "Marc Jacobs", "André Leon Talley", "Leigh Bowery", "Zaldy"] },
+  },
+
   // Facts: Galerija Fotografija (Ljubljana, "80's in NY", 2016-17), L'Oeil de la Photographie, Zoe Lund's 1988 statement on
   // his World shoot and IDEA Books' listing of his book The World (1988). Alive: no death notice; both write in the present.
   "stephan-lupino": {

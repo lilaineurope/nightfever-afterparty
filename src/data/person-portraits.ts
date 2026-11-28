@@ -84,6 +84,8 @@ import venusXtravaganzaPolaroid from "@/assets/people/venus-xtravaganza-polaroid
 import davidIanXtravaganzaPhoto from "@/assets/people/david-ian-xtravaganza-photo.webp";
 import davidIanXtravaganzaPolaroid from "@/assets/people/david-ian-xtravaganza-polaroid.webp";
 import stephanLupinoPhoto from "@/assets/people/stephan-lupino-photo.webp";
+import marioTestinoPhoto from "@/assets/people/mario-testino-photo.webp";
+import marioTestinoPolaroid from "@/assets/people/mario-testino-polaroid.webp";
 import stephanLupinoPolaroid from "@/assets/people/stephan-lupino-polaroid.webp";
 import christopherStreetPhoto from "@/assets/people/christopher-street-photo.webp";
 import christopherStreetPolaroid from "@/assets/people/christopher-street-polaroid.webp";
@@ -1130,6 +1132,7 @@ export const PERSON_PORTRAITS: Record<string, PersonPortrait> = {
   "venus-xtravaganza": { photo: venusXtravaganzaPhoto, polaroid: venusXtravaganzaPolaroid, focus: "30%", credit: "Illustration made with Gemini, not a photo" },
   "david-ian-xtravaganza": { photo: davidIanXtravaganzaPhoto, polaroid: davidIanXtravaganzaPolaroid, focus: "30%", credit: "Illustration made with Gemini, not a photo" },
   "stephan-lupino": { photo: stephanLupinoPhoto, polaroid: stephanLupinoPolaroid, focus: "30%", credit: "Illustration made with Gemini, not a photo" },
+  "mario-testino": { photo: marioTestinoPhoto, polaroid: marioTestinoPolaroid, focus: "30%", credit: "Illustration made with Gemini, not a photo" },
   "christopher-street": { photo: christopherStreetPhoto, polaroid: christopherStreetPolaroid, focus: "50%", credit: "Christopher Street Liberation Day, 28 June 1970 - still from Lilli Vincenz's film Gay and Proud (public domain, Library of Congress)" },
   "petting-zoo-party": { photo: pettingZooPartyPhoto, phone: pettingZooPartyPhotoPhone, polaroid: pettingZooPartyPolaroid, focus: "50%", credit: "Header and polaroid: the Tunnel basement dressed as a petting zoo, drawn for the AFTERPARTY - no people shown" },
   "love-ball": { photo: loveBallPhoto, polaroid: loveBallPolaroid, focus: "40%", credit: "Invitation: The Love Ball, Roseland, 1989 - photo via Gallery 98" },
