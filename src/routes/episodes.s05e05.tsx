@@ -1,19 +1,18 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { episodeHead } from "@/lib/seo";
-import { EpisodePage, type Ref } from "@/components/episode-page";
-import { refsOf } from "@/data/episode-refs";
-
-const refs: Ref[] = refsOf("s05e05");
+import { EpisodePage } from "@/components/episode-page";
+import { getEpisodeView } from "@/lib/episode-view.functions";
 
 export const Route = createFileRoute("/episodes/s05e05")({
   staticData: { sitemap: true },
   // The reference count for the title loads with the episode data, not with every page (page weight, 16 Nov 2026).
-  loader: async () => (await import("@/data/episode-stats")).episodeStats("s05e05").references,
-  head: ({ loaderData }) => episodeHead("s05e05", loaderData ?? 0),
+  // The reference list and the guest's header parts come from the server (page weight, 28 Nov 2026).
+  loader: () => getEpisodeView({ data: "s05e05" }),
+  head: ({ loaderData }) => episodeHead("s05e05", loaderData?.references ?? 0),
   component: () => (
     <EpisodePage
       id="s05e05"
-      refs={refs}
+      view={Route.useLoaderData()!}
       title="Brad Gooch"
       subtitle="Poet, novelist, biographer and former model · Wilhelmina, Mapplethorpe and Warhol, and Radiant, his life of Keith Haring"
       released="Released 16 Jul 2025 · 1:20:37 as a podcast"

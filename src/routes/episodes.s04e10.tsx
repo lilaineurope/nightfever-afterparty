@@ -1,19 +1,18 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { episodeHead } from "@/lib/seo";
-import { EpisodePage, type Ref } from "@/components/episode-page";
-import { refsOf } from "@/data/episode-refs";
-
-const refs: Ref[] = refsOf("s04e10");
+import { EpisodePage } from "@/components/episode-page";
+import { getEpisodeView } from "@/lib/episode-view.functions";
 
 export const Route = createFileRoute("/episodes/s04e10")({
   staticData: { sitemap: true },
   // The reference count for the title loads with the episode data, not with every page (page weight, 16 Nov 2026).
-  loader: async () => (await import("@/data/episode-stats")).episodeStats("s04e10").references,
-  head: ({ loaderData }) => episodeHead("s04e10", loaderData ?? 0),
+  // The reference list and the guest's header parts come from the server (page weight, 28 Nov 2026).
+  loader: () => getEpisodeView({ data: "s04e10" }),
+  head: ({ loaderData }) => episodeHead("s04e10", loaderData?.references ?? 0),
   component: () => (
     <EpisodePage
       id="s04e10"
-      refs={refs}
+      view={Route.useLoaderData()!}
       title="Ann Magnuson"
       subtitle="Actress, performance artist and singer · Club 57 · Bongwater, Pulsallama"
       released="Released 4 Sep 2024 · 1:07:52 as a podcast"

@@ -1,18 +1,17 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { episodeHead } from "@/lib/seo";
-import { EpisodePage, type Ref } from "@/components/episode-page";
-import { refsOf } from "@/data/episode-refs";
-
-const refs: Ref[] = refsOf("s06e04");
+import { EpisodePage } from "@/components/episode-page";
+import { getEpisodeView } from "@/lib/episode-view.functions";
 
 export const Route = createFileRoute("/episodes/s06e04")({
   staticData: { sitemap: true },
-  loader: async () => (await import("@/data/episode-stats")).episodeStats("s06e04").references,
-  head: ({ loaderData }) => episodeHead("s06e04", loaderData ?? 0),
+  // The reference list and the guest's header parts come from the server (page weight, 28 Nov 2026).
+  loader: () => getEpisodeView({ data: "s06e04" }),
+  head: ({ loaderData }) => episodeHead("s06e04", loaderData?.references ?? 0),
   component: () => (
     <EpisodePage
       id="s06e04"
-      refs={refs}
+      view={Route.useLoaderData()!}
       title="Raja"
       subtitle="LA in the 90s, from Arena to Oz"
       released="Released 9 Sep 2026 · 1:03:52 as a podcast"

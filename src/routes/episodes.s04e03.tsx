@@ -1,19 +1,18 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { episodeHead } from "@/lib/seo";
-import { EpisodePage, type Ref } from "@/components/episode-page";
-import { refsOf } from "@/data/episode-refs";
-
-const refs: Ref[] = refsOf("s04e03");
+import { EpisodePage } from "@/components/episode-page";
+import { getEpisodeView } from "@/lib/episode-view.functions";
 
 export const Route = createFileRoute("/episodes/s04e03")({
   staticData: { sitemap: true },
   // The reference count for the title loads with the episode data, not with every page (page weight, 16 Nov 2026).
-  loader: async () => (await import("@/data/episode-stats")).episodeStats("s04e03").references,
-  head: ({ loaderData }) => episodeHead("s04e03", loaderData ?? 0),
+  // The reference list and the guest's header parts come from the server (page weight, 28 Nov 2026).
+  loader: () => getEpisodeView({ data: "s04e03" }),
+  head: ({ loaderData }) => episodeHead("s04e03", loaderData?.references ?? 0),
   component: () => (
     <EpisodePage
       id="s04e03"
-      refs={refs}
+      view={Route.useLoaderData()!}
       title="Bebe Buell"
       subtitle="Model, Playboy Playmate, singer and rock memoirist · Max's Kansas City · Rebel Heart · Rebel Soul"
       released="Released 17 Jul 2024 · 1:13:58 as a podcast"

@@ -1,19 +1,18 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { episodeHead } from "@/lib/seo";
-import { EpisodePage, type Ref } from "@/components/episode-page";
-import { refsOf } from "@/data/episode-refs";
-
-const refs: Ref[] = refsOf("s02e11");
+import { EpisodePage } from "@/components/episode-page";
+import { getEpisodeView } from "@/lib/episode-view.functions";
 
 export const Route = createFileRoute("/episodes/s02e11")({
   staticData: { sitemap: true },
   // The reference count for the title loads with the episode data, not with every page (page weight, 16 Nov 2026).
-  loader: async () => (await import("@/data/episode-stats")).episodeStats("s02e11").references,
-  head: ({ loaderData }) => episodeHead("s02e11", loaderData ?? 0),
+  // The reference list and the guest's header parts come from the server (page weight, 28 Nov 2026).
+  loader: () => getEpisodeView({ data: "s02e11" }),
+  head: ({ loaderData }) => episodeHead("s02e11", loaderData?.references ?? 0),
   component: () => (
     <EpisodePage
       id="s02e11"
-      refs={refs}
+      view={Route.useLoaderData()!}
       title="Richard Boch"
       subtitle="Mudd Club doorman · artist and author of The Mudd Club"
       released="Released 17 Oct 2022 · 1:05:09 as a podcast"
