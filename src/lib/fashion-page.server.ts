@@ -103,11 +103,9 @@ const lookCard = (x: FashionItem) => ({
 // Lisa, 28 Nov 2026: "let's try to add looks to the designer's pages - only show looks where we have real photos of. do a
 // test here /library/designer/patricia-field". While outfits are off (LOOKS_SHOWN), these designer pages still show the
 // looks that have a real, free photo (src/data/look-photos.ts) - the photo, never a mannequin or a made picture.
-const PHOTO_LOOK_DESIGNERS = new Set(["patricia-field", "vivienne-westwood"]);
+// Every designer shows the looks we have a real photo of (Lisa 28 Nov); no mannequins.
 const photoLooksOf = (slug: string) =>
-  PHOTO_LOOK_DESIGNERS.has(slug)
-    ? ALL_LOOKS.filter((l) => LOOK_PHOTOS[l.slug] && (l.fashion.look?.designers.some((d) => d.slug === slug) || l.fashion.look?.who?.slug === slug))
-    : [];
+  ALL_LOOKS.filter((l) => LOOK_PHOTOS[l.slug] && (l.fashion.look?.designers.some((d) => d.slug === slug) || l.fashion.look?.who?.slug === slug));
 
 function base(it: FashionItem, kind: "designer" | "shop") {
   const e = entityBySlug[it.slug];
