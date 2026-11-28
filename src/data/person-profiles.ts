@@ -121,6 +121,30 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
       { id: "kvwOYRQ29Ys", title: "Marie Montana feat. David Ian Xtravaganza (Sveta & Tokoloshe Remix) - Johnny Dynell" },
     ],
   },
+  // Lisa, 28 Nov 2026 ("doesn't the polaroid show a different event? try to find out more online"; card "Warhol's show, Denise noted").
+  // Facts: Andy Warhol's diary for Tuesday 17 Feb 1987 (warholstars.org: Benjamin coordinated it, Miles Davis's $5,000 outfit with gold
+  // musical notes, "they even told me I walked too slow"); Wikipedia "Andy Warhol" (Koshin Satoh's show, his last public appearance).
+  // Denise (S05E07b) doesn't remember the designer and dates her own start to 1988, so her show may have been another one.
+  "fashion-show-at-the-tunnel": {
+    first: "the show",
+    story:
+      "Andy Warhol's last public appearance: on Tuesday 17 February 1987 he walked the runway at the Tunnel for the Japanese designer Koshin Satoh, next to Miles Davis in a $5,000 suit stitched with gold musical notes. The show was coordinated by his assistant Benjamin Liu, and Warhol wrote in his diary that they told him he walked too slow. Five days later he was dead. Really Denise got her name backstage at a Tunnel fashion show, but she doesn't remember the designer and only started going out around 1988, so hers may have been another show.",
+    timeline: [
+      ["17 Feb 1987", "Andy Warhol and Miles Davis walk in Koshin Satoh's fashion show at the Tunnel, coordinated by Benjamin Liu"],
+      ["22 Feb 1987", "Warhol dies after gallbladder surgery; the Tunnel show was his last public appearance"],
+      ["c. 1988", "Backstage at a Tunnel fashion show, the MC turns Denise into Really Denise"],
+    ],
+    liftedUp: [],
+    rooms: ["The Tunnel", "Nell's"],
+    said: [
+      { episode: "s05e01", who: "Nell Campbell", time: "00:33:14", context: "James says Nell's was the last place Andy went before he died; Nell puts him at the Tunnel show first", quote: "Tunnel fashion show, but the last place he partied was Nell's. He and I became pals in that time." },
+      { episode: "s05e07b", who: "Really Denise", time: "00:37:10", context: "How Denise got her name, backstage at a Tunnel fashion show", quote: "I remember at the Tunnel, I was going to be in a fashion show. So the MC was going to announce all of us as we came out. So he came backstage to ask me what my name was... I just said, well, my name's really Denise, but he's like, that's it, Really Denise. And it stuck." },
+      { episode: "s05e07b", who: "James St. James", time: "00:38:11", context: "James asks whether it was Warhol's show", quote: "Was that the fashion show that Andy Warhol's last, because didn't Andy Warhol die the night that he walked in a fashion show? I seem to remember." },
+      { episode: "s05e07b", who: "Really Denise", time: "00:38:27", context: "Denise can't say whose show it was", quote: "That was before. I don't even recall who the fashion designer was, or what I was wearing. I literally only recall that's where I got my name." },
+    ],
+    also: { heading: "On the runway", names: ["Andy Warhol", "Miles Davis", "Really Denise", "Nell Campbell"] },
+    venueLibrary: false,
+  },
   // Lisa, 28 Nov 2026 on Stephan Lupino's page: "create foto for petting zoo party and create page". All from S05E07 part B.
   "petting-zoo-party": {
     first: "the petting zoo party",
@@ -339,6 +363,30 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
       { episode: "s05e07b", who: "James St. James", time: "00:55:20", context: "James asks Really Denise about the Tunnel kids", quote: "Magenta? I think you wanted us to try and find Magenta, right? It makes me think of Magenta, Fuchsia Dahl and Harley Quinn." },
     ],
     also: { heading: "The Tunnel kids", names: ["Really Denise", "Jenny Go-Getter", "Michael Tron", "Magenta", "Julie Jewels", "Oliver Twisted", "Harley Quinn (Tunnel kid)", "Zaldy"] },
+  },
+
+  // Facts: Wikipedia (Mario Testino). Alive. Living-people rule: nothing beyond his work (the 2018 allegations stay off the page).
+  "mario-testino": {
+    first: "Mario",
+    story:
+      "The Peruvian fashion photographer who went from Lima to London in 1976, waited tables while he assisted in other people's studios, and became the man behind the Vogue covers, the Gucci campaigns with Tom Ford and Princess Diana's last portraits. At Susanne Bartsch's Love Ball in Paris, at the Folies Bergère, he swapped the camera for a dress: he came in drag, strutting around with five supermodels.",
+    timeline: [
+      ["30 Oct 1954", "Born in Lima, Peru"],
+      ["1976", "Leaves economics behind and moves to London to study photography; assists in John Vickers' and Paul Nugent's studios and works as a waiter"],
+      ["1983", "His first pictures in Vogue"],
+      ["Mid-1990s", "Gucci campaigns with Tom Ford and Carine Roitfeld"],
+      ["Early 1990s", "Susanne Bartsch's Love Ball at the Folies Bergère in Paris: he comes in drag with five supermodels"],
+      ["1997", "Photographs Diana, Princess of Wales, for Vanity Fair"],
+      ["2002", "Portraits at the National Portrait Gallery in London"],
+      ["2012", "Opens MATE, his non-profit museum and association in Lima"],
+      ["2014", "Honorary OBE"],
+    ],
+    liftedUp: [],
+    rooms: ["Love Ball", "Vogue magazine"],
+    said: [
+      { episode: "s02e03", who: "Susanne Bartsch", time: "00:46:40", context: "Susanne on her Love Ball in Paris, at the Folies Bergère", quote: "Well, everything was... Mario Testino came as like in drag. Mario Testino was in drag with five supermodels just strutting around." },
+    ],
+    also: { heading: "At the Love Ball", names: ["Susanne Bartsch", "Willi Ninja", "Marc Jacobs", "André Leon Talley", "Leigh Bowery", "Zaldy"] },
   },
 
   // Facts: Galerija Fotografija (Ljubljana, "80's in NY", 2016-17), L'Oeil de la Photographie, Zoe Lund's 1988 statement on

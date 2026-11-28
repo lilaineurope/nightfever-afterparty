@@ -79,11 +79,16 @@ import colleenWeinsteinPolaroid from "@/assets/people/colleen-weinstein-polaroid
 import pettingZooPartyPhoto from "@/assets/people/petting-zoo-party-photo.webp";
 import pettingZooPartyPhotoPhone from "@/assets/people/petting-zoo-party-photo-phone.webp";
 import pettingZooPartyPolaroid from "@/assets/people/petting-zoo-party-polaroid.webp";
+import tunnelFashionShowPhoto from "@/assets/people/fashion-show-at-the-tunnel-photo.webp";
+import tunnelFashionShowPhotoPhone from "@/assets/people/fashion-show-at-the-tunnel-photo-phone.webp";
+import tunnelFashionShowPolaroid from "@/assets/people/fashion-show-at-the-tunnel-polaroid.webp";
 import venusXtravaganzaPhoto from "@/assets/people/venus-xtravaganza-photo.webp";
 import venusXtravaganzaPolaroid from "@/assets/people/venus-xtravaganza-polaroid.webp";
 import davidIanXtravaganzaPhoto from "@/assets/people/david-ian-xtravaganza-photo.webp";
 import davidIanXtravaganzaPolaroid from "@/assets/people/david-ian-xtravaganza-polaroid.webp";
 import stephanLupinoPhoto from "@/assets/people/stephan-lupino-photo.webp";
+import marioTestinoPhoto from "@/assets/people/mario-testino-photo.webp";
+import marioTestinoPolaroid from "@/assets/people/mario-testino-polaroid.webp";
 import stephanLupinoPolaroid from "@/assets/people/stephan-lupino-polaroid.webp";
 import christopherStreetPhoto from "@/assets/people/christopher-street-photo.webp";
 import christopherStreetPolaroid from "@/assets/people/christopher-street-polaroid.webp";
@@ -743,6 +748,18 @@ import zandraRhodesPolaroid from "@/assets/people/zandra-rhodes-polaroid.webp";
 
 import alexanderMcqueenPhoto from "@/assets/people/alexander-mcqueen-photo.webp";
 import alexanderMcqueenPolaroid from "@/assets/people/alexander-mcqueen-polaroid.webp";
+import cocoChanelPhoto from "@/assets/people/coco-chanel-photo.webp";
+import cocoChanelPolaroid from "@/assets/people/coco-chanel-polaroid.webp";
+import guccioGucciPhoto from "@/assets/people/guccio-gucci-photo.webp";
+import guccioGucciPolaroid from "@/assets/people/guccio-gucci-polaroid.webp";
+import ralphLaurenPhoto from "@/assets/people/ralph-lauren-photo.webp";
+import ralphLaurenPolaroid from "@/assets/people/ralph-lauren-polaroid.webp";
+import milenaCanoneroPhoto from "@/assets/people/milena-canonero-photo.webp";
+import milenaCanoneroPolaroid from "@/assets/people/milena-canonero-polaroid.webp";
+import michaelAndHushiPhoto from "@/assets/people/michael-and-hushi-photo.webp";
+import michaelAndHushiPolaroid from "@/assets/people/michael-and-hushi-polaroid.webp";
+import stevieStewartAndDavidHolahPhoto from "@/assets/people/stevie-stewart-and-david-holah-photo.webp";
+import stevieStewartAndDavidHolahPolaroid from "@/assets/people/stevie-stewart-and-david-holah-polaroid.webp";
 
 export type PersonPortrait = {
   photo: string;
@@ -1130,7 +1147,9 @@ export const PERSON_PORTRAITS: Record<string, PersonPortrait> = {
   "venus-xtravaganza": { photo: venusXtravaganzaPhoto, polaroid: venusXtravaganzaPolaroid, focus: "30%", credit: "Illustration made with Gemini, not a photo" },
   "david-ian-xtravaganza": { photo: davidIanXtravaganzaPhoto, polaroid: davidIanXtravaganzaPolaroid, focus: "30%", credit: "Illustration made with Gemini, not a photo" },
   "stephan-lupino": { photo: stephanLupinoPhoto, polaroid: stephanLupinoPolaroid, focus: "30%", credit: "Illustration made with Gemini, not a photo" },
+  "mario-testino": { photo: marioTestinoPhoto, polaroid: marioTestinoPolaroid, focus: "30%", credit: "Illustration made with Gemini, not a photo" },
   "christopher-street": { photo: christopherStreetPhoto, polaroid: christopherStreetPolaroid, focus: "50%", credit: "Christopher Street Liberation Day, 28 June 1970 - still from Lilli Vincenz's film Gay and Proud (public domain, Library of Congress)" },
+  "fashion-show-at-the-tunnel": { photo: tunnelFashionShowPhoto, phone: tunnelFashionShowPhotoPhone, polaroid: tunnelFashionShowPolaroid, focus: "50%", credit: "Header and polaroid: the runway down the Tunnel's old railway tunnel, 17 Feb 1987, drawn for the AFTERPARTY - models seen from behind, no real faces" },
   "petting-zoo-party": { photo: pettingZooPartyPhoto, phone: pettingZooPartyPhotoPhone, polaroid: pettingZooPartyPolaroid, focus: "50%", credit: "Header and polaroid: the Tunnel basement dressed as a petting zoo, drawn for the AFTERPARTY - no people shown" },
   "love-ball": { photo: loveBallPhoto, polaroid: loveBallPolaroid, focus: "40%", credit: "Invitation: The Love Ball, Roseland, 1989 - photo via Gallery 98" },
   voguing: { photo: voguingPhoto, polaroid: voguingPolaroid, focus: "50%", credit: "Photo: S Pakhrin, Voguing Masquerade Ball, 2016, CC BY 2.0, via Wikimedia Commons" },
@@ -1147,4 +1166,12 @@ export const PERSON_PORTRAITS: Record<string, PersonPortrait> = {
   // Lisa, 28 Nov 2026: Gemini refused his real face; "alexander g" + "publish": a still from the CC BY 3.0 Nowness/Tate film of
   // Nick Waplington's photos of him at work on The Horn of Plenty (2009), at a fitting in his light blue shirt.
   "alexander-mcqueen": { photo: alexanderMcqueenPhoto, polaroid: alexanderMcqueenPolaroid, focus: "28%", credit: "Portrait after a still from Nick Waplington / Alexander McQueen: Working Process (Nowness for Tate, 2015, CC BY 3.0), in our photocopy style" },
+  // Library "Designers & labels" shelf covers (Lisa 28 Nov "designers & labels need cover pictures"). Gemini refused Chanel, Gucci,
+  // Ralph Lauren and Canonero: free Commons photos instead. Michael & Hushi drawn by Gemini; BodyMap pair from their two Gemini drawings.
+  "coco-chanel": { photo: cocoChanelPhoto, polaroid: cocoChanelPolaroid, focus: "30%", credit: "Portrait after a 1931 photo from the Los Angeles Times Photographic Archive, UCLA (CC BY 4.0), in our photocopy style" },
+  "guccio-gucci": { photo: guccioGucciPhoto, polaroid: guccioGucciPolaroid, focus: "30%", credit: "Portrait after a photo from about 1940 (photographer unknown, public domain), in our photocopy style" },
+  "ralph-lauren": { photo: ralphLaurenPhoto, polaroid: ralphLaurenPolaroid, focus: "30%", credit: "Portrait after a 2018 video still by YES Network (CC BY 3.0), in our photocopy style" },
+  "milena-canonero": { photo: milenaCanoneroPhoto, polaroid: milenaCanoneroPolaroid, focus: "30%", credit: "Portrait after a photo by DavidPMaynard at the Locarno Film Festival, 2025 (CC BY-SA 4.0), in our photocopy style" },
+  "michael-and-hushi": { photo: michaelAndHushiPhoto, polaroid: michaelAndHushiPolaroid, focus: "30%", credit: "Illustration made with Gemini, not a photo" },
+  "stevie-stewart-and-david-holah": { photo: stevieStewartAndDavidHolahPhoto, polaroid: stevieStewartAndDavidHolahPolaroid, focus: "30%", credit: "Illustration made with Gemini, not a photo" },
 };
