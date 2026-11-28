@@ -1,7 +1,6 @@
 import { useState, type ReactNode } from "react";
 import { Link } from "@tanstack/react-router";
 import { Timestamp } from "@/components/episode-player";
-import { EntityLink } from "@/components/entity-link";
 import { NamePile } from "@/components/name-pile";
 import { EntityText } from "@/components/entity-text";
 import { polaroidThumb } from "@/lib/polaroids";
@@ -12,7 +11,6 @@ import { QuoteName } from "@/components/quote-name";
 import { ProfileVideos } from "@/components/profile-videos";
 
 const h = "text-xs font-semibold uppercase tracking-[0.2em] text-pink";
-const chip = "rounded-full border border-border bg-secondary px-3 py-1 text-xs text-secondary-foreground transition hover:border-pink hover:bg-pink hover:text-pink-foreground";
 const TILT = [-2, 1.5, -1, 2, -1.5, 1];
 /** At most nine boxes on the wall (Lisa's quote-wall rule); a More button opens the rest. */
 const SHOW = 9;

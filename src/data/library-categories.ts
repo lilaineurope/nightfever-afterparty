@@ -50,7 +50,5 @@ export const LIBRARY_CATEGORIES: LibraryCategory[] = [
 
 export { DEFAULT_CATEGORY };
 if (LIBRARY_CATEGORIES[0]!.key !== DEFAULT_CATEGORY) throw new Error("DEFAULT_CATEGORY must be the first Library category");
-export const categoryOf = (key: string | undefined): LibraryCategory =>
-  LIBRARY_CATEGORIES.find((c) => c.key === key) ?? LIBRARY_CATEGORIES[0]!;
 
 export { droppedInAfterparty, inEpisode, firstTimeIn } from "./library-filters";

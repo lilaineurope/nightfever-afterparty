@@ -9,7 +9,7 @@ import { episodePath, type Episode } from "@/data/episodes";
 // infographic): the mentor at the top, every person they helped under them (lifted / stood by / opened a door, with the
 // moment and who tells it), and the people those went on to help underneath, dashed. A tree on its side on phones.
 // Light: takes plain data (src/lib/mentor-tree.ts); names link through EntityLink, so the page must know them
-// (card pages: recorded in card-view.server.ts; episode pages: full-links).
+// (recorded on the server: card-view.server.ts for card pages, episode-view.server.ts for AFTERPARTY pages).
 export function MentorTree({ t, badge, title = "Family tree", foldable = false }: {
   t: MentorTreeData;
   badge?: ReactNode;

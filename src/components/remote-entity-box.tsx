@@ -4,7 +4,7 @@ import { LinkDataProvider, type LinkData } from "@/lib/link-index";
 import { getEntityBox } from "@/lib/entity-box.functions";
 import type { BoxData } from "@/lib/home-view";
 
-// The same box as EntityBox (src/components/entity-box.tsx), but the server works out its contents when it opens (page
+// The A–Z box that opens on a page (it replaced EntityBox, removed 29 Nov 2026); the server works out its contents when it opens (page
 // weight, 28 Nov 2026), so the page around it doesn't download the whole A–Z. Boxes already opened stay remembered.
 const seen = new Map<string, { box: BoxData; links: LinkData } | null>();
 

@@ -321,7 +321,7 @@ export function TrailerJukebox({ trailers, name }: { trailers: Trailer[]; name: 
         <div className="lit-jbx-r">
         {list.length > 1 && (
           <ol className="lit-jbx-sel">
-            {list.map((t, i) => (
+            {list.map((t) => (
               <li key={t.id}>
                 <button type="button" aria-pressed={showing.id === t.id && !!now} onClick={() => setNow(t)}>
                   <i aria-hidden>{showing.id === t.id && !!now ? "♫" : "▶"}</i>

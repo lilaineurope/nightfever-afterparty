@@ -155,11 +155,20 @@ export function episodeView(id: string): EpisodeView | null {
       }
     }
   }
+  // The family tree's names link too (its grandchildren aren't in the guest's own mentor lines).
+  const tree = e ? mentorTreeOf(e.slug) : null;
+  if (tree) {
+    L.name(tree.name);
+    for (const k of tree.kids) {
+      L.name(k.name.replace(/ \(as heard\)$/, ""));
+      for (const g of k.grand) L.name(g.name.replace(/ \(as heard\)$/, ""));
+    }
+  }
   const view: EpisodeView = {
     references: raw.length,
     refs,
     about,
-    tree: e ? mentorTreeOf(e.slug) : null,
+    tree,
     connector: e ? connectorRank(e.slug) : null,
     hasLibrary: e ? (({ works, picks, ideas, tips }) => works.length + picks.length + ideas.length + tips.length > 0)(libraryOf(e.slug)) : false,
     links: L.data,

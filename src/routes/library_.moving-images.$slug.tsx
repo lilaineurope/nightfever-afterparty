@@ -141,7 +141,7 @@ function BigJukebox({ v }: { v: ScreenPageView }) {
         </div>
         {list.length > 1 && (
           <ol className="lit-jbx-sel scr-sel">
-            {list.map((t, i) => (
+            {list.map((t) => (
               <li key={t.id}>
                 <button type="button" aria-pressed={now?.id === t.id} onClick={() => setNow(t)}>
                   <i aria-hidden>{now?.id === t.id ? "♫" : "▶"}</i>

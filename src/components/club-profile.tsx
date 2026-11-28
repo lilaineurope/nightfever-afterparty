@@ -1,6 +1,5 @@
 import type { ReactNode } from "react";
 import { Link } from "@tanstack/react-router";
-import { EntityLink } from "@/components/entity-link";
 import { NamePile } from "@/components/name-pile";
 import { EntityText } from "@/components/entity-text";
 import type { ClubProfile } from "@/data/club-profiles";
@@ -9,7 +8,6 @@ import { ClubCrowd } from "@/components/club-crowd";
 import type { ClubCrowdView, SaidBox } from "@/lib/card-view";
 
 const h = "text-xs font-semibold uppercase tracking-[0.2em] text-pink";
-const chip = "rounded-full border border-border bg-secondary px-3 py-1 text-xs text-secondary-foreground transition hover:border-pink hover:bg-pink hover:text-pink-foreground";
 
 /** Club pages (Lisa, 13 Nov 2026): dates, story, "What the guests say", the club's story, its stage and the rooms around it.
  *  Built like the In memoriam sections and sits above the usual A–Z card sections. */

@@ -224,10 +224,4 @@ export function libraryOf(
   return { works, picks, ideas, tips, episode };
 }
 
-/** Every person the site knows made something (for the check in works.test.ts and the gap list). */
-export function allMakers(): string[] {
-  INDEX ??= build();
-  return [...INDEX.keys()];
-}
-
 export type { MadeRole };

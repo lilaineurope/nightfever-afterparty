@@ -87,16 +87,10 @@ export type CardView = {
   guest: string | null;
   refs: Ref[];
   events: SceneEvent[];
-  /** "Also named on these cards" */
-  named: { slug: string; name: string; episode?: string | undefined; short?: string | undefined }[];
-  inGuestStories: { slug: string; name: string }[];
-  /** Club, In memoriam, person and diary pages whose story names this card (two-way story links, Lisa 27 Nov 2026). */
-  onPages: { slug: string; name: string; kind: string }[];
   /** Pictures for the names in the story box (rooms, lifted up, stage, also): name -> polaroid or cover. */
   faces: Record<string, { src: string; framed?: boolean; mast?: "light" | "dark" }>;
-  /** "In the same rooms" */
-  related: { slug: string; name: string }[];
-  /** The one Connections box (28 Nov 2026): named / onPages / inGuestStories / related merged, each name once, grouped. */
+  /** The one Connections box (28 Nov 2026): also named on these cards, story pages that name it (two-way story links),
+   *  guests' stories and "in the same rooms", merged, each name once, grouped (card-view.server.ts connectionsOf). */
   connections: { heading: string; items: { slug: string; name: string; sub?: string }[] }[];
   /** The card's own Jukebox entry (songs, artists, stage bands get a player). */
   music: { name: string; shelf: string; spotify?: string | undefined } | null;

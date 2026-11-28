@@ -1,6 +1,5 @@
 import { Link } from "@tanstack/react-router";
 import { Timestamp } from "@/components/episode-player";
-import { EntityLink } from "@/components/entity-link";
 import { NamePile } from "@/components/name-pile";
 import { ProfileVideos } from "@/components/profile-videos";
 import { EntityText } from "@/components/entity-text";
@@ -10,7 +9,6 @@ import type { Memoriam } from "@/data/memoriam";
 import { QuoteName } from "@/components/quote-name";
 
 const h = "text-xs font-semibold uppercase tracking-[0.2em] text-pink";
-const chip = "rounded-full border border-border bg-secondary px-3 py-1 text-xs text-secondary-foreground transition hover:border-pink hover:bg-pink hover:text-pink-foreground";
 const TILT = [-2, 1.5, -1, 2, -1.5, 1];
 
 /** In memoriam (Lisa, 4 Nov 2026, option C): dates, story, "Remembered by the guests" wall, and their story box.
