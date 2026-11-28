@@ -40,7 +40,7 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
     story:
       "One of the first Tunnel kids in the basement, and Really Denise's party partner: the two of them were on a million invitations together. Today she writes novels as Jennifer Banash, among them White Lines, about a teenager's nights in the clubs of 1980s New York.",
     timeline: [
-      ["Late 1980s", "One of the Tunnel kids in the basement, with Really Denise, Michael Tron, Magenta and Oliver Twisted"],
+      ["Late 1980s", "One of the Tunnel kids in the basement, with Really Denise, Michael Tronn, Magenta and Oliver Twisted"],
       ["Late 1980s", "Throws parties at the Tunnel with Really Denise, among them a petting zoo in the basement, with bales of hay and Zaldy dancing in a cage as a zebra"],
       ["2006", "First novel as Jennifer Banash: Hollywoodland, an American fairy tale"],
       ["2008", "The Elite, the first of three books in a series for teenagers from Berkley JAM"],
@@ -58,7 +58,7 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
       { episode: "s05e07b", who: "Really Denise", time: "00:44:23", context: "Their favourite party: the petting zoo in the Tunnel basement", quote: "The favorite party I ever did with Jenny was the petting zoo. So we decided we were going to do a petting zoo party in the basement. I found this flower shop in the flower district that had hay, and I had them deliver bales of hay into the basement of the Tunnel." },
       { episode: "s05e07b", who: "Really Denise", time: "00:53:57", context: "Jenny today: Jennifer Banash, novelist, ghostwriter and editor", quote: "You mentioned Jenny Go-Getter earlier. I'm still friendly with her... Jenny got in touch with me and said, Denise, I'll edit your book for free. She's written four YA novels, which is young adult novels. Her day job is as a ghostwriter and an editor." },
     ],
-    also: { heading: "The Tunnel kids", names: ["Really Denise", "Michael Tron", "Magenta", "Julie Jewels", "Oliver Twisted", "Harley Quinn (Tunnel kid)", "Fuchsia Dahl", "Zaldy", "Stephan Lupino"] },
+    also: { heading: "The Tunnel kids", names: ["Really Denise", "Michael Tronn", "Magenta", "Julie Jewels", "Oliver Twisted", "Harley Quinn (Tunnel kid)", "Fuchsia Dahl", "Zaldy", "Stephan Lupino"] },
     // Already in the S05E07b AFTERPARTY playlist.
     videos: [{ id: "j164z_j1U-U", title: "Jennifer Banash on the feminist stories in her books and her life (You, Me, and The Girls Podcast)" }],
   },
@@ -263,7 +263,7 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
       ["Late 1980s", "One of the Tunnel kids in the basement, and one of the first club kids"],
       ["Summer 1987", "Wins Face at a ball at the Elks Lodge in Harlem and brings the trophy down to the Tunnel at 4 am; the club kids follow her uptown as the House of Pancakes"],
       ["Late 1980s", "On the ball scene, people play her off against Michelle Visage: the same pale skin and blonde ponytail"],
-      ["Late 1980s", "Stars with Michael Tron in Nelson Sullivan's tape The Club Kids Go To Boston"],
+      ["Late 1980s", "Stars with Michael Tronn in Nelson Sullivan's tape The Club Kids Go To Boston"],
       ["1992", "Jackie 60's great award line: Bring us the head of Julie Jewels"],
     ],
     liftedUp: [],
@@ -275,14 +275,14 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
       { episode: "s01e01", who: "Dianne Brill", time: "00:44:37", context: "Dianne on her ex dressing Julie up to look like her", quote: "There was a girl, Julie Jewels, I know she was a friend of yours, beautiful girl, right? Beautiful. And he would start dressing her up like me... I never got to know her because I didn't like that he had done that. So it wasn't her. It was him." },
       { episode: "s06e03", who: "Johnny Dynell", time: "00:47:35", context: "Johnny and Chi Chi Valenti on Jackie 60's best award line, 1992", quote: "Bring us the head of Julie Jewels. (Chi Chi: Was our great award. And that was so early on in Jackie. That was 1992. And we could never top it.)" },
     ],
-    also: { heading: "The Tunnel kids", names: ["Really Denise", "Jenny Go-Getter", "Michael Tron", "Magenta", "Oliver Twisted", "Harley Quinn (Tunnel kid)", "Fuchsia Dahl", "Zaldy"] },
+    also: { heading: "The Tunnel kids", names: ["Really Denise", "Jenny Go-Getter", "Michael Tronn", "Magenta", "Oliver Twisted", "Harley Quinn (Tunnel kid)", "Fuchsia Dahl", "Zaldy"] },
     videos: [
       { id: "LfMtJo4Ag5E", title: "The Club Kids Go To Boston, starring Julie Jewels and Mikel Tron (Nelson Sullivan)" },
       { id: "E0R2pZreMBA", title: "Club Kid, Julie Jewels (Retro Room)" },
     ],
   },
 
-  "michael-tron": {
+  "michael-tronn": {
     first: "Michael",
     story:
       "A Tunnel kid from the Upper East Side, there in the basement before the club kids. Really Denise loved his crazy creativity and his pointy hair, and they are still friends. He went to high school with Lincoln Palsgrove and Jennifer Rubell, and into the Palladium with her.",
@@ -296,8 +296,8 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
     rooms: ["The Tunnel", "Palladium"],
     said: [
       { episode: "s05e07b", who: "Really Denise", time: "00:53:04", context: "Denise is still friends with him", quote: "Yes, love him, still friends with him. I just loved his crazy creativity and his pointy hair. And I remember his mother's apartment on the Upper East Side. I went up there, with a view over Central Park. Fabulous." },
-      { episode: "s04e04", who: "Zaldy", time: "00:21:01", context: "Zaldy on the people of the Tunnel years", quote: "People like Michael Tron and James, I mean, everyone was so interesting, you know. And it was fun. It was just what we did. We saw so much of each other, and usually at nighttime, and usually just for fun and dancing and drinking and having a good time." },
-      { episode: "s06e06", who: "Lincoln Palsgrove IV", time: "00:14:20", context: "Lincoln and Michael went to high school with Jennifer Rubell", quote: "...was friends with through high school, and Michael Tron was as well, was Jennifer Rubell. So we would go together to the Palladium with Jennifer. And of course, Jennifer had carte blanche, being Steve's niece." },
+      { episode: "s04e04", who: "Zaldy", time: "00:21:01", context: "Zaldy on the people of the Tunnel years", quote: "People like Michael Tronn and James, I mean, everyone was so interesting, you know. And it was fun. It was just what we did. We saw so much of each other, and usually at nighttime, and usually just for fun and dancing and drinking and having a good time." },
+      { episode: "s06e06", who: "Lincoln Palsgrove IV", time: "00:14:20", context: "Lincoln and Michael went to high school with Jennifer Rubell", quote: "...was friends with through high school, and Michael Tronn was as well, was Jennifer Rubell. So we would go together to the Palladium with Jennifer. And of course, Jennifer had carte blanche, being Steve's niece." },
     ],
     also: { heading: "The Tunnel kids", names: ["Really Denise", "Jenny Go-Getter", "Magenta", "Julie Jewels", "Oliver Twisted", "Harley Quinn (Tunnel kid)", "Fuchsia Dahl", "Zaldy"] },
     videos: [
@@ -310,7 +310,7 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
     story:
       "One of the Tunnel kids in the basement in the late 1980s, before the club kids. Really Denise lights up at the name, and James and the show tried to find her.",
     timeline: [
-      ["Late 1980s", "One of the Tunnel kids in the basement of the Tunnel, with Really Denise, Jenny Go-Getter and Michael Tron, before the club kids"],
+      ["Late 1980s", "One of the Tunnel kids in the basement of the Tunnel, with Really Denise, Jenny Go-Getter and Michael Tronn, before the club kids"],
       ["Today", "No photo of Magenta from those nights has turned up yet: if you have one, the suggestion box at the foot of this page is the place"],
     ],
     liftedUp: [],
@@ -318,13 +318,13 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
     said: [
       { episode: "s05e07b", who: "James St. James", time: "00:55:20", context: "James asks Really Denise about the Tunnel kids", quote: "Magenta? I think you wanted us to try and find Magenta, right? It makes me think of Magenta, Fuchsia Dahl and Harley Quinn." },
     ],
-    also: { heading: "The Tunnel kids", names: ["Really Denise", "Jenny Go-Getter", "Michael Tron", "Julie Jewels", "Oliver Twisted", "Harley Quinn (Tunnel kid)", "Fuchsia Dahl", "Zaldy"] },
+    also: { heading: "The Tunnel kids", names: ["Really Denise", "Jenny Go-Getter", "Michael Tronn", "Julie Jewels", "Oliver Twisted", "Harley Quinn (Tunnel kid)", "Fuchsia Dahl", "Zaldy"] },
   },
   "oliver-twisted": {
     story:
       "One of the Tunnel kids in the basement in the late 1980s, before the club kids: James St. James names him with Really Denise, Jenny Go-Getter, Harley Quinn and Fuchsia Dahl.",
     timeline: [
-      ["Late 1980s", "One of the Tunnel kids in the basement of the Tunnel, with Really Denise, Jenny Go-Getter and Michael Tron, before the club kids"],
+      ["Late 1980s", "One of the Tunnel kids in the basement of the Tunnel, with Really Denise, Jenny Go-Getter and Michael Tronn, before the club kids"],
       ["Today", "No photo of Oliver from those nights has turned up yet: if you have one, the suggestion box at the foot of this page is the place"],
     ],
     liftedUp: [],
@@ -332,13 +332,13 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
     said: [
       { episode: "s06e06", who: "James St. James", time: "00:11:35", context: "The Tunnel kids in the basement, before the club kids", quote: "Back before it was the club kids, when it was the Tunnel kids, and they were all in the basement, and it was a group of young kids... Really Denise, Jenny Go-Getter, Oliver Twisted, Harley Quinn, Fuchsia Dahl, a number of those kids." },
     ],
-    also: { heading: "The Tunnel kids", names: ["Really Denise", "Jenny Go-Getter", "Michael Tron", "Magenta", "Julie Jewels", "Harley Quinn (Tunnel kid)", "Fuchsia Dahl", "Zaldy"] },
+    also: { heading: "The Tunnel kids", names: ["Really Denise", "Jenny Go-Getter", "Michael Tronn", "Magenta", "Julie Jewels", "Harley Quinn (Tunnel kid)", "Fuchsia Dahl", "Zaldy"] },
   },
   "harley-quinn": {
     story:
       "One of the Tunnel kids in the basement in the late 1980s, before the club kids, and no relation to the comic-book Harley Quinn: James St. James names her with Really Denise, Jenny Go-Getter, Oliver Twisted and Fuchsia Dahl.",
     timeline: [
-      ["Late 1980s", "One of the Tunnel kids in the basement of the Tunnel, with Really Denise, Jenny Go-Getter and Michael Tron, before the club kids"],
+      ["Late 1980s", "One of the Tunnel kids in the basement of the Tunnel, with Really Denise, Jenny Go-Getter and Michael Tronn, before the club kids"],
       ["Today", "No photo of Harley from those nights has turned up yet: if you have one, the suggestion box at the foot of this page is the place"],
     ],
     liftedUp: [],
@@ -347,13 +347,13 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
       { episode: "s06e06", who: "James St. James", time: "00:11:35", context: "The Tunnel kids in the basement, before the club kids", quote: "Back before it was the club kids, when it was the Tunnel kids, and they were all in the basement, and it was a group of young kids... Really Denise, Jenny Go-Getter, Oliver Twisted, Harley Quinn, Fuchsia Dahl, a number of those kids." },
       { episode: "s05e07b", who: "James St. James", time: "00:55:20", context: "James asks Really Denise about the Tunnel kids", quote: "Magenta? I think you wanted us to try and find Magenta, right? It makes me think of Magenta, Fuchsia Dahl and Harley Quinn." },
     ],
-    also: { heading: "The Tunnel kids", names: ["Really Denise", "Jenny Go-Getter", "Michael Tron", "Magenta", "Julie Jewels", "Oliver Twisted", "Fuchsia Dahl", "Zaldy"] },
+    also: { heading: "The Tunnel kids", names: ["Really Denise", "Jenny Go-Getter", "Michael Tronn", "Magenta", "Julie Jewels", "Oliver Twisted", "Fuchsia Dahl", "Zaldy"] },
   },
   "fuchsia-dahl": {
     story:
       "One of the Tunnel kids in the basement in the late 1980s, before the club kids: James St. James names Fuchsia Dahl with Really Denise, Jenny Go-Getter, Oliver Twisted and Harley Quinn.",
     timeline: [
-      ["Late 1980s", "One of the Tunnel kids in the basement of the Tunnel, with Really Denise, Jenny Go-Getter and Michael Tron, before the club kids"],
+      ["Late 1980s", "One of the Tunnel kids in the basement of the Tunnel, with Really Denise, Jenny Go-Getter and Michael Tronn, before the club kids"],
       ["Today", "No photo of Fuchsia from those nights has turned up yet: if you have one, the suggestion box at the foot of this page is the place"],
     ],
     liftedUp: [],
@@ -362,20 +362,20 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
       { episode: "s06e06", who: "James St. James", time: "00:11:35", context: "The Tunnel kids in the basement, before the club kids", quote: "Back before it was the club kids, when it was the Tunnel kids, and they were all in the basement, and it was a group of young kids... Really Denise, Jenny Go-Getter, Oliver Twisted, Harley Quinn, Fuchsia Dahl, a number of those kids." },
       { episode: "s05e07b", who: "James St. James", time: "00:55:20", context: "James asks Really Denise about the Tunnel kids", quote: "Magenta? I think you wanted us to try and find Magenta, right? It makes me think of Magenta, Fuchsia Dahl and Harley Quinn." },
     ],
-    also: { heading: "The Tunnel kids", names: ["Really Denise", "Jenny Go-Getter", "Michael Tron", "Magenta", "Julie Jewels", "Oliver Twisted", "Harley Quinn (Tunnel kid)", "Zaldy"] },
+    also: { heading: "The Tunnel kids", names: ["Really Denise", "Jenny Go-Getter", "Michael Tronn", "Magenta", "Julie Jewels", "Oliver Twisted", "Harley Quinn (Tunnel kid)", "Zaldy"] },
   },
 
-  // Facts: Wikipedia (Mario Testino); the Paris ball: Museum at FIT, Fashion Underground (Ballade de l'Amour), date from AP's 19 Oct 1992 caption, AIDES from A Shaded View on Fashion. Alive. Living-people rule: nothing beyond his work (the 2018 allegations stay off the page).
+  // Facts: Wikipedia (Mario Testino); the Paris ball: Museum at FIT, Fashion Underground (Balade de l'Amour), date from AP's 19 Oct 1992 caption, AIDES from A Shaded View on Fashion. Alive. Living-people rule: nothing beyond his work (the 2018 allegations stay off the page).
   "mario-testino": {
     first: "Mario",
     story:
-      "The Peruvian fashion photographer who went from Lima to London in 1976, waited tables while he assisted in other people's studios, and became the man behind the Vogue covers, the Gucci campaigns with Tom Ford and Princess Diana's last portraits. At the Ballade de l'Amour, Susanne Bartsch's Paris Love Ball at the Folies Bergère on 19 October 1992, he swapped the camera for a dress: he came in drag, strutting around with five supermodels.",
+      "The Peruvian fashion photographer who went from Lima to London in 1976, waited tables while he assisted in other people's studios, and became the man behind the Vogue covers, the Gucci campaigns with Tom Ford and Princess Diana's last portraits. At the Balade de l'Amour, Susanne Bartsch's Paris Love Ball at the Folies Bergère on 19 October 1992, he swapped the camera for a dress: he came in drag, strutting around with five supermodels.",
     timeline: [
       ["30 Oct 1954", "Born in Lima, Peru"],
       ["1976", "Leaves economics behind and moves to London to study photography; assists in John Vickers' and Paul Nugent's studios and works as a waiter"],
       ["1983", "His first pictures in Vogue"],
       ["Mid-1990s", "Gucci campaigns with Tom Ford and Carine Roitfeld"],
-      ["19 Oct 1992", "The Ballade de l'Amour, Susanne Bartsch's AIDS benefit for AIDES at the Folies Bergère in Paris (RuPaul hosts, Boy George sings): he comes in drag with five supermodels"],
+      ["19 Oct 1992", "The Balade de l'Amour, Susanne Bartsch's AIDS benefit for AIDES at the Folies Bergère in Paris (RuPaul hosts, Boy George sings): he comes in drag with five supermodels"],
       ["1997", "Photographs Diana, Princess of Wales, for Vanity Fair"],
       ["2002", "Portraits at the National Portrait Gallery in London"],
       ["2012", "Opens MATE, his non-profit museum and association in Lima"],

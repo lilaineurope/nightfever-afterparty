@@ -96,6 +96,8 @@ export const SAME_AS: Record<string, string> = {
   "lil-kenny": "kenneth-hash-aka-lil-kenny",
   // S03E09 and S06E06 heard "Julie Jules": the club kid Julie Jewels (Lisa, 28 Nov 2026, Tunnel kids) - one page.
   "julie-jules": "julie-jewels",
+  // He spells it Michael Tronn (his own site, Wikipedia's Club Kids); the transcripts heard "Tron" (Lisa, 28 Nov 2026: "spelling - check online").
+  "michael-tron": "michael-tronn",
 };
 
 // Brackets are dropped from names ("Heaven (London)" is the same Heaven), except where the bracket names a different

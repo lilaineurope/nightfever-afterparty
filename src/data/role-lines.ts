@@ -203,7 +203,7 @@ export const ROLE_LINES: Record<string, string> = {
   "jenny-go-getter": "Tunnel party hostess, now novelist Jennifer Banash",
   "colleen-weinstein": "Nightclub designer: the Jefferson, The World, Limelight",
   "julie-jewels": "Original club kid who won Face at a Harlem ball",
-  "michael-tron": "Tunnel kid from the Upper East Side",
+  "michael-tronn": "Tunnel kid from the Upper East Side",
   "magenta": "Tunnel kid in the basement",
   "oliver-twisted": "Tunnel kid in the basement",
   "harley-quinn": "Tunnel kid in the basement",
