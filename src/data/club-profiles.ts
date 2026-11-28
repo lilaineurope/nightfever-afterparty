@@ -32,6 +32,9 @@ import continentalPhoto from "@/assets/clubs/continental-photo.webp";
 import continentalPhotoPhone from "@/assets/clubs/continental-photo-phone.webp";
 import continentalPolaroid from "@/assets/clubs/continental-polaroid.webp";
 import donHillsPhoto from "@/assets/clubs/don-hills-photo.webp";
+import mtrPhoto from "@/assets/clubs/michael-todd-room-photo.webp";
+import mtrPhotoPhone from "@/assets/clubs/michael-todd-room-photo-phone.webp";
+import mtrPolaroid from "@/assets/clubs/michael-todd-room-polaroid.webp";
 import donHillsPhotoPhone from "@/assets/clubs/don-hills-photo-phone.webp";
 import donHillsPolaroid from "@/assets/clubs/don-hills-polaroid.webp";
 import jeffersonPhoto from "@/assets/clubs/jefferson-photo.webp";
@@ -1060,6 +1063,7 @@ export const CLUB_PROFILES: Record<string, ClubProfile> = {
     opened: "1985",
     closed: "1997",
     address: "Upstairs at the Palladium, 126 East 14th Street",
+    portrait: { photo: mtrPhoto, phone: mtrPhotoPhone, polaroid: mtrPolaroid, focus: "50%", credit: "Header and polaroid: the VIP room upstairs at the Palladium, drawn for the AFTERPARTY - no photo of the room is free to use" },
     story:
       "Palladium's upstairs VIP room, the glam room above the dance floor: Jean-Michel Basquiat's paintings over the bar and above the DJ, Anita Sarko on the decks and Lisa Edelstein behind the bar. James calls it always spectacular, always filled; for Lincoln Palsgrove it was Babylon, a crash course in downtown.",
     timeline: [
