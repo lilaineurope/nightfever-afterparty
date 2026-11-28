@@ -59,6 +59,7 @@ const HAND_PLACED: EventPlace[] = [
   { event: "Nikki's Friday parties at the Underground", at: "The Underground" },
   { event: "On Top (party)", at: "The Standard", tip: "On the roof" },
   { event: "Love Ball", at: "Roseland Ballroom", tip: "1989 and 1991" },
+  { event: "Balade de l'Amour", at: "Folies Bergère", tip: "Susanne Bartsch's Paris Love Ball, 19 Oct 1992" },
   { event: "Continental Baths towel fashion show", at: "Continental Baths", tip: "1973" },
   // Outlaw parties with one known spot
   { event: "Williamsburg Bridge outlaw party", at: "Williamsburg Bridge", tip: "1985" },
