@@ -13,7 +13,7 @@ const chip = "rounded-full border border-border bg-secondary px-3 py-1 text-xs t
 
 /** Club pages (Lisa, 13 Nov 2026): dates, story, "What the guests say", the club's story, its stage and the rooms around it.
  *  Built like the In memoriam sections and sits above the usual A–Z card sections. */
-export function ClubProfileSections({ c, name, slug, night, wall, sound, parts, partsSide, crowd, library, faces }: { c: ClubProfile; name: string; slug: string; night: boolean; wall?: SaidBox[] | null; sound?: ReactNode; parts?: ReactNode; partsSide?: boolean; crowd?: ClubCrowdView | null; library?: ReactNode; faces?: Record<string, { src: string; framed?: boolean; mast?: "light" | "dark" }> }) {
+export function ClubProfileSections({ c, name, slug, night, wall, sound, parts, partsSide, crowd, library, read, faces }: { c: ClubProfile; name: string; slug: string; night: boolean; wall?: SaidBox[] | null; sound?: ReactNode; parts?: ReactNode; partsSide?: boolean; crowd?: ClubCrowdView | null; library?: ReactNode; read?: ReactNode; faces?: Record<string, { src: string; framed?: boolean; mast?: "light" | "dark" }> }) {
   const story = (
     <>
       <h3 className={`${h} mt-7`}>{name}'s story</h3>
@@ -30,6 +30,9 @@ export function ClubProfileSections({ c, name, slug, night, wall, sound, parts, 
         )}
         <Link to="/map" search={{ at: slug }} className="text-[#111] hover:text-pink">On the map &rarr;</Link>
       </p>
+      {/* "Read about it" inside the story box when it fits (Lisa, 28 Nov 2026: "always move 'read about it' into story
+          about box if it fits ... apply to all pages"). */}
+      {read && <div className="mt-8 border-t border-[#111]/20 pt-6">{read}</div>}
     </>
   );
   const rooms =
