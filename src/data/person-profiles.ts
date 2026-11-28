@@ -166,6 +166,27 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
     jukebox: "s05e07b",
     venueLibrary: false,
   },
+  // Facts: Museum at FIT, Fashion Underground (Balade de l'Amour at the Folies Bergère; RuPaul MC, Boy George sang, Mugler, Gaultier,
+  // Alaïa; Jonathan Newhouse's catalogue), AP caption (19 Oct 1992), A Shaded View on Fashion (for AIDES), Susanne in S02E03.
+  "balade-de-l-amour": {
+    first: "the Balade de l'Amour",
+    story:
+      "Susanne Bartsch's Love Ball in Paris: a walk for love at the Folies Bergère on 19 October 1992, for the French AIDS charity AIDES. Susanne let everyone come out and do whatever they wanted: Jean Paul Gaultier and Thierry Mugler swapped jackets, Azzedine Alaïa carried Jean-Paul Goude on his back, and Mario Testino came in drag with five supermodels. RuPaul was master of ceremonies, Boy George sang, and Susanne says they raised $750,000 in one night.",
+    timeline: [
+      ["1989", "The first Love Ball at Roseland in New York"],
+      ["1991", "Love Ball 2, again at Roseland"],
+      ["19 Oct 1992", "The Balade de l'Amour at the Folies Bergère in Paris, for AIDES; RuPaul hosts, Boy George sings"],
+      ["The night", "Gaultier and Mugler swap jackets, Alaïa carries Jean-Paul Goude, Mario Testino walks in drag with five supermodels"],
+      ["After", "Jonathan Newhouse publishes a catalogue of the night"],
+    ],
+    liftedUp: [],
+    rooms: ["Folies Bergère", "Love Ball"],
+    said: [
+      { episode: "s02e03", who: "Susanne Bartsch", time: "00:45:56", context: "After two Love Balls at Roseland, Susanne took it to Paris", quote: "That was in Paris at the Folies Bergère. That was another incredible, crazy, amazing event. I mean, French never did anything, and they all got together, and we raised $750,000 over there in that one night." },
+      { episode: "s02e03", who: "Susanne Bartsch", time: "00:46:21", context: "What happened on stage", quote: "I had people come out and do whatever they wanted. Like Gaultier came out with Mugler, because you know they're competitors, so they exchanged jackets. Azzedine Alaïa was carrying Jean-Paul Goude on his back. Mario Testino was in drag with five supermodels, just strutting around." },
+    ],
+    also: { heading: "On the night", names: ["Susanne Bartsch", "RuPaul", "Boy George", "Jean Paul Gaultier", "Thierry Mugler", "Azzedine Alaïa", "Jean-Paul Goude", "Mario Testino", "Zaldy", "Mathu Andersen", "Kylie Minogue"] },
+  },
   "love-ball": {
     first: "the Love Ball",
     story:
@@ -176,10 +197,11 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
       ["10 May 1989", "Zaldy and Mathu's House of Donna Karan wins with nude bodysuits that turn humans into aliens"],
       ["1989", "The night raises about $400,000 for DIFFA"],
       ["1991", "Love Ball II at Roseland"],
+      ["19 Oct 1992", "The Balade de l'Amour, a Love Ball in Paris at the Folies Bergère, for AIDES"],
       ["2019", "Love Ball III, with the CFDA"],
     ],
     liftedUp: [],
-    rooms: ["Roseland Ballroom", "DIFFA", "House of Xtravaganza", "House of Magnifique", "Voguing"],
+    rooms: ["Roseland Ballroom", "DIFFA", "House of Xtravaganza", "House of Magnifique", "Voguing", "Balade de l'Amour"],
     said: [
       { episode: "s02e03", who: "Susanne Bartsch", time: "00:43:08", context: "Susanne on opening the first Love Ball with the ball houses", quote: "It's important to have the house ball community be part of it. And I mean, I never forget, I opened with Willi Ninja and the Xtravaganzas were opening a ball and people were crazy. They'd never seen anything like it. Because a lot of people didn't know about the house ball community." },
       { episode: "s02e03", who: "Susanne Bartsch", time: "00:46:40", context: "Susanne on the night itself", quote: "Well, everything was... Mario Testino came in drag. Mario Testino was in drag with five supermodels just strutting around." },
@@ -382,7 +404,7 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
       ["2014", "Honorary OBE"],
     ],
     liftedUp: [],
-    rooms: ["Love Ball", "Vogue magazine"],
+    rooms: ["Balade de l'Amour", "Love Ball", "Vogue magazine"],
     said: [
       { episode: "s02e03", who: "Susanne Bartsch", time: "00:46:40", context: "Susanne on her Love Ball in Paris, at the Folies Bergère", quote: "Well, everything was... Mario Testino came as like in drag. Mario Testino was in drag with five supermodels just strutting around." },
     ],

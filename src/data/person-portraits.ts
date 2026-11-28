@@ -77,6 +77,9 @@ import ladyBunnyPolaroid from "@/assets/people/lady-bunny-polaroid.webp";
 import colleenWeinsteinPhoto from "@/assets/people/colleen-weinstein-photo.webp";
 import colleenWeinsteinPolaroid from "@/assets/people/colleen-weinstein-polaroid.webp";
 import pettingZooPartyPhoto from "@/assets/people/petting-zoo-party-photo.webp";
+import baladePhoto from "@/assets/people/balade-de-l-amour-photo.webp";
+import baladePhotoPhone from "@/assets/people/balade-de-l-amour-photo-phone.webp";
+import baladePolaroid from "@/assets/people/balade-de-l-amour-polaroid.webp";
 import pettingZooPartyPhotoPhone from "@/assets/people/petting-zoo-party-photo-phone.webp";
 import pettingZooPartyPolaroid from "@/assets/people/petting-zoo-party-polaroid.webp";
 import tunnelFashionShowPhoto from "@/assets/people/fashion-show-at-the-tunnel-photo.webp";
@@ -1181,6 +1184,7 @@ export const PERSON_PORTRAITS: Record<string, PersonPortrait> = {
   "christopher-street": { photo: christopherStreetPhoto, polaroid: christopherStreetPolaroid, focus: "50%", credit: "Christopher Street Liberation Day, 28 June 1970 - still from Lilli Vincenz's film Gay and Proud (public domain, Library of Congress)" },
   "fashion-show-at-the-tunnel": { photo: tunnelFashionShowPhoto, phone: tunnelFashionShowPhotoPhone, polaroid: tunnelFashionShowPolaroid, focus: "50%", credit: "Header and polaroid: the runway down the Tunnel's old railway tunnel, 17 Feb 1987, drawn for the AFTERPARTY - models seen from behind, no real faces" },
   "petting-zoo-party": { photo: pettingZooPartyPhoto, phone: pettingZooPartyPhotoPhone, polaroid: pettingZooPartyPolaroid, focus: "50%", credit: "Header and polaroid: the Tunnel basement dressed as a petting zoo, drawn for the AFTERPARTY - no people shown" },
+  "balade-de-l-amour": { photo: baladePhoto, phone: baladePhotoPhone, polaroid: baladePolaroid, focus: "50%", credit: "Header and polaroid: the Folies Bergère dressed for the night, drawn for the AFTERPARTY - no people shown" },
   "love-ball": { photo: loveBallPhoto, polaroid: loveBallPolaroid, focus: "40%", credit: "Invitation: The Love Ball, Roseland, 1989 - photo via Gallery 98" },
   voguing: { photo: voguingPhoto, polaroid: voguingPolaroid, focus: "50%", credit: "Photo: S Pakhrin, Voguing Masquerade Ball, 2016, CC BY 2.0, via Wikimedia Commons" },
   "no-entiendes": { photo: noEntiendesPhoto, polaroid: noEntiendesPolaroid, focus: "45%", credit: "Card: No Entiendes, second anniversary, Danceteria, 1984 - photo via Gallery 98" },

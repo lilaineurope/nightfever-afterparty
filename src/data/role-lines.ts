@@ -209,6 +209,7 @@ export const ROLE_LINES: Record<string, string> = {
   "harley-quinn": "Tunnel kid in the basement",
   "fuchsia-dahl": "Tunnel kid in the basement",
   "stephan-lupino": "Photographer of Area and The World",
+  "balade-de-l-amour": "Susanne Bartsch's Paris Love Ball, 1992",
   "mario-testino": "Fashion photographer, in drag at the Love Ball",
   "love-ball": "Susanne Bartsch's AIDS benefit ball, Roseland 1989",
   voguing: "The dance of the Harlem ballroom houses",
