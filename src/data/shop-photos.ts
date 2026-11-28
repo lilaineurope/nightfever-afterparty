@@ -132,3 +132,13 @@ export const SHOP_DRAWINGS: Record<string, ShopPhoto> = Object.fromEntries(
 
 /** The shop's picture: its free photo, else its drawing. */
 export const SHOP_PHOTOS: Record<string, ShopPhoto> = { ...SHOP_DRAWINGS, ...PHOTOS };
+
+// Labels with no face to show (Lisa, 28 Nov 2026: "designers & labels need cover pictures"): a simple polaroid of the
+// label's world made with Gemini, framed like the shops (scripts/shop-polaroid.py), at src/assets/labels/<label slug>.webp.
+const labelPics = import.meta.glob<string>("../assets/labels/*.webp", { eager: true, query: "?url", import: "default" });
+export const LABEL_PICTURES: Record<string, ShopPhoto> = Object.fromEntries(
+  Object.entries(labelPics).map(([file, src]) => {
+    const slug = file.replace(/^.*\/(.+)\.webp$/, "$1");
+    return [slug, { src, alt: "Polaroid-style picture made with Gemini, not a photo", note: "", credit: "Made with Gemini, not a real photo, framed as a polaroid.", source: "", drawing: true }];
+  }),
+);

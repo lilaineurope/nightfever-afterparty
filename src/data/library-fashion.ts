@@ -363,6 +363,16 @@ const LABEL_MAKERS: Record<string, string> = {
   poplux: "richie-rich",
   "house-of-field": "patricia-field",
   "house-of-mugler": "thierry-mugler",
+  "polo-jeans": "ralph-lauren",
+};
+/** Labels whose founder has no card of their own: label slug -> the founder's person polaroid (PERSON_PORTRAITS) and
+ * name (Lisa, 28 Nov 2026: "designers & labels need cover pictures"). */
+const LABEL_FOUNDERS: Record<string, { face: string; name: string }> = {
+  chanel: { face: "coco-chanel", name: "Coco Chanel" },
+  gucci: { face: "guccio-gucci", name: "Guccio Gucci" },
+  balenciaga: { face: "cristobal-balenciaga", name: "Cristóbal Balenciaga" },
+  "comme-des-garc-ons": { face: "rei-kawakubo", name: "Rei Kawakubo" },
+  bodymap: { face: "stevie-stewart-and-david-holah", name: "Stevie Stewart & David Holah" },
 };
 /** Labels whose makers are a guest pair or a guest known by a first name: the label slug -> that AFTERPARTY. */
 const LABEL_AFTERPARTY: Record<string, { episode: string; name: string }> = {
@@ -377,6 +387,8 @@ function faceOf(e: Entity): Pick<FashionItem["fashion"], "polaroidEpisode" | "fa
   if (by) return { polaroidEpisode: by.episode, maker: { name: by.name } };
   const m = LABEL_MAKERS[e.slug] ? entityBySlug[LABEL_MAKERS[e.slug]!] : undefined;
   if (m) return { polaroidEpisode: withPolaroid(m), face: m.slug, maker: { slug: m.slug, name: m.name } };
+  const f = LABEL_FOUNDERS[e.slug];
+  if (f) return { face: f.face, maker: { name: f.name } };
   return { face: e.slug };
 }
 

@@ -7,7 +7,7 @@ import { FASHION_DESIGNERS, FASHION_SHOPS, SHOWN_LOOKS, type FashionItem, type F
 // Outfits are off while in development (Lisa, 28 Nov 2026), so the designer and shop pages list no looks for now.
 const FASHION_LOOKS = SHOWN_LOOKS;
 import { SHOP_FACTS } from "@/data/shop-facts";
-import { SHOP_PHOTOS, type ShopPhoto } from "@/data/shop-photos";
+import { LABEL_PICTURES, SHOP_PHOTOS, type ShopPhoto } from "@/data/shop-photos";
 import { PERSON_PORTRAITS } from "@/data/person-portraits";
 import { afterpartyOf, entityBySlug, entityFor } from "@/data/entities";
 import { episodeById } from "@/data/episodes";
@@ -66,7 +66,9 @@ function faceOf(it: FashionItem, size: 1024 | 512 | 240): { src?: string | undef
   const f = it.fashion;
   if (f.polaroidEpisode) return { src: polaroidThumb(f.polaroidEpisode, size), credit: "Their AFTERPARTY polaroid" };
   const p = f.face ? PERSON_PORTRAITS[f.face] : undefined;
-  return p ? { src: p.polaroid, credit: p.credit } : {};
+  if (p) return { src: p.polaroid, credit: p.credit };
+  const l = LABEL_PICTURES[it.slug];
+  return l ? { src: l.src, credit: l.credit } : {};
 }
 
 /** Words to find a shop by in the looks' stories: its name without the bracket, and "Pat Field" for Patricia Field's. */
