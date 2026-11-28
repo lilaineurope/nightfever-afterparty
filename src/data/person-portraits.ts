@@ -793,6 +793,22 @@ import robertClivilleSPhoto from "@/assets/people/robert-cliville-s-photo.webp";
 import robertClivilleSPolaroid from "@/assets/people/robert-cliville-s-polaroid.webp";
 import stevieStewartPhoto from "@/assets/people/stevie-stewart-photo.webp";
 import stevieStewartPolaroid from "@/assets/people/stevie-stewart-polaroid.webp";
+import adamSandlerPhoto from "@/assets/people/adam-sandler-photo.webp";
+import adamSandlerPolaroid from "@/assets/people/adam-sandler-polaroid.webp";
+import andrewLloydWebberPhoto from "@/assets/people/andrew-lloyd-webber-photo.webp";
+import andrewLloydWebberPolaroid from "@/assets/people/andrew-lloyd-webber-polaroid.webp";
+import barbraStreisandPhoto from "@/assets/people/barbra-streisand-photo.webp";
+import barbraStreisandPolaroid from "@/assets/people/barbra-streisand-polaroid.webp";
+import billClintonPhoto from "@/assets/people/bill-clinton-photo.webp";
+import billClintonPolaroid from "@/assets/people/bill-clinton-polaroid.webp";
+import bobHopePhoto from "@/assets/people/bob-hope-photo.webp";
+import bobHopePolaroid from "@/assets/people/bob-hope-polaroid.webp";
+import bradPittPhoto from "@/assets/people/brad-pitt-photo.webp";
+import bradPittPolaroid from "@/assets/people/brad-pitt-polaroid.webp";
+import davidShorePhoto from "@/assets/people/david-shore-photo.webp";
+import davidShorePolaroid from "@/assets/people/david-shore-polaroid.webp";
+import hughLauriePhoto from "@/assets/people/hugh-laurie-photo.webp";
+import hughLauriePolaroid from "@/assets/people/hugh-laurie-polaroid.webp";
 
 export type PersonPortrait = {
   photo: string;
@@ -1224,4 +1240,13 @@ export const PERSON_PORTRAITS: Record<string, PersonPortrait> = {
   "rei-kawakubo": { photo: reiKawakuboPhoto, polaroid: reiKawakuboPolaroid, focus: "30%", credit: "Illustration made with Gemini, not a photo" },
   "robert-cliville-s": { photo: robertClivilleSPhoto, polaroid: robertClivilleSPolaroid, focus: "30%", credit: "Illustration made with Gemini, not a photo" },
   "stevie-stewart": { photo: stevieStewartPhoto, polaroid: stevieStewartPolaroid, focus: "30%", credit: "Illustration made with Gemini, not a photo" },
+  // Free Commons photos for people Gemini refused (Lisa 28 Nov 2026 "batch 2 yes" / "batch 1 what can we do", then "publish").
+  "adam-sandler": { photo: adamSandlerPhoto, polaroid: adamSandlerPolaroid, focus: "30%", credit: "Portrait after a photo by Franz Richter, 2009 (CC BY-SA 3.0), in our photocopy style" },
+  "andrew-lloyd-webber": { photo: andrewLloydWebberPhoto, polaroid: andrewLloydWebberPolaroid, focus: "30%", credit: "Portrait after a 1988 photo by Bernard Gotfryd (Library of Congress, public domain), in our photocopy style" },
+  "barbra-streisand": { photo: barbraStreisandPhoto, polaroid: barbraStreisandPolaroid, focus: "30%", credit: "Portrait after a 1965 CBS publicity photo (public domain), in our photocopy style" },
+  "bill-clinton": { photo: billClintonPhoto, polaroid: billClintonPolaroid, focus: "30%", credit: "Portrait after the 1993 official White House photo by Bob McNeely (public domain), in our photocopy style" },
+  "bob-hope": { photo: bobHopePhoto, polaroid: bobHopePolaroid, focus: "30%", credit: "Portrait after a 1969 NBC publicity photo (public domain), in our photocopy style" },
+  "brad-pitt": { photo: bradPittPhoto, polaroid: bradPittPolaroid, focus: "30%", credit: "Portrait after a photo by Harald Krichel, 2024 (CC BY-SA 4.0), in our photocopy style" },
+  "david-shore": { photo: davidShorePhoto, polaroid: davidShorePolaroid, focus: "30%", credit: "Portrait after a photo by Kristin Dos Santos, 2009 (CC BY-SA 2.0), in our photocopy style" },
+  "hugh-laurie": { photo: hughLauriePhoto, polaroid: hughLauriePolaroid, focus: "30%", credit: "Portrait after a photo by Kristin Dos Santos, 2009 (CC BY-SA 2.0), in our photocopy style" },
 };
