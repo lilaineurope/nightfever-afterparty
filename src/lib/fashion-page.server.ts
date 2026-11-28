@@ -3,7 +3,9 @@
 // the server (src/lib/fashion-page.functions.ts), drawn by src/components/fashion-name-page.tsx through the routes
 // /library/designer/$slug and /library/shop/$slug. Every word comes from the episode rows, src/data/shop-facts.ts and
 // the photo credits - nothing guessed.
-import { FASHION_DESIGNERS, FASHION_LOOKS, FASHION_SHOPS, type FashionItem, type FashionLook } from "@/data/library-fashion";
+import { FASHION_DESIGNERS, FASHION_SHOPS, SHOWN_LOOKS, type FashionItem, type FashionLook } from "@/data/library-fashion";
+// Outfits are off while in development (Lisa, 28 Nov 2026), so the designer and shop pages list no looks for now.
+const FASHION_LOOKS = SHOWN_LOOKS;
 import { SHOP_FACTS } from "@/data/shop-facts";
 import { SHOP_PHOTOS, type ShopPhoto } from "@/data/shop-photos";
 import { PERSON_PORTRAITS } from "@/data/person-portraits";

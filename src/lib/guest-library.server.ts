@@ -14,7 +14,7 @@ import { episodeById, stageName } from "@/data/episodes";
 import { LIBRARY_CATEGORIES } from "@/data/library-categories";
 import { coverFor } from "@/data/library-covers";
 import { clubPieceFacts } from "@/data/cover-art";
-import { isFashionItem } from "@/data/library-fashion";
+import { isFashionItem, LOOKS_SHOWN } from "@/data/library-fashion";
 import { isScreenItem } from "@/data/moving-images";
 import { ITEM_STORIES } from "@/data/item-stories";
 import { MADE_BY } from "@/data/made-by";
@@ -108,7 +108,7 @@ function linkOf(it: CollectionItem): TileLink {
   if (isFashionItem(it)) {
     if (it.fashion.kind === "designer") return { to: "/library/designer/$slug", slug: it.slug };
     if (it.fashion.kind === "shop") return { to: "/library/shop/$slug", slug: it.slug };
-    if (it.fashion.look && it.shelf !== "rooms")
+    if (LOOKS_SHOWN && it.fashion.look && it.shelf !== "rooms")
       return { to: "/library/look/$slug", slug: it.slug };
   }
   if (isScreenItem(it)) return { to: "/library/moving-images/$slug", slug: it.slug };

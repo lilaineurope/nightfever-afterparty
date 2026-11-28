@@ -96,7 +96,7 @@ export function FashionNamePage({ v }: { v: FashionPageView }) {
           </Link>{" "}
           ·{" "}
           <Link to="/library" search={{ cat: "fashion" }} className="art-name">
-            Fashion &amp; outfits
+            Fashion
           </Link>{" "}
           · <span>{shelf}</span>
         </nav>
