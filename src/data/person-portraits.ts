@@ -359,6 +359,10 @@ import patrickMccarthyPhoto from "@/assets/people/patrick-mccarthy-photo.webp";
 import patrickMccarthyPolaroid from "@/assets/people/patrick-mccarthy-polaroid.webp";
 import tonyShafraziPhoto from "@/assets/people/tony-shafrazi-photo.webp";
 import tonyShafraziPolaroid from "@/assets/people/tony-shafrazi-polaroid.webp";
+import johnGallianoPhoto from "@/assets/people/john-galliano-photo.webp";
+import johnGallianoPolaroid from "@/assets/people/john-galliano-polaroid.webp";
+import romyHaagPhoto from "@/assets/people/romy-haag-photo.webp";
+import romyHaagPolaroid from "@/assets/people/romy-haag-polaroid.webp";
 import victoriaBartlettPhoto from "@/assets/people/victoria-bartlett-photo.webp";
 import victoriaBartlettPolaroid from "@/assets/people/victoria-bartlett-polaroid.webp";
 import earthaKittPhoto from "@/assets/people/eartha-kitt-photo.webp";
@@ -988,6 +992,11 @@ export const PERSON_PORTRAITS: Record<string, PersonPortrait> = {
   "jim-fouratt": { photo: jimFourattPhoto, polaroid: jimFourattPolaroid, focus: "30%", credit: "Illustration made with Gemini, not a photo" },
   "linda-evangelista": { photo: lindaEvangelistaPhoto, polaroid: lindaEvangelistaPolaroid, focus: "30%", credit: "Illustration made with Gemini, not a photo" },
   "patrick-mccarthy": { photo: patrickMccarthyPhoto, polaroid: patrickMccarthyPolaroid, focus: "30%", credit: "Illustration made with Gemini, not a photo" },
+  // Gemini refused his face and no free photo of him is usable (29 Nov 2026), so like Halston his polaroid shows his work:
+  // the 1984 Les Incroyables graduation coat, the same Gemini picture as his label cover (Lisa: "like the did it with halston").
+  "john-galliano": { photo: johnGallianoPhoto, polaroid: johnGallianoPolaroid, focus: "30%", credit: "Illustration made with Gemini, not a photo: his 1984 Les Incroyables coat" },
+  // Same for Romy Haag (no usable free photo): the stage of her club, Chez Romy Haag, Berlin (Gemini, 29 Nov 2026).
+  "romy-haag": { photo: romyHaagPhoto, polaroid: romyHaagPolaroid, focus: "40%", credit: "Illustration made with Gemini, not a photo: the stage of Chez Romy Haag" },
   "tony-shafrazi": { photo: tonyShafraziPhoto, polaroid: tonyShafraziPolaroid, focus: "30%", credit: "Illustration made with Gemini, not a photo" },
   "victoria-bartlett": { photo: victoriaBartlettPhoto, polaroid: victoriaBartlettPolaroid, focus: "30%", credit: "Illustration made with Gemini, not a photo" },
   "eartha-kitt": { photo: earthaKittPhoto, polaroid: earthaKittPolaroid, focus: "28%", credit: "Portrait after a photo by Allan Warren, 1973 (CC BY-SA 3.0; our version is CC BY-SA 3.0 too), in our photocopy style" },
