@@ -821,6 +821,8 @@ import hughLauriePhoto from "@/assets/people/hugh-laurie-photo.webp";
 import hughLauriePolaroid from "@/assets/people/hugh-laurie-polaroid.webp";
 import chrisSteinPhoto from "@/assets/people/chris-stein-photo.webp";
 import chrisSteinPolaroid from "@/assets/people/chris-stein-polaroid.webp";
+import johnSexPhoto from "@/assets/people/john-sex-photo.webp";
+import johnSexPolaroid from "@/assets/people/john-sex-polaroid.webp";
 
 export type PersonPortrait = {
   photo: string;
@@ -1270,4 +1272,7 @@ export const PERSON_PORTRAITS: Record<string, PersonPortrait> = {
   "david-shore": { photo: davidShorePhoto, polaroid: davidShorePolaroid, focus: "30%", credit: "Portrait after a photo by Kristin Dos Santos, 2009 (CC BY-SA 2.0), in our photocopy style" },
   "hugh-laurie": { photo: hughLauriePhoto, polaroid: hughLauriePolaroid, focus: "30%", credit: "Portrait after a photo by Kristin Dos Santos, 2009 (CC BY-SA 2.0), in our photocopy style" },
   "chris-stein": { photo: chrisSteinPhoto, polaroid: chrisSteinPolaroid, focus: "30%", credit: "Portrait after a photo by Anna Hanks, 2014 (CC BY 2.0), in our photocopy style" },
+  // John Sex (Lisa 29 Nov 2026, option C): Gemini refused his face twice, so a real free photo - his portrait on the AIDS
+  // tribute screen at Madonna's Celebration Tour (Commons, MiguelAlanCS), black and white, no cut-out.
+  "john-sex": { photo: johnSexPhoto, polaroid: johnSexPolaroid, focus: "50%", credit: "Photo by MiguelAlanCS, 2023 (CC BY-SA 4.0): John Sex on the AIDS tribute screen at Madonna's Celebration Tour, Barcelona" },
 };
