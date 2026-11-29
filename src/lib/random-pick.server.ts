@@ -35,8 +35,9 @@ const droppedLine = (it: CollectionItem): string => {
   return `Dropped by ${m.guest} on ${m.code}${more > 0 ? ` and ${more} more AFTERPARTY${more > 1 ? "s" : ""}` : ""}.`;
 };
 
-/** A person's or club's own picture (a whole polaroid card), else the club's ticket, else a Library cover. */
-const pictureOf = (e: Entity): RandomPick["pic"] => {
+/** A person's or club's own picture (a whole polaroid card), else the club's ticket, else a Library cover. Also used by the
+ *  home "Most popular today" row (src/lib/popular-pages.server.ts). */
+export const pictureOf = (e: Entity): RandomPick["pic"] => {
   const framed = PERSON_PORTRAITS[e.slug]?.polaroid ?? CLUB_PROFILES[e.slug]?.portrait?.polaroid;
   if (framed) return { src: framed, framed: true };
   const ticket = CLUB_TICKETS[e.slug]?.src;
@@ -56,7 +57,7 @@ let pools: Pools | undefined;
 
 /** Never "who you meet" on a fun night out: Michael Alig (In memoriam page only), Angel Melendez, and the names Lisa keeps
  *  out of the Hall of Fame or gives no polaroid (Lisa, 21-23 Nov 2026). */
-const NOT_ON_A_NIGHT_OUT = new Set([
+export const NOT_ON_A_NIGHT_OUT = new Set([
   "michael-alig",
   "angel-melendez",
   "andre-angel-melendez",

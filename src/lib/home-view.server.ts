@@ -11,6 +11,7 @@ import { interviewedOn, type Interviewed } from "@/lib/interviewed.server";
 import { bookClub, clubsMentioned, jukebox } from "@/data/collections";
 import { sceneEvents } from "@/data/scene";
 import { linkRecorder } from "@/lib/link-recorder.server";
+import { popularToday } from "@/lib/popular-pages.server";
 import type { BoxData, HomeView } from "@/lib/home-view";
 
 export { boxOf } from "@/lib/entity-box.server";
@@ -35,9 +36,10 @@ export function dailyPick(now = new Date()) {
   return order.slice(start, start + 3).map((i) => pool[i]!.id);
 }
 
-export function homeView(): HomeView {
+export async function homeView(): Promise<HomeView> {
   const L = linkRecorder();
   const pick = dailyPick();
+  const popular = await popularToday();
   const stats = Object.fromEntries(pick.map((id) => [id, episodeStats(id)]));
   const mentors = rankedMentors.slice(0, 10);
   for (const m of mentors) if (m.slug) L.card(m.slug);
@@ -54,6 +56,7 @@ export function homeView(): HomeView {
     counts: { timeline: sceneEvents.length, jukebox: jukebox.length, clubs: clubsMentioned.length, library: bookClub.length, explore: entities.length },
     dailyPick: pick,
     stats,
+    popular,
     mentors,
     boxes,
     interviewed,
