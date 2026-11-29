@@ -121,11 +121,13 @@ function TimelinePage() {
           ))}
         </div>
         <div className="mx-auto mt-3 flex max-w-4xl flex-wrap items-center justify-center gap-2">
-          <span className="text-xs font-semibold uppercase tracking-[0.2em] text-[#111]">AFTERPARTY</span>
+          <span className="border-2 border-[#111] bg-[#f6f0ea] px-2 py-1 text-xs font-semibold uppercase tracking-[0.2em] text-[#111]">
+            AFTERPARTY
+          </span>
           <AfterpartyPicker value={ep} onPick={pickEpisode} label="Pick an AFTERPARTY" clearLabel="Everyone" />
         </div>
         {ep && (
-          <p className="mx-auto mt-4 max-w-3xl text-center text-sm text-muted-foreground">
+          <p className="mx-auto mt-4 w-fit max-w-full border-2 border-[#111] bg-[#f6f0ea] px-3 py-1.5 text-center text-sm text-[#111] shadow-[3px_3px_0_#111]">
             {inEp.length} {inEp.length === 1 ? "moment" : "moments"} from{" "}
             <Link to={episodePath(ep as never)} className="font-semibold text-[#111] no-underline hover:text-pink">
               {stageName(episodeById(ep).guest)}&rsquo;s AFTERPARTY
