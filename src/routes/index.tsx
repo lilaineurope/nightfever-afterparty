@@ -7,6 +7,7 @@ import { episodeById } from "../data/episodes";
 import { EpisodeCard } from "@/components/episode-block";
 import { HallOfFame } from "@/components/hall-of-fame";
 import { ExplorePages } from "@/components/explore-pages";
+import { PopularToday } from "@/components/popular-today";
 import { EntityText } from "../components/entity-text";
 import { SiteFooter } from "@/components/site-footer";
 import { QuoteOfTheDay } from "@/components/quote-of-the-day";
@@ -82,6 +83,8 @@ function Index() {
               More Afterparties &rarr;
             </Link>
           </div>
+          {/* Most popular today (Lisa, 29 Nov 2026): three of today's most visited pages, live (src/lib/popular-pages.server.ts) */}
+          <PopularToday picks={home.popular} />
           <ExplorePages counts={home.counts} />
         </div>
       </section>

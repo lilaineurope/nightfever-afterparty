@@ -3,6 +3,7 @@ import type { RankedMentor } from "@/lib/mentor-rank";
 import type { Moment } from "@/components/moments-box";
 import type { LinkData } from "@/lib/link-index";
 import type { Interviewed } from "@/lib/interviewed.server";
+import type { PopularPick } from "@/lib/popular-pages";
 
 /** A MomentsBox's contents worked out on the server (an A–Z entity's box). */
 export type BoxData = { name: string; slug: string; mentions: number; moments: Moment[]; link?: string | undefined; note: string };
@@ -16,6 +17,8 @@ export type HomeView = {
   dailyPick: string[];
   /** Box totals of the Daily pick AFTERPARTIES */
   stats: Record<string, EpisodeStats>;
+  /** "Most popular today": three of the most visited pages, rotating daily (src/lib/popular-pages.server.ts) */
+  popular: PopularPick[];
   /** Hall of Fame: the top 10 mentors */
   mentors: RankedMentor[];
   /** "Who to interview next": each tip name's box */
