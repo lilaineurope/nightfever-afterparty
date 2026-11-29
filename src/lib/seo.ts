@@ -291,7 +291,18 @@ export function cardDescription(name: string, story: string, episodeCodes: strin
 export function pageDescription(name: string, story: string, episodeCodes: string[]): string {
   const clean = cleanStory(story);
   if (!clean) return cardDescription(name, story, episodeCodes);
-  const first = firstSentence(clean);
+  let first = firstSentence(clean);
+  // A very short first sentence ("Six foot six, bald and unafraid.") takes the next one along when it fits (search pages,
+  // 29 Nov 2026: Dean Johnson's description never said Dean and the Weenies).
+  if (first.length < 60) {
+    const two = firstSentence(clean.slice(first.length).trim());
+    if (two) {
+      const both = clip(`${first} ${two}`, 158 - name.length - 2);
+      // Cut at a comma rather than after a stray "and" when the second sentence doesn't fit whole.
+      const comma = both.endsWith("…") ? both.lastIndexOf(", ") : -1;
+      first = comma > first.length ? `${both.slice(0, comma)}…` : both;
+    }
+  }
   const lead = `${name}: ${first}`;
   if (lead.length > 230) return cardDescription(name, story, episodeCodes);
   const n = episodeCodes.length;

@@ -1101,6 +1101,12 @@ export const MEMORIAM: Record<string, Memoriam> = {
     ],
     liftedUp: ["Teri Toye"],
     rooms: ["Area", "Limelight"],
+    // On film (search pages, 29 Nov 2026): from the AFTERPARTY playlists; embeddable, checked 29 Nov 2026.
+    videos: [
+      { id: "GWipIT8JRdM", title: "Stephen Sprouse: Rock, Art, Fashion (Videofashion)" },
+      { id: "hDweup6paVw", title: "Stephen Sprouse's shop opening on Wooster Street, 1987" },
+      { id: "QisgcW5cuGI", title: "In Bed With Marc Jacobs and Stephen Sprouse (New York Magazine)" },
+    ],
     also: { heading: "Sprouse moments", names: ["Stephen Sprouse's SoHo shop opening", "Stephen Sprouse's window at Area", "Debbie Harry", "Miss Guy"] },
     said: [
       { episode: "s01e01", who: "Dianne Brill", time: "00:38:42", quote: "I didn't really get to say goodbye to Stephen Sprouse. And that's a shame." },
@@ -2106,6 +2112,10 @@ export const MEMORIAM: Record<string, Memoriam> = {
     ],
     liftedUp: [],
     rooms: ["Area"],
+    // On film (search pages, 29 Nov 2026): from the AFTERPARTY playlists; embeddable, checked 29 Nov 2026.
+    videos: [
+      { id: "d6PM3YAko2Y", title: "Greer Lankton at the 1995 Whitney Biennial" },
+    ],
     said: [
       { episode: "s03e06", who: "James St. James", time: "00:18:33", quote: "When I think about Art, I remember very much the invitation for that. One of those all-time amazing photos: Julian Schnabel, Robert Mapplethorpe, Andy Warhol, David Hockney, Greer Lankton, Keith Haring. You had everybody in the art scene in one photo." },
     ],

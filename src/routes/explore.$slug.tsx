@@ -54,7 +54,9 @@ export const Route = createFileRoute("/explore/$slug")({
     // Kept within what Google shows (siteTitle, SEO check 29 Nov 2026): the fullest wording that fits, then shorter ones.
     const clubName = club ? (club.aka && !d.name.includes(club.aka) ? club.aka : d.name) : "";
     const title = mem
-      ? siteTitle([...(role ? [`${d.name} (${years}), ${role} – in memoriam`] : []), `${d.name} (${years}) – in memoriam`, `${d.name} (${years})`])
+      ? // When the whole line is too long, the role still beats "in memoriam" (search pages, 29 Nov 2026: people find Dean
+        // Johnson through "dean and the weenies", which his title dropped).
+        siteTitle([...(role ? [`${d.name} (${years}), ${role} – in memoriam`, `${d.name} (${years}), ${role}`] : []), `${d.name} (${years}) – in memoriam`, `${d.name} (${years})`])
       : club
         ? siteTitle([`${clubName} (${years}) – ${club.city ?? "New York"} club`, `${clubName} (${years})`])
         : role
@@ -386,6 +388,8 @@ function EntityPage() {
         {/* One map per page (Lisa, 28 Nov 2026: "we now have the map twice on pages, take this one away, from all pages"): the
             "<name>'s New York" map only shows where the page has no short map ("Where it happened") already. */}
         {profile && e.rooms && !e.mapBand && !e.mapHome && <RoomsMapSection r={e.rooms} first={profile.first ?? e.name.split(" ")[0]!} />}
+        {/* In memoriam pages: their rooms on the short map too, under On film (film above the map, Lisa 28 Nov 2026). */}
+        {mem && !profile && e.rooms && !e.mapBand && !e.mapHome && <RoomsMapSection r={e.rooms} first={mem.first ?? e.name.split(" ")[0]!} />}
         {/* "<first>'s work" (Lisa, 22 Nov 2026): their books, papers, films, TV, podcasts and music, under their story. */}
         <TheirWork works={e.works} first={mem || profile ? ((mem ?? profile)!.first ?? e.name.split(" ")[0]!) : e.name.replace(/\s*\(.*\)$/, "")} />
         {/* A maker's own tapes (Lisa, 27 Nov 2026, Nelson Sullivan): each one's Moving Images page, not on the Library shelves. */}
