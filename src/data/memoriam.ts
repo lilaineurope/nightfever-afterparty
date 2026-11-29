@@ -389,7 +389,7 @@ export const MEMORIAM: Record<string, Memoriam> = {
       { episode: "s04e04", who: "Zaldy", time: "00:39:30", quote: "He illustrated a drawing of me, in the vision that he wanted, with this outfit." },
       { episode: "s04e08", who: "Richie Rich", time: "00:22:21", quote: "From the top, the Mugler room, you went down to the bottom to the dance floor. And there was a giant slide." },
       { episode: "s01e10", who: "Joey Arias", time: "01:02:36", quote: "Mugler and myself were like ground zero of that show." },
-      { episode: "s02e03", who: "Susanne Bartsch", time: "00:43:44", quote: "Bernadette Peters running into Manfred Thierry Mugler. These people who would never meet otherwise, and they all got to experience what was happening up in Harlem." },
+      { episode: "s02e03", who: "James St. James", time: "00:43:44", quote: "Bernadette Peters running into Manfred Thierry Mugler. These people who would never meet otherwise, and they all got to experience what was happening up in Harlem." },
       { episode: "s02e05", who: "James St. James", time: "00:45:16", quote: "When people talk about fashion, they think Thierry Mugler, obviously a genius." },
     ],
     wikidata: "https://www.wikidata.org/wiki/Q862473",
@@ -540,7 +540,7 @@ export const MEMORIAM: Record<string, Memoriam> = {
     rooms: ["Studio 54", "Midnight Cowboy"],
     said: [
       { episode: "s01e02", who: "Michael Musto", time: "00:09:07", quote: "Nobody worked a room like Sylvia, and she knew everyone. She introduced me to Bob Colacello. As a result, I started writing for Interview." },
-      { episode: "s01e02", who: "Michael Musto", time: "00:48:50", quote: "She didn't like the review he gave her. So she saw him at a restaurant and she threw a plate of spaghetti on him." },
+      { episode: "s01e02", who: "Michael Musto", time: "00:48:57", quote: "She didn't like that he called her a gatecrasher in a review. She never crashed. She was invited to everything." },
       { episode: "s01e02", who: "James St. James", time: "00:48:09", quote: "Her whole life was about being in the press and going out. Put me in your movie, get me on your guest list." },
       { episode: "s01e02", who: "James St. James", time: "00:47:38", quote: "He said, I know, Sylvia, you didn't get the Oscar. And she said, all of that is gone. I just want to be happy again for one day." },
     ],
