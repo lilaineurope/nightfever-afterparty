@@ -1,0 +1,48 @@
+4cbcd5463497f167651ddabceb9e7e1d  People/Donald Suggs/00 Donald Suggs polaroid.jpg
+5110f7f6fe55c0327f3816c0da5c9246  People/Donald Suggs/01 Donald Suggs polaroid photo (for the site).jpg
+88ef1c26024ceecec937b69a1ea91ffb  People/Donald Suggs/03 Donald Suggs source - Gemini illustration (Nov 2026).jpg
+4c69a03f80d1bdcced11d4d0a392c182  People/David Byrne/00 David Byrne polaroid.jpg
+19c8afe172fdd88b010af59abec1fce6  People/David Byrne/01 David Byrne polaroid photo (for the site).jpg
+db633c9298f278fd65d240e19d01794d  People/David Byrne/03 David Byrne source - Commons David Byrne San Diego (CC BY 2.0, Raph_PH).jpg
+d45cf6bdea75db0857ad2b5edd805d24  People/Bruce Willis/00 Bruce Willis polaroid.jpg
+d22a45259a687969d2b08ef77452ccc7  People/Bruce Willis/01 Bruce Willis polaroid photo (for the site).jpg
+fc64dc8685db0657c26029cd6053c1ce  People/Bruce Willis/03 Bruce Willis source - Commons Bruce Willis by Gage Skidmore 3 (CC BY-SA 3.0, Gage Skidmore).jpg
+980e76399fe6b768bc21cb55ddc6c41e  People/Catherine Deneuve/00 Catherine Deneuve polaroid.jpg
+cd19331c57df22d0146663e725012138  People/Catherine Deneuve/01 Catherine Deneuve polaroid photo (for the site).jpg
+80300fccf30704098397a6ca954dd6bf  People/Catherine Deneuve/03 Catherine Deneuve source - Commons Catherine Deneuve at Berlinale 2017 (CC BY 4.0, Elena Ringo).jpg
+2fe4f6f81ad79e14d45608e0a56ce0b2  People/Cassandra Peterson/00 Cassandra Peterson polaroid.jpg
+404c53d7989614d01fc1288e3f4d058a  People/Cassandra Peterson/01 Cassandra Peterson polaroid photo (for the site).jpg
+fb4f98ce29b28db367d032b6c7fd6065  People/Cassandra Peterson/03 Cassandra Peterson source - Commons Cassandra Peterson GalaxyCon Nashville 052026-53 (CC BY-SA 4.0, John Manard).jpg
+7d78e42acaa34404a2cbd57852d157dc  People/George Hamilton/00 George Hamilton polaroid.jpg
+8e29fca4c599a37ee82e407fff53820b  People/George Hamilton/01 George Hamilton polaroid photo (for the site).jpg
+2bf17cfffbb2c4d84a61561f7c6bd76c  People/George Hamilton/03 George Hamilton source - Gemini illustration (Nov 2026).jpg
+721243a7213c5dca811eb1cb720b27f4  People/David Guetta/00 David Guetta polaroid.jpg
+0107ed615e22244eb9480db764e18a36  People/David Guetta/01 David Guetta polaroid photo (for the site).jpg
+34cd5e8693fd67108f9123328f7c4d2f  People/David Guetta/03 David Guetta source - Commons 2023-11-16 Gala de los Latin Grammy, 22 (David Guetta) (CC BY-SA 2.0, Junta de Andalucía).jpg
+e2d22f7e6da09cd9696003895d3e1ec1  People/Donatella Versace/00 Donatella Versace polaroid.jpg
+c5e1432336e4f2f2650fd74ff23402db  People/Donatella Versace/01 Donatella Versace polaroid photo (for the site).jpg
+260d3ee8bea846b6c176b8cba4a51649  People/Donatella Versace/03 Donatella Versace source - Commons Donatella Versace 2010 Time 100 Shankbone (CC BY 3.0, David Shankbone).jpg
+687ed52f9883d8a4b7564ff34c1432bc  People/Colin Kaepernick/00 Colin Kaepernick polaroid.jpg
+ade82902e44582ae95f87a5376ff2b1f  People/Colin Kaepernick/01 Colin Kaepernick polaroid photo (for the site).jpg
+ee9668e6838032354fc0dc64acf2d41f  People/Colin Kaepernick/03 Colin Kaepernick source - Gemini illustration (Nov 2026).jpg
+999e1a313c099bfe8a338a6cffd8221f  People/Erik Estrada/00 Erik Estrada polaroid.jpg
+71cd031346b3386c0650b45c10552c7e  People/Erik Estrada/01 Erik Estrada polaroid photo (for the site).jpg
+71ab8102a40de6b3acd8bb61a92cb0c5  People/Erik Estrada/03 Erik Estrada source - Commons Erik Estrada, actor, at Big Lick Comic Con in Roanoke, Va in February 2026 (55087999330) (CC BY-SA 4.0, John Manard).jpg
+918ca59b4e3c3df09e28910c8c1de0ca  People/Frank Sinatra/00 Frank Sinatra polaroid.jpg
+eb3f848ef93c841685717bbc4ada5164  People/Frank Sinatra/01 Frank Sinatra polaroid photo (for the site).jpg
+b7d3ea5e68d09a67989aeced5a4c62b3  People/Frank Sinatra/03 Frank Sinatra source - Commons Frank Sinatra (1957 studio portrait close-up) (Public domain, Capitol Records).jpg
+927cb86d1166839318f63d49df274d27  People/Dolly Parton/00 Dolly Parton polaroid.jpg
+9e295177a8911bc0231b37874921bfd6  People/Dolly Parton/01 Dolly Parton polaroid photo (for the site).jpg
+76132c934600c2c3afd5531fd4ed1096  People/Dolly Parton/03 Dolly Parton source - Commons Young-Dolly-Parton (higher quality scan) (Public domain, David Gahr, 1977).jpg
+adb784f86f63f2bf7ca434c7dd1aaebd  People/Cliff Raven/00 Cliff Raven polaroid.jpg
+88735ed3e0db71e014060fa0575134e3  People/Cliff Raven/01 Cliff Raven polaroid photo (for the site).jpg
+bb0969dee0f2cdd410138e19f655f0f7  People/Cliff Raven/03 Cliff Raven source - Gemini illustration (Nov 2026).jpg
+327b745e69e9262f7f539b0f834c5765  People/Elizabeth Swados/00 Elizabeth Swados polaroid.jpg
+ff0eaabfe993133ac23407785dc0561e  People/Elizabeth Swados/01 Elizabeth Swados polaroid photo (for the site).jpg
+7e2140045f6d763055155bbda029b2ec  People/Elizabeth Swados/03 Elizabeth Swados source - Commons Elizabeth Swados, director, composer, NYC, cropped (Public domain, Bernard Gotfryd).jpg
+85e9fa0511ad411dfa027e539a09e8b5  People/Diana Dors/00 Diana Dors polaroid.jpg
+535d1f7f3b96639e1088ac9c2283574a  People/Diana Dors/01 Diana Dors polaroid photo (for the site).jpg
+13f1f81e73bb7062165286673a64d0c8  People/Diana Dors/03 Diana Dors source - Commons Diana-dors-british-actress (Public domain, Silver Screen Collections).jpg
+41b6b71fb957a7b7169ddafa268d83fd  People/Carolyn Bessette-Kennedy/00 Carolyn Bessette-Kennedy polaroid.jpg
+e9a2992c5073d0545373c51bee98ac5a  People/Carolyn Bessette-Kennedy/01 Carolyn Bessette-Kennedy polaroid photo (for the site).jpg
+6e65d3642be91f55e6882389ed675787  People/Carolyn Bessette-Kennedy/03 Carolyn Bessette-Kennedy source - Commons Carolyn Bessete Kennedy 1999 (HQ) (CC BY-SA 2.0, John Mathew Smith & www.celebrity-photos.com).jpg
