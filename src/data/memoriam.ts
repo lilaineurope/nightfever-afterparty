@@ -515,6 +515,13 @@ export const MEMORIAM: Record<string, Memoriam> = {
     ],
     liftedUp: [],
     rooms: ["Limelight", "Club Kids"],
+    // On film (Lisa, 29 Nov 2026: "angel can have a film box with party monster"): the two Party Monster films. Embeddable,
+    // checked 29 Nov 2026.
+    videos: [
+      { id: "ZeNAT7leHnE", title: "Party Monster: The Shockumentary (1998) - trailer (WOW Presents)" },
+      { id: "qV7MND4r0mY", title: "Party Monster (2003) - trailer" },
+      { id: "-KkFVTX5fhs", title: "Party Monster: behind the scenes with James St. James and Fenton Bailey (WOW Presents)" },
+    ],
     said: [
       { episode: "s06e03", who: "Johnny Dynell", time: "00:49:07", quote: "The one who was killed was one of our kids, you know, and he would come there." },
       { episode: "s01e02", who: "Michael Musto", time: "00:33:36", quote: "I asked around, I found out the buzz, and I put something about a missing person." },
