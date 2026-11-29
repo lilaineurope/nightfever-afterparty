@@ -3,6 +3,7 @@ import { Fragment, useEffect, useMemo, useState, type CSSProperties } from "reac
 import { MomentsBox } from "@/components/moments-box";
 import { StillToMakeBox } from "@/components/still-to-make";
 import { SiteFooter } from "@/components/site-footer";
+import { AfterpartyPicker } from "@/components/afterparty-picker";
 import stacks from "@/assets/library-stacks.webp";
 import stacksPhone from "@/assets/library-stacks-phone.webp";
 import { isFashionItem, isScreenItem, LOOKS_SHOWN, type CollectionItem } from "@/data/collections-light";
@@ -191,30 +192,12 @@ function LibraryPage() {
           >
             AFTERPARTY only
           </button>
-          <span className="relative inline-block max-w-full">
-            <label htmlFor="lib-ap-pick" className="sr-only">
-              Pick an AFTERPARTY
-            </label>
-            <select
-              id="lib-ap-pick"
-              value={ep ?? ""}
-              onChange={(e) => pickEpisode(e.target.value)}
-              className={`${apChip(!!ep)} max-w-full cursor-pointer appearance-none pr-8`}
-            >
-              <option value="">Pick an AFTERPARTY</option>
-              {episodes.map((x) => (
-                <option key={x.id} value={x.id}>
-                  {episodeShort(x.id)} · {stageName(x.guest)} · #{afterpartyNumber(x.id)}
-                </option>
-              ))}
-            </select>
-            <span
-              aria-hidden="true"
-              className={`pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-xs ${ep ? "text-[#f6f0ea]" : "text-[#111]"}`}
-            >
-              &#9662;
-            </span>
-          </span>
+          <AfterpartyPicker
+            value={ep ?? null}
+            onPick={pickEpisode}
+            label="Pick an AFTERPARTY"
+            clearLabel="Whole Library"
+          />
         </div>
         {ep && (
           <div className="lib-ap-ep">

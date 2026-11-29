@@ -10,6 +10,7 @@ import { episodeById, episodePath, episodes, stageName } from "@/data/episodes";
 import { Timestamp } from "@/components/episode-player";
 import { SiteFooter } from "@/components/site-footer";
 import { MapHeader } from "@/components/map-header";
+import { AfterpartyPicker } from "@/components/afterparty-picker";
 import { RoomsMapSection } from "@/components/map-sections";
 import { getEpisodeMap } from "@/lib/episode-map.functions";
 import type { RoomsMap } from "@/lib/map-view";
@@ -377,33 +378,13 @@ function MapPage() {
           </div>
         )}
         <div className="mt-3 flex flex-wrap items-center justify-center gap-2">
-          <label
-            htmlFor="map-afterparty"
-            className="text-xs font-semibold uppercase tracking-[0.2em] text-[#111]"
-          >
-            AFTERPARTY
-          </label>
-          <span className="relative inline-block max-w-full">
-            <select
-              id="map-afterparty"
-              value={ep ?? ""}
-              onChange={(ev) => pickEpisode(ev.target.value)}
-              className={`${chip(!!ep)} max-w-full cursor-pointer appearance-none pr-8`}
-            >
-              <option value="">Pick a guest&rsquo;s nights out</option>
-              {episodes.map((x) => (
-                <option key={x.id} value={x.id}>
-                  {episodeShort(x.id)} · {stageName(x.guest)}
-                </option>
-              ))}
-            </select>
-            <span
-              aria-hidden="true"
-              className={`pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-xs ${ep ? "text-[#f6f0ea]" : "text-[#111]"}`}
-            >
-              &#9662;
-            </span>
-          </span>
+          <span className="text-xs font-semibold uppercase tracking-[0.2em] text-[#111]">AFTERPARTY</span>
+          <AfterpartyPicker
+            value={ep ?? null}
+            onPick={pickEpisode}
+            label="Pick a guest’s nights out"
+            clearLabel="Everyone"
+          />
         </div>
       </section>
 
