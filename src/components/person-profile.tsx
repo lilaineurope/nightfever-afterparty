@@ -42,7 +42,7 @@ function columnsOf<T extends { quote?: string | undefined; context?: string | un
 
 /** Person pages (Lisa, 20 Nov 2026, Kim Hastreiter first): story, "What the guests say" wall, and their story box -
  *  the In memoriam layout for people who are still with us. Sits above the usual A–Z card sections. */
-export function PersonProfileSections({ m, name, faces, more = [], saidOnTop = false, part = "all", read }: { m: PersonProfile; name: string; faces?: Record<string, { src: string; framed?: boolean; mast?: "light" | "dark" }>; more?: SaidBox[]; saidOnTop?: boolean; part?: "all" | "story" | "media"; read?: ReactNode }) {
+export function PersonProfileSections({ m, name, faces, more = [], saidOnTop = false, part = "all", read, side }: { m: PersonProfile; name: string; faces?: Record<string, { src: string; framed?: boolean; mast?: "light" | "dark" }>; more?: SaidBox[]; saidOnTop?: boolean; part?: "all" | "story" | "media"; read?: ReactNode; side?: ReactNode }) {
   const first = m.first ?? name.split(" ")[0];
   // Every episode that talks about them is a box (Lisa, 28 Nov 2026): their quotes first, then each other mention with
   // what was said, labelled "On the show" like the club and event walls.
@@ -155,16 +155,18 @@ export function PersonProfileSections({ m, name, faces, more = [], saidOnTop = f
           )}
           {m.rooms.length > 0 && (
             <>
-              <h2 className={`${h} mt-6`}>{first}'s rooms</h2>
+              <h2 className={`${h} [&:not(:first-child)]:mt-6`}>{first}'s rooms</h2>
               <NamePile names={m.rooms} faces={faces} />
             </>
           )}
           {m.also && m.also.names.length > 0 && (
             <>
-              <h2 className={`${h} mt-6`}>{m.also.heading}</h2>
+              <h2 className={`${h} [&:not(:first-child)]:mt-6`}>{m.also.heading}</h2>
               <NamePile names={m.also.names} faces={faces} />
             </>
           )}
+          {/* The page's Connections, next to the story (Lisa, 29 Nov 2026: Grandmaster Flash, Linda Evangelista). */}
+          {side}
         </div>
         {/* "Read about it" inside the story box (Lisa, 28 Nov 2026, Love Ball: "move 'read about' into the 'love ball story'
             box"): the books and papers a guest ties to it, across the box under the story. */}
