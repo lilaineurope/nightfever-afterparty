@@ -363,6 +363,10 @@ import johnGallianoPhoto from "@/assets/people/john-galliano-photo.webp";
 import johnGallianoPolaroid from "@/assets/people/john-galliano-polaroid.webp";
 import romyHaagPhoto from "@/assets/people/romy-haag-photo.webp";
 import romyHaagPolaroid from "@/assets/people/romy-haag-polaroid.webp";
+import toddRundgrenPhoto from "@/assets/people/todd-rundgren-photo.webp";
+import toddRundgrenPolaroid from "@/assets/people/todd-rundgren-polaroid.webp";
+import stevenTylerPhoto from "@/assets/people/steven-tyler-photo.webp";
+import stevenTylerPolaroid from "@/assets/people/steven-tyler-polaroid.webp";
 import victoriaBartlettPhoto from "@/assets/people/victoria-bartlett-photo.webp";
 import victoriaBartlettPolaroid from "@/assets/people/victoria-bartlett-polaroid.webp";
 import earthaKittPhoto from "@/assets/people/eartha-kitt-photo.webp";
@@ -997,6 +1001,9 @@ export const PERSON_PORTRAITS: Record<string, PersonPortrait> = {
   "john-galliano": { photo: johnGallianoPhoto, polaroid: johnGallianoPolaroid, focus: "30%", credit: "Illustration made with Gemini, not a photo: his 1984 Les Incroyables coat" },
   // Same for Romy Haag (no usable free photo): the stage of her club, Chez Romy Haag, Berlin (Gemini, 29 Nov 2026).
   "romy-haag": { photo: romyHaagPhoto, polaroid: romyHaagPolaroid, focus: "40%", credit: "Illustration made with Gemini, not a photo: the stage of Chez Romy Haag" },
+  // Gemini refused both (29 Nov 2026): free Commons photos.
+  "todd-rundgren": { photo: toddRundgrenPhoto, polaroid: toddRundgrenPolaroid, focus: "28%", credit: "Portrait after a photo by Carl Lender, 2009 (CC BY 2.0), in our photocopy style" },
+  "steven-tyler": { photo: stevenTylerPhoto, polaroid: stevenTylerPolaroid, focus: "28%", credit: "Portrait after a photo by Daigo Oliva, 2007 (CC BY-SA 2.0; our version is CC BY-SA 2.0 too), in our photocopy style" },
   "tony-shafrazi": { photo: tonyShafraziPhoto, polaroid: tonyShafraziPolaroid, focus: "30%", credit: "Illustration made with Gemini, not a photo" },
   "victoria-bartlett": { photo: victoriaBartlettPhoto, polaroid: victoriaBartlettPolaroid, focus: "30%", credit: "Illustration made with Gemini, not a photo" },
   "eartha-kitt": { photo: earthaKittPhoto, polaroid: earthaKittPolaroid, focus: "28%", credit: "Portrait after a photo by Allan Warren, 1973 (CC BY-SA 3.0; our version is CC BY-SA 3.0 too), in our photocopy style" },
