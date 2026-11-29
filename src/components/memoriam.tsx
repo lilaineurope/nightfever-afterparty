@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import { Link } from "@tanstack/react-router";
 import { Timestamp } from "@/components/episode-player";
 import { NamePile } from "@/components/name-pile";
@@ -13,7 +14,7 @@ const TILT = [-2, 1.5, -1, 2, -1.5, 1];
 
 /** In memoriam (Lisa, 4 Nov 2026, option C): dates, story, "Remembered by the guests" wall, and their story box.
  *  Sits above the usual A–Z card sections. */
-export function MemoriamSections({ m, name, faces }: { m: Memoriam; name: string; faces?: Record<string, { src: string; framed?: boolean; mast?: "light" | "dark" }> }) {
+export function MemoriamSections({ m, name, faces, side }: { m: Memoriam; name: string; faces?: Record<string, { src: string; framed?: boolean; mast?: "light" | "dark" }>; side?: ReactNode }) {
   const first = m.first ?? name.split(" ")[0];
   return (
     <>
@@ -85,16 +86,18 @@ export function MemoriamSections({ m, name, faces }: { m: Memoriam; name: string
           )}
           {m.rooms.length > 0 && (
             <>
-              <h2 className={`${h} mt-6`}>{first}'s rooms</h2>
+              <h2 className={`${h} [&:not(:first-child)]:mt-6`}>{first}'s rooms</h2>
               <NamePile names={m.rooms} faces={faces} />
             </>
           )}
           {m.also && m.also.names.length > 0 && (
             <>
-              <h2 className={`${h} mt-6`}>{m.also.heading}</h2>
+              <h2 className={`${h} [&:not(:first-child)]:mt-6`}>{m.also.heading}</h2>
               <NamePile names={m.also.names} faces={faces} />
             </>
           )}
+          {/* The page's Connections, next to the story (Lisa, 29 Nov 2026). */}
+          {side}
           {m.watch && m.watch.length > 0 && (
             <>
               <h2 className={`${h} mt-6`}>Watch {first}</h2>

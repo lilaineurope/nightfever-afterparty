@@ -62,9 +62,33 @@ function GuestBox({ g }: { g: Guest | undefined }) {
   );
 }
 
+/** "Connections (aka the gang)": its own box at the foot of the card, or (inside) the right half of a person's or In
+ *  memoriam story box, next to the story (Lisa, 29 Nov 2026: "move connections next to grandmaster box", "move connection
+ *  next to story" on Linda Evangelista). */
+export function ConnectionsBox({ v, inside = false }: { v: Pick<CardView, "connections" | "faces">; inside?: boolean }) {
+  if (v.connections.length === 0) return null;
+  const groups = (
+    <div className={`mt-2 grid gap-x-10 gap-y-6 ${v.connections.length > 1 && !inside ? "md:grid-cols-2" : ""}`}>
+      {v.connections.map((g) => (
+        <div key={g.heading}>
+          <h3 className="mt-4 text-[11px] font-semibold uppercase tracking-[0.18em] text-muted-foreground">{g.heading}</h3>
+          <SlugPile items={g.items} faces={v.faces} />
+        </div>
+      ))}
+    </div>
+  );
+  if (inside) return <div className="[&:not(:first-child)]:mt-6"><h2 className={h}>Connections (aka the gang)</h2>{groups}</div>;
+  return (
+    <section className="rounded-2xl border border-border bg-card p-6">
+      <h2 className={h}>Connections (aka the gang)</h2>
+      {groups}
+    </section>
+  );
+}
+
 /** Everything an A–Z card shows under its header (/explore/<slug>). A guest with an AFTERPARTY gets GuestAboutBox on the
  *  episode page instead. */
-export function CardSections({ v, skipRefs = false, skipEvents = false }: { v: CardView; skipRefs?: boolean; skipEvents?: boolean }) {
+export function CardSections({ v, skipRefs = false, skipEvents = false, skipConnections = false }: { v: CardView; skipRefs?: boolean; skipEvents?: boolean; skipConnections?: boolean }) {
   // Club and event pages drop the old A–Z lists (Lisa, 27 Nov 2026 "feels outdated"; 28 Nov: events follow the club standard).
   const lean = !!v.club || !!v.wall;
   const links = useLinks();
@@ -139,20 +163,9 @@ export function CardSections({ v, skipRefs = false, skipEvents = false }: { v: C
       {/* One Connections box (Lisa, 28 Nov 2026: "it feels like we are doubling up here and mixing up databases - how can we
           combine that also with our page standard"): what used to be "Also named on these cards", "On these AFTERPARTY pages",
           "Pops up in the guests' stories" and "In the same rooms", each name once, by kind. A Library item page keeps its own
-          "Also on the site" box (library-item.tsx). */}
-      {v.connections.length > 0 && !lean && (
-        <section className="rounded-2xl border border-border bg-card p-6">
-          <h2 className={h}>Connections (aka the gang)</h2>
-          <div className={`mt-2 grid gap-x-10 gap-y-6 ${v.connections.length > 1 ? "md:grid-cols-2" : ""}`}>
-            {v.connections.map((g) => (
-              <div key={g.heading}>
-                <h3 className="mt-4 text-[11px] font-semibold uppercase tracking-[0.18em] text-muted-foreground">{g.heading}</h3>
-                <SlugPile items={g.items} faces={v.faces} />
-              </div>
-            ))}
-          </div>
-        </section>
-      )}
+          "Also on the site" box (library-item.tsx). A person or In memoriam page shows it in its story box, next to the story,
+          instead (skipConnections, Lisa 29 Nov 2026: Grandmaster Flash, Linda Evangelista). */}
+      {!lean && !skipConnections && <ConnectionsBox v={v} />}
     </>
   );
 }
