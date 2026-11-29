@@ -7,7 +7,7 @@ import { episodePath } from "@/data/episodes";
 import { getScreenPage } from "@/lib/screen-page.functions";
 import type { Person, ScreenPageView, WatchRow } from "@/lib/screen-page.server";
 import type { Trailer } from "@/lib/library-item";
-import { pageHead } from "@/lib/seo";
+import { pageHead, siteTitle, fitDescription } from "@/lib/seo";
 import "@fontsource/covered-by-your-grace/400.css";
 import { QuoteName } from "@/components/quote-name";
 
@@ -29,8 +29,14 @@ export const Route = createFileRoute("/library_/moving-images/$slug")({
     const v = loaderData;
     return pageHead({
       path: `/library/moving-images/${v.slug}`,
-      title: `${v.name} – ${v.kind.toLowerCase()} | Night Fever AFTERPARTY Library`,
-      description: `${v.name} (${v.line}): everyone who was involved, cast and team, what the Night Fever guests said about it and its clip.`,
+      title: siteTitle([`${v.name} – ${v.kind.toLowerCase()}`, v.name]),
+      // Within what Google shows (SEO check, 29 Nov 2026); a name that already carries its year doesn't repeat it.
+      description: fitDescription(`${v.name} (${/\(\d{4}\)$/.test(v.name) ? v.line.replace(/ · \d{4}$/, "") : v.line})`, [
+        ": everyone who was involved, cast and team, what the Night Fever guests said about it and its clip.",
+        ": cast, team and what the Night Fever guests said about it.",
+        " - and what the Night Fever guests said about it.",
+        ".",
+      ]),
       image: "/og/library.jpg",
     });
   },
@@ -141,7 +147,7 @@ function BigJukebox({ v }: { v: ScreenPageView }) {
         </div>
         {list.length > 1 && (
           <ol className="lit-jbx-sel scr-sel">
-            {list.map((t, i) => (
+            {list.map((t) => (
               <li key={t.id}>
                 <button type="button" aria-pressed={now?.id === t.id} onClick={() => setNow(t)}>
                   <i aria-hidden>{now?.id === t.id ? "♫" : "▶"}</i>

@@ -39,7 +39,7 @@ export function ProfileVideos({ videos, playlist, first }: { videos: { id: strin
         <div className="lit-jbx-r">
           {list.length > 1 && (
             <ol className="lit-jbx-sel">
-              {list.map((v, i) => (
+              {list.map((v) => (
                 <li key={v.id}>
                   <button type="button" aria-pressed={now?.id === v.id} onClick={() => setNow(v)}>
                     <i aria-hidden>{now?.id === v.id ? "♫" : "▶"}</i>

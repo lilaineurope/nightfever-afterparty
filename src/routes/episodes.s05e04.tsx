@@ -9,14 +9,16 @@ export const Route = createFileRoute("/episodes/s05e04")({
   // The reference list and the guest's header parts come from the server (page weight, 28 Nov 2026).
   loader: () => getEpisodeView({ data: "s05e04" }),
   head: ({ loaderData }) => episodeHead("s05e04", loaderData?.references ?? 0),
-  component: () => (
-    <EpisodePage
-      id="s05e04"
-      view={Route.useLoaderData()!}
-      title="Nick Egan"
-      subtitle="Graphic designer and music-video director · The Tea Set · Bow Wow Wow, Duran Duran, INXS"
-      released="Released 9 Jul 2025 · 1:02:49 as a podcast"
-      blurb="Nick Egan on the Stray Cats and tattoos, art-school punk, Bow Wow Wow, Malcolm McLaren, his first MTV videos and covers for Duran Duran and INXS."
-    />
-  ),
+  component: function EpisodeRoute() {
+    return (
+      <EpisodePage
+        id="s05e04"
+        view={Route.useLoaderData()!}
+        title="Nick Egan"
+        subtitle="Graphic designer and music-video director · The Tea Set · Bow Wow Wow, Duran Duran, INXS"
+        released="Released 9 Jul 2025 · 1:02:49 as a podcast"
+        blurb="Nick Egan on the Stray Cats and tattoos, art-school punk, Bow Wow Wow, Malcolm McLaren, his first MTV videos and covers for Duran Duran and INXS."
+      />
+    );
+  },
 });

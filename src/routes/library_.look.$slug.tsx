@@ -6,7 +6,7 @@ import { Mannequin } from "@/components/mannequin";
 import { episodePath } from "@/data/episodes";
 import { getLookPage } from "@/lib/look-page.functions";
 import type { LookNamed, LookPageView } from "@/lib/look-page.server";
-import { pageHead } from "@/lib/seo";
+import { pageHead, siteTitle } from "@/lib/seo";
 
 // One page per look and outfit on the Library's Fashion & outfits shelf (Lisa, 24 Nov 2026): the look dressed on the
 // Wardrobe's mannequin, big on the side, in its own colours - with the real photo next to it when a free one exists -
@@ -25,7 +25,7 @@ export const Route = createFileRoute("/library_/look/$slug")({
     const v = loaderData;
     return pageHead({
       path: `/library/look/${v.slug}`,
-      title: `${v.name} – ${v.tag === "On camera" ? "on-camera look" : "look"} | Night Fever AFTERPARTY Library`,
+      title: siteTitle([`${v.name} – ${v.tag === "On camera" ? "on-camera look" : "look"}`, v.name]),
       description: `${v.worn}${v.who ? ` - ${v.who.name}` : ""}, ${v.code}. Dressed on the mannequin in its own colours, with the moment it comes up on Night Fever.`,
       image: "/og/library.jpg",
     });

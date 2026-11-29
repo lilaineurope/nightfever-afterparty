@@ -4,7 +4,7 @@ import type { Moment } from "@/components/moments-box";
 import type { LinkData } from "@/lib/link-index";
 import type { Interviewed } from "@/lib/interviewed.server";
 
-/** A MomentsBox's contents worked out on the server (an A–Z entity's box: EntityBox). */
+/** A MomentsBox's contents worked out on the server (an A–Z entity's box). */
 export type BoxData = { name: string; slug: string; mentions: number; moments: Moment[]; link?: string | undefined; note: string };
 
 /** What the home page shows from the A–Z, worked out on the server (src/lib/home-view.server.ts) so the landing page

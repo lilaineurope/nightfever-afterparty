@@ -9,14 +9,16 @@ export const Route = createFileRoute("/episodes/s02e06")({
   // The reference list and the guest's header parts come from the server (page weight, 28 Nov 2026).
   loader: () => getEpisodeView({ data: "s02e06" }),
   head: ({ loaderData }) => episodeHead("s02e06", loaderData?.references ?? 0),
-  component: () => (
-    <EpisodePage
-      id="s02e06"
-      view={Route.useLoaderData()!}
-      title="Michael Schmidt"
-      subtitle="Designer · the chain-mail man · Squeezebox host"
-      released="Released 12 Sep 2022 · 1:07:09 as a podcast"
-      blurb="Michael Schmidt on Area, chain mail at Erickson Beamon, dresses for Cher, Tina Turner and Debbie Harry, the Palladium and Squeezebox at Don Hill's."
-    />
-  ),
+  component: function EpisodeRoute() {
+    return (
+      <EpisodePage
+        id="s02e06"
+        view={Route.useLoaderData()!}
+        title="Michael Schmidt"
+        subtitle="Designer · the chain-mail man · Squeezebox host"
+        released="Released 12 Sep 2022 · 1:07:09 as a podcast"
+        blurb="Michael Schmidt on Area, chain mail at Erickson Beamon, dresses for Cher, Tina Turner and Debbie Harry, the Palladium and Squeezebox at Don Hill's."
+      />
+    );
+  },
 });

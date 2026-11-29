@@ -319,7 +319,7 @@ export function JukeboxMachine({
         return { it, m: at(it)!, clip };
       })
       .sort((a, b) => toSeconds(a.m.time) - toSeconds(b.m.time));
-  }, [filter, episodeId, rest]);
+  }, [filter, episodeId, rest, books]);
   /** A list in sections - music, clubs, films & TV, people, fashion, events, publications - each ranked by YouTube views. */
   const mkSections = (songs: CollectionItem[], cl: Clip[], pb: { it: CollectionItem; m: Moment; clip?: Clip | undefined }[], cats: (c: Clip) => EpCat[]) => {
     const v = (id?: string) => (id ? (views[id] ?? 0) : -1);

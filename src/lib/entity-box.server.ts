@@ -6,7 +6,7 @@ import { linkRecorder } from "@/lib/link-recorder.server";
 import type { BoxData } from "@/lib/home-view";
 import type { LinkData } from "@/lib/link-index";
 
-/** EntityBox's contents (src/components/entity-box.tsx). */
+/** An A–Z box's contents (shown by src/components/remote-entity-box.tsx). */
 export const boxOf = (e: Entity): BoxData => ({
   name: e.name,
   slug: e.slug,

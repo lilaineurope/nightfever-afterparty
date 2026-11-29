@@ -43,7 +43,7 @@ export const Route = createFileRoute("/library")({
   loader: () => loadPage(),
   head: ({ loaderData }) => {
     const d = loaderData ?? { books: 0, press: 0, art: 0, total: 0, first: [] as LibraryData["first"] };
-    const description = `Every book, magazine and column the Night Fever guests mention - ${d.books} books, ${d.press} papers and magazines and ${d.art} sleeves, posters and flyers, pinned up like a newsstand. Grab one!`;
+    const description = `Every book, magazine and column the Night Fever guests mention: ${d.books} books, ${d.press} papers and magazines, ${d.art} sleeves, posters and flyers - like a newsstand.`;
     return {
       ...pageHead({
         path: "/library",

@@ -5,7 +5,7 @@ import { MusicPlayer } from "@/components/music-player";
 import { Timestamp } from "@/components/episode-player";
 import { episodeById, episodePath } from "@/data/episodes";
 import { guestBySlug, type Guest } from "@/data/guests";
-import { linkToSlug, useLinks } from "@/lib/link-index";
+import { useLinks } from "@/lib/link-index";
 import type { CardView } from "@/lib/card-view";
 import { EntityText } from "@/components/entity-text";
 import { EntityLink } from "@/components/entity-link";
@@ -68,17 +68,9 @@ export function CardSections({ v, skipRefs = false, skipEvents = false }: { v: C
   // Club and event pages drop the old A–Z lists (Lisa, 27 Nov 2026 "feels outdated"; 28 Nov: events follow the club standard).
   const lean = !!v.club || !!v.wall;
   const links = useLinks();
-  const related = v.related;
   // A club page shows its theme nights and parties in their own boxes above (club-parts.tsx), not again here.
   const refs = v.parts ? v.refs.filter((r) => !v.parts!.names.includes(r.name)) : v.refs;
-  // One box per name: a person named on two episode cards gets both episode codes under one picture.
-  const named = Object.values(
-    v.named.reduce<Record<string, { slug: string; name: string; sub?: string }>>((acc, x) => {
-      const a = (acc[x.slug] ??= { slug: x.slug, name: x.name });
-      if (x.short) a.sub = a.sub ? `${a.sub} · ${x.short}` : x.short;
-      return acc;
-    }, {}),
-  );
+
 
   return (
     <>

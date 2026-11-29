@@ -4,6 +4,7 @@
 // src/routes/library_.art.$slug.tsx. Every fact comes from data the site already keeps: the piece's credit, made-by.ts,
 // the work's own credits in "The story" (item-stories), the guests' quotes (item-quotes, club quote walls) and the
 // AFTERPARTY playlists - no guesses.
+import { neighbours } from "@/lib/neighbours";
 import { artByPage, clubPieceFacts, ART_SHELVES } from "@/data/cover-art";
 import { afterpartyOf, entityFor, episodeShort, slugify } from "@/data/entities";
 import { episodeById, stageName } from "@/data/episodes";
@@ -236,10 +237,11 @@ export function artPageData(page: string): ArtPageView | null {
           polaroid: guestPolaroid(m.episodeId),
         }));
 
-  const more = Object.values(artByPage)
-    .filter((x) => x.shelf === it.shelf && x.art!.page !== page)
-    .slice(0, 8)
-    .map((x) => ({ page: x.art!.page, name: x.name, src: x.art!.src, piece: x.art!.piece }));
+  const more = neighbours(
+    Object.values(artByPage).filter((x) => x.shelf === it.shelf),
+    (x) => x.art!.page === page,
+    8,
+  ).map((x) => ({ page: x.art!.page, name: x.name, src: x.art!.src, piece: x.art!.piece }));
 
   const [, source] = it.art.credit.split(/ - (?=[^-]+$)/);
   return {

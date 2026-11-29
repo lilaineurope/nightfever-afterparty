@@ -9,12 +9,14 @@ export const Route = createFileRoute("/episodes/s01e01")({
   // The reference list and the guest's header parts come from the server (page weight, 28 Nov 2026).
   loader: () => getEpisodeView({ data: "s01e01" }),
   head: ({ loaderData }) => episodeHead("s01e01", loaderData?.references ?? 0),
-  component: () => (
-    <EpisodePage
-      id="s01e01"
-      view={Route.useLoaderData()!}
-      title="Dianne Brill"
-      blurb="Dianne Brill, the Queen of the Night, on Warhol, Mugler, Danceteria and inventing her very own silhouette. Where it all started!"
-    />
-  ),
+  component: function EpisodeRoute() {
+    return (
+      <EpisodePage
+        id="s01e01"
+        view={Route.useLoaderData()!}
+        title="Dianne Brill"
+        blurb="Dianne Brill, the Queen of the Night, on Warhol, Mugler, Danceteria and inventing her very own silhouette. Where it all started!"
+      />
+    );
+  },
 });

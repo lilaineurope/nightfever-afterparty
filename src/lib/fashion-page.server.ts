@@ -3,6 +3,7 @@
 // the server (src/lib/fashion-page.functions.ts), drawn by src/components/fashion-name-page.tsx through the routes
 // /library/designer/$slug and /library/shop/$slug. Every word comes from the episode rows, src/data/shop-facts.ts and
 // the photo credits - nothing guessed.
+import { neighbours } from "@/lib/neighbours";
 import { FASHION_DESIGNERS, FASHION_LOOKS as ALL_LOOKS, FASHION_SHOPS, SHOWN_LOOKS, type FashionItem, type FashionLook } from "@/data/library-fashion";
 import { LOOK_PHOTOS, type LookPhoto } from "@/data/look-photos";
 // Outfits are off while in development (Lisa, 28 Nov 2026), so the designer and shop pages list no looks for now.
@@ -142,9 +143,7 @@ export function designerPageData(slug: string): FashionPageView | null {
       .map(lookCard)
       .concat(FASHION_LOOKS.length ? [] : photoLooksOf(slug).map(lookCard)),
     tags: tagsOf(it, new Set([slug, maker?.slug ?? ""])),
-    more: FASHION_DESIGNERS.filter((d) => d.slug !== slug)
-      .slice(0, 12)
-      .map((d) => ({ slug: d.slug, name: d.name, polaroid: faceOf(d, 240).src })),
+    more: neighbours(FASHION_DESIGNERS, (d) => d.slug === slug, 12).map((d) => ({ slug: d.slug, name: d.name, polaroid: faceOf(d, 240).src })),
   };
 }
 
@@ -165,8 +164,6 @@ export function shopPageData(slug: string): FashionPageView | null {
     band: shopBandOf(slug, facts?.pin),
     looks: looks.slice(0, 24).map(lookCard),
     tags: tagsOf(it, new Set([slug])),
-    more: FASHION_SHOPS.filter((s) => s.slug !== slug)
-      .slice(0, 12)
-      .map((s) => ({ slug: s.slug, name: s.name, photo: SHOP_PHOTOS[s.slug]?.src })),
+    more: neighbours(FASHION_SHOPS, (s) => s.slug === slug, 12).map((s) => ({ slug: s.slug, name: s.name, photo: SHOP_PHOTOS[s.slug]?.src })),
   };
 }
