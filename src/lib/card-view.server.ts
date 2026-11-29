@@ -92,8 +92,10 @@ const GROUP: Record<string, string> = { Person: "People", Club: "Clubs & places"
 const GROUP_ORDER = ["People", "Clubs & places", "Nights & events", "Works & more"];
 /** The card's connections from every source (named on the same episode cards, story pages that name it, guests' stories,
  *  the same rooms), each name once with its episode codes, grouped People / Clubs & places / Nights & events / Works & more. */
-function connectionsOf(e: Entity, lists: Conn[][], shown: string[]): CardView["connections"] {
-  const skip = new Set([e.slug, ...shown.map((n) => entityFor(n)?.slug ?? slugify(n))]);
+/** A work the page's own "<first>'s work" box already shows (workSlugs) is left out too, so "Works & more" never repeats it
+ *  (Lisa, 29 Nov 2026, Lynn Yaeger: "works and more and lynn's work needs to be merged"). */
+function connectionsOf(e: Entity, lists: Conn[][], shown: string[], workSlugs: string[] = []): CardView["connections"] {
+  const skip = new Set([e.slug, ...shown.map((n) => entityFor(n)?.slug ?? slugify(n)), ...workSlugs]);
   const by = new Map<string, { slug: string; name: string; codes: string[] }>();
   for (const list of lists)
     for (const x of list) {
@@ -372,10 +374,13 @@ function cardView(e: Entity): CardView {
   const item = g ? null : libraryItemView(e);
   // One "Connections" box instead of four lists that repeated each other (Lisa, 28 Nov 2026: "it feels like we are doubling
   // up here and mixing up databases"): every name once, grouped by kind, and none that the page's own story box already shows.
+  // "<first>'s work" (Lisa, 22 Nov 2026): every person card lists what they made, linking to each work's own page.
+  const works = e.category === "Person" ? worksOf(e.slug, workCover) : [];
+  for (const w of works) if (!w.cover && w.slug) w.logo = workLogo(w.coverName ?? w.name);
   const connections = item || club ? [] : connectionsOf(e, [named, onPages, inGuestStories, related], [
     ...(profile ? [...profile.liftedUp, ...profile.rooms, ...(profile.also?.names ?? [])] : []),
     ...(mem ? [...mem.liftedUp, ...mem.rooms, ...(mem.also?.names ?? [])] : []),
-  ]);
+  ], works.flatMap((w) => (w.slug ? [w.slug] : [])));
   if (item) {
     if (item.facts?.author) L.text(item.facts.author, e.name);
     if (item.madeSince) L.text(item.madeSince.why, e.name);
@@ -404,9 +409,6 @@ function cardView(e: Entity): CardView {
   // Angel, Dean, Haoui, Greer, Howie and Stephen Sprouse had their rooms as names only).
   const rooms = profile ? roomsMapOf(profile, e.name) : mem ? roomsMapOf(mem, e.name) : null;
   if (rooms) for (const x of [...rooms.stops, ...rooms.home, ...rooms.away]) L.card(x.slug);
-  // "<first>'s work" (Lisa, 22 Nov 2026): every person card lists what they made, linking to each work's own page.
-  const works = e.category === "Person" ? worksOf(e.slug, workCover) : [];
-  for (const w of works) if (!w.cover && w.slug) w.logo = workLogo(w.coverName ?? w.name);
   for (const w of works) if (w.slug) L.card(w.slug);
   const tapes = e.category === "Person" ? tapesOf(e.name) : [];
   const j = jukebox.find((x) => x.slug === e.slug);
