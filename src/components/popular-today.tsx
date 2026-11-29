@@ -5,14 +5,9 @@ import type { PopularPick } from "@/lib/popular-pages";
 // "i would like to have a live for real that day most popular"): right under the Daily pick, three polaroids of the same size -
 // the pages real visitors opened most today, live from GoatCounter (src/lib/popular-pages.server.ts, worked out on the server
 // with the rest of the home page). Every kind of page counts: AFTERPARTIES, people, clubs and every Library page (Lisa, 29 Nov
-// 2026: "we also include any other pages like clubs or libary items"). Quiet days are topped up with this week's most visited pages.
+// 2026: "we also include any other pages like clubs or libary items"). Quiet days are topped up with this week's most visited
+// pages. Just the polaroid: no visit counts on show (Lisa, 29 Nov 2026: "dont show the amount of visits just the polaroid").
 const CARD_TILT = ["rotate-1", "-rotate-[0.5deg]", "-rotate-1"];
-
-const WHEN: Record<PopularPick["when"], string> = {
-  today: "today",
-  week: "this week",
-  month: "this month",
-};
 
 function Photo({ p }: { p: PopularPick }) {
   // No picture yet: the name, typed big on pink, so every popular page still gets its box.
@@ -86,10 +81,6 @@ export function PopularToday({ picks }: { picks: PopularPick[] }) {
                   {p.line}
                 </span>
               )}
-              <span className="mt-2 block text-[13px]">
-                <span className="bg-highlight px-1 text-cream">{p.visits}</span>{" "}
-                {p.visits === 1 ? "visit" : "visits"} {WHEN[p.when]}
-              </span>
             </div>
           </a>
         ))}
