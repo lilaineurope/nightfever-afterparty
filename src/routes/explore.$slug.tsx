@@ -376,20 +376,11 @@ function EntityPage() {
             read={e.eventLib?.own?.reads.length ? <ClubLibrary v={{ posters: [], reads: e.eventLib.own.reads }} name={e.name} /> : undefined}
           />
         )}
-        {/* The map (Lisa, 27 Nov 2026): "Around the block" right after a club's story box (first on a plain club or event
-            card), the yellow tape block where there is no pin, a living person's rooms under their story. */}
-        {e.mapBand && <AroundTheBlock b={e.mapBand} slug={e.slug} />}
-        {e.mapHome && <BringUsHome m={e.mapHome} />}
         {profile && (profileOnTop ? (
           <PersonProfileSections m={profile} name={e.name} faces={e.faces} saidOnTop part="media" />
         ) : (
           <PersonProfileSections m={profile} name={e.name} faces={e.faces} more={e.saidMore ?? []} side={<ConnectionsBox v={e} inside />} />
         ))}
-        {/* One map per page (Lisa, 28 Nov 2026: "we now have the map twice on pages, take this one away, from all pages"): the
-            "<name>'s New York" map only shows where the page has no short map ("Where it happened") already. */}
-        {profile && e.rooms && !e.mapBand && !e.mapHome && <RoomsMapSection r={e.rooms} first={profile.first ?? e.name.split(" ")[0]!} />}
-        {/* In memoriam pages: their rooms on the short map too, under On film (film above the map, Lisa 28 Nov 2026). */}
-        {mem && !profile && e.rooms && !e.mapBand && !e.mapHome && <RoomsMapSection r={e.rooms} first={mem.first ?? e.name.split(" ")[0]!} />}
         {/* "<first>'s work" (Lisa, 22 Nov 2026): their books, papers, films, TV, podcasts and music, under their story. */}
         <TheirWork works={e.works} first={mem || profile ? ((mem ?? profile)!.first ?? e.name.split(" ")[0]!) : e.name.replace(/\s*\(.*\)$/, "")} />
         {/* A maker's own tapes (Lisa, 27 Nov 2026, Nelson Sullivan): each one's Moving Images page, not on the Library shelves. */}
@@ -410,6 +401,14 @@ function EntityPage() {
         {nightPage && <NightPageOthers v={nightPage} />}
         {/* With its own story box, an event's reading list sits in that box; the foot keeps the venue's Library box. */}
         {e.eventLib && <EventLibrary v={profileOnTop ? { ...e.eventLib, own: e.eventLib.own?.posters.length ? { ...e.eventLib.own, reads: [] } : null } : e.eventLib} name={e.name} />}
+        {/* The map goes to the bottom of every page (Lisa, 29 Nov 2026, "new rule ... last item above random picks"): the one
+            short map box is the page's last box, right above Random night out and the suggestion box in SiteFooter.
+            "Around the block" for clubs, events and places, the yellow tape block where there is no pin, a person's rooms.
+            One map per page (Lisa, 28 Nov 2026): "<name>'s New York" only where the page has no short map already. */}
+        {e.mapBand && <AroundTheBlock b={e.mapBand} slug={e.slug} />}
+        {e.mapHome && <BringUsHome m={e.mapHome} />}
+        {profile && e.rooms && !e.mapBand && !e.mapHome && <RoomsMapSection r={e.rooms} first={profile.first ?? e.name.split(" ")[0]!} />}
+        {mem && !profile && e.rooms && !e.mapBand && !e.mapHome && <RoomsMapSection r={e.rooms} first={mem.first ?? e.name.split(" ")[0]!} />}
       </div>
           <SiteFooter />
 </main>
