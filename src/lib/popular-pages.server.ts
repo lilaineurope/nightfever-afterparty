@@ -219,7 +219,8 @@ async function visitsBetween(from: number, to: number): Promise<[string, number]
 }
 
 /** Today's three, picked at midnight like the Daily pick (Stockholm time) and the same all day: the pages visitors opened
- *  most in the 24 hours before midnight, then the week before it, then the snapshot. */
+ *  most in the 24 hours before midnight (ties go to the busier page of the week), then the week before it, then the
+ *  snapshot. */
 export async function popularToday(now = new Date()): Promise<PopularPick[]> {
   const midnight = stockholmMidnight(now);
   const [day, week] = await Promise.all([
@@ -228,8 +229,16 @@ export async function popularToday(now = new Date()): Promise<PopularPick[]> {
   ]);
   const seen = new Set<string>();
   const picks: PopularPick[] = [];
+  // A tie in the last 24 hours (on a quiet day often 1 visit each) goes to the page that was busier over the whole week
+  // (Lisa, 29 Nov 2026: "gives preference to what also was popular for the last 7 days").
+  const weekly = new Map(week);
   const add = async (pages: [string, number][], when: PopularPick["when"]) => {
-    const busiest = [...pages].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
+    const busiest = [...pages].sort(
+      (a, b) =>
+        b[1] - a[1] ||
+        (weekly.get(b[0]) ?? 0) - (weekly.get(a[0]) ?? 0) ||
+        a[0].localeCompare(b[0]),
+    );
     for (const [path, visits] of busiest) {
       if (picks.length >= BOXES) return;
       const p = await pickOf(path, visits, when);
