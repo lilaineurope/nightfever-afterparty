@@ -103,6 +103,9 @@ export const ITEM_QUOTES: Record<string, GuestQuote[]> = {
   "blah-blah-blah": [
     { episode: "s05e04", who: "Nick Egan", time: "00:13:55", quote: "I did the Iggy Pop Blah-Blah-Blah album cover. He was a great character." },
   ],
+  "blondie": [
+    { episode: "s05e10", who: "Tish & Snooky", time: "00:44:25", quote: "Blondie making it without us. But we got over that pretty fast." },
+  ],
   "blondie-parallel-lines": [
     { episode: "s03e10", who: "Miss Guy", time: "00:05:51", quote: "He brought home a bunch of records - Blondie, Parallel Lines, the first Devo, the first B-52's. Blondie especially was exciting for me." },
   ],
@@ -135,6 +138,9 @@ export const ITEM_QUOTES: Record<string, GuestQuote[]> = {
   ],
   "circus": [
     { episode: "s05e06", who: "Christopher Makos", time: "00:14:56", quote: "Jerry Rothberg, who started Circus Magazine, hired me basically to file things. And then I became a photo editor." },
+  ],
+  "clash": [
+    { episode: "s05e08", who: "April Palmieri", time: "00:19:19", quote: "The Clash, rather than tour with another band, would just hire local bands to play. So we played with them like four nights in New Jersey." },
   ],
   "club-57-film-performance-and-art-in-the-east-village": [
     { episode: "s04e10", who: "Ann Magnuson", time: "00:41:51", quote: "It was important for a third party with that kind of academic rigor and emotional distance. There's things that happened in that club I had no idea about once I left it." },
@@ -188,6 +194,7 @@ export const ITEM_QUOTES: Record<string, GuestQuote[]> = {
     { episode: "s03e05", who: "Cherry Vanilla", time: "01:16:35", quote: "It takes a writer, James. And I love your movie, by the way, and your book." },
     { episode: "s02e07", who: "Jenny Talia", time: "00:35:38", quote: "So, this is going to be the big reveal. I have not read the book and I have not seen the movie." },
     { episode: "s06e01", who: "James St. James", time: "00:52:26", quote: "You hooked me up with the literary agent and you got the book deal." },
+    { episode: "s03e09", who: "Cat Marnell", time: "00:26:24", quote: "I had it when it was Disco Bloodbath, without a cover on it, so it was just the imprint of the shoe on a hardback. And then I had it in paperback with the Macaulay Culkin cover." },
   ],
   "dna": [
     { episode: "s06e03", who: "Johnny Dynell", time: "00:31:44", quote: "I was an original member of DNA. But not the DNA that everybody knows. I was not the good one." },
@@ -204,6 +211,7 @@ export const ITEM_QUOTES: Record<string, GuestQuote[]> = {
   ],
   "edie-an-american-biography": [
     { episode: "s06e01", who: "James St. James", time: "00:05:01", quote: "And then Edie Sedgwick - the book Edie came out, and that was like a holy grail for me." },
+    { episode: "s03e09", who: "Cat Marnell", time: "00:03:27", quote: "When I was 12 years old, with my first pocket money, I went to a used bookstore in Bethesda, Maryland, where I grew up, and I got Edie, the Jean Stein book, and the Norman Mailer Marilyn. And I still have my copy here." },
   ],
   "emperor-s-new-clothes": [
     { episode: "s05e04", who: "Nick Egan", time: "00:42:01", quote: "This whole expensive grunge thing is the Emperor's New Clothes. It's like, oh, look how fabulous - but really, there's nothing to it." },
@@ -234,6 +242,9 @@ export const ITEM_QUOTES: Record<string, GuestQuote[]> = {
   "first-ladies-of-disco-32-stars-discuss-the-era-and-their-singing-careers": [
     { episode: "s03e02", who: "Martha Wash", time: "00:46:22", quote: "It takes you back, for a lot of people, to their teenage, young adult years, where they're just getting into the clubs, or listening to the music on the radio at that time. It brings back a lot of memories." },
   ],
+  "fleshtones": [
+    { episode: "s05e08", who: "April Palmieri", time: "00:15:36", quote: "I had a driver's license. A lot of these jerks didn't. So I drove the Fleshtones to Philadelphia or Washington. So I got to travel a little bit." },
+  ],
   "flora-the-red-menace": [
     { episode: "s01e02", who: "Michael Musto", time: "00:32:34", quote: "Liza won the Tony Award for Flora the Red Menace." },
   ],
@@ -249,6 +260,7 @@ export const ITEM_QUOTES: Record<string, GuestQuote[]> = {
   "geraldo": [
     { episode: "s04e08", who: "Richie Rich", time: "00:30:55", quote: "Geraldo - all he wanted to talk about was drugs. And I'm like, I don't do drugs. I look at this as a platform, a launching pad for fashion and music and fun. So I walked off. And then Geraldo comes backstage: please come back." },
     { episode: "s01e06", who: "Waltpaper", time: "00:14:14", quote: "He was like, oh, you're a club kid. And I didn't know what that was. And I also had not seen the TV show, the first Geraldo show." },
+    { episode: "s05e07a", who: "Christopher Comp", time: "00:29:11", quote: "I'm picturing me on the second Geraldo episode, talking about how I didn't wanna work a nine to five job. And I've got bad news for everybody. I have a nine to five job." },
   ],
   "ghost-cat": [
     { episode: "s04e10", who: "Ann Magnuson", time: "01:04:45", quote: "I did a song called Ghost Cat, which name-drops some monsters from West Virginia, like Mothman, and the lesser known but more glamorous Flatwoods monster." },
@@ -277,6 +289,9 @@ export const ITEM_QUOTES: Record<string, GuestQuote[]> = {
   "gothamist": [
     { episode: "s01e09", who: "Moby", time: "01:01:04", quote: "We all remember the early days of Gawker and Gothamist, around 2003. I was so self-involved and self-obsessed, I read everything about me - and it was when the press had really started to turn against me." },
   ],
+  "harper-s-bazaar": [
+    { episode: "s06e10", who: "Kenneth Hash", time: "00:11:44", quote: "Harper's Bazaar heard about it and called me in the store the next day, and me and a photographer went down there, and they put some pictures in Bazaar." },
+  ],
   "heart-of-glass-blondie": [
     { episode: "s01e02", who: "Michael Musto", time: "00:54:44", quote: "Some of the songs were played at both, like Debbie Harry, Heart of Glass, Grace Jones, David Bowie. So there were some crossovers, which I love." },
   ],
@@ -299,6 +314,9 @@ export const ITEM_QUOTES: Record<string, GuestQuote[]> = {
     { episode: "s01e09", who: "Moby", time: "00:18:03", quote: "My girlfriend at the time was working at Interview, and she said, oh, there's this new club opening called Mars and they're hiring. So I made a demo tape with house music on one side and hip-hop on the other." },
     { episode: "s01e06", who: "Waltpaper", time: "00:15:49", quote: "My best friend Ricky was the exact opposite. He studied Interview magazine, he studied Details." },
     { episode: "s02e09", who: "Linda Simpson", time: "00:03:00", quote: "I lived in St. Paul by a college, so I had some access to The Village Voice and After Dark magazine, Interview - things that were hard to find." },
+  ],
+  "jailbait-and-other-stories": [
+    { episode: "s05e05", who: "Brad Gooch", time: "00:17:25", quote: "He did do, as in our first conversation, this photograph for the cover of Jailbait and Other Stories, this kind of early book of mine." },
   ],
   "jennifer-holliday-i-am-love": [
     { episode: "s02e01", who: "Michelle Visage", time: "00:44:01", quote: "I Am Love by Jennifer Holliday. I sang it and I stopped right before the high part. And David Cole said, if you sing that high, you've got the job." },
@@ -358,6 +376,9 @@ export const ITEM_QUOTES: Record<string, GuestQuote[]> = {
   ],
   "love-is-in-the-legend": [
     { episode: "s03e01", who: "Patricia Field", time: "00:38:42", quote: "As far as Myra's concerned, she has a documentary called Love Is in the Legend, about the Grand Street Ball." },
+  ],
+  "lucky-magazine": [
+    { episode: "s03e09", who: "Cat Marnell", time: "00:05:32", quote: "One time at Condé Nast I had a mood board, and my editor in chief, Kim France at Lucky, who's awesome, was like: everyone on your mood board is dead." },
   ],
   "made-for-tv": [
     { episode: "s04e07", who: "Trey Speegle", time: "00:42:50", quote: "He was a videographer, and he made quite a famous documentary-style TV show called Made for TV with Ann Magnuson, where she performs as all of these different characters." },
@@ -541,6 +562,7 @@ export const ITEM_QUOTES: Record<string, GuestQuote[]> = {
     { episode: "s01e09", who: "Moby", time: "00:31:30", quote: "I still think of that scene of Seth Green as you, making ketamine on the baking tray in his kitchen." },
     { episode: "s02e07", who: "Jenny Talia", time: "00:37:40", quote: "As we were all struggling with our personal demons, the party just did not feel like a party anymore. It wasn't celebratory, it wasn't joyful, it was just kind of dark." },
     { episode: "s06e01", who: "James St. James", time: "00:02:29", quote: "On the Party Monster red carpet, I was talking to various outlets, blah, blah, blah, and Randy came up behind me and whispered in my ear." },
+    { episode: "s06e10", who: "Kenneth Hash", time: "00:38:49", quote: "I've never seen the movie, but I did costumes for it. I made 72 pieces, and I did it in the old club kid manner. They gave me $100... So I went to the 99 cent store." },
   ],
   "party-monster-the-shockumentary": [
     { episode: "s02e09", who: "Linda Simpson", time: "00:52:50", quote: "I will pat myself on the back a little. I was the one that recommended him to you when you were working on the Michael Alig documentary." },
@@ -573,6 +595,7 @@ export const ITEM_QUOTES: Record<string, GuestQuote[]> = {
   "project-x": [
     { episode: "s01e05", who: "Ernie Glam", time: "00:14:46", quote: "Eventually he hired me to work at Project X, and I was basically his representative at Project X during the daytime while the magazine was up and running." },
     { episode: "s06e01", who: "James St. James", time: "00:32:19", quote: "I was doing Project X, things like that. And I remember I was leaning against Walt and Marc Jacobs came up to me." },
+    { episode: "s05e07a", who: "Christopher Comp", time: "00:05:39", quote: "Our college friends were club kids as well. They moved to New York, and they kept bringing back Project X magazine." },
   ],
   "punk-magazine": [
     { episode: "s03e05", who: "Cherry Vanilla", time: "01:05:32", quote: "There was a magazine called Punk. It might have been just local - when I was writing my book I had to look all that stuff up." },
@@ -614,6 +637,7 @@ export const ITEM_QUOTES: Record<string, GuestQuote[]> = {
     { episode: "s01e10", who: "Joey Arias", time: "01:07:11", quote: "I want to thank you guys for what Drag Race did for the world accepting drag. It became part of the culture now." },
     { episode: "s03e02", who: "Martha Wash", time: "00:01:07", quote: "I did work with RuPaul, and I was one of the judges on Drag Race over 10 years ago." },
     { episode: "s02e09", who: "Linda Simpson", time: "01:00:30", quote: "A lot of young people think that drag started and ended with RuPaul's Drag Race, which is its own era. But of course there was stuff that came before that too." },
+    { episode: "s06e04", who: "Raja", time: "00:21:20", quote: "One of the best compliments on season three was when Alexis Mateo was like, she's a club kid. I was like, oh, she sees me." },
   ],
   "rupaul-s-drag-race-uk": [
     { episode: "s03e08", who: "Larry Tee", time: "01:02:21", quote: "She's one of my favorites of the UK franchise, though I am mad about Dakota Schiffer." },
@@ -621,6 +645,7 @@ export const ITEM_QUOTES: Record<string, GuestQuote[]> = {
   "rupaul-supermodel": [
     { episode: "s02e01", who: "Michelle Visage", time: "00:29:51", quote: "Ru came out with Supermodel, and we were at the dance music convention, in the same green room. I walked up to Ru and I was like, hi, I don't know if you remember me. And he was like, girl, stop right there. I've been watching your little blonde ass for years." },
     { episode: "s04e04", who: "Zaldy", time: "00:46:40", quote: "I met Ru at Palace de Beauté, and I just remember being mesmerized by the hair, the makeup, everything, the height. You could feel the power of RuPaul from across the room." },
+    { episode: "s06e04", who: "Raja", time: "00:32:30", quote: "This is totally Supermodel. And then RuPaul happened and I couldn't take my eyes off. I had just started working for MAC at that time, 1994." },
   ],
   "saturday-night-fever": [
     { episode: "s03e06", who: "Eric Goode", time: "00:08:22", quote: "I was working on Saturday Night Fever and some films in the late 1970s, and I was given the job of location scouting." },
@@ -629,6 +654,9 @@ export const ITEM_QUOTES: Record<string, GuestQuote[]> = {
     { episode: "s03e08", who: "Larry Tee", time: "00:09:34", quote: "When I saw the B-52s on Saturday Night Live, suddenly disco held no meaning whatsoever. Disco died the night I saw the B-52s." },
     { episode: "s02e11", who: "Richard Boch", time: "00:26:13", quote: "She was on Saturday Night Live the night before, and the same thing happened. She bombed. And then the Mudd Club was sort of her night to make it right." },
     { episode: "s05e06", who: "Christopher Makos", time: "00:27:15", quote: "I don't know if you saw that skit on Saturday Night Live about the lines. I live in the West Village. Every place, there's a line." },
+  ],
+  "scary-kisses": [
+    { episode: "s05e05", who: "Brad Gooch", time: "00:03:49", quote: "It was an unusual, adventurous thing, and we got to travel a lot. So I did write the novel called Scary Kisses and, you know, eventually moved on." },
   ],
   "scorpio-rising": [
     { episode: "s04e07", who: "Trey Speegle", time: "00:20:34", quote: "He wanted to show Scorpio Rising, which is 45 minutes. So he wanted to turn the music off on the dance floor and show a movie for 45 minutes. So we compromised: we showed the movie and had a DJ playing." },
@@ -651,6 +679,9 @@ export const ITEM_QUOTES: Record<string, GuestQuote[]> = {
   "sex-pistols-anarchy-in-the-uk": [
     { episode: "s03e05", who: "Cherry Vanilla", time: "01:08:33", quote: "When I heard the opening lines of Anarchy in the UK, I said, okay, let's just sell everything and get some plane tickets and go over there. And that's what we did." },
     { episode: "s03e04", who: "Man Parrish", time: "00:31:02", quote: "I said, disco is dead. Why don't we do a disco version of Anarchy in the UK? Which is the most sacrilegious thing you could possibly do, right?" },
+  ],
+  "sic-f-cks": [
+    { episode: "s05e10", who: "Tish & Snooky", time: "00:20:43", quote: "So I'm looking at this idea that we dress up like nuns for the Sic F*cks." },
   ],
   "silence-of-the-lambs": [
     { episode: "s06e03", who: "Johnny Dynell", time: "00:47:47", quote: "For the invitation - this is before the murder and everything - I took Michael's head from a picture and put it on The Silence of the Lambs, the butterfly. So it was Michael as the killer." },
@@ -722,6 +753,9 @@ export const ITEM_QUOTES: Record<string, GuestQuote[]> = {
   "this-is-spinal-tap": [
     { episode: "s01e09", who: "Moby", time: "00:51:57", quote: "I saw Dianne Brill at a nightclub from across the room, and I honestly felt like it was the Spinal Tap moment, where I didn't think I was even allowed to look at her." },
   ],
+  "this-mortal-coil-holocaust": [
+    { episode: "s05e07a", who: "Christopher Comp", time: "00:28:06", quote: "Floyd performed and he did This Mortal Coil, the Holocaust song. He had this wig, and this shrieking, and black blood rolling down his body. Chef's kiss." },
+  ],
   "tiger-king": [
     { episode: "s01e02", who: "Michael Musto", time: "00:56:29", quote: "It was a club co-owned by Eric Goode, who went on to direct Tiger King. He made it big too." },
   ],
@@ -791,6 +825,8 @@ export const ITEM_QUOTES: Record<string, GuestQuote[]> = {
     { episode: "s02e07", who: "Jenny Talia", time: "00:21:18", quote: "It was full page, single: me, Kate Moss, and two guys. Someone called me and said, have you seen Vogue? You're on a full page in Vogue." },
     { episode: "s04e03", who: "Bebe Buell", time: "00:17:07", quote: "The St. Regis magazine stand - it's where all the models went to find their tear sheets, because you could get French Vogue and Italian Vogue and British Vogue. And Salvador was also perusing the magazines." },
     { episode: "s04e04", who: "Zaldy", time: "00:12:29", quote: "I'd be looking at her W magazines, her Vogue magazines. Everyone knew how much I loved fashion, but they didn't think of it as a viable career option. Of course not. No way." },
+    { episode: "s03e09", who: "Cat Marnell", time: "00:14:38", quote: "I wrote a letter to Vogue magazine at 14. It was the big Vogue cover with Courtney Love... Dear Vogue, thank you so much for publishing this about my favorite rock star and showing her in a new light." },
+    { episode: "s06e10", who: "Kenneth Hash", time: "00:18:40", quote: "RuPaul came in, she got the Vogue issues early, and it was one of the first times I ever saw the stuff from the store in a fashion magazine." },
   ],
   "vortex": [
     { episode: "s04e10", who: "Ann Magnuson", time: "00:52:51", quote: "I got into a Beth and Scott B movie called Vortex, starring Lydia Lunch and James Russo, and Jimmy Russo and I became friends." },
@@ -832,9 +868,13 @@ export const ITEM_QUOTES: Record<string, GuestQuote[]> = {
     { episode: "s05e04", who: "Nick Egan", time: "00:42:01", quote: "And then Marc got fashion designer of the year - I think it's the Women's Wear Daily Fashion Designer of the Year." },
     { episode: "s01e02", who: "Michael Musto", time: "00:17:48", quote: "Downtown is about making something of yourself, and wearing something that's not in the pages of Women's Wear." },
     { episode: "s04e08", who: "Richie Rich", time: "00:48:29", quote: "When Women's Wear Daily happened, I called Paris, and they gave us a whole back page, which they never do. We put Paris in this studded bodysuit, and that began Heatherette." },
+    { episode: "s06e02", who: "Christina Visca", time: "00:08:48", quote: "There was an openly gay guy in front of me in social studies class reading a Women's Wear Daily. He said to me, do you like to go out? I was 16 years old." },
   ],
   "your-cassette-pet": [
     { episode: "s05e04", who: "Nick Egan", time: "00:48:53", quote: "Back then the cassette revolutionized everything, because you could tape off the radio. And the idea was: don't buy it, tape off the radio. Look what happened 30 years later with the internet and streaming." },
+  ],
+  "z-factor-and-jesse-saunders-fantasy": [
+    { episode: "s05e09", who: "Screamin' Rachael Cain", time: "00:16:19", quote: "At first, Fantasy, I didn't even like it. I kind of thought this sucks, because it wasn't my style at all. But then I came to realize, years later, just how important the song was and how good the song was." },
   ],
   "ziggy-stardust-and-the-spiders-from-mars": [
     { episode: "s04e03", who: "Bebe Buell", time: "00:24:12", quote: "I think the influences were more Marcel Marceau, Jayne County, Andy Warhol." },
