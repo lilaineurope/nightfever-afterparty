@@ -209,17 +209,6 @@
  {
   "rank": 18,
   "mentions": 5,
-  "category": "Person",
-  "name": "Gina",
-  "heard": "gina",
-  "time": "00:05:17",
-  "context": "The third partner at the start of Manic Panic; she left within the first year",
-  "link": "",
-  "status": "Private person"
- },
- {
-  "rank": 19,
-  "mentions": 5,
   "category": "Location",
   "name": "New York",
   "heard": "new york",
@@ -229,7 +218,7 @@
   "status": "Confirmed"
  },
  {
-  "rank": 20,
+  "rank": 19,
   "mentions": 5,
   "category": "Location",
   "name": "New Jersey",
@@ -238,6 +227,17 @@
   "context": "Thrift runs with Debbie; the punk bashers came from Long Island or Jersey",
   "link": "https://en.wikipedia.org/wiki/New_Jersey",
   "status": "Confirmed"
+ },
+ {
+  "rank": 20,
+  "mentions": 5,
+  "category": "Person",
+  "name": "Gina",
+  "heard": "gina",
+  "time": "00:12:40",
+  "context": "The third partner at the start of Manic Panic; she left within the first year",
+  "link": "",
+  "status": "Private person"
  },
  {
   "rank": 21,
