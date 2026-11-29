@@ -6,11 +6,11 @@ import allQuotes from "@/data/quotes-all.json";
 import { seededRandom } from "@/lib/random";
 import { QuoteName } from "@/components/quote-name";
 
-// Quote of the day (Lisa, 24 Oct 2026): a random quote from the quotes spreadsheet (5 per guest, "Night Fever Afterparty
-// quotes.xlsx"), a new one every day, under the intro on Home - with the guest, a play button for the exact moment and a
+// Quote of the day (Lisa, 24 Oct 2026): a random quote from the rotation (exactly 3 per guest since 29 Nov 2026:
+// the AFTERPARTY box quote + 2 from "Night Fever Afterparty quotes.xlsx"), a new one every day, under the intro on Home - with the guest, a play button for the exact moment and a
 // link to the episode. Same quote for everyone all day (Stockholm time). The days walk through a shuffled order of every
-// quote, so nothing repeats until all have been shown. New episodes join automatically: add their 5 quotes to
-// src/data/quotes-all.json when they go into the spreadsheet (see AGENTS.md).
+// quote, so nothing repeats until all have been shown. New episodes join automatically: add their 3 quotes to
+// src/data/quotes-all.json (box quote + 2) when they go into the spreadsheet (see AGENTS.md).
 type Q = { episode: string; time: string; quote: string; who?: string };
 
 // Small seeded random number generator, so every visitor gets the same shuffle.
