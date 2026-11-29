@@ -2550,6 +2550,121 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
       { episode: "s06e03", who: "Johnny Dynell", time: "00:56:39", context: "Johnny on where Night of a Thousand Stevies got its name", quote: "The name was kind of a takeoff on the Pyramid's Night of a Thousand Barbras. In our world, that night was as big as the White Party or the Black Party." },
     ],
   },
+  // The four short ones from the top 100 (Lisa, 29 Nov 2026: "yes" to full pages for them anyway). Every usable mention
+  // from the Mac transcripts. Left out under the living-people rule: Sharon Osbourne's thong question (S04E08 00:50:21),
+  // Bebe on Steven Tyler's drug use at the time (S04E03 01:06:52), James on "the sex part" with the men in Bebe's life
+  // (00:37:30), the open relationship (00:35:35), the Riot House spat when Todd left (00:49:50, 00:52:20), Bebe on
+  // "guys from Todd's generation" holding grudges (01:03:07), Iggy at 51 Horatio Street (00:34:10, 00:34:57) and Man
+  // Parrish's remark about Gloria Gaynor's body (S03E04 00:25:04, only his session-player line is kept).
+  "kelly-osbourne": {
+    first: "Kelly",
+    story:
+      "Ozzy and Sharon's daughter, who grew up on MTV in The Osbournes and walked for Heatherette. Richie Rich remembers her backstage with Naomi Campbell and a voiceless Miss Piggy, and Sharon ringing from London before the show.",
+    timeline: [
+      ["1984", "Born 27 October in London"],
+      ["2002", "The Osbournes starts on MTV, and her first single, Papa Don't Preach"],
+      ["2000s", "Walks for Heatherette in New York, with Naomi Campbell"],
+      ["2010", "Joins Fashion Police with Joan Rivers"],
+    ],
+    liftedUp: [],
+    rooms: ["Heatherette"],
+    also: { heading: "In the Heatherette show", names: ["Naomi Campbell", "Miss Piggy", "Richie Rich"] },
+    videos: [{ id: "w15conCdvWQ", title: "Boy George joins a very colourful camp show by Heatherette (AP Archive)" }],
+    said: [
+      { episode: "s04e08", who: "Richie Rich", time: "00:48:50", quote: "And then Kelly Osbourne and Sharon Osbourne called me backstage because she was in London. And Kelly was with me. And we were actually interviewing with Naomi and Miss Piggy because Miss Piggy had no voice. So I told Naomi and Kelly, I'm like, Piggy can't talk." },
+      { episode: "s04e08", who: "Richie Rich", time: "00:49:54", quote: "Kelly's like, I don't understand. Naomi got the memo. And so we're on Entertainment Tonight. It's like, and Heatherette's here with Miss Piggy." },
+      { episode: "s04e08", who: "Richie Rich", time: "00:50:08", quote: "So I'm talking to Piggy, and Naomi's like, Piggy darling, you're so glamorous. And Kelly looks right down at the Muppeteer and goes, why can't she talk?" },
+      { episode: "s04e08", who: "Richie Rich", time: "00:50:21", context: "Sharon Osbourne rings from London as the show starts", quote: "She's so sweet. She's in the Rita Hayworth inspired red satin dress. And she was. And she looked fabulous." },
+    ],
+    maxPerGuest: 4,
+  },
+  "steven-tyler": {
+    first: "Steven",
+    story:
+      "The Aerosmith singer, one of the big rockers Michael Schmidt dressed when he moved to LA. He is Liv Tyler's father: Bebe Buell raised Liv as Todd Rundgren's daughter, and it became public in 1991.",
+    timeline: [
+      ["1948", "Born 26 March in Yonkers, New York"],
+      ["1970", "Aerosmith starts in Boston"],
+      ["1973", "Dream On, on Aerosmith's first album"],
+      ["1977", "His daughter Liv is born, raised as Todd Rundgren's"],
+      ["1986", "Walk This Way again, with Run-DMC"],
+      ["Late 1980s", "Michael Schmidt makes his stage clothes in LA"],
+      ["1991", "It becomes public that he is Liv's father"],
+      ["2001", "Rock and Roll Hall of Fame with Aerosmith"],
+    ],
+    liftedUp: [],
+    rooms: ["Aerosmith"],
+    also: { heading: "Family and friends on the show", names: ["Bebe Buell", "Liv Tyler", "Todd Rundgren", "Michael Schmidt"] },
+    videos: [
+      { id: "HJ37txjGOGE", title: "Steven Tyler and Bebe Buell: Train Kept A-Rollin'" },
+      { id: "Kuw4unET_7Y", title: "Aerosmith" },
+    ],
+    said: [
+      { episode: "s02e06", who: "Michael Schmidt", time: "00:27:30", quote: "So I moved to LA and start doing clothing for all of the big rockers of the day. And this is like Steven Tyler. This is Guns N' Roses." },
+      { episode: "s04e03", who: "James St. James", time: "00:00:09", context: "James introduces Bebe Buell", quote: "Steven Tyler of Aerosmith, with whom she has a lovely daughter, Liv." },
+      { episode: "s04e03", who: "Bebe Buell", time: "01:05:53", quote: "And then it became public in 1991 that Liv Tyler was Liv Tyler and not Liv Rundgren. So therefore, I had to give up what I was doing in the arena of entertainment for a little while. And I had to put on that momager hat." },
+      { episode: "s04e03", who: "James St. James", time: "01:06:31", quote: "The scandal was in a nutshell that you were raising Liv as Todd's child and Liv didn't know until she met Steven Tyler that Steven was her father." },
+    ],
+  },
+  "gloria-gaynor": {
+    first: "Gloria",
+    story:
+      "The disco queen of I Will Survive. She came down to sing at Peter Gatien's Florida club, Rum Bottoms, and Man Parrish played all the keyboards on I Am What I Am. At a dinner in Paris, James did poppers while she sang I Will Survive, and she left in tears.",
+    timeline: [
+      ["1943", "Born 7 September in Newark, New Jersey"],
+      ["1974", "Never Can Say Goodbye, a hit in the first discos"],
+      ["Late 1970s", "Sings at Rum Bottoms, Peter Gatien's club in Florida"],
+      ["1978", "I Will Survive"],
+      ["1980", "Grammy for Best Disco Recording"],
+      ["1983", "I Am What I Am, with Man Parrish on keyboards"],
+    ],
+    liftedUp: [],
+    rooms: ["Rum Bottoms"],
+    also: { heading: "On the show with her", names: ["Peter Gatien", "Man Parrish", "Grace Jones", "Sister Sledge"] },
+    videos: [
+      { id: "6dYWe1c3OyU", title: "Gloria Gaynor: I Will Survive" },
+      { id: "zreTvtpTeoU", title: "Gloria Gaynor: I Am What I Am" },
+    ],
+    said: [
+      { episode: "s01e04", who: "James St. James", time: "00:13:50", context: "James to Peter Gatien about his Florida club", quote: "And you had Grace Jones and Sister Sledge. Gloria Gaynor came down there." },
+      { episode: "s03e04", who: "James St. James", time: "00:24:42", quote: "There's also a lot of disco stars going in there where you have Gloria Gaynor and you did I Am What I Am, the great disco classic." },
+      { episode: "s03e04", who: "Man Parrish", time: "00:25:04", quote: "I did all the keyboards on I Am What I Am. I was hired as a session player." },
+      { episode: "s02e07", who: "James St. James", time: "00:24:04", context: "A dinner in Paris with Jenny Talia", quote: "And for some reason, I said to Gloria, it's always been my disco dream to do poppers while you sing I Will Survive." },
+      { episode: "s02e07", who: "James St. James", time: "00:24:21", quote: "And Gloria Gaynor burst into tears and said, I'm a Christian woman, I'm a good Christian woman, and ran out horrified that we had completely destroyed the dinner party." },
+      { episode: "s02e07", who: "Jenny Talia", time: "00:24:39", quote: "What we think is like entertaining, and like just bringing it up a notch, is actually offensive to some people. I learned that in my older days." },
+    ],
+    maxPerGuest: 4,
+  },
+  "todd-rundgren": {
+    first: "Todd",
+    story:
+      "The musician and producer who was Bebe Buell's partner through the 1970s. He took her to dinner at Max's, sat with her in the second row for Ziggy Stardust at Radio City, and jammed with Eric Clapton at Madison Square Garden. Liv was raised as his daughter, and Bebe says her door is always open.",
+    timeline: [
+      ["1948", "Born 22 June in Upper Darby, Pennsylvania"],
+      ["1967", "Starts the Nazz in Philadelphia"],
+      ["1972", "Hello It's Me, on Something/Anything?"],
+      ["1972", "Dinner at Max's Kansas City with Bebe Buell"],
+      ["1973", "Produces the New York Dolls' first album"],
+      ["1974", "Jams with Eric Clapton at Madison Square Garden"],
+      ["1977", "Produces Meat Loaf's Bat Out of Hell; Liv is born and raised as his daughter"],
+      ["2021", "Rock and Roll Hall of Fame"],
+    ],
+    liftedUp: [],
+    rooms: ["Max's Kansas City", "Radio City Music Hall", "Madison Square Garden"],
+    also: { heading: "On the show with him", names: ["Bebe Buell", "Liv Tyler", "Steven Tyler", "David Bowie", "John Lennon", "Eric Clapton"] },
+    videos: [{ id: "XGcqnb0LFTw", title: "Hello It's Me: Todd Rundgren on The Midnight Special" }],
+    said: [
+      { episode: "s04e03", who: "Bebe Buell", time: "00:10:27", context: "Bebe's first dinner at Max's Kansas City", quote: "And I just remember, as I left, I looked to the left, and I saw this red room. And I went, Oh, I belong in there. So I turned around and went back to the table. And I said to Todd, shouldn't we be sitting back there? And he goes, Well, no, we're eating. That's where you sit if you want to hang out." },
+      { episode: "s04e03", who: "Bebe Buell", time: "00:29:59", quote: "And when I finally saw Ziggy Stardust and the Spiders from Mars at Radio City Music Hall, I was in the second row with Angela and Cyrinda Foxe and Todd. It was us four. And I'll never forget it." },
+      { episode: "s04e03", who: "Bebe Buell", time: "00:54:20", quote: "On July 14th, when I turned 21 years old in 1974, I didn't really get to celebrate my birthday because Todd was in the studio. Todd jammed with Eric Clapton on stage at Madison Square Garden and we all went to a party afterwards." },
+      { episode: "s04e03", who: "Bebe Buell", time: "00:54:20", context: "Later the same story, at John Lennon's flat, the night Mick Jagger took her there", quote: "I even put them on the phone with Todd at a certain point. I called Todd up at the studio and I said, I have somebody I want you to say hi to. And I handed the phone to John, and they spoke to each other for a minute, because they were having a little feud in the press." },
+      { episode: "s04e03", who: "Bebe Buell", time: "01:03:39", quote: "And so with Todd, I will always love him and my door will be eternally open to any kind of reconciliation. But he has a great relationship with Liv, and that's really the most important thing to me." },
+      { episode: "s04e03", who: "Bebe Buell", time: "01:05:53", quote: "And then it became public in 1991 that Liv Tyler was Liv Tyler and not Liv Rundgren." },
+      { episode: "s04e03", who: "Bebe Buell", time: "01:06:52", quote: "I went back to Todd. Todd took me back. It's as simple as that. We raised her as Todd's daughter. And Todd, I give him 100% props for being a father figure. He filled something for Liv. She has only fond memories of his hugs and his kisses and she loves him. And that's all that really matters." },
+      { episode: "s04e03", who: "James St. James", time: "01:02:58", quote: "Can you say the same about Todd? Because that's another relationship that would take another three hours to unpack." },
+    ],
+    maxPerGuest: 7,
+  },
   // Pages behind the top Google searches (Lisa, 27 Nov 2026: "do all the suggested updates"). Facts from the guests'
   // own words on the show and the Xenon club page; Peppo's founding from Wikipedia "Xenon (nightclub)", read 27 Nov 2026.
   "peppo-vanini": {
