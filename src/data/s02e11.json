@@ -661,17 +661,6 @@
   {
     "rank": 59,
     "mentions": 2,
-    "category": "Person",
-    "name": "Levi Dexter",
-    "heard": "Levi Dexter",
-    "time": "00:07:42",
-    "context": "Also in the cab that night",
-    "link": "https://en.wikipedia.org/wiki/Levi_and_the_Rockats",
-    "status": "Confirmed"
-  },
-  {
-    "rank": 60,
-    "mentions": 2,
     "category": "Music",
     "name": "Ramones",
     "heard": "Ramones",
@@ -681,7 +670,7 @@
     "status": "Confirmed"
   },
   {
-    "rank": 61,
+    "rank": 60,
     "mentions": 2,
     "category": "Location",
     "name": "West Broadway",
@@ -692,7 +681,7 @@
     "status": "Confirmed"
   },
   {
-    "rank": 62,
+    "rank": 61,
     "mentions": 2,
     "category": "Event",
     "name": "Mudd Club opening night",
@@ -703,7 +692,7 @@
     "status": "Partly confirmed"
   },
   {
-    "rank": 63,
+    "rank": 62,
     "mentions": 2,
     "category": "Mood",
     "name": "Matte black Mudd Club interior",
@@ -721,7 +710,7 @@
     ]
   },
   {
-    "rank": 64,
+    "rank": 63,
     "mentions": 2,
     "category": "Person",
     "name": "Sid Vicious",
@@ -732,7 +721,7 @@
     "status": "Confirmed"
   },
   {
-    "rank": 65,
+    "rank": 64,
     "mentions": 2,
     "category": "Person",
     "name": "Serge Becker",
@@ -743,7 +732,7 @@
     "status": "Confirmed"
   },
   {
-    "rank": 66,
+    "rank": 65,
     "mentions": 2,
     "category": "Event",
     "name": "Eric's Grecian grotto at the Mudd Club",
@@ -754,7 +743,7 @@
     "status": "Partly confirmed"
   },
   {
-    "rank": 67,
+    "rank": 66,
     "mentions": 2,
     "category": "Person",
     "name": "Anya Phillips",
@@ -765,7 +754,7 @@
     "status": "Confirmed"
   },
   {
-    "rank": 68,
+    "rank": 67,
     "mentions": 2,
     "category": "Music",
     "name": "James Chance and the Contortions",
@@ -776,7 +765,7 @@
     "status": "Confirmed"
   },
   {
-    "rank": 69,
+    "rank": 68,
     "mentions": 2,
     "category": "Person",
     "name": "Mary Boone",
@@ -787,7 +776,7 @@
     "status": "Confirmed"
   },
   {
-    "rank": 70,
+    "rank": 69,
     "mentions": 2,
     "category": "Person",
     "name": "Marianne Faithfull",
@@ -798,7 +787,7 @@
     "status": "Confirmed"
   },
   {
-    "rank": 71,
+    "rank": 70,
     "mentions": 2,
     "category": "Music",
     "name": "Marianne Faithfull – Broken English",
@@ -809,7 +798,7 @@
     "status": "Confirmed"
   },
   {
-    "rank": 72,
+    "rank": 71,
     "mentions": 2,
     "category": "Organisation",
     "name": "Instagram",
@@ -817,6 +806,17 @@
     "time": "00:27:36",
     "context": "Where Richard follows Belinda Carlisle",
     "link": "https://en.wikipedia.org/wiki/Instagram",
+    "status": "Confirmed"
+  },
+  {
+    "rank": 72,
+    "mentions": 2,
+    "category": "Person",
+    "name": "Levi Dexter",
+    "heard": "Levi Dexter",
+    "time": "00:27:58",
+    "context": "Also in the cab that night",
+    "link": "https://en.wikipedia.org/wiki/Levi_and_the_Rockats",
     "status": "Confirmed"
   },
   {

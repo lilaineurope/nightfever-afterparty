@@ -148,10 +148,21 @@
  {
   "rank": 13,
   "mentions": 6,
+  "category": "Music",
+  "name": "The Clash",
+  "heard": "Clash / clash",
+  "time": "00:15:24",
+  "context": "Pulsallama opened for them for four nights in New Jersey and two in Massachusetts; April heard more of their sound checks than the shows",
+  "link": "https://en.wikipedia.org/wiki/The_Clash",
+  "status": "Confirmed"
+ },
+ {
+  "rank": 14,
+  "mentions": 6,
   "category": "Mood",
   "name": "Pulsallama's homemade instruments",
   "heard": "Quika / maracas / foam core",
-  "time": "00:01:13",
+  "time": "00:17:24",
   "context": "Two basses, a drum kit and noise: April's cuíca and papier-mâché maracas on Tampax handles, painted robin's-egg blue with day-glo lightning bolts, and Wendy's foam-core guitars smashed on stage",
   "link": "https://www.wowpresentsplus.com/night-fever/season:5/videos/nf-508",
   "status": "Confirmed",
@@ -162,17 +173,6 @@
    "day-glo yellow #F4F42A",
    "foam white #F5F5F0"
   ]
- },
- {
-  "rank": 14,
-  "mentions": 6,
-  "category": "Music",
-  "name": "The Clash",
-  "heard": "Clash / clash",
-  "time": "00:15:24",
-  "context": "Pulsallama opened for them for four nights in New Jersey and two in Massachusetts; April heard more of their sound checks than the shows",
-  "link": "https://en.wikipedia.org/wiki/The_Clash",
-  "status": "Confirmed"
  },
  {
   "rank": 15,

@@ -1037,7 +1037,7 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
   },
   "gabriel-rotello": {
     story:
-      "Musician who ran the Downtown Dukes and Divas revues, then founded OutWeek and hired Michelangelo Signorile; one of the people who helped Brian Belovitch in the 80s.",
+      "Musician who ran the Downtown Dukes and Divas revues, then founded OutWeek and hired Michelangelo Signorile; he put Tish (Brian Belovitch) on stage, and James St. James says Gabriel was one of the people who got him help in the 80s.",
     timeline: [
       ["1953", "Born 9 February"],
       ["Mid 80s", "Produces the Downtown Dukes and Divas revues at the Limelight, the Palladium and the Saint"],
@@ -1053,7 +1053,7 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
     said: [
       { episode: "s02e08", who: "Michelangelo Signorile", time: "00:45:26", quote: "Gabriel had done a lot of research and wanted to take that ACT UP energy and put it into a publication. He also comes out of this world, too. So he understood that this publication needed to be all of it." },
       { episode: "s02e08", who: "Michelangelo Signorile", time: "00:52:46", quote: "Gabriel had said we need to use the term equalizing, because what we're trying to do is equalize the treatment of homosexuality and heterosexuality in the media." },
-      { episode: "s02e10", who: "Brian Belovitch", time: "00:33:43", quote: "He was one of the people that was instrumental in getting me some help back in the 80s." },
+      { episode: "s02e10", who: "James St. James", time: "00:33:43", quote: "He was one of the people that was instrumental in getting me some help back in the 80s." },
       { episode: "s02e10", who: "Brian Belovitch", time: "00:53:02", quote: "There I was in Gabriel's loft on 10th Avenue, rehearsing with actual musicians and singing in my real voice." },
       { episode: "s02e08", who: "James St. James", time: "00:46:37", quote: "I wrote a letter to the editor to you and Gabriel saying this shall not stand. And you guys thought it was so funny that you called and you laughed and you said, why don't you write for the magazine?" },
     ],

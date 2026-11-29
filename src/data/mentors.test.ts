@@ -14,7 +14,10 @@ test("every mentor link points at a real reference and card", () => {
     assert.ok(names.includes(l.mentor) || names.includes(l.mentee), `${l.mentor} -> ${l.mentee}: neither is a reference in ${l.episode}`);
     // the moment's timestamp is a reference row's, or a guest quote's on a person page (Kim's Joey Arias intervention, 01:01:25)
     const quoted = Object.values(PERSON_PROFILES).some((p) => p.said.some((q) => q.episode === l.episode && q.time === l.time));
-    assert.ok(refs.some((r) => r.time === l.time) || quoted, `${l.mentor} -> ${l.mentee}: no reference at ${l.time} in ${l.episode}`);
+    // or the moment the story is told, later in the episode than the first mention of mentor or mentee (transcript check, 29 Nov 2026)
+    const firsts = refs.filter((r) => r.name === l.mentor || r.name === l.mentee).map((r) => r.time).filter((t) => /^\d\d:\d\d:\d\d$/.test(t));
+    const told = /^\d\d:\d\d:\d\d$/.test(l.time) && firsts.some((t) => t <= l.time);
+    assert.ok(refs.some((r) => r.time === l.time) || quoted || told, `${l.mentor} -> ${l.mentee}: no reference at ${l.time} in ${l.episode}`);
     assert.ok(!l.kind || ["lifted", "stood", "door"].includes(l.kind), `${l.mentor} -> ${l.mentee}: unknown kind ${l.kind}`);
     assert.ok(entityFor(l.mentor), `${l.mentor} has no A–Z card`);
   }
