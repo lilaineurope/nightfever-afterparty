@@ -245,12 +245,6 @@ export function FashionNamePage({ v }: { v: FashionPageView }) {
           </section>
         )}
 
-        {v.band && (
-          <div className="mt-14">
-            <AroundTheBlock b={v.band} slug={v.slug} />
-          </div>
-        )}
-
         {v.more.length > 0 && (
           <section className="mt-14" aria-labelledby="fsh-more">
             <h2 id="fsh-more" className={h}>
@@ -278,6 +272,13 @@ export function FashionNamePage({ v }: { v: FashionPageView }) {
               )}
             </ul>
           </section>
+        )}
+
+        {/* The map is the last box on every page, right above Random night out (Lisa, 29 Nov 2026). */}
+        {v.band && (
+          <div className="mt-14">
+            <AroundTheBlock b={v.band} slug={v.slug} />
+          </div>
         )}
       </div>
       <SiteFooter />
