@@ -1757,6 +1757,10 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
     ],
     liftedUp: [],
     rooms: ["Las Vegas"],
+    // On film (search pages, 29 Nov 2026): from the AFTERPARTY playlists; embeddable, checked 29 Nov 2026.
+    videos: [
+      { id: "KjR0w2IU0w4", title: "The Circus Starring: Britney Spears" },
+    ],
     said: [
       { episode: "s04e04", who: "Zaldy", time: "01:00:09", quote: "One day I walked into the rehearsal studio from lunch, and I was like, who's singing? And it was just Britney alone, a cappella on the mic. And I was like, wow, she can really, really sing." },
       { episode: "s04e04", who: "Zaldy", time: "01:01:00", quote: "It was Britney Spears, another person who I absolutely love and treasure." },
@@ -2304,6 +2308,10 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
     ],
     liftedUp: [],
     rooms: [],
+    // On film (search pages, 29 Nov 2026): from the AFTERPARTY playlists; embeddable, checked 29 Nov 2026.
+    videos: [
+      { id: "wt0_m5mUsbo", title: "Laurie Metcalf in Desperately Seeking Susan, 1985 - 'Take a Valium' (Movieclips)" },
+    ],
     said: [
       { episode: "s04e09", who: "Susan Seidelman", time: "00:53:41", quote: "I had happened to go to the theatre and saw a Steppenwolf play called Balm in Gilead, and I was blown away by it. And that's where I first saw Laurie. John Malkovich directed it. Glenne Headly was in it. Laurie Metcalf was in it." },
       { episode: "s04e09", who: "Susan Seidelman", time: "00:54:31", quote: "I used Laurie Metcalf in Desperately Seeking Susan. And then when it came time to do Making Mr. Right, I thought, I'll use Malkovich, his wife at the time, Glenne Headly, and also Laurie Metcalf again." },
@@ -2378,6 +2386,10 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
     ],
     liftedUp: [],
     rooms: ["Limelight", "Tunnel"],
+    // On film (search pages, 29 Nov 2026): from the AFTERPARTY playlists; embeddable, checked 29 Nov 2026.
+    videos: [
+      { id: "j3-xZy_gYag", title: "Interview: Jen Gatien - Men of War (IONCINEMA)" },
+    ],
     said: [
       { episode: "s01e04", who: "James St. James", time: "00:01:13", quote: "The subject of a 2011 documentary made by his daughter, Jen Gatien." },
       { episode: "s01e04", who: "James St. James", time: "00:56:20", quote: "I remember your daughter was involved in a lot of the clubs. I did the door with her at Limelight, the door with her at Tunnel. She really grew into an amazing woman, didn't she?" },
@@ -2398,6 +2410,10 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
     ],
     liftedUp: [],
     rooms: ["Love Machine", "Roxy"],
+    // On film (search pages, 29 Nov 2026): from the AFTERPARTY playlists; embeddable, checked 29 Nov 2026.
+    videos: [
+      { id: "V7fnYIgVpno", title: "Linda Evangelista, a 1990 interview (Videofashion)" },
+    ],
     said: [
       { episode: "s03e08", who: "Larry Tee", time: "00:24:57", quote: "The supermodels, you know, they would come as a cluster. I call it a supermodel cluster, with Linda, Christy and Naomi every week, and they would stand under this light in the basement." },
       { episode: "s03e08", who: "Larry Tee", time: "00:25:22", quote: "Clearly, it was these three most famous models of all time. And living in the meat market, they used to shoot all the winter issues of Vogue. So all the time we would run down with cigarettes and we would feed Linda Evangelista." },

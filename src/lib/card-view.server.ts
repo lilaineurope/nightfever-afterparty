@@ -400,7 +400,9 @@ function cardView(e: Entity): CardView {
     for (const p of mapBand.map.pins) L.card(p.slug);
     for (const x of [...mapBand.here, ...mapBand.nextDoor]) L.card(x.slug);
   }
-  const rooms = profile ? roomsMapOf(profile, e.name) : null;
+  // In memoriam pages get the same short map of their rooms (search pages, 29 Nov 2026: "one short map box on every page" -
+  // Angel, Dean, Haoui, Greer, Howie and Stephen Sprouse had their rooms as names only).
+  const rooms = profile ? roomsMapOf(profile, e.name) : mem ? roomsMapOf(mem, e.name) : null;
   if (rooms) for (const x of [...rooms.stops, ...rooms.home, ...rooms.away]) L.card(x.slug);
   // "<first>'s work" (Lisa, 22 Nov 2026): every person card lists what they made, linking to each work's own page.
   const works = e.category === "Person" ? worksOf(e.slug, workCover) : [];

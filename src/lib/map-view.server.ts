@@ -198,8 +198,9 @@ const NICE = [200, 500, 1000, 2000, 5000];
 const M_LAT = 111_000;
 const TURN = (29 * Math.PI) / 180;
 
-/** A living person's rooms (src/data/person-profiles.ts) as numbered pins, in the order the page lists them. */
-export function roomsMapOf(p: PersonProfile, name: string): RoomsMap | null {
+/** A person's rooms (src/data/person-profiles.ts, and since 29 Nov 2026 In memoriam pages in src/data/memoriam.ts) as
+ *  numbered pins, in the order the page lists them. */
+export function roomsMapOf(p: Pick<PersonProfile, "rooms">, name: string): RoomsMap | null {
   const words = name.replace(/\s*\(.*\)$/, "").split(/\s+/);
   const stops: (Pinned & { line?: MapLine | undefined })[] = [];
   const home: RoomsMap["home"] = [];
