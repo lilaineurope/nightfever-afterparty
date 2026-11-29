@@ -1,6 +1,7 @@
 // Server side of the A–Z card page (page weight, 16 Nov 2026): loads the whole A–Z, works out what one card shows and
 // every name -> card answer its links need, and sends just that (CardView, src/lib/card-view.ts). Only the server and
 // the server function in card-view.functions.ts load this file.
+import { LOOKS_SHOWN } from "@/data/collections-light";
 import { SHARE_PICTURES } from "@/data/share-pictures";
 import { notFound, redirect } from "@tanstack/react-router";
 import { afterpartyOf, entityBySlug, entityFor, SAME_AS, slugify, episodeShort, isThinCard, relatedTo, type Entity } from "@/data/entities";
@@ -200,7 +201,9 @@ function clubPartsView(e: Entity): ClubPartsView | null {
     }))
     .filter((g) => g.parts.length > 0 || g.intro.length > 0);
   const names = p.groups.flatMap((g) => [...(g.intro ?? []), ...g.parts.flatMap((x) => x.names)]);
-  return { groups, looks: p.looks ?? [], names };
+  // "Looks at <club>" chips are off while looks are in development (Lisa, 29 Nov 2026: "remove looks at boy bar at all pages,
+  // we still need to work on that") - the same LOOKS_SHOWN switch as the Library looks.
+  return { groups, looks: LOOKS_SHOWN ? (p.looks ?? []) : [], names };
 }
 
 const toSec = (t: string) => t.split(":").map(Number).reduce((a, b) => a * 60 + (b || 0), 0);
