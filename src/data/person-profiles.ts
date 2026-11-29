@@ -2409,6 +2409,147 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
     // Love Machine staircase story (S03E08 00:23:29, he says himself it needs cutting) and the "hots for" line (00:24:37).
     maxPerGuest: 3,
   },
+  // Batch 10 (daily run 29 Nov 2026): Ellen DeGeneres to Barbra Streisand, the last of the top 100 strictly by mentions
+  // (Serge Becker already has his page). Every mention is a quote box (Lisa, 28 Nov 2026), except lines left out under the
+  // living-people rule: Musto's lesbian-bar call (S01E02 00:24:33), the outing-poster names other than Ellen (S02E08
+  // 00:53:48), "a little lecherous" and what James thought Tony wanted (S01E03 00:20:43-00:21:04), Claus von Bulow at the
+  // Warhol memorial (S01E03 00:41:42), and Lauren on why Galliano left Dior (S04E06 00:34:42).
+  // Facts: Wikipedia "Andre Walker (designer)", "Tony Shafrazi Gallery"; Sotheby's "Tony Shafrazi: A Moment in Time" (2022).
+  "ellen-degeneres": {
+    first: "Ellen",
+    story:
+      "The comedian whose coming out in 1997 changed American TV. Michael Musto remembers her and Anne Heche turning up hand in hand at a premiere while the papers still wrote good friends, and James counts her among the stars the activists wanted out, who later became their friends.",
+    timeline: [
+      ["1958", "Born 26 January in Metairie, Louisiana"],
+      ["1994", "Her sitcom Ellen starts on ABC"],
+      ["1997", "Comes out, on the cover of Time and in her own show; with Anne Heche at premieres"],
+      ["2003", "The voice of Dory in Finding Nemo"],
+      ["2003", "The Ellen DeGeneres Show starts, and runs until 2022"],
+      ["2008", "Marries Portia de Rossi"],
+      ["2016", "Presidential Medal of Freedom"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [
+      { episode: "s01e02", who: "Michael Musto", time: "00:24:22", quote: "Ellen and Anne, remember Ellen DeGeneres and Anne Heche? They showed up hand in hand at a premiere, and the media just wrote, oh, good friends, Ellen and Anne. It's like, no, not good friends, they're holding hands." },
+      { episode: "s02e08", who: "James St. James", time: "00:53:48", quote: "Around that time there were those posters all over the East Village and West Village, and it was Rosie and Ellen." },
+      { episode: "s02e08", who: "James St. James", time: "00:56:02", quote: "It's funny though, of those people that you and Musto and everybody were wanting to come out, like Rosie and Ellen and even Liz Smith, they all eventually came to, not forgive, but even befriend you guys." },
+    ],
+  },
+  "tony-shafrazi": {
+    first: "Tony",
+    story:
+      "The SoHo art dealer who gave Keith Haring his first one-man show and put Warhol and Basquiat's paintings together. James remembers him ditching Andy at the door of Area to have breakfast at 103 with him and Lisa Edelstein, and Brad Gooch tells how he set Keith up with a secret studio in Tribeca.",
+    timeline: [
+      ["1960s", "Born in Abadan, Iran; studies art in London, at the Royal College of Art until 1967"],
+      ["1969", "Moves to New York and teaches at the School of Visual Arts"],
+      ["1979", "Opens his first New York gallery, in his apartment"],
+      ["1982", "Keith Haring's first one-man show, on the CBS Evening News"],
+      ["1983", "Champion: Basquiat, Haring and Kenny Scharf together"],
+      ["1985", "The Warhol and Basquiat paintings, with the boxing poster"],
+      ["Late 1980s", "Sets Keith Haring up with a secret studio in Tribeca"],
+      ["2014", "The gallery closes"],
+    ],
+    liftedUp: ["Keith Haring", "Jean-Michel Basquiat", "Kenny Scharf"],
+    rooms: ["Area"],
+    said: [
+      { episode: "s01e03", who: "James St. James", time: "00:20:03", quote: "We were going to breakfast at 103, and as we're walking out, Andy Warhol is walking in with Tony Shafrazi. Tony Shafrazi was the great art gallery owner, he made or broke artists, Jean-Michel Basquiat and Keith Haring. Very, very imposing. We introduced ourselves to Tony, and then Tony ditches Andy and says he's going to come to breakfast with you and me at 103." },
+      { episode: "s05e05", who: "Brad Gooch", time: "00:45:12", quote: "Finally, he goes with Tony Shafrazi, has his first one-person show. And the show is enough unlike any other that it's covered on the CBS Evening News with Dan Rather." },
+      { episode: "s05e05", who: "James St. James", time: "00:49:26", quote: "This Tony Shafrazi show, where it's Warhol and Basquiat and they do the boxing thing - I was there. I remember that show so vividly. It was the most fabulous thing I'd ever seen. People's jaws dropped." },
+      { episode: "s05e05", who: "Brad Gooch", time: "01:10:10", quote: "So he gets a secret studio Tony Shafrazi sets up for him in Tribeca, and he does these ten big paintings. Some of his best work." },
+      { episode: "s04e10", who: "James St. James", time: "01:07:13", quote: "Tracey has a funny story about you scaring Andy Warhol at a Tony Shafrazi. He thought you were some crazed hippie." },
+    ],
+    maxPerGuest: 3,
+  },
+  "francesco-clemente": {
+    first: "Francesco",
+    story:
+      "The Neapolitan painter of the downtown art boom. Eric Goode got him into the one photo with everybody for Area's Art invitation, he painted for Steve Rubell's Palladium, and James finds him in the front pew at Warhol's memorial and his paintings in Great Expectations.",
+    timeline: [
+      ["1952", "Born in Naples"],
+      ["Early 1980s", "Moves to New York, one of Italy's new painters of the Transavanguardia"],
+      ["1984", "Paints together with Andy Warhol and Jean-Michel Basquiat"],
+      ["1985", "Art for the Palladium, beside Basquiat, Haring and Kenny Scharf"],
+      ["1987", "In the front pew at Andy Warhol's memorial"],
+      ["1998", "His paintings in Great Expectations"],
+    ],
+    liftedUp: [],
+    rooms: ["Area", "Palladium"],
+    said: [
+      { episode: "s03e06", who: "Eric Goode", time: "00:18:59", quote: "I don't think there's ever been a photo that I know of in New York where all of those people came together: Francesco Clemente and Julian Schnabel and Keith Haring and Kenny Scharf and Jean-Michel Basquiat, where you had that many people together that didn't necessarily all like one another." },
+      { episode: "s03e06", who: "Eric Goode", time: "00:22:49", quote: "He did the Mike Todd Room with Jean-Michel Basquiat and the Keith Haring on the dance floor and the Kenny Scharf and the Francesco Clemente. And so he set a bigger, better mousetrap." },
+      { episode: "s06e07", who: "James St. James", time: "00:08:49", quote: "We're going to have Kenny Scharf and Keith Haring and Jean-Michel Basquiat and Francesco Clemente. The idea that they were going to be the nightclub of the 80s." },
+      { episode: "s05e05", who: "Brad Gooch", time: "00:45:12", quote: "You have hundreds of these kids coming in who've been doing street art. And you have established artists like Clemente and Roy Lichtenstein." },
+      { episode: "s01e03", who: "James St. James", time: "00:41:42", quote: "Yoko Ono spoke. Cornelia Guest, Viva, Baby Jane Holzer and Brigid Polk were in the front pew, with Keith Haring, Jean-Michel Basquiat and Francesco Clemente." },
+      { episode: "s05e01", who: "James St. James", time: "00:00:27", quote: "The 1997 version of Great Expectations, with Anne Bancroft and Gwyneth Paltrow, and those fantastic Francesco Clemente paintings." },
+    ],
+    maxPerGuest: 3,
+  },
+  "andre-walker": {
+    first: "Andre",
+    story:
+      "The designer who started as a Brooklyn schoolboy. He hung out at Susanne Bartsch's shop every day while his mother rang to ask if he was there, Paper championed him with the young Marc Jacobs, and he went on to show in Paris and work with Comme des Garcons.",
+    timeline: [
+      ["1965", "Born in London; moves to Brooklyn at 10"],
+      ["1980", "First fashion show at 15, at the Oasis club in Brooklyn"],
+      ["1983", "Known for his pantskirt while still at Brooklyn Technical High School"],
+      ["1986", "His own fashion show at the Palladium"],
+      ["1989", "Designs the women's collection at WilliWear"],
+      ["1991-1995", "Five collections in Paris"],
+      ["2017", "Shows at the Musee des Arts Decoratifs in Paris, from his 1982-1986 clothes"],
+    ],
+    liftedUp: [],
+    rooms: ["Susanne Bartsch", "Paper", "Palladium"],
+    said: [
+      { episode: "s02e03", who: "Susanne Bartsch", time: "00:13:44", quote: "Like Andre Walker, his mother used to call. She knew he would be at my store. Every day Andre Walker would come hang out. He was at school and then he didn't go home. And the mother would call, is Andre here? She worried about him." },
+      { episode: "s02e05", who: "James St. James", time: "00:28:19", quote: "You were working at Pat Field's when your modelling first started taking off. And I think your first one was Andre Walker, right?" },
+      { episode: "s04e02", who: "James St. James", time: "00:21:33", quote: "I do remember so much in the eighties, it was Andre Walker, young Marc Jacobs. It was about people with a downtown vision." },
+    ],
+  },
+  "john-galliano": {
+    first: "John",
+    story:
+      "The designer behind some of Susanne Bartsch's looks, and Lauren Ezersky's favourite: she wears his Margiela on the show and chased him to his hotel for an interview. Daphne Guinness says he is back and amazing, and James thinks he was Charles James reincarnated.",
+    timeline: [
+      ["1960", "Born in Gibraltar; grows up in London"],
+      ["1984", "Les Incroyables, his graduate collection at Central Saint Martins"],
+      ["1995", "Head designer at Givenchy"],
+      ["1996", "Head designer at Christian Dior, until 2011"],
+      ["2000s", "Seen at Nag Nag Nag in London"],
+      ["2014", "Creative director of Maison Margiela"],
+    ],
+    liftedUp: [],
+    rooms: ["Nag Nag Nag", "Dior", "Maison Margiela"],
+    said: [
+      { episode: "s04e06", who: "Lauren Ezersky", time: "00:01:24", quote: "Today I'm wearing Margiela, which is designed by Galliano, who I'm still obsessed with." },
+      { episode: "s04e06", who: "Lauren Ezersky", time: "00:03:53", quote: "Everybody wants to interview McQueen. Everybody wants to interview Galliano. So I just went through him. He told me where he was staying. I called him up every hour on the hour at the hotel. I said, I'm coming over with a camera. And we just did a really great interview." },
+      { episode: "s02e03", who: "James St. James", time: "00:52:26", quote: "So many of your outfits are Zaldy and Mr. Pearl and Gaultier and Galliano, and these geniuses that you've surrounded yourself with." },
+      { episode: "s04e01", who: "Daphne Guinness", time: "01:03:22", quote: "You can't get those sequins anymore. People don't cut on the bias. I loved John Galliano's last collection. He's back, and he is amazing. There are very, very few people like that." },
+      { episode: "s04e01", who: "James St. James", time: "01:03:45", quote: "I do think that Galliano was reincarnated from Charles James or someone like that." },
+      { episode: "s03e09", who: "Cat Marnell", time: "00:14:38", quote: "It was the big Vogue cover with Courtney Love, and I guess maybe it was John Galliano, I don't know who really teamed up to try to save her reputation." },
+      { episode: "s05e02", who: "Jodie Harsh", time: "00:15:56", quote: "You'd get Boy George, Pete Burns, Alexander McQueen, Galliano. It was really quite fabulous." },
+    ],
+  },
+  "barbra-streisand": {
+    first: "Barbra",
+    story:
+      "The singer who got her start at the Bon Soir, Brian Belovitch says, and turned down It's Raining Men before Martha Wash sang it. The Pyramid's Night of a Thousand Barbras gave Chi Chi Valenti and Johnny Dynell the name for their Night of a Thousand Stevies.",
+    timeline: [
+      ["1942", "Born 24 April in Brooklyn"],
+      ["1960", "Starts singing at the Bon Soir on West 8th Street"],
+      ["1964", "Funny Girl on Broadway"],
+      ["1969", "Oscar for the film of Funny Girl"],
+      ["1982", "Turns down It's Raining Men, Paul Jabara tells Martha Wash"],
+      ["2023", "My Name Is Barbra, her memoir"],
+    ],
+    liftedUp: [],
+    rooms: ["Bon Soir", "Pyramid Club"],
+    said: [
+      { episode: "s02e10", who: "Brian Belovitch", time: "00:11:33", quote: "The Bon Soir was a tiny little club on 8th Street. You would go down the stairs and there was a little postage-size dance floor and a little stage. It was in the basement. And Barbra Streisand, Woody Allen, Joan Rivers all got their start there." },
+      { episode: "s03e02", who: "Martha Wash", time: "00:17:35", quote: "He said that Barbra Streisand turned it down. Donna Summer turned it down, Diana Ross turned it down, Cher turned it down. Thinking about it 40 years later, stop and think about Barbra Streisand singing It's Raining Men. Just use your imagination." },
+      { episode: "s06e03", who: "Johnny Dynell", time: "00:56:39", context: "Johnny on where Night of a Thousand Stevies got its name", quote: "The name was kind of a takeoff on the Pyramid's Night of a Thousand Barbras. In our world, that night was as big as the White Party or the Black Party." },
+    ],
+  },
   // Pages behind the top Google searches (Lisa, 27 Nov 2026: "do all the suggested updates"). Facts from the guests'
   // own words on the show and the Xenon club page; Peppo's founding from Wikipedia "Xenon (nightclub)", read 27 Nov 2026.
   "peppo-vanini": {
