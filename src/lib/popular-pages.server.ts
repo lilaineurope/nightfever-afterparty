@@ -1,9 +1,10 @@
 // "Most popular today" on the home page (Lisa, 29 Nov 2026: "on home page - daily pick 3 episode most popular today - 3 boxes",
-// "i would like to have a live for real that day most popular"). Three boxes: the pages real visitors opened most TODAY
-// (Stockholm day), live from GoatCounter - it skips Lisa's ?me browsers and her home connection. Menu pages (/, /jukebox,
-// /map...) don't count: only a page about one person, club, AFTERPARTY or Library item gets a box. On a quiet day the empty
-// boxes are filled with this week's most visited pages, then with the snapshot in src/data/popular-pages.ts, so the row is
-// never empty. Only home-view.server.ts loads this file.
+// "so we refresh the most popular same time as the daily pick, at midnight - that means most popular counts the last 24hrs and
+// check which top 3 where most popular"). Three boxes, picked at midnight Stockholm time and the same all day: the pages real
+// visitors opened most in the 24 hours before, from GoatCounter - it skips Lisa's ?me browsers and her home connection. Menu
+// pages (/, /jukebox, /map...) don't count: every page about one person, club, AFTERPARTY or Library item does. On a quiet
+// day the empty boxes are filled with the week's most visited pages, then with the snapshot in src/data/popular-pages.ts, so
+// the row is never empty. Only home-view.server.ts loads this file.
 import { afterpartyOf, entityBySlug, totalMentions } from "@/data/entities";
 import { episodeById, episodePath, episodes } from "@/data/episodes";
 import { guestLine } from "@/data/guest-lines";
@@ -18,7 +19,7 @@ import { NOT_ON_A_NIGHT_OUT, pictureOf } from "@/lib/random-pick.server";
 import type { PopularPick } from "@/lib/popular-pages";
 
 const BOXES = 3;
-/** How long a GoatCounter answer is kept on the server before it is asked again. */
+/** How long a GoatCounter answer about a day still being counted is kept before it is asked again. */
 const FRESH_MS = 10 * 60_000;
 const GOATCOUNTER_HITS = "https://lilaineurope.goatcounter.com/api/v0/stats/hits";
 
@@ -181,21 +182,25 @@ function stockholmMidnight(now: Date): number {
 
 const cache = new Map<string, { at: number; pages: [string, number][] }>();
 
-/** Visits per page since `from` (a moment in time) until now, read from GoatCounter and kept for 10 minutes. Without
- *  GOATCOUNTER_API_KEY in Lovable's secrets, or when GoatCounter is slow or down, the last answer (or nothing). */
-async function visitsSince(from: number): Promise<[string, number][]> {
+/** Visits per page from `from` to `to` (moments in time), read from GoatCounter. A finished day never changes, so its answer
+ *  is kept until the cache is cleared (just after midnight it is asked again for 15 minutes, while the last visits of the
+ *  night are still being counted). Without GOATCOUNTER_API_KEY in Lovable's secrets, or when GoatCounter is slow or down,
+ *  the last answer (or nothing - the next home page visit asks again). */
+async function visitsBetween(from: number, to: number): Promise<[string, number][]> {
   const key = process.env["GOATCOUNTER_API_KEY"];
   if (!key) return [];
-  const id = String(from);
+  const id = `${from}-${to}`;
   const kept = cache.get(id);
-  if (kept && Date.now() - kept.at < FRESH_MS) return kept.pages;
-  const start = new Date(from).toISOString().replace(/\.\d{3}Z$/, "Z");
-  const end = new Date().toISOString().replace(/\.\d{3}Z$/, "Z");
+  if (kept && (kept.at - to > 15 * 60_000 || Date.now() - kept.at < FRESH_MS)) return kept.pages;
+  const iso = (ms: number) => new Date(ms).toISOString().replace(/\.\d{3}Z$/, "Z");
   try {
-    const res = await fetch(`${GOATCOUNTER_HITS}?start=${start}&end=${end}&limit=100`, {
-      headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
-      signal: AbortSignal.timeout(1500), // never hold the home page up for long
-    });
+    const res = await fetch(
+      `${GOATCOUNTER_HITS}?start=${iso(from)}&end=${iso(to - 1000)}&limit=100`,
+      {
+        headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
+        signal: AbortSignal.timeout(1500), // never hold the home page up for long
+      },
+    );
     if (res.ok) {
       const json = (await res.json()) as { hits?: { path?: string; count?: number }[] };
       const pages = (json.hits ?? []).flatMap((h) =>
@@ -213,12 +218,13 @@ async function visitsSince(from: number): Promise<[string, number][]> {
   return kept?.pages ?? [];
 }
 
-/** Today's three (Stockholm day): today's most visited pages first, then this week's, then the snapshot. */
+/** Today's three, picked at midnight like the Daily pick (Stockholm time) and the same all day: the pages visitors opened
+ *  most in the 24 hours before midnight, then the week before it, then the snapshot. */
 export async function popularToday(now = new Date()): Promise<PopularPick[]> {
   const midnight = stockholmMidnight(now);
   const [day, week] = await Promise.all([
-    visitsSince(midnight),
-    visitsSince(midnight - 6 * DAY_MS),
+    visitsBetween(midnight - DAY_MS, midnight),
+    visitsBetween(midnight - 7 * DAY_MS, midnight),
   ]);
   const seen = new Set<string>();
   const picks: PopularPick[] = [];
@@ -233,7 +239,7 @@ export async function popularToday(now = new Date()): Promise<PopularPick[]> {
       }
     }
   };
-  await add(day, "today");
+  await add(day, "yesterday");
   await add(week, "week");
   await add(POPULAR_SNAPSHOT.pages, "month");
   return picks;

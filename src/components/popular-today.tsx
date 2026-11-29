@@ -2,8 +2,9 @@ import { useRouter } from "@tanstack/react-router";
 import type { PopularPick } from "@/lib/popular-pages";
 
 // "Most popular today" on the home page (Lisa, 29 Nov 2026: "on home page - daily pick 3 episode most popular today - 3 boxes",
-// "i would like to have a live for real that day most popular"): right under the Daily pick, three polaroids of the same size -
-// the pages real visitors opened most today, live from GoatCounter (src/lib/popular-pages.server.ts, worked out on the server
+// "i would like to have a live for real that day most popular", "we refresh the most popular same time as the daily pick, at
+// midnight"): right under the Daily pick, three polaroids of the same size - the pages real visitors opened most in the 24
+// hours before midnight, from GoatCounter (src/lib/popular-pages.server.ts, worked out on the server
 // with the rest of the home page). Every kind of page counts: AFTERPARTIES, people, clubs and every Library page (Lisa, 29 Nov
 // 2026: "we also include any other pages like clubs or libary items"). Quiet days are topped up with this week's most visited
 // pages. Just the polaroid: no visit counts on show (Lisa, 29 Nov 2026: "dont show the amount of visits just the polaroid").
@@ -58,7 +59,8 @@ export function PopularToday({ picks }: { picks: PopularPick[] }) {
         Most popular today
       </h2>
       <p className="mt-3 text-[15px]">
-        What visitors are opening today, counted live since midnight.
+        The three pages visitors opened most yesterday. New ones every midnight, like the Daily
+        pick.
       </p>
       <div className="mt-7 grid gap-7 sm:grid-cols-2 lg:grid-cols-3">
         {picks.map((p, i) => (

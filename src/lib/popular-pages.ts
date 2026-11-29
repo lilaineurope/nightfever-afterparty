@@ -13,7 +13,8 @@ export type PopularPick = {
   pic?: { src: string; framed?: boolean } | undefined;
   /** Who or what it is, in a few words. */
   line: string;
-  /** Visits (GoatCounter) in the time `when` says: today, the last 7 days, or the snapshot month (quiet-day fill-ins). */
+  /** Visits (GoatCounter) in the time `when` says: the 24 hours before midnight, the week before it, or the snapshot month
+   *  (quiet-day fill-ins). Not shown on the site (Lisa: "just the polaroid"). */
   visits: number;
-  when: "today" | "week" | "month";
+  when: "yesterday" | "week" | "month";
 };
