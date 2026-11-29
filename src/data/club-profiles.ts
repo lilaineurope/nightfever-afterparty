@@ -243,10 +243,10 @@ export const CLUB_PROFILES: Record<string, ClubProfile> = {
       { episode: "s04e10", who: "Ann Magnuson", time: "00:20:36", quote: "I got to New York and through this boyfriend I had, Peter Smith, I met a whole group of people, and he was quite the night crawler. And we went to Max's Kansas City and CBGB all the time." },
       { episode: "s06e03", who: "Johnny Dynell", time: "00:31:18", quote: "Alan Vega from Suicide was like, no, you got to be in a band, everyone's in a band. I didn't play any instruments or anything like that. He took me to a pawn shop, I bought a bass, and I was in a punk band and I was playing at CBGBs and Max's." },
       { episode: "s05e10", who: "Tish & Snooky", time: "00:36:13", quote: "On Bleecker, right down the block from CBGB, it was this Yippie building, Yippie headquarters. It was totally hippies and Yippies, and there were signs on the wall saying, well, you could crash here for three days..." },
-      { episode: "s04e10", who: "Ann Magnuson", time: "00:24:10", quote: "Tony Pastor's vaudeville house had just been down the street from CBGB... And he says, well, I want to do this vaudeville show with punk rock acts. And I said, that's great. Let me be part of it. Let me be the director." },
-      { episode: "s02e11", who: "Richard Boch", time: "00:31:34", quote: "William S. Burroughs had been playing out at CBGBs, like he's a band - doing shows at CBGBs, doing readings." },
       { episode: "s03e01", who: "Patricia Field", time: "00:13:35", context: "Was she a CBGB girl?", quote: "CBGB's, I don't think so. I wasn't aesthetically in that zone, rock and roll. I was more fashion, jazz." },
       { episode: "s05e08", who: "April Palmieri", time: "00:20:31", context: "The B-52s on their first tour", quote: "They go, we gotta see this band, we gotta see the B-52s. And they were all at CBGB... A dozen people in the house. And it was amazing." },
+      { episode: "s04e10", who: "Ann Magnuson", time: "00:24:10", quote: "Tony Pastor's vaudeville house had just been down the street from CBGB... And he says, well, I want to do this vaudeville show with punk rock acts. And I said, that's great. Let me be part of it. Let me be the director." },
+      { episode: "s02e11", who: "Richard Boch", time: "00:31:34", quote: "William S. Burroughs had been playing out at CBGBs, like he's a band - doing shows at CBGBs, doing readings." },
     ],
     portrait: { photo: cbgbPhoto, phone: cbgbPhotoPhone, polaroid: cbgbPolaroid, focus: "4%", credit: CBGB_CREDIT },
     timelineEvent: "cbgb-opens",
@@ -1429,10 +1429,11 @@ export const CLUB_PROFILES: Record<string, ClubProfile> = {
   },
 };
 
-// Quote walls (Lisa, 21 Nov 2026): at most 9 boxes, as many different guests as possible, max 2 per guest.
-// Only when a wall still has room after every guest's quotes may the same guests fill it with more.
+// Quote walls (Lisa, 21 Nov 2026): the first 9 boxes hold as many different guests as possible, max 2 per guest.
+// Only when a wall still has room after every guest's quotes may the same guests fill it with more. Since 28 Nov 2026
+// (Xenon as the blueprint) every quote is shown: after the first 9, a "N more quotes" button opens the rest (said-wall.tsx).
+// Never throw here for a long wall: this runs when the module loads, so a throw takes down every page.
 for (const [slug, c] of Object.entries(CLUB_PROFILES)) {
-  if (c.said.length > 9) throw new Error(`club-profiles: more than 9 quotes on ${slug}`);
   const seen = new Set<string>();
   for (const s of c.said) {
     const k = `${s.episode} ${s.time}`;
