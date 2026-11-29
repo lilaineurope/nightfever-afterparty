@@ -7,7 +7,8 @@ import type { PopularPick } from "@/lib/popular-pages";
 // hours before midnight, from GoatCounter (src/lib/popular-pages.server.ts, worked out on the server
 // with the rest of the home page). Every kind of page counts: AFTERPARTIES, people, clubs and every Library page (Lisa, 29 Nov
 // 2026: "we also include any other pages like clubs or libary items"). Quiet days are topped up with this week's most visited
-// pages. Just the polaroid: no visit counts on show (Lisa, 29 Nov 2026: "dont show the amount of visits just the polaroid").
+// pages. Just the polaroid: no visit counts and no line under the heading (Lisa, 29 Nov 2026: "dont show the amount of
+// visits just the polaroid", "remove that ... line underneath most popular today").
 const CARD_TILT = ["rotate-1", "-rotate-[0.5deg]", "-rotate-1"];
 
 function Photo({ p }: { p: PopularPick }) {
@@ -58,10 +59,6 @@ export function PopularToday({ picks }: { picks: PopularPick[] }) {
       <h2 id="popular-today" className="border-b-[3px] border-gold pb-2 text-4xl sm:text-[44px]">
         Most popular today
       </h2>
-      <p className="mt-3 text-[15px]">
-        The three pages visitors opened most yesterday. New ones every midnight, like the Daily
-        pick.
-      </p>
       <div className="mt-7 grid gap-7 sm:grid-cols-2 lg:grid-cols-3">
         {picks.map((p, i) => (
           <a
