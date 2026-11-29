@@ -9,6 +9,8 @@ import { episodeById, episodePath, episodes } from "@/data/episodes";
 import { guestLine } from "@/data/guest-lines";
 import { ROLE_LINES } from "@/data/role-lines";
 import { CLUB_PROFILES } from "@/data/club-profiles";
+import { PERSON_PORTRAITS } from "@/data/person-portraits";
+import { issueBySlug } from "@/data/issues";
 import { POPULAR_SNAPSHOT } from "@/data/popular-pages";
 import { polaroidThumb } from "@/lib/polaroids";
 import { cardPath } from "@/lib/card-link";
@@ -23,10 +25,108 @@ const GOATCOUNTER_HITS = "https://lilaineurope.goatcounter.com/api/v0/stats/hits
 const mentionsLine = (n: number) =>
   n ? `Mentioned ${n === 1 ? "once" : `${n} times`} on Night Fever` : "";
 
-/** One visited page as a box, or nothing when it isn't a page about one thing (menus, search) or has no picture. */
-function pickOf(path: string, visits: number, when: PopularPick["when"]): PopularPick | undefined {
+const isPersonPolaroid = (src: string) =>
+  Object.values(PERSON_PORTRAITS).some((p) => p.polaroid === src);
+
+/** A page on one of the Library's shelves (Lisa, 29 Nov 2026: "we also include any other pages like clubs or library
+ *  items"): a cover art piece, a film or show, a designer or a shop. The page builders load only when such a page is in
+ *  the count. Looks stay out while the outfits are off the site (LOOKS_SHOWN). */
+async function libraryPick(
+  shelf: string,
+  slug: string,
+  visits: number,
+  when: PopularPick["when"],
+): Promise<PopularPick | undefined> {
+  const base = {
+    key: `library/${shelf}/${slug}`,
+    kind: "library" as const,
+    href: `/library/${shelf}/${slug}`,
+    visits,
+    when,
+  };
+  if (shelf === "art") {
+    const v = (await import("@/lib/art-page.server")).artPageData(slug);
+    return v
+      ? { ...base, tag: `Library · ${v.kind}`, name: v.name, pic: { src: v.src }, line: v.forWhat }
+      : undefined;
+  }
+  if (shelf === "moving-images") {
+    const v = (await import("@/lib/screen-page.server")).screenPageData(slug);
+    return v?.poster
+      ? {
+          ...base,
+          tag: `Library · ${v.kind}`,
+          name: v.name,
+          pic: { src: v.poster.src },
+          line: v.line,
+        }
+      : undefined;
+  }
+  if (shelf === "designer" || shelf === "shop") {
+    const m = await import("@/lib/fashion-page.server");
+    const v = shelf === "designer" ? m.designerPageData(slug) : m.shopPageData(slug);
+    const src = v?.photo?.src ?? v?.polaroid;
+    if (!v || !src) return undefined;
+    return {
+      ...base,
+      tag: `Library · ${v.tag}`,
+      name: v.name,
+      pic: { src, framed: isPersonPolaroid(src) },
+      line: v.note,
+    };
+  }
+  return undefined;
+}
+
+/** One visited page as a box, or nothing when it isn't a page about one thing (menus, search). A page without a picture
+ *  still gets its box, with its name on it instead. */
+export async function pickOf(
+  path: string,
+  visits: number,
+  when: PopularPick["when"],
+): Promise<PopularPick | undefined> {
+  const shelf = path.match(/^\/library\/(art|moving-images|designer|shop)\/([a-z0-9-]+)\/?$/);
+  if (shelf) return libraryPick(shelf[1]!, shelf[2]!, visits, when);
+  const issue = path.match(/^\/issues\/([a-z0-9-]+)\/?$/)?.[1];
+  if (issue) {
+    const v = issueBySlug(issue);
+    return v
+      ? {
+          key: `issues/${v.slug}`,
+          kind: "library",
+          tag: `Library · ${v.mast} ${v.number}`,
+          name: v.title,
+          href: `/issues/${v.slug}`,
+          pic: { src: v.cover },
+          line: v.date,
+          visits,
+          when,
+        }
+      : undefined;
+  }
+  // A guest's own Library page (/library/<slug>, "Visit <name>'s Library").
+  const guestLibrary = path.match(/^\/library\/([a-z0-9-]+)\/?$/)?.[1];
+  if (guestLibrary) {
+    const g = entityBySlug[guestLibrary];
+    const ep = afterpartyOf(g);
+    const src = ep ? polaroidThumb(ep, 512) : undefined;
+    const pic = src ? { src } : g ? pictureOf(g) : undefined;
+    if (!g || g.category !== "Person" || NOT_ON_A_NIGHT_OUT.has(g.slug)) return undefined;
+    const name = ep ? episodeById(ep).guest.replace(/ aka .*/, "") : g.name;
+    return {
+      key: `library/${g.slug}`,
+      kind: "library",
+      tag: "Library",
+      name: `${name}'s Library`,
+      href: `/library/${g.slug}`,
+      pic,
+      line: "Their own Library: what they made and every book, film and picture they talked about",
+      visits,
+      when,
+    };
+  }
   const epId = path.match(/^\/episodes\/(s\d{2}e\d{2}[a-z]?)\/?$/)?.[1];
-  const slug = path.match(/^\/(?:explore|library)\/([a-z0-9-]+)\/?$/)?.[1];
+  const slug = path.match(/^\/explore\/([a-z0-9-]+)\/?$/)?.[1];
   const e = slug ? entityBySlug[slug] : undefined;
   // An AFTERPARTY, also when it was visited at the guest's old A–Z address.
   const id = epId && episodes.some((x) => x.id === epId) ? epId : afterpartyOf(e);
@@ -47,8 +147,7 @@ function pickOf(path: string, visits: number, when: PopularPick["when"]): Popula
     };
   }
   if (!e || NOT_ON_A_NIGHT_OUT.has(e.slug)) return undefined;
-  const pic = pictureOf(e);
-  if (!pic) return undefined;
+  const pic = pictureOf(e); // none: the box shows the name instead
   const club = CLUB_PROFILES[e.slug];
   const where = club ? [club.address, club.city].filter(Boolean).join(", ") : "";
   return {
@@ -123,19 +222,19 @@ export async function popularToday(now = new Date()): Promise<PopularPick[]> {
   ]);
   const seen = new Set<string>();
   const picks: PopularPick[] = [];
-  const add = (pages: [string, number][], when: PopularPick["when"]) => {
+  const add = async (pages: [string, number][], when: PopularPick["when"]) => {
     const busiest = [...pages].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
     for (const [path, visits] of busiest) {
       if (picks.length >= BOXES) return;
-      const p = pickOf(path, visits, when);
+      const p = await pickOf(path, visits, when);
       if (p && !seen.has(p.key)) {
         seen.add(p.key);
         picks.push(p);
       }
     }
   };
-  add(day, "today");
-  add(week, "week");
-  add(POPULAR_SNAPSHOT.pages, "month");
+  await add(day, "today");
+  await add(week, "week");
+  await add(POPULAR_SNAPSHOT.pages, "month");
   return picks;
 }

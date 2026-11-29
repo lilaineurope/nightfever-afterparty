@@ -4,7 +4,8 @@ import type { PopularPick } from "@/lib/popular-pages";
 // "Most popular today" on the home page (Lisa, 29 Nov 2026: "on home page - daily pick 3 episode most popular today - 3 boxes",
 // "i would like to have a live for real that day most popular"): right under the Daily pick, three polaroids of the same size -
 // the pages real visitors opened most today, live from GoatCounter (src/lib/popular-pages.server.ts, worked out on the server
-// with the rest of the home page). Quiet days are topped up with this week's most visited pages.
+// with the rest of the home page). Every kind of page counts: AFTERPARTIES, people, clubs and every Library page (Lisa, 29 Nov
+// 2026: "we also include any other pages like clubs or libary items"). Quiet days are topped up with this week's most visited pages.
 const CARD_TILT = ["rotate-1", "-rotate-[0.5deg]", "-rotate-1"];
 
 const WHEN: Record<PopularPick["when"], string> = {
@@ -14,7 +15,13 @@ const WHEN: Record<PopularPick["when"], string> = {
 };
 
 function Photo({ p }: { p: PopularPick }) {
-  if (!p.pic) return null;
+  // No picture yet: the name, typed big on pink, so every popular page still gets its box.
+  if (!p.pic)
+    return (
+      <span className="flex h-full w-full items-center justify-center bg-pink p-[8%] text-center font-[family-name:var(--font-flyer)] text-[clamp(22px,3vw,34px)] uppercase leading-tight text-pink-foreground">
+        {p.name}
+      </span>
+    );
   // A whole polaroid card (person and club pages): show only its photo (40-680 px of the 720 px wide card).
   if (p.pic.framed)
     return (
@@ -23,13 +30,13 @@ function Photo({ p }: { p: PopularPick }) {
         alt={p.name}
         loading="lazy"
         decoding="async"
-        className="!h-auto w-[112.5%] max-w-none"
+        className="!h-auto max-w-none"
         style={{ margin: "-6.25% 0 0 -6.25%", width: "112.5%" }}
       />
     );
-  // An AFTERPARTY polaroid fills the square; a club ticket or Library cover sits whole on paper.
-  return p.kind === "guest" ? (
-    <img src={p.pic.src} alt={p.name} width={512} height={512} loading="lazy" decoding="async" />
+  // An AFTERPARTY polaroid fills the square; a club ticket, poster, cover or drawing sits whole on paper.
+  return p.kind === "guest" || /\/polaroid-[^/]*$/.test(p.pic.src) ? (
+    <img src={p.pic.src} alt={p.name} loading="lazy" decoding="async" />
   ) : (
     <img
       src={p.pic.src}

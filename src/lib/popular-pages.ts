@@ -3,7 +3,7 @@
 export type PopularPick = {
   /** The page's key (episode id or A–Z slug), for React. */
   key: string;
-  kind: "guest" | "club" | "card";
+  kind: "guest" | "club" | "card" | "library";
   /** The small line above the name: "S1 · E10" for an AFTERPARTY, "Club", "Person", "Publication"... */
   tag: string;
   name: string;
