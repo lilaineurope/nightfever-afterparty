@@ -377,10 +377,15 @@ function cardView(e: Entity): CardView {
   // "<first>'s work" (Lisa, 22 Nov 2026): every person card lists what they made, linking to each work's own page.
   const works = e.category === "Person" ? worksOf(e.slug, workCover) : [];
   for (const w of works) if (!w.cover && w.slug) w.logo = workLogo(w.coverName ?? w.name);
+  // A work the "<first>'s work" box shows is not repeated in "<first>'s rooms" either (Lisa, 29 Nov 2026, "yes, merge": Lynn
+  // Yaeger had the Village Voice in both). The short map still pins every room.
+  const workSlugs = new Set(works.flatMap((w) => (w.slug ? [w.slug] : [])));
+  const roomsShown = <T extends { rooms: string[] }>(p: T | null): T | null =>
+    p && workSlugs.size ? { ...p, rooms: p.rooms.filter((n) => !workSlugs.has(entityFor(n)?.slug ?? slugify(n))) } : p;
   const connections = item || club ? [] : connectionsOf(e, [named, onPages, inGuestStories, related], [
     ...(profile ? [...profile.liftedUp, ...profile.rooms, ...(profile.also?.names ?? [])] : []),
     ...(mem ? [...mem.liftedUp, ...mem.rooms, ...(mem.also?.names ?? [])] : []),
-  ], works.flatMap((w) => (w.slug ? [w.slug] : [])));
+  ], [...workSlugs]);
   if (item) {
     if (item.facts?.author) L.text(item.facts.author, e.name);
     if (item.madeSince) L.text(item.madeSince.why, e.name);
@@ -470,14 +475,14 @@ function cardView(e: Entity): CardView {
     connections,
     music: j ? { name: j.name, shelf: j.shelf, spotify: j.spotify } : null,
     night: clubNightFor(e.slug) ?? null,
-    mem,
+    mem: roomsShown(mem),
     club,
     parts,
     nightPage,
     crowd,
     clubLib,
     pic,
-    profile,
+    profile: roomsShown(profile),
     diary,
     column,
     tree,
