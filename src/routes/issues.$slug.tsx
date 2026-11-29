@@ -1,5 +1,5 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
-import { pageHead, jsonLd, abs } from "@/lib/seo";
+import { pageHead, jsonLd, abs, siteTitle } from "@/lib/seo";
 import { SiteFooter } from "@/components/site-footer";
 import { Timestamp } from "@/components/episode-player";
 import { FanSuggestions } from "@/components/fan-suggestions";
@@ -27,7 +27,7 @@ export const Route = createFileRoute("/issues/$slug")({
     const path = `/issues/${i.slug}`;
     const head = pageHead({
       path,
-      title: `${i.mast} ${i.number}, ${i.date} – ${i.title} | Night Fever AFTERPARTY`,
+      title: siteTitle([`${i.mast} ${i.number}, ${i.date} – ${i.title}`, `${i.mast} ${i.number} – ${i.title}`]),
       description: i.description,
       image: `/og/issues/${i.slug}.jpg`,
       type: "article",

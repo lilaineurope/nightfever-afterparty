@@ -22,7 +22,7 @@ export const Route = createFileRoute("/hall-of-fame")({
   head: () =>
     pageHead({
       path: "/hall-of-fame",
-      title: "Hall of Fame - the top 100 of the downtown scene | Night Fever AFTERPARTY",
+      title: "Hall of Fame – the top 100 of the downtown scene | Night Fever",
       description: "The AFTERPARTY Hall of Fame: the top 10 who lifted the New York club scene the most, as the Night Fever guests tell it, and the 90 great connectors after them.",
       image: "/og/home.jpg",
     }),

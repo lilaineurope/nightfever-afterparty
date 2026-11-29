@@ -28,7 +28,7 @@ export const Route = createFileRoute("/timeline")({
   // The moments and their chips come from the server (src/lib/timeline-page.server.ts, page weight 28 Nov 2026).
   loader: () => getTimelinePage(),
   component: TimelinePage,
-  head: () => pageHead({ path: "/timeline", title: "New York nightlife timeline, decade by decade | Night Fever AFTERPARTY", description: "The nightlife scene behind Night Fever, year by year - CBGB, Studio 54, Danceteria, Limelight, Wigstock, Drag Race. Grab a drink!", image: "/og/timeline.jpg" }),
+  head: () => pageHead({ path: "/timeline", title: "New York nightlife timeline, decade by decade | Night Fever", description: "The nightlife scene behind Night Fever, year by year - CBGB, Studio 54, Danceteria, Limelight, Wigstock, Drag Race. Grab a drink!", image: "/og/timeline.jpg" }),
 });
 
 function TimelinePage() {

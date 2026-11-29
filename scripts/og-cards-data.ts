@@ -1,6 +1,6 @@
 // Prints the In memoriam, club and Library item pages that get their own share picture (name, years, header photo, polaroid) as JSON
 // for scripts/og-cards.py. Run: npx vite-node scripts/og-cards-data.ts > /tmp/og-cards.json
-import { entityBySlug } from "../src/data/entities";
+import { entities, entityBySlug } from "../src/data/entities";
 import { MEMORIAM } from "../src/data/memoriam";
 import { CLUB_PROFILES } from "../src/data/club-profiles";
 import { PERSON_PROFILES } from "../src/data/person-profiles";
@@ -24,4 +24,17 @@ const KIND: Record<string, string> = { books: "BOOK", magazines: "MAGAZINE", new
 const library = bookClub
   .filter((b) => libraryShareCover(b.shelf, coverFor(b.name)?.kind) && entityBySlug[b.slug])
   .map((b) => ({ slug: b.slug, name: entityBySlug[b.slug].name, kind: "library", years: [KIND[b.shelf], BOOK_FACTS[b.slug]?.year].filter(Boolean).join(" · "), photo: "/src/assets/card-pink.webp", polaroid: coverFor(b.name)!.src, focus: "0%" }));
-console.log(JSON.stringify([...rows, ...library], null, 1));
+// Every other A–Z card with a polaroid or a real cover (SEO check, 29 Nov 2026: 1,194 cards all shared the one A–Z picture):
+// a person's polaroid on their header photo, a record sleeve, film poster or book cover on the pink halftone.
+const done = new Set([...rows, ...library].map((r) => r.slug));
+const SHELF: Record<string, string> = { Music: "MUSIC", Film: "FILM", TV: "TV", Book: "BOOK", Publication: "PUBLICATION", Diary: "DIARY", Podcast: "PODCAST", Event: "EVENT" };
+const more = entities
+  .filter((e) => !done.has(e.slug) && !e.guest)
+  .flatMap((e) => {
+    const pic = PERSON_PORTRAITS[e.slug];
+    if (pic?.polaroid && pic.photo) return [{ slug: e.slug, name: e.name, kind: "person", years: (ROLE_LINES[e.slug] ?? "Night Fever A–Z").toUpperCase(), photo: pic.photo, polaroid: pic.polaroid, focus: pic.focus }];
+    const c = coverFor(e.name);
+    if (c?.kind === "book" && SHELF[e.category]) return [{ slug: e.slug, name: e.name, kind: "library", years: SHELF[e.category]!, photo: "/src/assets/card-pink.webp", polaroid: c.src, focus: "0%" }];
+    return [];
+  });
+console.log(JSON.stringify([...rows, ...library, ...more], null, 1));

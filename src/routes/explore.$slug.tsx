@@ -5,7 +5,7 @@ import { linkPlace, showsReadMore } from "@/lib/link-label";
 import { GuestEpisodeLinks } from "@/components/guest-episode-links";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { CardSections } from "@/components/card-sections";
-import { abs, cardDescription, jsonLd, pageDescription, pageHead, SITE, SITE_NAME } from "@/lib/seo";
+import { abs, cardDescription, jsonLd, pageDescription, pageHead, siteTitle, SITE, SITE_NAME } from "@/lib/seo";
 import { EntityText } from "../components/entity-text";
 import { SiteFooter } from "@/components/site-footer";
 import { MemoriamSections } from "@/components/memoriam";
@@ -51,13 +51,15 @@ export const Route = createFileRoute("/explore/$slug")({
     const years = mem ? `${mem.born}–${mem.died}` : club ? `${club.opened}–${club.closed}` : "";
     // Who someone is in the title (Lisa, 27 Nov 2026, "A1"): "Peppo Vanini – co-owner of Xenon nightclub, New York".
     const role = ROLE_LINES[d.slug];
+    // Kept within what Google shows (siteTitle, SEO check 29 Nov 2026): the fullest wording that fits, then shorter ones.
+    const clubName = club ? (club.aka && !d.name.includes(club.aka) ? club.aka : d.name) : "";
     const title = mem
-      ? `${d.name} (${years})${role ? `, ${role}` : ""} – in memoriam | Night Fever AFTERPARTY`
+      ? siteTitle([...(role ? [`${d.name} (${years}), ${role} – in memoriam`] : []), `${d.name} (${years}) – in memoriam`, `${d.name} (${years})`])
       : club
-        ? `${club.aka && !d.name.includes(club.aka) ? club.aka : d.name} (${years}) – ${club.city ?? "New York"} club | Night Fever AFTERPARTY`
+        ? siteTitle([`${clubName} (${years}) – ${club.city ?? "New York"} club`, `${clubName} (${years})`])
         : role
-          ? `${d.name} – ${role} | Night Fever AFTERPARTY`
-          : `${d.name} - ${d.category} | Night Fever AFTERPARTY`;
+          ? siteTitle([`${d.name} – ${role}`, d.name])
+          : siteTitle([`${d.name} - ${d.category}`, d.name]);
     // Clean story line + "Mentioned in N Night Fever episodes" (SEO check, 4 Nov 2026): no research notes, no long code lists.
     const description = mem || club ? pageDescription(d.name, mem?.story ?? d.story, d.episodes) : cardDescription(d.name, d.story, d.episodes);
     const path = `/explore/${d.slug}`;
@@ -66,10 +68,16 @@ export const Route = createFileRoute("/explore/$slug")({
     const it0 = d.view.item;
     const libraryPic = !!it0?.cover && libraryShareCover(it0.shelf, it0.cover.mast ? "mast" : "book");
     // Living-person pages with a polaroid share their own picture too (Lisa, 27 Nov 2026, "A5").
-    const image = (mem && d.portrait) || club?.portrait || libraryPic || (d.view.profile && d.portrait) ? `/og/explore/${d.slug}.jpg` : "/og/explore.jpg";
+    // Every other card with a polaroid or a real cover has one too (SEO check, 29 Nov 2026) - only when the file is there.
+    const image = d.view.share || (mem && d.portrait) || club?.portrait || libraryPic || (d.view.profile && d.portrait) ? `/og/explore/${d.slug}.jpg` : "/og/explore.jpg";
     const head = pageHead({ path, title, description, image, type: "article", noindex: d.thin });
     const TYPES: Record<string, string> = { Person: "Person", Club: "NightClub", Location: "Place", Book: "Book", Diary: "Book", Film: "Movie", TV: "TVSeries", Organisation: "Organization" };
-    const thing: Record<string, unknown> = { "@type": TYPES[d.rawCategory] ?? "Thing", name: d.name };
+    // Music and the press get their own kinds too (SEO check, 29 Nov 2026): a song ("'Vogue'", "Vogue (Madonna song)") is a
+    // MusicRecording, an album a MusicAlbum, the rest of Music (bands, acts) a MusicGroup. Events stay "Thing": Google
+    // counts an Event without a full date and place as a broken item.
+    const musicType = /['‘’]|\((?:[^)]*\s)?song\)/.test(d.name) ? "MusicRecording" : /\((?:[^)]*\s)?album\)/.test(d.name) ? "MusicAlbum" : "MusicGroup";
+    const type = d.rawCategory === "Music" ? musicType : d.rawCategory === "Publication" ? "Periodical" : d.rawCategory === "Podcast" ? "PodcastSeries" : TYPES[d.rawCategory];
+    const thing: Record<string, unknown> = { "@type": type ?? "Thing", name: d.name };
     if (/wikipedia\.org|imdb\.com/.test(d.link)) thing["sameAs"] = d.link;
     if (club) {
       thing["description"] = club.story;

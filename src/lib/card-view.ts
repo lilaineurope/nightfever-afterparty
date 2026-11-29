@@ -137,6 +137,8 @@ export type CardView = {
   tapes: { slug: string; title: string; year?: string | undefined; whole: boolean }[];
   /** Rank among the top 100 great connectors (pink badge), or null. */
   connector: number | null;
+  /** The page has its own share picture, public/og/explore/<slug>.jpg (src/data/share-pictures.ts, scripts/og-cards.py). */
+  share: boolean;
   /** Every name -> card answer the page needs for its links. */
   links: LinkData;
 };

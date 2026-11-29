@@ -5,6 +5,7 @@
 // Who was involved comes from the work's own credits as Wikidata keeps them (CC0, src/data/screen-credits.json made by
 // scripts/screen-credits.py), the people on the site and what they did (made-by.ts) and "The story" (item-stories) - no
 // guesses. Quotes, moments and videos come from our own AFTERPARTY data, as on the Cover art pages.
+import { neighbours } from "@/lib/neighbours";
 import CREDITS from "@/data/screen-credits.json";
 import PROVIDERS from "@/data/screen-providers.json";
 import { FULL_WATCH, type FullWatch } from "@/data/screen-full";
@@ -279,10 +280,11 @@ export function screenPageData(slug: string): ScreenPageView | null {
 
   const cover = coverFor(it.name);
   const poster = cover && cover.kind === "book" && !/^Photo:|^Logo/i.test(cover.credit) ? { src: cover.src, credit: cover.credit } : null;
-  const more = Object.values(screenBySlug)
-    .filter((x) => x.shelf === it.shelf && x.slug !== slug)
-    .slice(0, 10)
-    .map((x) => {
+  const more = neighbours(
+    Object.values(screenBySlug).filter((x) => x.shelf === it.shelf),
+    (x) => x.slug === slug,
+    10,
+  ).map((x) => {
       const c = coverFor(x.name);
       return { slug: x.slug, name: x.name, src: c?.kind === "book" ? c.src : undefined };
     });
@@ -417,10 +419,11 @@ function tapePage(t: Tape): ScreenPageView {
     nominations: 0,
     quotes: [],
     moments,
-    more: allTapes()
-      .filter((x) => x.maker === t.maker && x.slug !== t.slug)
-      .slice(0, 12)
-      .map((x) => ({ slug: x.slug, name: x.title })),
+    more: neighbours(
+      allTapes().filter((x) => x.maker === t.maker),
+      (x) => x.slug === t.slug,
+      12,
+    ).map((x) => ({ slug: x.slug, name: x.title })),
     sources: [t.whole ? "The tape itself, as his archive put it online" : "The clip as Kinolibrary lists it", "AFTERPARTY references and playlists"],
     full: t.whole ? { kind: "youtube", id: t.id, title: t.title, channel: t.channel, what: "The whole tape" } : null,
     watch: null,

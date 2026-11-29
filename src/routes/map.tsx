@@ -35,7 +35,7 @@ export const Route = createFileRoute("/map")({
   head: () =>
     pageHead({
       path: "/map",
-      title: "Map of NYC club kid history – every club and place named in Night Fever",
+      title: "Map of NYC club kid history – every club in Night Fever",
       description:
         "Every real place named in Night Fever on one map - clubs, streets, schools and cities - with the people, music, books and stories connected to each. Dive in!",
       image: "/og/home.jpg",

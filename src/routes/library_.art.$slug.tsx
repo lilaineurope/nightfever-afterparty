@@ -5,7 +5,7 @@ import { TrailerJukebox } from "@/components/library-item";
 import { episodePath } from "@/data/episodes";
 import { getArtPage } from "@/lib/art-page.functions";
 import type { ArtPageView, Named } from "@/lib/art-page.server";
-import { pageHead } from "@/lib/seo";
+import { pageHead, siteTitle, fitDescription } from "@/lib/seo";
 import "@fontsource/covered-by-your-grace/400.css";
 import { QuoteName } from "@/components/quote-name";
 
@@ -29,9 +29,14 @@ export const Route = createFileRoute("/library_/art/$slug")({
       // A club piece leads with the piece itself, like its page does - two Palladium posters had the same title (clean-up, 28 Nov 2026).
       title:
         v.piece !== v.name && v.kind.startsWith("Club")
-          ? `${v.piece} | Night Fever AFTERPARTY Library`
-          : `${v.name} – ${v.kind.toLowerCase()} | Night Fever AFTERPARTY Library`,
-      description: `${v.forWhat} Who made it, everyone credited on it and what the Night Fever guests said about it.`,
+          ? siteTitle(v.piece)
+          : siteTitle([`${v.name} – ${v.kind.toLowerCase()}`, v.name]),
+      description: fitDescription(v.forWhat, [
+        " Who made it, everyone credited on it and what the Night Fever guests said about it.",
+        " Who made it and what the Night Fever guests said about it.",
+        " What the Night Fever guests said about it.",
+        "",
+      ]),
       image: "/og/library.jpg",
     });
   },

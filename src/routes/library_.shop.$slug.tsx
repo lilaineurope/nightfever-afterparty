@@ -2,7 +2,7 @@ import { createFileRoute, notFound } from "@tanstack/react-router";
 import { FashionNamePage } from "@/components/fashion-name-page";
 import { getShopPage } from "@/lib/fashion-page.functions";
 import type { FashionPageView } from "@/lib/fashion-page.server";
-import { pageHead } from "@/lib/seo";
+import { pageHead, siteTitle, fitDescription } from "@/lib/seo";
 
 // One page per shop on the Library's Fashion & outfits shelf (Lisa, 27 Nov 2026). Drawn by src/components/fashion-name-page.tsx.
 
@@ -18,7 +18,7 @@ export const Route = createFileRoute("/library_/shop/$slug")({
     const v = loaderData;
     return pageHead({
       path: `/library/shop/${v.slug}`,
-      title: `${v.name} – ${v.tag.toLowerCase()} | Night Fever AFTERPARTY Library`,
+      title: siteTitle([`${v.name} – ${v.tag.toLowerCase()}`, v.name]),
       description: DESCRIPTION(v),
       image: v.photo?.src ?? v.polaroid ?? "/og/library.jpg",
     });
@@ -27,7 +27,11 @@ export const Route = createFileRoute("/library_/shop/$slug")({
 });
 
 const DESCRIPTION = (v: FashionPageView) =>
-  `${v.name}${v.note ? ` - ${v.note}` : ""}${v.where ? `, ${v.where}` : ""}. Every moment it comes up on Night Fever, ${v.mentions}× in ${v.afterparties} ${v.afterparties === 1 ? "Afterparty" : "Afterparties"}.`;
+  fitDescription(`${v.name}${v.note ? ` - ${v.note}` : ""}${v.where ? `, ${v.where}` : ""}.`, [
+    ` Every moment it comes up on Night Fever, ${v.mentions}× in ${v.afterparties} ${v.afterparties === 1 ? "Afterparty" : "Afterparties"}.`,
+    ` Every moment it comes up on Night Fever.`,
+    "",
+  ]);
 
 function Page() {
   return <FashionNamePage v={Route.useLoaderData() as FashionPageView} />;

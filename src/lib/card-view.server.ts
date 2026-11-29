@@ -1,6 +1,7 @@
 // Server side of the A–Z card page (page weight, 16 Nov 2026): loads the whole A–Z, works out what one card shows and
 // every name -> card answer its links need, and sends just that (CardView, src/lib/card-view.ts). Only the server and
 // the server function in card-view.functions.ts load this file.
+import { SHARE_PICTURES } from "@/data/share-pictures";
 import { notFound, redirect } from "@tanstack/react-router";
 import { afterpartyOf, entityBySlug, entityFor, SAME_AS, slugify, episodeShort, isThinCard, relatedTo, type Entity } from "@/data/entities";
 import { namedOn } from "@/lib/name-links";
@@ -494,6 +495,7 @@ function cardView(e: Entity): CardView {
       ...related.map((x) => x.name),
     ]),
     connector: connectorRank(e.slug),
+    share: SHARE_PICTURES.has(e.slug),
     links: L.data,
   };
 }

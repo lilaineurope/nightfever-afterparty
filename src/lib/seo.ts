@@ -135,6 +135,24 @@ const EPISODE_TOPICS: Record<string, string> = {
   s04e06: "Behind the Velvet Ropes, Studio 54 & Le Jardin",
 };
 
+/** A page title Google shows whole (SEO check, 29 Nov 2026: 521 titles were cut off): the first of `mains` that fits in
+ *  about 65 characters with " | Night Fever AFTERPARTY", else with " | Night Fever", else on its own; the last one cut at
+ *  a word when nothing fits. Put the fullest wording first ("Peppo Vanini – co-owner of Xenon") and shorter ones after. */
+export function siteTitle(mains: string | string[], max = 65): string {
+  const list = typeof mains === "string" ? [mains] : mains;
+  for (const main of list)
+    for (const end of [" | Night Fever AFTERPARTY", " | Night Fever", ""]) if (main.length + end.length <= max) return main + end;
+  const last = list[list.length - 1]!;
+  return last.slice(0, max - 1).replace(/[\s,;:–-]+\S*$/, "") + "…";
+}
+
+/** A search description within about 158 characters (SEO check, 29 Nov 2026: Library pages ran to 175): `lead` with the
+ *  first of `tails` that still fits, else `lead` alone (cut at a sentence or word when even that is too long). */
+export function fitDescription(lead: string, tails: string[], max = 158): string {
+  for (const tail of tails) if (lead.length + tail.length <= max) return lead + tail;
+  return clip(lead, max);
+}
+
 /** "Susanne Bartsch – Night Fever S2E3: the Blitz, Savage & the Love Balls", kept within about 65 characters so
  *  Google doesn't cut it: guest and show first, then as many topics as fit (SEO check, 4 Nov 2026). */
 export function episodeTitle(guest: string, code: string, topics?: string, max = 65): string {
@@ -261,7 +279,8 @@ export function cardDescription(name: string, story: string, episodeCodes: strin
   const withWhere = clip(lead, 158 - where.length) + where;
   // A line cut mid-sentence ("…") reads worse in a search result than a whole sentence without the episode count
   // (SEO check, 16 Nov 2026), so drop the count when that lets the sentence end properly.
-  if (!withWhere.includes("…")) return withWhere;
+  // A very short line (22 cards, SEO check 29 Nov 2026: "ACT UP: Musto joined in 1987.") says what the page gives you too.
+  if (!withWhere.includes("…")) return withWhere.length < 90 ? `${withWhere} Every moment it comes up, linked to the time in the episode.` : withWhere;
   const whole = clip(lead, 158);
   return whole.includes("…") ? withWhere : whole;
 }
