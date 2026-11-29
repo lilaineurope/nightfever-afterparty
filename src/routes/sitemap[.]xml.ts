@@ -3,7 +3,7 @@ import { FASHION_DESIGNERS, FASHION_SHOPS, SHOWN_LOOKS } from "@/data/library-fa
 import { createFileRoute } from "@tanstack/react-router";
 import { getRouterInstance } from "@tanstack/react-start";
 import { sitemapPathForLocation, sitemapStaticPaths, sitemapXML, type SitemapEntry } from "@/lib/sitemap";
-import { entities, inSitemap } from "@/data/entities";
+import { entities, guestOfEpisode, inSitemap } from "@/data/entities";
 import { episodePath, episodes } from "@/data/episodes";
 import { publishedDay } from "@/lib/seo";
 import { ISSUES } from "@/data/issues";
@@ -53,6 +53,18 @@ export const Route = createFileRoute("/sitemap.xml")({
         }
         // Issue pages (/issues/$slug, Lisa 22 Nov 2026): one per entry in src/data/issues.ts.
         for (const issue of ISSUES) entries.push({ path: `/issues/${issue.slug}` });
+        // Guest Library pages (/library/$slug, "Visit <name>'s Library", Lisa 22 + 28 Nov 2026): one per AFTERPARTY guest
+        // whose page shows that button. They were never in the sitemap (sitemap check, 29 Nov 2026). Same test as the
+        // button (src/lib/episode-view.server.ts hasLibrary). Loaded here, inside the request, not at module level.
+        const { libraryOf } = await import("@/lib/works");
+        const guestLibraries = new Set<string>();
+        for (const ep of episodes) {
+          const g = guestOfEpisode(ep.id);
+          if (!g?.guest || guestLibraries.has(g.slug)) continue;
+          const { works, picks, ideas, tips } = libraryOf(g.slug);
+          if (works.length + picks.length + ideas.length + tips.length > 0) guestLibraries.add(g.slug);
+        }
+        for (const slug of guestLibraries) entries.push({ path: `/library/${slug}` });
         // Cover art & posters pages (/library/art/$slug, Lisa 24 Nov 2026): one per piece on the Library shelf.
         for (const page of Object.keys(artByPage)) entries.push({ path: `/library/art/${page}` });
         // Look pages (/library/look/$slug, Lisa 24 Nov 2026): one per look and outfit on the Fashion & outfits shelf.
