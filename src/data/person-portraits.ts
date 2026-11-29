@@ -829,6 +829,30 @@ import donaldSuggsPhoto from "@/assets/people/donald-suggs-photo.webp";
 import donaldSuggsPolaroid from "@/assets/people/donald-suggs-polaroid.webp";
 import colinKaepernickPhoto from "@/assets/people/colin-kaepernick-photo.webp";
 import colinKaepernickPolaroid from "@/assets/people/colin-kaepernick-polaroid.webp";
+import bruceWillisPhoto from "@/assets/people/bruce-willis-photo.webp";
+import bruceWillisPolaroid from "@/assets/people/bruce-willis-polaroid.webp";
+import carolynBessetteKennedyPhoto from "@/assets/people/carolyn-bessette-kennedy-photo.webp";
+import carolynBessetteKennedyPolaroid from "@/assets/people/carolyn-bessette-kennedy-polaroid.webp";
+import cassandraPetersonPhoto from "@/assets/people/cassandra-peterson-photo.webp";
+import cassandraPetersonPolaroid from "@/assets/people/cassandra-peterson-polaroid.webp";
+import catherineDeneuvePhoto from "@/assets/people/catherine-deneuve-photo.webp";
+import catherineDeneuvePolaroid from "@/assets/people/catherine-deneuve-polaroid.webp";
+import davidByrnePhoto from "@/assets/people/david-byrne-photo.webp";
+import davidByrnePolaroid from "@/assets/people/david-byrne-polaroid.webp";
+import davidGuettaPhoto from "@/assets/people/david-guetta-photo.webp";
+import davidGuettaPolaroid from "@/assets/people/david-guetta-polaroid.webp";
+import dianaDorsPhoto from "@/assets/people/diana-dors-photo.webp";
+import dianaDorsPolaroid from "@/assets/people/diana-dors-polaroid.webp";
+import dollyPartonPhoto from "@/assets/people/dolly-parton-photo.webp";
+import dollyPartonPolaroid from "@/assets/people/dolly-parton-polaroid.webp";
+import donatellaVersacePhoto from "@/assets/people/donatella-versace-photo.webp";
+import donatellaVersacePolaroid from "@/assets/people/donatella-versace-polaroid.webp";
+import elizabethSwadosPhoto from "@/assets/people/elizabeth-swados-photo.webp";
+import elizabethSwadosPolaroid from "@/assets/people/elizabeth-swados-polaroid.webp";
+import erikEstradaPhoto from "@/assets/people/erik-estrada-photo.webp";
+import erikEstradaPolaroid from "@/assets/people/erik-estrada-polaroid.webp";
+import frankSinatraPhoto from "@/assets/people/frank-sinatra-photo.webp";
+import frankSinatraPolaroid from "@/assets/people/frank-sinatra-polaroid.webp";
 import johnSexPhoto from "@/assets/people/john-sex-photo.webp";
 import johnSexPolaroid from "@/assets/people/john-sex-polaroid.webp";
 
@@ -1284,6 +1308,18 @@ export const PERSON_PORTRAITS: Record<string, PersonPortrait> = {
   "cliff-raven": { photo: cliffRavenPhoto, polaroid: cliffRavenPolaroid, focus: "30%", credit: "Illustration made with Gemini, not a photo" },
   "donald-suggs": { photo: donaldSuggsPhoto, polaroid: donaldSuggsPolaroid, focus: "30%", credit: "Illustration made with Gemini, not a photo" },
   "colin-kaepernick": { photo: colinKaepernickPhoto, polaroid: colinKaepernickPolaroid, focus: "30%", credit: "Illustration made with Gemini, not a photo" },
+  "bruce-willis": { photo: bruceWillisPhoto, polaroid: bruceWillisPolaroid, focus: "30%", credit: "Portrait after a photo by Gage Skidmore, 2018 (CC BY-SA 3.0), in our photocopy style" },
+  "carolyn-bessette-kennedy": { photo: carolynBessetteKennedyPhoto, polaroid: carolynBessetteKennedyPolaroid, focus: "30%", credit: "Portrait after a photo by John Mathew Smith, 1999 (CC BY-SA 2.0), in our photocopy style" },
+  "cassandra-peterson": { photo: cassandraPetersonPhoto, polaroid: cassandraPetersonPolaroid, focus: "30%", credit: "Portrait after a photo by John Manard, 2026 (CC BY-SA 4.0), in our photocopy style" },
+  "catherine-deneuve": { photo: catherineDeneuvePhoto, polaroid: catherineDeneuvePolaroid, focus: "30%", credit: "Portrait after a photo by Elena Ringo, 2017 (CC BY 4.0), in our photocopy style" },
+  "david-byrne": { photo: davidByrnePhoto, polaroid: davidByrnePolaroid, focus: "30%", credit: "Portrait after a photo by Raph_PH, 2018 (CC BY 2.0), in our photocopy style" },
+  "david-guetta": { photo: davidGuettaPhoto, polaroid: davidGuettaPolaroid, focus: "30%", credit: "Portrait after a photo by Junta de Andalucía, 2023 (CC BY-SA 2.0), in our photocopy style" },
+  "diana-dors": { photo: dianaDorsPhoto, polaroid: dianaDorsPolaroid, focus: "30%", credit: "Portrait after a 1955 publicity photo (public domain), in our photocopy style" },
+  "dolly-parton": { photo: dollyPartonPhoto, polaroid: dollyPartonPolaroid, focus: "30%", credit: "Portrait after a 1977 publicity photo by David Gahr (public domain), in our photocopy style" },
+  "donatella-versace": { photo: donatellaVersacePhoto, polaroid: donatellaVersacePolaroid, focus: "30%", credit: "Portrait after a photo by David Shankbone, 2010 (CC BY 3.0), in our photocopy style" },
+  "elizabeth-swados": { photo: elizabethSwadosPhoto, polaroid: elizabethSwadosPolaroid, focus: "30%", credit: "Portrait after a photo by Bernard Gotfryd (public domain), in our photocopy style" },
+  "erik-estrada": { photo: erikEstradaPhoto, polaroid: erikEstradaPolaroid, focus: "30%", credit: "Portrait after a photo by John Manard, 2026 (CC BY-SA 4.0), in our photocopy style" },
+  "frank-sinatra": { photo: frankSinatraPhoto, polaroid: frankSinatraPolaroid, focus: "30%", credit: "Portrait after a 1957 Capitol Records studio portrait (public domain), in our photocopy style" },
   // John Sex (Lisa 29 Nov 2026, option C): Gemini refused his face twice, so a real free photo - his portrait on the AIDS
   // tribute screen at Madonna's Celebration Tour (Commons, MiguelAlanCS), black and white, no cut-out.
   "john-sex": { photo: johnSexPhoto, polaroid: johnSexPolaroid, focus: "72%", credit: "Photo by MiguelAlanCS, 2023 (CC BY-SA 4.0): John Sex on the AIDS tribute screen at Madonna's Celebration Tour, Barcelona" },
