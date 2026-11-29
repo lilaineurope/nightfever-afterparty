@@ -19,6 +19,14 @@ export type MentorKind = "lifted" | "stood" | "door";
 export type MentorLink = { mentor: string; mentee: string; episode: string; time: string; line: string; kind?: MentorKind; told?: string };
 
 export const MENTOR_LINKS: MentorLink[] = [
+  // Every AFTERPARTY feeds the Hall of Fame (Lisa, 29 Nov 2026): the six episodes that had no help moment yet, read in the transcripts.
+  { mentor: "Nikki Haskell", mentee: "Ivana Trump", episode: "s02e04", time: "00:16:48", line: "When Ivana first came to town knowing no one, Nikki introduced her to everyone and became her eyes and ears", kind: "door" },
+  { mentor: "Michael Hall (press agent)", mentee: "Michelangelo Signorile", episode: "s02e08", time: "00:09:37", line: "Took Michelangelo on at his agency, where he learned to write the items the gossip columnists printed word for word", kind: "lifted" },
+  { mentor: "Sarah Jessica Parker", mentee: "Patricia Field", episode: "s03e01", time: "00:41:13", line: "Brought Pat into Sex and the City to meet Darren Star after they worked together on Miami Rhapsody", kind: "door" },
+  { mentor: "Michael Alig", mentee: "Amanda Lepore", episode: "s05e03", time: "00:31:09", line: "Hired Amanda to dance at his party the day they met: 'I think you're fabulous'", kind: "door" },
+  { mentor: "Vivienne Westwood", mentee: "Nick Egan", episode: "s05e04", time: "00:36:49", line: "Asked Nick to front her menswear - he had never modelled - and custom-made his outfits; he went on to art-direct her shows", kind: "lifted" },
+  { mentor: "Michael Alig", mentee: "Really Denise", episode: "s05e07b", time: "00:41:49", line: "Spotted Denise waitressing upstairs at the Tunnel and took her by the hand to Rudolf: she's too fabulous, she belongs in the basement VIP room", kind: "door" },
+  { mentor: "Jenny Go-Getter (Jennifer Banash)", mentee: "Really Denise", episode: "s05e07b", time: "00:53:57", line: "Her old party partner, now a novelist, offered to edit Denise's mailbox book when she was raising money to finish it", kind: "stood" },
   // S06E04 Raja
   { mentor: "Viva (Peanuts drag queen)", mentee: "Raja", episode: "s06e04", time: "00:24:41", line: "Raja's drag mother, met on the Gloria Estefan video set: took Raja under her wing and later gave Raja a place to perform at Peanuts", kind: "lifted" },
   { mentor: "Tommy Rose", mentee: "Raja", episode: "s06e04", time: "00:47:44", line: "Gave Raja the first big break: the mic at Oz when he left for a casino gig", kind: "lifted" },
