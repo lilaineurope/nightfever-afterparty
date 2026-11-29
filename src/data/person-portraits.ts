@@ -821,6 +821,14 @@ import hughLauriePhoto from "@/assets/people/hugh-laurie-photo.webp";
 import hughLauriePolaroid from "@/assets/people/hugh-laurie-polaroid.webp";
 import chrisSteinPhoto from "@/assets/people/chris-stein-photo.webp";
 import chrisSteinPolaroid from "@/assets/people/chris-stein-polaroid.webp";
+import georgeHamiltonPhoto from "@/assets/people/george-hamilton-photo.webp";
+import georgeHamiltonPolaroid from "@/assets/people/george-hamilton-polaroid.webp";
+import cliffRavenPhoto from "@/assets/people/cliff-raven-photo.webp";
+import cliffRavenPolaroid from "@/assets/people/cliff-raven-polaroid.webp";
+import donaldSuggsPhoto from "@/assets/people/donald-suggs-photo.webp";
+import donaldSuggsPolaroid from "@/assets/people/donald-suggs-polaroid.webp";
+import colinKaepernickPhoto from "@/assets/people/colin-kaepernick-photo.webp";
+import colinKaepernickPolaroid from "@/assets/people/colin-kaepernick-polaroid.webp";
 import johnSexPhoto from "@/assets/people/john-sex-photo.webp";
 import johnSexPolaroid from "@/assets/people/john-sex-polaroid.webp";
 
@@ -1272,6 +1280,10 @@ export const PERSON_PORTRAITS: Record<string, PersonPortrait> = {
   "david-shore": { photo: davidShorePhoto, polaroid: davidShorePolaroid, focus: "30%", credit: "Portrait after a photo by Kristin Dos Santos, 2009 (CC BY-SA 2.0), in our photocopy style" },
   "hugh-laurie": { photo: hughLauriePhoto, polaroid: hughLauriePolaroid, focus: "30%", credit: "Portrait after a photo by Kristin Dos Santos, 2009 (CC BY-SA 2.0), in our photocopy style" },
   "chris-stein": { photo: chrisSteinPhoto, polaroid: chrisSteinPolaroid, focus: "30%", credit: "Portrait after a photo by Anna Hanks, 2014 (CC BY 2.0), in our photocopy style" },
+  "george-hamilton": { photo: georgeHamiltonPhoto, polaroid: georgeHamiltonPolaroid, focus: "30%", credit: "Illustration made with Gemini, not a photo" },
+  "cliff-raven": { photo: cliffRavenPhoto, polaroid: cliffRavenPolaroid, focus: "30%", credit: "Illustration made with Gemini, not a photo" },
+  "donald-suggs": { photo: donaldSuggsPhoto, polaroid: donaldSuggsPolaroid, focus: "30%", credit: "Illustration made with Gemini, not a photo" },
+  "colin-kaepernick": { photo: colinKaepernickPhoto, polaroid: colinKaepernickPolaroid, focus: "30%", credit: "Illustration made with Gemini, not a photo" },
   // John Sex (Lisa 29 Nov 2026, option C): Gemini refused his face twice, so a real free photo - his portrait on the AIDS
   // tribute screen at Madonna's Celebration Tour (Commons, MiguelAlanCS), black and white, no cut-out.
   "john-sex": { photo: johnSexPhoto, polaroid: johnSexPolaroid, focus: "72%", credit: "Photo by MiguelAlanCS, 2023 (CC BY-SA 4.0): John Sex on the AIDS tribute screen at Madonna's Celebration Tour, Barcelona" },
