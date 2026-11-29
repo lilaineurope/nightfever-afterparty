@@ -1274,5 +1274,5 @@ export const PERSON_PORTRAITS: Record<string, PersonPortrait> = {
   "chris-stein": { photo: chrisSteinPhoto, polaroid: chrisSteinPolaroid, focus: "30%", credit: "Portrait after a photo by Anna Hanks, 2014 (CC BY 2.0), in our photocopy style" },
   // John Sex (Lisa 29 Nov 2026, option C): Gemini refused his face twice, so a real free photo - his portrait on the AIDS
   // tribute screen at Madonna's Celebration Tour (Commons, MiguelAlanCS), black and white, no cut-out.
-  "john-sex": { photo: johnSexPhoto, polaroid: johnSexPolaroid, focus: "50%", credit: "Photo by MiguelAlanCS, 2023 (CC BY-SA 4.0): John Sex on the AIDS tribute screen at Madonna's Celebration Tour, Barcelona" },
+  "john-sex": { photo: johnSexPhoto, polaroid: johnSexPolaroid, focus: "72%", credit: "Photo by MiguelAlanCS, 2023 (CC BY-SA 4.0): John Sex on the AIDS tribute screen at Madonna's Celebration Tour, Barcelona" },
 };

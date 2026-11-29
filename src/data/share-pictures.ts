@@ -426,6 +426,7 @@ export const SHARE_PICTURES: ReadonlySet<string> = new Set([
   "jody-morlock",
   "john-f-kennedy-jr",
   "john-galliano",
+  "john-sex",
   "john-taylor",
   "john-waters",
   "jon-bon-jovi",
