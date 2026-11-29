@@ -10,6 +10,8 @@ import { getTimelinePage } from "@/lib/timeline-page.functions";
 import { LinkDataProvider } from "@/lib/link-index";
 import { EntityText } from "../components/entity-text";
 import { SiteFooter } from "@/components/site-footer";
+import { AfterpartyPicker } from "@/components/afterparty-picker";
+import { episodeById, episodeIdOf, episodePath, episodes, stageName } from "@/data/episodes";
 import { RemoteEntityBox } from "@/components/remote-entity-box";
 import { plainClick } from "@/components/moments-box";
 import skyline from "@/assets/timeline-skyline.webp";
@@ -23,8 +25,18 @@ const spanWord = (firstYear: number) => {
   return WORDS[tens] ?? "Sixty";
 };
 
+const EPISODE_IDS = new Set(episodes.map((e) => e.id));
+// A guest's own episode, for the moments they are tagged in (their milestones and the curated scene moments).
+const guestEpisode = (slug: string): string | undefined => {
+  const g = guestBySlug[slug];
+  return g ? episodeIdOf(g.episode) : undefined;
+};
+
 export const Route = createFileRoute("/timeline")({
   staticData: { sitemap: true },
+  // `?ep=<id>` shows one AFTERPARTY's moments (Lisa, 29 Nov 2026: the polaroid AFTERPARTY picker "on timeline as well").
+  validateSearch: (s: Record<string, unknown>): { ep?: string } =>
+    typeof s["ep"] === "string" && EPISODE_IDS.has(s["ep"]) ? { ep: s["ep"] } : {},
   // The moments and their chips come from the server (src/lib/timeline-page.server.ts, page weight 28 Nov 2026).
   loader: () => getTimelinePage(),
   component: TimelinePage,
@@ -33,9 +45,20 @@ export const Route = createFileRoute("/timeline")({
 
 function TimelinePage() {
   const { events: sorted, figures, people, links } = Route.useLoaderData();
-  const sceneEvents = sorted;
   const hasCard = useMemo(() => new Set(people), [people]);
   const [decade, setDecade] = useState<string>("all");
+  const ep = Route.useSearch().ep ?? null;
+  const navigate = Route.useNavigate();
+  const pickEpisode = (id: string) =>
+    void navigate({ search: id ? { ep: id } : {}, replace: true, resetScroll: false });
+  // One AFTERPARTY: the moments from its episode list, plus the guest's own milestones and the scene moments they are in.
+  const inEp = useMemo(
+    () =>
+      ep
+        ? sorted.filter((e) => e.source?.episodeId === ep || e.people.some((p) => guestEpisode(p) === ep))
+        : sorted,
+    [sorted, ep],
+  );
   // Year chips elsewhere (episode pages) link to /timeline#ev-<event id>: show every decade, jump there, mark it (Lisa, 23 Oct 2026)
   const [target, setTarget] = useState<string | null>(null);
   // Tap a name chip and its moments open in a box right under the chips, like the Library covers (Lisa, 29 Oct 2026);
@@ -55,8 +78,8 @@ function TimelinePage() {
   }, []);
 
   const shown = useMemo(
-    () => (decade === "all" ? sorted : sorted.filter((e) => e.decade === decade)),
-    [sorted, decade],
+    () => (decade === "all" ? inEp : inEp.filter((e) => e.decade === decade)),
+    [inEp, decade],
   );
 
   return (
@@ -93,10 +116,23 @@ function TimelinePage() {
                   : "border-border bg-secondary text-secondary-foreground hover:border-gold/50"
               }`}
             >
-              {d === "all" ? (<>Everything<span className="ml-1.5 text-pink">{sceneEvents.length}</span></>) : <Decades text={d} />}
+              {d === "all" ? (<>Everything<span className="ml-1.5 text-pink">{inEp.length}</span></>) : <Decades text={d} />}
             </button>
           ))}
         </div>
+        <div className="mx-auto mt-3 flex max-w-4xl flex-wrap items-center justify-center gap-2">
+          <span className="text-xs font-semibold uppercase tracking-[0.2em] text-[#111]">AFTERPARTY</span>
+          <AfterpartyPicker value={ep} onPick={pickEpisode} label="Pick an AFTERPARTY" clearLabel="Everyone" />
+        </div>
+        {ep && (
+          <p className="mx-auto mt-4 max-w-3xl text-center text-sm text-muted-foreground">
+            {inEp.length} {inEp.length === 1 ? "moment" : "moments"} from{" "}
+            <Link to={episodePath(ep as never)} className="font-semibold text-[#111] no-underline hover:text-pink">
+              {stageName(episodeById(ep).guest)}&rsquo;s AFTERPARTY
+            </Link>
+            .
+          </p>
+        )}
       </section>
 
       <section className="px-6 py-14">
