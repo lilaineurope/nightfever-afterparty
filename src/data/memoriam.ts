@@ -2126,6 +2126,8 @@ export const MEMORIAM: Record<string, Memoriam> = {
     said: [
       { episode: "s03e06", who: "James St. James", time: "00:18:33", quote: "When I think about Art, I remember very much the invitation for that. One of those all-time amazing photos: Julian Schnabel, Robert Mapplethorpe, Andy Warhol, David Hockney, Greer Lankton, Keith Haring. You had everybody in the art scene in one photo." },
     ],
+    // Search pages, 30 Nov 2026: Greer had no Connections box - the people James names with her in the Area invitation photo.
+    also: { heading: "In the Area invitation photo", names: ["Eric Goode", "Andy Warhol", "Robert Mapplethorpe", "David Hockney", "Julian Schnabel", "Keith Haring"] },
     wikidata: "https://www.wikidata.org/wiki/Q5605139",
   },
   "hector-xtravaganza": {
@@ -2260,6 +2262,10 @@ export const MEMORIAM: Record<string, Memoriam> = {
     ],
     liftedUp: [],
     rooms: ["Halston", "Midnight Cowboy"],
+    // On film (search pages, 30 Nov 2026): from the S1E3 AFTERPARTY playlist; embeddable, checked 30 Nov 2026.
+    videos: [
+      { id: "kmGV46lErmo", title: "Pat Ast serenading Andy Warhol at Halston's atelier (1972)" },
+    ],
     said: [
       { episode: "s01e03", who: "James St. James", time: "00:43:17", quote: "John Waters, David Hockney, Pat Ast, Mary McFadden, Tama Janowitz, who said, come over some night and I'll cook beef for you." },
     ],
