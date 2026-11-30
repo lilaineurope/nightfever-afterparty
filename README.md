@@ -11,3 +11,9 @@ Drop-in replacements for the site, same paths and sizes as on main:
 Built with scripts/person-portraits/polaroid.py (same labels, line and mentions as before); Gloria cut out with rembg u2net_human_seg
 (cleaner edge than isnet). Shoulder rule: both reach the picture edges (zoom 1.12 Byrne, 1.0 Gloria).
 People/ = the Mac People folder copies; md5.txt covers every file.
+
+## Added: Jeremy Scott neck fix (Lisa: "jeremy neck looks weird")
+- src/assets/people/jeremy-scott-photo.webp + jeremy-scott-polaroid.webp
+  The old Gemini illustration had a long, thin neck in a deep V of the hood. Gemini (chat 800b47aa8b76215a) redrew the same
+  portrait with a natural neck and wider framing; cut out with u2net_human_seg, zoom 1.22, both shoulders reach the edges.
+  Credit unchanged: Illustration made with Gemini, not a photo.
