@@ -853,6 +853,36 @@ import erikEstradaPhoto from "@/assets/people/erik-estrada-photo.webp";
 import erikEstradaPolaroid from "@/assets/people/erik-estrada-polaroid.webp";
 import frankSinatraPhoto from "@/assets/people/frank-sinatra-photo.webp";
 import frankSinatraPolaroid from "@/assets/people/frank-sinatra-polaroid.webp";
+import helenKellerPhoto from "@/assets/people/helen-keller-photo.webp";
+import helenKellerPolaroid from "@/assets/people/helen-keller-polaroid.webp";
+import goreVidalPhoto from "@/assets/people/gore-vidal-photo.webp";
+import goreVidalPolaroid from "@/assets/people/gore-vidal-polaroid.webp";
+import johnCameronMitchellPhoto from "@/assets/people/john-cameron-mitchell-photo.webp";
+import johnCameronMitchellPolaroid from "@/assets/people/john-cameron-mitchell-polaroid.webp";
+import jamesRussoPhoto from "@/assets/people/james-russo-photo.webp";
+import jamesRussoPolaroid from "@/assets/people/james-russo-polaroid.webp";
+import jackHansonPhoto from "@/assets/people/jack-hanson-photo.webp";
+import jackHansonPolaroid from "@/assets/people/jack-hanson-polaroid.webp";
+import jamesGagerPhoto from "@/assets/people/james-gager-photo.webp";
+import jamesGagerPolaroid from "@/assets/people/james-gager-polaroid.webp";
+import jeffreyJahPhoto from "@/assets/people/jeffrey-jah-photo.webp";
+import jeffreyJahPolaroid from "@/assets/people/jeffrey-jah-polaroid.webp";
+import jamesBrownPhoto from "@/assets/people/james-brown-photo.webp";
+import jamesBrownPolaroid from "@/assets/people/james-brown-polaroid.webp";
+import ikeTurnerPhoto from "@/assets/people/ike-turner-photo.webp";
+import ikeTurnerPolaroid from "@/assets/people/ike-turner-polaroid.webp";
+import imanPhoto from "@/assets/people/iman-photo.webp";
+import imanPolaroid from "@/assets/people/iman-polaroid.webp";
+import joanJettPhoto from "@/assets/people/joan-jett-photo.webp";
+import joanJettPolaroid from "@/assets/people/joan-jett-polaroid.webp";
+import giseleBundchenPhoto from "@/assets/people/gisele-bu-ndchen-photo.webp";
+import giseleBundchenPolaroid from "@/assets/people/gisele-bu-ndchen-polaroid.webp";
+import jodieFosterPhoto from "@/assets/people/jodie-foster-photo.webp";
+import jodieFosterPolaroid from "@/assets/people/jodie-foster-polaroid.webp";
+import gwenStefaniPhoto from "@/assets/people/gwen-stefani-photo.webp";
+import gwenStefaniPolaroid from "@/assets/people/gwen-stefani-polaroid.webp";
+import johnTravoltaPhoto from "@/assets/people/john-travolta-photo.webp";
+import johnTravoltaPolaroid from "@/assets/people/john-travolta-polaroid.webp";
 import johnSexPhoto from "@/assets/people/john-sex-photo.webp";
 import johnSexPolaroid from "@/assets/people/john-sex-polaroid.webp";
 
@@ -1320,6 +1350,21 @@ export const PERSON_PORTRAITS: Record<string, PersonPortrait> = {
   "elizabeth-swados": { photo: elizabethSwadosPhoto, polaroid: elizabethSwadosPolaroid, focus: "30%", credit: "Portrait after a photo by Bernard Gotfryd (public domain), in our photocopy style" },
   "erik-estrada": { photo: erikEstradaPhoto, polaroid: erikEstradaPolaroid, focus: "30%", credit: "Portrait after a photo by John Manard, 2026 (CC BY-SA 4.0), in our photocopy style" },
   "frank-sinatra": { photo: frankSinatraPhoto, polaroid: frankSinatraPolaroid, focus: "30%", credit: "Portrait after a 1957 Capitol Records studio portrait (public domain), in our photocopy style" },
+  "helen-keller": { photo: helenKellerPhoto, polaroid: helenKellerPolaroid, focus: "30%", credit: "Illustration made with Gemini, not a photo" },
+  "gore-vidal": { photo: goreVidalPhoto, polaroid: goreVidalPolaroid, focus: "30%", credit: "Illustration made with Gemini, not a photo" },
+  "john-cameron-mitchell": { photo: johnCameronMitchellPhoto, polaroid: johnCameronMitchellPolaroid, focus: "30%", credit: "Illustration made with Gemini, not a photo" },
+  "james-russo": { photo: jamesRussoPhoto, polaroid: jamesRussoPolaroid, focus: "30%", credit: "Illustration made with Gemini, not a photo" },
+  "jack-hanson": { photo: jackHansonPhoto, polaroid: jackHansonPolaroid, focus: "30%", credit: "Illustration made with Gemini, not a photo" },
+  "james-gager": { photo: jamesGagerPhoto, polaroid: jamesGagerPolaroid, focus: "30%", credit: "Illustration made with Gemini, not a photo" },
+  "jeffrey-jah": { photo: jeffreyJahPhoto, polaroid: jeffreyJahPolaroid, focus: "30%", credit: "Illustration made with Gemini, not a photo" },
+  "james-brown": { photo: jamesBrownPhoto, polaroid: jamesBrownPolaroid, focus: "30%", credit: "Portrait after a photo by John Mathew Smith & celebrity-photos.com, 1996 (CC BY-SA 2.0), in our photocopy style" },
+  "ike-turner": { photo: ikeTurnerPhoto, polaroid: ikeTurnerPolaroid, focus: "30%", credit: "Portrait after a photo by Rob Mieremet, 1971 (CC0), in our photocopy style" },
+  "iman": { photo: imanPhoto, polaroid: imanPolaroid, focus: "30%", credit: "Portrait after a photo by Kingkongphoto & celebrity-photos.com, 1996 (CC BY-SA 2.0), in our photocopy style" },
+  "joan-jett": { photo: joanJettPhoto, polaroid: joanJettPolaroid, focus: "30%", credit: "Portrait after a photo by Toglenn, 2013 (CC BY-SA 3.0), in our photocopy style" },
+  "gisele-bu-ndchen": { photo: giseleBundchenPhoto, polaroid: giseleBundchenPolaroid, focus: "30%", credit: "Portrait after a photo by Tiago Chediak, 2006 (CC BY 2.0), in our photocopy style" },
+  "jodie-foster": { photo: jodieFosterPhoto, polaroid: jodieFosterPolaroid, focus: "30%", credit: "Portrait after a photo by Bryan Berlin, 2026 (CC BY-SA 4.0), in our photocopy style" },
+  "gwen-stefani": { photo: gwenStefaniPhoto, polaroid: gwenStefaniPolaroid, focus: "30%", credit: "Portrait after a photo by Pete Souza, 2016 (public domain), in our photocopy style" },
+  "john-travolta": { photo: johnTravoltaPhoto, polaroid: johnTravoltaPolaroid, focus: "30%", credit: "Portrait after a photo by Ron Raffety, 2024 (CC BY-SA 2.0), in our photocopy style" },
   // John Sex (Lisa 29 Nov 2026, option C): Gemini refused his face twice, so a real free photo - his portrait on the AIDS
   // tribute screen at Madonna's Celebration Tour (Commons, MiguelAlanCS), black and white, no cut-out.
   "john-sex": { photo: johnSexPhoto, polaroid: johnSexPolaroid, focus: "72%", credit: "Photo by MiguelAlanCS, 2023 (CC BY-SA 4.0): John Sex on the AIDS tribute screen at Madonna's Celebration Tour, Barcelona" },
