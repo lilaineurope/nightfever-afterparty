@@ -1,0 +1,10 @@
+1e511113b7019a538059c17b2bbe13bb People/Gloria Gaynor/00 Gloria Gaynor polaroid.jpg
+ae1212f65679fb929421dc6fc65234a8 People/Gloria Gaynor/03 Gloria Gaynor source - Commons Gloria Gaynor (15387585969) (CC BY 2.0, Thomas Rodenbücher).jpg
+f9e559714c9ddddf93e833a383b02291 People/Gloria Gaynor/01 Gloria Gaynor polaroid photo (for the site).jpg
+f0957c2d2f30c0fe14124bd3dd42da53 People/David Byrne/00 David Byrne polaroid.jpg
+dfbf61552863a760d3e196abd1df7aa9 People/David Byrne/01 David Byrne polaroid photo (for the site).jpg
+a57298a8dffe1818253320290ba8297f People/David Byrne/03 David Byrne source - Commons David Byrne San Diego, full frame (CC BY 2.0, Raph_PH).jpg
+38b701a8f5566146df2a28bcc932fa04 src/assets/people/david-byrne-polaroid.webp
+c766bed7fd54bbc790ca7b81f6dd4b1e src/assets/people/david-byrne-photo.webp
+3e07b0eb1d727f395895cab3bc62d1dd src/assets/people/gloria-gaynor-photo.webp
+ca066c87831d4196b38dfbed0a24a65c src/assets/people/gloria-gaynor-polaroid.webp
