@@ -166,6 +166,30 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
     jukebox: "s05e07b",
     venueLibrary: false,
   },
+  // Top Google search pages 1 Dec 2026 (first click from Google, 23-29 Nov). Facts: S06E07 (Sally Randall) and S04E07
+  // (James to Trey Speegle); no film of the show found online, so the page plays the S06E07 Jukebox. Max two quotes per guest.
+  "club-crowd-on-the-oprah-winfrey-show": {
+    first: "the club crowd on Oprah",
+    story:
+      "Elizabeth Saltzman flew James St. James, Michael Musto and friends to Chicago for it. With them were Sally Randall, Anita Sarko and Benjamin Liu. Oprah, just back from filming The Color Purple, signed autographs in the commercial breaks and paid them no attention. When someone in the audience asked what they did all day, Elizabeth said she woke up around noon and read her press clippings to see where she had been the night before, and the audience booed. The show ended up on The Worst of Oprah, which Sally is proud of, and James wrote his first column about it.",
+    timeline: [
+      ["1985", "Oprah Winfrey finishes filming The Color Purple; her Chicago show AM Chicago becomes The Oprah Winfrey Show"],
+      ["The taping", "Elizabeth Saltzman takes James, Sally, Michael Musto, Anita Sarko and Benjamin Liu to Chicago"],
+      ["On air", "\"What do you do during the day?\" Elizabeth's answer about her press clippings gets the audience booing"],
+      ["After", "James writes a sample column about the trip, his first"],
+      ["Later", "The show turns up on The Worst of Oprah"],
+    ],
+    liftedUp: [],
+    rooms: ["The Oprah Winfrey Show"],
+    said: [
+      { episode: "s04e07", who: "James St. James", time: "00:53:56", context: "James to Trey Speegle, on the Downtown press of the 80s", quote: "I did Oprah with Sally Randall and Michael Musto and Anita and Elizabeth Saltzman. And one of the audience members asked, what do you do during the day? And Elizabeth Saltzman said, well, I wake up around noon and then look at my press clippings to see where I was last night. And that is sort of what it was at the time." },
+      { episode: "s06e07", who: "Sally Randall", time: "00:21:38", context: "Sally on who got them to Chicago", quote: "Elizabeth Saltzman. Elizabeth Saltzman was the one who organized everything." },
+      { episode: "s06e07", who: "Sally Randall", time: "00:21:57", context: "Sally on how it went", quote: "I do know that the show ended up on The Worst of Oprah. I was very proud of that." },
+      { episode: "s06e07", who: "James St. James", time: "00:24:24", context: "James remembers Oprah in the breaks", quote: "Oprah had just come back after filming The Color Purple. During the commercials, she was signing her autograph in the books. She wouldn't pay any attention to us." },
+    ],
+    also: { heading: "On the show", names: ["Elizabeth Saltzman", "James St. James", "Sally Randall", "Michael Musto", "Anita Sarko", "Benjamin Liu", "Oprah Winfrey"] },
+    jukebox: "s06e07",
+  },
   // Facts: Museum at FIT, Fashion Underground (Balade de l'Amour at the Folies Bergère; RuPaul MC, Boy George sang, Mugler, Gaultier,
   // Alaïa; Jonathan Newhouse's catalogue), AP caption (19 Oct 1992), A Shaded View on Fashion (for AIDES), Susanne in S02E03.
   "balade-de-l-amour": {
