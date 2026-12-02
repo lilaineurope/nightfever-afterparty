@@ -899,6 +899,10 @@ import richardMovePhoto from "@/assets/people/richard-move-photo.webp";
 import richardMovePolaroid from "@/assets/people/richard-move-polaroid.webp";
 import michelleSaundersPhoto from "@/assets/people/michelle-saunders-photo.webp";
 import michelleSaundersPolaroid from "@/assets/people/michelle-saunders-polaroid.webp";
+import ravenPhoto from "@/assets/people/raven-photo.webp";
+import ravenPolaroid from "@/assets/people/raven-polaroid.webp";
+import nicoleKidmanPhoto from "@/assets/people/nicole-kidman-photo.webp";
+import nicoleKidmanPolaroid from "@/assets/people/nicole-kidman-polaroid.webp";
 import julianSchnabelPhoto from "@/assets/people/julian-schnabel-photo.webp";
 import julianSchnabelPolaroid from "@/assets/people/julian-schnabel-polaroid.webp";
 import kristiYamaguchiPhoto from "@/assets/people/kristi-yamaguchi-photo.webp";
@@ -1459,6 +1463,8 @@ export const PERSON_PORTRAITS: Record<string, PersonPortrait> = {
   "richard-butler": { photo: richardButlerPhoto, polaroid: richardButlerPolaroid, focus: "30%", credit: "Illustration made with Gemini, not a photo" },
   "richard-move": { photo: richardMovePhoto, polaroid: richardMovePolaroid, focus: "30%", credit: "Illustration made with Gemini, not a photo" },
   "michelle-saunders": { photo: michelleSaundersPhoto, polaroid: michelleSaundersPolaroid, focus: "30%", credit: "Illustration made with Gemini, not a photo" },
+  "raven": { photo: ravenPhoto, polaroid: ravenPolaroid, focus: "30%", credit: "Illustration made with Gemini, not a photo" },
+  "nicole-kidman": { photo: nicoleKidmanPhoto, polaroid: nicoleKidmanPolaroid, focus: "30%", credit: "Illustration made with Gemini, not a photo" },
   "julian-schnabel": { photo: julianSchnabelPhoto, polaroid: julianSchnabelPolaroid, focus: "30%", credit: "Illustration made with Gemini, not a photo" },
   "kristi-yamaguchi": { photo: kristiYamaguchiPhoto, polaroid: kristiYamaguchiPolaroid, focus: "30%", credit: "Illustration made with Gemini, not a photo" },
   "lydia-lunch": { photo: lydiaLunchPhoto, polaroid: lydiaLunchPolaroid, focus: "30%", credit: "Illustration made with Gemini, not a photo" },
