@@ -19,6 +19,8 @@ export type StoryNote = { when: string; what: string; source: string; episode?: 
 export type ItemStory = {
   /** One or two sentences: what it is. */
   intro: string;
+  /** The search description's line when the row note says too little (search pages, 2 Dec 2026); keep it under ~75 characters. */
+  search?: string;
   /** The film itself on YouTube, played from its chapters (loaded only when a chapter is pressed). */
   film?: { id: string; title: string; channel: string; note?: string };
   facts: StoryFact[];
@@ -230,6 +232,7 @@ const HAND: Record<string, ItemStory> = {
     sources: ["Gallery 98's copy of DETAILS, October 1988", "S06E03 AFTERPARTY references", "Our Library publications"],
   },
   "the-death-of-downtown": {
+    search: "Musto's 1987 Village Voice cover story on the scene after Warhol died.",
     intro:
       "Michael Musto's cover story in the Village Voice, written after Andy Warhol died in February 1987: with the scene's centrepiece gone, the clubs and the excitement were dying.",
     reviews: [],
