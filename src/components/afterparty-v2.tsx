@@ -324,31 +324,13 @@ function Who({
       {(quotes.length > 0 || v.hostQuotes.length > 0) && (
         <section className="ap2-sec">
           <H>What the Night Fever guests say about {F}</H>
-          {v.quotesTogether ? (
-            <div className="ap2-gqs ap2-even">
-              {[...quotes, ...v.hostQuotes].map((q, i) => (
-                <QuoteCard key={i} q={q} ep={v.id} />
-              ))}
-            </div>
-          ) : (
-            quotes.length > 0 && (
-              <div className="ap2-gqs">
-                {quotes.map((q, i) => (
-                  <QuoteCard key={i} q={q} ep={v.id} />
-                ))}
-              </div>
-            )
-          )}
-          {!v.quotesTogether && v.hostQuotes.length > 0 && (
-            <>
-              <p className="ap2-sub">And the hosts, in {F}'s episode</p>
-              <div className="ap2-gqs">
-                {v.hostQuotes.map((q, i) => (
-                  <QuoteCard key={i} q={q} ep={v.id} />
-                ))}
-              </div>
-            </>
-          )}
+          {/* Baseline (Lisa 2 Dec): one stack of quote boxes, guests first then the hosts (HOST tag),
+              in tight columns with no gaps. */}
+          <div className="ap2-gqs">
+            {[...quotes, ...v.hostQuotes].map((q, i) => (
+              <QuoteCard key={i} q={q} ep={v.id} />
+            ))}
+          </div>
           {v.dropRows.length > 0 && <DropRows v={v} />}
         </section>
       )}

@@ -474,7 +474,6 @@ export async function afterpartyV2(id: string): Promise<Ap2View | null> {
     colours,
     guestQuotes,
     hostQuotes,
-    quotesTogether: !!content.quotesTogether,
     dropRows,
     andNames: [],
     story: content.story,

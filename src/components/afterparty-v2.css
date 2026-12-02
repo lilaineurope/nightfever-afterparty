@@ -336,13 +336,12 @@ button.ap2-t:hover {
 }
 
 .ap2-gqs {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 16px;
-  align-items: start;
+  columns: 3;
+  column-gap: 16px;
 }
-.ap2-gqs.ap2-even {
-  align-items: stretch;
+.ap2-gqs > .ap2-gq {
+  break-inside: avoid;
+  margin-bottom: 16px;
 }
 .ap2-gq {
   background: #fff;
@@ -1099,7 +1098,7 @@ button.ap2-t:hover {
     columns: 1;
   }
   .ap2-gqs {
-    grid-template-columns: 1fr;
+    columns: 1;
   }
   .ap2-gang {
     grid-template-columns: repeat(3, 1fr);

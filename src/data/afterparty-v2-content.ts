@@ -40,8 +40,6 @@ export type Ap2Content = {
   clubLines?: Record<string, string>;
   /** Guest-only: this many club tickets (default 6); the clubs left over are listed by name under the tickets. */
   clubsShown?: number;
-  /** Guest-only: guest and host quotes in ONE even grid (same height per row), hosts marked by their HOST tag. */
-  quotesTogether?: boolean;
   /** Works to show although no guest has dropped them yet / works to leave out of the stamps. */
   work?: string[];
   workOut?: string[];
@@ -903,7 +901,6 @@ export const AP2_CONTENT: Record<string, Ap2Content> = {
     ],
     quoteOn: "on the past and the present",
     wear: ["T-shirt black", "glasses black"],
-    quotesTogether: true,
     guestQuotes: [
       {
         who: "Lincoln Palsgrove IV",
