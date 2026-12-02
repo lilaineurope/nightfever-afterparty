@@ -245,7 +245,7 @@ export function AfterpartyV2Page({ v }: { v: Ap2View }) {
               <div className="ap2-q">
                 <p className="ap2-hw ap2-hq">“{v.quote.quote}”</p>
                 <p className="ap2-meta">
-                  - {v.name} <T ep={v.id} t={v.quote.time} /> · {v.quote.on}
+                  - {v.quote.who ?? v.name} <T ep={v.id} t={v.quote.time} /> · {v.quote.on}
                 </p>
               </div>
             )}

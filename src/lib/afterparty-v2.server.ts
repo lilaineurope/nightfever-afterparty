@@ -15,6 +15,7 @@ import { COME_BACK } from "@/data/interview-next";
 import { SPOTIFY_SONGS, YOUTUBE_VIDEOS, episodeSpotifyUrl } from "@/data/episode-spotify";
 import { AP2_CONTENT, type Ap2TimeIn } from "@/data/afterparty-v2-content";
 import TIMELINE_DRAFT from "@/data/afterparty-v2-timeline.json";
+import TIMELINE_DRAFT_S6 from "@/data/afterparty-v2-timeline-s6.json";
 import { episodeView } from "@/lib/episode-view.server";
 import { guestLibraryData } from "@/lib/guest-library.server";
 import { episodeMapOf } from "@/lib/map-view.server";
@@ -399,7 +400,10 @@ export async function afterpartyV2(id: string): Promise<Ap2View | null> {
   const faceForEp = (e: string) => polaroidThumb(e, 240);
   // Drafted rows (reference lines with a year, who says it from the transcript speaker; other guests' dated moments),
   // the rows written by hand, and the short story's dated moments.
-  const drafted = (TIMELINE_DRAFT as Record<string, Ap2TimeIn[]>)[id] ?? [];
+  const drafted =
+    (TIMELINE_DRAFT as Record<string, Ap2TimeIn[]>)[id] ??
+    (TIMELINE_DRAFT_S6 as Record<string, Ap2TimeIn[]>)[id] ??
+    [];
   const fromStory: Ap2TimeIn[] = content.story
     .filter((m) => yearOf(m.when))
     .map((m) => ({ when: m.when, who: "g", time: m.time, text: m.text }));
@@ -470,7 +474,7 @@ export async function afterpartyV2(id: string): Promise<Ap2View | null> {
     since: formatDate(ep.afterpartyLive),
     drop,
     intro: content.intro,
-    quote: q ? { quote: q.quote, time: q.time, on: content.quoteOn } : undefined,
+    quote: q ? { quote: q.quote, time: q.time, on: content.quoteOn, who: q.who } : undefined,
     colours,
     guestQuotes,
     hostQuotes,
