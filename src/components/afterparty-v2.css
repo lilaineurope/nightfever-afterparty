@@ -67,10 +67,6 @@ html[data-ap2] nav[aria-label="Breadcrumb"] {
   font-weight: 600;
 }
 
-.ap2-band {
-  height: 230px;
-  border-bottom: 2px solid var(--ap2-ink);
-}
 .ap2-wrap {
   max-width: 1000px;
   margin: 0 auto;
@@ -78,7 +74,7 @@ html[data-ap2] nav[aria-label="Breadcrumb"] {
 }
 .ap2-card {
   position: relative;
-  margin-top: -150px;
+  margin-top: 28px;
   display: grid;
   grid-template-columns: 330px 1fr;
   background: var(--ap2-card);
@@ -1079,12 +1075,9 @@ button.ap2-t:hover {
   }
 }
 @media (max-width: 700px) {
-  .ap2-band {
-    height: 150px;
-  }
   .ap2-card {
     grid-template-columns: 1fr;
-    margin-top: -110px;
+    margin-top: 16px;
   }
   .ap2-left {
     border-right: 0;
@@ -1137,4 +1130,16 @@ button.ap2-t:hover {
 }
 .ap2-gang + .ap2-top {
   margin-top: 22px;
+}
+.ap2-map .rooms-more {
+  margin-top: 10px;
+  font-family: var(--font-mono-body);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ap2-pink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.ap2-map .rooms-more:hover {
+  color: var(--ap2-ink);
 }

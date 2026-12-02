@@ -1,3 +1,4 @@
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { Timestamp } from "@/components/episode-player";
 import { PlaceMapDrawing } from "@/components/place-page";
@@ -151,6 +152,8 @@ export function BringUsHome({ m }: { m: MapHome }) {
  *  about each place stays in the episode's reference list and the place's own page, not in the map box. On an AFTERPARTY
  *  page each name keeps its yellow ▶ time code. Every page with a map uses this component or AroundTheBlock, never a
  *  map box of its own. */
+const useFitIso = typeof window === "undefined" ? useEffect : useLayoutEffect;
+
 export function RoomsMapSection({
   r,
   first,
@@ -159,6 +162,7 @@ export function RoomsMapSection({
   id = "their-new-york",
   episode,
   noMap = false,
+  fit = false,
 }: {
   r: RoomsMap;
   first: string;
@@ -169,9 +173,64 @@ export function RoomsMapSection({
   episode?: string | undefined;
   /** On /map itself: only the list, the live map shows the stops. */
   noMap?: boolean;
+  /** AFTERPARTY redesign (Lisa 2 Dec 2026, baseline): the list stops level with the bottom of the map picture,
+   *  then "more" opens the whole list. */
+  fit?: boolean;
 }) {
   const links = useLinks();
   const m = noMap ? null : r.map;
+  const mapRef = useRef<HTMLDivElement>(null);
+  const listRef = useRef<HTMLDivElement>(null);
+  const [open, setOpen] = useState(false);
+  const fitOn = fit && !!m;
+  useFitIso(() => {
+    if (!fitOn) return;
+    const list = listRef.current;
+    const map = mapRef.current;
+    if (!list || !map) return;
+    const lis = [...list.querySelectorAll<HTMLElement>(".rooms-list > li")];
+    const extra = [...list.querySelectorAll<HTMLElement>("[data-fit-extra]")];
+    const btn = list.querySelector<HTMLElement>(".rooms-more");
+    const showAll = () => {
+      lis.forEach((l) => (l.style.display = ""));
+      extra.forEach((e) => (e.style.display = ""));
+    };
+    if (open) {
+      // Click-and-expand: grow from the cut height to the whole list.
+      const from = list.getBoundingClientRect().height;
+      showAll();
+      const to = list.scrollHeight;
+      list.style.overflow = "hidden";
+      list.style.maxHeight = `${from}px`;
+      void list.offsetHeight;
+      list.style.transition = "max-height 0.45s ease";
+      list.style.maxHeight = `${to}px`;
+      const done = () => {
+        list.style.maxHeight = "";
+        list.style.overflow = "";
+        list.style.transition = "";
+      };
+      const t = window.setTimeout(done, 500);
+      return () => window.clearTimeout(t);
+    }
+    const run = () => {
+      showAll();
+      if (btn) btn.style.display = "none";
+      const lim = map.getBoundingClientRect().height;
+      if (list.getBoundingClientRect().height <= lim + 0.5) return;
+      extra.forEach((e) => (e.style.display = "none"));
+      if (btn) btn.style.display = "";
+      let n = lis.length;
+      while (n > 1 && list.getBoundingClientRect().height > lim + 0.5) {
+        n--;
+        lis[n]!.style.display = "none";
+      }
+    };
+    run();
+    window.addEventListener("resize", run);
+    document.fonts?.ready.then(run);
+    return () => window.removeEventListener("resize", run);
+  }, [fitOn, open]);
   return (
     <section aria-labelledby={id}>
       <h2 id={id} className={`${h} text-center`}>
@@ -182,7 +241,7 @@ export function RoomsMapSection({
       )}
       <div className={m ? "rooms-grid rooms-short mt-6" : "rooms-short mx-auto mt-6 max-w-3xl"}>
         {m && (
-          <div className="rooms-map">
+          <div className="rooms-map" ref={mapRef}>
             <svg
               viewBox={`0 0 ${m.w} ${m.h}`}
               role="img"
@@ -259,7 +318,7 @@ export function RoomsMapSection({
             )}
           </div>
         )}
-        <div className="rooms-short-list">
+        <div className="rooms-short-list" ref={listRef}>
           <ol className="rooms-list">
             {r.stops.map((s) => (
               <li key={s.slug} id={`stop-${s.n}`}>
@@ -316,7 +375,7 @@ export function RoomsMapSection({
             ))}
           </ol>
           {r.away.length > 0 && (
-            <p className="mt-4 text-sm">
+            <p className="mt-4 text-sm" data-fit-extra>
               <span className="font-semibold">Further away:</span>{" "}
               {r.away.map((x, i) => (
                 <span key={x.slug}>
@@ -333,17 +392,22 @@ export function RoomsMapSection({
             </p>
           )}
           {(r.stops.length > 0 || r.home.length > 0) && (
-          <p className="mt-4 text-xs text-muted-foreground">
-            <span aria-hidden="true" className="place-key place-key-club" /> club &nbsp;
-            <span aria-hidden="true" className="place-key" /> place
-            {r.home.length > 0 && (
-              <>
-                {" "}
-                &nbsp;<span className="home-tag">{BRING_HOME}</span> no pin yet
-              </>
-            )}{" "}
-            · Pins are approximate, from the public address.
-          </p>
+            <p className="mt-4 text-xs text-muted-foreground" data-fit-extra>
+              <span aria-hidden="true" className="place-key place-key-club" /> club &nbsp;
+              <span aria-hidden="true" className="place-key" /> place
+              {r.home.length > 0 && (
+                <>
+                  {" "}
+                  &nbsp;<span className="home-tag">{BRING_HOME}</span> no pin yet
+                </>
+              )}{" "}
+              · Pins are approximate, from the public address.
+            </p>
+          )}
+          {fitOn && (
+            <button type="button" className="rooms-more" onClick={() => setOpen(!open)}>
+              {open ? "less" : "more"}
+            </button>
           )}
         </div>
       </div>

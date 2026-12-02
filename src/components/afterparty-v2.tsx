@@ -91,23 +91,6 @@ function List({ items, max, more }: { items: Ap2Name[]; max?: number; more?: num
   );
 }
 
-/** The stripes band behind the header: the guest's colour style, mixed widths (Lisa 1 Dec 00:58, option D). */
-function stripes(colours: { hex: string }[]): CSSProperties {
-  if (!colours.length) return { background: "var(--ap2-paper)" };
-  const widths = [34, 12, 22, 8, 28, 16, 10, 26, 14, 20];
-  const stops: string[] = [];
-  let x = 0;
-  let i = 0;
-  while (x < 1400) {
-    const c = colours[i % colours.length]!.hex;
-    const w = widths[i % widths.length]!;
-    stops.push(`${c} ${x}px ${x + w}px`);
-    x += w;
-    i++;
-  }
-  return { backgroundImage: `linear-gradient(90deg, ${stops.join(", ")})` };
-}
-
 function QuoteCard({ q, ep }: { q: Ap2Quote; ep: string }) {
   return (
     <figure className="ap2-gq">
@@ -214,7 +197,6 @@ export function AfterpartyV2Page({ v }: { v: Ap2View }) {
           <Link to="/guestbook">Guestbook</Link>
         </span>
       </nav>
-      <div className="ap2-band" style={stripes(v.colours)} aria-hidden="true" />
       <div className="ap2-wrap">
         <header className="ap2-card">
           <div className="ap2-left">
@@ -312,6 +294,7 @@ export function AfterpartyV2Page({ v }: { v: Ap2View }) {
                 id="ap2-nights-out"
                 episode={v.id}
                 title={`Follow ${F}'s nights out`}
+                fit
               />
             </section>
           )}
