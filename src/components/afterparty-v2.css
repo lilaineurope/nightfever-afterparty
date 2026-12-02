@@ -341,6 +341,9 @@ button.ap2-t:hover {
   gap: 16px;
   align-items: start;
 }
+.ap2-gqs.ap2-even {
+  align-items: stretch;
+}
 .ap2-gq {
   background: #fff;
   border: 1px solid #cfc8b8;

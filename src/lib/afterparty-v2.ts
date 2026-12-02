@@ -151,6 +151,7 @@ export type Ap2View = {
   colours: { name: string; hex: string }[];
   guestQuotes: Ap2Quote[];
   hostQuotes: Ap2Quote[];
+  quotesTogether: boolean;
   dropRows: {
     episode: string;
     code: string;

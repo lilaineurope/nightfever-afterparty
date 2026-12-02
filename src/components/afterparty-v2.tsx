@@ -324,14 +324,22 @@ function Who({
       {(quotes.length > 0 || v.hostQuotes.length > 0) && (
         <section className="ap2-sec">
           <H>What the Night Fever guests say about {F}</H>
-          {quotes.length > 0 && (
-            <div className="ap2-gqs">
-              {quotes.map((q, i) => (
+          {v.quotesTogether ? (
+            <div className="ap2-gqs ap2-even">
+              {[...quotes, ...v.hostQuotes].map((q, i) => (
                 <QuoteCard key={i} q={q} ep={v.id} />
               ))}
             </div>
+          ) : (
+            quotes.length > 0 && (
+              <div className="ap2-gqs">
+                {quotes.map((q, i) => (
+                  <QuoteCard key={i} q={q} ep={v.id} />
+                ))}
+              </div>
+            )
           )}
-          {v.hostQuotes.length > 0 && (
+          {!v.quotesTogether && v.hostQuotes.length > 0 && (
             <>
               <p className="ap2-sub">And the hosts, in {F}'s episode</p>
               <div className="ap2-gqs">
