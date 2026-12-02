@@ -91,9 +91,9 @@ function List({ items, max, more }: { items: Ap2Name[]; max?: number; more?: num
   );
 }
 
-function QuoteCard({ q, ep }: { q: Ap2Quote; ep: string }) {
+function QuoteCard({ q, ep, i }: { q: Ap2Quote; ep: string; i?: number }) {
   return (
-    <figure className="ap2-gq">
+    <figure className="ap2-gq" data-i={i}>
       <Face src={q.face} label={q.who} />
       <div>
         <blockquote className="ap2-hw">“{q.quote}”</blockquote>
@@ -307,6 +307,80 @@ export function AfterpartyV2Page({ v }: { v: Ap2View }) {
   );
 }
 
+// Baseline (Lisa 2 Dec): one stack of quote boxes, guests first then the hosts (HOST tag), in three tight
+// columns with no gaps. Desktop: each box goes to the shortest column (tallest boxes placed first) so the
+// columns end as level as possible; inside a column the boxes keep their order. Phones: one column.
+function QuoteStack({ all, ep }: { all: Ap2Quote[]; ep: string }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const [cols, setCols] = useState<number[][] | null>(null);
+  useIso(() => {
+    const run = () => {
+      const el = ref.current;
+      if (!el) return;
+      if (window.innerWidth <= 700) {
+        setCols(null);
+        return;
+      }
+      // Heights by quote number (the cards may already sit in columns, out of order).
+      const h: number[] = [];
+      el.querySelectorAll<HTMLElement>(".ap2-gq[data-i]").forEach((c) => {
+        h[Number(c.dataset["i"])] = c.getBoundingClientRect().height;
+      });
+      if (h.length !== all.length || h.some((x) => x === undefined)) return;
+      // Every way of sharing the boxes over 3 columns (3^n, n is small); keep the one whose tallest column is lowest.
+      const n = h.length;
+      let best: number[] = [];
+      let bestMax = Infinity;
+      const pick: number[] = [];
+      const sums = [0, 0, 0];
+      const walk = (i: number) => {
+        if (Math.max(...sums) >= bestMax) return;
+        if (i === n) {
+          bestMax = Math.max(...sums);
+          best = [...pick];
+          return;
+        }
+        for (let c = 0; c < 3; c++) {
+          if (c > 0 && sums[c] === 0 && sums[c - 1] === 0) break;
+          pick[i] = c;
+          sums[c]! += h[i]! + 16;
+          walk(i + 1);
+          sums[c]! -= h[i]! + 16;
+        }
+      };
+      walk(0);
+      const out: number[][] = [[], [], []];
+      best.forEach((c, i) => out[c]!.push(i));
+      out.forEach((c) => c.sort((a, b) => a - b));
+      out.sort((a, b) => (a[0] ?? 99) - (b[0] ?? 99));
+      setCols((prev) => (JSON.stringify(prev) === JSON.stringify(out) ? prev : out));
+    };
+    run();
+    window.addEventListener("resize", run);
+    document.fonts?.ready.then(run);
+    return () => window.removeEventListener("resize", run);
+  }, [all.length]);
+  if (cols)
+    return (
+      <div className="ap2-gqs ap2-gqcols" ref={ref}>
+        {cols.map((c, ci) => (
+          <div key={ci} className="ap2-gqc">
+            {c.map((i) => (
+              <QuoteCard key={i} q={all[i]!} ep={ep} i={i} />
+            ))}
+          </div>
+        ))}
+      </div>
+    );
+  return (
+    <div className="ap2-gqs" ref={ref}>
+      {all.map((q, i) => (
+        <QuoteCard key={i} q={q} ep={ep} i={i} />
+      ))}
+    </div>
+  );
+}
+
 function Who({
   v,
   openClub,
@@ -324,13 +398,7 @@ function Who({
       {(quotes.length > 0 || v.hostQuotes.length > 0) && (
         <section className="ap2-sec">
           <H>What the Night Fever guests say about {F}</H>
-          {/* Baseline (Lisa 2 Dec): one stack of quote boxes, guests first then the hosts (HOST tag),
-              in tight columns with no gaps. */}
-          <div className="ap2-gqs">
-            {[...quotes, ...v.hostQuotes].map((q, i) => (
-              <QuoteCard key={i} q={q} ep={v.id} />
-            ))}
-          </div>
+          <QuoteStack all={[...quotes, ...v.hostQuotes]} ep={v.id} />
           {v.dropRows.length > 0 && <DropRows v={v} />}
         </section>
       )}

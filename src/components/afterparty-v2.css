@@ -339,9 +339,20 @@ button.ap2-t:hover {
   columns: 3;
   column-gap: 16px;
 }
-.ap2-gqs > .ap2-gq {
+.ap2-gqs > .ap2-gq,
+.ap2-gqc > .ap2-gq {
   break-inside: avoid;
   margin-bottom: 16px;
+}
+.ap2-gqs.ap2-gqcols {
+  columns: auto;
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+}
+.ap2-gqc {
+  flex: 1;
+  min-width: 0;
 }
 .ap2-gq {
   background: #fff;

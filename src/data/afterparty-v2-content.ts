@@ -40,6 +40,8 @@ export type Ap2Content = {
   clubLines?: Record<string, string>;
   /** Guest-only: this many club tickets (default 6); the clubs left over are listed by name under the tickets. */
   clubsShown?: number;
+  /** Guest-only: more than 6 guest quotes, to fill a gap in the quote stack. */
+  quotesMax?: number;
   /** Works to show although no guest has dropped them yet / works to leave out of the stamps. */
   work?: string[];
   workOut?: string[];
@@ -157,6 +159,7 @@ export const AP2_CONTENT: Record<string, Ap2Content> = {
     ],
     quoteOn: "on his drink waiting at the Limelight library",
     wear: ["lavender white", "tortoiseshell"],
+    quotesMax: 7,
     guestQuotes: [
       {
         who: "Michelangelo Signorile",
@@ -204,6 +207,13 @@ export const AP2_CONTENT: Record<string, Ap2Content> = {
         time: "00:46:14",
         quote: "Michael Musto was on it like five times.",
         on: "her public access show",
+      },
+      {
+        who: "Christina Visca",
+        episode: "s06e02",
+        time: "00:14:40",
+        quote: "You could always find Saban there and Musto.",
+        on: "the VIP room at the 80s Limelight",
       },
     ],
     story: [

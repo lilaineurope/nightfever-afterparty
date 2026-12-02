@@ -200,7 +200,7 @@ export async function afterpartyV2(id: string): Promise<Ap2View | null> {
       host,
     };
   };
-  const guestQuotes = content.guestQuotes.slice(0, 6).map((x) => quoteOf(x));
+  const guestQuotes = content.guestQuotes.slice(0, content.quotesMax ?? 6).map((x) => quoteOf(x));
   const hostQuotes =
     guestQuotes.length < 6
       ? (content.hostQuotes ?? [])
