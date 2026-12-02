@@ -49,6 +49,8 @@ export type HallOfFameView = {
     /** Square portrait (the guest's polaroid photo or the person portrait), if there is one. */
     pic: string | null;
     guest: boolean;
+    /** Has an In memoriam page: black frame instead of grey (non-guest outline, Lisa 2 Dec 2026). */
+    memoriam?: boolean;
     link: string | undefined;
     /** Every help moment, for the box that opens under the card. */
     moments: HofMoment[];

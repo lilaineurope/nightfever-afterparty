@@ -16,8 +16,14 @@ import type { MapBand, MapHome, RoomsMap } from "@/lib/map-view";
 
 const h = "text-xs font-semibold uppercase tracking-[0.2em] text-pink";
 const BRING_HOME = "Bring us home";
-/** Walking minutes only, so the names keep the room (the place pages' list also gives metres). */
-const mins = (m: number) => (m < 20 ? "next door" : `${Math.max(1, Math.round(m / 80))} min walk`);
+/** Walking minutes, so the names keep the room (the place pages' list also gives metres); past an hour and a quarter on
+ *  foot it says km instead (search push 1 Dec 2026: the Oprah show page listed Indiana as a 2,717 min walk from Chicago). */
+const mins = (m: number) =>
+  m < 20
+    ? "next door"
+    : m <= 6000
+      ? `${Math.max(1, Math.round(m / 80))} min walk`
+      : `${Math.round(m / 1000)} km away`;
 
 /** "Around the block": the drawn band with the big-map button in its corner, Around the corner with walking minutes, then
  *  the events next door as Library covers in a box of their own (Lisa, 28 Nov 2026: "just show the map and then around

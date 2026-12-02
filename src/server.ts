@@ -44,9 +44,38 @@ function isH3SwallowedErrorBody(body: string): boolean {
   }
 }
 
+// Route ids from the router's code ("/library_/moving-images/$slug") leak into the JS bundle, and Google tried one as an
+// address (404, daily check 30 Nov 2026). Send any such address to the real page it points at: "library_" -> "library",
+// and an unfilled "$param" segment drops off, so "/library_/moving-images/$slug" lands on the Moving Images shelf.
+function leakedRouteTarget(pathname: string): string | null {
+  let path: string;
+  try {
+    path = decodeURIComponent(pathname);
+  } catch {
+    return null;
+  }
+  if (!/(^|\/)[a-z-]+_(\/|$)|\/\$/.test(path)) return null;
+  const parts = path.split("/").filter(Boolean);
+  const kept = parts.map((p) => p.replace(/_$/, "")).filter((p) => !p.startsWith("$"));
+  const [top, shelf] = kept;
+  if (top === "library" && kept.length === 2 && (shelf === "moving-images" || shelf === "art"))
+    return `/library?cat=${shelf}`;
+  if (
+    top === "library" &&
+    kept.length === 2 &&
+    shelf &&
+    ["designer", "look", "shop"].includes(shelf)
+  )
+    return "/library";
+  const target = "/" + kept.join("/");
+  return target === path ? null : target;
+}
+
 export default {
   async fetch(request: Request, env: unknown, ctx: unknown) {
     try {
+      const leaked = leakedRouteTarget(new URL(request.url).pathname);
+      if (leaked) return new Response(null, { status: 301, headers: { location: leaked } });
       const handler = await getServerEntry();
       const response = await handler.fetch(request, env, ctx);
       return await normalizeCatastrophicSsrResponse(response);
