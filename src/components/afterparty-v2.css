@@ -1135,3 +1135,6 @@ button.ap2-t:hover {
     position: static;
   }
 }
+.ap2-gang + .ap2-top {
+  margin-top: 22px;
+}

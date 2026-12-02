@@ -250,15 +250,14 @@ export async function afterpartyV2(id: string): Promise<Ap2View | null> {
       time: r.time,
     };
   };
-  const top = people.slice(0, 10).map(asPerson);
+  // Baseline (Lisa 2 Dec): "The people <First> talks about" and "people <First> names" are ONE box, nobody twice:
+  // a polaroid row (the 6 most mentioned with a picture), then cards for the next 10, then the rest as names.
   const withFace = people.map(asPerson).filter((p) => p.face);
   const gang = withFace.slice(0, 6);
   const gangNames = new Set(gang.map((p) => p.name));
-  const talksAbout = people
-    .filter((r) => !gangNames.has(r.name))
-    .slice(0, 6)
-    .map((r) => ({ name: r.name, slug: slugOf(r.name) }));
-  const andPeople = people.slice(10, 30).map((r) => ({ name: r.name, slug: slugOf(r.name) }));
+  const rest = people.filter((r) => !gangNames.has(r.name));
+  const top = rest.slice(0, 10).map(asPerson);
+  const andPeople = rest.slice(10, 30).map((r) => ({ name: r.name, slug: slugOf(r.name) }));
 
   // <First>'s work: one row of stamps, the real Library cover behind each.
   const refTime = (n: string, slug?: string) =>
@@ -482,7 +481,6 @@ export async function afterpartyV2(id: string): Promise<Ap2View | null> {
     took,
     mentorScore,
     gang,
-    talksAbout,
     top,
     peopleTotal: people.length,
     andPeople,

@@ -415,9 +415,12 @@ function Who({
         )}
       </section>
 
-      {v.top.length > 0 && (
+      {v.peopleTotal > 0 && (
         <section className="ap2-sec">
           <H>The people {F} talks about</H>
+          <p className="ap2-sub">
+            {v.peopleTotal} {v.peopleTotal === 1 ? "person" : "people"}, most mentioned first
+          </p>
           {v.gang.length > 0 && (
             <div className="ap2-gang">
               {v.gang.map((p) => (
@@ -426,36 +429,36 @@ function Who({
                     {p.face && <img src={p.face} alt="" loading="lazy" />}
                   </span>
                   <Nm n={p} />
+                  <span className="ap2-dpl">
+                    <b className="ap2-x">{p.mentions}×</b> <T ep={v.id} t={p.time} />
+                  </span>
                 </div>
               ))}
             </div>
           )}
-          {v.talksAbout.length > 0 && (
-            <p className="ap2-and">
-              Talks about these people: <List items={v.talksAbout} />
-            </p>
+          {v.top.length > 0 && (
+            <div className="ap2-top">
+              {v.top.map((p) => (
+                <div key={p.name} className="ap2-tp">
+                  <Face src={p.face} label={p.name} />
+                  <p>
+                    <Nm n={p} /> <b className="ap2-x">{p.mentions}×</b>
+                  </p>
+                  <p className="ap2-small">{p.line}</p>
+                  <T ep={v.id} t={p.time} />
+                </div>
+              ))}
+            </div>
           )}
-          <h3 className="ap2-h3">
-            {v.peopleTotal} people {F} names, most mentioned first
-          </h3>
-          <div className="ap2-top">
-            {v.top.map((p) => (
-              <div key={p.name} className="ap2-tp">
-                <Face src={p.face} label={p.name} />
-                <p>
-                  <Nm n={p} /> <b className="ap2-x">{p.mentions}×</b>
-                </p>
-                <p className="ap2-small">{p.line}</p>
-                <T ep={v.id} t={p.time} />
-              </div>
-            ))}
-          </div>
           {v.andPeople.length > 0 && (
             <p className="ap2-and">
               And:{" "}
               <List
                 items={v.andPeople}
-                more={Math.max(0, v.peopleTotal - 10 - v.andPeople.length)}
+                more={Math.max(
+                  0,
+                  v.peopleTotal - v.gang.length - v.top.length - v.andPeople.length,
+                )}
               />
             </p>
           )}

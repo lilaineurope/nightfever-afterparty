@@ -167,7 +167,6 @@ export type Ap2View = {
   mentorScore?:
     { score: number; helped: number; voices: number; rank: number; of: number } | undefined;
   gang: Ap2Person[];
-  talksAbout: Ap2Name[];
   top: Ap2Person[];
   peopleTotal: number;
   andPeople: Ap2Name[];
