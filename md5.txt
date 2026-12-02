@@ -1,0 +1,5 @@
+b1f54e2c294dd5c33954cb368e0c514e People/Marilyn/03 Marilyn source - Gemini illustration, hand fix (2 Dec 2026).png
+a6422eb20f8dc9837069bb7403f313e8 People/Marilyn/01 Marilyn polaroid photo (for the site).jpg
+252af185242580898a67d1610c4904dc People/Marilyn/00 Marilyn polaroid.jpg
+3c69a065e908c7fb32d8c12cd268f39c src/assets/people/marilyn-photo.webp
+9c2da88622d8840e684404afe2637aeb src/assets/people/marilyn-polaroid.webp
