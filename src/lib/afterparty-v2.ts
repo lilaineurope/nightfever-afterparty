@@ -156,6 +156,7 @@ export type Ap2View = {
     code: string;
     guest: string;
     slug?: string | undefined;
+    face?: string | undefined;
     mentions: number;
     count: number;
   }[];
@@ -173,6 +174,7 @@ export type Ap2View = {
   work: Ap2Work[];
   clubs: Ap2Ticket[];
   clubsTotal: number;
+  clubsRest: Ap2Name[];
   places: Ap2Line[];
   placesMore: number;
   events: Ap2Line[];

@@ -215,6 +215,7 @@ export async function afterpartyV2(id: string): Promise<Ap2View | null> {
         code: episodeCode(b.id),
         guest: stageName(e.guest),
         slug: b.host,
+        face: NO_GANG.has(stageName(e.guest)) ? undefined : faceOf(b.host),
         mentions: b.mentions,
         count: b.count,
       };
@@ -280,7 +281,11 @@ export async function afterpartyV2(id: string): Promise<Ap2View | null> {
   const clubRefs = timed
     .filter((r) => r.category === "Club")
     .sort((a, b) => b.mentions - a.mentions || toSeconds(a.time) - toSeconds(b.time));
-  const clubs = clubRefs.slice(0, 6).map((r) => {
+  const clubsShown = content.clubsShown ?? 6;
+  const clubsRest = content.clubsShown
+    ? clubRefs.slice(clubsShown).map((r) => ({ name: r.name, slug: slugOf(r.name) }))
+    : [];
+  const clubs = clubRefs.slice(0, clubsShown).map((r) => {
     const slug = slugOf(r.name);
     const t = slug ? CLUB_TICKETS[slug] : undefined;
     return {
@@ -484,6 +489,7 @@ export async function afterpartyV2(id: string): Promise<Ap2View | null> {
     work,
     clubs,
     clubsTotal: clubRefs.length,
+    clubsRest,
     places,
     placesMore: Math.max(0, placeRefs.length - places.length),
     events,

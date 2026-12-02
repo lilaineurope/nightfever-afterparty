@@ -153,7 +153,7 @@ export function AfterpartyV2Page({ v }: { v: Ap2View }) {
     document.getElementById("ap2-tabs")?.scrollIntoView({ behavior: "smooth", block: "start" });
   };
 
-  // The intro grows sentence by sentence until it is as tall as the polaroid (phones: 2 sentences).
+  // The intro grows sentence by sentence until the top box is as tall as the polaroid (phones: 2 sentences).
   const pcRef = useRef<HTMLDivElement>(null);
   const rightRef = useRef<HTMLDivElement>(null);
   const [shown, setShown] = useState(v.intro.length);
@@ -169,15 +169,28 @@ export function AfterpartyV2Page({ v }: { v: Ap2View }) {
         setShown(Math.min(2, v.intro.length));
         return;
       }
-      // Spec v1: sentences are added until the paragraph is as tall as the polaroid (never fewer than 2).
+      // Baseline (Lisa 2 Dec): the top box is exactly as tall as the polaroid; the intro drops sentences
+      // until everything in the right column (label to colour style) fits beside it (never fewer than 1).
       const ss = [...right.querySelectorAll<HTMLElement>(".ap2-intro .s")];
-      const para = right.querySelector<HTMLElement>(".ap2-intro");
       ss.forEach((s) => (s.style.display = ""));
-      const lim = pc.getBoundingClientRect().height;
+      const left = pc.parentElement!;
+      const padL = parseFloat(getComputedStyle(left).paddingBottom) || 0;
+      const padR = parseFloat(getComputedStyle(right).paddingBottom) || 0;
+      const lim = pc.getBoundingClientRect().bottom + padL;
+      const need = () => {
+        const last = right.lastElementChild as HTMLElement | null;
+        return (last ? last.getBoundingClientRect().bottom : 0) + padR;
+      };
       let n = ss.length;
-      while (n > 2 && para && para.getBoundingClientRect().height > lim) {
+      while (n > 1 && need() > lim + 0.5) {
         n--;
         ss[n]!.style.display = "none";
+      }
+      // Still too tall with one sentence (a long quote): the quote letters shrink a little (25px down to 19px).
+      const hq = right.querySelector<HTMLElement>(".ap2-hq");
+      if (hq) {
+        hq.style.fontSize = "";
+        for (let f = 24; f >= 19 && need() > lim + 0.5; f--) hq.style.fontSize = `${f}px`;
       }
       ss.forEach((s, i) => (s.style.display = i < n ? "" : "none"));
       setShown(n);
@@ -532,6 +545,17 @@ function Who({
                   </div>
                 ))}
               </div>
+              {v.clubsRest.length > 0 && (
+                <p className="ap2-clubrest">
+                  Also in {P.their} episode:{" "}
+                  {v.clubsRest.map((c, i) => (
+                    <span key={c.name}>
+                      {i > 0 && (i === v.clubsRest.length - 1 ? " and " : ", ")}
+                      <Nm n={c} />
+                    </span>
+                  ))}
+                </p>
+              )}
               <p className="ap2-small">
                 {v.clubsTotal} club{v.clubsTotal === 1 ? "" : "s"} in {P.their} episode
                 {v.clubsTotal > v.clubs.length ? `, ${v.clubs.length} shown` : ""}. Click a ticket:
@@ -632,31 +656,40 @@ function Who({
   );
 }
 
+// Baseline (Lisa 2 Dec): Top of the drop = every other Night Fever guest who names the guest, as a row of their
+// polaroids (like "The people <First> talks about"); each one opens that guest's AFTERPARTY.
 function DropRows({ v }: { v: Ap2View }) {
   const [all, setAll] = useState(false);
-  const rows = all ? v.dropRows : v.dropRows.slice(0, 5);
+  const rows = all ? v.dropRows : v.dropRows.slice(0, 6);
   return (
     <div className="ap2-drops">
-      <p className="ap2-sub">Top of the drop · every other AFTERPARTY that names {v.first}</p>
-      <ul>
+      <p className="ap2-sub">
+        Top of the drop · every other Night Fever guest who names {v.first}. Check out their
+        AFTERPARTIES
+      </p>
+      <div className="ap2-gang">
         {rows.map((r) => (
-          <li key={r.episode}>
-            <Link to={episodePath(r.episode as never)} className="ap2-ep">
-              {r.code}
-            </Link>{" "}
-            <Link to={episodePath(r.episode as never)} className="ap2-nm">
-              {r.guest}
-            </Link>{" "}
-            ·{" "}
-            {r.mentions > 0
-              ? `${r.mentions} mention${r.mentions === 1 ? "" : "s"}`
-              : `named ${r.count}×`}
-          </li>
+          <Link key={r.episode} to={episodePath(r.episode as never)} className="ap2-gp ap2-dp">
+            <span className="ap2-gpi">
+              {r.face ? (
+                <img src={r.face} alt="" loading="lazy" />
+              ) : (
+                <Face src={undefined} label={r.guest} />
+              )}
+            </span>
+            <span className="ap2-nm">{r.guest}</span>
+            <span className="ap2-dpl">
+              {r.code} ·{" "}
+              {r.mentions > 0
+                ? `${r.mentions} mention${r.mentions === 1 ? "" : "s"}`
+                : `named ${r.count}×`}
+            </span>
+          </Link>
         ))}
-      </ul>
-      {v.dropRows.length > 5 && (
+      </div>
+      {v.dropRows.length > 6 && (
         <button type="button" className="ap2-more ap2-link" onClick={() => setAll(!all)}>
-          {all ? "less" : `+ ${v.dropRows.length - 5} more`}
+          {all ? "less" : `+ ${v.dropRows.length - 6} more AFTERPARTIES`}
         </button>
       )}
     </div>

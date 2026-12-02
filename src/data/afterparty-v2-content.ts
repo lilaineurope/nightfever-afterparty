@@ -38,6 +38,8 @@ export type Ap2Content = {
   story: { when: string; text: string; time: string }[];
   /** Ticket lines under a club's name ("SHE DANCED ON THE BAR"). */
   clubLines?: Record<string, string>;
+  /** Guest-only: this many club tickets (default 6); the clubs left over are listed by name under the tickets. */
+  clubsShown?: number;
   /** Works to show although no guest has dropped them yet / works to leave out of the stamps. */
   work?: string[];
   workOut?: string[];
@@ -55,7 +57,8 @@ export const AP2_CONTENT: Record<string, Ap2Content> = {
       "In the AFTERPARTY she tells James, Fenton and Randy that the real trick was always to be yourself and connect.",
     ],
     quoteOn: "on making real connections",
-    wear: ["royal blue", "silver", "red lips"],
+    wear: ["royal blue", "silver", "necklace gold", "red lips"],
+    clubsShown: 8,
     guestQuotes: [
       {
         who: "Moby",
