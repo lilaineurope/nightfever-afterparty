@@ -853,6 +853,46 @@ import erikEstradaPhoto from "@/assets/people/erik-estrada-photo.webp";
 import erikEstradaPolaroid from "@/assets/people/erik-estrada-polaroid.webp";
 import frankSinatraPhoto from "@/assets/people/frank-sinatra-photo.webp";
 import frankSinatraPolaroid from "@/assets/people/frank-sinatra-polaroid.webp";
+import julianSchnabelPhoto from "@/assets/people/julian-schnabel-photo.webp";
+import julianSchnabelPolaroid from "@/assets/people/julian-schnabel-polaroid.webp";
+import kristiYamaguchiPhoto from "@/assets/people/kristi-yamaguchi-photo.webp";
+import kristiYamaguchiPolaroid from "@/assets/people/kristi-yamaguchi-polaroid.webp";
+import lydiaLunchPhoto from "@/assets/people/lydia-lunch-photo.webp";
+import lydiaLunchPolaroid from "@/assets/people/lydia-lunch-polaroid.webp";
+import lypsinkaPhoto from "@/assets/people/lypsinka-photo.webp";
+import lypsinkaPolaroid from "@/assets/people/lypsinka-polaroid.webp";
+import marisaBerensonPhoto from "@/assets/people/marisa-berenson-photo.webp";
+import marisaBerensonPolaroid from "@/assets/people/marisa-berenson-polaroid.webp";
+import michaelFeinsteinPhoto from "@/assets/people/michael-feinstein-photo.webp";
+import michaelFeinsteinPolaroid from "@/assets/people/michael-feinstein-polaroid.webp";
+import michaelJAndersonPhoto from "@/assets/people/michael-j-anderson-photo.webp";
+import michaelJAndersonPolaroid from "@/assets/people/michael-j-anderson-polaroid.webp";
+import laraineNewmanPhoto from "@/assets/people/laraine-newman-photo.webp";
+import laraineNewmanPolaroid from "@/assets/people/laraine-newman-polaroid.webp";
+import justinVivianBondPhoto from "@/assets/people/justin-vivian-bond-photo.webp";
+import justinVivianBondPolaroid from "@/assets/people/justin-vivian-bond-polaroid.webp";
+import marjorieGrossPhoto from "@/assets/people/marjorie-gross-photo.webp";
+import marjorieGrossPolaroid from "@/assets/people/marjorie-gross-polaroid.webp";
+import maryGoldbergPhoto from "@/assets/people/mary-goldberg-photo.webp";
+import maryGoldbergPolaroid from "@/assets/people/mary-goldberg-polaroid.webp";
+import markBeneckePhoto from "@/assets/people/mark-benecke-photo.webp";
+import markBeneckePolaroid from "@/assets/people/mark-benecke-polaroid.webp";
+import josephRatzingerPhoto from "@/assets/people/joseph-ratzinger-photo.webp";
+import josephRatzingerPolaroid from "@/assets/people/joseph-ratzinger-polaroid.webp";
+import judithMartinPhoto from "@/assets/people/judith-martin-photo.webp";
+import judithMartinPolaroid from "@/assets/people/judith-martin-polaroid.webp";
+import kathleenTurnerPhoto from "@/assets/people/kathleen-turner-photo.webp";
+import kathleenTurnerPolaroid from "@/assets/people/kathleen-turner-polaroid.webp";
+import kylieMinoguePhoto from "@/assets/people/kylie-minogue-photo.webp";
+import kylieMinoguePolaroid from "@/assets/people/kylie-minogue-polaroid.webp";
+import llCoolJPhoto from "@/assets/people/ll-cool-j-photo.webp";
+import llCoolJPolaroid from "@/assets/people/ll-cool-j-polaroid.webp";
+import margauxHemingwayPhoto from "@/assets/people/margaux-hemingway-photo.webp";
+import margauxHemingwayPolaroid from "@/assets/people/margaux-hemingway-polaroid.webp";
+import michaelBloombergPhoto from "@/assets/people/michael-bloomberg-photo.webp";
+import michaelBloombergPolaroid from "@/assets/people/michael-bloomberg-polaroid.webp";
+import michaelMilkenPhoto from "@/assets/people/michael-milken-photo.webp";
+import michaelMilkenPolaroid from "@/assets/people/michael-milken-polaroid.webp";
 import helenKellerPhoto from "@/assets/people/helen-keller-photo.webp";
 import helenKellerPolaroid from "@/assets/people/helen-keller-polaroid.webp";
 import goreVidalPhoto from "@/assets/people/gore-vidal-photo.webp";
@@ -1350,6 +1390,26 @@ export const PERSON_PORTRAITS: Record<string, PersonPortrait> = {
   "elizabeth-swados": { photo: elizabethSwadosPhoto, polaroid: elizabethSwadosPolaroid, focus: "30%", credit: "Portrait after a photo by Bernard Gotfryd (public domain), in our photocopy style" },
   "erik-estrada": { photo: erikEstradaPhoto, polaroid: erikEstradaPolaroid, focus: "30%", credit: "Portrait after a photo by John Manard, 2026 (CC BY-SA 4.0), in our photocopy style" },
   "frank-sinatra": { photo: frankSinatraPhoto, polaroid: frankSinatraPolaroid, focus: "30%", credit: "Portrait after a 1957 Capitol Records studio portrait (public domain), in our photocopy style" },
+  "julian-schnabel": { photo: julianSchnabelPhoto, polaroid: julianSchnabelPolaroid, focus: "30%", credit: "Illustration made with Gemini, not a photo" },
+  "kristi-yamaguchi": { photo: kristiYamaguchiPhoto, polaroid: kristiYamaguchiPolaroid, focus: "30%", credit: "Illustration made with Gemini, not a photo" },
+  "lydia-lunch": { photo: lydiaLunchPhoto, polaroid: lydiaLunchPolaroid, focus: "30%", credit: "Illustration made with Gemini, not a photo" },
+  "lypsinka": { photo: lypsinkaPhoto, polaroid: lypsinkaPolaroid, focus: "30%", credit: "Illustration made with Gemini, not a photo" },
+  "marisa-berenson": { photo: marisaBerensonPhoto, polaroid: marisaBerensonPolaroid, focus: "30%", credit: "Illustration made with Gemini, not a photo" },
+  "michael-feinstein": { photo: michaelFeinsteinPhoto, polaroid: michaelFeinsteinPolaroid, focus: "30%", credit: "Illustration made with Gemini, not a photo" },
+  "michael-j-anderson": { photo: michaelJAndersonPhoto, polaroid: michaelJAndersonPolaroid, focus: "30%", credit: "Illustration made with Gemini, not a photo" },
+  "laraine-newman": { photo: laraineNewmanPhoto, polaroid: laraineNewmanPolaroid, focus: "30%", credit: "Illustration made with Gemini, not a photo" },
+  "justin-vivian-bond": { photo: justinVivianBondPhoto, polaroid: justinVivianBondPolaroid, focus: "30%", credit: "Illustration made with Gemini, not a photo" },
+  "marjorie-gross": { photo: marjorieGrossPhoto, polaroid: marjorieGrossPolaroid, focus: "30%", credit: "Illustration made with Gemini, not a photo" },
+  "mary-goldberg": { photo: maryGoldbergPhoto, polaroid: maryGoldbergPolaroid, focus: "30%", credit: "Illustration made with Gemini, not a photo" },
+  "mark-benecke": { photo: markBeneckePhoto, polaroid: markBeneckePolaroid, focus: "30%", credit: "Illustration made with Gemini, not a photo" },
+  "joseph-ratzinger": { photo: josephRatzingerPhoto, polaroid: josephRatzingerPolaroid, focus: "30%", credit: "Portrait after a photo by Peter Nguyen, 2011 (CC BY 2.0), in our photocopy style" },
+  "judith-martin": { photo: judithMartinPhoto, polaroid: judithMartinPolaroid, focus: "30%", credit: "Portrait after a photo by Slowking, 2014 (GFDL 1.2), in our photocopy style" },
+  "kathleen-turner": { photo: kathleenTurnerPhoto, polaroid: kathleenTurnerPolaroid, focus: "30%", credit: "Portrait after a photo by Shashi Bellamkonda, 2013 (CC BY 2.0), in our photocopy style" },
+  "kylie-minogue": { photo: kylieMinoguePhoto, polaroid: kylieMinoguePolaroid, focus: "30%", credit: "Portrait after a photo by Georges Biard, 2007 (CC BY 3.0), in our photocopy style" },
+  "ll-cool-j": { photo: llCoolJPhoto, polaroid: llCoolJPolaroid, focus: "30%", credit: "Portrait after a photo by the U.S. State Department, 2017 (public domain), in our photocopy style" },
+  "margaux-hemingway": { photo: margauxHemingwayPhoto, polaroid: margauxHemingwayPolaroid, focus: "30%", credit: "Portrait after a photo by an unknown photographer, 1976 (public domain), in our photocopy style" },
+  "michael-bloomberg": { photo: michaelBloombergPhoto, polaroid: michaelBloombergPolaroid, focus: "30%", credit: "Portrait after a photo by Philip Romano, 2026 (CC BY-SA 4.0), in our photocopy style" },
+  "michael-milken": { photo: michaelMilkenPhoto, polaroid: michaelMilkenPolaroid, focus: "30%", credit: "Portrait after a photo by Maryland GovPics, 2014 (CC BY 2.0), in our photocopy style" },
   "helen-keller": { photo: helenKellerPhoto, polaroid: helenKellerPolaroid, focus: "30%", credit: "Illustration made with Gemini, not a photo" },
   "gore-vidal": { photo: goreVidalPhoto, polaroid: goreVidalPolaroid, focus: "30%", credit: "Illustration made with Gemini, not a photo" },
   "john-cameron-mitchell": { photo: johnCameronMitchellPhoto, polaroid: johnCameronMitchellPolaroid, focus: "30%", credit: "Illustration made with Gemini, not a photo" },
