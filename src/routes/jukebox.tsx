@@ -52,8 +52,8 @@ export const Route = createFileRoute("/jukebox")({
       first: jukebox.slice(0, 50).map((m) => ({ type: m.shelf === "songs" ? "MusicRecording" : m.shelf === "artists" ? "MusicGroup" : "Thing", name: m.name, url: abs(cardPath(m.slug)) })),
     };
   },
-  head: ({ loaderData }) => ({
-    ...(() => {
+  head: ({ loaderData }) => {
+    const base = (() => {
       const description = `Every song, band and sound the Night Fever guests mention - ${loaderData?.total ?? 0} tracks and acts, from Blondie to Warm Leatherette, each with its moment. Press play!`;
       const night = loaderData?.night;
       if (night) {
@@ -77,18 +77,29 @@ export const Route = createFileRoute("/jukebox")({
       });
       // The canonical stays /jukebox; the share card points at this Afterparty's link.
       return { ...head, meta: head.meta.map((m) => ("property" in m && m.property === "og:url" ? { ...m, content: abs(`/jukebox?afterparty=${ep.id}`) } : m)) };
-    })(),
-    scripts: [
-      jsonLd({
-        "@context": "https://schema.org",
-        "@type": "ItemList",
-        name: "Night Fever Jukebox",
-        url: abs("/jukebox"),
-        numberOfItems: loaderData?.total ?? 0,
-        itemListElement: (loaderData?.first ?? []).map((m, i) => ({ "@type": "ListItem", position: i + 1, item: { "@type": m.type, name: m.name, url: m.url } })),
-      }),
-    ],
-  }),
+    })();
+    // The background is a CSS picture, which the browser finds late (daily check 2 Dec 2026: the Studio 54 background had a
+    // 12.6 s LCP). Preload it with the page, the phone copy on phones - same as the A–Z header photos.
+    const bg = (loaderData?.night && JUKEBOX_CLUB_BACKGROUNDS[loaderData.night.slug]) || { sky: disco, phone: discoPhone };
+    const skyLinks = [
+      { rel: "preload", as: "image", href: bg.phone, media: "(max-width: 639px)", fetchPriority: "high" as const },
+      { rel: "preload", as: "image", href: bg.sky, media: "(min-width: 640px)", fetchPriority: "high" as const },
+    ];
+    return {
+      ...base,
+      links: [...(base.links ?? []), ...skyLinks],
+      scripts: [
+        jsonLd({
+          "@context": "https://schema.org",
+          "@type": "ItemList",
+          name: "Night Fever Jukebox",
+          url: abs("/jukebox"),
+          numberOfItems: loaderData?.total ?? 0,
+          itemListElement: (loaderData?.first ?? []).map((m, i) => ({ "@type": "ListItem", position: i + 1, item: { "@type": m.type, name: m.name, url: m.url } })),
+        }),
+      ],
+    };
+  },
   component: JukeboxPage,
 });
 

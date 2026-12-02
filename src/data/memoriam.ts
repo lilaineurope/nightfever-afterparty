@@ -1252,22 +1252,29 @@ export const MEMORIAM: Record<string, Memoriam> = {
     wikidata: "https://www.wikidata.org/wiki/Q7147129",
   },
   // Batch 5 (8 Nov 2026). Facts: Wikipedia; Trojan: ICA (Trojan, Works on Paper, 2012) and The Face (Jan 1987).
+  // Search pages 2 Dec 2026 ("gary barnes trojan" got a click): born 1966 as the ICA show and the National Portrait Gallery
+  // give it (was 1964); the V&A says aged 22 - the ICA's 20 is kept. Photo, poster and circle: NPG x131399, V&A E.310-2011,
+  // the ICA show text (artmap.com/icalondon/exhibition/trojan-2012).
   trojan: {
-    born: "1964",
+    born: "1966",
     died: "1986",
-    diedLine: "Died in London in 1986, of an overdose, aged 22",
+    diedLine: "Died in 1986 of a drug overdose, aged 20",
     story:
       "Leigh Bowery's flatmate and partner in looks: a self-taught painter and make-up artist from Croydon whose painted faces were some of the most copied in London's clubs. Susanne Bartsch calls the two of them pure magic.",
     timeline: [
-      ["1964", "Born Gary Barnes in Croydon, South London"],
+      ["1966", "Born Gary Barnes in Croydon, South London"],
       ["Early 1980s", "Shares a flat with Leigh Bowery; the two make their looks together"],
+      ["1983", "David Gwinnutt photographs him and Leigh at their flat in Whitechapel, Trojan in his painted 'Picasso face' - the print is now in the National Portrait Gallery"],
       ["1985", "One of the faces at Leigh's club Taboo"],
-      ["1986", "Dies of an overdose, aged 22"],
+      ["1986", "John Maybury's poster Even to Spark Out Now Would Be No Pain carries his face (now in the V&A)"],
+      ["1986", "Dies of a drug overdose, aged 20"],
       ["1987", "The Face runs The Trojan Story"],
       ["2012", "The ICA in London shows his drawings in Trojan, Works on Paper"],
     ],
     liftedUp: [],
     rooms: ["Taboo"],
+    // His circle as the ICA show names it (2012): filmmaker John Maybury, designer and Taboo DJ Rachel Auburn.
+    also: { heading: "His Taboo crowd", names: ["John Maybury", "Rachel Auburn"] },
     said: [
       { episode: "s02e03", who: "Susanne Bartsch", time: "00:17:12", quote: "Lee had a lofty apartment with Trojan. And him and Trojan were the ultimate magic to me. I wish Trojan didn't pass away. He was such a genius. And the two together, it doesn't get any better. Everything about them was just magical." },
       { episode: "s02e03", who: "Susanne Bartsch", time: "00:17:30", quote: "And they were just guys, and they weren't difficult. Lee was outrageous, really outrageous, and the more outrageous he could be, the happier he was. But they were really good friends." },
@@ -1527,6 +1534,8 @@ export const MEMORIAM: Record<string, Memoriam> = {
     ],
     liftedUp: ["Susanne Bartsch"],
     rooms: ["The New York Times"],
+    // Search pages 2 Dec 2026 ("john duka" got impressions): his partners in the firm, both on the site from S04E07.
+    also: { heading: "Keeble Cavaco & Duka", names: ["Kezia Keeble", "Paul Cavaco"] },
     said: [
       { episode: "s02e03", who: "Susanne Bartsch", time: "00:10:37", quote: "When I started this whole movement, it was John Duka. Do you remember John Duka? He was Keeble, Cavaco and Duka. He labelled it street fashion. And he did a story on my store, which was a full page in the New York Times before I opened." },
       { episode: "s02e03", who: "Susanne Bartsch", time: "00:10:51", quote: "And it really got everyone focused on London. Saks, Barneys, Bergdorf, Browns… everyone was going to London." },
@@ -2126,6 +2135,8 @@ export const MEMORIAM: Record<string, Memoriam> = {
     said: [
       { episode: "s03e06", who: "James St. James", time: "00:18:33", quote: "When I think about Art, I remember very much the invitation for that. One of those all-time amazing photos: Julian Schnabel, Robert Mapplethorpe, Andy Warhol, David Hockney, Greer Lankton, Keith Haring. You had everybody in the art scene in one photo." },
     ],
+    // Search pages, 30 Nov 2026: Greer had no Connections box - the people James names with her in the Area invitation photo.
+    also: { heading: "In the Area invitation photo", names: ["Eric Goode", "Andy Warhol", "Robert Mapplethorpe", "David Hockney", "Julian Schnabel", "Keith Haring"] },
     wikidata: "https://www.wikidata.org/wiki/Q5605139",
   },
   "hector-xtravaganza": {
@@ -2260,6 +2271,10 @@ export const MEMORIAM: Record<string, Memoriam> = {
     ],
     liftedUp: [],
     rooms: ["Halston", "Midnight Cowboy"],
+    // On film (search pages, 30 Nov 2026): from the S1E3 AFTERPARTY playlist; embeddable, checked 30 Nov 2026.
+    videos: [
+      { id: "kmGV46lErmo", title: "Pat Ast serenading Andy Warhol at Halston's atelier (1972)" },
+    ],
     said: [
       { episode: "s01e03", who: "James St. James", time: "00:43:17", quote: "John Waters, David Hockney, Pat Ast, Mary McFadden, Tama Janowitz, who said, come over some night and I'll cook beef for you." },
     ],

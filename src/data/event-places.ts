@@ -178,7 +178,7 @@ const HAND_PLACED: EventPlace[] = [
     at: "Saginaw, Michigan",
     tip: "Where James went at 15",
   },
-  { event: "The club crowd on The Oprah Winfrey Show", at: "Chicago", tip: "Taped in Chicago" },
+  { event: "The club crowd on The Oprah Winfrey Show", at: "Chicago", tip: "Taped at the WLS-TV studio on State Street" },
   { event: "Flatwoods monster", at: "West Virginia" },
   { event: "Mothman", at: "West Virginia" },
   { event: "Snake handling", at: "West Virginia" },

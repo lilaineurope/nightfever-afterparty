@@ -8,6 +8,7 @@ import { linkRecorder } from "@/lib/link-recorder.server";
 import { episodeById, stageName } from "@/data/episodes";
 import { afterpartyOf, entityBySlug, totalMentions } from "@/data/entities";
 import { PERSON_PORTRAITS } from "@/data/person-portraits";
+import { MEMORIAM } from "@/data/memoriam";
 import { polaroidThumb } from "@/lib/polaroids";
 import { KIND_LABEL, type HallOfFameView, type HofMoment, type HofMomentsView } from "@/lib/mentor-tree";
 import type { MentorLink } from "@/data/mentors";
@@ -42,6 +43,7 @@ export function hallOfFameView(): HallOfFameView {
       helped: m.people.map((p) => plain(stageName(p.name))),
       pic: slug ? portraitOf(slug) : null,
       guest: !!afterpartyOf(entityBySlug[slug]),
+      memoriam: !!slug && slug in MEMORIAM,
       link: m.link,
       moments,
     };

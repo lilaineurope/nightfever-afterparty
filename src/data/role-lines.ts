@@ -19,6 +19,8 @@ export const ROLE_LINES: Record<string, string> = {
   "stephen-sprouse": "fashion designer",
   "howie-pyro": "Mudd Club kid, punk bassist and DJ",
   "tish-gervais": "Brian Belovitch's name in the 70s and 80s",
+  // Search Console 24-30 Nov 2026: two clicks on the Library page of Musto's piece.
+  "the-death-of-downtown": "Village Voice, 1987",
 
   // Living-person pages
   "kim-hastreiter": "co-founder of Paper magazine",
@@ -162,7 +164,8 @@ export const ROLE_LINES: Record<string, string> = {
   "edith-massey": "the Egg Lady of Pink Flamingos",
   "holly-woodlawn": "Warhol superstar",
   "patrick-mccarthy": "editor of WWD and W",
-  trojan: "painter and Leigh Bowery's partner in looks",
+  // Short enough to stay in the title next to "Trojan (Gary Barnes)" (search pages, 2 Dec 2026).
+  trojan: "Leigh Bowery's partner in looks",
   "allan-carr": "producer of Grease",
   "iris-love": "archaeologist",
   "steve-strange": "New Romantic singer and club host",
@@ -224,6 +227,7 @@ export const ROLE_LINES: Record<string, string> = {
   "love-ball": "Susanne Bartsch's AIDS benefit ball, Roseland 1989",
   voguing: "The dance of the Harlem ballroom houses",
   "no-entiendes": "Haoui Montaug's cabaret night at Danceteria",
+  "club-crowd-on-the-oprah-winfrey-show": "with James St. James",
   "petting-zoo-party": "Really Denise and Jenny Go-Getter's party in the Tunnel basement",
   "christopher-street": "The West Village street of Stonewall and the piers",
   "david-ian-xtravaganza": "House of Xtravaganza, Elements of Vogue",
