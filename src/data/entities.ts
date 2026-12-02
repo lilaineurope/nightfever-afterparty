@@ -290,8 +290,13 @@ export { episodeShort } from "./episodes";
 // one-episode card with timeline moments or guest stories (Voguing, Rocky Horror) is listed too. Thin cards stay out.
 export const inSitemap = (e: Entity): boolean => !afterpartyOf(e) && !isThinCard(e);
 
+// Cards people already find on Google are never thin either (search pages, 30 Nov 2026: "evening magazine" had 15
+// impressions in Search Console 22-28 Nov while its card was noindex). Lisa's rule: searched pages get built first.
+const SEARCHED_CARDS = new Set(["evening-magazine"]);
+
 // A person with a full page (living people pages, In memoriam) is never thin, even from one episode (Lisa, 24 Nov 2026).
 export const isThinCard = (e: Entity): boolean =>
+  !SEARCHED_CARDS.has(e.slug) &&
   !e.guest &&
   !PERSON_PROFILES[e.slug] &&
   !MEMORIAM[e.slug] &&

@@ -31,6 +31,7 @@ import { worksOf } from "@/lib/works";
 import { tapesOf } from "@/lib/tapes.server";
 import { allCovers, coverFor } from "@/data/library-covers";
 import { storyPagesFor } from "@/lib/story-links.server";
+import { ITEM_STORIES } from "@/data/item-stories";
 import { CLUB_TICKETS } from "@/data/club-tickets";
 import { CLUB_PIECES, coverArt, clubPieceFacts } from "@/data/cover-art";
 import { CLUB_READING } from "@/data/club-reading";
@@ -540,7 +541,9 @@ export function cardPageData(slug: string) {
   const club = CLUB_PROFILES[e.slug];
   const mem = MEMORIAM[e.slug];
   const profile = club || mem ? undefined : PERSON_PROFILES[e.slug];
-  const story = club?.story ?? profile?.story ?? DIARY_PAGES[e.slug]?.story ?? lines.find((t) => cleanStory(t)) ?? lines[0] ?? "";
+  // A Library item can carry a hand-written search line (search pages, 2 Dec 2026: The Death of Downtown's was the bare row
+  // note "Musto's piece after Warhol's death.").
+  const story = club?.story ?? profile?.story ?? DIARY_PAGES[e.slug]?.story ?? ITEM_STORIES[e.slug]?.search ?? lines.find((t) => cleanStory(t)) ?? lines[0] ?? "";
   return {
     slug: e.slug,
     name: e.name,
