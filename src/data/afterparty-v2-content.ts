@@ -5235,6 +5235,14 @@ export const AP2_CONTENT: Record<string, Ap2Content> = {
     wear: ["bowler black", "pearl", "lip pink"],
     guestQuotes: [
       {
+        who: "Amanda Lepore",
+        episode: "s05e03",
+        time: "00:55:05",
+        quote:
+          "They showed it for the first time in the Heatherette show 'cause it was the Heatherette lipstick actually.",
+        on: "the Heatherette lipstick",
+      },
+      {
         who: "James St. James",
         episode: "s06e01",
         time: "00:42:25",
