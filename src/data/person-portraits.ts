@@ -853,6 +853,8 @@ import erikEstradaPhoto from "@/assets/people/erik-estrada-photo.webp";
 import erikEstradaPolaroid from "@/assets/people/erik-estrada-polaroid.webp";
 import frankSinatraPhoto from "@/assets/people/frank-sinatra-photo.webp";
 import frankSinatraPolaroid from "@/assets/people/frank-sinatra-polaroid.webp";
+import marilynMansonPhoto from "@/assets/people/marilyn-manson-photo.webp";
+import marilynMansonPolaroid from "@/assets/people/marilyn-manson-polaroid.webp";
 import julianSchnabelPhoto from "@/assets/people/julian-schnabel-photo.webp";
 import julianSchnabelPolaroid from "@/assets/people/julian-schnabel-polaroid.webp";
 import kristiYamaguchiPhoto from "@/assets/people/kristi-yamaguchi-photo.webp";
@@ -1390,6 +1392,7 @@ export const PERSON_PORTRAITS: Record<string, PersonPortrait> = {
   "elizabeth-swados": { photo: elizabethSwadosPhoto, polaroid: elizabethSwadosPolaroid, focus: "30%", credit: "Portrait after a photo by Bernard Gotfryd (public domain), in our photocopy style" },
   "erik-estrada": { photo: erikEstradaPhoto, polaroid: erikEstradaPolaroid, focus: "30%", credit: "Portrait after a photo by John Manard, 2026 (CC BY-SA 4.0), in our photocopy style" },
   "frank-sinatra": { photo: frankSinatraPhoto, polaroid: frankSinatraPolaroid, focus: "30%", credit: "Portrait after a 1957 Capitol Records studio portrait (public domain), in our photocopy style" },
+  "marilyn-manson": { photo: marilynMansonPhoto, polaroid: marilynMansonPolaroid, focus: "30%", credit: "Portrait after a photo by Andreas Lawen, Fotandi, 2015 (CC BY-SA 3.0), in our photocopy style" },
   "julian-schnabel": { photo: julianSchnabelPhoto, polaroid: julianSchnabelPolaroid, focus: "30%", credit: "Illustration made with Gemini, not a photo" },
   "kristi-yamaguchi": { photo: kristiYamaguchiPhoto, polaroid: kristiYamaguchiPolaroid, focus: "30%", credit: "Illustration made with Gemini, not a photo" },
   "lydia-lunch": { photo: lydiaLunchPhoto, polaroid: lydiaLunchPolaroid, focus: "30%", credit: "Illustration made with Gemini, not a photo" },
