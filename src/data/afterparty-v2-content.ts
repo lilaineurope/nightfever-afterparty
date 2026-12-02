@@ -1125,6 +1125,1213 @@ export const AP2_CONTENT: Record<string, Ap2Content> = {
     ],
   },
   // Pilot (step 2): Nick Egan, from the r10p mock-up data (Redesign/r10-workdir/gen/ne_data.py)
+  // Season 2 (first run, 2 Dec 2026)
+  s02e01: {
+    pronoun: "her",
+    intro: [
+      "Michelle Visage grew up in the New Jersey teen clubs with big hair, biker shorts and a royal-blue cat eye.",
+      "At 17 she came to New York for drama school, and her mother got her a fake ID.",
+      "A stranger at the Underground took her downstairs to the voguers, and the House of Magnifique and the Christopher Street piers became her real education.",
+      "She sang in Seduction, co-hosted The RuPaul Show and became a judge on RuPaul's Drag Race.",
+      "In the AFTERPARTY she tells James how a CARA jacket gave her the name Visage.",
+    ],
+    quoteOn: "on finding her people",
+    wear: ["glasses glitter silver", "hoops gold", "tank black", "top orange"],
+    guestQuotes: [
+      {
+        who: "Lincoln Palsgrove IV",
+        episode: "s06e06",
+        time: "00:31:30",
+        quote:
+          "that was one of those nights I introduced Michelle and RuPaul on the dance floor of Red Zone. And I remember Ru was like, who is that?",
+        on: "introducing her to RuPaul",
+      },
+    ],
+    hostQuotes: [
+      {
+        who: "James St. James",
+        time: "00:00:36",
+        quote:
+          "Our guest today is a legend, of course. She is a reality TV star. She is a pop star. She is a voguing legend, a radio personality, a podcast personality.",
+        on: "the welcome",
+      },
+      {
+        who: "James St. James",
+        time: "00:08:40",
+        quote:
+          "there's a funny story about how your mother was pushing you to be into the club scene, which is the exact opposite of my mother.",
+        on: "her mother and the fake ID",
+      },
+      {
+        who: "James St. James",
+        time: "00:22:16",
+        quote:
+          "the look is just so beautiful. I love some of your pictures on your Instagram where it's like this is all of 1987 in one picture.",
+        on: "her 1987 pictures",
+      },
+      {
+        who: "James St. James",
+        time: "00:45:52",
+        quote: "Well, that is the Michelle Visage we know and love.",
+        on: "Seduction at number two",
+      },
+      {
+        who: "James St. James",
+        time: "01:00:44",
+        quote:
+          "And this has been the most amazing experience. I can't wait for you to come back again and tell us more about your crazy life.",
+        on: "the goodbye",
+      },
+    ],
+    story: [
+      {
+        when: "New Jersey",
+        text: "Big hair, biker shorts and a royal-blue cat eye in the teen clubs",
+        time: "00:03:33",
+      },
+      {
+        when: "17",
+        text: "Moves to New York for drama school at the Ansonia",
+        time: "00:06:49",
+      },
+      {
+        when: "Fake ID",
+        text: "Her mother gets her one; the first stop is the Palladium",
+        time: "00:10:07",
+      },
+      {
+        when: "The Underground",
+        text: "A stranger takes her downstairs to a room of voguers",
+        time: "00:10:30",
+      },
+      {
+        when: "The piers",
+        text: "Cesar Valentino pulls her into her first ball with the House of Magnifique, and she wins",
+        time: "00:11:56",
+      },
+      {
+        when: "Visage",
+        text: "A CARA jacket with mirrored letters gives her the name",
+        time: "00:20:29",
+      },
+      {
+        when: "Love Ball",
+        text: "Vogues with the Magnifiques in knee pads and a blonde ponytail",
+        time: "00:31:00",
+      },
+      {
+        when: "Seduction",
+        text: "Her girl group's Two to Make It Right goes to number two",
+        time: "00:35:52",
+      },
+      {
+        when: "1996",
+        text: "Co-hosts The RuPaul Show on VH1, 100 episodes",
+        time: "00:30:56",
+      },
+      {
+        when: "Now",
+        text: "A judge on RuPaul's Drag Race",
+        time: "00:50:25",
+      },
+    ],
+  },
+  s02e02: {
+    pronoun: "her",
+    intro: [
+      "Jayne County came to New York by Greyhound in 1967 with no clothes and no coat, and the crash pads of the Village saved her.",
+      "She marched on Christopher Street on the Stonewall night, made her stage debut in Jackie Curtis's Femme Fatale and played in Andy Warhol's Pork in New York and London.",
+      "She was the rock DJ at Max's Kansas City, then took the Electric Chairs through the London punk scene with the Police as her opening act.",
+      "Bowie came to Pork with a notepad, she swears, and KISS hired her for their loft party.",
+      "In the AFTERPARTY she tells James and Fenton about Berlin, the condom dress and the garbage outfits fans took home.",
+    ],
+    quoteOn: "on her garbage outfits",
+    wear: ["paisley red", "paisley olive"],
+    guestQuotes: [
+      {
+        who: "Bebe Buell",
+        episode: "s04e03",
+        time: "00:29:59",
+        quote:
+          "And of course, Jayne County was the pioneer of all of that. And I mean, people don't realize if there had not been Jayne County, there probably wouldn't be KISS either.",
+        on: "rock and theatre coming together",
+      },
+      {
+        who: "Brian Belovitch",
+        episode: "s02e10",
+        time: "00:53:02",
+        quote:
+          "singing in my real voice, which not many trans women other than Jayne County or Holly would do back in the day.",
+        on: "singing in her own voice",
+      },
+      {
+        who: "Tish & Snooky",
+        episode: "s05e10",
+        time: "00:35:17",
+        quote:
+          "Jayne County brought us all there and somebody's van and turned us on to the 82 club",
+        on: "Club 82",
+      },
+      {
+        who: "Dustin Pittman",
+        episode: "s04e05",
+        time: "00:37:23",
+        quote:
+          "Tony Zanetta played Andy Warhol and you know, Cherry Vanilla and you know, Jayne County and everybody was in it.",
+        on: "rehearsing Pork",
+      },
+    ],
+    hostQuotes: [
+      {
+        who: "James St. James",
+        time: "00:57:25",
+        quote: "I mean, like Fenton was saying, you had this incredible cultural impact.",
+        on: "what she set off",
+      },
+      {
+        who: "James St. James",
+        time: "00:56:07",
+        quote:
+          "I remember you were a little disappointed because the New York Dolls beat you. That famous album cover where they're all in wigs and makeup and everything like that.",
+        on: "the New York Dolls",
+      },
+    ],
+    story: [
+      {
+        when: "Atlanta",
+        text: "Goes 'wrecking' with the screaming queens on the escalators at Rich's",
+        time: "00:06:43",
+      },
+      {
+        when: "1967",
+        text: "Arrives by Greyhound with no coat and moves in with Leee Black Childers",
+        time: "00:16:07",
+      },
+      {
+        when: "1969",
+        text: "Marches on Christopher Street on the Stonewall night with Jim Fouratt",
+        time: "00:44:50",
+      },
+      {
+        when: "Femme Fatale",
+        text: "Her first lines on a New York stage, in Jackie Curtis's play",
+        time: "00:22:37",
+      },
+      {
+        when: "1971",
+        text: "Plays a Viva-like character in Warhol's Pork, at La MaMa and in London",
+        time: "00:24:53",
+      },
+      {
+        when: "Max's",
+        text: "The rock DJ at Max's Kansas City",
+        time: "00:31:29",
+      },
+      {
+        when: "MainMan",
+        text: "Bowie's management keeps her on a retainer; Wayne at the Trucks",
+        time: "00:33:23",
+      },
+      {
+        when: "London",
+        text: "Plays the Roxy with the Electric Chairs; the Police open for her",
+        time: "00:43:29",
+      },
+      {
+        when: "Berlin",
+        text: "Sings Boys in a condom dress, in a play with Romy Haag",
+        time: "01:01:47",
+      },
+      {
+        when: "Now",
+        text: "Paints Bastet and records I Don't Fit In Anywhere",
+        time: "01:05:13",
+      },
+    ],
+  },
+  s02e03: {
+    pronoun: "her",
+    intro: [
+      "Susanne Bartsch left Switzerland at 16 for swinging London, the Blitz and Taboo, and came to New York for Valentine's Day in 1981.",
+      "She brought London's young designers to the Roxy, opened a store on Thompson Street and moved into the Chelsea, where she still lives.",
+      "Her nights at Savage, Bentley's and the Copacabana brought drag, house music and the club kids together.",
+      "When AIDS took half her address book she started the Love Ball, and the Museum at FIT later showed 128 of her looks.",
+      "In the AFTERPARTY Fenton calls her the Energizer Bunny of the night.",
+    ],
+    quoteOn: "on life at the Chelsea",
+    wear: ["sequin black", "pearl brows", "turquoise pendant", "sheer black mesh", "nude lip"],
+    guestQuotes: [
+      {
+        who: "Richie Rich",
+        episode: "s04e08",
+        time: "00:41:25",
+        quote:
+          "she's like royalty, queen of the nightlife. And so turns out I met her and I fell in love",
+        on: "meeting her at the Chelsea",
+      },
+      {
+        who: "Zaldy",
+        episode: "s04e04",
+        time: "00:27:32",
+        quote: "Well, Susanne, you know, when Susanne sees something, you know, she sees it.",
+        on: "spotting talent",
+      },
+      {
+        who: "Domonique Echeverria",
+        episode: "s03e07",
+        time: "00:26:22",
+        quote: "Lady Fag helped a lot, Susanne Bartsch helped a lot. They are mothers of the scene",
+        on: "raising money for a friend",
+      },
+      {
+        who: "Michelle Visage",
+        episode: "s02e01",
+        time: "00:32:21",
+        quote: "But I would see Leigh Bowery all the time at Susanne's parties.",
+        on: "Leigh Bowery at her parties",
+      },
+      {
+        who: "Patricia Field",
+        episode: "s03e01",
+        time: "00:36:49",
+        quote:
+          "'Cause I said to Susanne, Susanne, get a table. Oh, my kids are coming, but we don't need a table.",
+        on: "the House of Field ball",
+      },
+    ],
+    hostQuotes: [
+      {
+        who: "Fenton Bailey",
+        time: "01:00:22",
+        quote:
+          "Susanne, you're a legend. so many people burn out or leave or just, self-destruct and you have just kept going, going, going like the Energizer bunny.",
+        on: "how she keeps going",
+      },
+    ],
+    story: [
+      {
+        when: "Switzerland",
+        text: "Swaps her mother's dainty shoes for hiking boots; leaves at 16",
+        time: "00:06:40",
+      },
+      {
+        when: "London",
+        text: "Swinging London, the Speakeasy and later the Blitz",
+        time: "00:07:09",
+      },
+      {
+        when: "Paris",
+        text: "Le Sept, a mini Studio 54",
+        time: "00:08:19",
+      },
+      {
+        when: "1981",
+        text: "Comes to New York for Valentine's Day, stays, and moves into the Chelsea",
+        time: "00:01:40",
+      },
+      {
+        when: "Thompson Street",
+        text: "Opens her baby-blue store and shows New London in New York at the Roxy",
+        time: "00:10:06",
+      },
+      {
+        when: "Savage",
+        text: "Her Tuesday night; Michael Musto is first at the door",
+        time: "00:24:07",
+      },
+      {
+        when: "Copacabana",
+        text: "Her glamorous monthly party in the old mafia club",
+        time: "00:34:36",
+      },
+      {
+        when: "1989",
+        text: "The first Love Ball at Roseland, for AIDS",
+        time: "00:40:58",
+      },
+      {
+        when: "2015",
+        text: "Fashion Underground at the Museum at FIT: 128 looks",
+        time: "00:55:52",
+      },
+      {
+        when: "Now",
+        text: "On Top at the Standard, and a new look in the Chelsea hallway every day",
+        time: "00:57:36",
+      },
+    ],
+  },
+  s02e04: {
+    pronoun: "her",
+    intro: [
+      "Nikki Haskell was born in Chicago, grew up in Beverly Hills and won a Hollywood twist contest judged by Bob Hope and Joan Collins.",
+      "In New York she was one of the first women brokers on Wall Street, and she says she invented the disco nap.",
+      "She went to Studio 54 almost every night and was the only one allowed in with cameras.",
+      "The Nikki Haskell Show took her from Le Club and the Underground to Manila, Rio and Cannes.",
+      "In the AFTERPARTY James calls her a pioneer who never got the credit she deserves.",
+    ],
+    quoteOn: "on the dance floor",
+    wear: ["top white", "lipstick red"],
+    guestQuotes: [],
+    hostQuotes: [
+      {
+        who: "James St. James",
+        time: "00:00:29",
+        quote:
+          "Now, today we have with us a nightlife legend. She has been around since the 60s, 70s, 80s, 90s, 2000s, and she's still with us today.",
+        on: "the welcome",
+      },
+      {
+        who: "James St. James",
+        time: "00:08:34",
+        quote: "you were the only person ever allowed in Studio 54 with cameras, am I right?",
+        on: "filming at Studio 54",
+      },
+      {
+        who: "James St. James",
+        time: "00:52:33",
+        quote: "It's pre-fame, you're talking to people before they knew how to be famous.",
+        on: "her interviews",
+      },
+      {
+        who: "James St. James",
+        time: "00:53:35",
+        quote:
+          "And that's why I don't think you get the credit you deserve because I think you were a complete natural.",
+        on: "The Nikki Haskell Show",
+      },
+      {
+        who: "James St. James",
+        time: "01:06:28",
+        quote:
+          "You are a lightning rod. You are at ground zero for so much of pop culture in the 60s, 70s, 80s, 90s.",
+        on: "her life",
+      },
+      {
+        who: "James St. James",
+        time: "01:06:46",
+        quote: "I really think you're a pioneer.",
+        on: "the goodbye",
+      },
+    ],
+    story: [
+      {
+        when: "Chicago",
+        text: "Born there; grows up in Beverly Hills from 13",
+        time: "00:01:28",
+      },
+      {
+        when: "Hollywood",
+        text: "Wins a twist contest judged by Bob Hope and Joan Collins",
+        time: "00:02:16",
+      },
+      {
+        when: "Rodeo Drive",
+        text: "The Daisy, Jack Hanson's all-black private disco",
+        time: "00:02:40",
+      },
+      {
+        when: "1965",
+        text: "Moves to New York; Le Club in jackets, ties and cocktail dresses",
+        time: "00:05:13",
+      },
+      {
+        when: "Wall Street",
+        text: "One of the first women brokers, at Drexel Burnham",
+        time: "00:06:29",
+      },
+      {
+        when: "1977",
+        text: "Studio 54 almost every night; she shoots her first show there",
+        time: "00:00:29",
+      },
+      {
+        when: "Her show",
+        text: "Shot on location at parties, never scripted, with Egon von Furstenberg",
+        time: "00:08:53",
+      },
+      {
+        when: "Manila",
+        text: "Lands an Imelda Marcos interview at the film festival",
+        time: "00:25:43",
+      },
+      {
+        when: "Xenon",
+        text: "Her orphans' Christmas party with Ricky Schroder every year",
+        time: "00:48:10",
+      },
+      {
+        when: "Now",
+        text: "Her paintings become the Ports of Call NFTs",
+        time: "00:56:16",
+      },
+    ],
+  },
+  s02e05: {
+    pronoun: "her",
+    intro: [
+      "Connie Fleming was born in Jamaica and grew up in Brooklyn, where the city was right within reach and so far away.",
+      "At 17 she found her tribe at Boy Bar, first as a fawn and then on its stage, with International Chrysis as her mentor.",
+      "Steven Meisel spotted her at the Patricia Field ball, and she walked for Thierry Mugler in Mr. Pearl's red cowgirl look.",
+      "She became New York's toughest door, from the Limelight to Be Yourself and Le Bain.",
+      "In the AFTERPARTY she and James go back through his diaries of their nights at Area, the Limelight and Robots.",
+    ],
+    quoteOn: "on the city at night",
+    wear: ["top orange", "nails silver"],
+    guestQuotes: [
+      {
+        who: "Nick Egan",
+        episode: "s05e04",
+        time: "01:01:51",
+        quote:
+          "And Sean is very proud to say that was the first ever video that had a trans person in it because we had look, Connie Girl was the black hole.",
+        on: "the black hole in the video",
+      },
+      {
+        who: "Zaldy",
+        episode: "s04e04",
+        time: "00:41:45",
+        quote:
+          "Like before, it was like very, like, it was like me, Connie Girl, Billy. There's very few drag or trans.",
+        on: "modelling back then",
+      },
+      {
+        who: "Miss Guy",
+        episode: "s03e10",
+        time: "00:18:09",
+        quote:
+          "And then we went to Boy Bar. And saw Connie, Glamamore and Shannon do a show and I was just blown away",
+        on: "his first night at Boy Bar",
+      },
+      {
+        who: "Richie Rich",
+        episode: "s04e08",
+        time: "00:17:24",
+        quote:
+          "It turned out to be George Michael's Too Funky video with all the supermodels and Connie Girl and Tyra and everybody.",
+        on: "Too Funky",
+      },
+    ],
+    hostQuotes: [
+      {
+        who: "James St. James",
+        time: "00:16:45",
+        quote:
+          "Well you know, you are everybody's Miss Boy Bar. In our heart, you are always Miss Boy Bar.",
+        on: "Miss Boy Bar",
+      },
+      {
+        who: "James St. James",
+        time: "00:29:33",
+        quote: "So you knew what you were doing when you hit the runway.",
+        on: "the runway",
+      },
+    ],
+    story: [
+      {
+        when: "Brooklyn",
+        text: "The D train over the Williamsburg Bridge, the city lit up",
+        time: "00:03:21",
+      },
+      {
+        when: "17",
+        text: "Her first club, the Funhouse, with Jellybean spinning",
+        time: "00:04:16",
+      },
+      {
+        when: "Antique Boutique",
+        text: "Meets David Glamamore over a Mr. Blackwell dress",
+        time: "00:07:33",
+      },
+      {
+        when: "Boy Bar",
+        text: "Matthew's Thursday shows: painting backdrops, then on the stage",
+        time: "00:12:34",
+      },
+      {
+        when: "Mentor",
+        text: "International Chrysis: her rehearsal is a complete lesson",
+        time: "00:19:35",
+      },
+      {
+        when: "House of Field",
+        text: "Steven Meisel spots her at the Patricia Field ball",
+        time: "00:28:19",
+      },
+      {
+        when: "Mugler",
+        text: "Stomps the runway in Mr. Pearl's red bugle-bead cowgirl look",
+        time: "00:30:04",
+      },
+      {
+        when: "1990",
+        text: "Her first door, with Eric Conrad",
+        time: "00:30:35",
+      },
+      {
+        when: "2001",
+        text: "On Danny Tenaglia's door at Be Yourself on 9/11",
+        time: "00:55:22",
+      },
+      {
+        when: "Now",
+        text: "Works with Lady Fag at Le Bain",
+        time: "00:57:47",
+      },
+    ],
+  },
+  s02e06: {
+    pronoun: "his",
+    me: ["Heidi Hole"],
+    intro: [
+      "Michael Schmidt grew up in Kansas City, where his friend Nick Cave showed him that art is a way of life.",
+      "He came to New York in 1983 with about $40, and Annie Flanders walked him into Area on his first night.",
+      "At Erickson Beamon he found chain mail, and a dress in a SoHo window brought Cher to his door, then Tina Turner.",
+      "In 1993 he started Squeezebox at Don Hill's, where Hedwig and the Angry Inch was tried out.",
+      "In the AFTERPARTY he tells James about Debbie Harry's razor blades, Dita's 3D-printed gown and Lil Nas X's armour.",
+    ],
+    quoteOn: "on creating a moment",
+    wear: ["cap black", "chain silver", "tee black"],
+    guestQuotes: [
+      {
+        who: "Eric Goode",
+        episode: "s03e06",
+        time: "00:15:58",
+        quote:
+          "That's when Michael Schmidt was just a child and he was just starting out. He helped in fashion.",
+        on: "Area's Fashion theme",
+      },
+      {
+        who: "Miss Guy",
+        episode: "s03e10",
+        time: "00:37:29",
+        quote:
+          "And me and Michael Schmidt and Lauren and Martine were all roommates at that time. And so we started Squeezebox.",
+        on: "starting Squeezebox",
+      },
+      {
+        who: "Miss Guy",
+        episode: "s03e10",
+        time: "00:04:59",
+        quote: "We become pretty friendly through Michael Schmidt.",
+        on: "getting to know Debbie Harry",
+      },
+    ],
+    hostQuotes: [
+      {
+        who: "James St. James",
+        time: "00:10:29",
+        quote: "the makeup on point, I mean, everything about you screamed, I belong in Area.",
+        on: "his first nights at Area",
+      },
+      {
+        who: "James St. James",
+        time: "00:34:57",
+        quote: "It's incredible how much you went out, but how much you actually got accomplished.",
+        on: "his nights out",
+      },
+      {
+        who: "James St. James",
+        time: "00:56:42",
+        quote: "So you were responsible for John Cameron Mitchell.",
+        on: "Hedwig at Squeezebox",
+      },
+    ],
+    story: [
+      {
+        when: "Kansas City",
+        text: "Grows up with Nick Cave, who shows him art is a way of life",
+        time: "00:11:28",
+      },
+      {
+        when: "1983",
+        text: "Comes to New York for Diana Ross in Central Park; Madonna at the Ritz for $2",
+        time: "00:06:02",
+      },
+      {
+        when: "Area",
+        text: "Annie Flanders walks him in on his first night",
+        time: "00:08:27",
+      },
+      {
+        when: "Erickson Beamon",
+        text: "Finds chain mail at the jewellery company",
+        time: "00:15:59",
+      },
+      {
+        when: "Diane B",
+        text: "Cher sees his chain-mail dress in the window",
+        time: "00:19:14",
+      },
+      {
+        when: "Los Angeles",
+        text: "A Bon Jovi line, and he dresses the rockers",
+        time: "00:27:08",
+      },
+      {
+        when: "Palladium",
+        text: "Builds a room with Nightclubbing spelled out in Braille on the floor",
+        time: "00:46:09",
+      },
+      {
+        when: "1993",
+        text: "Starts Squeezebox at Don Hill's; Hedwig is tried out there",
+        time: "00:50:33",
+      },
+      {
+        when: "2012",
+        text: "Dita Von Teese's 3D-printed gown",
+        time: "00:58:59",
+      },
+      {
+        when: "Now",
+        text: "Lil Nas X's golden tearaway armour, with Versace",
+        time: "01:06:13",
+      },
+    ],
+  },
+  s02e07: {
+    pronoun: "her",
+    first: "Jenny",
+    intro: [
+      "Jenny Talia grew up in Manhattan, snuck out to Mars and got past the door at The Building after a makeover at Patricia Field's.",
+      "In its glass-cube VIP room she found the club kids, and later she won Michael Alig's Queen of Manhattan contest.",
+      "She was bald at 16, on The Phil Donahue Show in a borrowed mask, then walked for Gaultier and modelled for Calvin Klein.",
+      "Jeremy Scott called her his first muse, and today she runs the Lower East Side Girls Club.",
+      "In the AFTERPARTY James apologises for how he wrote about her in his book.",
+    ],
+    quoteOn: "on the club kids",
+    wear: ["satin silver-grey", "headband black", "tattoo ink"],
+    guestQuotes: [
+      {
+        who: "Moby",
+        episode: "s01e09",
+        time: "00:05:33",
+        quote:
+          "Waltpaper was there and Jenny Talia and I walked in and I was like wow everybody here is so much cooler than me",
+        on: "a club kid dinner",
+      },
+      {
+        who: "Kenneth Hash",
+        episode: "s06e10",
+        time: "00:04:43",
+        quote: "And so, and then Jenny was bald with piercings and like really futuristic.",
+        on: "her look",
+      },
+      {
+        who: "Kenneth Hash",
+        episode: "s06e10",
+        time: "00:22:35",
+        quote:
+          "Jenny made it and we were twins and we went to our first Wigstock together in wig skirts",
+        on: "the Wigstock wig skirts",
+      },
+      {
+        who: "Richie Rich",
+        episode: "s04e08",
+        time: "00:25:41",
+        quote: "Oh God, I miss Jenny Talia.",
+        on: "his old crew",
+      },
+      {
+        who: "Richie Rich",
+        episode: "s04e08",
+        time: "00:26:17",
+        quote: "And Jenny's in the Lower East Side Girls Club right now, still with her mom.",
+        on: "the Girls Club",
+      },
+    ],
+    hostQuotes: [
+      {
+        who: "James St. James",
+        time: "00:01:00",
+        quote:
+          "You are a club kid icon. You are a model, a muse, former it girl, former queen of Manhattan.",
+        on: "the welcome",
+      },
+    ],
+    story: [
+      {
+        when: "Manhattan",
+        text: "Born there to Mama Lou, a Lower East Side party girl",
+        time: "00:07:03",
+      },
+      {
+        when: "Mars",
+        text: "Her first club, sneaking out with high-school friends",
+        time: "00:04:47",
+      },
+      {
+        when: "The Building",
+        text: "Redone at Pat Field's, she gets past the door and finds her tribe",
+        time: "00:05:12",
+      },
+      {
+        when: "16",
+        text: "On The Phil Donahue Show in a borrowed gimp mask",
+        time: "00:10:12",
+      },
+      {
+        when: "The Tunnel",
+        text: "Nina Hagen signs her bald head at a New Year show",
+        time: "00:16:51",
+      },
+      {
+        when: "Paris",
+        text: "Her first runway, for Jean Paul Gaultier",
+        time: "00:20:25",
+      },
+      {
+        when: "Calvin Klein",
+        text: "A full page in Vogue next to Kate Moss",
+        time: "00:21:18",
+      },
+      {
+        when: "Queen of Manhattan",
+        text: "Wins in James's borrowed wig and pink prom dress",
+        time: "00:26:41",
+      },
+      {
+        when: "Jeremy Scott",
+        text: "His first muse, from his Pratt days",
+        time: "00:28:45",
+      },
+      {
+        when: "Now",
+        text: "Co-executive director of the Lower East Side Girls Club",
+        time: "00:41:58",
+      },
+    ],
+  },
+  s02e08: {
+    pronoun: "his",
+    intro: [
+      "Michelangelo Signorile grew up on Staten Island, studied journalism at Syracuse and found his first job in the phone book.",
+      "He wrote items for Suzy, Liz Smith and Page Six, then got his own gossip column and a seat at every party.",
+      "In 1988 ACT UP changed his life: he joined the media committee and was arrested at his first protest.",
+      "He helped start OutWeek, whose Malcolm Forbes story made headlines, and wrote Queer in America.",
+      "In the AFTERPARTY he and James relive the Gaultier lookalike contest and the night James kept him out of the World.",
+    ],
+    quoteOn: "on ACT UP and the scene",
+    wear: ["sweater navy", "frames black"],
+    guestQuotes: [
+      {
+        who: "Michael Musto",
+        episode: "s01e02",
+        time: "00:22:03",
+        quote:
+          "And Michelangelo and I were both approached at Limelight by this hot guy named Adam who told us about ACT UP.",
+        on: "finding ACT UP",
+      },
+      {
+        who: "Michael Musto",
+        episode: "s01e02",
+        time: "00:23:02",
+        quote:
+          "You know, this was just me and Michelangelo basically calling out homophobia when nobody else was doing it.",
+        on: "calling out homophobia",
+      },
+    ],
+    hostQuotes: [
+      {
+        who: "James St. James",
+        time: "00:57:56",
+        quote:
+          "I think we all owe you a debt of gratitude for what you've done for the gay society.",
+        on: "what he did",
+      },
+      {
+        who: "James St. James",
+        time: "00:20:05",
+        quote:
+          "And it was a thundering ovation and Gaultier fell on the floor. He was laughing so hard. And you were flown off to Paris and walked in the show.",
+        on: "the Gaultier lookalike contest",
+      },
+      {
+        who: "James St. James",
+        time: "00:22:43",
+        quote: "Do you remember when I didn't let you into the World on opening night?",
+        on: "The World's opening night",
+      },
+      {
+        who: "James St. James",
+        time: "00:25:03",
+        quote:
+          "By the end of the night, we were best friends again, and we were running around to Save the Robots. That used to happen a lot.",
+        on: "making up",
+      },
+    ],
+    story: [
+      {
+        when: "Staten Island",
+        text: "Grows up there and goes to Catholic school",
+        time: "00:02:22",
+      },
+      {
+        when: "Syracuse",
+        text: "Studies journalism and finds the gay bars",
+        time: "00:06:06",
+      },
+      {
+        when: "Press agent",
+        text: "Writes items for Suzy, Liz Smith and Page Six",
+        time: "00:09:27",
+      },
+      {
+        when: "Nightlife",
+        text: "His own gossip column in Nightlife magazine",
+        time: "00:16:53",
+      },
+      {
+        when: "Palladium",
+        text: "Wins Gaultier's lookalike contest in fake Prince Charles ears",
+        time: "00:19:19",
+      },
+      {
+        when: "1988",
+        text: "Joins ACT UP and is arrested at his first protest",
+        time: "00:35:56",
+      },
+      {
+        when: "1989",
+        text: "Helps start OutWeek",
+        time: "00:41:35",
+      },
+      {
+        when: "1990",
+        text: "OutWeek's Malcolm Forbes story",
+        time: "00:46:01",
+      },
+      {
+        when: "1993",
+        text: "Queer in America",
+        time: "00:00:25",
+      },
+      {
+        when: "Now",
+        text: "Hosts his radio show on Sirius XM",
+        time: "00:00:25",
+      },
+    ],
+  },
+  s02e09: {
+    pronoun: "her",
+    intro: [
+      "Linda Simpson grew up in Minnesota reading the Village Voice and Interview, and used college to get to New York.",
+      "At the Pyramid she found a punkish new drag, and Tabboo! gave her the name Linda.",
+      "Her zine My Comrade ran from 1987 to 1994, and her Wednesday party Channel 69 had RuPaul on the bill.",
+      "She played the made-up it-girl Anna Banana at Red Zone and performed at Wigstock for years.",
+      "Her snapshots from 1987 to 1995 became The Drag Explosion, and in the AFTERPARTY she tells James why drag exploded and then went quiet.",
+    ],
+    quoteOn: "on the Red Zone night",
+    wear: ["sequin pink", "lace raspberry", "earring gold"],
+    guestQuotes: [
+      {
+        who: "Waltpaper",
+        episode: "s01e06",
+        time: "00:26:59",
+        quote: "And I had been hired and sort of discovered by Linda Simpson.",
+        on: "being discovered",
+      },
+      {
+        who: "Waltpaper",
+        episode: "s01e06",
+        time: "00:18:32",
+        quote:
+          "it took me a while after I met Linda Simpson and saw Ru perform at Pyramid. I was like, oh, it's not Diahann Carroll.",
+        on: "RuPaul at the Pyramid",
+      },
+      {
+        who: "Larry Tee",
+        episode: "s03e08",
+        time: "00:06:41",
+        quote:
+          "They are recycling that whole era so thoroughly with these new books, like Waltpaper's books, and there's a Michael Economy book, and there's a Linda Simpson book",
+        on: "the new books",
+      },
+      {
+        who: "Nora Burns",
+        episode: "s06e05",
+        time: "00:55:15",
+        quote: "We're going to the Pyramid and we're watching Linda Simpson walk a ball.",
+        on: "an 80s sketch written by AI",
+      },
+    ],
+    hostQuotes: [
+      {
+        who: "James St. James",
+        time: "00:01:22",
+        quote: "Welcome to the show, legendary legend, the iconic Linda Simpson.",
+        on: "the welcome",
+      },
+      {
+        who: "Fenton Bailey",
+        time: "01:02:32",
+        quote: "So I think that that's what's so special and amazing about what you have done.",
+        on: "her photos",
+      },
+    ],
+    story: [
+      {
+        when: "Minnesota",
+        text: "Grows up in St. Paul reading the Village Voice and Interview",
+        time: "00:03:22",
+      },
+      {
+        when: "NYU",
+        text: "Uses college to get to New York",
+        time: "00:04:36",
+      },
+      {
+        when: "1986",
+        text: "Pitches a Pyramid float for Pride; Tabboo! suggests the name Linda",
+        time: "00:18:13",
+      },
+      {
+        when: "1987",
+        text: "Starts My Comrade, her zine",
+        time: "00:00:40",
+      },
+      {
+        when: "Red Zone",
+        text: "Plays Anna Banana, an it-girl who didn't exist",
+        time: "00:27:54",
+      },
+      {
+        when: "1990",
+        text: "Starts Channel 69 at the Pyramid with Dany Johnson",
+        time: "00:23:46",
+      },
+      {
+        when: "Wigstock",
+        text: "Performs for years, and bombs one year",
+        time: "00:31:24",
+      },
+      {
+        when: "New York magazine",
+        text: "On the fold-out drag cover with Lypsinka",
+        time: "00:58:00",
+      },
+      {
+        when: "2015",
+        text: "The Drag Explosion slideshow",
+        time: "00:01:06",
+      },
+      {
+        when: "Now",
+        text: "The Drag Explosion book, with Domain",
+        time: "00:45:17",
+      },
+    ],
+  },
+  s02e10: {
+    pronoun: "his",
+    me: ["Tish Gervais"],
+    intro: [
+      "Brian Belovitch did his first drag with the RISD kids in Providence and came to New York in 1974 to transition.",
+      "As Natalia and then Tish Gervais he lived the 70s and 80s at the Gilded Grape, the 220 and Hurrah, where Antonio Lopez spotted Tish dancing.",
+      "Tish got into Studio 54 on opening night, lived as an army wife in Germany and walked the pink carpet at Fellini's Ginger and Fred premiere.",
+      "Brian later went back to living as Brian and wrote it all down in Trans Figured.",
+      "In the AFTERPARTY he looks back on Tish with James, Fenton and Randy.",
+    ],
+    quoteOn: "on the gender binary",
+    wear: ["glasses coral", "polo black"],
+    guestQuotes: [],
+    hostQuotes: [
+      {
+        who: "James St. James",
+        time: "00:03:47",
+        quote: "Honey, you have never been more glamorous in your life that night.",
+        on: "the Fellini premiere",
+      },
+      {
+        who: "James St. James",
+        time: "00:36:41",
+        quote: "When you're one of Antonio's girls, he sends you to Studio 54 for opening night.",
+        on: "Antonio Lopez",
+      },
+      {
+        who: "James St. James",
+        time: "01:06:49",
+        quote: "All eyes turn to Tish. Hard to compete with Tish in a room.",
+        on: "Tish",
+      },
+      {
+        who: "Fenton Bailey",
+        time: "01:08:08",
+        quote: "There was something of an angel about you. you were always so lovely and so nice",
+        on: "Tish in the 80s",
+      },
+      {
+        who: "Randy Barbato",
+        time: "01:07:07",
+        quote: "Have you made peace with Tish and do you look back on her with love, right?",
+        on: "making peace",
+      },
+    ],
+    story: [
+      {
+        when: "Rhode Island",
+        text: "First drag with the RISD kids in Providence",
+        time: "00:14:17",
+      },
+      {
+        when: "1974",
+        text: "Comes to New York to transition",
+        time: "00:02:09",
+      },
+      {
+        when: "Gilded Grape",
+        text: "The club for trans women and drag queens on Eighth Avenue",
+        time: "00:15:05",
+      },
+      {
+        when: "Hurrah",
+        text: "Antonio Lopez spots Tish dancing and draws her",
+        time: "00:34:05",
+      },
+      {
+        when: "1977",
+        text: "Tish wins Miss 220 and wears the crown for a year",
+        time: "00:28:43",
+      },
+      {
+        when: "Studio 54",
+        text: "In on opening night through the back door",
+        time: "00:36:44",
+      },
+      {
+        when: "Germany",
+        text: "An army wife on a base",
+        time: "00:41:29",
+      },
+      {
+        when: "1986",
+        text: "The pink carpet at Fellini's Ginger and Fred premiere",
+        time: "00:01:45",
+      },
+      {
+        when: "Dukes and Divas",
+        text: "Sings in her real voice in Gabriel Rotello's shows",
+        time: "00:52:16",
+      },
+      {
+        when: "Now",
+        text: "Writes Trans Figured and counsels trans and gay kids in Queens",
+        time: "01:00:00",
+      },
+    ],
+  },
+  s02e11: {
+    pronoun: "his",
+    intro: [
+      "Richard Boch grew up on Long Island, came in for the bands at CBGB and moved to New York in 1976 for a graduate school he never went to.",
+      "From early 1979 to the end of 1980 he was the doorman at the Mudd Club on White Street.",
+      "He saw Basquiat on the dance floor, X on the stage and William Burroughs at a reading, then worked at the Peppermint Lounge and Mickey Ruskin's One University Place.",
+      "His 2017 book The Mudd Club took five years and nearly 200 interviews.",
+      "In the AFTERPARTY he tells James and Fenton who got in and why.",
+    ],
+    quoteOn: "on the Mudd Club",
+    wear: ["charcoal shirt", "frame black"],
+    guestQuotes: [
+      {
+        who: "Chi Chi Valenti",
+        episode: "s06e03",
+        time: "00:22:07",
+        quote:
+          "And Richard and I famously, we were shot at, we had a dead frozen bird thrown at us.",
+        on: "working the Mudd Club door",
+      },
+      {
+        who: "Johnny Dynell",
+        episode: "s06e03",
+        time: "00:28:13",
+        quote:
+          "there were hundreds and hundreds of people in the street going Richard, Richard, trying to get away. You know, like trying to get in.",
+        on: "the crowd outside",
+      },
+    ],
+    hostQuotes: [
+      {
+        who: "James St. James",
+        time: "00:00:53",
+        quote:
+          "he was the doorman at the legendary punk rock post-punk new wave, no wave, art space, performance space, and nightclub, the Mudd Club, on 77 White Street in Tribeca in New York.",
+        on: "the welcome",
+      },
+      {
+        who: "James St. James",
+        time: "00:01:19",
+        quote:
+          "And this, your book right here, The Mudd Club, is an exhaustive and fascinating look at the other legend of the time.",
+        on: "his book",
+      },
+      {
+        who: "James St. James",
+        time: "00:03:00",
+        quote: "your memory for clothes and specific conversations is just spot on.",
+        on: "his memory",
+      },
+      {
+        who: "Fenton Bailey",
+        time: "01:04:44",
+        quote: "I hope we can have you back because I sense we just scratched the surface.",
+        on: "the goodbye",
+      },
+    ],
+    story: [
+      {
+        when: "Long Island",
+        text: "Comes in to CBGB for Television, Talking Heads, the Ramones and Patti Smith",
+        time: "00:07:31",
+      },
+      {
+        when: "1976",
+        text: "Moves to Bleecker and Sullivan for graduate school and never goes to class",
+        time: "00:06:49",
+      },
+      {
+        when: "The Ballroom",
+        text: "Tends bar; Ethel Merman walks in",
+        time: "00:08:38",
+      },
+      {
+        when: "1979",
+        text: "Becomes the Mudd Club's doorman",
+        time: "00:00:53",
+      },
+      {
+        when: "Mudd Club",
+        text: "Basquiat, still SAMO, on the dance floor",
+        time: "00:23:52",
+      },
+      {
+        when: "1980",
+        text: "X play the Mudd Club, one of the greatest bands he ever heard",
+        time: "00:29:42",
+      },
+      {
+        when: "Peppermint Lounge",
+        text: "Works the door for Rudolf Piper and Jim Fouratt",
+        time: "00:27:58",
+      },
+      {
+        when: "1981",
+        text: "Drops in on the Clash at Bond's every night of their run",
+        time: "00:58:16",
+      },
+      {
+        when: "One University Place",
+        text: "Manages Mickey Ruskin's dining room",
+        time: "00:52:59",
+      },
+      {
+        when: "2017",
+        text: "Publishes The Mudd Club",
+        time: "00:01:19",
+      },
+    ],
+  },
   s05e04: {
     pronoun: "his",
     intro: [
