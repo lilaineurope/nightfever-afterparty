@@ -903,6 +903,8 @@ import ravenPhoto from "@/assets/people/raven-photo.webp";
 import ravenPolaroid from "@/assets/people/raven-polaroid.webp";
 import nicoleKidmanPhoto from "@/assets/people/nicole-kidman-photo.webp";
 import nicoleKidmanPolaroid from "@/assets/people/nicole-kidman-polaroid.webp";
+import alPacinoPhoto from "@/assets/people/al-pacino-photo.webp";
+import alPacinoPolaroid from "@/assets/people/al-pacino-polaroid.webp";
 import annieLennoxPhoto from "@/assets/people/annie-lennox-photo.webp";
 import annieLennoxPolaroid from "@/assets/people/annie-lennox-polaroid.webp";
 import adamAntPhoto from "@/assets/people/adam-ant-photo.webp";
@@ -1497,6 +1499,7 @@ export const PERSON_PORTRAITS: Record<string, PersonPortrait> = {
   "michelle-saunders": { photo: michelleSaundersPhoto, polaroid: michelleSaundersPolaroid, focus: "30%", credit: "Illustration made with Gemini, not a photo" },
   "raven": { photo: ravenPhoto, polaroid: ravenPolaroid, focus: "30%", credit: "Illustration made with Gemini, not a photo" },
   "nicole-kidman": { photo: nicoleKidmanPhoto, polaroid: nicoleKidmanPolaroid, focus: "30%", credit: "Illustration made with Gemini, not a photo" },
+  "al-pacino": { photo: alPacinoPhoto, polaroid: alPacinoPolaroid, focus: "30%", credit: "Illustration made with Gemini, not a photo" },
   "annie-lennox": { photo: annieLennoxPhoto, polaroid: annieLennoxPolaroid, focus: "30%", credit: "Illustration made with Gemini, not a photo" },
   "adam-ant": { photo: adamAntPhoto, polaroid: adamAntPolaroid, focus: "30%", credit: "Illustration made with Gemini, not a photo" },
   "timothy-leary": { photo: timothyLearyPhoto, polaroid: timothyLearyPolaroid, focus: "30%", credit: "Illustration made with Gemini, not a photo" },
