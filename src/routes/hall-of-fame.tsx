@@ -12,6 +12,7 @@ import wall from "@/assets/hall-of-fame-wall.webp";
 import wallPhone from "@/assets/hall-of-fame-wall-phone.webp";
 
 // The Hall of Fame page (Lisa, 21 Nov 2026: "create the hall of fame website with top 10 on top"): one top 100 - the
+// Portrait frames (Lisa, 2 Dec 2026): pink for podcast guests, grey for other people, black for In memoriam - like the polaroid outlines.
 // Hall of Fame top 10 with their gold stamps first, then places 11-100, the great connectors, with the pink sticker.
 // The order comes from src/lib/mentor-rank.ts and src/lib/connector-rank.ts; the data from the server (hall-of-fame.server.ts).
 
@@ -134,7 +135,7 @@ function TopTen({ top }: { top: HallOfFameView["top"] }) {
             >
               <button type="button" onClick={toggle(i)} className="relative block w-28 shrink-0 cursor-pointer sm:w-36" aria-expanded={open === i} aria-label={`Who ${t.name} helped`}>
                 {t.pic ? (
-                  <img src={t.pic} alt={t.name} loading="lazy" className="aspect-square w-full border-2 border-pink object-cover" />
+                  <img src={t.pic} alt={t.name} loading="lazy" className={`aspect-square w-full border-2 object-cover ${t.guest ? "border-pink" : t.memoriam ? "border-[#111]" : "border-[#969492]"}`} />
                 ) : (
                   <span className="block py-4"><HallOfFameBadge rank={t.rank} plain /></span>
                 )}
