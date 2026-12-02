@@ -4571,4 +4571,975 @@ export const AP2_CONTENT: Record<string, Ap2Content> = {
       },
     ],
   },
+  s04e01: {
+    pronoun: "her",
+    intro: [
+      "Daphne Guinness spent her childhood summers in an old monastery above Cadaqués, where Salvador Dalí told her to save the snails her mother was cooking.",
+      "In the 80s she lived in New York with her sister Catherine, and Steve Rubell was the only one who could get her out of the house.",
+      "Isabella Blow spotted her across the room at Claridge's, changed her life and introduced her to David LaChapelle, her closest collaborator ever since.",
+      "David Bowie told Tony Visconti she could be a pop star, and Tony has produced her albums since Optimist in Black.",
+      "In the AFTERPARTY she tells James and Fenton about changing clothes in the Barneys window and her new album, Sleep.",
+    ],
+    quoteOn: "on writing a song",
+    wear: ["jacket black", "silk scarf cream", "tortoiseshell", "nail red"],
+    guestQuotes: [],
+    hostQuotes: [
+      {
+        who: "Fenton Bailey",
+        time: "00:01:28",
+        quote:
+          "It feels very propitious to be doing this with you. Night fever at the time of the eclipse.",
+        on: "recording on the eclipse",
+      },
+      {
+        who: "Fenton Bailey",
+        time: "00:02:44",
+        quote:
+          "Daphne, this happens a lot. Don't worry about it. James is always being hauled away by security.",
+        on: "James and her bodyguards",
+      },
+      {
+        who: "James St. James",
+        time: "00:19:45",
+        quote: "Dali was wonderful, but Gala was very standoffish and very unapproachable.",
+        on: "Dalí and Gala",
+      },
+      {
+        who: "James St. James",
+        time: "00:20:58",
+        quote: "I see your face in hers.",
+        on: "her grandmother Diana Mitford",
+      },
+      {
+        who: "James St. James",
+        time: "00:42:38",
+        quote:
+          "When you're all gussied up in some fabulous outfit and walking down the street, people have to go a little bananas when they see you.",
+        on: "walking down the street",
+      },
+      {
+        who: "James St. James",
+        time: "01:04:15",
+        quote: "Next time I see you, I promise I won't lunge at you.",
+        on: "the goodbye",
+      },
+    ],
+    story: [
+      { when: "Cadaqués", text: "Summers in an old monastery above the village", time: "00:12:14" },
+      {
+        when: "Salvador Dalí",
+        text: "Tells her to save the snails her mother cooks",
+        time: "00:16:20",
+      },
+      {
+        when: "England",
+        text: "Back at school nobody believes her summers; detention",
+        time: "00:18:42",
+      },
+      { when: "1980s", text: "Lives in New York with her sister Catherine", time: "00:30:31" },
+      {
+        when: "Steve Rubell",
+        text: "The only one who gets her out of the house",
+        time: "00:31:30",
+      },
+      { when: "Claridge's", text: "Isabella Blow spots her across the room", time: "00:36:36" },
+      {
+        when: "David LaChapelle",
+        text: "Isabella's biggest gift: 25 years of work together",
+        time: "00:45:17",
+      },
+      { when: "Barneys", text: "Changes her clothes in the shop window", time: "00:07:43" },
+      {
+        when: "Ireland",
+        text: "Writes her first songs after her brother's death",
+        time: "00:08:26",
+      },
+      {
+        when: "David Bowie",
+        text: "Tells Tony Visconti she could be a pop star",
+        time: "00:07:20",
+      },
+      { when: "2024", text: "Sleep, her new album, just out", time: "00:00:38" },
+    ],
+  },
+  s04e02: {
+    pronoun: "his",
+    intro: [
+      "Mickey Boardman was born in Chicago, majored in Spanish and moved to New York to study fashion at Parsons.",
+      "He interned at Paper, took over the phones when Maggie McCormick quit, and after he failed a class at Parsons he never left.",
+      "His first interview, Rupert Everett on the Peninsula Hotel roof, paid $35, and he has been Paper's Mr. Mickey for some 30 years.",
+      "In 2014 he suggested making the Kim Kardashian issue all about breaking the internet.",
+      "In the AFTERPARTY he tells James, Fenton and Randy about Paper's family, getting sober and his bad movie club with Lynn Yaeger and Michael Musto.",
+    ],
+    quoteOn: "on blending in",
+    wear: ["polo black", "glasses black"],
+    guestQuotes: [
+      {
+        who: "Michael Musto",
+        episode: "s01e02",
+        time: "00:02:18",
+        quote:
+          "Mr. Mickey took me to a dinner at a place called Veronica at a photographic museum, and it was just like nothing had ever changed.",
+        on: "dinner with Mr. Mickey",
+      },
+    ],
+    hostQuotes: [
+      {
+        who: "Randy Barbato",
+        time: "01:03:47",
+        quote:
+          "I think that paper was actually, James, a big inspiration also behind the whole idea of doing Night Fever.",
+        on: "Paper and Night Fever",
+      },
+      {
+        who: "James St. James",
+        time: "00:04:18",
+        quote: "Let's do the Mr. Mickey origin story. You're an Illinois boy.",
+        on: "the origin story",
+      },
+      {
+        who: "James St. James",
+        time: "00:36:29",
+        quote: "Of course, we have to have both Lauren and Lynn on the show",
+        on: "Lauren Ezersky and Lynn Yaeger",
+      },
+      {
+        who: "James St. James",
+        time: "01:10:43",
+        quote:
+          "No one else will ever play these games, so I'm probably just gonna call you sometimes at three in the morning",
+        on: "the lightning round",
+      },
+      {
+        who: "Fenton Bailey",
+        time: "01:03:36",
+        quote: "Well, Mickey, it's always, it's always such a pleasure to talk to you.",
+        on: "the goodbye",
+      },
+    ],
+    story: [
+      {
+        when: "Chicago",
+        text: "Born there; Mr. GQ in designer jeans, friends with the cheerleaders",
+        time: "00:13:39",
+      },
+      {
+        when: "Spain",
+        text: "A Spanish major; meets Alex Kuczynski, who leads him to Paper",
+        time: "00:04:47",
+      },
+      {
+        when: "Parsons",
+        text: "Moves to New York to study fashion; fails a senior-year class",
+        time: "00:05:50",
+      },
+      {
+        when: "Paper",
+        text: "Interns, then takes over Maggie McCormick's phones",
+        time: "00:18:33",
+      },
+      {
+        when: "Rupert Everett",
+        text: "His first interview: 250 words for $35, on the Peninsula roof",
+        time: "00:23:13",
+      },
+      {
+        when: "Wigstock",
+        text: "His first big feature, still in Tompkins Square Park",
+        time: "00:24:50",
+      },
+      { when: "Rehab", text: "Kim Hastreiter: go to rehab or leave Paper", time: "00:32:45" },
+      {
+        when: "Fashion Week",
+        text: "Lauren Ezersky introduces him to Lynn Yaeger on the press bus",
+        time: "00:36:27",
+      },
+      {
+        when: "2014",
+        text: "Break the Internet: Kim Kardashian, shot by Jean-Paul Goude",
+        time: "00:44:19",
+      },
+      {
+        when: "Now",
+        text: "Paper's director of special projects, some 30 years on",
+        time: "00:00:45",
+      },
+    ],
+  },
+  s04e03: {
+    pronoun: "her",
+    intro: [
+      "Bebe Buell drove her parents' Cadillac to Georgetown at 17, and in 1972 Eileen Ford brought her to New York to model.",
+      "Max's Kansas City became her rock and roll gallery, where she sat at Andy Warhol's table, saw Bowie's first Ziggy night and found her way thanks to the drag queens.",
+      "She was a Playboy Playmate, Todd Rundgren's partner through the 70s and a lifelong friend of Mick Jagger, who took her to John Lennon's for her 21st birthday.",
+      "In the 80s she sang with the B-Sides and the Gargoyles, then managed her daughter Liv Tyler's career.",
+      "In the AFTERPARTY she tells James and Fenton why she is not a groupie and about her memoirs, Rebel Heart and Rebel Soul.",
+    ],
+    quoteOn: "on finding Max's",
+    wear: ["leopard tan", "top black", "earbud turquoise"],
+    guestQuotes: [],
+    hostQuotes: [
+      {
+        who: "James St. James",
+        time: "00:04:33",
+        quote: "So you were a model who was a muse to many men. And I think that's the difference.",
+        on: "not a groupie",
+      },
+      {
+        who: "James St. James",
+        time: "00:05:30",
+        quote:
+          "you describe Max's in Rebel Soul as being filled with rock stars, poets, drag queens, drug dealers, drug addicts, sluts, movie stars, photographers, and hustlers, all making live theater every single night.",
+        on: "Max's in Rebel Soul",
+      },
+      {
+        who: "James St. James",
+        time: "00:19:26",
+        quote: "we can stop right there because I'm living through you right now.",
+        on: "tea with Dalí",
+      },
+      {
+        who: "James St. James",
+        time: "00:53:40",
+        quote:
+          "But that feeling of walking in with Led Zeppelin, it must have, I mean, it must have been pretty heady",
+        on: "Led Zeppelin",
+      },
+      {
+        who: "James St. James",
+        time: "01:11:29",
+        quote:
+          "But there's more heart, there's more heart to your soul than there was soul to your heart.",
+        on: "Rebel Heart and Rebel Soul",
+      },
+      {
+        who: "James St. James",
+        time: "01:13:38",
+        quote: "But this is gonna be an amazing episode and we could do a whole series with you.",
+        on: "the goodbye",
+      },
+    ],
+    story: [
+      {
+        when: "Georgetown",
+        text: "At 17 takes her parents' Cadillac and meets the glitter kids",
+        time: "00:08:50",
+      },
+      { when: "1972", text: "Eileen Ford brings her to New York to model", time: "00:07:14" },
+      {
+        when: "Max's Kansas City",
+        text: "Her rock and roll gallery; the drag queens show her the way",
+        time: "00:05:13",
+      },
+      {
+        when: "St. Regis",
+        text: "Dalí puts her magazines on his tab and asks her up to tea",
+        time: "00:16:46",
+      },
+      {
+        when: "Max's",
+        text: "Bowie walks in with orange hair: his new Ziggy look",
+        time: "00:23:19",
+      },
+      { when: "1973", text: "Her first Playboy pictorial, Lingering Lingerie", time: "00:46:29" },
+      { when: "1974", text: "Meets Jimmy Page in the Riot House elevator", time: "00:50:03" },
+      {
+        when: "1974",
+        text: "Mick Jagger takes her to John Lennon's for her 21st",
+        time: "00:54:13",
+      },
+      { when: "1980s", text: "Sings with the B-Sides and the Gargoyles", time: "01:05:34" },
+      {
+        when: "1991",
+        text: "It becomes public that Liv's father is Steven Tyler",
+        time: "01:06:31",
+      },
+      {
+        when: "Now",
+        text: "Rebel Soul, her second memoir, written during COVID",
+        time: "01:10:24",
+      },
+    ],
+  },
+  s04e04: {
+    pronoun: "his",
+    intro: [
+      "Zaldy tied bedsheets into gowns as a boy, went to art school in Los Angeles and came to New York around 1987 to study at FIT.",
+      "At the Tunnel he found his people among the Club Kids, won Miss Boy Bar in Japanese drag and became Mathu Andersen's creative partner.",
+      "Paris designers looked at his design book and told him to model, so he walked for Westwood, Gaultier and Mugler and starred in a Levi's ad.",
+      "He has dressed RuPaul for decades, won three Emmys for Drag Race and designed tours for Michael Jackson and Britney Spears.",
+      "In the AFTERPARTY he tells James, Fenton and Randy about the House of Donna Karan at the Love Ball and the Levi's taxi.",
+    ],
+    quoteOn: "on glitter",
+    wear: ["top black", "print grey"],
+    guestQuotes: [
+      {
+        who: "Really Denise",
+        episode: "s05e07b",
+        time: "00:45:12",
+        quote:
+          "So, actually, I remember Zaldy dressed up as a zebra and Zaldy was dancing in a cage in this outfit.",
+        on: "Zaldy in a cage",
+      },
+    ],
+    hostQuotes: [
+      {
+        who: "James St. James",
+        time: "00:01:22",
+        quote: "And you were so young. We were all so young back then.",
+        on: "the Levi's ad",
+      },
+      {
+        who: "James St. James",
+        time: "00:32:18",
+        quote: "I will never forget, just I'd never seen anything like that before.",
+        on: "the House of Donna Karan at the Love Ball",
+      },
+      {
+        who: "James St. James",
+        time: "01:02:58",
+        quote:
+          "all these stories need to be collected. You need to, you need to start writing them down. And you need a biography, baby.",
+        on: "writing it down",
+      },
+      {
+        who: "James St. James",
+        time: "01:03:48",
+        quote: "And more successful and more beautiful now than you were 40 years ago.",
+        on: "now",
+      },
+      {
+        who: "James St. James",
+        time: "01:04:19",
+        quote: "I'm so inspired by you every time I see your name somewhere. So keep it going.",
+        on: "the goodbye",
+      },
+    ],
+    story: [
+      { when: "Bedsheets", text: "As a boy, drapes and ties sheets into gowns", time: "00:10:53" },
+      { when: "Los Angeles", text: "Art school and the underground clubs", time: "00:01:34" },
+      { when: "1987-88", text: "Arrives in New York and goes to FIT", time: "00:03:02" },
+      { when: "The Tunnel", text: "Finds his people among the Club Kids", time: "00:17:00" },
+      {
+        when: "Boy Bar",
+        text: "Wins Miss Boy Bar in Japanese drag, then skips the reign",
+        time: "00:22:41",
+      },
+      {
+        when: "Mathu Andersen",
+        text: "Ten years as creative partners; Susanne dresses them as twins",
+        time: "00:25:16",
+      },
+      {
+        when: "Love Ball",
+        text: "The House of Donna Karan: cast faces peel off into aliens",
+        time: "00:31:42",
+      },
+      { when: "Paris", text: "Goes with his design book and comes back a model", time: "00:30:56" },
+      {
+        when: "Levi's",
+        text: "The taxi commercial, shot in a closed Times Square",
+        time: "00:42:18",
+      },
+      {
+        when: "RuPaul",
+        text: "Decades of gowns, 13 or 14 a season; three Emmys",
+        time: "00:04:18",
+      },
+      { when: "Michael Jackson", text: "Designs the This Is It tour wardrobe", time: "00:52:04" },
+    ],
+  },
+  s04e05: {
+    pronoun: "his",
+    intro: [
+      "Dustin Pittman turned a barn in the Adirondacks into his first studio and worked on The Sterile Cuckoo as a teenager, where Liza Minnelli told him to think about New York.",
+      "He moved there at the end of the 60s, and Ingrid Superstar dragged him from Bethesda Fountain to the Factory, where he and Andy Warhol hit it off.",
+      "He shot the back room at Max's Kansas City, the Velvet Underground upstairs, Studio 54 and Danceteria, and made underground films with Taylor Mead and Jackie Curtis.",
+      "He still photographs New York's nights, and his book New York After Dark is out with Rizzoli.",
+      "In the AFTERPARTY he tells James, Fenton and Randy about the window between the Summer of Love and the AIDS crisis.",
+    ],
+    quoteOn: "on style in those days",
+    wear: ["cap black", "T-shirt charcoal"],
+    guestQuotes: [
+      {
+        who: "Lauren Ezersky",
+        episode: "s04e06",
+        time: "00:11:41",
+        quote: "Oh, he's great. Dustin's great. He's been around too.",
+        on: "Dustin",
+      },
+      {
+        who: "Lauren Ezersky",
+        episode: "s04e06",
+        time: "00:11:08",
+        quote:
+          "I was at a party for Dustin Pittman last night and I saw a lot of old faces that I hadn't seen in a long time.",
+        on: "his party",
+      },
+    ],
+    hostQuotes: [
+      {
+        who: "Fenton Bailey",
+        time: "00:06:58",
+        quote:
+          "these people have become just so iconic that it's hard to imagine that they were ever just real people that you just could have real interaction with.",
+        on: "stars as real people",
+      },
+      {
+        who: "Randy Barbato",
+        time: "00:21:53",
+        quote: "It seems like from a DNA point of view, photography is in your family, right?",
+        on: "photography in the family",
+      },
+      {
+        who: "James St. James",
+        time: "00:47:04",
+        quote: "It's gone. We have to document everybody before they go.",
+        on: "documenting everybody",
+      },
+      {
+        who: "James St. James",
+        time: "00:48:53",
+        quote: "It's been such a pleasure catching up with you. Congratulations on the new book.",
+        on: "New York After Dark",
+      },
+    ],
+    story: [
+      {
+        when: "Adirondacks",
+        text: "His first studio in a barn, his cows Heidi and Flower as models",
+        time: "00:12:01",
+      },
+      {
+        when: "The Sterile Cuckoo",
+        text: "A teenage production assistant; Liza Minnelli tells him to go to New York",
+        time: "00:10:40",
+      },
+      { when: "Late 1960s", text: "Moves to New York", time: "00:00:43" },
+      {
+        when: "Bethesda Fountain",
+        text: "Ingrid Superstar drags him to the Factory",
+        time: "00:19:18",
+      },
+      {
+        when: "Max's Kansas City",
+        text: "The back room; shoots the Velvet Underground upstairs",
+        time: "00:03:40",
+      },
+      {
+        when: "Taylor Mead",
+        text: "Underground films together, one in a boat on a pond",
+        time: "00:04:21",
+      },
+      {
+        when: "Grove Press",
+        text: "Late films in Barney Rosset's basement screening room",
+        time: "00:24:00",
+      },
+      {
+        when: "Studio 54",
+        text: "Access to everything; knows Ian and Steve well",
+        time: "00:01:02",
+      },
+      { when: "Danceteria", text: "A series of bathroom pictures", time: "00:37:08" },
+      { when: "Now", text: "New York After Dark, his book with Rizzoli", time: "00:01:32" },
+    ],
+  },
+  s04e06: {
+    pronoun: "her",
+    intro: [
+      "Lauren Ezersky grew up in Yonkers, a girl who dressed wild, loved fashion and never fit in anywhere.",
+      "She was at Studio 54 on opening night and sold gold jewelry up and down Seventh Avenue in the Garment District.",
+      "She came on Behind the Velvet Ropes as a guest, took over its fashion slot and ended up hosting and producing some 198 episodes.",
+      "For Paper she wrote Lunch with Lauren, and she interviewed Alexander McQueen in bed and Karl Lagerfeld twice.",
+      "In the AFTERPARTY she tells James, Fenton and Randy why in New York your coat is your car.",
+    ],
+    quoteOn: "on style",
+    wear: ["satin black", "gold chain"],
+    guestQuotes: [
+      {
+        who: "Mickey Boardman",
+        episode: "s04e02",
+        time: "00:36:40",
+        quote:
+          "you gotta love Lauren for many reasons, but she just went up and said, hey, you look interesting, who are you? I'm Lauren, I should be friends with you.",
+        on: "meeting Lynn Yaeger",
+      },
+    ],
+    hostQuotes: [
+      {
+        who: "Fenton Bailey",
+        time: "00:02:31",
+        quote:
+          "You know, everyone in the office was very excited when I said that you were our guest today.",
+        on: "coming on the show",
+      },
+      {
+        who: "Randy Barbato",
+        time: "00:27:25",
+        quote:
+          "You were doing hairstyles, you were doing the fabric vendors, you were doing everything. And sometimes those are the more interesting than the big designers.",
+        on: "Behind the Velvet Ropes",
+      },
+      {
+        who: "Randy Barbato",
+        time: "00:27:51",
+        quote: "It's made a whole New York scene. You just got the real feel of what New York is.",
+        on: "the New York scene",
+      },
+      {
+        who: "James St. James",
+        time: "00:34:25",
+        quote: "I need to be home by nine and in bed by 10.",
+        on: "going out now",
+      },
+      {
+        who: "Randy Barbato",
+        time: "00:47:31",
+        quote:
+          "That is the most wholesome advice. It's so nice to see you and it's been really fun spending time with you.",
+        on: "the goodbye",
+      },
+    ],
+    story: [
+      { when: "Yonkers", text: "A girl who dressed wild and never fit in", time: "00:11:08" },
+      {
+        when: "Boston",
+        text: "College at Northeastern; goes alone to the Other Side",
+        time: "00:19:54",
+      },
+      { when: "Le Jardin", text: "The first club that floors her", time: "00:19:02" },
+      { when: "1977", text: "Opening night at Studio 54", time: "00:09:39" },
+      {
+        when: "Garment District",
+        text: "Sells gold jewelry, timed to everyone's payday",
+        time: "00:17:18",
+      },
+      {
+        when: "Behind the Velvet Ropes",
+        text: "Takes over the fashion slot, then produces: 198 episodes",
+        time: "00:24:17",
+      },
+      { when: "Paper", text: "Lunch with Lauren, starting with Donna Karan", time: "00:07:19" },
+      { when: "The Mercer", text: "Interviews Alexander McQueen in bed", time: "00:03:45" },
+      {
+        when: "Karl Lagerfeld",
+        text: "They hit it off; a second interview at a Visionaire party",
+        time: "00:05:41",
+      },
+      { when: "Now", text: "60 episodes on YouTube; a coat is your car", time: "00:02:42" },
+    ],
+  },
+  s04e07: {
+    pronoun: "his",
+    intro: [
+      "Trey Speegle came to New York from Houston in 1980, started at Vogue at 21 and found his tribe downtown, with the door legend Haoui Montaug as his first boyfriend.",
+      "At the Pyramid Club he was in the show five minutes after walking in, and from about 1984 he ran Straight to Hell on Sunday nights with John Waters, Fran Lebowitz and Quentin Crisp.",
+      "His monthly Bad Boy nights brought the Gaiety's go-go boys to Danceteria and later to Limelight.",
+      "He photographed the 80s on Polaroid, threw Quentin Crisp's 90th birthday party and co-edited the WOW Report with James for ten years.",
+      "In the AFTERPARTY he tells James, Fenton and Randy about the Andy Warhol memorial poster and Keith Haring at the first Danceteria.",
+    ],
+    quoteOn: "on the Pyramid Club",
+    wear: ["linen white", "tortoise brown"],
+    guestQuotes: [
+      {
+        who: "Linda Simpson",
+        episode: "s02e09",
+        time: "00:17:44",
+        quote:
+          "So, you know who gave me the idea, actually, to approach Tabboo! was Trey Speegle. Because I was doing freelance work with Trey.",
+        on: "the idea for the Pride float",
+      },
+    ],
+    hostQuotes: [
+      {
+        who: "James St. James",
+        time: "00:19:28",
+        quote:
+          "Andy saw you from across the room and whispered, Oh my God, that's the coverboy from Straight to Hell.",
+        on: "the Straight to Hell cover",
+      },
+      {
+        who: "James St. James",
+        time: "00:36:23",
+        quote: "I mean, it was every night there was something that would just blow your mind.",
+        on: "the Pyramid",
+      },
+      {
+        who: "Fenton Bailey",
+        time: "00:51:02",
+        quote: "That was his last birthday.",
+        on: "Quentin Crisp's 90th",
+      },
+      {
+        who: "Fenton Bailey",
+        time: "00:58:17",
+        quote: "You've been like so many touch points.",
+        on: "being everywhere",
+      },
+      {
+        who: "Fenton Bailey",
+        time: "01:00:44",
+        quote: "The trouble about being a legend is you're dead, so you're none the wiser.",
+        on: "legends",
+      },
+    ],
+    story: [
+      {
+        when: "1980",
+        text: "Arrives from Houston; Danceteria is his first club",
+        time: "00:04:44",
+      },
+      { when: "Vogue", text: "Starts there at 21, paid partly in Polaroid film", time: "00:15:50" },
+      {
+        when: "Haoui Montaug",
+        text: "His first New York boyfriend, the door legend",
+        time: "00:06:36",
+      },
+      {
+        when: "Straight to Hell",
+        text: "A 19-year-old cover boy, shirtless in a photo booth",
+        time: "00:17:47",
+      },
+      { when: "Pyramid Club", text: "In the show five minutes after walking in", time: "00:14:53" },
+      {
+        when: "About 1984",
+        text: "Straight to Hell Sunday nights: John Waters, Fran Lebowitz, Quentin Crisp",
+        time: "00:00:29",
+      },
+      {
+        when: "Bad Boy",
+        text: "Monthly men-only nights at Danceteria with the Gaiety's go-go boys",
+        time: "00:23:12",
+      },
+      { when: "Vanity Fair", text: "His Polaroid of John Sex runs there", time: "00:16:14" },
+      {
+        when: "1987",
+        text: "Pastes up the Andy Warhol memorial poster around the streets",
+        time: "00:52:44",
+      },
+      { when: "Quentin Crisp", text: "Throws his 90th birthday party", time: "00:44:11" },
+      { when: "Now", text: "A second book of 80s Polaroids", time: "00:54:31" },
+    ],
+  },
+  s04e08: {
+    pronoun: "his",
+    intro: [
+      "Richie Rich toured with the Ice Capades as a skater, his fashion school, and became a club kid in San Francisco doing make-overs at Burger King.",
+      "Michael Alig flew him to New York for the Style Summit, and Amanda Lepore became his first friend at Hotel 17.",
+      "Susanne Bartsch saw him roller-skating at Webster Hall and made him her assistant at the Chelsea Hotel.",
+      "With Traver Rains he founded Heatherette, which put club kid fashion on the runway, with Naomi Campbell walking and Miss Piggy in the front row.",
+      "In the AFTERPARTY he tells James, Fenton and Randy about Club USA's Raspberry Smash and his new line, Richerette.",
+    ],
+    quoteOn: "on Heatherette",
+    wear: ["bowler black", "pearl", "lip pink"],
+    guestQuotes: [
+      {
+        who: "James St. James",
+        episode: "s06e01",
+        time: "00:42:25",
+        quote:
+          "The club kid scene, yeah. And it starred me and Michael and Richie Rich and Junkie Jonathan and the twins. We were all sort of in it.",
+        on: "Shampoo Horns",
+      },
+    ],
+    hostQuotes: [
+      {
+        who: "James St. James",
+        time: "00:20:40",
+        quote: "it's like magnets that attract and repel.",
+        on: "Richie and Michael",
+      },
+      {
+        who: "Fenton Bailey",
+        time: "00:21:15",
+        quote:
+          "it's funny hearing your voice because more than anyone else I think I've talked to ever before or since you sound like Michael.",
+        on: "his voice",
+      },
+      {
+        who: "Fenton Bailey",
+        time: "01:00:36",
+        quote: "So good to see you. I find it so inspiring.",
+        on: "the goodbye",
+      },
+      {
+        who: "Fenton Bailey",
+        time: "01:00:49",
+        quote: "I'm glad you could tell all these stories and continue this history itself.",
+        on: "telling the stories",
+      },
+    ],
+    story: [
+      { when: "Ice Capades", text: "Tours as a skater: his fashion school", time: "00:07:49" },
+      {
+        when: "San Francisco",
+        text: "Burger King make-overs, the Ivy and Colossus",
+        time: "00:07:00",
+      },
+      { when: "Style Summit", text: "Michael Alig flies him to New York", time: "00:13:32" },
+      { when: "Hotel 17", text: "Amanda Lepore is his first friend", time: "00:04:15" },
+      { when: "Danilo", text: "Learns to airbrush wigs", time: "00:17:07" },
+      {
+        when: "Club USA",
+        text: "The slide, the Mugler room and the Raspberry Smash",
+        time: "00:21:53",
+      },
+      {
+        when: "Joan Rivers",
+        text: "Comperes a club kid fashion show on her talk show",
+        time: "00:27:01",
+      },
+      {
+        when: "Susanne Bartsch",
+        text: "Sees him roller-skating and makes him her assistant",
+        time: "00:41:13",
+      },
+      {
+        when: "Heatherette",
+        text: "Named after a salon client's answering-machine calls",
+        time: "00:46:31",
+      },
+      {
+        when: "Front row",
+        text: "Miss Piggy, silent; Naomi Campbell on the runway",
+        time: "00:49:15",
+      },
+      { when: "Now", text: "Richerette, a new generation on the runway", time: "00:01:05" },
+    ],
+  },
+  s04e09: {
+    pronoun: "her",
+    intro: [
+      "Susan Seidelman moved to New York in 1973 for film school at NYU, and pinned towels on the models at a Continental Baths fashion show.",
+      "Her grandmother's $12,000 became the seed money for Smithereens, the first low-budget American indie in competition at Cannes.",
+      "She cast Madonna as Susan in Desperately Seeking Susan, shot its club scene at Danceteria and went to the wedding.",
+      "Then came Making Mr. Right, She-Devil with Meryl Streep and Roseanne Barr, and the Sex and the City pilot.",
+      "In the AFTERPARTY she tells James and Fenton about her memoir, Desperately Seeking Something.",
+    ],
+    quoteOn: "on turning heartbreak into a film",
+    wear: ["tortoiseshell", "gold hoop", "top black"],
+    guestQuotes: [
+      {
+        who: "Ann Magnuson",
+        episode: "s04e10",
+        time: "00:56:38",
+        quote:
+          "Everybody was laughing and they really liked it. And her son, who had never seen it, her son said he it's now his favorite film of hers and thinks it's the funniest.",
+        on: "Making Mr. Right at the Metrograph",
+      },
+      {
+        who: "Ann Magnuson",
+        episode: "s04e10",
+        time: "00:57:02",
+        quote: "Reevaluating and discussing Susan Seidelman's whole body of work.",
+        on: "a new book on her films",
+      },
+    ],
+    hostQuotes: [
+      {
+        who: "James St. James",
+        time: "00:01:35",
+        quote:
+          "I just watched smithereens for the first time this week. And I got to say I was blown away. I am obsessed.",
+        on: "Smithereens",
+      },
+      {
+        who: "James St. James",
+        time: "00:35:56",
+        quote:
+          "It's a movie with two female leads, which is pretty much unheard of, you know, at that time.",
+        on: "Desperately Seeking Susan",
+      },
+      {
+        who: "James St. James",
+        time: "00:41:31",
+        quote: "it is the whole decade in three minutes.",
+        on: "Into the Groove",
+      },
+      {
+        who: "James St. James",
+        time: "01:04:16",
+        quote:
+          "the idea that the city itself is a character, I think is something that you brought to it in that in that pilot episode",
+        on: "the Sex and the City pilot",
+      },
+    ],
+    story: [
+      { when: "1973", text: "Moves to New York for film school", time: "00:04:56" },
+      {
+        when: "Continental Baths",
+        text: "Pins towels on a fashion show's models",
+        time: "00:20:19",
+      },
+      { when: "NYU", text: "Graduate film school, with 30 straight white men", time: "00:05:40" },
+      { when: "Smithereens", text: "Made with $12,000 from her grandmother", time: "00:14:21" },
+      { when: "Cannes", text: "Smithereens moves into the official competition", time: "00:15:10" },
+      { when: "Peppermint Lounge", text: "Shoots Smithereens scenes there", time: "00:18:34" },
+      { when: "1985", text: "Desperately Seeking Susan, with Madonna as Susan", time: "00:29:23" },
+      {
+        when: "Danceteria",
+        text: "Madonna brings Into the Groove to the club shoot",
+        time: "00:38:42",
+      },
+      { when: "Madonna's wedding", text: "Helicopters drown out the vows", time: "00:43:28" },
+      { when: "She-Devil", text: "Meryl Streep and Roseanne Barr", time: "00:55:11" },
+      {
+        when: "Sex and the City",
+        text: "Directs the pilot: the city as a character",
+        time: "01:04:16",
+      },
+    ],
+  },
+  s04e10: {
+    pronoun: "her",
+    intro: [
+      "Ann Magnuson grew up in Charleston, West Virginia, watching the world on PBS, and saw punk take off in London on her junior year abroad.",
+      "In New York she ran Tom Scully's New Wave Vaudeville and managed Club 57 under a Polish church on St. Mark's Place, with lady wrestling and a misfits' prom.",
+      "She moved on to the Pyramid and Danceteria and fronted Pulsallama, Bongwater and Vulcan Death Grip.",
+      "She starred in The Hunger, Desperately Seeking Susan and Making Mr. Right, and on ABC's Anything But Love.",
+      "In the AFTERPARTY she tells James and Randy about meeting Klaus Nomi across the bar at Max's.",
+    ],
+    quoteOn: "on the downtown clubs",
+    wear: ["shawl oatmeal", "shawl shade"],
+    guestQuotes: [
+      {
+        who: "Joey Arias",
+        episode: "s01e10",
+        time: "00:28:54",
+        quote:
+          "Instead of doing it every Tuesday, Ann started booking like events like Prom Night or Girls on Fire or Mud Wrestling or the Art Show.",
+        on: "Club 57's theme nights",
+      },
+      {
+        who: "Trey Speegle",
+        episode: "s04e07",
+        time: "00:33:27",
+        quote:
+          "I could see Andy, and I saw Ann walking towards him. And Andy took like a step back because he first thought she was really a nut, and then he realized it was her.",
+        on: "Ann and Andy at the double show",
+      },
+      {
+        who: "Brad Gooch",
+        episode: "s05e05",
+        time: "00:34:06",
+        quote: "And Kenny put it on. And then Ann, I think, comes walking out.",
+        on: "the first afternoon at Club 57",
+      },
+    ],
+    hostQuotes: [
+      {
+        who: "James St. James",
+        time: "00:49:17",
+        quote: "My first party I ever threw was Vulcan Death Grip.",
+        on: "Vulcan Death Grip",
+      },
+      {
+        who: "James St. James",
+        time: "01:06:26",
+        quote:
+          "it is so wonderful to talk to you. I'm so glad we finally got a chance to get you in the hot seat.",
+        on: "the goodbye",
+      },
+      {
+        who: "Randy Barbato",
+        time: "01:06:45",
+        quote: "I could talk to you and listen to you all day.",
+        on: "the memoir",
+      },
+    ],
+    story: [
+      { when: "West Virginia", text: "PBS is her window on the world", time: "00:09:27" },
+      { when: "London", text: "Watches punk take off on her year abroad", time: "00:05:27" },
+      { when: "Max's Kansas City", text: "Meets Klaus Nomi across the bar", time: "00:21:29" },
+      {
+        when: "1978",
+        text: "Runs Tom Scully's New Wave Vaudeville at Irving Plaza",
+        time: "00:22:43",
+      },
+      { when: "1979", text: "An apartment on Avenue A for $150 a month", time: "00:31:47" },
+      {
+        when: "Club 57",
+        text: "Manages it for a year: theme nights, films, comedy",
+        time: "00:33:55",
+      },
+      {
+        when: "Ladies Auxiliary",
+        text: "Lady wrestling, a debutante ball and a misfits' prom",
+        time: "00:40:23",
+      },
+      { when: "Pyramid Club", text: "The natural next step after Club 57", time: "00:47:18" },
+      {
+        when: "The Hunger",
+        text: "The young woman picked up in the opening club scene",
+        time: "00:51:46",
+      },
+      {
+        when: "Making Mr. Right",
+        text: "Her lead role, shown again at the Metrograph",
+        time: "00:56:19",
+      },
+      {
+        when: "Anything But Love",
+        text: "Her ABC sitcom with Jamie Lee Curtis and Richard Lewis",
+        time: "00:58:29",
+      },
+    ],
+  },
+  s04e11: {
+    pronoun: "her",
+    intro: [
+      "Elyssa Maxx Goodman saw her first drag show in Fort Lauderdale, where an Ann-Margret impersonator, Frank Hill, had taught her mother to do her makeup.",
+      "She has written about drag since 2011, and her book Glitter and Concrete tells the history of drag in New York from the 1800s to RuPaul's Drag Race.",
+      "It became one of the year's Stonewall Honor Books.",
+      "Her stars include Julian Eltinge, the RuPaul of his day, the camp queen Bert Savoy and Gene Malin, king of the Pansy Craze.",
+      "In the AFTERPARTY she tells James, Fenton and Randy about the 1845 masquerade law and Harlem's drag balls.",
+    ],
+    quoteOn: "on keeping the stories",
+    wear: ["blouse hot pink", "lipstick pink", "gold hoop"],
+    guestQuotes: [],
+    hostQuotes: [
+      {
+        who: "Fenton Bailey",
+        time: "00:00:52",
+        quote:
+          "I thought it might be fun today to talk about some drag kings and drag queens of earlier times",
+        on: "drag history",
+      },
+      {
+        who: "Randy Barbato",
+        time: "00:01:33",
+        quote: "Like there's a gap on the shelves for this and you filled it",
+        on: "Glitter and Concrete",
+      },
+      {
+        who: "Fenton Bailey",
+        time: "01:05:33",
+        quote:
+          "we do have to have you back because as we said we have just scratched the surface here.",
+        on: "the goodbye",
+      },
+    ],
+    story: [
+      { when: "Fort Lauderdale", text: "Sees her first drag show", time: "01:01:01" },
+      { when: "2011", text: "Starts writing about drag", time: "00:01:19" },
+      {
+        when: "1845",
+        text: "New York's masquerade law, used against drag until 2020",
+        time: "00:02:03",
+      },
+      { when: "Hamilton Lodge Ball", text: "Harlem balls that drew thousands", time: "00:04:23" },
+      { when: "Julian Eltinge", text: "The RuPaul of his day", time: "00:14:19" },
+      { when: "Bert Savoy", text: "Camp catchphrases and towering feather hats", time: "00:18:29" },
+      {
+        when: "Pansy Craze",
+        text: "Carried uptown in the late 20s and early 30s",
+        time: "00:08:52",
+      },
+      { when: "Gene Malin", text: "King of the Pansy Craze", time: "00:25:15" },
+      { when: "Mae West", text: "Casts The Drag from a note in a Village bar", time: "00:42:17" },
+      { when: "Gladys Bentley", text: "Harlem's star at the Clam House", time: "00:46:59" },
+      { when: "2024", text: "Glitter and Concrete, a Stonewall Honor Book", time: "00:01:45" },
+    ],
+  },
 };

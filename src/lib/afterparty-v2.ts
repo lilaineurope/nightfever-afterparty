@@ -5,7 +5,7 @@
 import type { CoverDesign } from "@/lib/cover-design";
 import type { RoomsMap } from "@/lib/map-view";
 
-/** Episodes the redesign is built for so far (first runs: season 1, Lisa 1 Dec 2026; season 2 and season 3, Lisa 2 Dec 2026). */
+/** Episodes the redesign is built for so far (first runs: season 1, Lisa 1 Dec 2026; season 2, season 3 and season 4, Lisa 2 Dec 2026). */
 export const REDESIGN_EPISODES = new Set([
   "s01e01",
   "s01e02",
@@ -38,6 +38,17 @@ export const REDESIGN_EPISODES = new Set([
   "s03e08",
   "s03e09",
   "s03e10",
+  "s04e01",
+  "s04e02",
+  "s04e03",
+  "s04e04",
+  "s04e05",
+  "s04e06",
+  "s04e07",
+  "s04e08",
+  "s04e09",
+  "s04e10",
+  "s04e11",
   // Step 2 pilots (Lisa's "go", 1 Dec 2026): the two finished mock-ups to check the code against.
   "s05e04",
   "s06e01",
