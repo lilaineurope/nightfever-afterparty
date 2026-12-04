@@ -5,7 +5,7 @@
 import type { CoverDesign } from "@/lib/cover-design";
 import type { RoomsMap } from "@/lib/map-view";
 
-/** Episodes the redesign is built for so far (first runs: season 1, Lisa 1 Dec 2026; season 2, season 3 and season 4, Lisa 2 Dec 2026). */
+/** Episodes the redesign is built for so far (first runs: season 1, Lisa 1 Dec 2026; season 2, season 3 and season 4, Lisa 2 Dec 2026; season 5 and season 6, 3 Dec 2026). */
 export const REDESIGN_EPISODES = new Set([
   "s01e01",
   "s01e02",
@@ -62,6 +62,16 @@ export const REDESIGN_EPISODES = new Set([
   // Step 2 pilots (Lisa's "go", 1 Dec 2026): the two finished mock-ups to check the code against.
   "s05e04",
   "s06e01",
+  // Season 6 first run (Lisa 3 Dec 2026).
+  "s06e02",
+  "s06e03",
+  "s06e04",
+  "s06e05",
+  "s06e06",
+  "s06e07",
+  "s06e08",
+  "s06e09",
+  "s06e10",
 ]);
 
 /** The hidden switch: ?redesign in the address (any value but "off"). */
@@ -191,7 +201,7 @@ export type Ap2View = {
   since: string;
   drop?: string | undefined;
   intro: string[];
-  quote?: { quote: string; time: string; on: string } | undefined;
+  quote?: { quote: string; time: string; on: string; who?: string | undefined } | undefined;
   colours: { name: string; hex: string }[];
   guestQuotes: Ap2Quote[];
   hostQuotes: Ap2Quote[];

@@ -4,6 +4,7 @@
 // Everything else on the page is worked out from the site's own data (src/lib/afterparty-v2.server.ts).
 // Server only: never import this from a page or a component.
 import { AP2_CONTENT_S5 } from "@/data/afterparty-v2-content-s5";
+import { AP2_CONTENT_S6 } from "@/data/afterparty-v2-content-s6";
 
 export type Ap2QuoteIn = { who: string; episode?: string; time: string; quote: string; on: string };
 
@@ -5553,4 +5554,6 @@ export const AP2_CONTENT: Record<string, Ap2Content> = {
   },
   // Season 5 (first run, Lisa 3 Dec 2026), in its own file.
   ...AP2_CONTENT_S5,
+  // Season 6 (first run, 3 Dec 2026): its own file so the season branches don't clash.
+  ...AP2_CONTENT_S6,
 };
