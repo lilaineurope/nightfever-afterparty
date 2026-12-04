@@ -167,7 +167,8 @@ export const CLUB_PARTS: Record<string, ClubParts> = {
         heading: "Nights and parties",
         parts: [
           { title: "Opening night", names: ["Palladium opening night"] },
-          { title: "Liberace party", names: ["Liberace party at the Palladium"] },
+          // The white-piano row (a Mood row, s01e07) is the same night (Lisa, 4 Dec 2026: "check for double ups and merge").
+          { title: "Liberace party", names: ["Liberace party at the Palladium", "Liberace's white-piano party"] },
           { title: "Gaultier lookalike contest", names: ["Gaultier lookalike contest at the Palladium"] },
           { title: "Zigzag New Year's Eve", names: ["Zigzag New Year's Eve at the Palladium"] },
           { title: "Grace Jones party", names: ["Grace Jones party at the Palladium"] },
@@ -417,6 +418,14 @@ for (const [club, parts] of Object.entries(MORE_NIGHTS)) {
   g.parts.push(...parts);
 }
 
+/** Nights that belong to another club's page but happened here too: a tile on this club's page that opens the night's own
+ *  page (Lisa, 4 Dec 2026, Palladium: "check for more"). Keyed by club, the night's first row name. Breakfast in Bed was
+ *  split between Area and the Palladium; the Filthy Mouth Contest card is the Palladium's (1987); the Style Summit crowned
+ *  its kings and queens at the Palladium (S6E10). */
+export const ALSO_AT: Record<string, string[]> = {
+  palladium: ["Breakfast in Bed with Boy George", "Filthy Mouth Contest (Danceteria)", "Style Summit"],
+};
+
 /** Rows about a club's nights as a whole ("Area theme nights and invitations"): they still fold into the club's card. */
 export const INTRO_NAMES: [string, string][] = Object.entries(CLUB_PARTS).flatMap(([club, p]) =>
   p.groups.flatMap((g) => (g.intro ?? []).map((n) => [n, club] as [string, string])),
@@ -432,7 +441,7 @@ export const NIGHT_PARTS: NightPart[] = Object.entries(CLUB_PARTS).flatMap(([clu
 
 /** The sticker on a night's page header. */
 export const nightKind = (heading: string, title: string): string =>
-  /party|birthday|benefit|ball\b|aid\b|release|opening|closing/i.test(title)
+  /party|birthday|benefit|ball\b|aid\b|release|opening|closing|breakfast/i.test(title)
     ? "Party"
     : /show|play|reading|contest|pageant|summit|concert|shoot|moma|muzak|crime|children|nasa/i.test(title)
       ? "Show"

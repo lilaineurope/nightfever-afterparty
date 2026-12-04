@@ -6,7 +6,7 @@
 // Left out: band photos, logos, stills and book or magazine covers (those sit on their own shelves), pictures drawn for
 // the AFTERPARTY, and the Boy Bar photo (Jillian Jonas and Village Preservation approved it for the Clubs page only).
 import { toItem, type ArtPiece, type CollectionItem, type Shelf } from "./collections";
-import { CLUB_TICKETS, JUKEBOX_PICTURES, type ClubTicket } from "./club-tickets";
+import { CLUB_TICKETS, JUKEBOX_PICTURES, MORE_PIECES, type ClubTicket } from "./club-tickets";
 import { entityBySlug, entityFor, slugify, type Entity } from "./entities";
 import { allCovers } from "./library-covers";
 import { MADE_BY } from "./made-by";
@@ -82,12 +82,27 @@ export const CLUB_PIECES: Record<string, ClubPieceFacts> = {
   "les-bains-douches:ticket": { forWhat: "Joy Division's only concert in France, at the Bains-Douches, 7 rue du Bourg-l'Abbé, Tuesday 18 December 1979 at 20h30 - entry 40 francs, ticket no. 00194. The night was recorded and came out as Les Bains Douches 18 December 1979", date: "18 Dec 1979", madeBy: [], onIt: ["Joy Division"] },
   "studio-54:ticket": { forWhat: "Free entry to Studio 54: the silver and gold logo on a black card", madeBy: [], onIt: [] },
   "mudd-club:jukebox": { forWhat: "\"Here's Mudd in Your Ears\": a night of readings and music at the Mudd Club", date: "1981", madeBy: [], onIt: ["Nancy Reilly", "Cookie Mueller", "Chris Kraus", "Avant Squares"] },
+  "palladium:extra1": { forWhat: "The Palladium party for Andy Warhol and Jean-Michel Basquiat's \"Paintings\" show at Tony Shafrazi Gallery", date: "14 Sep 1985", madeBy: [{ role: "Took the photo", name: "Michael Halsband" }], onIt: ["Andy Warhol", "Jean-Michel Basquiat"] },
+  "palladium:extra2": { forWhat: "Boy George's birthday party at the Palladium - dress black", date: "14 Jun 1985", madeBy: [], onIt: ["Boy George"] },
+  "palladium:extra3": { forWhat: "Holly Woodlawn's 40th birthday at the Palladium", date: "1986", madeBy: [{ role: "Made the insert", name: "Andy Warhol" }], onIt: ["Holly Woodlawn"] },
+  "palladium:extra4": { forWhat: "Keith Haring's Third Annual Party of Life at the Palladium", date: "21 May 1986", madeBy: [{ role: "Made it", name: "Keith Haring" }], onIt: [] },
+  "palladium:extra5": { forWhat: "Random House's publication party for Michael Musto's book \"Downtown\", with Gabriel Rotello's Downtown Follies", date: "28 May 1986", madeBy: [], onIt: ["Michael Musto", "John Kelly", "Tish & Snooky"] },
+  "palladium:extra6": { forWhat: "A homecoming party for Madonna at the Palladium", date: "1985", madeBy: [], onIt: ["Madonna"] },
+  "palladium:extra7": { forWhat: "A Grace Jones night at the Palladium", date: "20 Dec 1985", madeBy: [], onIt: ["Grace Jones"] },
+  "palladium:extra8": { forWhat: "Dianne Brill's Men's Club at the Palladium", date: "1986", madeBy: [], onIt: ["Dianne Brill"] },
+  "palladium:extra9": { forWhat: "Nikki Haskell's birthday at the Palladium, with a performance by Cindy Birdsong, formerly of the Supremes", date: "c. 1986", madeBy: [{ role: "Made the drawing", name: "LeRoy Neiman" }], onIt: ["Nikki Haskell", "Cindy Birdsong"] },
+  "palladium:extra10": { forWhat: "Michael Alig's Filthy Mouth Contest at the Palladium", date: "1987", madeBy: [], onIt: ["Michael Alig"] },
+  "palladium:extra11": { forWhat: "Liberace and The Rockettes, with Dancing Waters - the night saluting Liberace while he played Radio City", date: "1986", madeBy: [], onIt: ["Liberace", "The Rockettes"] },
+  "palladium:extra12": { forWhat: "\"Fabulous Fantasy\" saluting Liberace and the Rockettes, produced by Jeffrey Sanker, presented by Steven Cohn, music by Robbie Leslie", date: "19 Oct 1986", madeBy: [], onIt: ["Liberace"] },
+  "palladium:extra13": { forWhat: "Jean Paul Gaultier's evening at the Palladium with a Gaultier look-alike contest - the winner was flown to Paris to model in his show", date: "18 Feb 1987", madeBy: [], onIt: ["Jean Paul Gaultier"] },
+  "palladium:extra14": { forWhat: "Drag-Aid, an AIDS research benefit hosted by Divine, Harvey Fierstein and others", date: "1986", madeBy: [], onIt: ["Divine", "Harvey Fierstein"] },
+  "palladium:extra15": { forWhat: "Steven Cohn's Mother's Day Party, a Palladium Sunday, with a live show by The Weather Girls and music by Robbie Leslie", date: "11 May 1986", madeBy: [], onIt: ["The Weather Girls"] },
   "palladium:jukebox": { forWhat: "The Palladium, 23 November 1985 - his brushstroke poster", date: "23 Nov 1985", madeBy: [{ role: "Made the poster", name: "Roy Lichtenstein" }], onIt: [] },
   "boy-bar:jukebox": { forWhat: "The opening party of Boybar at 15 St. Marks Place - the back of the card is his photograph of the bar", date: "1984", madeBy: [{ role: "Took the photo", name: "Georges Piette" }], onIt: [] },
   "club-57:jukebox": { forWhat: "John Savas's (later Johnny Dynell) disco performance and dance party at Club 57", date: "1979", madeBy: [], onIt: ["Johnny Dynell"] },
 };
 
-const clubPiece = (slug: string, t: ClubTicket, which: "ticket" | "jukebox"): CollectionItem[] => {
+const clubPiece = (slug: string, t: ClubTicket, which: string): CollectionItem[] => {
   const e = entityBySlug[slug];
   if (!e || !realPiece(t)) return [];
   const [what] = t.credit.split(/ - (?=[^-]+$)/);
@@ -106,6 +121,7 @@ const clubPiece = (slug: string, t: ClubTicket, which: "ticket" | "jukebox"): Co
 const fromClubs: CollectionItem[] = [
   ...Object.entries(CLUB_TICKETS).flatMap(([slug, t]) => clubPiece(slug, t, "ticket")),
   ...Object.entries(JUKEBOX_PICTURES).flatMap(([slug, t]) => clubPiece(slug, t, "jukebox")),
+  ...Object.entries(MORE_PIECES).flatMap(([slug, ts]) => ts.flatMap((t, i) => clubPiece(slug, t, `extra${i + 1}`))),
 ];
 
 const byMentions = (a: CollectionItem, b: CollectionItem) =>
@@ -118,6 +134,12 @@ export const artByPage: Record<string, CollectionItem> = Object.fromEntries(cove
 /** Which CLUB_PIECES entry a club piece is. */
 export const clubPieceFacts = (it: CollectionItem): ClubPieceFacts | undefined => {
   if (it.shelf !== "club-pieces") return undefined;
-  const which = Object.entries(JUKEBOX_PICTURES).some(([s, t]) => s === it.slug && t.src === it.art?.src) ? "jukebox" : "ticket";
+  const extra = (MORE_PIECES[it.slug] ?? []).findIndex((t) => t.src === it.art?.src);
+  const which =
+    extra >= 0
+      ? `extra${extra + 1}`
+      : Object.entries(JUKEBOX_PICTURES).some(([s, t]) => s === it.slug && t.src === it.art?.src)
+        ? "jukebox"
+        : "ticket";
   return CLUB_PIECES[`${it.slug}:${which}`];
 };
