@@ -2,6 +2,7 @@
 // isn't he? run a full check for all people"). Their polaroid outline is black like In memoriam people, and Hall of
 // Fame frames follow. Checked against Wikidata date of death (P570), 3 Dec 2026; scene people from obituaries and our own sources (Mac web check, 3 Dec 2026).
 export const DIED: ReadonlySet<string> = new Set([
+  "afrika-bambaataa",
   "andrew-wyeth",
   "angelo-badalamenti",
   "anne-heche",
@@ -51,6 +52,7 @@ export const DIED: ReadonlySet<string> = new Set([
   "gary-collins",
   "george-michael",
   "george-plimpton",
+  "gertrude-stein",
   "gloria-steinem",
   "gore-vidal",
   "greta-garbo",
@@ -72,6 +74,7 @@ export const DIED: ReadonlySet<string> = new Set([
   "judith-peabody",
   "karl-lagerfeld",
   "larry-kramer",
+  "leo-castelli",
   "liberace",
   "lou-reed",
   "malcolm-forbes",
@@ -100,11 +103,14 @@ export const DIED: ReadonlySet<string> = new Set([
   "phil-donahue",
   "pier-paolo-pasolini",
   "polly-bergen",
+  "prince",
   "quentin-crisp",
   "raquel-welch",
   "re-gine",
   "richard-lewis",
   "robert-evans",
+  "robert-rauschenberg",
+  "rock-hudson",
   "roddy-mcdowall",
   "ronald-reagan",
   "roy-cohn",
@@ -127,6 +133,7 @@ export const DIED: ReadonlySet<string> = new Set([
   "truman-capote",
   "william-f-buckley-jr",
   "yul-brynner",
+  "yvonne-craig",
 ]);
 
 /** Black outline: has an In memoriam page or has died. */

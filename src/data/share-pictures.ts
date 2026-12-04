@@ -508,6 +508,7 @@ export const SHARE_PICTURES: ReadonlySet<string> = new Set([
   "love",
   "love-ball",
   "love-in-a-cold-climate",
+  "luciano-anselmino",
   "lucky-magazine",
   "lunachicks",
   "lynn-wagenknecht",
