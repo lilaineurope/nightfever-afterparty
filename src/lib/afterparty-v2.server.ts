@@ -36,6 +36,17 @@ import type {
   Ap2View,
   Ap2Work,
 } from "@/lib/afterparty-v2";
+import { PLACE_PICTURES } from "@/data/place-pictures";
+import { EVENT_COVERS } from "@/data/event-covers";
+
+/** The picture behind a place or night out (Lisa 5 Dec 2026): its own, else an event's drawn cover. */
+const placePic = (slug: string | undefined) => {
+  if (!slug) return undefined;
+  const p = PLACE_PICTURES[slug];
+  if (p) return { src: p.src, pos: p.pos, credit: p.credit, logo: p.logo };
+  const e = EVENT_COVERS[slug];
+  return e ? { src: e.src, credit: "Drawn for the AFTERPARTY" } : undefined;
+};
 
 const HOSTS = new Set(["James St. James", "Fenton Bailey", "Randy Barbato"]);
 const CUTOUTS = import.meta.glob("../assets/jukebox-cutouts/*.webp", {
@@ -389,6 +400,7 @@ export async function afterpartyV2(id: string): Promise<Ap2View | null> {
     time: r.time,
     mentions: r.mentions,
     area: placeArea(r.name),
+    pic: placePic(slugOf(r.name)),
   }));
   const placesAlso = placeRefs
     .filter((r) => isBroadPlace(r.name))
@@ -403,6 +415,7 @@ export async function afterpartyV2(id: string): Promise<Ap2View | null> {
       line: short(r.context, 70),
       time: r.time,
       mentions: r.mentions,
+      pic: placePic(slugOf(r.name)),
     }));
 
   // <First>'s Library: "<first> inside" (theirs, minus the work stamps), then the References in episode order.

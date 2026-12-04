@@ -26,7 +26,7 @@ import { episodeById, episodePath } from "@/data/episodes";
 import type { EpisodeStats } from "@/data/episode-stats";
 import { Polaroid } from "@/components/episode-block";
 import { toSeconds } from "@/lib/time";
-import type { Ap2Name, Ap2Quote, Ap2TimeRow, Ap2View } from "@/lib/afterparty-v2";
+import type { Ap2Line, Ap2Name, Ap2Quote, Ap2TimeRow, Ap2View } from "@/lib/afterparty-v2";
 import "./afterparty-v2.css";
 import { FilmFrame, LpCover } from "@/components/media-covers";
 
@@ -64,6 +64,12 @@ function Face({ src, label }: { src?: string | undefined; label: string }) {
       {src ? <img src={src} alt="" loading="lazy" decoding="async" /> : <i>{ini}</i>}
     </span>
   );
+}
+
+/** A place's picture or logo as the box background (Lisa 5 Dec 2026): CSS variables read by .has-pic / .has-logo. */
+function picStyle(pic: Ap2Line["pic"]): CSSProperties | undefined {
+  if (!pic) return undefined;
+  return { "--pic": `url(${pic.src})`, "--pic-pos": pic.pos ?? "center" } as CSSProperties;
 }
 
 function H({ children, id }: { children: ReactNode; id?: string }) {
@@ -583,7 +589,12 @@ function Who({
                   <h3 className="ap2-h3">Most mentioned</h3>
                   <div className="ap2-signs">
                     {v.places.map((p, i) => (
-                      <div key={p.name} className="ap2-sign" title={p.line}>
+                      <div
+                        key={p.name}
+                        className={`ap2-sign${p.pic ? (p.pic.logo ? " has-logo" : " has-pic") : ""}`}
+                        title={p.pic?.credit ? `${p.line}\n${p.pic.credit}` : p.line}
+                        style={picStyle(p.pic)}
+                      >
                         <span className="ap2-sign-r">{i + 1}</span>
                         <b>
                           <Nm n={p} />
@@ -622,7 +633,12 @@ function Who({
                   <h3 className="ap2-h3">Nights out</h3>
                   <div className="ap2-invs">
                     {v.events.map((p) => (
-                      <div key={p.name} className="ap2-inv">
+                      <div
+                        key={p.name}
+                        className={`ap2-inv${p.pic ? (p.pic.logo ? " has-logo" : " has-pic") : ""}`}
+                        title={p.pic?.credit}
+                        style={picStyle(p.pic)}
+                      >
                         <b>
                           <Nm n={p} />
                         </b>

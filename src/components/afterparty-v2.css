@@ -1415,3 +1415,40 @@ html:has(.ap2) nav[aria-label="Breadcrumb"] {
   display: inline-block;
   margin-top: 4px;
 }
+
+/* A picture or logo behind a place or night out (baseline, Lisa 5 Dec 2026): the photo fills the box under a tint so the
+   name stays readable; a logo sits whole on the right. Pictures: src/data/place-pictures.ts. */
+.ap2-sign.has-pic {
+  background:
+    linear-gradient(rgba(15, 107, 58, 0.62), rgba(15, 107, 58, 0.3)),
+    var(--pic) var(--pic-pos, center) / cover no-repeat,
+    #0f6b3a;
+}
+.ap2-inv.has-pic {
+  background:
+    linear-gradient(rgba(255, 255, 255, 0.88), rgba(255, 255, 255, 0.6)),
+    var(--pic) var(--pic-pos, center) / cover no-repeat,
+    #fff;
+}
+.ap2-sign.has-pic b,
+.ap2-sign.has-pic small {
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.75);
+}
+.ap2-sign.has-logo,
+.ap2-inv.has-logo {
+  background-image: var(--pic);
+  background-repeat: no-repeat;
+  background-position: right 8px bottom 8px;
+  background-size: auto 34px;
+}
+.ap2-sign.has-logo {
+  padding-right: 34px;
+  padding-bottom: 46px;
+}
+.ap2-inv.has-logo {
+  padding-bottom: 46px;
+}
+.ap2-inv.has-pic .ts {
+  background: var(--ap2-ink);
+  padding: 0 4px;
+}

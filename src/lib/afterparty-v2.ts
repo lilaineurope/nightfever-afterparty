@@ -127,6 +127,8 @@ export type Ap2Line = Ap2Name & {
   time: string;
   mentions?: number | undefined;
   area?: string | undefined;
+  /** A picture or logo behind the box (Lisa 5 Dec 2026). */
+  pic?: { src: string; pos?: string | undefined; credit?: string | undefined; logo?: boolean | undefined } | undefined;
 };
 
 export type Ap2Tile = {
