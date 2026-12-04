@@ -48,7 +48,14 @@ export function EpisodeBlock({ ep, stats, showDates = false, headingLevel = 3 }:
                 className="grid overflow-hidden rounded-3xl border border-gold/25 bg-card md:grid-cols-[1fr_1.3fr]"
               >
                 <div className="flex items-center justify-center border-b border-border p-6 sm:p-10 md:border-b-0 md:border-r">
-                  <Polaroid ep={ep} stats={stats} Heading={Heading} tilt={ep.episode % 2 ? "-rotate-[1.5deg]" : "rotate-[1.5deg]"} className="w-full max-w-[400px]" />
+                  {/* The whole polaroid opens the AFTERPARTY page (Lisa, 4 Dec 2026: "when you click on the polaroid or item
+                      itself, go to the page") */}
+                  <Link
+                    to={episodePath(ep.id)}
+                    className="polaroid-link block w-full max-w-[400px] transition hover:-translate-y-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pink"
+                  >
+                    <Polaroid ep={ep} stats={stats} Heading={Heading} tilt={ep.episode % 2 ? "-rotate-[1.5deg]" : "rotate-[1.5deg]"} className="w-full" />
+                  </Link>
                 </div>
                 <div className="p-8">
                   {showDates && (
@@ -83,14 +90,8 @@ export function EpisodeBlock({ ep, stats, showDates = false, headingLevel = 3 }:
                     >
                       Afterparty &rarr;
                     </Link>
-                    {/* Lisa, 28 Oct 2026: the Jukebox button replaces Watch on WOW / Listen on Spotify (both stay in the episode player bar). */}
-                    <Link
-                      to="/jukebox"
-                      search={{ afterparty: ep.id }}
-                      className="inline-flex items-center gap-2 rounded-xl border-2 border-cream bg-cream px-5 py-2.5 text-sm font-semibold text-background transition hover:bg-card hover:text-cream focus-visible:bg-card focus-visible:text-cream focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pink"
-                    >
-                      Turn on the AFTERPARTY JUKEBOX
-                    </Link>
+                    {/* No AFTERPARTY Jukebox button here any more (Lisa, 4 Dec 2026: "in the afterparty overview pages remove the
+                        afterparty jukebox links"); the Jukebox sits on each AFTERPARTY page. */}
                   </div>
                   <QuoteNote ep={ep} />
                 </div>

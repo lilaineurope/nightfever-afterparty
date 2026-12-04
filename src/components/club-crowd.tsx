@@ -39,15 +39,18 @@ export function ClubCrowd({
         ✓
       </span>
       {t.pol ? (
-        <img
-          src={t.pol}
-          alt=""
-          width={44}
-          height={44}
-          loading="lazy"
-          decoding="async"
-          className="w-11 border border-[#111]"
-        />
+        // The polaroid opens that AFTERPARTY (Lisa, 4 Dec 2026)
+        <Link to={episodePath(t.episode as never)} aria-hidden="true" tabIndex={-1} className="block">
+          <img
+            src={t.pol}
+            alt=""
+            width={44}
+            height={44}
+            loading="lazy"
+            decoding="async"
+            className="w-11 border border-[#111] transition hover:-translate-y-0.5"
+          />
+        </Link>
       ) : (
         <span />
       )}
