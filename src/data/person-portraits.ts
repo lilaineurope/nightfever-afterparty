@@ -921,6 +921,8 @@ import tonyScottPhoto from "@/assets/people/tony-scott-photo.webp";
 import tonyScottPolaroid from "@/assets/people/tony-scott-polaroid.webp";
 import tomCruisePhoto from "@/assets/people/tom-cruise-photo.webp";
 import tomCruisePolaroid from "@/assets/people/tom-cruise-polaroid.webp";
+import melOttenbergPhoto from "@/assets/people/mel-ottenberg-photo.webp";
+import melOttenbergPolaroid from "@/assets/people/mel-ottenberg-polaroid.webp";
 import donHillPhoto from "@/assets/people/don-hill-photo.webp";
 import donHillPolaroid from "@/assets/people/don-hill-polaroid.webp";
 import brigidBerlinPhoto from "@/assets/people/brigid-berlin-photo.webp";
@@ -1604,6 +1606,7 @@ export const PERSON_PORTRAITS: Record<string, PersonPortrait> = {
   "john-malkovich": { photo: johnMalkovichPhoto, polaroid: johnMalkovichPolaroid, focus: "30%", credit: "Illustration made with Gemini, not a photo" },
   "tony-scott": { photo: tonyScottPhoto, polaroid: tonyScottPolaroid, focus: "30%", credit: "Illustration made with Gemini, not a photo" },
   "tom-cruise": { photo: tomCruisePhoto, polaroid: tomCruisePolaroid, focus: "30%", credit: "Illustration made with Gemini, not a photo" },
+  "mel-ottenberg": { photo: melOttenbergPhoto, polaroid: melOttenbergPolaroid, focus: "30%", credit: "Illustration made with Gemini, not a photo" },
   "don-hill": { photo: donHillPhoto, polaroid: donHillPolaroid, focus: "30%", credit: "Illustration made with Gemini, not a photo" },
   "brigid-berlin": { photo: brigidBerlinPhoto, polaroid: brigidBerlinPolaroid, focus: "30%", credit: "Illustration made with Gemini, not a photo" },
   "lady-fag": { photo: ladyFagPhoto, polaroid: ladyFagPolaroid, focus: "30%", credit: "Illustration made with Gemini, not a photo" },
