@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import type { CoverDesign } from "@/lib/cover-design";
 import { FashionCover } from "@/components/fashion-cover";
+import { FilmFrame, LpCover } from "@/components/media-covers";
 
 // Draws one Library cover from its CoverDesign (src/lib/cover-design.ts). Loads no data, so any page can use it - the
 // Library shelves, a guest's own Library and "Also on the shelf in these Afterparties" all look the same.
@@ -31,6 +32,21 @@ export function CoverFace({ d }: { d: CoverDesign }) {
     case "fashion":
       return <FashionCover item={d.item} />;
     case "art":
+      // Music is an LP sleeve, films and TV a 35mm frame (Lisa, 4 Dec 2026); flyers and tickets stay as they are.
+      if (/^(Sleeve|Sheet music cover)$/.test(d.tag))
+        return (
+          <span className="lib-media">
+            <LpCover name={d.name} src={d.src} tag={d.tag} />
+            {strip(d.lines.map((l) => <span key={l} className="lib-art-by">{l}</span>))}
+          </span>
+        );
+      if (/^(Poster|Title card)$/.test(d.tag))
+        return (
+          <span className="lib-media">
+            <FilmFrame name={d.name} src={d.src} tag={d.tag} bare />
+            {strip(d.lines.map((l) => <span key={l} className="lib-art-by">{l}</span>))}
+          </span>
+        );
       return (
         <span className="lib-cv lib-art">
           <img src={d.src} alt={d.alt} loading="lazy" decoding="async" />
@@ -46,16 +62,8 @@ export function CoverFace({ d }: { d: CoverDesign }) {
       );
     case "screen":
       return (
-        <span className={`lib-cv lib-art lib-screen${d.src ? "" : " lib-screen-type"}`}>
-          {d.src ? (
-            <img src={d.src} alt={d.alt} loading="lazy" decoding="async" />
-          ) : (
-            <span className="lib-screen-nm" aria-hidden>
-              {d.name}
-            </span>
-          )}
-          <span className="lib-art-tag">{d.tag}</span>
-          {d.full && <span className="lib-full">▶ In full</span>}
+        <span className="lib-media">
+          <FilmFrame name={d.name} src={d.src} tag={d.tag} bare corner={d.full ? <span className="lib-full">▶ In full</span> : undefined} />
           {strip()}
         </span>
       );

@@ -19,7 +19,7 @@ export function ClubNightPlaylist({ night }: { night: ClubNight }) {
         {first.map((s, i) => (
           <li key={`${s.title}-${s.artist}`}>
             <Link to="/jukebox" search={{ club: night.slug }} className="block" aria-label={`${s.title} by ${s.artist} - play it in the Jukebox`}>
-              <LpCover name={s.title} artist={s.artist} year={s.year} tag={KIND_LABEL[s.kind]} tint={i} />
+              <LpCover name={s.title} artist={s.artist} year={s.year} src={s.cover} tag={KIND_LABEL[s.kind]} tint={i} />
             </Link>
           </li>
         ))}

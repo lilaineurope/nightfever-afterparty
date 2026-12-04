@@ -1220,3 +1220,30 @@ html:has(.ap2) nav[aria-label="Breadcrumb"] {
 .ap2-wmt { position: absolute; z-index: 2; background: var(--ap2-card); padding: 0 4px; }
 .ap2-wm.lp .ap2-wmt { right: 6px; bottom: 6px; }
 .ap2-wm.f35 .ap2-wmt { position: static; display: block; margin-top: 6px; background: none; padding: 0; }
+/* LP sleeves and 35mm frames in the small Library tiles (the name is printed under the tile) */
+.ap2-ltc .lib-media {
+  zoom: 0.62;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  background: #121110;
+  transform: none !important;
+}
+.ap2-ltc .lib-media .lib-strip {
+  display: none;
+}
+.ap2-ltc .lib-media > .nf-lp,
+.ap2-ltc .lib-media > .nf-35 {
+  width: 100%;
+  box-shadow: none;
+}
+.ap2-ltc .lib-media > .nf-lp {
+  padding: 8px;
+  background: var(--ap2-card);
+  height: 100%;
+  display: flex;
+  align-items: center;
+}
+.ap2-ltc .lib-media > .nf-lp .nf-lp-sl {
+  width: 100%;
+}

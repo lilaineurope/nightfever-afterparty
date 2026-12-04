@@ -31,6 +31,7 @@ import { mapSectionOf, roomsMapOf } from "@/lib/map-view.server";
 import { worksOf } from "@/lib/works";
 import { tapesOf } from "@/lib/tapes.server";
 import { allCovers, coverFor } from "@/data/library-covers";
+import { sleeveFor, songSleeve } from "@/data/song-sleeves";
 import { storyPagesFor } from "@/lib/story-links.server";
 import { ITEM_STORIES } from "@/data/item-stories";
 import { CLUB_TICKETS, JUKEBOX_PICTURES, MORE_PIECES, NIGHT_PHOTOS } from "@/data/club-tickets";
@@ -44,8 +45,18 @@ import { coverDesign, KIND as COVER_KIND, type CoverDesign } from "@/lib/cover-d
 const workCover = (n: string): string | undefined => {
   const c = coverFor(n);
   if (c?.kind === "book") return c.src;
+  const sleeve = sleeveFor(n)?.src; // a record: its real sleeve (Lisa, 4 Dec 2026)
+  if (sleeve) return sleeve;
   const s = slugify(n);
   return CLUB_TICKETS[s]?.src ?? CLUB_PROFILES[s]?.portrait?.polaroid;
+};
+/** A club night's songs with their real sleeves, for the LP covers on the club page (Lisa, 4 Dec 2026). */
+const withSleeves = <N extends { songs: { artist: string; title: string }[] }>(n: N | undefined) =>
+  n && { ...n, songs: n.songs.map((s) => ({ ...s, cover: songCover(s.artist, s.title) })) };
+const songCover = (artist: string, title: string): string | undefined => {
+  const t = title.replace(/\s*\((12"|7"|single|album version)\)\s*$/i, "");
+  const c = coverFor(`${artist} – '${t}'`) ?? coverFor(`'${t}' – ${artist}`);
+  return c?.kind === "book" ? c.src : songSleeve(artist, t)?.src;
 };
 /** A magazine or paper with only a masthead in the Library shows its logo on the typed cover. */
 const workLogo = (n: string): string | undefined => {
@@ -495,7 +506,7 @@ function cardView(e: Entity): CardView {
     events: e.events,
     connections,
     music: j ? { name: j.name, shelf: j.shelf, spotify: j.spotify } : null,
-    night: clubNightFor(e.slug) ?? null,
+    night: withSleeves(clubNightFor(e.slug)) ?? null,
     mem: roomsShown(mem),
     club,
     parts,

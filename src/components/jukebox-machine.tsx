@@ -6,6 +6,7 @@ import { Timestamp, openEpisodePlayer, pauseEpisode } from "@/components/episode
 import { VideoScreen } from "@/components/video-screen";
 import { loadApi } from "@/components/jukebox-player";
 import { FilmFrame, LpCover } from "@/components/media-covers";
+import { clipSong } from "@/lib/clip-song";
 import { ShareButton } from "@/components/share-button";
 import { BOOK_SHELVES, SPOTIFY_PLAYLIST_URL, type CollectionItem } from "@/data/collections-light";
 import { listenLinks } from "@/lib/listen-links";
@@ -536,10 +537,10 @@ export function JukeboxMachine({
     } else {
       const c = e.c;
       // A musician's video: the song on the sleeve ("Divine - I'm So Beautiful" -> I'm So Beautiful, by Divine).
-      const song = c.cat === "Person" || c.cat === "Music" ? c.title.replace(/\s*[([](official|music video|video|lyric|hd|remaster)[^)\]]*[)\]]/gi, "").match(/^(.+?)\s+[-–]\s+(.+)$/) : null;
-      title = song ? song[2]! : c.name;
-      sub = song ? song[1]! : c.title;
-      src = covers[c.name];
+      const song = c.cat === "Person" || c.cat === "Music" ? clipSong(c.title) : undefined;
+      title = song ? song.title : c.name;
+      sub = song ? song.artist : c.title;
+      src = covers[`clip:${c.id}`] ?? covers[c.name];
       slug = clipSlugs[c.name];
       time = c.time ?? undefined;
       hot = clip?.id === c.id;
@@ -810,11 +811,13 @@ export function JukeboxMachine({
                   const canVideo = !!v && !failed.has(`clip:${v.id}`);
                   const byKey = Object.fromEntries(club.sources.map((x) => [x.key, x]));
                   return (
-                    <li key={`${s.title}-${i}`} className={`jbx-strip${hot ? " hot" : ""}`}>
+                    <li key={`${s.title}-${i}`} className={`jbx-strip jbx-lpstrip${hot ? " hot" : ""}`}>
                       {canVideo || s.spotify ? (
-                        <button type="button" className="jbx-big" onClick={() => playClubSong(i)} aria-label={`Play ${s.title}`} title={canVideo && mode === "video" ? "Play the video" : "Play the song"}>
-                          <span aria-hidden="true">{hot ? "♫" : "▶"}</span>
-                          {!(canVideo && mode === "video") && <small>audio</small>}
+                        // The song's sleeve is the play button (Lisa, 4 Dec 2026: music as LP covers); no sleeve: a
+                        // plain company sleeve with the record showing through the hole.
+                        <button type="button" className="jbx-lpbtn" onClick={() => playClubSong(i)} aria-label={`Play ${s.title}`} title={canVideo && mode === "video" ? "Play the video" : "Play the song"}>
+                          {covers[`${s.artist} – '${s.title}'`] ? <img src={covers[`${s.artist} – '${s.title}'`]} alt="" loading="lazy" decoding="async" /> : <span className="jbx-lpco" aria-hidden="true" />}
+                          <span className="jbx-lpplay" aria-hidden="true">{hot ? "♫" : "▶"}</span>
                         </button>
                       ) : (
                         <a className="jbx-big off" href={s.youtube ? `https://www.youtube.com/watch?v=${s.youtube}` : `https://www.youtube.com/results?search_query=${encodeURIComponent(`${s.artist} ${s.title}`)}`} target="_blank" rel="noopener noreferrer" aria-label={`Find ${s.title} on YouTube`}>

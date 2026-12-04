@@ -5,6 +5,8 @@
 export type Source = { key: string; label: string; href: string };
 export type Kind = "played" | "live" | "dj-artist" | "about" | "stage"; // about = tied to the club another way (names it, filmed there, the owner's own record); stage = a band of the club's stage, song not tied to one show there
 export type ClubSong = {
+  /** Its real sleeve, added on the server for the LP covers (src/lib/card-view.server.ts, Lisa 4 Dec 2026). */
+  cover?: string | undefined;
   title: string;
   artist: string;
   year: number;

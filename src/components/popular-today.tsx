@@ -1,6 +1,7 @@
 import { useRouter } from "@tanstack/react-router";
 import type { PopularPick } from "@/lib/popular-pages";
 import { TicketPhoto } from "@/components/club-ticket";
+import { FilmFrame, LpCover } from "@/components/media-covers";
 
 // "Most popular today" on the home page (Lisa, 29 Nov 2026: "on home page - daily pick 3 episode most popular today - 3 boxes",
 // "i would like to have a live for real that day most popular", "we refresh the most popular same time as the daily pick, at
@@ -67,7 +68,16 @@ export function PopularToday({ picks }: { picks: PopularPick[] }) {
             onClick={go(p.href)}
             className={`polaroid-link group block transition hover:-translate-y-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pink`}
           >
-            {p.pic?.ticket ? (
+            {p.media === "lp" ? (
+              <span className="pop-media">
+                <LpCover name={p.name} src={p.pic?.src} tag={p.tag} tint={i} />
+                {p.line && <span className="mt-2 block text-[13.5px] leading-snug">{p.line}</span>}
+              </span>
+            ) : p.media === "35" ? (
+              <span className="pop-media">
+                <FilmFrame name={p.name} line={p.line} src={p.pic?.src} tag={p.tag.replace(/^Library · /, "")} />
+              </span>
+            ) : p.pic?.ticket ? (
               // A club: a photo ticket, ADMIT ONE and its name printed over the photo (Lisa, 4 Dec 2026, "3": polaroids are for people).
               <span className="nf-tix nf-tix-lg">
                 <TicketPhoto src={p.pic.src} framed={p.pic.framed} alt={p.name} />
