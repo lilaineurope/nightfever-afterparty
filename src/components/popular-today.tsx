@@ -2,7 +2,7 @@ import { useRouter } from "@tanstack/react-router";
 import type { PopularPick } from "@/lib/popular-pages";
 import { DoorTicket } from "@/components/club-ticket";
 import { FilmFrame, LpCover, MailCover } from "@/components/media-covers";
-import { PickPolaroid } from "@/components/pick-polaroid";
+import { PickFlyer, PickPolaroid, PickStamp } from "@/components/pick-polaroid";
 
 // "Most popular today" on the home page (Lisa, 29 Nov 2026: "on home page - daily pick 3 episode most popular today - 3 boxes",
 // "i would like to have a live for real that day most popular", "we refresh the most popular same time as the daily pick, at
@@ -41,6 +41,11 @@ export function PickObject({
         no={p.ticket?.no}
       />
     );
+  // Polaroids are for people only (Lisa, 4 Dec 2026): an event is a flyer, anything else without a picture a stamp.
+  if (p.kind === "card" && p.tag === "Event")
+    return <PickFlyer pic={p.pic} name={p.name} line={p.line} />;
+  if (p.kind === "card" && p.tag !== "Person" && !p.pic)
+    return <PickStamp name={p.name} line={p.line} />;
   return (
     <PickPolaroid
       pic={p.pic}
@@ -53,14 +58,16 @@ export function PickObject({
 
 /** The cell width per object, so a row of mixed things lines up (styleguide: polaroid and ticket full width, 35mm 90%,
  *  LP 94%, book or magazine 72%). */
-export const cellClass = (p: Pick<PopularPick, "media" | "post">) =>
+export const cellClass = (p: Pick<PopularPick, "kind" | "tag" | "media" | "post">) =>
   p.media === "35"
     ? "k-35"
     : p.media === "lp"
       ? "k-lp"
       : p.media === "post" && p.post
         ? "k-post"
-        : "k-full";
+        : p.kind === "card" && p.tag === "Event"
+          ? "k-fly"
+          : "k-full";
 
 export function PopularToday({ picks }: { picks: PopularPick[] }) {
   const router = useRouter();
