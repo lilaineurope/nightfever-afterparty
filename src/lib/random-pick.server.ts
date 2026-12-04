@@ -4,6 +4,7 @@
 // pages (where you go), the club-night songs in the Jukebox (what the DJ plays) and the Library's books and films with a
 // real cover (what you take home). Only the server function in random-pick.functions.ts loads this file, so the footer
 // never downloads the A–Z.
+import { clubPicture } from "@/lib/club-picture";
 import { afterpartyOf, entityBySlug, type Entity } from "@/data/entities";
 import { episodes, episodePath } from "@/data/episodes";
 import { PERSON_PROFILES } from "@/data/person-profiles";
@@ -38,6 +39,9 @@ const droppedLine = (it: CollectionItem): string => {
 /** A person's or club's own picture (a whole polaroid card), else the club's ticket, else a Library cover. Also used by the
  *  home "Most popular today" row (src/lib/popular-pages.server.ts). */
 export const pictureOf = (e: Entity): RandomPick["pic"] => {
+  // A club is a photo ticket, with its own real photo when its header has one (Lisa, 4 Dec 2026).
+  const club = clubPicture(e.slug);
+  if (club) return club;
   const framed = PERSON_PORTRAITS[e.slug]?.polaroid ?? CLUB_PROFILES[e.slug]?.portrait?.polaroid;
   if (framed) return { src: framed, framed: true };
   const ticket = CLUB_TICKETS[e.slug]?.src;

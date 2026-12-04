@@ -45,7 +45,8 @@ export function ClubHeadSection({
     : undefined;
 
   const polaroid = (
-    <figure className="ch-pol">
+    // A photo ticket, not a polaroid: polaroids are for people (Lisa, 4 Dec 2026, "3": the photo is the ticket).
+    <figure className="ch-pol ch-tix">
       <img
         src={h.polaroid.src}
         alt={h.polaroid.alt}
@@ -54,6 +55,7 @@ export function ClubHeadSection({
         fetchPriority="high"
       />
       <figcaption>
+        <span className="ch-tix-adm">Admit one · a night at</span>
         <span className="ch-pol-name">{name}</span>
         <span className="ch-pol-line">{h.polaroid.line}</span>
         {mentions > 0 && (
@@ -62,6 +64,14 @@ export function ClubHeadSection({
           </span>
         )}
       </figcaption>
+      <span className="ch-tix-stub" aria-hidden="true">
+        <span className="ch-tix-v">Admit one</span>
+        {rank && (
+          <span className="ch-tix-no">
+            Nº<b>{rank.rank}</b>of {rank.of}
+          </span>
+        )}
+      </span>
     </figure>
   );
 

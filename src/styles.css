@@ -1728,3 +1728,60 @@ main.episode-page a.map-btn:not([class*="bg-"]):not([class~="border"]):not([clas
   .ch-fl2 { width: 110px; right: -26px; top: 10px; }
   .ch-fl3 { display: none; }
 }
+
+
+/* Clubs are photo tickets, people are polaroids (Lisa, 4 Dec 2026: "like a ticket design but i want the picture as big as the
+   35mm", then "3": the photo is the ticket). The photo fills the ticket, ADMIT ONE and the name are printed over its lower
+   part, cut-out notches either side of a perforated stub. src/components/club-ticket.tsx. */
+.nf-tix { --tk: #efe3c4; --ink: #1a1a1a; --acc: #e0007a; --nx: 44px; position: relative; display: block; overflow: hidden; background: #111; color: #fff; border-radius: 6px;
+  -webkit-mask: radial-gradient(circle 10px at calc(100% - var(--nx)) 0, #0000 98%, #000) top/100% 51% no-repeat, radial-gradient(circle 10px at calc(100% - var(--nx)) 100%, #0000 98%, #000) bottom/100% 51% no-repeat;
+          mask: radial-gradient(circle 10px at calc(100% - var(--nx)) 0, #0000 98%, #000) top/100% 51% no-repeat, radial-gradient(circle 10px at calc(100% - var(--nx)) 100%, #0000 98%, #000) bottom/100% 51% no-repeat; }
+.nf-tix-ph { display: block; overflow: hidden; aspect-ratio: 1; }
+.nf-tix-ph img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.nf-tix-ph img.nf-tix-crop, .rn-tix img.nf-tix-crop { width: 112.5%; max-width: none; height: auto; margin: -6.25% 0 0 -6.25%; }
+.nf-tix-adm { display: block; font-family: var(--font-type); font-size: 10.5px; letter-spacing: .22em; text-transform: uppercase; color: #f2c94c; }
+.nf-tix-print { position: absolute; left: 0; right: var(--nx); bottom: 0; padding: 40px 14px 14px; background: linear-gradient(transparent, rgba(0,0,0,.84) 45%); }
+.nf-tix-name { display: block; margin-top: 2px; font-family: var(--font-flyer); font-size: 26px; line-height: 1; text-transform: uppercase; color: #fff; transition: color .15s; }
+.nf-tix-line { display: block; margin-top: 5px; font-family: var(--font-type); font-size: 12.5px; line-height: 1.35; color: #e6e1d6; }
+a:hover .nf-tix-name, a:focus-visible .nf-tix-name { color: var(--color-pink); }
+.nf-tix-stub { position: absolute; top: 0; right: 0; bottom: 0; width: var(--nx); display: flex; flex-direction: column; align-items: center; justify-content: center;
+  background: var(--tk); color: var(--ink); border-left: 2px dashed rgba(0,0,0,.45); }
+.nf-tix-v { writing-mode: vertical-rl; transform: rotate(180deg); font-family: var(--font-flyer); font-size: 16px; letter-spacing: .14em; text-transform: uppercase; color: var(--acc); }
+.nf-tix-lg { box-shadow: 0 1px 1px rgb(0 0 0 / .18), 0 16px 30px rgb(0 0 0 / .3); }
+/* Small: the picture piles. Notches on both sides, ADMIT ONE and the name printed over the photo. */
+.nf-tix-s { --nx: 0px; border-radius: 4px; box-shadow: 2px 3px 0 #111; transition: transform .15s, box-shadow .15s;
+  -webkit-mask: radial-gradient(circle 5px at 0 50%, #0000 98%, #000) left/51% 100% no-repeat, radial-gradient(circle 5px at 100% 50%, #0000 98%, #000) right/51% 100% no-repeat;
+          mask: radial-gradient(circle 5px at 0 50%, #0000 98%, #000) left/51% 100% no-repeat, radial-gradient(circle 5px at 100% 50%, #0000 98%, #000) right/51% 100% no-repeat; }
+.group:hover .nf-tix-s { transform: rotate(0deg) !important; }
+.nf-tix-band { position: absolute; left: 0; right: 0; bottom: 0; padding: 14px 4px 5px; text-align: center; background: linear-gradient(transparent, rgba(0,0,0,.86) 45%); }
+.nf-tix-band .nf-tix-adm { font-size: 6.5px; letter-spacing: .18em; }
+.nf-tix-band > span:nth-child(2) { margin-top: 1px; color: #fff; font-size: 10.5px; }
+.group:hover .nf-tix-band > span:nth-child(2) { color: #ff6fb5; }
+.nf-tix-band > span:nth-child(3) { color: #ddd; }
+/* Random night out: the club's window is a ticket too. */
+.rn-tix { position: relative; display: block; width: 100%; height: 100%; overflow: hidden;
+  -webkit-mask: radial-gradient(circle 8px at 0 50%, #0000 98%, #000) left/51% 100% no-repeat, radial-gradient(circle 8px at 100% 50%, #0000 98%, #000) right/51% 100% no-repeat;
+          mask: radial-gradient(circle 8px at 0 50%, #0000 98%, #000) left/51% 100% no-repeat, radial-gradient(circle 8px at 100% 50%, #0000 98%, #000) right/51% 100% no-repeat; }
+.rn-tix img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.rn-tix-adm { position: absolute; left: 0; right: 0; bottom: 0; padding: 14px 0 6px; text-align: center; font-family: var(--font-type); font-size: 9px; letter-spacing: .2em; text-transform: uppercase; color: #f2c94c; background: linear-gradient(transparent, rgba(0,0,0,.8) 50%); }
+/* The club header: the ticket takes the polaroid's place. */
+.ch-pol.ch-tix { --tk: #efe3c4; --ink: #1a1a1a; --acc: #e0007a; position: relative; overflow: hidden; padding: 0; background: #111; color: #fff; border-radius: 7px;
+  -webkit-mask: radial-gradient(circle 11px at calc(100% - 48px) 0, #0000 98%, #000) top/100% 51% no-repeat, radial-gradient(circle 11px at calc(100% - 48px) 100%, #0000 98%, #000) bottom/100% 51% no-repeat;
+          mask: radial-gradient(circle 11px at calc(100% - 48px) 0, #0000 98%, #000) top/100% 51% no-repeat, radial-gradient(circle 11px at calc(100% - 48px) 100%, #0000 98%, #000) bottom/100% 51% no-repeat; }
+.ch-wall > .ch-pol.ch-tix { position: absolute; }
+.ch-pol.ch-tix::before { display: none; }
+.ch-pol.ch-tix img { aspect-ratio: 4 / 3.4; }
+.ch-pol.ch-tix figcaption { position: absolute; left: 0; right: 48px; bottom: 0; padding: 48px 16px 14px; background: linear-gradient(transparent, rgba(0,0,0,.84) 42%); }
+.ch-tix-adm { display: block; font-family: var(--font-type); font-size: 10.5px; letter-spacing: .22em; text-transform: uppercase; color: var(--acc); }
+.ch-pol.ch-tix .ch-pol-name { margin-top: 3px; color: #fff; }
+.ch-pol.ch-tix .ch-pol-line { color: #e6e1d6; font-family: var(--font-type); }
+.ch-pol.ch-tix .ch-rf { color: #fff; }
+.ch-tix-stub { position: absolute; top: 0; right: 0; bottom: 0; width: 48px; display: flex; flex-direction: column; align-items: center; justify-content: space-between; padding: 14px 0;
+  background: var(--tk); color: var(--ink); border-left: 2px dashed rgba(0,0,0,.45); }
+.ch-tix-v { writing-mode: vertical-rl; transform: rotate(180deg); font-family: var(--font-flyer); font-size: 17px; letter-spacing: .14em; text-transform: uppercase; color: var(--acc); }
+.ch-tix-no { font-family: var(--font-type); font-size: 10.5px; line-height: 1.15; text-align: center; }
+.ch-tix-no b { display: block; font-family: var(--font-flyer); font-weight: 400; font-size: 21px; }
+.ch-studio-54 .ch-pol.ch-tix { --tk: #141110; --ink: #ecd48e; --acc: #d9b25a; }
+.ch-studio-54 .ch-tix-stub { background-image: linear-gradient(120deg, #1d1915, #0d0b0a); border-left-color: rgba(236,212,142,.5); }
+.ch-mudd-club .ch-pol.ch-tix { --tk: #f3f0e8; --ink: #111; --acc: #111; }
+.ch-mudd-club .ch-pol.ch-tix .ch-tix-adm { color: #ddd; }
