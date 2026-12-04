@@ -16,3 +16,9 @@ export function clubPicture(slug: string): ClubPicture | undefined {
   if (ticket) return { src: ticket, ticket: true };
   return undefined;
 }
+
+/** A club's real picture for a cover (a night's box, an event next door, a guest's work): its new header's photo, else its
+ *  ticket - never the old polaroid card (baseline v3, 4 Dec 2026: polaroids are for people only). None: the cover is typed. */
+export function clubPhoto(slug: string): string | undefined {
+  return CLUB_HEADS[slug]?.polaroid.src ?? CLUB_TICKETS[slug]?.src;
+}

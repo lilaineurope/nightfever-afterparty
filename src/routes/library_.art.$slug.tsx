@@ -134,17 +134,15 @@ function ArtPage() {
                       <dd>
                         {r.people.map(
                           (p) =>
-                            p.polaroid && (
-                              <img
-                                key={p.name}
-                                src={p.polaroid}
-                                alt=""
-                                className="art-face"
-                                width={240}
-                                height={240}
-                                loading="lazy"
-                              />
-                            ),
+                            p.polaroid &&
+                            (p.href ? (
+                              // The face opens the same page as the name (baseline v3, 4 Dec 2026).
+                              <a key={p.name} href={p.href} aria-hidden="true" tabIndex={-1} className="art-face-link">
+                                <img src={p.polaroid} alt="" className="art-face" width={240} height={240} loading="lazy" />
+                              </a>
+                            ) : (
+                              <img key={p.name} src={p.polaroid} alt="" className="art-face" width={240} height={240} loading="lazy" />
+                            )),
                         )}
                         <People people={r.people} />
                       </dd>
@@ -238,15 +236,9 @@ function ArtPage() {
               {v.moments.map((m) => (
                 <li key={m.episodeId + m.time}>
                   {m.polaroid && (
-                    <img
-                      src={m.polaroid}
-                      alt=""
-                      width={240}
-                      height={240}
-                      loading="lazy"
-                      decoding="async"
-                      className="art-face"
-                    />
+                    <Link to={episodePath(m.episodeId as never)} aria-hidden="true" tabIndex={-1} className="art-face-link">
+                      <img src={m.polaroid} alt="" width={240} height={240} loading="lazy" decoding="async" className="art-face" />
+                    </Link>
                   )}
                   <div>
                     <Link to={episodePath(m.episodeId as never)} className="art-name font-semibold">

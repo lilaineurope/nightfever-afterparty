@@ -45,7 +45,9 @@ export function DiarySections({ d, name }: { d: NonNullable<CardView["diary"]>; 
       <div className="diary-intro">
         {d.polaroid && (
           <figure className="diary-keeper">
-            <img src={d.polaroid} alt={`${d.keeper}, who kept ${name}`} loading="lazy" decoding="async" />
+            <EntityLink name={d.keeper}>
+              <img src={d.polaroid} alt={`${d.keeper}, who kept ${name}`} loading="lazy" decoding="async" />
+            </EntityLink>
             <figcaption>Kept by {d.keeper}</figcaption>
           </figure>
         )}

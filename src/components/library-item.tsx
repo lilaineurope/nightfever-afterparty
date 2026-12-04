@@ -5,7 +5,14 @@ import { EntityLink } from "@/components/entity-link";
 import { EntityText } from "@/components/entity-text";
 import { VideoScreen } from "@/components/video-screen";
 import { FanSuggestions } from "@/components/fan-suggestions";
-import { episodePath } from "@/data/episodes";
+import { episodePath, quoteNamePath } from "@/data/episodes";
+
+/** A film chapter's time in the one time-code style: always the full 00:12:34 (baseline v3, 4 Dec 2026). */
+const fullTime = (t: string) => {
+  const p = t.split(":").map((x) => x.padStart(2, "0"));
+  while (p.length < 3) p.unshift("00");
+  return p.join(":");
+};
 import { linkToSlug, useLinks } from "@/lib/link-index";
 import type { StoryView, DroppedBy as DroppedByT, LibraryItemView, Trailer } from "@/lib/library-item";
 import { QuoteName } from "@/components/quote-name";
@@ -160,7 +167,11 @@ function GuestQuotes({ v }: { v: LibraryItemView }) {
           <li key={q.episodeId + q.time} className="lit-quote">
             <blockquote>{q.quote}</blockquote>
             <p className="lit-quote-who">
-              {q.polaroid && <img src={q.polaroid} alt="" width={240} height={240} loading="lazy" decoding="async" />}
+              {q.polaroid && (
+                <Link to={quoteNamePath(q.who, q.episodeId)} aria-hidden="true" tabIndex={-1} className="lit-pic">
+                  <img src={q.polaroid} alt="" width={240} height={240} loading="lazy" decoding="async" />
+                </Link>
+              )}
               <span>
                 <QuoteName who={q.who} episodeId={q.episodeId} className="font-semibold" />
                 <br />
@@ -263,7 +274,11 @@ function IssueShelf({ v, name }: { v: LibraryItemView; name: string }) {
               </div>
             )}
             <p className="lit-issue-who">
-              {i.polaroid && <img src={i.polaroid} alt="" width={240} height={240} loading="lazy" decoding="async" />}
+              {i.polaroid && (
+                <Link to={episodePath(i.episodeId as never)} aria-hidden="true" tabIndex={-1} className="lit-pic">
+                  <img src={i.polaroid} alt="" width={240} height={240} loading="lazy" decoding="async" />
+                </Link>
+              )}
               <span>
                 <Link to={episodePath(i.episodeId as never)} className="font-semibold text-gold hover:text-pink">{i.guest}</Link>
                 <br />
@@ -357,7 +372,11 @@ function Connections({ v }: { v: LibraryItemView }) {
       <ul className="mt-4 space-y-3">
         {v.connections.map((c) => (
           <li key={c.slug} className="flex items-center gap-3">
-            {c.cover ? <img src={c.cover} alt="" className="lit-conn-cover" loading="lazy" decoding="async" /> : null}
+            {c.cover ? (
+              <Link {...linkToSlug(links, c.slug)} aria-hidden="true" tabIndex={-1} className="shrink-0">
+                <img src={c.cover} alt="" className="lit-conn-cover" loading="lazy" decoding="async" />
+              </Link>
+            ) : null}
             <span className="text-sm">
               <span className="mr-2 text-xs font-semibold uppercase tracking-wider text-muted-foreground">{c.label}</span>
               <Link {...linkToSlug(links, c.slug)} className="diary-chip">{c.name} →</Link>
@@ -614,10 +633,18 @@ export function Story({ st, name: self }: { st: StoryView | null; name: string }
               <ol className="lit-story-ch">
                 {st.chapters.map((c) => (
                   <li key={c.at} aria-current={at === c.secs || undefined}>
-                    <button type="button" className="lit-story-at" onClick={() => setAt(c.secs)} aria-label={`Play from ${c.at}: ${c.title}`}>
-                      ▶ {c.at}
+                    <button type="button" className="lit-story-at ts" onClick={() => setAt(c.secs)} aria-label={`Play from ${c.at}: ${c.title}`}>
+                      <span className="ts-play" aria-hidden>▶</span> {fullTime(c.at)}
                     </button>
-                    {c.cover ? <img src={c.cover} alt="" className="lit-story-cv" loading="lazy" decoding="async" /> : <span className="lit-story-cv lit-story-cv-none" aria-hidden />}
+                    {c.cover ? (
+                      c.slug ? (
+                        <Link {...linkToSlug(links, c.slug)} aria-hidden="true" tabIndex={-1} className="lit-story-cv-link">
+                          <img src={c.cover} alt="" className="lit-story-cv" loading="lazy" decoding="async" />
+                        </Link>
+                      ) : (
+                        <img src={c.cover} alt="" className="lit-story-cv" loading="lazy" decoding="async" />
+                      )
+                    ) : <span className="lit-story-cv lit-story-cv-none" aria-hidden />}
                     {c.slug ? <Link {...linkToSlug(links, c.slug)} className="lit-story-ch-nm">{c.title}</Link> : <span className="lit-story-ch-nm">{c.title}</span>}
                   </li>
                 ))}

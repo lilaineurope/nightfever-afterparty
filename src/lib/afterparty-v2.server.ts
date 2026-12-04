@@ -204,8 +204,9 @@ export async function afterpartyV2(id: string): Promise<Ap2View | null> {
   // What the Night Fever guests say: written from the transcripts (content), polaroid + links filled in here.
   const quoteOf = (x: (typeof content.guestQuotes)[number], host = false): Ap2Quote => {
     // The speaker is that episode's guest: their own page when the name alone doesn't find it ("Jenny Talia", "Kenneth Hash").
+    // Hosts link to their own page too (baseline v3, 4 Dec 2026: every name and every polaroid opens its page).
     const slug = host
-      ? undefined
+      ? slugOf(x.who)
       : (slugOf(x.who) ?? (x.episode ? guestOfEpisode(x.episode)?.slug : undefined));
     const own = host ? undefined : afterpartyForSlug(slug ?? "");
     return {

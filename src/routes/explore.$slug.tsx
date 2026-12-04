@@ -311,7 +311,11 @@ function EntityPage() {
                 <>
                   <dt>Written by</dt>
                   <dd className="card-facts-by">
-                    {facts.authorGuest?.polaroid && <img src={facts.authorGuest.polaroid} alt="" width={240} height={240} />}
+                    {facts.authorGuest?.polaroid && (
+                      <Link to={episodePath(facts.authorGuest.episodeId as never)} aria-hidden="true" tabIndex={-1}>
+                        <img src={facts.authorGuest.polaroid} alt="" width={240} height={240} />
+                      </Link>
+                    )}
                     <span>
                       <EntityText text={facts.author} self={e.name} />
                       {facts.authorGuest && <> · <Link to={episodePath(facts.authorGuest.episodeId as never)} className="font-semibold text-gold hover:text-pink">their AFTERPARTY ({facts.authorGuest.short}) →</Link></>}
