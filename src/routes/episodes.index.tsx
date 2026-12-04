@@ -55,7 +55,7 @@ function EpisodesPage() {
           <br />
           <span className="timeline-strip timeline-strip-pink">unpacked &amp; timestamped</span>
         </h1>
-        <p className="timeline-tag">Every name, club, song, book and look - to the minute you hear it. Most mentioned AFTERPARTY first.</p>
+        {/* Subtitle line removed (Lisa, 4 Dec 2026: "remove Every name, club, song, book and look - to the minute you hear it. Most mentioned AFTERPARTY first."). */}
       </section>
 
       {/* Episode list */}

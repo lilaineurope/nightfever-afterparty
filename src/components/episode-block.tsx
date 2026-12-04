@@ -4,7 +4,7 @@ import { EntityLink } from "./entity-link";
 import { afterpartyNumber, episodePath, stageName, type Episode } from "@/data/episodes";
 import type { EpisodeStats } from "@/data/episode-stats";
 import { guestLine } from "@/data/guest-lines";
-import { episodeQuotes } from "@/data/quotes";
+import { listQuotes } from "@/data/list-quotes";
 import { Timestamp } from "@/components/episode-player";
 import "@fontsource/covered-by-your-grace/400.css";
 import { episodePortraits, polaroidThumb } from "@/lib/polaroids";
@@ -15,9 +15,10 @@ export { episodePortraits, polaroidThumb };
 
 
 
-// Quote note: the guest's line in pink pencil handwriting (an invented hand - never the guest's own), name typed underneath
+// Quote note: the guest's line in pink pencil handwriting (an invented hand - never the guest's own), name typed underneath.
+// A different line than on the guest's own page (Lisa, 4 Dec 2026): see src/data/list-quotes.ts.
 function QuoteNote({ ep }: { ep: Episode }) {
-  const q = episodeQuotes[ep.id];
+  const q = listQuotes[ep.id];
   if (!q) return null;
   const n = q.quote.length;
   const size = n <= 50 ? "2.4rem" : n <= 85 ? "1.95rem" : "1.7rem";

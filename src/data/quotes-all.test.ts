@@ -21,3 +21,16 @@ test("every guest has exactly 3 quotes in the rotation, including their box quot
 test("no rotation quote belongs to an episode that isn't on the site", () => {
   for (const q of pool) assert.ok(episodes.some((e) => e.id === q.episode), q.episode);
 });
+
+// AFTERPARTY list quotes (Lisa, 4 Dec 2026): each guest's card on /episodes shows a different checked quote than their own page.
+import { listQuotes } from "./list-quotes";
+test("every guest's AFTERPARTY list quote is a rotation quote and differs from their page quote", () => {
+  for (const e of episodes) {
+    const box = episodeQuotes[e.id];
+    if (!box) continue;
+    const l = listQuotes[e.id];
+    assert.ok(l, `${e.id} ${e.guest} has no AFTERPARTY list quote`);
+    assert.notEqual(l.quote, box.quote, `${e.id}: list quote is the same as the page quote`);
+    assert.ok(pool.some((q) => q.episode === e.id && q.quote === l.quote && q.time === l.time), `${e.id}: list quote not in the rotation`);
+  }
+});
