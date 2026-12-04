@@ -26,6 +26,7 @@ export type Database = {
           what: string
           why: string | null
         }
+        ComputedFields: never
         Insert: {
           approved_at?: string | null
           box: string
@@ -63,6 +64,7 @@ export type Database = {
           reply: string | null
           status: string
         }
+        ComputedFields: never
         Insert: {
           approved_at?: string | null
           created_at?: string
@@ -94,6 +96,7 @@ export type Database = {
           created_at: string
           id: number
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: number
@@ -111,6 +114,7 @@ export type Database = {
           key_salt: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           id?: number
           key_hash: string
@@ -135,6 +139,7 @@ export type Database = {
           who: string
           why: string | null
         }
+        ComputedFields: never
         Insert: {
           approved_at?: string | null
           created_at?: string
@@ -165,6 +170,7 @@ export type Database = {
           unsubscribed_at: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           consented_at: string
           created_at?: string
@@ -197,6 +203,7 @@ export type Database = {
           page_title: string | null
           status: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           done_at?: string | null

@@ -11,7 +11,7 @@ const h = "text-xs font-semibold uppercase tracking-[0.2em] text-pink";
 
 /** Club pages (Lisa, 13 Nov 2026): dates, story, "What the guests say", the club's story, its stage and the rooms around it.
  *  Built like the In memoriam sections and sits above the usual A–Z card sections. */
-export function ClubProfileSections({ c, name, slug, night, wall, sound, parts, partsSide, crowd, library, read, faces }: { c: ClubProfile; name: string; slug: string; night: boolean; wall?: SaidBox[] | null; sound?: ReactNode; parts?: ReactNode; partsSide?: boolean; crowd?: ClubCrowdView | null; library?: ReactNode; read?: ReactNode; faces?: Record<string, { src: string; framed?: boolean; mast?: "light" | "dark" }> }) {
+export function ClubProfileSections({ c, name, slug, night, storyInHead, wall, sound, parts, partsSide, crowd, library, read, faces }: { c: ClubProfile; name: string; slug: string; night: boolean; storyInHead?: boolean; wall?: SaidBox[] | null; sound?: ReactNode; parts?: ReactNode; partsSide?: boolean; crowd?: ClubCrowdView | null; library?: ReactNode; read?: ReactNode; faces?: Record<string, { src: string; framed?: boolean; mast?: "light" | "dark" }> }) {
   const story = (
     <>
       <h3 className={`${h} mt-7`}>{name}'s story</h3>
@@ -53,6 +53,8 @@ export function ClubProfileSections({ c, name, slug, night, wall, sound, parts, 
   const beside = !!(partsSide && parts && rooms);
   return (
     <>
+      {/* A club with its own header (src/components/club-head.tsx) has its years and story up there already. */}
+      {!storyInHead && (
       <div className="pt-4 text-center">
         <p className="font-[family-name:var(--font-flyer)] text-4xl uppercase tracking-wide text-foreground md:text-5xl">
           {c.opened} – {c.closed}
@@ -60,6 +62,7 @@ export function ClubProfileSections({ c, name, slug, night, wall, sound, parts, 
         <p className="mt-2 text-sm text-muted-foreground">{c.address}</p>
         <p className="mx-auto mt-3 max-w-2xl text-card-foreground/85"><EntityText text={c.story} self={name} /></p>
       </div>
+      )}
 
       {/* Every quote and every other episode that talks about the club (Lisa, 28 Nov 2026: "show all quotes"). */}
       {wall && <SaidWall items={wall} name={name} id="club-said" />}

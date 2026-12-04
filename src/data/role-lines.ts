@@ -6,6 +6,9 @@ export const ROLE_LINES: Record<string, string> = {
   // Pages behind the top Google searches (Search Console, 26 Oct - 24 Nov 2026)
   "peppo-vanini": "co-owner of Xenon nightclub, New York",
   "lahoma-van-zandt": "drag queen, Celebrity Club co-host",
+  // Search pages, 4 Dec 2026 (pages Google sent visitors to on 3 Dec).
+  "mapplethorpe-look-at-the-pictures": "Fenton & Randy's 2016 film",
+  "erich-conrad": "host of Beige at B Bar, New York",
   "clara-the-carefree-chicken": "Ernie Glam's Disco 2000 character",
   "aileen-mehle": "society columnist",
   "house-of-xtravaganza": "the ballroom house of Angie Xtravaganza",

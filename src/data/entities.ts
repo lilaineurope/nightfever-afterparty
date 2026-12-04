@@ -99,6 +99,10 @@ export const SAME_AS: Record<string, string> = {
   "julie-jules": "julie-jewels",
   // He spells it Michael Tronn (his own site, Wikipedia's Club Kids); the transcripts heard "Tron" (Lisa, 28 Nov 2026: "spelling - check online").
   "michael-tron": "michael-tronn",
+  // S02E05 heard "Eric Conrad" (Connie's roommate and first door, 1990); S04E02, S06E02 and S06E06 have Erich Conrad, the host of
+  // Beige at B Bar - one man, who spells it Erich (New York magazine's Gay Power list 2001, The Standard 2014). Search pages,
+  // 4 Dec 2026: /explore/erich-conrad had its first Google click while his polaroid sat on the other card.
+  "eric-conrad": "erich-conrad",
 };
 
 // Brackets are dropped from names ("Heaven (London)" is the same Heaven), except where the bracket names a different
@@ -200,9 +204,15 @@ for (const w of WRITTEN_BY) add(w.name, "Book");
 // 2026, Dean Johnson: "each item needs a page"; src/data/made-by.ts OTHER_WORKS `card`).
 for (const works of Object.values(OTHER_WORKS)) for (const w of works) if (w.card) add(w.title, w.card);
 
+/** For src/data/entities-wiring.test.ts: the name and place rules the wiring below uses. */
+export const wiringRules = { clean, placesOf };
+
 // Wire events and guest stories to every entity.
 // Each event's and guest's slugs and lower-case text are worked out once here, not once per entity:
 // doing it inside the entity loop took seconds and made the server time out while starting up.
+// Speed (4 Dec 2026): testing every entity (about 5,500) against every event (about 500) still took ~0.3 s on each server
+// start. Now each event is filed under its people, its slugs and every 5-letter piece of its text, so an entity only
+// checks the few events that can match. Same results, same order (src/data/entities-wiring.test.ts compares them).
 const eventIndex = sceneEvents.map((ev) => ({
   ev,
   slugs: new Set([...ev.figures.map(slugify), ...placesOf(ev.place).map(slugify)]),
@@ -213,24 +223,54 @@ const guestIndex = guests.map((g) => ({
   scenes: new Set(g.scenes.map(slugify)),
   text: [g.now, ...g.timeline.map((t) => t.text)].join(" ").toLowerCase(),
 }));
+// Positions (in eventIndex / guestIndex) filed under a key. A text match needs at least 5 letters (`loose` below), so a
+// text that contains a name contains that name's first 5 letters: only texts filed under them need the full check.
+const GRAM = 5;
+const fileUnder = (index: Map<string, number[]>, key: string, i: number) => {
+  const list = index.get(key);
+  if (!list) index.set(key, [i]);
+  else if (list[list.length - 1] !== i) list.push(i);
+};
+const gramIndex = (texts: string[]) => {
+  const index = new Map<string, number[]>();
+  texts.forEach((text, i) => {
+    for (let k = 0; k + GRAM <= text.length; k++) fileUnder(index, text.slice(k, k + GRAM), i);
+  });
+  return index;
+};
+const eventsByGram = gramIndex(eventIndex.map((x) => x.text));
+const guestsByGram = gramIndex(guestIndex.map((x) => x.text));
+const eventsBySlug = new Map<string, number[]>();
+const eventsByPerson = new Map<string, number[]>();
+eventIndex.forEach(({ ev, slugs }, i) => {
+  for (const s of slugs) fileUnder(eventsBySlug, s, i);
+  for (const p of ev.people) fileUnder(eventsByPerson, p, i);
+});
+const guestsByScene = new Map<string, number[]>();
+guestIndex.forEach(({ scenes }, i) => {
+  for (const s of scenes) fileUnder(guestsByScene, s, i);
+});
+const NONE: number[] = [];
 for (const e of byKey.values()) {
   const n = clean(e.name);
-  const loose = n.length >= 5 ? n : null;
+  const loose = n.length >= GRAM ? n : null;
   const self = slugify(e.name);
-  e.events = eventIndex
-    .filter(
-      ({ ev, slugs, text }) =>
-        (e.guest && ev.people.includes(e.guest.slug)) ||
-        slugs.has(self) ||
-        (!!loose && text.includes(loose)),
-    )
-    .map((x) => x.ev);
-  e.inGuestStories = guestIndex
-    .filter(
-      ({ g, scenes, text }) =>
-        g !== e.guest && (scenes.has(self) || (!!loose && text.includes(loose))),
-    )
-    .map((x) => x.g);
+  const evHits = new Set<number>([
+    ...(e.guest ? (eventsByPerson.get(e.guest.slug) ?? NONE) : NONE),
+    ...(eventsBySlug.get(self) ?? NONE),
+  ]);
+  if (loose)
+    for (const i of eventsByGram.get(loose.slice(0, GRAM)) ?? NONE)
+      if (eventIndex[i]!.text.includes(loose)) evHits.add(i);
+  e.events = [...evHits].sort((a, b) => a - b).map((i) => eventIndex[i]!.ev);
+  const gHits = new Set<number>(guestsByScene.get(self) ?? NONE);
+  if (loose)
+    for (const i of guestsByGram.get(loose.slice(0, GRAM)) ?? NONE)
+      if (guestIndex[i]!.text.includes(loose)) gHits.add(i);
+  e.inGuestStories = [...gHits]
+    .sort((a, b) => a - b)
+    .map((i) => guestIndex[i]!.g)
+    .filter((g) => g !== e.guest);
 }
 
 export const entities: Entity[] = [...byKey.values()].sort((a, b) =>

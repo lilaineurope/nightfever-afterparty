@@ -109,6 +109,8 @@ export type CardView = {
   eventLib: { own: ClubLibraryView | null; venue: { slug: string; name: string; lib: ClubLibraryView } | null } | null;
   /** "Who else was there" (club pages only). */
   crowd: ClubCrowdView | null;
+  /** Club pages: place among every club the guests mention, by mentions (the Clubs page counts). */
+  clubRank?: { rank: number; of: number; mentions: number; episodes: number } | null;
   /** The club's poster and reading list (club pages only). */
   clubLib: ClubLibraryView | null;
   pic: PersonPortrait | null;

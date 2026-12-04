@@ -45,8 +45,13 @@ export default defineConfig({
     // Redirect TanStack Start's bundled server entry to src/server.ts (our SSR error wrapper).
     // nitro/vite builds from this
     server: { entry: "server" },
+    // Our browser entry (src/client.tsx): checks the page's code files are all there before it comes to life, so a page
+    // Google renders after a publish keeps its full content instead of "Oops - this page didn't load" (soft 404, 3 Dec 2026).
+    client: { entry: "client" },
   },
   vite: {
     plugins: [serverOnlyPictures()],
+    // A new id for every build, so the page cache (src/lib/page-cache.ts) starts afresh after each publish.
+    define: { __AFTERPARTY_BUILD__: JSON.stringify(Date.now().toString(36)) },
   },
 });
