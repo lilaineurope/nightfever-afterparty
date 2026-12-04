@@ -24,7 +24,8 @@ import type { RoomsMap } from "@/lib/map-view";
 import { LinkDataProvider } from "@/lib/link-index";
 import { isPlace } from "@/data/categories";
 import type { EpisodeView, Ref } from "@/lib/guest-about";
-import { useRedesign } from "@/components/afterparty-v2-switch";
+import { AfterpartyV2Page } from "@/components/afterparty-v2";
+import type { Ap2Page } from "@/lib/episode-view.functions";
 
 export type { Ref };
 
@@ -39,12 +40,15 @@ const NIGHT_FEVER = "Night Fever";
 /** The reference list's Map view, next to the category buttons. */
 const MAP_VIEW = "Map";
 
-type EpisodePageProps = Parameters<typeof EpisodePageLive>[0];
+type EpisodePageProps = Omit<Parameters<typeof EpisodePageLive>[0], "view"> & {
+  view: EpisodeView | Ap2Page;
+};
 
-/** The redesign (frozen baseline spec v1, 1 Dec 2026) shows instead only behind the hidden switch (?redesign). */
-export function EpisodePage(props: EpisodePageProps) {
-  const redesign = useRedesign(props.id);
-  return redesign ?? <EpisodePageLive {...props} />;
+/** The redesign (frozen baseline spec v1, 1 Dec 2026) is the page for every episode in REDESIGN_EPISODES (all six
+ *  seasons live together, Lisa's "publish" 4 Dec 2026); the old page below stays for any episode left out of it. */
+export function EpisodePage({ view, ...props }: EpisodePageProps) {
+  if ("ap2" in view) return <AfterpartyV2Page v={view.ap2} />;
+  return <EpisodePageLive {...props} view={view} />;
 }
 
 function EpisodePageLive({ id, view, title, subtitle, released, blurb }: {

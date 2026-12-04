@@ -1,11 +1,11 @@
 // The AFTERPARTY guest page redesign (frozen baseline spec v1, 1 Dec 2026 - REDESIGN/Lock baseline): three tabs
-// "Who is <first>" | "Timeline" | "Timestamp" under a polaroid header. Built once as a template (step 2 of the rollout)
-// behind a HIDDEN SWITCH: the live page stays exactly as it is unless the address has ?redesign and the episode is in
-// REDESIGN_EPISODES. Types only + the switch - the data is worked out on the server (afterparty-v2.server.ts).
+// "Who is <first>" | "Timeline" | "Timestamp" under a polaroid header. Built once as a template (step 2 of the rollout),
+// first behind ?redesign; since Lisa's "publish" (4 Dec 2026) it IS the page for every episode in REDESIGN_EPISODES
+// (all six seasons). Types only - the data is worked out on the server (afterparty-v2.server.ts).
 import type { CoverDesign } from "@/lib/cover-design";
 import type { RoomsMap } from "@/lib/map-view";
 
-/** Episodes the redesign is built for so far (first runs: season 1, Lisa 1 Dec 2026; season 2, season 3 and season 4, Lisa 2 Dec 2026; season 5 and season 6, 3 Dec 2026). */
+/** Episodes that show the redesigned page (live 4 Dec 2026; first runs: season 1, Lisa 1 Dec 2026; season 2, season 3 and season 4, Lisa 2 Dec 2026; season 5 and season 6, 3 Dec 2026). */
 export const REDESIGN_EPISODES = new Set([
   "s01e01",
   "s01e02",
@@ -73,13 +73,6 @@ export const REDESIGN_EPISODES = new Set([
   "s06e09",
   "s06e10",
 ]);
-
-/** The hidden switch: ?redesign in the address (any value but "off"). */
-export function redesignOn(id: string, search: string): boolean {
-  if (!REDESIGN_EPISODES.has(id)) return false;
-  const p = new URLSearchParams(search);
-  return p.has("redesign") && p.get("redesign") !== "off";
-}
 
 /** A name that may have a page: slug when it has one. */
 export type Ap2Name = { name: string; slug?: string | undefined };

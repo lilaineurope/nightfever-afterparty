@@ -1,6 +1,6 @@
 // The AFTERPARTY guest page redesign (frozen baseline spec v1, 1 Dec 2026 - REDESIGN/Lock baseline): polaroid header on
 // a stripes band in the guest's on-camera colours, then three tabs "Who is <first>" | "Timeline" | "Timestamp". Shown only
-// behind the hidden switch (?redesign, src/lib/afterparty-v2.ts); the live page is src/components/episode-page.tsx.
+// for every episode in REDESIGN_EPISODES (src/lib/afterparty-v2.ts), rendered by src/components/episode-page.tsx.
 import { Link } from "@tanstack/react-router";
 import {
   useEffect,
@@ -245,7 +245,7 @@ export function AfterpartyV2Page({ v }: { v: Ap2View }) {
               <div className="ap2-q">
                 <p className="ap2-hw ap2-hq">“{v.quote.quote}”</p>
                 <p className="ap2-meta">
-                  - {v.name} <T ep={v.id} t={v.quote.time} /> · {v.quote.on}
+                  - {v.quote.who ?? v.name} <T ep={v.id} t={v.quote.time} /> · {v.quote.on}
                 </p>
               </div>
             )}
