@@ -1247,3 +1247,7 @@ html:has(.ap2) nav[aria-label="Breadcrumb"] {
 .ap2-ltc .lib-media > .nf-lp .nf-lp-sl {
   width: 100%;
 }
+.ap2-wmep {
+  font-family: var(--font-type);
+  font-size: 12px;
+}

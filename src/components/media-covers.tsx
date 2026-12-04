@@ -75,6 +75,7 @@ export function FilmFrame({
   bare,
 }: {
   name: string;
+  /** Not shown any more (Lisa, 4 Dec 2026); kept so callers can pass it without effect. */
   line?: string | undefined;
   year?: string | number | undefined;
   src?: string | undefined;
@@ -102,13 +103,9 @@ export function FilmFrame({
         <span>▸ 13</span>
       </span>
       {!bare && <span className="nf-35-nm">{name}</span>}
-      {!bare && (line || year) && (
-        <span className="nf-35-ln">
-          {line}
-          {line && year ? " · " : ""}
-          {year}
-        </span>
-      )}
+      {/* No description line under the name (Lisa, 4 Dec 2026: "take this away and just add the episode and timestamp"):
+          the year at most; the episode and its ▶ timestamp sit under the frame, outside the link. */}
+      {!bare && year && <span className="nf-35-ln">{year}</span>}
       {corner && <span className="nf-35-cn">{corner}</span>}
     </span>
   );

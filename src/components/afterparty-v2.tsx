@@ -537,6 +537,7 @@ function Who({
                     )}
                     {w.time && (
                       <span className="ap2-wmt">
+                        {w.type !== "MUSIC" && <span className="ap2-wmep">{v.code.replace(" · ", " ")} </span>}
                         <T ep={v.id} t={w.time} />
                       </span>
                     )}

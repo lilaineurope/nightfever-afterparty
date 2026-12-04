@@ -551,7 +551,7 @@ export function JukeboxMachine({
       look === "lp" ? (
         <LpCover name={title} artist={sub} year={year && year >= 1900 ? year : undefined} src={src} tag={tag} tint={n} />
       ) : (
-        <FilmFrame name={title} line={sub} src={src} tag={tag} />
+        <FilmFrame name={title} src={src} tag={tag} />
       );
     return (
       <Fragment key={e.key}>

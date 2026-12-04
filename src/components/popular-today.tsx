@@ -61,7 +61,7 @@ export function PopularToday({ picks }: { picks: PopularPick[] }) {
         Most popular today
       </h2>
       <div className="mt-7 grid gap-7 sm:grid-cols-2 lg:grid-cols-3">
-        {picks.map((p) => (
+        {picks.map((p, i) => (
           <a
             key={p.key}
             href={p.href}
@@ -75,7 +75,7 @@ export function PopularToday({ picks }: { picks: PopularPick[] }) {
               </span>
             ) : p.media === "35" ? (
               <span className="pop-media">
-                <FilmFrame name={p.name} line={p.line} src={p.pic?.src} tag={p.tag.replace(/^Library · /, "")} />
+                <FilmFrame name={p.name} src={p.pic?.src} tag={p.tag.replace(/^Library · /, "")} />
               </span>
             ) : p.pic?.ticket ? (
               // A club: a photo ticket, ADMIT ONE and its name printed over the photo (Lisa, 4 Dec 2026, "3": polaroids are for people).

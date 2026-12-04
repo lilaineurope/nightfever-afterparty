@@ -31,7 +31,7 @@ export function Cover({ w }: { w: PersonWork }) {
   // Music is an LP sleeve, films and TV a 35mm frame (Lisa, 4 Dec 2026), the same as on the AFTERPARTY pages.
   if (w.kind === "Music") return <LpCover name={w.name} year={w.year} src={w.cover} tag={w.roles[0] ?? "Music"} />;
   if (w.kind === "Film" || w.kind === "TV")
-    return <FilmFrame name={w.name} line={w.roles.join(" · ")} year={w.year} src={w.cover} tag={w.kind} />;
+    return <FilmFrame name={w.name} year={w.year} src={w.cover} tag={w.kind} />;
   // Record sleeves are square (Lisa, 23 Nov 2026, Nick Egan's Library, layout B): the whole sleeve on top, the name strip under it.
   if (w.cover)
     return (
