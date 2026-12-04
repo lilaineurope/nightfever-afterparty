@@ -1175,6 +1175,8 @@ import gloriaVanderbiltPhoto from "@/assets/people/gloria-vanderbilt-photo.webp"
 import gloriaVanderbiltPolaroid from "@/assets/people/gloria-vanderbilt-polaroid.webp";
 import jayZPhoto from "@/assets/people/jay-z-photo.webp";
 import jayZPolaroid from "@/assets/people/jay-z-polaroid.webp";
+import missPiggyPhoto from "@/assets/people/miss-piggy-photo.webp";
+import missPiggyPolaroid from "@/assets/people/miss-piggy-polaroid.webp";
 import jeremyIronsPhoto from "@/assets/people/jeremy-irons-photo.webp";
 import jeremyIronsPolaroid from "@/assets/people/jeremy-irons-polaroid.webp";
 import giseleBundchenPhoto from "@/assets/people/gisele-bu-ndchen-photo.webp";
@@ -1814,6 +1816,7 @@ export const PERSON_PORTRAITS: Record<string, PersonPortrait> = {
   "jeremy-irons": { photo: jeremyIronsPhoto, polaroid: jeremyIronsPolaroid, focus: "30%", credit: "Portrait after a photo by Gage Skidmore, 2015 (CC BY-SA 2.0; our version is CC BY-SA 2.0 too), in our photocopy style" },
   "gloria-vanderbilt": { photo: gloriaVanderbiltPhoto, polaroid: gloriaVanderbiltPolaroid, focus: "30%", credit: "Illustration made with Gemini, not a photo" },
   "jay-z": { photo: jayZPhoto, polaroid: jayZPolaroid, focus: "30%", credit: "Illustration made with Gemini, not a photo" },
+  "miss-piggy": { photo: missPiggyPhoto, polaroid: missPiggyPolaroid, focus: "50%", credit: "Illustration made with Gemini, not a photo (a Walk of Fame-style star, not a real one)" },
   "gisele-bu-ndchen": { photo: giseleBundchenPhoto, polaroid: giseleBundchenPolaroid, focus: "30%", credit: "Portrait after a photo by Tiago Chediak, 2006 (CC BY 2.0), in our photocopy style" },
   "jodie-foster": { photo: jodieFosterPhoto, polaroid: jodieFosterPolaroid, focus: "30%", credit: "Portrait after a photo by Bryan Berlin, 2026 (CC BY-SA 4.0), in our photocopy style" },
   "gwen-stefani": { photo: gwenStefaniPhoto, polaroid: gwenStefaniPolaroid, focus: "30%", credit: "Portrait after a photo by Pete Souza, 2016 (public domain), in our photocopy style" },
