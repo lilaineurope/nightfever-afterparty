@@ -756,27 +756,37 @@ html:has(.ap2) nav[aria-label="Breadcrumb"] {
   background: var(--ap2-card);
   border-bottom: 2px solid var(--ap2-ink);
 }
-.ap2-big {
+/* Baseline v3 (Lisa 4 Dec 2026): name and clip line sit together top left, so the cut-out can grow. */
+.ap2-stop {
   position: absolute;
   left: 18px;
   top: 16px;
+  bottom: calc(26% + 16px);
+  z-index: 1;
+  pointer-events: none;
+}
+/* For cut-outs with wide shoulders the clip line goes back down above the band, if that fits bigger. */
+.ap2-sleeve.sub-low .ap2-sub2 {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  margin: 0;
+  white-space: nowrap;
+}
+.ap2-big {
   font-family: var(--font-flyer);
   font-size: 40px;
   line-height: 0.98;
-  z-index: 1;
 }
 .ap2-big span {
   display: block;
 }
 .ap2-sub2 {
-  position: absolute;
-  left: 18px;
-  bottom: calc(26% + 16px);
+  margin-top: 10px;
   font-family: var(--font-mono-body);
   font-size: 11px;
   letter-spacing: 0.12em;
   color: var(--ap2-grey);
-  z-index: 1;
 }
 .ap2-xp {
   position: absolute;

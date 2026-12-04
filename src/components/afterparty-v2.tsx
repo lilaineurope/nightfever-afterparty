@@ -121,6 +121,42 @@ function QuoteCard({ q, ep, i }: { q: Ap2Quote; ep: string; i?: number }) {
   );
 }
 
+// Per row of a transparent cut-out: where its first visible pixel sits, as a share of the width
+// (null = an empty row). Read once per image from its alpha channel; null when the canvas can't read it.
+const CUTOUT_EDGES = new Map<string, (number | null)[] | null>();
+function cutoutLeftEdges(img: HTMLImageElement): (number | null)[] | null {
+  const key = img.currentSrc || img.src;
+  if (CUTOUT_EDGES.has(key)) return CUTOUT_EDGES.get(key) ?? null;
+  let rows: (number | null)[] | null = null;
+  try {
+    const W = 96;
+    const R = 48;
+    const c = document.createElement("canvas");
+    c.width = W;
+    c.height = R;
+    const g = c.getContext("2d", { willReadFrequently: true });
+    if (g) {
+      g.drawImage(img, 0, 0, W, R);
+      const d = g.getImageData(0, 0, W, R).data;
+      rows = [];
+      for (let y = 0; y < R; y++) {
+        let fx: number | null = null;
+        for (let xx = 0; xx < W; xx++) {
+          if (d[(y * W + xx) * 4 + 3]! > 24) {
+            fx = xx / W;
+            break;
+          }
+        }
+        rows.push(fx);
+      }
+    }
+  } catch {
+    rows = null;
+  }
+  CUTOUT_EDGES.set(key, rows);
+  return rows;
+}
+
 export function AfterpartyV2Page({ v }: { v: Ap2View }) {
   useEpisodePlayer(v.id);
   const [tab, setTab] = useState<Tab>("who");
@@ -909,20 +945,59 @@ function LibraryJukebox({ v }: { v: Ap2View }) {
     document.fonts?.ready.then(fit);
     return () => window.removeEventListener("resize", fit);
   }, [v.clips.length, v.inside.length, v.library.length]);
-  // The xerox cut-out stands on the pink band: whole face and both shoulders, max 62% of the sleeve, right-aligned.
+  // Baseline v3 (Lisa 4 Dec 2026): the xerox cut-out stands on the pink band, right-aligned, as big as
+  // the sleeve allows: whole head and both shoulders, never cropped. Its see-through corners may pass
+  // behind the name and the clip line, but no visible pixel touches them (checked row by row on the
+  // cut-out's own alpha channel).
   useIso(() => {
     const fit = () => {
       const s = sleeveRef.current;
       const x = s?.querySelector<HTMLImageElement>(".ap2-xp");
       const t = s?.querySelector<HTMLElement>(".ap2-jbt");
-      const nm = s?.querySelector<HTMLElement>(".ap2-big");
       if (!s || !x || !t || !x.naturalWidth) return;
       const S = s.getBoundingClientRect();
+      const ar = x.naturalWidth / x.naturalHeight;
       const band = t.getBoundingClientRect().top - S.top;
-      const top = (nm ? nm.getBoundingClientRect().bottom - S.top : 0) + 8;
-      const h = Math.max(40, band - top);
-      const w = Math.min(S.width * 0.62, (h * x.naturalWidth) / x.naturalHeight);
-      x.style.width = `${w}px`;
+      const gap = 8;
+      const right = 4;
+      const left = cutoutLeftEdges(x);
+      const best = () => {
+        const blocks = [...s.querySelectorAll<HTMLElement>(".ap2-big span, .ap2-sub2")].map((e) => {
+          const r = e.getBoundingClientRect();
+          return { top: r.top - S.top - gap, bottom: r.bottom - S.top + gap, right: r.right - S.left + gap };
+        });
+        const fits = (w: number) => {
+          const h = w / ar;
+          const x0 = S.width - right - w;
+          const y0 = band - h;
+          if (x0 < gap || y0 < gap) return false;
+          if (!left) return blocks.every((k) => k.bottom <= y0 || x0 >= k.right);
+          return blocks.every((k) =>
+            left.every((fx, i) => {
+              const yTop = y0 + (i / left.length) * h;
+              const yBot = y0 + ((i + 1) / left.length) * h;
+              if (yBot <= k.top || yTop >= k.bottom || fx === null) return true;
+              return x0 + fx * w >= k.right;
+            }),
+          );
+        };
+        let lo = 0;
+        let hi = Math.min(S.width - right - gap, (band - gap) * ar);
+        for (let i = 0; i < 18; i++) {
+          const mid = (lo + hi) / 2;
+          if (fits(mid)) lo = mid;
+          else hi = mid;
+        }
+        return lo;
+      };
+      // Try the clip line under the name and down above the band; keep whichever lets the cut-out grow most.
+      s.classList.remove("sub-low");
+      const high = best();
+      s.classList.add("sub-low");
+      const low = best();
+      if (high >= low) s.classList.remove("sub-low");
+      const lo = Math.max(40, high, low);
+      x.style.width = `${lo}px`;
       x.style.bottom = `${S.height - band}px`;
     };
     const img = sleeveRef.current?.querySelector<HTMLImageElement>(".ap2-xp");
@@ -989,14 +1064,16 @@ function LibraryJukebox({ v }: { v: Ap2View }) {
         <H>The AFTERPARTY Jukebox</H>
         <div className="ap2-jb" ref={jbRef}>
           <div className="ap2-sleeve" ref={sleeveRef}>
-            <div className="ap2-big">
-              {ws.map((w, i) => (
-                <span key={i}>{w.toUpperCase()}</span>
-              ))}
-            </div>
-            <div className="ap2-sub2">
-              {P.their.toUpperCase()} NIGHT FEVER
-              <br />+ {v.clips.length} CLIPS
+            <div className="ap2-stop">
+              <div className="ap2-big">
+                {ws.map((w, i) => (
+                  <span key={i}>{w.toUpperCase()}</span>
+                ))}
+              </div>
+              <div className="ap2-sub2">
+                {P.their.toUpperCase()} NIGHT FEVER
+                <br />+ {v.clips.length} CLIPS
+              </div>
             </div>
             {v.cutout && <img className="ap2-xp" src={v.cutout} alt="" />}
             <div className="ap2-jbt">
