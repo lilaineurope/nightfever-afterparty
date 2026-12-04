@@ -23,6 +23,8 @@ const SERVER_ONLY_PICTURE_DIRS = [
   // The redesigned AFTERPARTY pages (src/lib/afterparty-v2.server.ts): Jukebox cut-outs and people thumbnails.
   "src/assets/jukebox-cutouts",
   "src/assets/people-thumbs",
+  // Real record sleeves for the LP covers (src/data/song-sleeves.ts, used only by *.server.ts).
+  "src/assets/sleeves",
 ];
 
 function serverOnlyPictures(): Plugin {
