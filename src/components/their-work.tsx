@@ -1,4 +1,5 @@
 import { Link } from "@tanstack/react-router";
+import { FilmFrame, LpCover } from "@/components/media-covers";
 import type { PersonWork, WorkKind } from "@/lib/works";
 
 // "<first>'s work" (Lisa, 22 Nov 2026: Gabriel Rotello's page should show OutWeek; every person's own books, papers, films,
@@ -27,10 +28,14 @@ export function Cover({ w }: { w: PersonWork }) {
       {w.year && <> · {w.year}</>}
     </span>
   );
+  // Music is an LP sleeve, films and TV a 35mm frame (Lisa, 4 Dec 2026), the same as on the AFTERPARTY pages.
+  if (w.kind === "Music") return <LpCover name={w.name} year={w.year} src={w.cover} tag={w.roles[0] ?? "Music"} />;
+  if (w.kind === "Film" || w.kind === "TV")
+    return <FilmFrame name={w.name} line={w.roles.join(" · ")} year={w.year} src={w.cover} tag={w.kind} />;
   // Record sleeves are square (Lisa, 23 Nov 2026, Nick Egan's Library, layout B): the whole sleeve on top, the name strip under it.
   if (w.cover)
     return (
-      <span className={`lib-cv lib-book${w.kind === "Music" ? " lib-sleeve" : ""}`}>
+      <span className="lib-cv lib-book">
         <img src={w.cover} alt={`Cover of ${w.name}`} loading="lazy" decoding="async" />
         <span className="lib-strip">
           <span className="lib-nm">{w.name}</span>

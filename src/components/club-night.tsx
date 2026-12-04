@@ -1,5 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import type { ClubNight } from "@/data/club-nights";
+import { LpCover } from "@/components/media-covers";
 import { KIND_LABEL, playlistUrl } from "@/data/club-night-labels";
 
 /** "A night at <club> sounded like this" on the club's A–Z card (Lisa, 30 Oct 2026): a taster - the club night itself lives in the
@@ -13,14 +14,17 @@ export function ClubNightPlaylist({ night }: { night: ClubNight }) {
         A night at {night.club} sounded like this
       </h2>
       <p className="mt-3 max-w-3xl text-sm leading-relaxed text-muted-foreground">{night.note}</p>
-      <ol className="mt-5 space-y-1.5 text-sm">
-        {first.map((s) => (
+      {/* Music as LP sleeves (Lisa, 4 Dec 2026): each one opens the club night in the Jukebox. */}
+      <ol className="club-lps">
+        {first.map((s, i) => (
           <li key={`${s.title}-${s.artist}`}>
-            <b className="text-cream">{s.title}</b> <span className="text-muted-foreground">· {s.artist} ({s.year}) · {KIND_LABEL[s.kind]}</span>
+            <Link to="/jukebox" search={{ club: night.slug }} className="block" aria-label={`${s.title} by ${s.artist} - play it in the Jukebox`}>
+              <LpCover name={s.title} artist={s.artist} year={s.year} tag={KIND_LABEL[s.kind]} tint={i} />
+            </Link>
           </li>
         ))}
-        {night.songs.length > first.length && <li className="text-muted-foreground">+ {night.songs.length - first.length} more</li>}
       </ol>
+      {night.songs.length > first.length && <p className="mt-3 text-sm text-muted-foreground">+ {night.songs.length - first.length} more in the Jukebox</p>}
       <div className="mt-6 flex flex-wrap items-center gap-3">
         <Link to="/jukebox" search={{ club: night.slug }} className="rounded-full bg-pink px-5 py-2 text-sm font-semibold text-pink-foreground transition hover:bg-cream hover:text-background">
           ▶ Turn on the AFTERPARTY JUKEBOX - every song with its sources

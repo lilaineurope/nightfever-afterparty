@@ -117,7 +117,7 @@ function JukeboxPage() {
       {/* Disco-ball close-up header (Lisa, 29 Oct 2026): the mirror tiles fill the header as the pattern, photocopied like the
           Timeline and the polaroids, fading out in pixels behind the list. Made by scripts/jukebox-disco from a Gemini picture. */}
       <section className="px-4 pb-16 sm:px-6">
-        <JukeboxMachine items={page.items} books={page.books} stats={page.stats} clipSlugs={page.clipSlugs} initialEpisode={afterparty} initialFilter={show} initialClub={club} onPickEpisode={(id) => void navigate({ search: id ? { afterparty: id } : {}, replace: true, resetScroll: false })} onPickClub={(slug) => void navigate({ search: slug ? { club: slug } : {}, replace: true, resetScroll: false })} />
+        <JukeboxMachine items={page.items} books={page.books} stats={page.stats} clipSlugs={page.clipSlugs} covers={page.covers} initialEpisode={afterparty} initialFilter={show} initialClub={club} onPickEpisode={(id) => void navigate({ search: id ? { afterparty: id } : {}, replace: true, resetScroll: false })} onPickClub={(slug) => void navigate({ search: slug ? { club: slug } : {}, replace: true, resetScroll: false })} />
         <p className="mx-auto mt-8 max-w-2xl text-center text-sm leading-relaxed text-muted-foreground">
           Every song, record, band and sound that comes up in the interviews - the playlist of the night, Afterparty by Afterparty. The screen shows a
           different video every day. The jukebox fills itself from my episode indexes, so every new Afterparty adds its songs. Nothing is hosted

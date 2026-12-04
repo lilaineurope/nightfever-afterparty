@@ -23,6 +23,8 @@ export function ProfileVideos({ videos, playlist, first }: { videos: { id: strin
         <div className="lit-jbx-l">
           <p className="lit-jbx-kicker">The Night Fever</p>
           <p className="lit-jbx-title">On fil<b>m</b></p>
+          {/* The screen sits in a 35mm frame (Lisa, 4 Dec 2026: films as 35mm). */}
+          <div className="nf-35-strip">
           <div className="lit-jbx-screen">
             {now ? (
               <VideoScreen vid={now.id} title={now.title} onEnd={() => next(now)} onFail={() => { setFailed((f) => [...f, now.id]); next(now); }} />
@@ -34,6 +36,8 @@ export function ProfileVideos({ videos, playlist, first }: { videos: { id: strin
                 <span className="lit-jbx-sm">{list.length} {list.length === 1 ? "video" : "videos"} about {first}</span>
               </button>
             )}
+          </div>
+          <span className="nf-35-edge" aria-hidden="true"><span>▸ 12A</span><span>NIGHT FEVER 400</span><span>▸ 13</span></span>
           </div>
         </div>
         <div className="lit-jbx-r">

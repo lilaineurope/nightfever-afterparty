@@ -1213,3 +1213,10 @@ html:has(.ap2) nav[aria-label="Breadcrumb"] {
 .ap2-map .rooms-more:hover {
   color: var(--ap2-ink);
 }
+
+/* Music as LP sleeves, films and TV as 35mm frames (Lisa, 4 Dec 2026) */
+.ap2-work { align-items: start; }
+.ap2-wm { position: relative; }
+.ap2-wmt { position: absolute; z-index: 2; background: var(--ap2-card); padding: 0 4px; }
+.ap2-wm.lp .ap2-wmt { right: 6px; bottom: 6px; }
+.ap2-wm.f35 .ap2-wmt { position: static; display: block; margin-top: 6px; background: none; padding: 0; }

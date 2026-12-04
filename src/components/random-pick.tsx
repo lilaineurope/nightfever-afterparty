@@ -2,6 +2,7 @@ import { useRouter, useRouterState } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { getRandomNight } from "@/lib/random-pick.functions";
+import { FilmFrame, LpCover } from "@/components/media-covers";
 import type { RandomNight, RandomPick } from "@/lib/random-pick";
 
 // "Random night out" at the bottom of every page (Lisa, 27 Nov 2026: "we should add a 'random pick' category on the bottom
@@ -36,7 +37,19 @@ const preload = (srcs: (string | undefined)[]) =>
   );
 
 function Window({ p }: { p: RandomPick }) {
-  if (p.kind === "song") return <span className="rn-record" aria-hidden="true" />;
+  // Music is an LP sleeve, films a 35mm frame (Lisa, 4 Dec 2026).
+  if (p.kind === "song")
+    return (
+      <span className="rn-media">
+        <LpCover name={p.name} artist={p.line.replace(/, (\d{4})$/, " · $1")} src={p.pic?.src} tag="Song" />
+      </span>
+    );
+  if (p.kind === "film")
+    return (
+      <span className="rn-media rn-media-35">
+        <FilmFrame name={p.name} src={p.pic?.src} tag={/TV/.test(p.tag) ? "TV" : "Film"} bare />
+      </span>
+    );
   if (!p.pic)
     return (
       <span className="rn-blank" aria-hidden="true">
@@ -67,7 +80,7 @@ function Window({ p }: { p: RandomPick }) {
       src={p.pic.src}
       alt=""
       decoding="async"
-      className={p.kind === "library" || p.kind === "film" ? "rn-cover" : "rn-photo"}
+      className={p.kind === "library" ? "rn-cover" : "rn-photo"}
     />
   );
 }

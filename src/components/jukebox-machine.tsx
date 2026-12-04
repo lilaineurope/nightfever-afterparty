@@ -5,6 +5,7 @@ import { Fragment, useEffect, useMemo, useRef, useState, type ReactNode } from "
 import { Timestamp, openEpisodePlayer, pauseEpisode } from "@/components/episode-player";
 import { VideoScreen } from "@/components/video-screen";
 import { loadApi } from "@/components/jukebox-player";
+import { FilmFrame, LpCover } from "@/components/media-covers";
 import { ShareButton } from "@/components/share-button";
 import { BOOK_SHELVES, SPOTIFY_PLAYLIST_URL, type CollectionItem } from "@/data/collections-light";
 import { listenLinks } from "@/lib/listen-links";
@@ -154,6 +155,7 @@ export function JukeboxMachine({
   books,
   stats,
   clipSlugs,
+  covers = {},
   initialEpisode,
   onPickEpisode,
   initialFilter,
@@ -168,6 +170,8 @@ export function JukeboxMachine({
   /** Card slug of every name in the YouTube playlists (null: no card). The lists come from the server with the page
    *  (src/lib/jukebox-page.server.ts, page weight 28 Nov 2026), so the Jukebox no longer downloads the whole A–Z. */
   clipSlugs: Record<string, string | null>;
+  /** Real sleeves, posters and title cards by name (src/lib/jukebox-page.server.ts). */
+  covers?: Record<string, string> | undefined;
   /** From a shared link (/jukebox?afterparty=s05e04): open on that Afterparty and cue its first song. */
   initialEpisode?: string | undefined;
   onPickEpisode?: (id: string) => void;
@@ -505,6 +509,77 @@ export function JukeboxMachine({
             <RemoteEntityBox slug={slug} onClose={() => setOpenKey(null)} />
           </li>
         )}
+      </Fragment>
+    );
+  };
+  /** Music as LP sleeves, films and TV as 35mm frames (Lisa, 4 Dec 2026): the whole cover opens the item's page, the pink
+   *  ▶ on it plays it here, and the timestamp plays the moment on the show. Publications keep their strips. */
+  const entryCover = (e: Entry, ep: { id: string; season: number; episode: number; part?: string }, look: "lp" | "35", n = 0) => {
+    if (e.kind === "pub") return entryStrip(e, ep);
+    const code = `S${ep.season}E${ep.episode}${ep.part ?? ""}`;
+    const seen = e.views > 0 ? ` · ${fmtViews(e.views)} views` : "";
+    let title: string, sub: string, src: string | undefined, slug: string | null | undefined, time: string | undefined;
+    let hot: boolean, onPlay: (() => void) | undefined, year: number | undefined, tag: string;
+    if (e.kind === "song") {
+      const it = e.it;
+      const l = stripLabel(it);
+      const kind = bestKind(it);
+      title = l.title;
+      sub = l.sub;
+      src = covers[it.name];
+      slug = it.slug;
+      time = epMoment(it, ep.id)?.time;
+      hot = !clip && now?.item.slug === it.slug;
+      onPlay = kind ? () => play(it, kind) : undefined;
+      year = YEARS[it.name];
+      tag = "Song";
+    } else {
+      const c = e.c;
+      // A musician's video: the song on the sleeve ("Divine - I'm So Beautiful" -> I'm So Beautiful, by Divine).
+      const song = c.cat === "Person" || c.cat === "Music" ? c.title.replace(/\s*[([](official|music video|video|lyric|hd|remaster)[^)\]]*[)\]]/gi, "").match(/^(.+?)\s+[-–]\s+(.+)$/) : null;
+      title = song ? song[2]! : c.name;
+      sub = song ? song[1]! : c.title;
+      src = covers[c.name];
+      slug = clipSlugs[c.name];
+      time = c.time ?? undefined;
+      hot = clip?.id === c.id;
+      onPlay = failed.has(`clip:${c.id}`) ? undefined : () => playClip(c, []);
+      tag = c.cat === "TV" ? "TV" : c.cat === "Film" ? "Film" : c.cat === "Person" ? "Musician" : "Music";
+    }
+    const media =
+      look === "lp" ? (
+        <LpCover name={title} artist={sub} year={year && year >= 1900 ? year : undefined} src={src} tag={tag} tint={n} />
+      ) : (
+        <FilmFrame name={title} line={sub} src={src} tag={tag} />
+      );
+    return (
+      <Fragment key={e.key}>
+        <li className={`jbx-cov ${look === "lp" ? "lp" : "f35"}${hot ? " hot" : ""}`}>
+          <div className="jbx-cov-art">
+            {slug ? (
+              <Link {...cardTo(slug)} className="block">
+                {media}
+              </Link>
+            ) : (
+              media
+            )}
+            {onPlay && (
+              <button type="button" className="jbx-cov-play" onClick={onPlay} aria-label={`Play ${title}`} title="Play it on the jukebox">
+                <span aria-hidden="true">{hot ? "♫" : "▶"}</span>
+              </button>
+            )}
+          </div>
+          <small className="jbx-cov-when">
+            {time ? (
+              <>
+                in {code} <Timestamp episodeId={ep.id} time={time} className="jbx-ts" />
+              </>
+            ) : (
+              <>in {code}</>
+            )}
+            {seen}
+          </small>
+        </li>
       </Fragment>
     );
   };
@@ -858,7 +933,16 @@ export function JukeboxMachine({
                   <h3 className="jbx-rest-h">
                     {sec.label} <small>{sec.entries.length}</small>
                   </h3>
-                  <ol className="jbx-rack jbx-rest">{sec.entries.map((e) => { const x = epFor(e); return x ? entryStrip(e, x) : null; })}</ol>
+                  {sec.id === "music" || sec.id === "films" ? (
+                    <ol className={`jbx-covers ${sec.id === "music" ? "lp" : "f35"}`}>
+                      {sec.entries.map((e, n) => {
+                        const x = epFor(e);
+                        return x ? entryCover(e, x, sec.id === "music" ? "lp" : "35", n) : null;
+                      })}
+                    </ol>
+                  ) : (
+                    <ol className="jbx-rack jbx-rest">{sec.entries.map((e) => { const x = epFor(e); return x ? entryStrip(e, x) : null; })}</ol>
+                  )}
                 </section>
               ))}
           </>

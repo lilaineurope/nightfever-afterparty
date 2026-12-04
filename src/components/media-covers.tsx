@@ -1,0 +1,115 @@
+import "@fontsource/covered-by-your-grace/400.css";
+import type { ReactNode } from "react";
+
+// Music is an LP sleeve, films and TV are a 35mm frame (Lisa, 4 Dec 2026: "make everything music like a lp cover like with
+// Martha's work" and "make everything movie a box with 35mm design"). People stay polaroids, clubs stay photo tickets.
+// LpCover is the "Martha's work" tile (/episodes/s03e02) made square: the real sleeve fills it, a stamp label carries the
+// title, the type tag sits bottom left. Without a real sleeve the stamp sits on plain paper - never invented art.
+// FilmFrame is the black 35mm strip from the club headers (option C, 4 Dec 2026): sprocket holes, amber edge numbers,
+// the poster or title card whole in the frame, the name in wax pencil. Without a picture the frame shows the title.
+// The caller wraps either one in its link, so the whole cover opens the item's page. Styles: .nf-lp / .nf-35 in src/styles.css.
+
+/** "Sylvester – 'You Make Me Feel (Mighty Real)'" -> title "You Make Me Feel (Mighty Real)", artist "Sylvester". */
+export function splitSong(name: string): { title: string; artist?: string | undefined } {
+  const a = name.match(/^(.+?)\s+[–-]\s+['‘’](.+)['‘’]$/);
+  if (a) return { title: a[2]!, artist: a[1]! };
+  const b = name.match(/^['‘’](.+)['‘’]\s+[–-]\s+(.+)$/);
+  if (b) return { title: b[1]!, artist: b[2]! };
+  return { title: name };
+}
+
+const size = (s: string) => (s.length > 40 ? " xl" : s.length > 22 ? " l" : "");
+
+export function LpCover({
+  name,
+  artist,
+  year,
+  src,
+  tag = "Music",
+  tint = 0,
+  corner,
+}: {
+  name: string;
+  /** Shown under the title; left out, it is read from "Artist – 'Title'". */
+  artist?: string | undefined;
+  year?: string | number | undefined;
+  src?: string | undefined;
+  tag?: string | undefined;
+  /** Pink stamp on even tiles, black on odd ones, like Martha's row. */
+  tint?: number;
+  /** Bottom right: a ▶ timestamp or a play button. */
+  corner?: ReactNode;
+}) {
+  const s = splitSong(name);
+  const by = artist ?? s.artist;
+  return (
+    <span className={`nf-lp${src ? " cv" : ""}`}>
+      <span className="nf-lp-disc" aria-hidden="true" />
+      <span className="nf-lp-sl">
+        {src && <img src={src} alt={`Sleeve of ${name}`} loading="lazy" decoding="async" />}
+        <span className={`nf-lp-st ${tint % 2 ? "k" : "p"}${size(s.title)}`}>
+          <b>{s.title}</b>
+          {(by || year) && (
+            <small>
+              {by}
+              {by && year ? " · " : ""}
+              {year}
+            </small>
+          )}
+        </span>
+        {tag && <span className="nf-lp-tag">{tag}</span>}
+      </span>
+      {corner && <span className="nf-lp-cn">{corner}</span>}
+    </span>
+  );
+}
+
+export function FilmFrame({
+  name,
+  line,
+  year,
+  src,
+  tag = "Film",
+  edge = "NIGHT FEVER 400",
+  corner,
+  bare,
+}: {
+  name: string;
+  line?: string | undefined;
+  year?: string | number | undefined;
+  src?: string | undefined;
+  tag?: string | undefined;
+  edge?: string | undefined;
+  corner?: ReactNode;
+  /** Only the frame and its edge, when the name is printed next to it anyway (Random night out). */
+  bare?: boolean | undefined;
+}) {
+  return (
+    <span className={`nf-35${src ? " cv" : ""}${bare ? " bare" : ""}`}>
+      <span className="nf-35-fr">
+        {src ? (
+          <img src={src} alt={`${tag === "TV" ? "Title card" : "Poster"} - ${name}`} loading="lazy" decoding="async" />
+        ) : (
+          <span className={`nf-35-tt${size(name)}`} aria-hidden="true">
+            {name}
+          </span>
+        )}
+        {tag && <span className="nf-35-tag">{tag}</span>}
+      </span>
+      <span className="nf-35-edge" aria-hidden="true">
+        <span>▸ 12A</span>
+        <span>{edge}</span>
+        <span>▸ 13</span>
+      </span>
+      {!bare && <span className="nf-35-nm">{name}</span>}
+      {!bare && (line || year) && (
+        <span className="nf-35-ln">
+          {line}
+          {line && year ? " · " : ""}
+          {year}
+        </span>
+      )}
+      {corner && <span className="nf-35-cn">{corner}</span>}
+    </span>
+  );
+}

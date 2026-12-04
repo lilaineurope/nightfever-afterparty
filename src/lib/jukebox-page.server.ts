@@ -5,6 +5,7 @@ import { bookClub, jukebox, type CollectionItem } from "@/data/collections";
 import { episodes } from "@/data/episodes";
 import { episodeStats } from "@/data/episode-stats";
 import { entityFor } from "@/data/entities";
+import { coverFor } from "@/data/library-covers";
 import type { Clip } from "@/components/jukebox-machine";
 
 export type JukeboxPage = {
@@ -14,6 +15,9 @@ export type JukeboxPage = {
   stats: Record<string, { references: number; mentions: number }>;
   /** The card slug of every name in the AFTERPARTY YouTube playlists (src/data/episode-videos), null when it has none. */
   clipSlugs: Record<string, string | null>;
+  /** The real sleeve, poster or title card by name (songs by their A–Z name, clips by the name in the playlist), for the
+   *  LP covers and 35mm frames (Lisa, 4 Dec 2026). Names with no real picture are left out. */
+  covers: Record<string, string>;
 };
 
 const clipFiles = import.meta.glob<{ default: Clip[] }>("../data/episode-videos/*.json", {
@@ -33,6 +37,21 @@ export function jukeboxPage(): JukeboxPage {
   for (const f of Object.values(clipFiles))
     for (const c of f.default)
       if (!(c.name in clipSlugs)) clipSlugs[c.name] = entityFor(c.name)?.slug ?? null;
-  cached = { items: jukebox, books: bookClub, stats, clipSlugs };
+  const covers: Record<string, string> = {};
+  const pic = (name: string) => {
+    const c = coverFor(name);
+    return c && c.kind === "book" && !/^Logo/i.test(c.credit) ? c.src : undefined;
+  };
+  for (const it of jukebox) {
+    const src = pic(it.name);
+    if (src) covers[it.name] = src;
+  }
+  for (const f of Object.values(clipFiles))
+    for (const c of f.default) {
+      if (c.cat !== "Film" && c.cat !== "TV" && c.cat !== "Music" && c.cat !== "Person") continue;
+      const src = pic(c.name) ?? pic(entityFor(c.name)?.name ?? "");
+      if (src) covers[c.name] = src;
+    }
+  cached = { items: jukebox, books: bookClub, stats, clipSlugs, covers };
   return cached;
 }

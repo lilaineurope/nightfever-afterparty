@@ -131,14 +131,20 @@ function buildPools(): Pools {
   const songsOf = new Map<string, RandomPick[]>(
     CLUB_NIGHTS.map((night) => [
       night.slug,
-      night.songs.map((s) => ({
+      night.songs.map((s) => {
+        const title = s.title.replace(/\s*\((12"|7"|single|album version)\)\s*$/i, "");
+        // The real sleeve when the Library has it (Lisa, 4 Dec 2026: music as LP covers).
+        const sleeve = coverFor(`${s.artist} – '${title}'`) ?? coverFor(`'${title}' – ${s.artist}`);
+        return {
         kind: "song" as const,
         tag: `Song · ${night.club}`,
-        name: s.title.replace(/\s*\((12"|7"|single|album version)\)\s*$/i, ""),
+        name: title,
+        ...(sleeve?.kind === "book" ? { pic: { src: sleeve.src } } : {}),
         href: `/jukebox?club=${night.slug}`,
         line: `${s.artist}, ${s.year}`,
         go: "Play it in the Jukebox",
-      })),
+        };
+      }),
     ]),
   );
 

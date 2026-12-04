@@ -22,6 +22,7 @@ import { episodePath } from "@/data/episodes";
 import { toSeconds } from "@/lib/time";
 import type { Ap2Name, Ap2Quote, Ap2TimeRow, Ap2View } from "@/lib/afterparty-v2";
 import "./afterparty-v2.css";
+import { FilmFrame, LpCover } from "@/components/media-covers";
 
 type Tab = "who" | "timeline" | "timestamp";
 
@@ -517,6 +518,30 @@ function Who({
           <H>{F}'s work</H>
           <div className="ap2-work">
             {v.work.map((w, i) => {
+              // Music is an LP sleeve, films and TV a 35mm frame (Lisa, 4 Dec 2026); the rest keep the stamp tile.
+              const media =
+                w.type === "MUSIC" ? (
+                  <LpCover name={w.name} year={w.year} src={w.cover} tint={i} />
+                ) : w.type === "FILM" || w.type === "TV" ? (
+                  <FilmFrame name={w.name} year={w.year} src={w.cover} tag={w.type === "TV" ? "TV" : "Film"} />
+                ) : null;
+              if (media)
+                return (
+                  <div key={w.name} className={`ap2-wm ${w.type === "MUSIC" ? "lp" : "f35"}`}>
+                    {w.slug ? (
+                      <Link {...cardTo(w.slug)} className="block">
+                        {media}
+                      </Link>
+                    ) : (
+                      media
+                    )}
+                    {w.time && (
+                      <span className="ap2-wmt">
+                        <T ep={v.id} t={w.time} />
+                      </span>
+                    )}
+                  </div>
+                );
               const inner = (
                 <>
                   {w.cover && <img src={w.cover} alt="" loading="lazy" />}

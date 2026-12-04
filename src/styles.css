@@ -2097,3 +2097,71 @@ button.ts:focus-visible {
   font-weight: 700 !important;
   text-shadow: 1px 1px 0 var(--color-cream);
 }
+/* Music = LP sleeve, films & TV = 35mm frame (Lisa, 4 Dec 2026). src/components/media-covers.tsx */
+.nf-lp { --ink: #1d1d1d; --card: #f8f6f1; --acc: #d4137a; position: relative; display: block; isolation: isolate; }
+.nf-lp-sl { position: relative; z-index: 1; display: block; aspect-ratio: 1; overflow: hidden; border: 2px solid var(--ink); background: var(--card); }
+.nf-lp-sl img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.nf-lp-disc { position: absolute; z-index: 0; top: 5%; right: 5%; width: 90%; aspect-ratio: 1; border-radius: 50%; transition: transform .25s ease;
+  background: radial-gradient(circle, var(--acc) 0 15%, #111 15.5% 17%, #1b1b1b 17.5% 100%), #111;
+  box-shadow: inset 0 0 0 3px #111, inset 0 0 0 9px #262626, inset 0 0 0 10px #111, inset 0 0 0 17px #222, inset 0 0 0 18px #111; }
+a:hover > .nf-lp .nf-lp-disc, a:focus-visible > .nf-lp .nf-lp-disc, .nf-lp:hover .nf-lp-disc { transform: translateX(18%) rotate(40deg); }
+.nf-lp-st { position: absolute; left: 9%; right: 9%; top: 9%; background: var(--card); border: 3px double var(--acc); color: var(--acc); text-align: center;
+  padding: 6px 6px 5px; font-family: var(--font-flyer); text-transform: uppercase; line-height: 1.05; }
+.nf-lp-st.k { border-color: var(--ink); color: var(--ink); }
+.nf-lp-st b { display: block; font-weight: 400; font-size: 15px; overflow-wrap: break-word; hyphens: auto; }
+.nf-lp-st.l b { font-size: 12.5px; }
+.nf-lp-st.xl b { font-size: 10.5px; }
+.nf-lp-st small { display: block; margin-top: 3px; font-family: var(--font-mono-body); font-size: 9.5px; letter-spacing: .08em; }
+.nf-lp-tag { position: absolute; left: 8px; bottom: 8px; background: var(--ink); color: #fff; font-family: var(--font-mono-body); font-size: 10px; letter-spacing: .1em; text-transform: uppercase; padding: 2px 6px; }
+.nf-lp-cn { position: absolute; z-index: 2; right: 8px; bottom: 7px; background: var(--card); padding: 0 4px; }
+a:hover > .nf-lp .nf-lp-st b, a:focus-visible > .nf-lp .nf-lp-st b { text-decoration: underline; text-decoration-thickness: 2px; }
+
+.nf-35 { position: relative; display: block; background: #121110; padding: 10px 24px 12px; color: #f3efe6; box-shadow: 0 8px 18px rgba(0,0,0,.35); }
+.nf-35::before, .nf-35::after { content: ""; position: absolute; top: 6px; bottom: 6px; width: 8px; border-radius: 1px;
+  background: repeating-linear-gradient(180deg, transparent 0 6px, #e9e4d8 6px 13px, transparent 13px 19px); }
+.nf-35::before { left: 8px; }
+.nf-35::after { right: 8px; }
+.nf-35-fr { position: relative; display: block; aspect-ratio: 2 / 3; overflow: hidden; background: #050505; }
+.nf-35-fr img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+.nf-35-tt { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; padding: 10px 12px; text-align: center;
+  font-family: var(--font-flyer); font-size: 17px; line-height: 1.05; text-transform: uppercase; color: #f3efe6; overflow-wrap: break-word; hyphens: auto;
+  background: radial-gradient(ellipse at center, #2a2624 0, #0b0a0a 75%); }
+.nf-35-tt.l { font-size: 14px; } .nf-35-tt.xl { font-size: 12px; }
+.nf-35-tag { position: absolute; left: 6px; bottom: 6px; background: #e8a33a; color: #121110; font-family: var(--font-mono-body); font-size: 9.5px; letter-spacing: .1em; text-transform: uppercase; padding: 1px 5px; }
+.nf-35-edge { display: flex; justify-content: space-between; margin: 4px 2px 0; font: 700 8px/1 Arial, sans-serif; letter-spacing: .12em; color: #e8a33a; }
+.nf-35-nm { display: block; margin: 7px 3px 0; font-family: "Covered By Your Grace", cursive; font-size: 25px; line-height: .95; color: #fff6c8; transform: rotate(-1.5deg); overflow-wrap: anywhere; }
+.nf-35-ln { display: block; margin: 3px 3px 0; font-family: var(--font-type); font-size: 11.5px; line-height: 1.3; color: #d9d3c6; }
+.nf-35-cn { display: block; margin: 6px 3px 0; }
+a:hover > .nf-35 .nf-35-nm, a:focus-visible > .nf-35 .nf-35-nm { color: #ff4fae; }
+.rn-media { display: block; width: 100%; height: 100%; background: #e9e4d8; padding: 8%; }
+.rn-media .nf-lp-disc { display: none; }
+.rn-media-35 { display: flex; align-items: center; background: #111; padding: 0; }
+.rn-media-35 .nf-35 { width: 100%; box-shadow: none; }
+.jbx-covers { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 26px 20px; list-style: none; padding: 0; margin: 18px 0 0; align-items: start; }
+.jbx-covers.f35 { grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); }
+.jbx-cov { position: relative; }
+.jbx-cov-art { position: relative; }
+.jbx-cov-play { position: absolute; z-index: 3; width: 40px; height: 40px; display: grid; place-items: center; background: var(--pink); color: #fff; border: 2px solid #111; font-family: var(--font-flyer); font-size: 17px; cursor: pointer; }
+.jbx-cov.lp .jbx-cov-play { right: 8px; bottom: 8px; }
+.jbx-cov.f35 .jbx-cov-play { right: 30px; top: 16px; }
+.jbx-cov.hot .jbx-cov-play { background: #111; color: var(--jy, #f2c94c); }
+.jbx-cov.hot .nf-lp-sl, .jbx-cov.hot .nf-35 { outline: 3px solid var(--jy, #f2c94c); outline-offset: 2px; }
+.jbx-cov-when { display: block; margin-top: 6px; font-family: var(--font-type); font-size: 12px; color: #555; }
+@media (max-width: 639px) {
+  .jbx-covers, .jbx-covers.f35 { grid-template-columns: 1fr 1fr; gap: 20px 12px; }
+  .jbx-cov-play { width: 34px; height: 34px; font-size: 14px; }
+  .nf-35-nm { font-size: 20px; }
+  .nf-35 { padding: 8px 20px 10px; } .nf-35::before { left: 6px; } .nf-35::after { right: 6px; }
+  .nf-35-tt { font-size: 13px; padding: 8px 6px; } .nf-35-tt.l { font-size: 11.5px; } .nf-35-tt.xl { font-size: 10px; }
+  .nf-35-edge { font-size: 6.5px; letter-spacing: .06em; white-space: nowrap; }
+  .nf-lp-st { left: 6%; right: 6%; padding: 5px 4px 4px; }
+  .nf-lp-st b { font-size: 13px; } .nf-lp-st.l b { font-size: 11.5px; } .nf-lp-st.xl b { font-size: 10px; }
+}
+.club-lps { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px; list-style: none; padding: 0; margin: 20px 0 0; }
+@media (max-width: 767px) { .club-lps { grid-template-columns: repeat(2, minmax(0, 1fr)); } .club-lps li:nth-child(5) { display: none; } }
+.nf-35-strip { position: relative; background: #121110; padding: 22px 8px 22px; box-shadow: 0 8px 18px rgba(0,0,0,.35); }
+.nf-35-strip::before, .nf-35-strip::after { content: ""; position: absolute; left: 6px; right: 6px; height: 8px; border-radius: 1px;
+  background: repeating-linear-gradient(90deg, transparent 0 6px, #e9e4d8 6px 13px, transparent 13px 19px); }
+.nf-35-strip::before { top: 7px; } .nf-35-strip::after { bottom: 7px; }
+.nf-35-strip .lit-jbx-screen { border: 0; }
+.rn-media .nf-lp-st { left: 5%; right: 5%; padding: 4px 3px; } .rn-media .nf-lp-st b { font-size: 11px; overflow-wrap: normal; }
