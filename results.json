@@ -1,0 +1,5628 @@
+{
+ "KISS": {
+  "file": "0001.jpg",
+  "rg": "945a2b1f-2b4c-3e05-8a52-b876c51af62a",
+  "release": "Reality vs. The Optimist",
+  "credit": "Kiss Kiss",
+  "year": "2007",
+  "kind": "album"
+ },
+ "The Clash": {
+  "file": "0003.jpg",
+  "rg": "ca91cb5a-7ecc-3c46-84a0-0d4951889374",
+  "release": "The Clash",
+  "credit": "The Clash",
+  "year": "1977",
+  "kind": "album"
+ },
+ "Elvis Costello": {
+  "file": "0005.jpg",
+  "rg": "c7a4740f-2729-3895-8498-08c521886a95",
+  "release": "My Aim Is True",
+  "credit": "Elvis Costello",
+  "year": "1977",
+  "kind": "album"
+ },
+ "Deee-Lite": {
+  "file": "0006.jpg",
+  "rg": "93add536-b911-3fd0-a951-cbc807ce3b60",
+  "release": "Dewdrops in the Garden",
+  "credit": "Deee-Lite",
+  "year": "1994",
+  "kind": "album"
+ },
+ "Crass": {
+  "file": "0008.jpg",
+  "rg": "98e1c658-228a-3b29-8a15-3937ff6964fe",
+  "release": "The Feeding of the 5000",
+  "credit": "Crass",
+  "year": "1979",
+  "kind": "album"
+ },
+ "Stray Cats": {
+  "file": "0010.jpg",
+  "rg": "904ad534-9168-4d4c-9b3a-708410f4b21a",
+  "release": "40",
+  "credit": "Stray Cats",
+  "year": "2019",
+  "kind": "album"
+ },
+ "Devo": {
+  "file": "0011.jpg",
+  "rg": "1ca7b25c-dd1b-4dff-a3f3-cfacece12c52",
+  "release": "Something for Everybody",
+  "credit": "DEVO",
+  "year": "2010",
+  "kind": "album"
+ },
+ "INXS": {
+  "file": "0012.jpg",
+  "rg": "ec6bc9d7-01e1-3d58-8e79-960611b26f44",
+  "release": "Kick",
+  "credit": "INXS",
+  "year": "1987",
+  "kind": "album"
+ },
+ "The Fleshtones": {
+  "file": "0013.jpg",
+  "rg": "fecf1ac3-f3ce-3d19-934d-8dbbea375034",
+  "release": "Laboratory of Sound",
+  "credit": "The Fleshtones",
+  "year": "1995",
+  "kind": "album"
+ },
+ "Wayne County & the Electric Chairs \u2013 'Toilet Love'": {
+  "file": "0014.jpg",
+  "rg": "20a9b48e-6599-4c3e-9406-35b30236c697",
+  "release": "Blatantly Offenzive EP",
+  "credit": "Wayne County and The Electric Chairs",
+  "year": "1978",
+  "kind": "single"
+ },
+ "C+C Music Factory": {
+  "file": "0015.jpg",
+  "rg": "cc3ca006-602e-36b0-be2f-fb3a126292c8",
+  "release": "Gonna Make You Sweat",
+  "credit": "C+C Music Factory",
+  "year": "1990",
+  "kind": "album"
+ },
+ "Pulsallama": {
+  "file": "0016.jpg",
+  "rg": "8ab0f61e-f7d2-4d4f-a914-e9d2e3f663f4",
+  "release": "Pulsallama",
+  "credit": "Pulsallama",
+  "year": "2020",
+  "kind": "album"
+ },
+ "The Police": {
+  "file": "0019.jpg",
+  "rg": "f6df6292-fd40-37c3-bd61-22c53abfe773",
+  "release": "Synchronicity",
+  "credit": "The Police",
+  "year": "1983",
+  "kind": "album"
+ },
+ "The Fabulous Pop Tarts": null,
+ "Boob (band)": {
+  "file": "0002.jpg",
+  "rg": "",
+  "release": "Tr\u00f4ne",
+  "credit": "Booba",
+  "year": "2017",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "The Sic F*cks": null,
+ "The Bodacious Ta Ta's": null,
+ "Kevin Aviance \u2013 'Cunty (The Feeling)'": {
+  "file": "0009.jpg",
+  "rg": "",
+  "release": "Cunty (The Feeling)",
+  "credit": "Kevin Aviance",
+  "year": "",
+  "kind": "single",
+  "source": "Deezer"
+ },
+ "Screamin' Rachael \u2013 'Give Me My Freedom (Murder in Clubland)'": null,
+ "Seduction": {
+  "file": "0018.jpg",
+  "rg": "",
+  "release": "Nothing Matters Without Love",
+  "credit": "Seduction",
+  "year": "2010",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "Z-Factor & Jesse Saunders \u2013 'Fantasy'": {
+  "file": "0020.jpg",
+  "rg": "",
+  "release": "Dance Party Album",
+  "credit": "Z-Factor",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "Dexys Midnight Runners": {
+  "file": "0021.jpg",
+  "rg": "",
+  "release": "Too Rye Ay",
+  "credit": "Dexys Midnight Runners",
+  "year": "2015",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "Mitch Ryder & the Detroit Wheels \u2013 'Devil with a Blue Dress On'": {
+  "file": "0022.jpg",
+  "rg": "",
+  "release": "Sockin' It To You: The Complete Dynovoice / New Voice Recordings",
+  "credit": "Mitch Ryder",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "Now Explosion": null,
+ "Chicks on Speed": {
+  "file": "0024.jpg",
+  "rg": "",
+  "release": "99 Cents",
+  "credit": "Chicks on Speed",
+  "year": "2003",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "Elements of Vogue": null,
+ "Little Nell \u2013 'Do the Swim'": null,
+ "Minty": {
+  "file": "0027.jpg",
+  "rg": "",
+  "release": "Open Wide",
+  "credit": "Minty",
+  "year": "2020",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "Pet Shop Boys": {
+  "file": "0028.jpg",
+  "rg": "",
+  "release": "SMASH \u2013 The Singles 1985 \u2013 2020 (2023 Remaster)",
+  "credit": "Pet Shop Boys",
+  "year": "2023",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "Queen Elizabeth (band)": {
+  "file": "0029.jpg",
+  "rg": "",
+  "release": "Bor Ekom",
+  "credit": "Queen Elizabeth",
+  "year": "2024",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "Red Hot Chili Peppers": {
+  "file": "0030.jpg",
+  "rg": "",
+  "release": "Californication (Deluxe Edition)",
+  "credit": "Red Hot Chili Peppers",
+  "year": "1999",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "Rush": {
+  "file": "0031.jpg",
+  "rg": "",
+  "release": "Moving Pictures (2011 Remaster)",
+  "credit": "Rush",
+  "year": "2011",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "S'Express": null,
+ "Sonic Youth": {
+  "file": "0033.jpg",
+  "rg": "",
+  "release": "Goo",
+  "credit": "Sonic Youth",
+  "year": "1990",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "The First Ladies of Disco": {
+  "file": "0034.jpg",
+  "rg": "",
+  "release": "Show Some Love (Remixes, Vol. 2)",
+  "credit": "First Ladies of Disco",
+  "year": "2015",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "The Gargoyles": null,
+ "The Must": {
+  "file": "0036.jpg",
+  "rg": "",
+  "release": "Alternative",
+  "credit": "The Must",
+  "year": "2019",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "Wayne County & the Electric Chairs \u2013 '(If You Don't Want to Fuck Me, Baby) Fuck Off'": {
+  "file": "0037.jpg",
+  "rg": "",
+  "release": "Live at Rockpalast Westfalenhalle, Dortmund 9th December 1978",
+  "credit": "Wayne County & The Electric Chairs",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "Adam and the Ants": null,
+ "Aerosmith": {
+  "file": "0039.jpg",
+  "rg": "",
+  "release": "Big Ones",
+  "credit": "Aerosmith",
+  "year": "1994",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "Billie Holiday \u2013 'Good Morning Heartache'": {
+  "file": "0040.jpg",
+  "rg": "",
+  "release": "Singin' The Blues",
+  "credit": "Billie Holiday",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "Daphne Guinness \u2013 'Time'": {
+  "file": "0041.jpg",
+  "rg": "",
+  "release": "Sleep",
+  "credit": "Daphne Guinness",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "Deep in Vogue": null,
+ "Freeez \u2013 'I.O.U.'": {
+  "file": "0043.jpg",
+  "rg": "",
+  "release": "Gonna Get You (Expanded Edition)",
+  "credit": "Freeez",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "Gloria Estefan \u2013 'Everlasting Love'": {
+  "file": "0044.jpg",
+  "rg": "",
+  "release": "Hold Me, Thrill Me, Kiss Me",
+  "credit": "Gloria Estefan",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "Nirvana \u2013 Nevermind": {
+  "file": "0045.jpg",
+  "rg": "",
+  "release": "Nevermind, It's An Interview",
+  "credit": "Nirvana",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "Ray Bourbon's party records": null,
+ "Renaissance (Beyonc\u00e9 album)": null,
+ "RuPaul & Michelle Visage \u2013 'Hard Candy Christmas'": null,
+ "The B-Sides": null,
+ "The Beatles": {
+  "file": "0050.jpg",
+  "rg": "",
+  "release": "1 (Remastered 2015)",
+  "credit": "The Beatles",
+  "year": "2015",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "The Chemical Brothers": {
+  "file": "0051.jpg",
+  "rg": "",
+  "release": "Surrender",
+  "credit": "The Chemical Brothers",
+  "year": "1999",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "The Psychedelic Furs": {
+  "file": "0052.jpg",
+  "rg": "",
+  "release": "Made of Rain",
+  "credit": "The Psychedelic Furs",
+  "year": "2020",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "The S.O.U.L. S.Y.S.T.E.M. \u2013 'It's Gonna Be a Lovely Day'": {
+  "file": "0053.jpg",
+  "rg": "",
+  "release": "The Bodyguard - Original Soundtrack Album",
+  "credit": "S.O.U.L. S.Y.S.T.E.M.",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "Toilet Boys": {
+  "file": "0054.jpg",
+  "rg": "",
+  "release": "The Art of Desecration",
+  "credit": "Toilet Boys",
+  "year": "2024",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "U2": {
+  "file": "0055.jpg",
+  "rg": "",
+  "release": "The Joshua Tree",
+  "credit": "U2",
+  "year": "2007",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "Vulcan Death Grip": null,
+ "'America' (West Side Story)": {
+  "file": "0057.jpg",
+  "rg": "",
+  "release": "Maria",
+  "credit": "West Side Story",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "'Dear Lady of Fatima'": null,
+ "'Mon c\u0153ur s'ouvre \u00e0 ta voix' (Samson and Delilah)": null,
+ "'Tomorrow Never Knows' \u2013 The Beatles": {
+  "file": "0060.jpg",
+  "rg": "",
+  "release": "Revolver (Remastered 2009)",
+  "credit": "The Beatles",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "10,000 Maniacs": {
+  "file": "0061.jpg",
+  "rg": "",
+  "release": "In My Tribe",
+  "credit": "10,000 Maniacs",
+  "year": "1987",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "A Night at Studio 54": null,
+ "Bad Brains": {
+  "file": "0063.jpg",
+  "rg": "",
+  "release": "Bad Brains",
+  "credit": "Bad Brains",
+  "year": "2013",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "Bj\u00f6rk \u2013 'J\u00f3ga'": {
+  "file": "0064.jpg",
+  "rg": "",
+  "release": "Homogenic",
+  "credit": "Bj\u00f6rk",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "Bongwater": {
+  "file": "0065.jpg",
+  "rg": "",
+  "release": "The Power of Pussy",
+  "credit": "Bongwater",
+  "year": "2013",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "Book of Love \u2013 'Boy'": {
+  "file": "0066.jpg",
+  "rg": "",
+  "release": "Book Of Love",
+  "credit": "Book of Love",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "Bush Tetras \u2013 'Too Many Creeps'": {
+  "file": "0067.jpg",
+  "rg": "",
+  "release": "New York Noise \u2013 Dance Music From The New York Underground 1978-82",
+  "credit": "Bush Tetras",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "Cherry Vanilla \u2013 'Luna Tuna'": null,
+ "Chubby Checker \u2013 'The Twist'": {
+  "file": "0069.jpg",
+  "rg": "",
+  "release": "Chubby Checker Classics",
+  "credit": "Chubby Checker",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "Daphne Guinness \u2013 'Volcano'": {
+  "file": "0070.jpg",
+  "rg": "",
+  "release": "Volcano (Hercules & Love Affair Remixes)",
+  "credit": "Daphne Guinness",
+  "year": "",
+  "kind": "single",
+  "source": "Deezer"
+ },
+ "Dominatrix \u2013 'The Dominatrix Sleeps Tonight'": {
+  "file": "0071.jpg",
+  "rg": "",
+  "release": "The Dominatrix Sleeps Tonight",
+  "credit": "Dominatrix",
+  "year": "",
+  "kind": "single",
+  "source": "Deezer"
+ },
+ "Guns N' Roses": {
+  "file": "0072.jpg",
+  "rg": "",
+  "release": "Use Your Illusion I",
+  "credit": "Guns N' Roses",
+  "year": "1991",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "Ian Dury and the Blockheads": {
+  "file": "0073.jpg",
+  "rg": "",
+  "release": "New Boots and Panties!!",
+  "credit": "Ian Dury",
+  "year": "2007",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "Jayne County & A.M. Taylor \u2013 'I Don't Fit In Anywhere'": {
+  "file": "0074.jpg",
+  "rg": "",
+  "release": "I Don't Fit in Anywhere",
+  "credit": "Jayne County",
+  "year": "",
+  "kind": "single",
+  "source": "Deezer"
+ },
+ "Kevin Aviance \u2013 'Strut'": {
+  "file": "0075.jpg",
+  "rg": "",
+  "release": "Strut",
+  "credit": "Kevin Aviance",
+  "year": "",
+  "kind": "single",
+  "source": "Deezer"
+ },
+ "Kraftwerk": {
+  "file": "0076.jpg",
+  "rg": "",
+  "release": "The Man-Machine (2009 Remaster)",
+  "credit": "Kraftwerk",
+  "year": "2009",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "Laid Back \u2013 'White Horse'": {
+  "file": "0077.jpg",
+  "rg": "",
+  "release": "Keep Smiling (Remastered Version)",
+  "credit": "Laid Back",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "Man Parrish \u2013 'Heatstroke'": {
+  "file": "0078.jpg",
+  "rg": "",
+  "release": "Hip Hop Be Bop (Don't Stop) / Heartstroke",
+  "credit": "Man Parrish",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "M\u00f6tley Cr\u00fce": {
+  "file": "0079.jpg",
+  "rg": "",
+  "release": "New Tattoo",
+  "credit": "M\u00f6tley Cr\u00fce",
+  "year": "2010",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "Ram Jam \u2013 'Black Betty'": {
+  "file": "0080.jpg",
+  "rg": "",
+  "release": "Ram Jam",
+  "credit": "Ram Jam",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "Rancid": {
+  "file": "0081.jpg",
+  "rg": "",
+  "release": "Indestructible",
+  "credit": "Rancid",
+  "year": "2003",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "Robin S. \u2013 'Show Me Love'": {
+  "file": "0082.jpg",
+  "rg": "",
+  "release": "Show Me Love",
+  "credit": "Robin S",
+  "year": "",
+  "kind": "single",
+  "source": "Deezer"
+ },
+ "Run-DMC": {
+  "file": "0083.jpg",
+  "rg": "",
+  "release": "Raising Hell",
+  "credit": "Run-DMC",
+  "year": "1986",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "RuPaul & Martha Wash \u2013 'It's Raining Men... The Sequel'": null,
+ "Shannon \u2013 'Give Me Tonight'": {
+  "file": "0085.jpg",
+  "rg": "",
+  "release": "Let the Music Play",
+  "credit": "Shannon",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "Shannon \u2013 'Let the Music Play'": {
+  "file": "0086.jpg",
+  "rg": "",
+  "release": "Let the Music Play",
+  "credit": "Shannon",
+  "year": "",
+  "kind": "single",
+  "source": "Deezer"
+ },
+ "Shpongle": {
+  "file": "0087.jpg",
+  "rg": "",
+  "release": "Ineffable Mysteries From Shpongleland",
+  "credit": "Shpongle",
+  "year": "2009",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "Shrapnel": {
+  "file": "0088.jpg",
+  "rg": "",
+  "release": "In Gravity",
+  "credit": "Shrapnel",
+  "year": "2024",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "Starbooty (RuPaul)": null,
+ "Strange Party": {
+  "file": "0090.jpg",
+  "rg": "",
+  "release": "Sleepwalking Through Life",
+  "credit": "Strange Party",
+  "year": "2024",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "T. Rex": {
+  "file": "0091.jpg",
+  "rg": "",
+  "release": "Electric Warrior",
+  "credit": "T. Rex",
+  "year": "2012",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "Teena Marie \u2013 'D\u00e9j\u00e0 Vu'": {
+  "file": "0092.jpg",
+  "rg": "",
+  "release": "Wild And Peaceful",
+  "credit": "Teena Marie",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "Television": {
+  "file": "0093.jpg",
+  "rg": "",
+  "release": "Marquee Moon",
+  "credit": "Television",
+  "year": "1994",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "The Allman Brothers Band": {
+  "file": "0094.jpg",
+  "rg": "",
+  "release": "At Fillmore East",
+  "credit": "The Allman Brothers Band",
+  "year": "2016",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "The Damned": {
+  "file": "0095.jpg",
+  "rg": "",
+  "release": "Phantasmagoria",
+  "credit": "The Damned",
+  "year": "2019",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "The Pretenders": {
+  "file": "0096.jpg",
+  "rg": "",
+  "release": "The Singles",
+  "credit": "Pretenders",
+  "year": "1987",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "The Raybeats": null,
+ "The Slits": {
+  "file": "0098.jpg",
+  "rg": "",
+  "release": "Cut",
+  "credit": "The Slits",
+  "year": "2000",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "The Sugarcubes": {
+  "file": "0099.jpg",
+  "rg": "",
+  "release": "Life's Too Good",
+  "credit": "The Sugarcubes",
+  "year": "1988",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "The Sugarcubes \u2013 'Hit'": {
+  "file": "0100.jpg",
+  "rg": "",
+  "release": "Stick Around For Joy",
+  "credit": "The Sugarcubes",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "The Trammps": {
+  "file": "0101.jpg",
+  "rg": "",
+  "release": "Disco Inferno",
+  "credit": "The Trammps",
+  "year": "2005",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "The Voluptuous Horror of Karen Black": {
+  "file": "0102.jpg",
+  "rg": "",
+  "release": "A National Healthcare",
+  "credit": "The Voluptuous Horror of Karen Black",
+  "year": "2005",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "The Yardbirds": {
+  "file": "0103.jpg",
+  "rg": "",
+  "release": "The Yardbirds, Blue Eyed Blues",
+  "credit": "The Yardbirds",
+  "year": "2016",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "This Mortal Coil \u2013 'Holocaust'": {
+  "file": "0104.jpg",
+  "rg": "",
+  "release": "It'll End In Tears (Remastered)",
+  "credit": "This Mortal Coil",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "Two Tons o' Fun": null,
+ "'Baby Let Me Bang Your Box'": null,
+ "'Dancing in the Dark' video \u2013 Bruce Springsteen": {
+  "file": "0107.jpg",
+  "rg": "",
+  "release": "Born In The U.S.A.",
+  "credit": "Bruce Springsteen",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "'Disco Chicken' (DJ Keoki)": null,
+ "'Eddie's Teddy' (Rocky Horror)": {
+  "file": "0109.jpg",
+  "rg": "",
+  "release": "Rocky Horror",
+  "credit": "ROCKY HORROR",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "'Sweet Pussy Pauline'": null,
+ "A Flock of Seagulls": {
+  "file": "0111.jpg",
+  "rg": "",
+  "release": "A Flock of Seagulls",
+  "credit": "A Flock of Seagulls",
+  "year": "2026",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "ABC": {
+  "file": "0112.jpg",
+  "rg": "",
+  "release": "The Lexicon Of Love",
+  "credit": "ABC",
+  "year": "1998",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "AC/DC": {
+  "file": "0113.jpg",
+  "rg": "",
+  "release": "Back In Black",
+  "credit": "AC/DC",
+  "year": "2014",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "Apotheosis \u2013 'O Fortuna'": {
+  "file": "0114.jpg",
+  "rg": "",
+  "release": "\u00d4 Fortuna (Gladiators Excalibur 90's Rave Nation Anthem)",
+  "credit": "Apotheosis",
+  "year": "",
+  "kind": "single",
+  "source": "Deezer"
+ },
+ "B.J. Thomas \u2013 'Raindrops Keep Fallin' on My Head'": {
+  "file": "0115.jpg",
+  "rg": "",
+  "release": "Raindrops Keep Fallin' On My Head",
+  "credit": "B. J. Thomas",
+  "year": "",
+  "kind": "single",
+  "source": "Deezer"
+ },
+ "Band Aid \u2013 'Do They Know It's Christmas?'": {
+  "file": "0116.jpg",
+  "rg": "",
+  "release": "Do They Know It's Christmas?",
+  "credit": "Band Aid",
+  "year": "",
+  "kind": "single",
+  "source": "Deezer"
+ },
+ "Bay City Rollers": {
+  "file": "0117.jpg",
+  "rg": "",
+  "release": "Bay City Rollers",
+  "credit": "Bay City Rollers",
+  "year": "2014",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "Berlin (band)": {
+  "file": "0118.jpg",
+  "rg": "",
+  "release": "Pleasure Victim",
+  "credit": "Berlin",
+  "year": "1983",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "Bj\u00f6rk \u2013 'Venus as a Boy'": {
+  "file": "0119.jpg",
+  "rg": "",
+  "release": "Debut",
+  "credit": "Bj\u00f6rk",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "Buddy Holly": {
+  "file": "0120.jpg",
+  "rg": "",
+  "release": "Buddy Holly",
+  "credit": "Buddy Holly",
+  "year": "1999",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "Butthole Surfers": {
+  "file": "0121.jpg",
+  "rg": "",
+  "release": "Electriclarryland",
+  "credit": "Butthole Surfers",
+  "year": "1996",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "Buzzcocks": {
+  "file": "0122.jpg",
+  "rg": "",
+  "release": "Singles Going Steady",
+  "credit": "Buzzcocks",
+  "year": "1992",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "Cats: The Jellicle Ball": null,
+ "Champagne (Amanda Lepore)": {
+  "file": "0124.jpg",
+  "rg": "",
+  "release": "Introducing...Amanda Lepore",
+  "credit": "Amanda Lepore",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "Clipse": {
+  "file": "0125.jpg",
+  "rg": "",
+  "release": "Let God Sort Em Out",
+  "credit": "Clipse",
+  "year": "2025",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "Coldplay": {
+  "file": "0126.jpg",
+  "rg": "",
+  "release": "A Head Full of Dreams",
+  "credit": "Coldplay",
+  "year": "2015",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "Commodores": {
+  "file": "0127.jpg",
+  "rg": "",
+  "release": "Gold",
+  "credit": "Commodores",
+  "year": "2009",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "Cotton-Eyed Joe": {
+  "file": "0128.jpg",
+  "rg": "",
+  "release": "Texas Dance Favorites",
+  "credit": "Cotton Eyed Joe",
+  "year": "1999",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "Creedence Clearwater Revival": {
+  "file": "0129.jpg",
+  "rg": "",
+  "release": "Cosmo's Factory (Expanded Edition)",
+  "credit": "Creedence Clearwater Revival",
+  "year": "2008",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "Cuica": null,
+ "Cycle Sluts from Hell": {
+  "file": "0131.jpg",
+  "rg": "",
+  "release": "Cycle Sluts From Hell",
+  "credit": "Cycle Sluts From Hell",
+  "year": "2009",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "Daphne Guinness \u2013 'Hip Neck Spine'": {
+  "file": "0132.jpg",
+  "rg": "",
+  "release": "Hip Neck Spine",
+  "credit": "Daphne Guinness",
+  "year": "",
+  "kind": "single",
+  "source": "Deezer"
+ },
+ "Daphne Guinness \u2013 'Mishima'": {
+  "file": "0133.jpg",
+  "rg": "",
+  "release": "Mishima (Joe Goddard Remixes)",
+  "credit": "Daphne Guinness",
+  "year": "",
+  "kind": "single",
+  "source": "Deezer"
+ },
+ "David Bowie \u2013 'Andy Warhol'": {
+  "file": "0134.jpg",
+  "rg": "",
+  "release": "Hunky Dory (2015 Remaster)",
+  "credit": "David Bowie",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "Depeche Mode": {
+  "file": "0135.jpg",
+  "rg": "",
+  "release": "The Singles 86-98",
+  "credit": "Depeche Mode",
+  "year": "1998",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "DJ Keoki \u2013 'Kaleidoscope'": null,
+ "Dose": {
+  "file": "0137.jpg",
+  "rg": "",
+  "release": "10 Years of Dutty Audio",
+  "credit": "Dose",
+  "year": "2020",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "Doug Lazy \u2013 'Let It Roll'": {
+  "file": "0138.jpg",
+  "rg": "",
+  "release": "Doug Lazy Gettin' Crazy",
+  "credit": "Doug Lazy",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "Einstein on the Beach": null,
+ "Evergreen (Steve Lewis's band)": null,
+ "Fatboy Slim": {
+  "file": "0141.jpg",
+  "rg": "",
+  "release": "Fatboy Slim Presents Bem Brasil",
+  "credit": "Fatboy Slim",
+  "year": "2014",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "Funtone USA \u2013 Dick Richards": null,
+ "Grace Jones \u2013 'That's the Trouble'": {
+  "file": "0143.jpg",
+  "rg": "",
+  "release": "Portfolio",
+  "credit": "Grace Jones",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "Green Day": {
+  "file": "0144.jpg",
+  "rg": "",
+  "release": "American Idiot (Deluxe)",
+  "credit": "Green Day",
+  "year": "2004",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "I Want Candy": {
+  "file": "0145.jpg",
+  "rg": "",
+  "release": "Splash Aqua Workout Vol 3 - 128 BPM",
+  "credit": "Kryon Records Company",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "Iggy Pop \u2013 'Nightclubbing'": {
+  "file": "0146.jpg",
+  "rg": "",
+  "release": "The Idiot",
+  "credit": "Iggy Pop",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "John Sex \u2013 'Hustle with My Muscle'": {
+  "file": "0147.jpg",
+  "rg": "",
+  "release": "Mondo New York: Original Motion Picture Soundtrack",
+  "credit": "John Sex",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "John Sex \u2013 'My Face for the World to See'": null,
+ "John Sex \u2013 'Rock Your Body'": null,
+ "Johnny Thunders and the Heartbreakers": {
+  "file": "0150.jpg",
+  "rg": "",
+  "release": "Vive la Revolution",
+  "credit": "Johnny Thunders and The Heartbreakers",
+  "year": "2009",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "Kajagoogoo": {
+  "file": "0151.jpg",
+  "rg": "",
+  "release": "White Feathers",
+  "credit": "Kajagoogoo",
+  "year": "2004",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "Kevin Aviance \u2013 'Alive'": {
+  "file": "0152.jpg",
+  "rg": "",
+  "release": "Wurkout Vol. 6 (Continuous Workout - Dance Mix by DJ TonyYnoT)",
+  "credit": "Kevin Aviance",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "Kraftwerk \u2013 'Radioactivity'": {
+  "file": "0153.jpg",
+  "rg": "",
+  "release": "Radio-Activity (2009 Remaster)",
+  "credit": "Kraftwerk",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "Labelle \u2013 'Lady Marmalade'": {
+  "file": "0154.jpg",
+  "rg": "",
+  "release": "Ultimate Disco Classics",
+  "credit": "LaBelle",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "Lady, Be Good": {
+  "file": "0155.jpg",
+  "rg": "",
+  "release": "George Gershwin - The Musical Gala",
+  "credit": "The Musical Starlight Ensemble",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "Larry Tee & Afrojack \u2013 'Bounce'": null,
+ "Larry Tee & Justin Vivian Bond \u2013 'Fashion Queen'": null,
+ "Leftfield": {
+  "file": "0158.jpg",
+  "rg": "",
+  "release": "Leftism",
+  "credit": "Leftfield",
+  "year": "2000",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "Man 2 Man": {
+  "file": "0159.jpg",
+  "rg": "",
+  "release": "Male Stripper (Retrospective 1983-1990)",
+  "credit": "Man 2 Man",
+  "year": "2007",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "Man Parrish \u2013 'Boogie Down Bronx'": {
+  "file": "0160.jpg",
+  "rg": "",
+  "release": "Hip Hop Be Bop",
+  "credit": "Man Parrish",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "Man Parrish \u2013 'Six Simple Synthesizers'": {
+  "file": "0161.jpg",
+  "rg": "",
+  "release": "Hip Hop Be Bop",
+  "credit": "Man Parrish",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "Minty \u2013 'Useless Man'": {
+  "file": "0162.jpg",
+  "rg": "",
+  "release": "Useless Man",
+  "credit": "Minty",
+  "year": "",
+  "kind": "single",
+  "source": "Deezer"
+ },
+ "Mission of Burma": {
+  "file": "0163.jpg",
+  "rg": "",
+  "release": "vs.",
+  "credit": "Mission Of Burma",
+  "year": "2008",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "Mot\u00f6rhead": {
+  "file": "0164.jpg",
+  "rg": "",
+  "release": "1916",
+  "credit": "Mot\u00f6rhead",
+  "year": "1991",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "Mot\u00f6rhead \u2013 'Ace of Spades'": {
+  "file": "0165.jpg",
+  "rg": "",
+  "release": "Ace of Spades (Expanded Edition)",
+  "credit": "Mot\u00f6rhead",
+  "year": "",
+  "kind": "single",
+  "source": "Deezer"
+ },
+ "Mott the Hoople": {
+  "file": "0166.jpg",
+  "rg": "",
+  "release": "All The Young Dudes (Expanded Edition)",
+  "credit": "Mott the Hoople",
+  "year": "1972",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "Movin' On Up (The Jeffersons theme)": null,
+ "Mumps (band)": {
+  "file": "0168.jpg",
+  "rg": "",
+  "release": "Rock & Roll This, Rock & Roll That: Best Case Scenario, You've Got Mumps",
+  "credit": "Mumps",
+  "year": "2021",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "My Hair Looks Fierce": null,
+ "N.E.R.D": {
+  "file": "0170.jpg",
+  "rg": "",
+  "release": "NO ONE EVER REALLY DIES",
+  "credit": "N.E.R.D",
+  "year": "2017",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "Nelly \u2013 'Hot in Herre'": {
+  "file": "0171.jpg",
+  "rg": "",
+  "release": "Nellyville",
+  "credit": "Nelly",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "New Edition": {
+  "file": "0172.jpg",
+  "rg": "",
+  "release": "Home Again",
+  "credit": "New Edition",
+  "year": "1996",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "Oasis": {
+  "file": "0173.jpg",
+  "rg": "",
+  "release": "(What's The Story) Morning Glory?",
+  "credit": "Oasis",
+  "year": "1995",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "Ohio Players \u2013 'Skin Tight'": {
+  "file": "0174.jpg",
+  "rg": "",
+  "release": "Skin Tight",
+  "credit": "Ohio Players",
+  "year": "",
+  "kind": "single",
+  "source": "Deezer"
+ },
+ "Pearl Jam": {
+  "file": "0175.jpg",
+  "rg": "",
+  "release": "Ten",
+  "credit": "Pearl Jam",
+  "year": "1992",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "Planet Fred from Jupiter": null,
+ "Positive Me": null,
+ "Psychotica": {
+  "file": "0178.jpg",
+  "rg": "",
+  "release": "Psychotica",
+  "credit": "Psychotica",
+  "year": "2012",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "Public Enemy": {
+  "file": "0179.jpg",
+  "rg": "",
+  "release": "It Takes A Nation Of Millions To Hold Us Back (Deluxe Edition)",
+  "credit": "Public Enemy",
+  "year": "2014",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "Rapture": {
+  "file": "0180.jpg",
+  "rg": "",
+  "release": "Wild Ambience",
+  "credit": "Pulpo Records",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "Raze \u2013 'Break 4 Love'": {
+  "file": "0181.jpg",
+  "rg": "",
+  "release": "Extend the 80s - Groove",
+  "credit": "Raze",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "RuPaul \u2013 'Looking Good, Feeling Gorgeous'": {
+  "file": "0182.jpg",
+  "rg": "",
+  "release": "RuPaul Red Hot",
+  "credit": "RuPaul",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "RuPaul and the U-Hauls": null,
+ "S Club 7": {
+  "file": "0184.jpg",
+  "rg": "",
+  "release": "S Club",
+  "credit": "S Club",
+  "year": "2009",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "Santana": {
+  "file": "0185.jpg",
+  "rg": "",
+  "release": "Supernatural (Legacy Edition)",
+  "credit": "Santana",
+  "year": "2011",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "Scissor Sisters": {
+  "file": "0186.jpg",
+  "rg": "",
+  "release": "Magic Hour",
+  "credit": "Scissor Sisters",
+  "year": "2012",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "Scraping Foetus off the Wheel": {
+  "file": "0187.jpg",
+  "rg": "",
+  "release": "Nail",
+  "credit": "Scraping Foetus Off The Wheel",
+  "year": "2010",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "Screamin' Rachael \u2013 'Fun with Bad Boys'": {
+  "file": "0188.jpg",
+  "rg": "",
+  "release": "Fun With Bad Boys",
+  "credit": "Screamin' Rachael",
+  "year": "",
+  "kind": "single",
+  "source": "Deezer"
+ },
+ "Screamin' Rachael \u2013 'The Real Thing'": {
+  "file": "0189.jpg",
+  "rg": "",
+  "release": "Screamdiva",
+  "credit": "Screamin' Rachael",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "Searching (INXS)": {
+  "file": "0190.jpg",
+  "rg": "",
+  "release": "Elegantly Wasted (Remastered)",
+  "credit": "INXS",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "Seduction \u2013 '(You're My One and Only) True Love'": {
+  "file": "0191.jpg",
+  "rg": "",
+  "release": "Nothing Matters Without Love",
+  "credit": "Seduction",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "Sharon Needles \u2013 'Hail Satan'": {
+  "file": "0192.jpg",
+  "rg": "",
+  "release": "PG-13",
+  "credit": "Sharon Needles",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "Sheryl Crow \u2013 'All I Wanna Do'": {
+  "file": "0193.jpg",
+  "rg": "",
+  "release": "Tuesday Night Music Club",
+  "credit": "Sheryl Crow",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "Silent Night (Stevie Nicks)": {
+  "file": "0194.jpg",
+  "rg": "",
+  "release": "A Very Special Christmas",
+  "credit": "Stevie Nicks",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "Sister Sledge": {
+  "file": "0195.jpg",
+  "rg": "",
+  "release": "We Are Family (1995 Remaster)",
+  "credit": "Sister Sledge",
+  "year": "1979",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "Smash (musical)": null,
+ "Soft Cell \u2013 'Tainted Love'": {
+  "file": "0197.jpg",
+  "rg": "",
+  "release": "Non Stop Erotic Cabaret (Deluxe Edition)",
+  "credit": "Soft Cell",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "Sounds of Blackness \u2013 'The Pressure'": {
+  "file": "0198.jpg",
+  "rg": "",
+  "release": "Evolution Of Gospel",
+  "credit": "Sounds of Blackness",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "Steps": {
+  "file": "0199.jpg",
+  "rg": "",
+  "release": "Tears On The Dancefloor",
+  "credit": "Steps",
+  "year": "2017",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "Strafe \u2013 'Set It Off'": {
+  "file": "0200.jpg",
+  "rg": "",
+  "release": "\"the original\" Set It Off",
+  "credit": "Strafe",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "Tears for Fears": {
+  "file": "0201.jpg",
+  "rg": "",
+  "release": "Songs From The Big Chair",
+  "credit": "Tears for Fears",
+  "year": "2025",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "The Basement Boys": null,
+ "The Bears": {
+  "file": "0203.jpg",
+  "rg": "",
+  "release": "The Bears",
+  "credit": "The Bears",
+  "year": "2009",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "The Black Crowes": {
+  "file": "0204.jpg",
+  "rg": "",
+  "release": "The Southern Harmony And Musical Companion",
+  "credit": "The Black Crowes",
+  "year": "2002",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "The Boswell Sisters": {
+  "file": "0205.jpg",
+  "rg": "",
+  "release": "That's How Rhythm Was Born",
+  "credit": "The Boswell Sisters",
+  "year": "1995",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "The Brains": {
+  "file": "0206.jpg",
+  "rg": "",
+  "release": "Satana Tarantula",
+  "credit": "The Brains",
+  "year": "2020",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "The Cars": {
+  "file": "0207.jpg",
+  "rg": "",
+  "release": "The Cars",
+  "credit": "The Cars",
+  "year": "1978",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "The Crystal Method": {
+  "file": "0208.jpg",
+  "rg": "",
+  "release": "Vegas",
+  "credit": "The Crystal Method",
+  "year": "2020",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "The Donnas": {
+  "file": "0209.jpg",
+  "rg": "",
+  "release": "Spend The Night (U.S. Version)",
+  "credit": "The Donnas",
+  "year": "2003",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "The Fags": {
+  "file": "0210.jpg",
+  "rg": "",
+  "release": "Bella Morte",
+  "credit": "The Fags",
+  "year": "2011",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "The Human League": {
+  "file": "0211.jpg",
+  "rg": "",
+  "release": "All The Best",
+  "credit": "The Human League",
+  "year": "2012",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "The Invaders": {
+  "file": "0212.jpg",
+  "rg": "",
+  "release": "Spacing Out",
+  "credit": "The invaders",
+  "year": "2025",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "The Kinks": {
+  "file": "0213.jpg",
+  "rg": "",
+  "release": "Lola Versus Powerman and the Moneygoround, Pt. 1",
+  "credit": "The Kinks",
+  "year": "1970",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "The Lady in Red": null,
+ "The Music Man": null,
+ "The Shirelles \u2013 'Boys'": {
+  "file": "0216.jpg",
+  "rg": "",
+  "release": "Tonight's The Night",
+  "credit": "The Shirelles",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "The Soup Dragons": {
+  "file": "0217.jpg",
+  "rg": "",
+  "release": "Lovegod (Deluxe / Remastered)",
+  "credit": "The Soup Dragons",
+  "year": "1990",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "The Stranglers": {
+  "file": "0218.jpg",
+  "rg": "",
+  "release": "Feline",
+  "credit": "The Stranglers",
+  "year": "1991",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "The Temptations": {
+  "file": "0219.jpg",
+  "rg": "",
+  "release": "All Directions",
+  "credit": "The Temptations",
+  "year": "1972",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "The Trammps \u2013 'Disco Inferno'": {
+  "file": "0220.jpg",
+  "rg": "",
+  "release": "Disco Inferno",
+  "credit": "The Trammps",
+  "year": "",
+  "kind": "single",
+  "source": "Deezer"
+ },
+ "The Tubes": {
+  "file": "0221.jpg",
+  "rg": "",
+  "release": "The Completion Backward Principle",
+  "credit": "The Tubes",
+  "year": "2007",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "The Velvet Underground \u2013 'Heroin'": {
+  "file": "0222.jpg",
+  "rg": "",
+  "release": "The Velvet Underground & Nico 45th Anniversary",
+  "credit": "The Velvet Underground",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "The Who": {
+  "file": "0223.jpg",
+  "rg": "",
+  "release": "Who's Next (Deluxe Edition)",
+  "credit": "The Who",
+  "year": "2003",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "This Mortal Coil": {
+  "file": "0224.jpg",
+  "rg": "",
+  "release": "It'll End In Tears (Remastered)",
+  "credit": "This Mortal Coil",
+  "year": "2012",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "Trilogy": {
+  "file": "0225.jpg",
+  "rg": "",
+  "release": "Gods 'n' Monsters",
+  "credit": "Trilogy",
+  "year": "2017",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "Two Sisters": null,
+ "Ultra Records": null,
+ "USA for Africa \u2013 'We Are the World'": {
+  "file": "0228.jpg",
+  "rg": "",
+  "release": "We Are The World(\u30ac\u30a4\u30c9\u7121\u3057\u30ab\u30e9\u30aa\u30b1)[\u539f\u66f2\u6b4c\u624b:USA FOR AFRICA]",
+  "credit": "\u6b4c\u3063\u3061\u3083\u738b",
+  "year": "",
+  "kind": "single",
+  "source": "Deezer"
+ },
+ "Wayne County \u2013 'Cream in My Jeans'": {
+  "file": "0229.jpg",
+  "rg": "",
+  "release": "Live at Rockpalast Westfalenhalle, Dortmund 9th December 1978",
+  "credit": "Wayne County & The Electric Chairs",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "Wayne County & the Backstreet Boys": null,
+ "Wu-Tang Clan": {
+  "file": "0231.jpg",
+  "rg": "",
+  "release": "Enter The Wu-Tang (36 Chambers) [Expanded Edition]",
+  "credit": "Wu-Tang Clan",
+  "year": "1993",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "X": {
+  "file": "0232.jpg",
+  "rg": "",
+  "release": "Los Angeles",
+  "credit": "X",
+  "year": "1980",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "Yazoo": {
+  "file": "0233.jpg",
+  "rg": "",
+  "release": "Upstairs at Eric\u2019s",
+  "credit": "Yazoo",
+  "year": "2003",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "Young and Useless": null,
+ "MFSB \u2013 'Love Is the Message'": {
+  "file": "0235.jpg",
+  "rg": "",
+  "release": "Love Is The Message",
+  "credit": "MFSB",
+  "year": "",
+  "kind": "single",
+  "source": "Deezer"
+ },
+ "Diana Ross \u2013 'Love Hangover'": {
+  "file": "0236.jpg",
+  "rg": "",
+  "release": "Diana Ross",
+  "credit": "Diana Ross",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "Ashford & Simpson \u2013 'Bourgie' Bourgie''": {
+  "file": "0237.jpg",
+  "rg": "",
+  "release": "Performance",
+  "credit": "Ashford & Simpson",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "Donna Summer \u2013 'I Feel Love'": {
+  "file": "0238.jpg",
+  "rg": "",
+  "release": "I Remember Yesterday",
+  "credit": "Donna Summer",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "Sylvester \u2013 'Over and Over'": {
+  "file": "0239.jpg",
+  "rg": "",
+  "release": "Sylvester",
+  "credit": "Sylvester",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "The Chi-Lites \u2013 'My First Mistake'": {
+  "file": "0240.jpg",
+  "rg": "",
+  "release": "The Fantastic Chi-Lites",
+  "credit": "The Chi-Lites",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "Phreek \u2013 'Weekend'": {
+  "file": "0241.jpg",
+  "rg": "",
+  "release": "Weekend (Tommy Musto Mix)",
+  "credit": "Phreek",
+  "year": "",
+  "kind": "single",
+  "source": "Deezer"
+ },
+ "Instant Funk \u2013 'I Got My Mind Made Up (Larry Levan mix)'": {
+  "file": "0242.jpg",
+  "rg": "",
+  "release": "I Got My Mind Made Up (You Can Get It Girl)",
+  "credit": "Instant Funk",
+  "year": "",
+  "kind": "single",
+  "source": "Deezer"
+ },
+ "Sister Sledge \u2013 'Lost in Music'": {
+  "file": "0243.jpg",
+  "rg": "",
+  "release": "Dimitri From Paris presents Le CHIC Remix",
+  "credit": "Sister Sledge",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "Stephanie Mills \u2013 'Put Your Body in It'": {
+  "file": "0244.jpg",
+  "rg": "",
+  "release": "Gold",
+  "credit": "Stephanie Mills",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "Chicago \u2013 'Street Player'": {
+  "file": "0245.jpg",
+  "rg": "",
+  "release": "Chicago 13 (Expanded & Remastered)",
+  "credit": "Chicago",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "Talking Heads \u2013 'I Zimbra'": {
+  "file": "0246.jpg",
+  "rg": "",
+  "release": "Fear of Music (Deluxe Version)",
+  "credit": "Talking Heads",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "Loleatta Holloway \u2013 'Love Sensation'": {
+  "file": "0247.jpg",
+  "rg": "",
+  "release": "Love Sensation",
+  "credit": "Loleatta Holloway",
+  "year": "",
+  "kind": "single",
+  "source": "Deezer"
+ },
+ "Loose Joints \u2013 'Is It All Over My Face (Larry Levan female vocal)'": null,
+ "Taana Gardner \u2013 'Heartbeat (club version)'": {
+  "file": "0249.jpg",
+  "rg": "",
+  "release": "Heartbeat",
+  "credit": "Taana Gardner",
+  "year": "",
+  "kind": "single",
+  "source": "Deezer"
+ },
+ "Inner Life \u2013 'Ain't No Mountain High Enough'": {
+  "file": "0250.jpg",
+  "rg": "",
+  "release": "Inner Life",
+  "credit": "Inner Life",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "Grace Jones \u2013 'Pull Up to the Bumper'": {
+  "file": "0251.jpg",
+  "rg": "",
+  "release": "Nightclubbing",
+  "credit": "Grace Jones",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "ESG \u2013 'Moody'": {
+  "file": "0252.jpg",
+  "rg": "",
+  "release": "The Moody EP",
+  "credit": "ESG",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "D-Train \u2013 'You're the One for Me'": {
+  "file": "0253.jpg",
+  "rg": "",
+  "release": "You're the One for Me",
+  "credit": "D Train",
+  "year": "",
+  "kind": "single",
+  "source": "Deezer"
+ },
+ "Dinosaur L \u2013 'Go Bang! #5'": {
+  "file": "0254.jpg",
+  "rg": "",
+  "release": "Garage House Grooves",
+  "credit": "Dinosaur L",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "Peech Boys \u2013 'Don't Make Me Wait'": {
+  "file": "0255.jpg",
+  "rg": "",
+  "release": "Genius Of Time",
+  "credit": "Peech Boys",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "Klein & M.B.O. \u2013 'Dirty Talk'": {
+  "file": "0256.jpg",
+  "rg": "",
+  "release": "Dirty Talk",
+  "credit": "Klein & M.B.O.",
+  "year": "",
+  "kind": "single",
+  "source": "Deezer"
+ },
+ "Yazoo \u2013 'Situation'": {
+  "file": "0257.jpg",
+  "rg": "",
+  "release": "Situation (The Fran\u00e7ois K Remixes)",
+  "credit": "Yazoo",
+  "year": "",
+  "kind": "single",
+  "source": "Deezer"
+ },
+ "Imagination \u2013 'Just an Illusion'": {
+  "file": "0258.jpg",
+  "rg": "",
+  "release": "In the Heat of the Night",
+  "credit": "Imagination",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "First Choice \u2013 'Let No Man Put Asunder'": {
+  "file": "0259.jpg",
+  "rg": "",
+  "release": "Grandmaster Flash Presents: Salsoul Jam 2000",
+  "credit": "First Choice",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "Gwen Guthrie \u2013 'Padlock (Larry Levan mix)'": {
+  "file": "0260.jpg",
+  "rg": "",
+  "release": "Portrait",
+  "credit": "Gwen Guthrie",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "Grace Jones \u2013 'Slave to the Rhythm'": {
+  "file": "0261.jpg",
+  "rg": "",
+  "release": "Island Life",
+  "credit": "Grace Jones",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "Marshall Jefferson \u2013 'Move Your Body'": {
+  "file": "0262.jpg",
+  "rg": "",
+  "release": "Move Your Body",
+  "credit": "Marshall Jefferson",
+  "year": "",
+  "kind": "single",
+  "source": "Deezer"
+ },
+ "Damon Harris \u2013 'It's Music'": {
+  "file": "0263.jpg",
+  "rg": "",
+  "release": "Soul Jazz Records presents KEITH HARING: The World Of Keith Haring",
+  "credit": "Damon Harris",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "Crown Heights Affair \u2013 'Dreaming a Dream (Goes Dancin')'": {
+  "file": "0264.jpg",
+  "rg": "",
+  "release": "Dreaming a Dream",
+  "credit": "Crown Heights Affair",
+  "year": "",
+  "kind": "single",
+  "source": "Deezer"
+ },
+ "Shalamar \u2013 'Right in the Socket'": {
+  "file": "0265.jpg",
+  "rg": "",
+  "release": "Big Fun (Bonus Track Version)",
+  "credit": "Shalamar",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "Melba Moore \u2013 'Pick Me Up, I'll Dance'": {
+  "file": "0266.jpg",
+  "rg": "",
+  "release": "Melba",
+  "credit": "Melba Moore",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "Cher \u2013 'Take Me Home'": {
+  "file": "0267.jpg",
+  "rg": "",
+  "release": "Take Me Home",
+  "credit": "Cher",
+  "year": "",
+  "kind": "single",
+  "source": "Deezer"
+ },
+ "Change \u2013 'Angel in My Pocket'": {
+  "file": "0268.jpg",
+  "rg": "",
+  "release": "The Glow of Love (Original Album and Rare Tracks)",
+  "credit": "Change",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "Cheyne \u2013 'Call Me Mr. Telephone'": {
+  "file": "0269.jpg",
+  "rg": "",
+  "release": "Twice As Nice : Be Music / Dojo / Kamins / Baker Productions",
+  "credit": "Cheyne",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "Colonel Abrams \u2013 'Music Is the Answer'": {
+  "file": "0270.jpg",
+  "rg": "",
+  "release": "Music Is the Answer",
+  "credit": "Colonel Abrams",
+  "year": "",
+  "kind": "single",
+  "source": "Deezer"
+ },
+ "John Rocca \u2013 'I Want It to Be Real'": {
+  "file": "0271.jpg",
+  "rg": "",
+  "release": "Once Upon a Time in NYC",
+  "credit": "John Rocca",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "Fingers Inc. \u2013 'Mystery of Love'": null,
+ "The Clash \u2013 'The Magnificent Dance'": {
+  "file": "0273.jpg",
+  "rg": "",
+  "release": "Sound System",
+  "credit": "The Clash",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "Thelma Houston \u2013 'I'm Here Again'": {
+  "file": "0274.jpg",
+  "rg": "",
+  "release": "The Devil In Me",
+  "credit": "Thelma Houston",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "Rhythim Is Rhythim (Derrick May) \u2013 'Nude Photo'": null,
+ "Loleatta Holloway \u2013 'Dreamin''": {
+  "file": "0276.jpg",
+  "rg": "",
+  "release": "Loleatta",
+  "credit": "Loleatta Holloway",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "Serious Intention \u2013 'You Don't Know'": {
+  "file": "0277.jpg",
+  "rg": "",
+  "release": "The 80's Revisited - Part 2: The B Side Dubs - Dancefloor Classics Remixed By Michael Gray & Dr Packer",
+  "credit": "Serious Intention",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "Billy Paul \u2013 'Let's Make a Baby'": {
+  "file": "0278.jpg",
+  "rg": "",
+  "release": "When Love Is New",
+  "credit": "Billy Paul",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "Joe Smooth \u2013 'Goin' Down'": {
+  "file": "0279.jpg",
+  "rg": "",
+  "release": "Promised Land (Album)",
+  "credit": "Joe Smooth",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "C.J. & Co. \u2013 'Devil's Gun'": {
+  "file": "0280.jpg",
+  "rg": "",
+  "release": "USA Disco",
+  "credit": "C.J. & Co.",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "Chic \u2013 'Le Freak'": {
+  "file": "0281.jpg",
+  "rg": "",
+  "release": "C'est Chic (2018 Remaster)",
+  "credit": "Chic",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "Michael Zager Band \u2013 'Let's All Chant'": {
+  "file": "0282.jpg",
+  "rg": "",
+  "release": "Let's All Chant",
+  "credit": "Michael Zager Band",
+  "year": "",
+  "kind": "single",
+  "source": "Deezer"
+ },
+ "G.Q. \u2013 'Disco Nights (Rock-Freak)'": {
+  "file": "0283.jpg",
+  "rg": "",
+  "release": "Disco Nights (Expanded Edition)",
+  "credit": "G.Q.",
+  "year": "",
+  "kind": "single",
+  "source": "Deezer"
+ },
+ "Alicia Bridges \u2013 'I Love the Nightlife'": {
+  "file": "0284.jpg",
+  "rg": "",
+  "release": "D.J. Disco Mix, Vol. 2",
+  "credit": "Alicia Bridges",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "Donna Summer \u2013 'Last Dance'": {
+  "file": "0285.jpg",
+  "rg": "",
+  "release": "Love To Love You Donna",
+  "credit": "Donna Summer",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "Cheryl Lynn \u2013 'Got to Be Real'": {
+  "file": "0286.jpg",
+  "rg": "",
+  "release": "Cheryl Lynn (Expanded Edition)",
+  "credit": "Cheryl Lynn",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "Instant Funk \u2013 'I Got My Mind Made Up'": {
+  "file": "0287.jpg",
+  "rg": "",
+  "release": "Instant Funk (Remastered 2022)",
+  "credit": "Instant Funk",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "Karen Young \u2013 'Hot Shot'": {
+  "file": "0288.jpg",
+  "rg": "",
+  "release": "Hot Shot",
+  "credit": "Karen Young",
+  "year": "",
+  "kind": "single",
+  "source": "Deezer"
+ },
+ "Patrick Juvet \u2013 'I Love America'": {
+  "file": "0289.jpg",
+  "rg": "",
+  "release": "Got A Feeling (I Love America)",
+  "credit": "Patrick Juvet",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "Voyage \u2013 'Souvenirs'": {
+  "file": "0290.jpg",
+  "rg": "",
+  "release": "Twelve Inch Classics from the 70s, Vol. 1",
+  "credit": "Voyage",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "Musique \u2013 'In the Bush'": {
+  "file": "0291.jpg",
+  "rg": "",
+  "release": "Keep On Jumpin'",
+  "credit": "Musique",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "Dan Hartman \u2013 'Instant Replay'": {
+  "file": "0292.jpg",
+  "rg": "",
+  "release": "Keep The Fire Burnin'",
+  "credit": "Dan Hartman",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "Peaches & Herb \u2013 'Shake Your Groove Thing'": {
+  "file": "0293.jpg",
+  "rg": "",
+  "release": "2 Hot!",
+  "credit": "Peaches & Herb",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "Joe Simon \u2013 'Love Vibration'": {
+  "file": "0294.jpg",
+  "rg": "",
+  "release": "Love Vibration (DJ Spinna Remix)",
+  "credit": "Joe Simon",
+  "year": "",
+  "kind": "single",
+  "source": "Deezer"
+ },
+ "Loleatta Holloway \u2013 'Hit and Run'": {
+  "file": "0295.jpg",
+  "rg": "",
+  "release": "Loleatta",
+  "credit": "Loleatta Holloway",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "Gary Criss \u2013 'Rio de Janeiro'": {
+  "file": "0296.jpg",
+  "rg": "",
+  "release": "Rio De Janeiro",
+  "credit": "Gary Criss",
+  "year": "",
+  "kind": "single",
+  "source": "Deezer"
+ },
+ "Orlando Riva Sound \u2013 'Moon Boots'": {
+  "file": "0297.jpg",
+  "rg": "",
+  "release": "Body to Body Boogie",
+  "credit": "Orlando Riva Sound",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "Ish \u2013 'Don't Stop'": {
+  "file": "0298.jpg",
+  "rg": "",
+  "release": "Ish",
+  "credit": "Ish",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "A Taste of Honey \u2013 'Boogie Oogie Oogie'": {
+  "file": "0299.jpg",
+  "rg": "",
+  "release": "Classic Masters (Remastered 2002)",
+  "credit": "A Taste of Honey",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "Grace Jones \u2013 'I Need a Man'": {
+  "file": "0300.jpg",
+  "rg": "",
+  "release": "Portfolio",
+  "credit": "Grace Jones",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "The Emotions \u2013 'Best of My Love'": {
+  "file": "0301.jpg",
+  "rg": "",
+  "release": "Rejoice",
+  "credit": "The Emotions",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "Al Green \u2013 'I'm Still in Love with You'": {
+  "file": "0302.jpg",
+  "rg": "",
+  "release": "I'm Still in Love with You",
+  "credit": "Al Green",
+  "year": "",
+  "kind": "single",
+  "source": "Deezer"
+ },
+ "Herbie Mann \u2013 'You Are the Song'": {
+  "file": "0303.jpg",
+  "rg": "",
+  "release": "Herbie Mann & Fire Island",
+  "credit": "Herbie Mann",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "War \u2013 'City, Country, City'": {
+  "file": "0304.jpg",
+  "rg": "",
+  "release": "The World is a Ghetto",
+  "credit": "War",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "Anthony White \u2013 'I Can't Turn You Loose'": {
+  "file": "0305.jpg",
+  "rg": "",
+  "release": "I Can't Turn You Loose",
+  "credit": "Anthony White",
+  "year": "",
+  "kind": "single",
+  "source": "Deezer"
+ },
+ "Linda Clifford \u2013 'If My Friends Could See Me Now'": {
+  "file": "0306.jpg",
+  "rg": "",
+  "release": "Disco Revisited",
+  "credit": "Linda Clifford",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "The Rolling Stones \u2013 'Miss You'": {
+  "file": "0307.jpg",
+  "rg": "",
+  "release": "Some Girls (Deluxe Version)",
+  "credit": "The Rolling Stones",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "Madleen Kane \u2013 'Touch My Heart'": null,
+ "Bohannon \u2013 'Let's Start the Dance'": {
+  "file": "0309.jpg",
+  "rg": "",
+  "release": "Disco Nights",
+  "credit": "Bohannon",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "The Jacksons \u2013 'Body'": {
+  "file": "0310.jpg",
+  "rg": "",
+  "release": "Victory",
+  "credit": "The Jacksons",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "Afrika Bambaataa & the Soulsonic Force \u2013 'Planet Rock'": {
+  "file": "0311.jpg",
+  "rg": "",
+  "release": "Planet Rock (Digital 45)",
+  "credit": "Afrika Bambaataa",
+  "year": "",
+  "kind": "single",
+  "source": "Deezer"
+ },
+ "Jorge Ben \u2013 'Taj Mahal'": {
+  "file": "0312.jpg",
+  "rg": "",
+  "release": "Africa Brasil",
+  "credit": "Jorge Ben Jor",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "David Bowie \u2013 'Ashes to Ashes'": {
+  "file": "0313.jpg",
+  "rg": "",
+  "release": "Scary Monsters (And Super Creeps) (2017 Remaster)",
+  "credit": "David Bowie",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "Johnny Dynell \u2013 'Jam Hot'": {
+  "file": "0314.jpg",
+  "rg": "",
+  "release": "All Back To",
+  "credit": "Johnny Dynell",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "Sade \u2013 'Smooth Operator'": {
+  "file": "0315.jpg",
+  "rg": "",
+  "release": "Diamond Life",
+  "credit": "Sade",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "The Smiths \u2013 'This Charming Man'": {
+  "file": "0316.jpg",
+  "rg": "",
+  "release": "The Sound of the Smiths (Deluxe; 2008 Remaster)",
+  "credit": "The Smiths",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "Liquid Liquid \u2013 'Cavern'": {
+  "file": "0317.jpg",
+  "rg": "",
+  "release": "Liquid Liquid",
+  "credit": "Liquid Liquid",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "Konk \u2013 'Konk Party'": {
+  "file": "0318.jpg",
+  "rg": "",
+  "release": "Konk Party 12\"",
+  "credit": "Konk",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "52nd Street \u2013 'Cool as Ice'": {
+  "file": "0319.jpg",
+  "rg": "",
+  "release": "Factory Records: Communications 1978-92",
+  "credit": "52nd Street",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "Kid Creole and the Coconuts \u2013 'Annie, I'm Not Your Daddy'": {
+  "file": "0320.jpg",
+  "rg": "",
+  "release": "Tropical Gangsters",
+  "credit": "Kid Creole and The Coconuts",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "Run-DMC \u2013 'It's Like That'": {
+  "file": "0321.jpg",
+  "rg": "",
+  "release": "RUN DMC \"High Profile: The Original Rhymes\"",
+  "credit": "Run-DMC",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "LL Cool J \u2013 'I Can't Live Without My Radio'": {
+  "file": "0322.jpg",
+  "rg": "",
+  "release": "Radio",
+  "credit": "LL Cool J",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "Cyndi Lauper \u2013 'Girls Just Want to Have Fun'": {
+  "file": "0323.jpg",
+  "rg": "",
+  "release": "She's So Unusual",
+  "credit": "Cyndi Lauper",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "Devo \u2013 'Whip It'": {
+  "file": "0324.jpg",
+  "rg": "",
+  "release": "Oh No It's Devo / Freedom Of Choice",
+  "credit": "DEVO",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "The Go-Go's \u2013 'We Got the Beat'": {
+  "file": "0325.jpg",
+  "rg": "",
+  "release": "Beauty And The Beat (30th Anniversary Deluxe Edition)",
+  "credit": "The Go-Go's",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "Gang of Four \u2013 'To Hell with Poverty'": {
+  "file": "0326.jpg",
+  "rg": "",
+  "release": "A Brief History Of The 20th Century",
+  "credit": "Gang of Four",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "Pylon \u2013 'Cool'": {
+  "file": "0327.jpg",
+  "rg": "",
+  "release": "Cool (Extra) / Cool (Razz Tape)",
+  "credit": "Pylon",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "The Feelies \u2013 'Fa C\u00e9-La'": {
+  "file": "0328.jpg",
+  "rg": "",
+  "release": "Crazy Rhythms",
+  "credit": "The Feelies",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "Alan Vega \u2013 'Jukebox Babe'": {
+  "file": "0329.jpg",
+  "rg": "",
+  "release": "Jukebox Babe",
+  "credit": "Alan Vega",
+  "year": "",
+  "kind": "single",
+  "source": "Deezer"
+ },
+ "Ministry \u2013 'Cold Life'": {
+  "file": "0330.jpg",
+  "rg": "",
+  "release": "Twelve Inch Singles (Expanded Edition)",
+  "credit": "Ministry",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "Tito Puente \u2013 'Oye Como Va'": {
+  "file": "0331.jpg",
+  "rg": "",
+  "release": "El Rey Bravo",
+  "credit": "Tito Puente",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "Public Image Ltd \u2013 'Death Disco'": null,
+ "Killing Joke \u2013 'Wardance'": {
+  "file": "0333.jpg",
+  "rg": "",
+  "release": "Killing Joke",
+  "credit": "Killing Joke",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "New Order \u2013 'Blue Monday'": {
+  "file": "0334.jpg",
+  "rg": "",
+  "release": "Singles (2016 Remaster)",
+  "credit": "New Order",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "Whodini \u2013 'Haunted House of Rock'": {
+  "file": "0335.jpg",
+  "rg": "",
+  "release": "Whodini (Expanded Edition)",
+  "credit": "Whodini",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "Yello \u2013 'I Love You'": {
+  "file": "0336.jpg",
+  "rg": "",
+  "release": "You Gotta Say Yes To Another Excess (Remastered 2005)",
+  "credit": "Yello",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "The Flirts \u2013 'Jukebox (Don't Put Another Dime)'": {
+  "file": "0337.jpg",
+  "rg": "",
+  "release": "10 Cents For A Dance",
+  "credit": "The Flirts",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "Billy Idol \u2013 'White Wedding'": {
+  "file": "0338.jpg",
+  "rg": "",
+  "release": "Billy Idol (Expanded Edition)",
+  "credit": "Billy Idol",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "The Masterdon Committee \u2013 'Funkbox Party'": {
+  "file": "0339.jpg",
+  "rg": "",
+  "release": "Funkbox Party",
+  "credit": "The Masterdon Committee",
+  "year": "",
+  "kind": "single",
+  "source": "Deezer"
+ },
+ "Gwen Guthrie \u2013 'Padlock'": {
+  "file": "0340.jpg",
+  "rg": "",
+  "release": "Portrait",
+  "credit": "Gwen Guthrie",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "Bruce Springsteen \u2013 'Born in the U.S.A.'": {
+  "file": "0341.jpg",
+  "rg": "",
+  "release": "Born In The U.S.A.",
+  "credit": "Bruce Springsteen",
+  "year": "",
+  "kind": "single",
+  "source": "Deezer"
+ },
+ "Antonio Vivaldi \u2013 'The Four Seasons: Spring'": null,
+ "John Coltrane \u2013 'My Favorite Things'": {
+  "file": "0343.jpg",
+  "rg": "",
+  "release": "My Favorite Things (Deluxe Edition)",
+  "credit": "John Coltrane",
+  "year": "",
+  "kind": "single",
+  "source": "Deezer"
+ },
+ "Charlie Parker \u2013 'Ko-Ko'": {
+  "file": "0344.jpg",
+  "rg": "",
+  "release": "On Savoy: Charlie Parker",
+  "credit": "Charlie Parker",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "Ornette Coleman \u2013 'Lonely Woman'": {
+  "file": "0345.jpg",
+  "rg": "",
+  "release": "The Shape Of Jazz To Come",
+  "credit": "Ornette Coleman",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "Depeche Mode \u2013 'People Are People'": {
+  "file": "0346.jpg",
+  "rg": "",
+  "release": "Some Great Reward (Deluxe)",
+  "credit": "Depeche Mode",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "Talking Heads \u2013 'Once in a Lifetime'": {
+  "file": "0347.jpg",
+  "rg": "",
+  "release": "Remain in Light (Deluxe Version)",
+  "credit": "Talking Heads",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "Fela Kuti \u2013 'Zombie'": {
+  "file": "0348.jpg",
+  "rg": "",
+  "release": "Zombie",
+  "credit": "Fela Kuti",
+  "year": "",
+  "kind": "single",
+  "source": "Deezer"
+ },
+ "Frank Zappa \u2013 'Mudd Club'": {
+  "file": "0349.jpg",
+  "rg": "",
+  "release": "You Are What You Is",
+  "credit": "Frank Zappa",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "Ramones \u2013 'The Return of Jackie and Judy'": {
+  "file": "0350.jpg",
+  "rg": "",
+  "release": "End of the Century (Expanded 2005 Remaster)",
+  "credit": "Ramones",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "Nina Hagen \u2013 'New York / N.Y.'": null,
+ "Elliott Murphy \u2013 'Off the Shelf'": {
+  "file": "0352.jpg",
+  "rg": "",
+  "release": "Murph the Surf (Remastered)",
+  "credit": "Elliott Murphy",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "Talking Heads \u2013 'Life During Wartime'": {
+  "file": "0353.jpg",
+  "rg": "",
+  "release": "Stop Making Sense (Live)",
+  "credit": "Talking Heads",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "Talking Heads \u2013 'The Big Country'": {
+  "file": "0354.jpg",
+  "rg": "",
+  "release": "More Songs About Buildings and Food",
+  "credit": "Talking Heads",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "Talking Heads \u2013 'Warning Sign'": {
+  "file": "0355.jpg",
+  "rg": "",
+  "release": "More Songs About Buildings and Food",
+  "credit": "Talking Heads",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "Talking Heads \u2013 'Building on Fire'": null,
+ "Talking Heads \u2013 'Paper'": {
+  "file": "0357.jpg",
+  "rg": "",
+  "release": "Fear of Music",
+  "credit": "Talking Heads",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "Talking Heads \u2013 'Heaven'": {
+  "file": "0358.jpg",
+  "rg": "",
+  "release": "Fear of Music (Deluxe Version)",
+  "credit": "Talking Heads",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "Talking Heads \u2013 'Memories Can't Wait'": {
+  "file": "0359.jpg",
+  "rg": "",
+  "release": "Fear of Music",
+  "credit": "Talking Heads",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "Talking Heads \u2013 'Air'": {
+  "file": "0360.jpg",
+  "rg": "",
+  "release": "Fear of Music",
+  "credit": "Talking Heads",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "Talking Heads \u2013 'Psycho Killer'": {
+  "file": "0361.jpg",
+  "rg": "",
+  "release": "Talking Heads '77",
+  "credit": "Talking Heads",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "Frank Zappa \u2013 'Chunga's Revenge'": {
+  "file": "0362.jpg",
+  "rg": "",
+  "release": "Chunga's Revenge",
+  "credit": "Frank Zappa",
+  "year": "",
+  "kind": "single",
+  "source": "Deezer"
+ },
+ "Frank Zappa \u2013 'Keep It Greasey'": {
+  "file": "0363.jpg",
+  "rg": "",
+  "release": "Joe's Garage Acts I, II & III",
+  "credit": "Frank Zappa",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "Frank Zappa \u2013 'City of Tiny Lites'": {
+  "file": "0364.jpg",
+  "rg": "",
+  "release": "Sheik Yerbouti",
+  "credit": "Frank Zappa",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "Frank Zappa \u2013 'You Are What You Is'": {
+  "file": "0365.jpg",
+  "rg": "",
+  "release": "You Are What You Is",
+  "credit": "Frank Zappa",
+  "year": "",
+  "kind": "single",
+  "source": "Deezer"
+ },
+ "Frank Zappa \u2013 'Easy Meat'": {
+  "file": "0366.jpg",
+  "rg": "",
+  "release": "Halloween 78 (Super Deluxe / Live At The Palladium, NYC - October 1978)",
+  "credit": "Frank Zappa",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "Frank Zappa \u2013 'Joe's Garage'": {
+  "file": "0367.jpg",
+  "rg": "",
+  "release": "ZAPPAtite - Frank Zappa's Tastiest Tracks",
+  "credit": "Frank Zappa",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "Judas Priest \u2013 'Hell Bent for Leather'": {
+  "file": "0368.jpg",
+  "rg": "",
+  "release": "Killing Machine",
+  "credit": "Judas Priest",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "Judas Priest \u2013 'Beyond the Realms of Death'": {
+  "file": "0369.jpg",
+  "rg": "",
+  "release": "Stained Class",
+  "credit": "Judas Priest",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "Judas Priest \u2013 'The Green Manalishi (With the Two Prong Crown)'": {
+  "file": "0370.jpg",
+  "rg": "",
+  "release": "Killing Machine",
+  "credit": "Judas Priest",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "Judas Priest \u2013 'Victim of Changes'": {
+  "file": "0371.jpg",
+  "rg": "",
+  "release": "Sad Wings of Destiny",
+  "credit": "Judas Priest",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "The Psychedelic Furs \u2013 'India'": {
+  "file": "0372.jpg",
+  "rg": "",
+  "release": "The Psychedelic Furs",
+  "credit": "The Psychedelic Furs",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "The Psychedelic Furs \u2013 'Sister Europe'": {
+  "file": "0373.jpg",
+  "rg": "",
+  "release": "The Psychedelic Furs",
+  "credit": "The Psychedelic Furs",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "The Psychedelic Furs \u2013 'Imitation of Christ'": {
+  "file": "0374.jpg",
+  "rg": "",
+  "release": "The Psychedelic Furs",
+  "credit": "The Psychedelic Furs",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "Suicide \u2013 'Ghost Rider'": {
+  "file": "0375.jpg",
+  "rg": "",
+  "release": "Suicide (Remastered 2019)",
+  "credit": "Suicide",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "The Cramps \u2013 'Human Fly'": {
+  "file": "0376.jpg",
+  "rg": "",
+  "release": "Off The Bone",
+  "credit": "The Cramps",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "The Cramps \u2013 'Surfin' Bird'": {
+  "file": "0377.jpg",
+  "rg": "",
+  "release": "Off The Bone",
+  "credit": "The Cramps",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "Screamin' Jay Hawkins \u2013 'I Put a Spell on You'": {
+  "file": "0378.jpg",
+  "rg": "",
+  "release": "Cow Fingers And Mosquito Pie",
+  "credit": "Screamin' Jay Hawkins",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "Johnny Thunders \u2013 'Pipeline'": {
+  "file": "0379.jpg",
+  "rg": "",
+  "release": "So Alone",
+  "credit": "Johnny Thunders",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "Johnny Thunders \u2013 'In Cold Blood'": {
+  "file": "0380.jpg",
+  "rg": "",
+  "release": "Hurt me",
+  "credit": "Johnny Thunders",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "James Brown \u2013 'Get Up (I Feel Like Being a) Sex Machine'": {
+  "file": "0381.jpg",
+  "rg": "",
+  "release": "Get On Up - The James Brown Story (Original Motion Picture Soundtrack)",
+  "credit": "James Brown",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "Michael Jackson \u2013 'Don't Stop 'Til You Get Enough'": {
+  "file": "0382.jpg",
+  "rg": "",
+  "release": "Off the Wall",
+  "credit": "Michael Jackson",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "Grandmaster Flash \u2013 'The Adventures of Grandmaster Flash on the Wheels of Steel'": {
+  "file": "0383.jpg",
+  "rg": "",
+  "release": "The Message (EP)",
+  "credit": "Grandmaster Flash & The Furious Five",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "The Supremes \u2013 'Where Did Our Love Go'": {
+  "file": "0384.jpg",
+  "rg": "",
+  "release": "Where Did Our Love Go: 40th Anniversary Edition",
+  "credit": "The Supremes",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "Marianne Faithfull \u2013 'Broken English'": {
+  "file": "0385.jpg",
+  "rg": "",
+  "release": "Broken English",
+  "credit": "Marianne Faithfull",
+  "year": "",
+  "kind": "single",
+  "source": "Deezer"
+ },
+ "X \u2013 'Los Angeles'": {
+  "file": "0386.jpg",
+  "rg": "",
+  "release": "Los Angeles",
+  "credit": "X",
+  "year": "",
+  "kind": "single",
+  "source": "Deezer"
+ },
+ "The Young and the Useless \u2013 'On the Way to Tetnus'": {
+  "file": "0387.jpg",
+  "rg": "",
+  "release": "The Young And The Useless",
+  "credit": "The Young And The Useless",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "James Chance and the Contortions \u2013 'Contort Yourself'": {
+  "file": "0388.jpg",
+  "rg": "",
+  "release": "Buy",
+  "credit": "James Chance & The Contortions",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "The Raybeats \u2013 'Jack the Ripper'": null,
+ "Die Doraus & Die Marinas \u2013 'Fred vom Jupiter'": {
+  "file": "0390.jpg",
+  "rg": "",
+  "release": "Blumen und Narzissen",
+  "credit": "Die Doraus & Die Marinas",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "Guns N' Roses \u2013 'Welcome to the Jungle'": {
+  "file": "0391.jpg",
+  "rg": "",
+  "release": "Appetite For Destruction (Super Deluxe Edition)",
+  "credit": "Guns N' Roses",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "Guns N' Roses \u2013 'Patience'": {
+  "file": "0392.jpg",
+  "rg": "",
+  "release": "GNR: The Epics",
+  "credit": "Guns N' Roses",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "Guns N' Roses \u2013 'Used to Love Her'": {
+  "file": "0393.jpg",
+  "rg": "",
+  "release": "G N' R Lies",
+  "credit": "Guns N' Roses",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "Pearl Jam \u2013 'Alive'": {
+  "file": "0394.jpg",
+  "rg": "",
+  "release": "Ten",
+  "credit": "Pearl Jam",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "Pearl Jam \u2013 'Even Flow'": {
+  "file": "0395.jpg",
+  "rg": "",
+  "release": "Ten",
+  "credit": "Pearl Jam",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "Pearl Jam \u2013 'Jeremy'": {
+  "file": "0396.jpg",
+  "rg": "",
+  "release": "Ten",
+  "credit": "Pearl Jam",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "Pearl Jam \u2013 'Black'": {
+  "file": "0397.jpg",
+  "rg": "",
+  "release": "Ten",
+  "credit": "Pearl Jam",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "Pearl Jam (Neil Young cover) \u2013 'Rockin' in the Free World'": null,
+ "Skid Row \u2013 'Slave to the Grind'": {
+  "file": "0399.jpg",
+  "rg": "",
+  "release": "Slave to the Grind",
+  "credit": "Skid Row",
+  "year": "",
+  "kind": "single",
+  "source": "Deezer"
+ },
+ "Skid Row \u2013 'Monkey Business'": {
+  "file": "0400.jpg",
+  "rg": "",
+  "release": "Slave to the Grind",
+  "credit": "Skid Row",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "Fight \u2013 'War of Words'": {
+  "file": "0401.jpg",
+  "rg": "",
+  "release": "War Of Words Remixed & Remastered 2007",
+  "credit": "Fight",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "Fight \u2013 'Nailed to the Gun'": {
+  "file": "0402.jpg",
+  "rg": "",
+  "release": "War Of Words Remixed & Remastered 2007",
+  "credit": "Fight",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "Marilyn Manson \u2013 'Lunchbox'": {
+  "file": "0403.jpg",
+  "rg": "",
+  "release": "Portrait Of An American Family",
+  "credit": "Marilyn Manson",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "KMFDM \u2013 'Juke Joint Jezebel'": {
+  "file": "0404.jpg",
+  "rg": "",
+  "release": "Nihil",
+  "credit": "KMFDM",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "Mr. Bungle \u2013 'Travolta'": null,
+ "Slipknot \u2013 'Spit It Out'": {
+  "file": "0406.jpg",
+  "rg": "",
+  "release": "Slipknot (10th Anniversary Edition)",
+  "credit": "Slipknot",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "Slipknot \u2013 'Surfacing'": {
+  "file": "0407.jpg",
+  "rg": "",
+  "release": "Slipknot",
+  "credit": "Slipknot",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "VNV Nation \u2013 'Beloved'": {
+  "file": "0408.jpg",
+  "rg": "",
+  "release": "Futureperfect",
+  "credit": "VNV Nation",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "Mescalinum United \u2013 'We Have Arrived'": {
+  "file": "0409.jpg",
+  "rg": "",
+  "release": "We Have Arrived (Remastered 2017)",
+  "credit": "Mescalinum United",
+  "year": "",
+  "kind": "single",
+  "source": "Deezer"
+ },
+ "WestBam \u2013 'Mayday Anthem'": {
+  "file": "0410.jpg",
+  "rg": "",
+  "release": "The Mayday Anthem",
+  "credit": "Westbam",
+  "year": "",
+  "kind": "single",
+  "source": "Deezer"
+ },
+ "Speedy J \u2013 'Something for Your Mind'": {
+  "file": "0411.jpg",
+  "rg": "",
+  "release": "Something for Your Mind (The Remixes)(Remastered 2021)",
+  "credit": "Speedy J",
+  "year": "",
+  "kind": "single",
+  "source": "Deezer"
+ },
+ "Hole in One \u2013 'X-Paradise'": {
+  "file": "0412.jpg",
+  "rg": "",
+  "release": "Tales From The Planet Onhcet II (Expanded Version)",
+  "credit": "Hole in One",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "Meat Beat Manifesto \u2013 'Mindstream (Aphex Twin remix)'": {
+  "file": "0413.jpg",
+  "rg": "",
+  "release": "Mindstream",
+  "credit": "Meat Beat Manifesto",
+  "year": "",
+  "kind": "single",
+  "source": "Deezer"
+ },
+ "Green Velvet \u2013 'Preacher Man'": {
+  "file": "0414.jpg",
+  "rg": "",
+  "release": "Chapters of Green Velvet",
+  "credit": "Green Velvet",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "Cajmere \u2013 'Percolator'": {
+  "file": "0415.jpg",
+  "rg": "",
+  "release": "Percolator (Original Mix)",
+  "credit": "Cajmere",
+  "year": "",
+  "kind": "single",
+  "source": "Deezer"
+ },
+ "TC 1992 \u2013 'Funky Guitar (FPI Funky Mix)'": {
+  "file": "0416.jpg",
+  "rg": "",
+  "release": "Funky Guitar",
+  "credit": "Tc 1992",
+  "year": "",
+  "kind": "single",
+  "source": "Deezer"
+ },
+ "The Tom Wilson Project \u2013 'Techno Cat'": {
+  "file": "0417.jpg",
+  "rg": "",
+  "release": "Technocat",
+  "credit": "Tom Wilson",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "Johnny Kemp \u2013 'Just Got Paid'": {
+  "file": "0418.jpg",
+  "rg": "",
+  "release": "Secrets of Flying (Expanded Edition)",
+  "credit": "Johnny Kemp",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "Mobb Deep \u2013 'The Infamous Prelude'": null,
+ "Queen Pen \u2013 'Party Ain't a Party'": {
+  "file": "0420.jpg",
+  "rg": "",
+  "release": "My Melody",
+  "credit": "Queen Pen",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "Jayo Felony \u2013 'Whatcha Gonna Do'": {
+  "file": "0421.jpg",
+  "rg": "",
+  "release": "Whatcha Gonna Do",
+  "credit": "Jayo Felony",
+  "year": "",
+  "kind": "single",
+  "source": "Deezer"
+ },
+ "Onyx \u2013 'The Tunnel'": {
+  "file": "0422.jpg",
+  "rg": "",
+  "release": "Wakedafucup",
+  "credit": "Onyx",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "Nas \u2013 'Blue Benz'": {
+  "file": "0423.jpg",
+  "rg": "",
+  "release": "King's Disease",
+  "credit": "Nas",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "Deborah Cox \u2013 'Who Do U Love (Morales Classic Club Mix)'": {
+  "file": "0424.jpg",
+  "rg": "",
+  "release": "Deborah Cox (Expanded)",
+  "credit": "Deborah Cox",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "Plastikman \u2013 'Spastik'": {
+  "file": "0425.jpg",
+  "rg": "",
+  "release": "Recycled Plastik",
+  "credit": "Plastikman",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "Craig Mack \u2013 'Flava in Ya Ear (Remix)'": {
+  "file": "0426.jpg",
+  "rg": "",
+  "release": "Project: Funk Da World",
+  "credit": "Craig Mack",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "Mary J. Blige \u2013 'I'm Goin' Down'": {
+  "file": "0427.jpg",
+  "rg": "",
+  "release": "Reflections - A Retrospective",
+  "credit": "Mary J. Blige",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "Junior M.A.F.I.A. \u2013 'Get Money'": {
+  "file": "0428.jpg",
+  "rg": "",
+  "release": "Conspiracy (PA)",
+  "credit": "Junior M.A.F.I.A.",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "The Notorious B.I.G. \u2013 'One More Chance (Stay With Me Remix)'": {
+  "file": "0429.jpg",
+  "rg": "",
+  "release": "One More Chance",
+  "credit": "The Notorious B.I.G.",
+  "year": "",
+  "kind": "single",
+  "source": "Deezer"
+ },
+ "Mobb Deep \u2013 'Shook Ones Pt. II'": {
+  "file": "0430.jpg",
+  "rg": "",
+  "release": "The Infamous",
+  "credit": "Mobb Deep",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "Lost Boyz \u2013 'Jeeps, Lex Coups, Bimaz & Benz'": {
+  "file": "0431.jpg",
+  "rg": "",
+  "release": "Legal Drug Money",
+  "credit": "Lost Boyz",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "LL Cool J \u2013 'Doin' It'": {
+  "file": "0432.jpg",
+  "rg": "",
+  "release": "All World",
+  "credit": "LL Cool J",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "Jay-Z feat. The Notorious B.I.G. \u2013 'Brooklyn's Finest'": {
+  "file": "0433.jpg",
+  "rg": "",
+  "release": "Reasonable Doubt",
+  "credit": "JAY Z",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "Puff Daddy & The Family \u2013 'It's All About the Benjamins'": null,
+ "Busta Rhymes \u2013 'Put Your Hands Where My Eyes Could See'": {
+  "file": "0435.jpg",
+  "rg": "",
+  "release": "When Disaster Strikes...",
+  "credit": "Busta Rhymes",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "The Notorious B.I.G. \u2013 'Hypnotize'": {
+  "file": "0436.jpg",
+  "rg": "",
+  "release": "Music Inspired By Biggie: I Got A Story To Tell",
+  "credit": "The Notorious B.I.G.",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "Lord Tariq & Peter Gunz \u2013 'Deja Vu (Uptown Baby)'": {
+  "file": "0437.jpg",
+  "rg": "",
+  "release": "Make It Reign",
+  "credit": "Lord Tariq",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "Jay-Z \u2013 'Where I'm From'": {
+  "file": "0438.jpg",
+  "rg": "",
+  "release": "In My Lifetime, Vol. 1",
+  "credit": "JAY Z",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "DMX feat. Sheek Louch \u2013 'Get at Me Dog'": null,
+ "Cam'ron feat. Mase \u2013 'Horse & Carriage'": {
+  "file": "0440.jpg",
+  "rg": "",
+  "release": "Confessions Of Fire",
+  "credit": "Cam'ron",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "Jermaine Dupri feat. Jay-Z \u2013 'Money Ain't a Thang'": {
+  "file": "0441.jpg",
+  "rg": "",
+  "release": "Life In 1472 (The Original Soundtrack)",
+  "credit": "Jermaine Dupri",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "Juvenile \u2013 'Ha'": {
+  "file": "0442.jpg",
+  "rg": "",
+  "release": "400 Degreez",
+  "credit": "Juvenile",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "Aaliyah \u2013 'Are You That Somebody?'": {
+  "file": "0443.jpg",
+  "rg": "",
+  "release": "I Care 4 U",
+  "credit": "Aaliyah",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "Eminem \u2013 'My Name Is'": {
+  "file": "0444.jpg",
+  "rg": "",
+  "release": "The Slim Shady LP",
+  "credit": "Eminem",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "Nas feat. Puff Daddy \u2013 'Hate Me Now'": {
+  "file": "0445.jpg",
+  "rg": "",
+  "release": "I Am...",
+  "credit": "Nas",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "Pharoahe Monch \u2013 'Simon Says'": {
+  "file": "0446.jpg",
+  "rg": "",
+  "release": "Internal Affairs",
+  "credit": "Pharoahe Monch",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "Ja Rule \u2013 'Holla Holla'": {
+  "file": "0447.jpg",
+  "rg": "",
+  "release": "Venni Vetti Vecci",
+  "credit": "Ja Rule",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "Jay-Z feat. Beanie Sigel & Amil \u2013 'Do It Again (Put Ya Hands Up)'": {
+  "file": "0448.jpg",
+  "rg": "",
+  "release": "Vol. 3... Life And Times Of S. Carter",
+  "credit": "JAY Z",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "Memphis Bleek \u2013 'My Mind Right'": {
+  "file": "0449.jpg",
+  "rg": "",
+  "release": "The Understanding",
+  "credit": "Memphis Bleek",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "Madonna \u2013 'Crazy for You'": {
+  "file": "0450.jpg",
+  "rg": "",
+  "release": "Something to Remember",
+  "credit": "Madonna",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "Einst\u00fcrzende Neubauten \u2013 'Y\u00fc-Gung (F\u00fctter mein Ego)'": {
+  "file": "0451.jpg",
+  "rg": "",
+  "release": "Halber Mensch",
+  "credit": "Einst\u00fcrzende Neubauten",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "Public Image Ltd \u2013 'Rise'": null,
+ "Public Image Ltd \u2013 'Public Image'": null,
+ "Chuck Berry \u2013 'Johnny B. Goode'": {
+  "file": "0454.jpg",
+  "rg": "",
+  "release": "Chuck Berry",
+  "credit": "Chuck Berry",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "Chuck Berry \u2013 'Roll Over Beethoven'": {
+  "file": "0455.jpg",
+  "rg": "",
+  "release": "Berry Is On Top",
+  "credit": "Chuck Berry",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "The Bangles \u2013 'Eternal Flame'": {
+  "file": "0456.jpg",
+  "rg": "",
+  "release": "Something That You Said",
+  "credit": "The Bangles",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "The Bangles \u2013 'Walk Like an Egyptian'": {
+  "file": "0457.jpg",
+  "rg": "",
+  "release": "Different Light",
+  "credit": "The Bangles",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "Bananarama \u2013 'Venus'": {
+  "file": "0458.jpg",
+  "rg": "",
+  "release": "True Confessions (Collector's Edition)",
+  "credit": "Bananarama",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "Bananarama \u2013 'Cruel Summer'": {
+  "file": "0459.jpg",
+  "rg": "",
+  "release": "Bananarama (Collector's Edition)",
+  "credit": "Bananarama",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "Front 242 \u2013 'Headhunter'": {
+  "file": "0460.jpg",
+  "rg": "",
+  "release": "Front by Front",
+  "credit": "Front 242",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "Neil Young \u2013 'Rockin' in the Free World'": {
+  "file": "0461.jpg",
+  "rg": "",
+  "release": "Freedom",
+  "credit": "Neil Young",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "Peter Murphy \u2013 'Cuts You Up'": {
+  "file": "0462.jpg",
+  "rg": "",
+  "release": "Deep",
+  "credit": "Peter Murphy",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "Los Fabulosos Cadillacs feat. Debbie Harry \u2013 'Strawberry Fields Forever'": null,
+ "Soda Stereo \u2013 'De m\u00fasica ligera'": {
+  "file": "0465.jpg",
+  "rg": "",
+  "release": "El Ultimo Concierto B",
+  "credit": "Soda Stereo",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "Soda Stereo \u2013 'En la ciudad de la furia'": {
+  "file": "0466.jpg",
+  "rg": "",
+  "release": "Comfort Y Musica Para Volar",
+  "credit": "Soda Stereo",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "Toni Braxton \u2013 'Unbreak My Heart'": {
+  "file": "0467.jpg",
+  "rg": "",
+  "release": "Smooth Jazz Tributes Toni Braxton",
+  "credit": "Toni Braxton Smooth Jazz Tribute",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "Skunk Anansie \u2013 'Brazen (Weep)'": {
+  "file": "0468.jpg",
+  "rg": "",
+  "release": "Brazen (Weep)",
+  "credit": "Skunk Anansie",
+  "year": "",
+  "kind": "single",
+  "source": "Deezer"
+ },
+ "Depeche Mode \u2013 'It's No Good (Club 69 Future Mix)'": {
+  "file": "0469.jpg",
+  "rg": "",
+  "release": "Remixes 81>04",
+  "credit": "Depeche Mode",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "Moby \u2013 'James Bond Theme (Tenaglia's Twilo Remix)'": null,
+ "Club 69 \u2013 'Drama'": null,
+ "Ultra Nat\u00e9 \u2013 'Free'": {
+  "file": "0472.jpg",
+  "rg": "",
+  "release": "Free (Sped Up)",
+  "credit": "Ultra Nat\u00e9",
+  "year": "",
+  "kind": "single",
+  "source": "Deezer"
+ },
+ "Jaydee \u2013 'Plastic Dreams'": {
+  "file": "0473.jpg",
+  "rg": "",
+  "release": "Plastic Dreams",
+  "credit": "Jaydee",
+  "year": "",
+  "kind": "single",
+  "source": "Deezer"
+ },
+ "Faithless \u2013 'Insomnia'": {
+  "file": "0474.jpg",
+  "rg": "",
+  "release": "Reverence / Irreverence",
+  "credit": "Faithless",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "Elton John \u2013 'Rocket Man'": {
+  "file": "0475.jpg",
+  "rg": "",
+  "release": "Honky Chateau",
+  "credit": "Elton John",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "Whitney Houston \u2013 'I Will Always Love You'": {
+  "file": "0476.jpg",
+  "rg": "",
+  "release": "The Bodyguard - Original Soundtrack Album",
+  "credit": "Whitney Houston",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "Deborah Cox \u2013 'Things Just Ain't the Same (Hex Hector Mix)'": {
+  "file": "0477.jpg",
+  "rg": "",
+  "release": "Remixed",
+  "credit": "Deborah Cox",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "Boris Dlugosch \u2013 'Hold Your Head Up High (Junior Vasquez Remix)'": null,
+ "Vicki Sue Robinson \u2013 'House of Joy'": {
+  "file": "0479.jpg",
+  "rg": "",
+  "release": "MOVELT HOUSE PARTY 7",
+  "credit": "Vicki Sue Robinson",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "Laurent Garnier \u2013 'Crispy Bacon'": {
+  "file": "0480.jpg",
+  "rg": "",
+  "release": "30",
+  "credit": "Laurent Garnier",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "CJ Bolland \u2013 'Sugar Is Sweeter (Armand Van Helden Remix)'": null,
+ "Basement Jaxx \u2013 'Fly Life'": {
+  "file": "0482.jpg",
+  "rg": "",
+  "release": "Ep3",
+  "credit": "Basement Jaxx",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "Fugazi \u2013 'Margin Walker'": {
+  "file": "0483.jpg",
+  "rg": "",
+  "release": "13 Songs",
+  "credit": "Fugazi",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "Fugazi \u2013 'Waiting Room'": {
+  "file": "0484.jpg",
+  "rg": "",
+  "release": "13 Songs",
+  "credit": "Fugazi",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "Fugazi \u2013 'Suggestion'": {
+  "file": "0485.jpg",
+  "rg": "",
+  "release": "13 Songs",
+  "credit": "Fugazi",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "Joan Jett & the Blackhearts \u2013 'I Love Rock 'n' Roll'": {
+  "file": "0486.jpg",
+  "rg": "",
+  "release": "I Love Rock 'N' Roll (Expanded Edition)",
+  "credit": "Joan Jett and the Blackhearts",
+  "year": "",
+  "kind": "single",
+  "source": "Deezer"
+ },
+ "Aretha Franklin \u2013 'A Deeper Love'": {
+  "file": "0487.jpg",
+  "rg": "",
+  "release": "Dance Vault Mixes - (Pride) A Deeper Love",
+  "credit": "Aretha Franklin",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "Crystal Waters \u2013 '100% Pure Love'": {
+  "file": "0488.jpg",
+  "rg": "",
+  "release": "Storyteller",
+  "credit": "Crystal Waters",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "Pulsallama \u2013 'The Devil Lives in My Husband's Body'": {
+  "file": "0490.jpg",
+  "rg": "",
+  "release": "Pulsallama",
+  "credit": "Pulsallama",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "Klaus Nomi \u2013 'Total Eclipse'": {
+  "file": "0492.jpg",
+  "rg": "",
+  "release": "Klaus Nomi",
+  "credit": "Klaus Nomi",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "The Fleshtones \u2013 'American Beat'": null,
+ "The Fuzztones \u2013 'She's Wicked'": {
+  "file": "0494.jpg",
+  "rg": "",
+  "release": "Lysergic Emanations (Remastered)",
+  "credit": "The Fuzztones",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "The Fall \u2013 'Totally Wired'": {
+  "file": "0495.jpg",
+  "rg": "",
+  "release": "Grotesque (After the Gramme) (Expanded Edition)",
+  "credit": "The Fall",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "Fab 5 Freddy \u2013 'Change the Beat'": {
+  "file": "0496.jpg",
+  "rg": "",
+  "release": "Change the Beat (AKA Une Sale Histoire)",
+  "credit": "Fab 5 Freddy",
+  "year": "",
+  "kind": "single",
+  "source": "Deezer"
+ },
+ "Teenage Jesus and the Jerks \u2013 'Orphans'": {
+  "file": "0497.jpg",
+  "rg": "",
+  "release": "Live 1977-1979",
+  "credit": "Teenage Jesus & The Jerks",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "Julie Andrews \u2013 'The Sound of Music'": {
+  "file": "0498.jpg",
+  "rg": "",
+  "release": "Classic Julie - Classic Broadway",
+  "credit": "Julie Andrews",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "Nirvana \u2013 'School'": {
+  "file": "0499.jpg",
+  "rg": "",
+  "release": "Bleach (Deluxe Edition)",
+  "credit": "Nirvana",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "Nirvana \u2013 'Floyd the Barber'": {
+  "file": "0500.jpg",
+  "rg": "",
+  "release": "Bleach (Deluxe Edition)",
+  "credit": "Nirvana",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "Nirvana \u2013 'Love Buzz'": {
+  "file": "0501.jpg",
+  "rg": "",
+  "release": "Bleach (Deluxe Edition)",
+  "credit": "Nirvana",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "Nirvana \u2013 'Dive'": {
+  "file": "0502.jpg",
+  "rg": "",
+  "release": "Incesticide",
+  "credit": "Nirvana",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "Nirvana \u2013 'Polly'": {
+  "file": "0503.jpg",
+  "rg": "",
+  "release": "Nevermind (Remastered)",
+  "credit": "Nirvana",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "Nirvana \u2013 'Big Cheese'": {
+  "file": "0504.jpg",
+  "rg": "",
+  "release": "Bleach (Deluxe Edition)",
+  "credit": "Nirvana",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "Nirvana \u2013 'Spank Thru'": {
+  "file": "0505.jpg",
+  "rg": "",
+  "release": "Bleach (Deluxe Edition)",
+  "credit": "Nirvana",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "Nirvana \u2013 'About a Girl'": {
+  "file": "0506.jpg",
+  "rg": "",
+  "release": "MTV Unplugged In New York",
+  "credit": "Nirvana",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "Nirvana \u2013 'Negative Creep'": {
+  "file": "0507.jpg",
+  "rg": "",
+  "release": "Bleach (Deluxe Edition)",
+  "credit": "Nirvana",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "Nirvana \u2013 'Blew'": {
+  "file": "0508.jpg",
+  "rg": "",
+  "release": "Bleach (Deluxe Edition)",
+  "credit": "Nirvana",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "Nirvana \u2013 'In Bloom'": {
+  "file": "0509.jpg",
+  "rg": "",
+  "release": "Nevermind (Remastered)",
+  "credit": "Nirvana",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "Nirvana \u2013 'Breed'": {
+  "file": "0510.jpg",
+  "rg": "",
+  "release": "Nevermind (Remastered)",
+  "credit": "Nirvana",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "Nirvana \u2013 'Stain'": {
+  "file": "0511.jpg",
+  "rg": "",
+  "release": "Incesticide",
+  "credit": "Nirvana",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "Nirvana \u2013 'Been a Son'": {
+  "file": "0512.jpg",
+  "rg": "",
+  "release": "Incesticide",
+  "credit": "Nirvana",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "They Might Be Giants \u2013 'Youth Culture Killed My Dog'": null,
+ "They Might Be Giants \u2013 'Alienation's for the Rich'": null,
+ "They Might Be Giants \u2013 'Cowtown'": {
+  "file": "0515.jpg",
+  "rg": "",
+  "release": "Lincoln",
+  "credit": "They Might Be Giants",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "They Might Be Giants \u2013 'Everything Right Is Wrong Again'": null,
+ "They Might Be Giants \u2013 'I Hope That I Get Old Before I Die'": {
+  "file": "0517.jpg",
+  "rg": "",
+  "release": "They Might Be Giants",
+  "credit": "They Might Be Giants",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "They Might Be Giants \u2013 'Mr. Tambourine Man'": null,
+ "Red Hot Chili Peppers \u2013 'True Men Don't Kill Coyotes'": {
+  "file": "0519.jpg",
+  "rg": "",
+  "release": "The Red Hot Chili Peppers (Expanded Edition / 2002 Remaster)",
+  "credit": "Red Hot Chili Peppers",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "RuPaul \u2013 'Sex Freak'": null,
+ "Psychic TV \u2013 'What Goes On'": {
+  "file": "0521.jpg",
+  "rg": "",
+  "release": "Live In Berlin II (Live)",
+  "credit": "Psychic TV",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "Psychic TV \u2013 'Candy Says'": {
+  "file": "0522.jpg",
+  "rg": "",
+  "release": "Live In Berlin II (Live)",
+  "credit": "Psychic TV",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "Psychic TV \u2013 'Are You Experienced?'": null,
+ "Sterling Void & Paris Brightledge \u2013 'It's All Right'": {
+  "file": "0524.jpg",
+  "rg": "",
+  "release": "It's All Right (Eric Kupper Remix)",
+  "credit": "Sterling Void",
+  "year": "",
+  "kind": "single",
+  "source": "Deezer"
+ },
+ "Donny Hathaway \u2013 'The Ghetto'": {
+  "file": "0525.jpg",
+  "rg": "",
+  "release": "Everything Is Everything",
+  "credit": "Donny Hathaway",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "The Notorious B.I.G. \u2013 'Big Poppa'": {
+  "file": "0526.jpg",
+  "rg": "",
+  "release": "Ready to Die (The Remaster)",
+  "credit": "The Notorious B.I.G.",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "Funkadelic \u2013 'One Nation Under a Groove'": {
+  "file": "0528.jpg",
+  "rg": "",
+  "release": "One Nation Under A Groove (UK)",
+  "credit": "Funkadelic",
+  "year": "",
+  "kind": "single",
+  "source": "Deezer"
+ },
+ "Public Enemy \u2013 'Rebel Without a Pause'": {
+  "file": "0529.jpg",
+  "rg": "",
+  "release": "It Takes A Nation Of Millions To Hold Us Back (Deluxe Edition)",
+  "credit": "Public Enemy",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "Eric B. & Rakim \u2013 'Paid in Full'": {
+  "file": "0530.jpg",
+  "rg": "",
+  "release": "Paid In Full",
+  "credit": "Eric B. & Rakim",
+  "year": "",
+  "kind": "single",
+  "source": "Deezer"
+ },
+ "The Smiths \u2013 'How Soon Is Now?'": {
+  "file": "0531.jpg",
+  "rg": "",
+  "release": "The Sound of the Smiths (Deluxe; 2008 Remaster)",
+  "credit": "The Smiths",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "Beastie Boys \u2013 'Fight for Your Right'": {
+  "file": "0532.jpg",
+  "rg": "",
+  "release": "Licensed To Ill",
+  "credit": "Beastie Boys",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "Schoolly D \u2013 'P.S.K. What Does It Mean?'": {
+  "file": "0533.jpg",
+  "rg": "",
+  "release": "Schoolly D",
+  "credit": "Schoolly D",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "Run-DMC \u2013 'Walk This Way'": {
+  "file": "0534.jpg",
+  "rg": "",
+  "release": "RUN DMC \"High Profile: The Original Rhymes\"",
+  "credit": "Run-DMC",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "A Tribe Called Quest \u2013 'Can I Kick It?'": {
+  "file": "0535.jpg",
+  "rg": "",
+  "release": "People's Instinctive Travels and the Paths of Rhythm (25th Anniversary Edition)",
+  "credit": "A Tribe Called Quest",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "Ramones \u2013 'Judy Is a Punk'": {
+  "file": "0536.jpg",
+  "rg": "",
+  "release": "Ramones (40th Anniversary Deluxe Edition; 2016 Remaster)",
+  "credit": "Ramones",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "Ramones \u2013 'Beat on the Brat'": {
+  "file": "0537.jpg",
+  "rg": "",
+  "release": "Ramones (40th Anniversary Deluxe Edition; 2016 Remaster)",
+  "credit": "Ramones",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "Ramones \u2013 'Blitzkrieg Bop'": {
+  "file": "0538.jpg",
+  "rg": "",
+  "release": "Ramones (40th Anniversary Deluxe Edition; 2016 Remaster)",
+  "credit": "Ramones",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "Ramones \u2013 '53rd & 3rd'": {
+  "file": "0539.jpg",
+  "rg": "",
+  "release": "Ramones (40th Anniversary Deluxe Edition; 2016 Remaster)",
+  "credit": "Ramones",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "Talking Heads \u2013 'Tentative Decisions'": {
+  "file": "0540.jpg",
+  "rg": "",
+  "release": "Talking Heads '77",
+  "credit": "Talking Heads",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "Tuff Darts \u2013 'All for the Love of Rock & Roll (live)'": {
+  "file": "0541.jpg",
+  "rg": "",
+  "release": "Live At CBGB's",
+  "credit": "Tuff Darts",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "Mink DeVille \u2013 'Let Me Dream If I Want To (live)'": {
+  "file": "0542.jpg",
+  "rg": "",
+  "release": "Live At CBGB's",
+  "credit": "Mink DeVille",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "The Shirts \u2013 'Poe (live)'": {
+  "file": "0543.jpg",
+  "rg": "",
+  "release": "Live At Paradise 1979",
+  "credit": "The Shirts",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "Laughing Dogs \u2013 'I Need a Million (live)'": {
+  "file": "0544.jpg",
+  "rg": "",
+  "release": "Live At CBGB's",
+  "credit": "Laughing Dogs",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "The Miamis \u2013 'We Deliver (live)'": {
+  "file": "0545.jpg",
+  "rg": "",
+  "release": "Live At CBGB's",
+  "credit": "The Miamis",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "Stuart's Hammer \u2013 'Everybody's Depraved (live)'": {
+  "file": "0546.jpg",
+  "rg": "",
+  "release": "Live At CBGB's",
+  "credit": "Stuart's Hammer",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "Blondie \u2013 'X Offender'": {
+  "file": "0547.jpg",
+  "rg": "",
+  "release": "Blondie (Remastered 2001)",
+  "credit": "Blondie",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "Richard Hell & the Voidoids \u2013 'Love Comes in Spurts'": {
+  "file": "0548.jpg",
+  "rg": "",
+  "release": "Blank Generation (40th Anniversary Deluxe Edition)",
+  "credit": "Richard Hell & The Voidoids",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "The Dictators \u2013 'Two Tub Man'": {
+  "file": "0549.jpg",
+  "rg": "",
+  "release": "Go Girl Crazy!",
+  "credit": "The Dictators",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "Dead Boys \u2013 'Sonic Reducer (live)'": {
+  "file": "0550.jpg",
+  "rg": "",
+  "release": "Time Warp Baby (Live)",
+  "credit": "Dead Boys",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "Dead Boys \u2013 'Ain't It Fun (live at CBGB)'": null,
+ "James Chance & the Contortions \u2013 'Jailhouse Rock (live at CBGB, 1978)'": null,
+ "Bad Brains \u2013 'Big Takeover (live)'": {
+  "file": "0553.jpg",
+  "rg": "",
+  "release": "The Youth Are Getting Restless (Live at the Paradiso, Amsterdam 1987)",
+  "credit": "Bad Brains",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "Bad Brains \u2013 'Banned in D.C. (live)'": {
+  "file": "0554.jpg",
+  "rg": "",
+  "release": "The Youth Are Getting Restless (Live at the Paradiso, Amsterdam 1987)",
+  "credit": "Bad Brains",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "Mumps \u2013 'Crocodile Tears'": {
+  "file": "0555.jpg",
+  "rg": "",
+  "release": "Crocodile Tears",
+  "credit": "Mumps",
+  "year": "",
+  "kind": "single",
+  "source": "Deezer"
+ },
+ "Cherry Vanilla \u2013 'Hard as a Rock'": {
+  "file": "0557.jpg",
+  "rg": "",
+  "release": "Bad Girl",
+  "credit": "Cherry Vanilla",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "Johnny Thunders & the Heartbreakers \u2013 'Born to Lose'": {
+  "file": "0558.jpg",
+  "rg": "",
+  "release": "L.A.M.F. - The Lost '77 Mixes",
+  "credit": "Johnny Thunders & The Heartbreakers",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "The Cramps \u2013 'Garbage Man'": {
+  "file": "0559.jpg",
+  "rg": "",
+  "release": "Bad Music For Bad People",
+  "credit": "The Cramps",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "Beastie Boys \u2013 'Egg Raid on Mojo'": null,
+ "Toilet Boys \u2013 'Another Day in the Life'": null,
+ "Television \u2013 'Marquee Moon'": {
+  "file": "0562.jpg",
+  "rg": "",
+  "release": "Marquee Moon",
+  "credit": "Television",
+  "year": "",
+  "kind": "single",
+  "source": "Deezer"
+ },
+ "Patti Smith \u2013 'Piss Factory'": {
+  "file": "0563.jpg",
+  "rg": "",
+  "release": "Hey Joe / Piss Factory",
+  "credit": "Patti Smith",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "Patti Smith \u2013 'Redondo Beach'": {
+  "file": "0564.jpg",
+  "rg": "",
+  "release": "Horses",
+  "credit": "Patti Smith",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "Patti Smith \u2013 'Free Money'": {
+  "file": "0565.jpg",
+  "rg": "",
+  "release": "Horses",
+  "credit": "Patti Smith",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "Patti Smith \u2013 'Land'": {
+  "file": "0566.jpg",
+  "rg": "",
+  "release": "Horses",
+  "credit": "Patti Smith",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "Patti Smith \u2013 'Gloria'": {
+  "file": "0567.jpg",
+  "rg": "",
+  "release": "Horses",
+  "credit": "Patti Smith",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "Patti Smith \u2013 'Elegie'": {
+  "file": "0568.jpg",
+  "rg": "",
+  "release": "Horses",
+  "credit": "Patti Smith",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "The Velvet Underground \u2013 'I'm Waiting for the Man (live at Max's)'": {
+  "file": "0569.jpg",
+  "rg": "",
+  "release": "Live at Max's Kansas City (Expanded; 2015 Remaster)",
+  "credit": "The Velvet Underground",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "The Velvet Underground \u2013 'Sweet Jane (live at Max's)'": {
+  "file": "0570.jpg",
+  "rg": "",
+  "release": "Live at Max's Kansas City (Expanded; 2015 Remaster)",
+  "credit": "The Velvet Underground",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "The Velvet Underground \u2013 'Pale Blue Eyes (live at Max's)'": {
+  "file": "0571.jpg",
+  "rg": "",
+  "release": "Live at Max's Kansas City (Expanded; 2015 Remaster)",
+  "credit": "The Velvet Underground",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "The Velvet Underground \u2013 'Femme Fatale (live at Max's)'": {
+  "file": "0572.jpg",
+  "rg": "",
+  "release": "Live at Max's Kansas City (Expanded; 2015 Remaster)",
+  "credit": "The Velvet Underground",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "Mott the Hoople \u2013 'All the Young Dudes'": {
+  "file": "0573.jpg",
+  "rg": "",
+  "release": "All The Young Dudes (Expanded Edition)",
+  "credit": "Mott the Hoople",
+  "year": "",
+  "kind": "single",
+  "source": "Deezer"
+ },
+ "David Bowie \u2013 'The Jean Genie'": {
+  "file": "0574.jpg",
+  "rg": "",
+  "release": "Aladdin Sane (2013 Remaster)",
+  "credit": "David Bowie",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "Iggy and the Stooges \u2013 'Search and Destroy (Bowie mix)'": {
+  "file": "0575.jpg",
+  "rg": "",
+  "release": "Raw Power (50th Anniversary Legacy Edition)",
+  "credit": "Iggy & the Stooges",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "New York Dolls \u2013 'Personality Crisis'": {
+  "file": "0576.jpg",
+  "rg": "",
+  "release": "New York Dolls",
+  "credit": "New York Dolls",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "Bruce Springsteen \u2013 'Spirit in the Night'": {
+  "file": "0577.jpg",
+  "rg": "",
+  "release": "Greetings from Asbury Park, N.J.",
+  "credit": "Bruce Springsteen",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "Bob Marley & the Wailers \u2013 'Stir It Up'": {
+  "file": "0578.jpg",
+  "rg": "",
+  "release": "Catch A Fire",
+  "credit": "Bob Marley & The Wailers",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "Aerosmith \u2013 'Dream On'": {
+  "file": "0579.jpg",
+  "rg": "",
+  "release": "Unplugged (Live 1990)",
+  "credit": "Aerosmith",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "Big Star \u2013 'Thirteen'": {
+  "file": "0580.jpg",
+  "rg": "",
+  "release": "#1 Record (Remastered)",
+  "credit": "Big Star",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "Wayne County & the Backstreet Boys \u2013 'Max's Kansas City 1976'": {
+  "file": "0581.jpg",
+  "rg": "",
+  "release": "Max's Kansas City: 1976 & Beyond (Expanded)",
+  "credit": "Wayne County & the Backstreet Boys",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "Cherry Vanilla \u2013 'Shake Your Ashes'": {
+  "file": "0582.jpg",
+  "rg": "",
+  "release": "Max's Kansas City: 1976 & Beyond (Expanded)",
+  "credit": "Cherry Vanilla and her Staten Island Band",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "Suicide \u2013 'Rocket USA'": {
+  "file": "0583.jpg",
+  "rg": "",
+  "release": "Suicide (Remastered 2019)",
+  "credit": "Suicide",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "Pere Ubu \u2013 'Final Solution'": {
+  "file": "0584.jpg",
+  "rg": "",
+  "release": "The Shape of Things",
+  "credit": "Pere Ubu",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "Blondie \u2013 'Rip Her to Shreds'": {
+  "file": "0585.jpg",
+  "rg": "",
+  "release": "Blondie (Remastered 2001)",
+  "credit": "Blondie",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "Devo \u2013 'Jocko Homo'": {
+  "file": "0586.jpg",
+  "rg": "",
+  "release": "Q: Are We Not Men? A: We Are Devo / Devo Live",
+  "credit": "DEVO",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "The Cars \u2013 'Just What I Needed'": {
+  "file": "0587.jpg",
+  "rg": "",
+  "release": "The Cars (Deluxe Edition)",
+  "credit": "The Cars",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "Sid Vicious \u2013 'My Way (live at Max's)'": null,
+ "Johnny Thunders & the Heartbreakers \u2013 'M.I.A. (live at Max's)'": {
+  "file": "0589.jpg",
+  "rg": "",
+  "release": "Max's Kansas City: 1976 & Beyond (Expanded)",
+  "credit": "Johnny Thunders & The Heartbreakers",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "Underground Sound of Lisbon \u2013 'So Get Up (Junior's Factory Mix)'": {
+  "file": "0590.jpg",
+  "rg": "",
+  "release": "So Get Up - 10th Aniversary Edition",
+  "credit": "Underground Sound Of Lisbon",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "Sounds of Blackness \u2013 'The Pressure Pt. 1'": {
+  "file": "0591.jpg",
+  "rg": "",
+  "release": "Evolution Of Gospel",
+  "credit": "Sounds of Blackness",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "Coral Way Chiefs \u2013 'Release Myself'": null,
+ "Liberty City \u2013 'Some Lovin''": null,
+ "4th Measure Men \u2013 '4 You'": {
+  "file": "0594.jpg",
+  "rg": "",
+  "release": "4 You",
+  "credit": "4th Measure Men",
+  "year": "",
+  "kind": "single",
+  "source": "Deezer"
+ },
+ "X-Press 2 \u2013 'London Xpress'": {
+  "file": "0595.jpg",
+  "rg": "",
+  "release": "London Xpress",
+  "credit": "X-Press 2",
+  "year": "",
+  "kind": "single",
+  "source": "Deezer"
+ },
+ "Happy Mondays \u2013 'Stinkin' Thinkin' (Junior Style)'": {
+  "file": "0596.jpg",
+  "rg": "",
+  "release": "Defected Presents House Masters - Heller & Farley",
+  "credit": "Happy Mondays",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "DSK \u2013 'What Would We Do'": {
+  "file": "0597.jpg",
+  "rg": "",
+  "release": "What Would We Do (Junior Boy's Own Mixes)",
+  "credit": "DSK",
+  "year": "",
+  "kind": "single",
+  "source": "Deezer"
+ },
+ "Aly-Us \u2013 'Follow Me'": {
+  "file": "0598.jpg",
+  "rg": "",
+  "release": "Follow Me",
+  "credit": "Aly-Us",
+  "year": "",
+  "kind": "single",
+  "source": "Deezer"
+ },
+ "S.O.U.L. S.Y.S.T.E.M. \u2013 'It's Gonna Be a Lovely Day'": {
+  "file": "0599.jpg",
+  "rg": "",
+  "release": "The Bodyguard - Original Soundtrack Album",
+  "credit": "S.O.U.L. S.Y.S.T.E.M.",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "Ultra Nat\u00e9 \u2013 'It's Over Now'": {
+  "file": "0600.jpg",
+  "rg": "",
+  "release": "Grime, Silk, Thunder",
+  "credit": "Ultra Nat\u00e9",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "Grace Jones \u2013 'Love on Top of Love'": {
+  "file": "0601.jpg",
+  "rg": "",
+  "release": "Bulletproof Heart",
+  "credit": "Grace Jones",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "Masters at Work feat. India \u2013 'I Can't Get No Sleep'": {
+  "file": "0602.jpg",
+  "rg": "",
+  "release": "Rex Club House",
+  "credit": "Masters at Work",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "Junior Vasquez \u2013 'Get Your Hands Off My Man (Junior's Sound Factory Mix)'": {
+  "file": "0603.jpg",
+  "rg": "",
+  "release": "Get Your Hands Off My Man",
+  "credit": "Junior Vasquez",
+  "year": "",
+  "kind": "single",
+  "source": "Deezer"
+ },
+ "Junior Vasquez \u2013 'X (Sound Factory Mix)'": {
+  "file": "0604.jpg",
+  "rg": "",
+  "release": "Get Your Hands Off My Man",
+  "credit": "Junior Vasquez",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "Joy Division \u2013 'Transmission (Live Les Bains Douches, 18 December 1979)'": {
+  "file": "0605.jpg",
+  "rg": "",
+  "release": "Les Bains Douches 18 December 1979",
+  "credit": "Joy Division",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "Joy Division \u2013 'Love Will Tear Us Apart (Live Les Bains Douches, 18 December 1979)'": {
+  "file": "0606.jpg",
+  "rg": "",
+  "release": "Les Bains Douches 18 December 1979",
+  "credit": "Joy Division",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "Joy Division \u2013 'Shadowplay (Live Les Bains Douches, 18 December 1979)'": {
+  "file": "0607.jpg",
+  "rg": "",
+  "release": "Les Bains Douches 18 December 1979",
+  "credit": "Joy Division",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "Joy Division \u2013 'Disorder (Live Les Bains Douches, 18 December 1979)'": {
+  "file": "0608.jpg",
+  "rg": "",
+  "release": "Les Bains Douches 18 December 1979",
+  "credit": "Joy Division",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "James Chance & the Contortions \u2013 'Contort Yourself (Live aux Bains Douches)'": {
+  "file": "0609.jpg",
+  "rg": "",
+  "release": "Live Aux Bains Douches - Paris 1980",
+  "credit": "James Chance & The Contortions",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "James Chance & the Contortions \u2013 'Don't Stop Till You Get Enough (Live aux Bains Douches)'": {
+  "file": "0610.jpg",
+  "rg": "",
+  "release": "Live Aux Bains Douches - Paris 1980",
+  "credit": "James Chance & The Contortions",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "Depeche Mode \u2013 'New Life (Remix)'": {
+  "file": "0611.jpg",
+  "rg": "",
+  "release": "Speak & Spell | The 12\" Singles",
+  "credit": "Depeche Mode",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "Suicide \u2013 'Dream Baby Dream'": {
+  "file": "0612.jpg",
+  "rg": "",
+  "release": "Dream Baby Dream",
+  "credit": "Suicide",
+  "year": "",
+  "kind": "single",
+  "source": "Deezer"
+ },
+ "Dead Kennedys \u2013 'Holiday in Cambodia (Single Version)'": {
+  "file": "0613.jpg",
+  "rg": "",
+  "release": "Fresh Fruit For Rotting Vegetables (Expanded Edition)",
+  "credit": "Dead Kennedys",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "Echo & the Bunnymen \u2013 'The Killing Moon'": {
+  "file": "0614.jpg",
+  "rg": "",
+  "release": "Ocean Rain (Expanded; 2007 Remaster)",
+  "credit": "Echo and the Bunnymen",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "Les Rita Mitsouko \u2013 'Marcia Ba\u00efla'": {
+  "file": "0615.jpg",
+  "rg": "",
+  "release": "Rita Mitsouko",
+  "credit": "Les Rita Mitsouko",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "The Jesus and Mary Chain \u2013 'Just Like Honey'": {
+  "file": "0616.jpg",
+  "rg": "",
+  "release": "Psychocandy",
+  "credit": "The Jesus and Mary Chain",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "David Guetta, Chris Willis \u2013 'Just a Little More Love (Elektro Edit)'": {
+  "file": "0617.jpg",
+  "rg": "",
+  "release": "7",
+  "credit": "David Guetta",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "Patti Brooks \u2013 'After Dark'": null,
+ "The Supremes \u2013 'You Keep Me Hangin' On'": {
+  "file": "0619.jpg",
+  "rg": "",
+  "release": "The Supremes Sing Holland, Dozier, Holland",
+  "credit": "The Supremes",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "M \u2013 'Pop Muzik'": {
+  "file": "0620.jpg",
+  "rg": "",
+  "release": "New York, London, Paris, Munich (Expanded Edition)",
+  "credit": "M / Robin Scott",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "Telex \u2013 'Moskow Diskow'": {
+  "file": "0621.jpg",
+  "rg": "",
+  "release": "Looking For Saint-Tropez (Remastered)",
+  "credit": "Telex",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "Elton Motello \u2013 'Jet Boy, Jet Girl'": {
+  "file": "0622.jpg",
+  "rg": "",
+  "release": "Jet Boy",
+  "credit": "Elton Motello",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "Instant Funk \u2013 'I Got My Mind Made Up (You Can Get It Girl)'": {
+  "file": "0623.jpg",
+  "rg": "",
+  "release": "I Got My Mind Made Up (You Can Get It Girl)",
+  "credit": "Instant Funk",
+  "year": "",
+  "kind": "single",
+  "source": "Deezer"
+ },
+ "Martin Circus \u2013 'Disco Circus'": {
+  "file": "0624.jpg",
+  "rg": "",
+  "release": "Disco Circus (Full Length Version)",
+  "credit": "Martin Circus",
+  "year": "",
+  "kind": "single",
+  "source": "Deezer"
+ },
+ "Roxy Music \u2013 'True to Life'": {
+  "file": "0625.jpg",
+  "rg": "",
+  "release": "Avalon",
+  "credit": "Roxy Music",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "Klaus Nomi \u2013 'Lightning Strikes'": {
+  "file": "0626.jpg",
+  "rg": "",
+  "release": "Klaus Nomi",
+  "credit": "Klaus Nomi",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "Klaus Nomi \u2013 'The Cold Song'": {
+  "file": "0627.jpg",
+  "rg": "",
+  "release": "The Cold Song",
+  "credit": "Klaus Nomi",
+  "year": "",
+  "kind": "single",
+  "source": "Deezer"
+ },
+ "Bambu \u2013 'I Don't Wanna Lose It'": null,
+ "Jellybean \u2013 'Sidewalk Talk'": null,
+ "Bee Gees \u2013 'Nights on Broadway'": {
+  "file": "0630.jpg",
+  "rg": "",
+  "release": "The Ultimate Bee Gees",
+  "credit": "Bee Gees",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "Van McCoy \u2013 'The Hustle'": {
+  "file": "0631.jpg",
+  "rg": "",
+  "release": "Disco Baby",
+  "credit": "Van McCoy",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "Andrea True Connection \u2013 'N.Y., You Got Me Dancing'": {
+  "file": "0632.jpg",
+  "rg": "",
+  "release": "More, More, More",
+  "credit": "Andrea True Connection",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "Neil Sedaka \u2013 'Happy Birthday Sweet Sixteen'": {
+  "file": "0633.jpg",
+  "rg": "",
+  "release": "Collections",
+  "credit": "Neil Sedaka",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "Teri DeSario \u2013 'Ain't Nothing Gonna Keep Me from You'": null,
+ "Patrick Hernandez \u2013 'Born to Be Alive'": {
+  "file": "0635.jpg",
+  "rg": "",
+  "release": "Born to Be Alive (The Original)",
+  "credit": "Patrick Hernandez",
+  "year": "",
+  "kind": "single",
+  "source": "Deezer"
+ },
+ "Chic \u2013 'Good Times'": {
+  "file": "0636.jpg",
+  "rg": "",
+  "release": "Risqu\u00e9",
+  "credit": "Chic",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "Love De-Luxe \u2013 'Here Comes That Sound Again'": {
+  "file": "0637.jpg",
+  "rg": "",
+  "release": "Here Comes That Sound Again",
+  "credit": "Love De-Luxe",
+  "year": "",
+  "kind": "single",
+  "source": "Deezer"
+ },
+ "Diana Ross \u2013 'The Boss'": {
+  "file": "0638.jpg",
+  "rg": "",
+  "release": "The Boss (Expanded Edition)",
+  "credit": "Diana Ross",
+  "year": "",
+  "kind": "single",
+  "source": "Deezer"
+ },
+ "Michael Jackson \u2013 'Rock with You'": {
+  "file": "0639.jpg",
+  "rg": "",
+  "release": "Off the Wall",
+  "credit": "Michael Jackson",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "Sugarhill Gang \u2013 'Rapper's Delight'": {
+  "file": "0640.jpg",
+  "rg": "",
+  "release": "The Sugarhill Gang (30th Anniversary Edition / Expanded Version)",
+  "credit": "The Sugarhill Gang",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "Donna Summer & Barbra Streisand \u2013 'No More Tears (Enough Is Enough)'": {
+  "file": "0641.jpg",
+  "rg": "",
+  "release": "Duets",
+  "credit": "Barbra Streisand",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "Gloria Gaynor \u2013 'Let Me Know (I Have a Right)'": null,
+ "R\u00e9gine \u2013 'Je survivrai'": {
+  "file": "0643.jpg",
+  "rg": "",
+  "release": "Je survivrai",
+  "credit": "Regine",
+  "year": "",
+  "kind": "single",
+  "source": "Deezer"
+ },
+ "clip:I2WQVaq1HwE": null,
+ "clip:Lbpn2MizfQY": null,
+ "clip:3Qms4Xl-mvA": null,
+ "clip:YkADj0TPrJA": {
+  "file": "0647.jpg",
+  "rg": "",
+  "release": "The Singles (Expanded)",
+  "credit": "Phil Collins",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "clip:dyCbKAkYcQQ": null,
+ "clip:yqhPxKEb0MU": {
+  "file": "0649.jpg",
+  "rg": "",
+  "release": "Control",
+  "credit": "Traci Lords",
+  "year": "",
+  "kind": "single",
+  "source": "Deezer"
+ },
+ "clip:vjWebKavfuI": null,
+ "clip:rx6xNxJsGIY": null,
+ "clip:1fyWgjhe_Zg": {
+  "file": "0652.jpg",
+  "rg": "",
+  "release": "Stranger Things: Soundtrack from the Netflix Original Series, Season 3",
+  "credit": "Teena Marie",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "clip:KjX7pUM_qs0": null,
+ "clip:oG6fayQBm9w": {
+  "file": "0654.jpg",
+  "rg": "",
+  "release": "Transformer",
+  "credit": "Lou Reed",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "clip:SCngPse1iiI": {
+  "file": "0655.jpg",
+  "rg": "",
+  "release": "Cheap Thrills",
+  "credit": "Big Brother & The Holding Company",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "clip:WGU_4-5RaxU": {
+  "file": "0656.jpg",
+  "rg": "",
+  "release": "Heart Of Glass",
+  "credit": "Blondie",
+  "year": "",
+  "kind": "single",
+  "source": "Deezer"
+ },
+ "clip:q31WY0Aobro": {
+  "file": "0657.jpg",
+  "rg": "",
+  "release": "Never Mind The Bollocks, Here\u2019s The Sex Pistols",
+  "credit": "Sex Pistols",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "clip:PGNiXGX2nLU": {
+  "file": "0658.jpg",
+  "rg": "",
+  "release": "You Spin Me Round Promo CD",
+  "credit": "Dead or Alive",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "clip:Svki4Rp9tlU": {
+  "file": "0659.jpg",
+  "rg": "",
+  "release": "Blast",
+  "credit": "Holly Johnson",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "clip:52ZdwZ7Ig-8": {
+  "file": "0660.jpg",
+  "rg": "",
+  "release": "Chelsea Girl",
+  "credit": "Nico",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "clip:bdrw59bILVE": null,
+ "clip:aj1oOI4Pwyo": null,
+ "clip:4nTl4Rmf6AI": {
+  "file": "0663.jpg",
+  "rg": "",
+  "release": "Supermodel of the World",
+  "credit": "RuPaul",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "clip:hzQnPz6TpGc": {
+  "file": "0664.jpg",
+  "rg": "",
+  "release": "Live In Paris",
+  "credit": "Ike & Tina Turner",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "clip:yEbaeLv-aOo": {
+  "file": "0665.jpg",
+  "rg": "",
+  "release": "I Remember Yesterday",
+  "credit": "Donna Summer",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "clip:PSZxmZmBfnU": null,
+ "clip:INFMM2g0JDE": {
+  "file": "0667.jpg",
+  "rg": "",
+  "release": "Fifteen Saxophones",
+  "credit": "Dickie Landry",
+  "year": "",
+  "kind": "single",
+  "source": "Deezer"
+ },
+ "clip:yJCMpeniuss": null,
+ "clip:WUN52q6GMLs": null,
+ "clip:IX2bE-OBtwk": {
+  "file": "0670.jpg",
+  "rg": "",
+  "release": "The Kids & Me",
+  "credit": "Billy Preston",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "clip:v22YbORzDD0": null,
+ "clip:nZXRV4MezEw": null,
+ "clip:bZ8Zet13Kl8": null,
+ "clip:pKEUuF_PdNM": null,
+ "clip:FFlqM0_2dio": {
+  "file": "0675.jpg",
+  "rg": "",
+  "release": "Legends",
+  "credit": "Evelyn \"champagne\" King",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "clip:wMYGfvgYGUU": {
+  "file": "0676.jpg",
+  "rg": "",
+  "release": "Cunty (The Feeling)",
+  "credit": "Kevin Aviance",
+  "year": "",
+  "kind": "single",
+  "source": "Deezer"
+ },
+ "clip:WM133A3vqLE": {
+  "file": "0677.jpg",
+  "rg": "",
+  "release": "RENAISSANCE",
+  "credit": "Beyonc\u00e9",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "clip:I_2D8Eo15wE": {
+  "file": "0678.jpg",
+  "rg": "",
+  "release": "Ram Jam",
+  "credit": "Ram Jam",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "clip:thqPrIR2W8M": {
+  "file": "0679.jpg",
+  "rg": "",
+  "release": "Din daa daa (Original version 1983)",
+  "credit": "George Kranz",
+  "year": "",
+  "kind": "single",
+  "source": "Deezer"
+ },
+ "clip:ynw_MIgqC5k": {
+  "file": "0680.jpg",
+  "rg": "",
+  "release": "Strut",
+  "credit": "Kevin Aviance",
+  "year": "",
+  "kind": "single",
+  "source": "Deezer"
+ },
+ "clip:8ia-4Xor_7k": null,
+ "clip:ECyslqRHQNE": null,
+ "clip:gD6cPE2BHic": {
+  "file": "0683.jpg",
+  "rg": "",
+  "release": "Step II",
+  "credit": "Sylvester",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "clip:oOKWF3IHu0I": null,
+ "clip:BoYQXJ_b6g8": null,
+ "clip:RUz1pZ_LujU": {
+  "file": "0686.jpg",
+  "rg": "",
+  "release": "At The Movies",
+  "credit": "Dean Martin",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "clip:oHRNrgDIJfo": {
+  "file": "0687.jpg",
+  "rg": "",
+  "release": "Feeling Good (Austin Millz Remix)",
+  "credit": "Nina Simone",
+  "year": "",
+  "kind": "single",
+  "source": "Deezer"
+ },
+ "clip:g9sgUqc46SY": null,
+ "clip:zqNTltOGh5c": {
+  "file": "0689.jpg",
+  "rg": "",
+  "release": "Kind Of Blue (Legacy Edition)",
+  "credit": "Miles Davis",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "clip:s1oZMiCU7Yw": null,
+ "clip:b11Jw8ddigI": null,
+ "clip:ruTMp4_sy1E": {
+  "file": "0692.jpg",
+  "rg": "",
+  "release": "Hot Rocks 1964-1971",
+  "credit": "The Rolling Stones",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "clip:3T1c7GkzRQQ": {
+  "file": "0693.jpg",
+  "rg": "",
+  "release": "Outlandos D'Amour (Remastered 2003)",
+  "credit": "The Police",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "clip:U0XUi0_Dm3k": null,
+ "clip:0KcSjdOlXKw": {
+  "file": "0695.jpg",
+  "rg": "",
+  "release": "Club Badder",
+  "credit": "Larry Tee",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "clip:O3dWBLoU--E": {
+  "file": "0696.jpg",
+  "rg": "",
+  "release": "Celebrity Skin",
+  "credit": "Hole",
+  "year": "",
+  "kind": "single",
+  "source": "Deezer"
+ },
+ "clip:-tHovlRiDsQ": null,
+ "clip:TU3-lS_Gryk": {
+  "file": "0698.jpg",
+  "rg": "",
+  "release": "Eat To The Beat",
+  "credit": "Blondie",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "clip:jQvUBf5l7Vw": {
+  "file": "0699.jpg",
+  "rg": "",
+  "release": "Lust For Life",
+  "credit": "Iggy Pop",
+  "year": "",
+  "kind": "single",
+  "source": "Deezer"
+ },
+ "clip:AAZQaYKZMTI": {
+  "file": "0700.jpg",
+  "rg": "",
+  "release": "Vital Idol",
+  "credit": "Billy Idol",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "clip:P1b8z1h_rIs": {
+  "file": "0701.jpg",
+  "rg": "",
+  "release": "Tea For The Tillerman (Super Deluxe)",
+  "credit": "Yusuf / Cat Stevens",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "clip:oGzMAE28XHk": null,
+ "clip:UmPgMc3R8zg": {
+  "file": "0703.jpg",
+  "rg": "",
+  "release": "Bella Donna (Deluxe Edition)",
+  "credit": "Stevie Nicks",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "clip:Bx51eegLTY8": {
+  "file": "0704.jpg",
+  "rg": "",
+  "release": "Top Gun - Motion Picture Soundtrack (Special Expanded Edition)",
+  "credit": "Berlin",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "clip:g1pahozFjK0": null,
+ "clip:CfH2pCanQOw": null,
+ "clip:Rm9drIwmmU4": {
+  "file": "0707.jpg",
+  "rg": "",
+  "release": "Kings of the Wild Frontier (Deluxe Edition)",
+  "credit": "Adam & The Ants",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "clip:nO6YL09T8Fw": null,
+ "clip:ThHz9wlBeLU": {
+  "file": "0709.jpg",
+  "rg": "",
+  "release": "Madonna",
+  "credit": "Madonna",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "clip:Tc1IphRx1pk": {
+  "file": "0710.jpg",
+  "rg": "",
+  "release": "Nightclubbing",
+  "credit": "Grace Jones",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "clip:pd2Gzkkwe9Q": null,
+ "clip:xZbKHDPPrrc": {
+  "file": "0712.jpg",
+  "rg": "",
+  "release": "50's Classics",
+  "credit": "Doris Day",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "clip:pKJsybrcvZ0": null,
+ "clip:gndQXFO-XOQ": null,
+ "clip:OQQ2DaLMlek": {
+  "file": "0715.jpg",
+  "rg": "",
+  "release": "Future Deep",
+  "credit": "Juliette Lewis",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "clip:U_h_qKX8dwY": {
+  "file": "0716.jpg",
+  "rg": "",
+  "release": "I Can't Give Everything Away (2002 - 2016)",
+  "credit": "David Bowie",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "clip:JWVyUODynEE": null,
+ "clip:XGcqnb0LFTw": null,
+ "clip:jSZ-2LVTRNA": null,
+ "clip:LC9km8qnbOY": {
+  "file": "0720.jpg",
+  "rg": "",
+  "release": "Raw Power (Iggy Mix - 2023 Remaster)",
+  "credit": "Iggy & the Stooges",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "clip:HTCFi4l3nkY": {
+  "file": "0721.jpg",
+  "rg": "",
+  "release": "Heavenly Eartha",
+  "credit": "Eartha Kitt",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "clip:vrtChmpTkGU": null,
+ "clip:mD2xY9aHf4U": {
+  "file": "0723.jpg",
+  "rg": "",
+  "release": "Down In New Orleans '78 (LIVE 1978)",
+  "credit": "Levon Helm",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "clip:-KG2O5PSCSs": null,
+ "clip:42K2w1RqlR0": null,
+ "clip:mrgIZVte_Tw": null,
+ "clip:4hGjzuXchGg": null,
+ "clip:wPEtnyg6sn0": {
+  "file": "0728.jpg",
+  "rg": "",
+  "release": "Remastered Classics, Vol. 234: Al Jolson",
+  "credit": "Al Jolson",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "clip:cOdPGZkQaFE": null,
+ "clip:pLAi8HQMkYo": null,
+ "clip:W64DygsN3NI": {
+  "file": "0731.jpg",
+  "rg": "",
+  "release": "My House",
+  "credit": "Jodie Harsh",
+  "year": "",
+  "kind": "single",
+  "source": "Deezer"
+ },
+ "clip:c18441Eh_WE": {
+  "file": "0732.jpg",
+  "rg": "",
+  "release": "Fever",
+  "credit": "Kylie Minogue",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "clip:j2F4INQFjEI": {
+  "file": "0733.jpg",
+  "rg": "",
+  "release": "Heaven Is a Place on Earth",
+  "credit": "Belinda Carlisle",
+  "year": "",
+  "kind": "single",
+  "source": "Deezer"
+ },
+ "clip:UMPC8QJF6sI": {
+  "file": "0734.jpg",
+  "rg": "",
+  "release": "Classic 80's",
+  "credit": "Visage",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "clip:2nXGPZaTKik": {
+  "file": "0735.jpg",
+  "rg": "",
+  "release": "Kissing To Be Clever",
+  "credit": "Culture Club",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "clip:TJAfLE39ZZ8": {
+  "file": "0736.jpg",
+  "rg": "",
+  "release": "Back To Black",
+  "credit": "Amy Winehouse",
+  "year": "",
+  "kind": "single",
+  "source": "Deezer"
+ },
+ "clip:prBcqlGLVzI": null,
+ "clip:ggcmeXlfBGM": null,
+ "clip:0I2Lmvo4rvA": null,
+ "clip:9J3lwZjHenA": {
+  "file": "0740.jpg",
+  "rg": "",
+  "release": "Planet Rock (Digital 45)",
+  "credit": "Afrika Bambaataa",
+  "year": "",
+  "kind": "single",
+  "source": "Deezer"
+ },
+ "clip:39JerMg2IQE": null,
+ "clip:vgllidtL6gU": {
+  "file": "0742.jpg",
+  "rg": "",
+  "release": "Needin' U (Original Mistake Radio Edit)",
+  "credit": "David Morales",
+  "year": "",
+  "kind": "single",
+  "source": "Deezer"
+ },
+ "clip:GPqD_bpA72U": {
+  "file": "0743.jpg",
+  "rg": "",
+  "release": "Tourism",
+  "credit": "Danny Tenaglia",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "clip:jTGChvuxS_I": null,
+ "clip:DD7UGHQASkc": null,
+ "clip:QuFgqd35J_8": null,
+ "clip:YHZ9bYYzNQ4": null,
+ "clip:4T1t5OFOYDU": {
+  "file": "0748.jpg",
+  "rg": "",
+  "release": "Out Of The Blue",
+  "credit": "Debbie Gibson",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "clip:dQw4w9WgXcQ": {
+  "file": "0749.jpg",
+  "rg": "",
+  "release": "Reeling In The Decades",
+  "credit": "Rick Astley",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "clip:X1Fqn9du7xo": {
+  "file": "0750.jpg",
+  "rg": "",
+  "release": "For Your Entertainment",
+  "credit": "Adam Lambert",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "clip:-UuE0DcJ1F0": {
+  "file": "0751.jpg",
+  "rg": "",
+  "release": "I'm so Beautiful",
+  "credit": "Divine",
+  "year": "",
+  "kind": "single",
+  "source": "Deezer"
+ },
+ "clip:hHcyJPTTn9w": {
+  "file": "0752.jpg",
+  "rg": "",
+  "release": "Supa Dupa Fly",
+  "credit": "Missy Elliott",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "clip:n3nPiBai66M": {
+  "file": "0753.jpg",
+  "rg": "",
+  "release": "Kiss Me Kiss Me Kiss Me (Deluxe Edition)",
+  "credit": "The Cure",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "clip:VQ_Wqtnlv4U": {
+  "file": "0754.jpg",
+  "rg": "",
+  "release": "Tigerlily",
+  "credit": "Natalie Merchant",
+  "year": "",
+  "kind": "album",
+  "source": "Deezer"
+ },
+ "clip:NLCHARjjrws": {
+  "file": "0755.jpg",
+  "rg": "",
+  "release": "Go (Remixes)",
+  "credit": "Moby",
+  "year": "",
+  "kind": "single",
+  "source": "Deezer"
+ }
+}
