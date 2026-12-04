@@ -987,6 +987,14 @@ import juanDubosePhoto from "@/assets/people/juan-dubose-photo.webp";
 import juanDubosePolaroid from "@/assets/people/juan-dubose-polaroid.webp";
 import brianMcnallyPhoto from "@/assets/people/brian-mcnally-photo.webp";
 import brianMcnallyPolaroid from "@/assets/people/brian-mcnally-polaroid.webp";
+import paulJabaraPhoto from "@/assets/people/paul-jabara-photo.webp";
+import paulJabaraPolaroid from "@/assets/people/paul-jabara-polaroid.webp";
+import sylvesterPhoto from "@/assets/people/sylvester-photo.webp";
+import sylvesterPolaroid from "@/assets/people/sylvester-polaroid.webp";
+import izoraArmsteadPhoto from "@/assets/people/izora-armstead-photo.webp";
+import izoraArmsteadPolaroid from "@/assets/people/izora-armstead-polaroid.webp";
+import ryanBurkePhoto from "@/assets/people/ryan-burke-photo.webp";
+import ryanBurkePolaroid from "@/assets/people/ryan-burke-polaroid.webp";
 import donHillPhoto from "@/assets/people/don-hill-photo.webp";
 import donHillPolaroid from "@/assets/people/don-hill-polaroid.webp";
 import brigidBerlinPhoto from "@/assets/people/brigid-berlin-photo.webp";
@@ -1703,6 +1711,10 @@ export const PERSON_PORTRAITS: Record<string, PersonPortrait> = {
   "gwen-guthrie": { photo: gwenGuthriePhoto, polaroid: gwenGuthriePolaroid, focus: "30%", credit: "Illustration made with Gemini, not a photo" },
   "juan-dubose": { photo: juanDubosePhoto, polaroid: juanDubosePolaroid, focus: "30%", credit: "Illustration made with Gemini, not a photo" },
   "brian-mcnally": { photo: brianMcnallyPhoto, polaroid: brianMcnallyPolaroid, focus: "30%", credit: "Illustration made with Gemini, not a photo" },
+  "paul-jabara": { photo: paulJabaraPhoto, polaroid: paulJabaraPolaroid, focus: "30%", credit: "Illustration made with Gemini, not a photo" },
+  "sylvester": { photo: sylvesterPhoto, polaroid: sylvesterPolaroid, focus: "30%", credit: "Illustration made with Gemini, not a photo" },
+  "izora-armstead": { photo: izoraArmsteadPhoto, polaroid: izoraArmsteadPolaroid, focus: "30%", credit: "Illustration made with Gemini, not a photo" },
+  "ryan-burke": { photo: ryanBurkePhoto, polaroid: ryanBurkePolaroid, focus: "30%", credit: "Illustration made with Gemini, not a photo" },
   "don-hill": { photo: donHillPhoto, polaroid: donHillPolaroid, focus: "30%", credit: "Illustration made with Gemini, not a photo" },
   "brigid-berlin": { photo: brigidBerlinPhoto, polaroid: brigidBerlinPolaroid, focus: "30%", credit: "Illustration made with Gemini, not a photo" },
   "lady-fag": { photo: ladyFagPhoto, polaroid: ladyFagPolaroid, focus: "30%", credit: "Illustration made with Gemini, not a photo" },
