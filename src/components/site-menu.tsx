@@ -1,4 +1,5 @@
 import { Link } from "@tanstack/react-router";
+import { SiteSearch } from "@/components/site-search";
 
 // The page list lives in src/lib/pages.ts (shared with search, contact form and guestbook).
 export { PAGES } from "@/lib/pages";
@@ -7,7 +8,7 @@ import { TOP_MENU } from "@/lib/pages";
 import logoShadow from "@/assets/menu-logo-shadow.webp";
 
 // Top menu (Lisa, 4 Dec 2026: "top menu will only have afterparty and guestbook" on Home, then "every other pages follow
-// the home page menu update"): on EVERY page only AFTERPARTY and Guestbook, on phones too - no search, no Menu button.
+// the home page menu update"): on EVERY page only AFTERPARTY and Guestbook, on phones too, plus the search button (Lisa 14:20: "search button in all menus and home page, keep"); no Menu button.
 export function SiteMenu() {
   const item =
     "block whitespace-nowrap rounded-lg px-1.5 py-2 text-sm font-medium text-cream/80 transition hover:text-pink xl:px-2";
@@ -31,6 +32,9 @@ export function SiteMenu() {
               </Link>
             </li>
           ))}
+          <li className="ml-1">
+            <SiteSearch />
+          </li>
         </ul>
       </nav>
     </header>

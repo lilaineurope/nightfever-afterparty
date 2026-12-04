@@ -15,7 +15,7 @@ export const PAGES = [
 ] as const;
 
 /** The top menu on every page (Lisa, 4 Dec 2026: "top menu will only have afterparty and guestbook", first on Home, then
- *  "every other pages follow the home page menu update"): only these two, like the redesigned AFTERPARTY pages. PAGES
+ *  "every other pages follow the home page menu update"): only these two (plus the search button, kept: Lisa 14:20), like the redesigned AFTERPARTY pages. PAGES
  *  still drives site search, the contact form and the guestbook dropdowns. */
 export const TOP_MENU = PAGES.filter((p) => p.to === "/episodes" || p.to === "/guestbook");
 
