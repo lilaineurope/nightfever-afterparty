@@ -1281,7 +1281,7 @@ export const PERSON_PORTRAITS: Record<string, PersonPortrait> = {
   "edie-sedgwick": { photo: edieSedgwickPhoto, polaroid: edieSedgwickPolaroid, focus: "18%", credit: `Portrait after a photo by Terry Stevenson, 1967 (public domain), ${STYLE}` },
   "stephen-saban": { photo: stephenSabanPhoto, polaroid: stephenSabanPolaroid, focus: "36%", credit: "Illustration made with Gemini, not a photo" },
   "vivienne-westwood": { photo: vivienneWestwoodPhoto, polaroid: vivienneWestwoodPolaroid, focus: "18%", credit: `Portrait after a photo by Mattia Passeri (CC BY-SA 4.0; our version is CC BY-SA 4.0 too), ${STYLE}` },
-  cher: { photo: cherPhoto, polaroid: cherPolaroid, focus: "45%", credit: `Portrait after a Kapp Records trade ad, 1972 (public domain), ${STYLE}` },
+  cher: { photo: cherPhoto, polaroid: cherPolaroid, focus: "45%", credit: `Portrait after a 1978 photo by Harry Langdon (CC0), ${STYLE}` },
   "steve-rubell": { photo: steveRubellPhoto, polaroid: steveRubellPolaroid, focus: "26%", credit: "Illustration made with Gemini, not a photo" },
   "malcolm-forbes": { photo: malcolmForbesPhoto, polaroid: malcolmForbesPolaroid, focus: "18%", credit: "Illustration made with Gemini, not a photo" },
   "sister-dimension": { photo: sisterDimensionPhoto, polaroid: sisterDimensionPolaroid, focus: "33%", credit: "Illustration made with Gemini, not a photo" },
