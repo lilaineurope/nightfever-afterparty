@@ -103,6 +103,12 @@ export const SAME_AS: Record<string, string> = {
   // Beige at B Bar - one man, who spells it Erich (New York magazine's Gay Power list 2001, The Standard 2014). Search pages,
   // 4 Dec 2026: /explore/erich-conrad had its first Google click while his polaroid sat on the other card.
   "eric-conrad": "erich-conrad",
+  // People data sheet clean-up (Lisa, 4 Dec 2026: "do it" - Fredrik's "start by cleaning up the data"): one person, two cards.
+  "jackie-kennedy": "jacqueline-kennedy-onassis",
+  "rudolph-giuliani": "rudy-giuliani",
+  // The World's co-owner with Arthur Weinstein (S01E07, S05E09, S06E06); S03E06 and S01E07 heard "Rocchio". Spelling not
+  // confirmed online (no source found 4 Dec 2026), the S05E09/S06E06 spelling kept.
+  "frank-rocchio": "frank-roccio",
 };
 
 // Brackets are dropped from names ("Heaven (London)" is the same Heaven), except where the bracket names a different

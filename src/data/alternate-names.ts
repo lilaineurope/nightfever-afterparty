@@ -6,6 +6,9 @@ export const ALTERNATE_NAMES: Record<string, string[]> = {
   s02e10: ["Tish Gervais", "Natalia"],
   s06e09: ["Desi Monster"],
   // A–Z pages
+  "jacqueline-kennedy-onassis": ["Jackie Kennedy"],
+  "rudy-giuliani": ["Rudolph Giuliani"],
+  "frank-roccio": ["Frank Rocchio"],
   "aileen-mehle": ["Suzy", "Aileen Mehle"],
   cbgb: ["CBGB-OMFUG", "CBGB & OMFUG", "CBGB's"],
   "lahoma-van-zandt": ["Lahoma", "John Witherspoon"],
