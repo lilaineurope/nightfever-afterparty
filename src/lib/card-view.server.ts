@@ -1,7 +1,7 @@
 // Server side of the A–Z card page (page weight, 16 Nov 2026): loads the whole A–Z, works out what one card shows and
 // every name -> card answer its links need, and sends just that (CardView, src/lib/card-view.ts). Only the server and
 // the server function in card-view.functions.ts load this file.
-import { clubPicture } from "@/lib/club-picture";
+import { clubPhoto, clubPicture } from "@/lib/club-picture";
 import { LOOKS_SHOWN } from "@/data/collections-light";
 import { SHARE_PICTURES } from "@/data/share-pictures";
 import { notFound, redirect } from "@tanstack/react-router";
@@ -48,7 +48,7 @@ const workCover = (n: string): string | undefined => {
   const sleeve = sleeveFor(n)?.src; // a record: its real sleeve (Lisa, 4 Dec 2026)
   if (sleeve) return sleeve;
   const s = slugify(n);
-  return CLUB_TICKETS[s]?.src ?? CLUB_PROFILES[s]?.portrait?.polaroid;
+  return clubPhoto(s);
 };
 /** A club night's songs with their real sleeves, for the LP covers on the club page (Lisa, 4 Dec 2026). */
 const withSleeves = <N extends { songs: { artist: string; title: string }[] }>(n: N | undefined) =>
@@ -195,9 +195,9 @@ function nightCover(slug: string, title: string, kind: string, club: string, i: 
   const refs = entityBySlug[slug]?.refs ?? [];
   const foot = { mentions: refs.reduce((n, r) => n + r.mentions, 0), afterparties: new Set(refs.map((r) => r.episode)).size };
   // A night with its own real poster shows it (Lisa, 4 Dec 2026, Palladium: "add posters to the party boxes").
-  // Else a real photo of the night (NIGHT_PHOTOS), else - for the first box only - the club's polaroid.
+  // Else a real photo of the night (NIGHT_PHOTOS), else - for the first box only - the club's real photo (never its polaroid).
   const poster = MORE_PIECES[club]?.find((t) => t.party === title)?.src ?? NIGHT_PHOTOS[`${club}:${title}`]?.src;
-  const pic = poster ?? (i === 0 ? CLUB_PROFILES[club]?.portrait?.polaroid : undefined);
+  const pic = poster ?? (i === 0 ? clubPhoto(club) : undefined);
   return pic
     ? { name: title, foot, look: "art", src: pic, alt: title, tag: kind, lines: [entityBySlug[club]?.name ?? ""] }
     : { name: title, foot, look: "type", colour: i % 2 ? "lib-pink" : "lib-ink", kind };
