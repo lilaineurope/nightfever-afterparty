@@ -161,17 +161,6 @@ function cutoutLeftEdges(img: HTMLImageElement): (number | null)[] | null {
   return rows;
 }
 
-// "HALL OF FAME TOP 10 · #3" → "Hall of Fame top 10"; keeps "#3" as is.
-function honour(b: string): string {
-  return b
-    .toLowerCase()
-    .replace(/(^|\s)\S/g, (m) => m.toUpperCase())
-    .replace(/\bOf\b/g, "of")
-    .replace(/\bTop\b/g, "top")
-    .replace(/\bThe\b(?!^)/g, "the")
-    .replace(/^the/, "The");
-}
-
 export function AfterpartyV2Page({ v }: { v: Ap2View }) {
   useEpisodePlayer(v.id);
   const [tab, setTab] = useState<Tab>("who");
@@ -252,38 +241,15 @@ export function AfterpartyV2Page({ v }: { v: Ap2View }) {
             </div>
           </div>
           <div className="ap2-right" ref={rightRef}>
-            {/* Baseline v3 (Lisa 4 Dec 2026): no "AFTERPARTY #" in the pink label. It keeps the Hall of
-                Fame honour and the guest's ranking; Great Connector is one small typewriter line. */}
+            {/* Baseline v3 (Lisa 4 Dec 2026): no "AFTERPARTY #" on top (23:18); Hall of Fame and Great Connector are
+                off every page for now (23:52). The pink label keeps the guest's ranking: how often the other
+                guests name them. James keeps his host line. */}
             {(() => {
-              const parts = (v.badge ?? "").replace(/ · #/g, " #").split(" · ").filter(Boolean);
               const top = [
-                ...parts.filter((b) => !/CONNECTOR/i.test(b)),
-                ...(v.rank ? [v.rank.toUpperCase()] : []),
+                ...(v.badge && !/HALL OF FAME|CONNECTOR/i.test(v.badge) ? [v.badge] : []),
+                ...(v.rank ? [`NAMED BY OTHER GUESTS · ${v.rank.toUpperCase()}`] : []),
               ];
-              const con = parts.find((b) => /CONNECTOR/i.test(b));
-              return (
-                <>
-                  {top.length > 0 && (
-                    <p className="ap2-label">
-                      ★{" "}
-                      {top.map((b, i) => (
-                        <span key={i}>
-                          {i > 0 && " · "}
-                          {/HALL OF FAME/i.test(b) ? <Link to="/hall-of-fame">{b}</Link> : b}
-                        </span>
-                      ))}
-                    </p>
-                  )}
-                  {con && (
-                    <p className="ap2-hon">
-                      <Link to="/connections">
-                        <i>◆</i>
-                        {honour(con)}
-                      </Link>
-                    </p>
-                  )}
-                </>
-              );
+              return top.length > 0 ? <p className="ap2-label">★ {top.join(" · ")}</p> : null;
             })()}
             <p className="ap2-dates">
               {/* One line (baseline, Lisa 4 Dec 2026) */}
@@ -502,28 +468,7 @@ function Who({
             {v.took.length > 0 && (
               <>
                 <h3 className="ap2-h3">Took under {P.their} wing</h3>
-                {v.mentorScore && (
-                  // A small score card (Lisa 4 Dec 2026: "format this better"): four numbers, then the rules link.
-                  <div className="ap2-score">
-                    <span className="ap2-score-t">Mentor score</span>
-                    <dl>
-                      {(
-                        [
-                          [v.mentorScore.score, v.mentorScore.score === 1 ? "point" : "points"],
-                          [v.mentorScore.helped, "helped"],
-                          [v.mentorScore.voices, v.mentorScore.voices === 1 ? "voice" : "voices"],
-                          [`#${v.mentorScore.rank}`, `of ${v.mentorScore.of}`],
-                        ] as const
-                      ).map(([n, l]) => (
-                        <div key={l}>
-                          <dt>{n}</dt>
-                          <dd>{l}</dd>
-                        </div>
-                      ))}
-                    </dl>
-                    <Link to="/hall-of-fame-rules">How it's worked out →</Link>
-                  </div>
-                )}
+                {/* Mentor score is off every page for now (Lisa 4 Dec 2026, 23:53). */}
                 <ul className="ap2-wing">
                   {v.took.map((l, i) => (
                     <li key={i}>
