@@ -503,11 +503,26 @@ function Who({
               <>
                 <h3 className="ap2-h3">Took under {P.their} wing</h3>
                 {v.mentorScore && (
-                  <p className="ap2-score">
-                    Mentor score · {v.mentorScore.score} points · {v.mentorScore.helped} helped ·{" "}
-                    {v.mentorScore.voices} voices · #{v.mentorScore.rank} of {v.mentorScore.of} ·{" "}
-                    <Link to="/hall-of-fame-rules">How it's worked out</Link>
-                  </p>
+                  // A small score card (Lisa 4 Dec 2026: "format this better"): four numbers, then the rules link.
+                  <div className="ap2-score">
+                    <span className="ap2-score-t">Mentor score</span>
+                    <dl>
+                      {(
+                        [
+                          [v.mentorScore.score, v.mentorScore.score === 1 ? "point" : "points"],
+                          [v.mentorScore.helped, "helped"],
+                          [v.mentorScore.voices, v.mentorScore.voices === 1 ? "voice" : "voices"],
+                          [`#${v.mentorScore.rank}`, `of ${v.mentorScore.of}`],
+                        ] as const
+                      ).map(([n, l]) => (
+                        <div key={l}>
+                          <dt>{n}</dt>
+                          <dd>{l}</dd>
+                        </div>
+                      ))}
+                    </dl>
+                    <Link to="/hall-of-fame-rules">How it's worked out →</Link>
+                  </div>
                 )}
                 <ul className="ap2-wing">
                   {v.took.map((l, i) => (

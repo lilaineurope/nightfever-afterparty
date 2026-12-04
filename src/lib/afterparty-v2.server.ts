@@ -257,9 +257,17 @@ export async function afterpartyV2(id: string): Promise<Ap2View | null> {
     content.guestQuotes,
     Math.min(QUOTES_MAX, content.quotesMax ?? QUOTES_MAX),
   ).map((x) => quoteOf(x));
+  // Host lines only fill up to 6, and never more than 2 from the same person (Lisa 4 Dec 2026, Ernie Glam:
+  // "it's 3 times James"): better a shorter box than the same voice three times.
+  const hostSeen = new Map<string, number>();
   const hostQuotes =
     guestQuotes.length < 6
       ? (content.hostQuotes ?? [])
+          .filter((x) => {
+            const n = (hostSeen.get(x.who) ?? 0) + 1;
+            hostSeen.set(x.who, n);
+            return n <= 2;
+          })
           .slice(0, 6 - guestQuotes.length)
           .map((x) => quoteOf({ ...x, episode: id }, true))
       : [];
@@ -348,8 +356,9 @@ export async function afterpartyV2(id: string): Promise<Ap2View | null> {
   const clubRefs = timed
     .filter((r) => r.category === "Club")
     .sort((a, b) => b.mentions - a.mentions || toSeconds(a.time) - toSeconds(b.time));
-  // Two more club tickets than before (Lisa 4 Dec 2026, with Places option B): 8, or a page's own count + 2.
-  const clubsShown = (content.clubsShown ?? 6) + 2;
+  // Four more club tickets than before (Lisa 4 Dec 2026: +2 with Places option B, +2 more at 23:41): 10,
+  // or a page's own count + 4.
+  const clubsShown = (content.clubsShown ?? 6) + 4;
   const clubsRest = content.clubsShown
     ? clubRefs.slice(clubsShown).map((r) => ({ name: r.name, slug: slugOf(r.name) }))
     : [];
