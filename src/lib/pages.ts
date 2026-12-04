@@ -14,6 +14,10 @@ export const PAGES = [
   { to: "/guestbook", label: "Guestbook" },
 ] as const;
 
+/** The top menu on Home (Lisa, 4 Dec 2026: "the main page stays the way how it is. top menu will only have afterparty and
+ *  guestbook"): only these two, like the redesigned AFTERPARTY pages. Every other page keeps PAGES for now. */
+export const HOME_MENU = PAGES.filter((p) => p.to === "/episodes" || p.to === "/guestbook");
+
 /** Pages that exist but are not linked anywhere yet (Lisa, 22 Oct 2026: Wardrobe and Pub Quiz need more work).
  *  They stay reachable by URL, are left out of the menu, search, sitemap, home cards and both dropdowns
  *  (their routes say staticData.sitemap: false). Move them back into PAGES to relaunch them. */
