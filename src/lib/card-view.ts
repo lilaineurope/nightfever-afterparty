@@ -69,6 +69,8 @@ export type ClubLibraryView = {
     date?: string | undefined;
     madeBy: { role: string; name: string }[];
     onIt: string[];
+    /** The club's own ticket or Jukebox picture - taped up big beside the diary on a poster-wall page (Lisa, 4 Dec 2026). */
+    lead?: boolean | undefined;
   }[];
   reads: { slug: string; name: string; kind: string; design: CoverDesign; episode: string; code: string; guest: string; time: string; context: string;
     /** A diary's whole entry about the club, as told on the show (Lisa, 28 Nov 2026: "show the whole diary entry"). */

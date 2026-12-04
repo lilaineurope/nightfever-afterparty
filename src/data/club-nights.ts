@@ -23,6 +23,9 @@ export type ClubNight = {
   youtubePlaylist?: string; // Lisa's public AFTERPARTY playlist on YouTube, once it is public
   note: string; // where the songs come from
   footage?: { id: string; title: string }[]; // videos filmed inside the club (and songs named after it), from its YouTube playlist - the Jukebox's "On film" section
+  /** Acts filmed on the club's own stage, in a YouTube box beside "On <club>'s stage"; the club page then drops its "sounded
+   *  like this" box and that box links to the Jukebox instead (Lisa, 4 Dec 2026, Palladium). */
+  stageClips?: { id: string; title: string }[];
   sources: Source[];
   songs: ClubSong[];
 };
@@ -514,6 +517,20 @@ const pd: ClubNight = {
     { id: "_x8IRgFDFBs", title: "1980s New York People Dancing, Palladium Club | Kinolibrary x Nelson Sullivan" },
     { id: "9Kiuqek577E", title: "The Palladium NYC 1995" },
     { id: "N8EDo2avdJo", title: "Palladium Nightclub New York - Vari-lite episode from Beyond 2000" },
+  ],
+  // Checked one by one on the Mac, 4 Dec 2026: the New York Palladium on 14th Street in its club years, embeddable.
+  stageClips: [
+    { id: "9e4s0fwcbj0", title: "Grace Jones - Slave to the Rhythm, in a David Spada costume, New Year's Eve 1991" },
+    { id: "svsVSvWqhzU", title: "Grace Jones - I'm Not Perfect (But I'm Perfect for You), costume change on stage, New Year's Eve 1991" },
+    { id: "z-UrIZmQVYo", title: "Yello - She's Got a Gun, live at the Palladium, 1985" },
+    { id: "pZ5EhaebYKY", title: "Yello - Santiago, live at the Palladium, 1985" },
+    { id: "KP4ZJoFzkd8", title: "Héctor Lavoe with Yomo Toro - Mi Gente, about 1987" },
+    { id: "bGgJIlxRSOE", title: "Héctor Lavoe at the Palladium, early 1988" },
+    { id: "T2ZVr85DrA8", title: "Digital Underground live, July 1990" },
+    { id: "0vy3nhEkV9Y", title: "Capleton and Luciano's first New York show, 1990s" },
+    { id: "je1Y9gg7wVI", title: "Breakin' jam at the Palladium, 1993" },
+    { id: "-GAaSyOiZak", title: "Prince's one-off show at the Palladium, 14 July 1994" },
+    { id: "ef1enmfLEEM", title: "Junior Vasquez's Arena closing party, 31 Aug 1997" },
   ],
   sources: [
     { key: "A", label: "Wikipedia - Palladium (New York City)", href: "https://en.wikipedia.org/wiki/Palladium_(New_York_City)" },

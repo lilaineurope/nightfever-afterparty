@@ -19,9 +19,9 @@ const h = "text-xs font-semibold uppercase tracking-[0.2em] text-pink";
 type Poster = ClubLibraryView["posters"][number];
 
 /** What a poster was for, when, who made it and who is on it. */
-function PosterFacts({ poster }: { poster: Poster }) {
+function PosterFacts({ poster, compact = false }: { poster: Poster; compact?: boolean }) {
   return (
-    <dl className="grid grid-cols-[auto_minmax(0,1fr)] gap-x-3 gap-y-1">
+    <dl className={compact ? "grid gap-y-0.5 [&_dt]:mt-1.5 [&_dt]:text-[10px] [&_dt]:uppercase [&_dt]:tracking-[0.14em]" : "grid grid-cols-[auto_minmax(0,1fr)] gap-x-3 gap-y-1"}>
       {poster.forWhat && (
         <>
           <dt className="text-[#6b6460]">What</dt>
@@ -64,14 +64,14 @@ const shortName = (p: Poster) =>
   p.piece.split(/, (?=[A-Z][a-z]+(?: [A-Z][a-z]+)*(?:,|$))/)[0]!.replace(/,\s*$/, "");
 
 /** All of a club's posters in straight boxes; a click opens the info box under its row (Lisa, 4 Dec 2026). */
-export function PosterWall({ posters, name, narrow = false }: { posters: Poster[]; name: string; narrow?: boolean }) {
+export function PosterWall({ posters, name, narrow = false, more = false }: { posters: Poster[]; name: string; narrow?: boolean; more?: boolean }) {
   const [open, setOpen] = useState<number | null>(null);
   const cur = open === null ? undefined : posters[open];
   return (
     <div>
-      <p className={h}>The posters</p>
+      <p className={h}>{more ? "More posters" : "The posters"}</p>
       <p className="mt-2 font-sans text-sm text-[#6b6460]">
-        {posters.length} flyers, posters and invitations from{" "}
+        {posters.length} {more ? "more " : ""}flyers, posters and invitations from{" "}
         {/^the /i.test(name) ? name : `the ${name}`} · click one to see it big
       </p>
       <div className={`poster-wall mt-6 grid grid-cols-2 gap-5 [grid-auto-flow:dense] sm:grid-cols-3 ${narrow ? "" : "md:grid-cols-4 lg:grid-cols-6"}`}>
@@ -147,7 +147,7 @@ export function PosterWall({ posters, name, narrow = false }: { posters: Poster[
 }
 
 /** One poster taped up big, with what it was for, who made it and who is on it. */
-function PosterFigure({ poster, className = "mt-5" }: { poster: Poster; className?: string }) {
+function PosterFigure({ poster, className = "mt-5", compact = false }: { poster: Poster; className?: string; compact?: boolean }) {
   return (
     <figure
       className={`club-poster relative ${className} border-2 border-[#111] bg-white p-3 shadow-[5px_6px_0_#111]`}
@@ -168,7 +168,7 @@ function PosterFigure({ poster, className = "mt-5" }: { poster: Poster; classNam
         />
       </Link>
       <figcaption className="mt-3 font-sans text-[13px] text-[#111]">
-        <PosterFacts poster={poster} />
+        <PosterFacts poster={poster} compact={compact} />
         <span className="mt-2 block text-[11px] text-[#6b6460]">{poster.credit}</span>
         <Link
           to="/library/art/$slug"
@@ -179,6 +179,46 @@ function PosterFigure({ poster, className = "mt-5" }: { poster: Poster; classNam
         </Link>
       </figcaption>
     </figure>
+  );
+}
+
+type Entry = NonNullable<ClubLibraryView["reads"][number]["entry"]>;
+
+/** A diary's entry about the club. Short, it shows its first lines and opens the rest on a click (Lisa, 4 Dec 2026,
+ *  Palladium: "shorten james's box and make it a click and expand for the rest of the text"). */
+function DiaryEntry({ entry, episode, short }: { entry: Entry; episode: string; short: boolean }) {
+  const [open, setOpen] = useState(false);
+  const long = short && entry.lines.length > 1;
+  const cut = long && !open;
+  const lines = entry.lines;
+  return (
+    <div className="club-entry col-span-2">
+      <div
+        className={cut ? "relative max-h-72 overflow-hidden" : undefined}
+        style={cut ? { maskImage: "linear-gradient(#000 60%, transparent)", WebkitMaskImage: "linear-gradient(#000 60%, transparent)" } : undefined}
+      >
+      <p className="club-entry-title">{entry.title}</p>
+      {lines.map((l, i) => {
+        const same = i > 0 && entry.lines[i - 1]!.who === l.who;
+        return (
+          <p key={i} className={l.read ? "club-entry-read" : undefined}>
+            {!same && <QuoteName who={l.who} episodeId={episode} className="club-entry-who" />}
+            {l.read ? <mark className="diary-mark">{l.text}</mark> : l.text}
+          </p>
+        );
+      })}
+      </div>
+      {long && (
+        <button
+          type="button"
+          onClick={() => setOpen(!open)}
+          aria-expanded={open}
+          className="mt-3 inline-block font-sans text-sm font-bold text-pink hover:text-[#111]"
+        >
+          {open ? "Show less \u2191" : "Read the whole entry \u2193"}
+        </button>
+      )}
+    </div>
   );
 }
 
@@ -197,12 +237,16 @@ export function ClubLibrary({
   const links = useLinks();
   const [poster, ...more] = v.posters;
   const wall = !!slug && POSTER_WALL.has(slug) && v.posters.length > 1;
+  // A poster-wall club (Lisa, 4 Dec 2026, Palladium): its own two posters taped up big beside the diary, the rest in a
+  // wall below.
+  const leads = wall ? v.posters.filter((p) => p.lead) : [];
+  const rest = wall ? v.posters.filter((p) => !p.lead) : [];
   return (
     <section
       aria-labelledby="club-library"
       className={
         wall
-          ? "grid items-start gap-12"
+          ? "grid items-start gap-10 md:grid-cols-2"
           : poster && v.reads.length > 0
             ? "grid items-start gap-10 md:grid-cols-[5fr_7fr]"
             : "mx-auto w-full max-w-2xl"
@@ -211,9 +255,14 @@ export function ClubLibrary({
       <h2 id="club-library" className="sr-only">
         {name} in the Library
       </h2>
-      {poster && wall && (
+      {wall && leads.length > 0 && (
         <div className="min-w-0">
-          <PosterWall posters={v.posters} name={name} />
+          <p className={h}>The posters</p>
+          <div className={`mt-5 grid items-start gap-6 ${leads.length > 1 ? "grid-cols-2" : ""}`}>
+            {leads.map((p) => (
+              <PosterFigure key={p.page} poster={p} className="" compact />
+            ))}
+          </div>
         </div>
       )}
       {poster && !wall && (
@@ -243,7 +292,7 @@ export function ClubLibrary({
         </div>
       )}
       {v.reads.length > 0 && (
-        <div className={wall ? "mx-auto w-full max-w-3xl" : undefined}>
+        <div className={wall ? "min-w-0" : undefined}>
           <p className={h}>Read about it</p>
           <ul className="mt-5 space-y-5">
             {v.reads.map((r) => (
@@ -285,29 +334,17 @@ export function ClubLibrary({
                 </span>
                 {r.entry && (
                   // The whole entry, as told on the show (Lisa, 28 Nov 2026: "lots of space next to the poster").
-                  <div className="club-entry col-span-2">
-                    <p className="club-entry-title">{r.entry.title}</p>
-                    {r.entry.lines.map((l, i) => {
-                      const same = i > 0 && r.entry!.lines[i - 1]!.who === l.who;
-                      return (
-                        <p key={i} className={l.read ? "club-entry-read" : undefined}>
-                          {!same && (
-                            <QuoteName
-                              who={l.who}
-                              episodeId={r.episode}
-                              className="club-entry-who"
-                            />
-                          )}
-                          {l.read ? <mark className="diary-mark">{l.text}</mark> : l.text}
-                        </p>
-                      );
-                    })}
-                  </div>
+                  <DiaryEntry entry={r.entry} episode={r.episode} short={wall} />
                 )}
               </li>
             ))}
           </ul>
         </div>
+      )}
+      {wall && rest.length > 0 && (
+        <section className="rounded-2xl border-2 border-[#111] bg-card p-6 shadow-[6px_7px_0_#111] md:col-span-2">
+          <PosterWall posters={rest} name={name} more />
+        </section>
       )}
     </section>
   );

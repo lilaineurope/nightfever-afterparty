@@ -16,7 +16,8 @@ import { ClubPartsSections } from "@/components/club-parts";
 import { NightPageOthers, NightPageSections } from "@/components/night-page";
 import { ClubNightPlaylist } from "@/components/club-night";
 import { ProfileVideos } from "@/components/profile-videos";
-import { ClubLibrary, EventLibrary, POSTER_WALL, PosterWall } from "@/components/club-library";
+import { StageClips } from "@/components/stage-clips";
+import { ClubLibrary, EventLibrary, POSTER_WALL } from "@/components/club-library";
 import { SaidWall } from "@/components/said-wall";
 import { PersonProfileSections } from "@/components/person-profile";
 import { DiarySections } from "@/components/diary";
@@ -379,7 +380,8 @@ function EntityPage() {
               <>
                 {/* On film first, then "A night at ... sounded like this" (Lisa, 28 Nov 2026: "swap"). */}
                 {e.night.footage && e.night.footage.length > 0 && <ProfileVideos videos={e.night.footage} playlist={e.night.youtubePlaylist} first={e.night.club} />}
-                <ClubNightPlaylist night={e.night} />
+                {/* With clips from its stage the playlist moves into that box (Lisa, 4 Dec 2026, Palladium). */}
+                {!e.night.stageClips?.length && <ClubNightPlaylist night={e.night} />}
               </>
             ) : null}
             parts={e.parts ? <ClubPartsSections p={e.parts} name={e.name} /> : null}
@@ -388,8 +390,9 @@ function EntityPage() {
             // "Read about it" moves into the story box when it fits (Lisa, 28 Nov 2026, all pages): the short reads go there,
             // a diary's whole entry stays beside the poster in the Library box.
             read={clubReads.fit.length ? <ClubLibrary v={{ posters: [], reads: clubReads.fit }} name={e.name} /> : null}
-            library={e.clubLib && ((!posterWall && e.clubLib.posters.length) || clubReads.stay.length) ? <ClubLibrary v={{ posters: posterWall ? [] : e.clubLib.posters, reads: clubReads.stay }} name={e.name} slug={e.slug} /> : null}
-            posters={posterWall ? <PosterWall posters={posterWall} name={e.name} narrow /> : null}
+            library={e.clubLib && (e.clubLib.posters.length || clubReads.stay.length) ? <ClubLibrary v={{ posters: e.clubLib.posters, reads: clubReads.stay }} name={e.name} slug={e.slug} /> : null}
+            posters={!!posterWall}
+            stageSide={e.night?.stageClips?.length ? <StageClips night={e.night} /> : null}
             faces={e.faces}
           />
         )}
