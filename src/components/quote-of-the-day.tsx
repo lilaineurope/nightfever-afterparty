@@ -38,14 +38,14 @@ export function QuoteOfTheDay() {
   return (
     <figure className="mt-10 flex max-w-[1000px] items-center gap-5 sm:gap-7">
       {photo && (
-        <Link to={episodePath(ep.id)} className="shrink-0 rotate-2 bg-cream p-1.5 pb-5 shadow-md transition hover:rotate-0" aria-label={`${ep.guest}'s Afterparty`}>
+        <Link to={episodePath(ep.id)} className="shrink-0 bg-cream p-1.5 pb-5 shadow-md transition hover:rotate-0" aria-label={`${ep.guest}'s Afterparty`}>
           <img src={photo} alt="" className="h-20 w-20 object-cover sm:h-24 sm:w-24" />
         </Link>
       )}
       <div className="min-w-0">
         <p className="font-type text-xs uppercase tracking-[0.25em] text-[#141414]/70">Quote of the day</p>
         <blockquote
-          className="mt-1 -rotate-1"
+          className="mt-1 "
           style={{ color: "#E2287F", fontFamily: "'Covered By Your Grace', cursive", fontSize: "clamp(1.6rem, 4vw, 2.4rem)", lineHeight: 1.2 }}
         >
           &ldquo;{q.quote}&rdquo;

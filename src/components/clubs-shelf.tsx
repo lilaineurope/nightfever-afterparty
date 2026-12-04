@@ -31,7 +31,7 @@ export function ClubWall({ clubs }: { clubs: Club[] }) {
     <div className="cc-wall" aria-hidden="true">
       <div className="cc-wall-in">
         {[...names, ...names].map((c, i) => (
-          <span key={i} className={`cc-fl cc-f${size(c.mentions)} ${tone[i % tone.length]}`} style={{ transform: `rotate(${((i * 37) % 9) - 4}deg)` }}>
+          <span key={i} className={`cc-fl cc-f${size(c.mentions)} ${tone[i % tone.length]}`}>
             {c.name.replace(/ \((?:as heard|unclear|club|nightclub)\)$/, "")}
           </span>
         ))}

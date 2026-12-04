@@ -64,8 +64,8 @@ function GuestbookPage() {
           </h2>
           {notes.length > 0 && (
             <div className="mt-10 columns-1 gap-6 sm:columns-2 lg:columns-3">
-              {notes.map((n, i) => (
-                <NoteCard key={n.id} note={n} tilt={i % 3} />
+              {notes.map((n) => (
+                <NoteCard key={n.id} note={n} />
               ))}
             </div>
           )}
@@ -76,15 +76,14 @@ function GuestbookPage() {
   );
 }
 
-const TILTS = ["-rotate-[0.8deg]", "rotate-[0.6deg]", "-rotate-[0.3deg]"];
 
-function NoteCard({ note, tilt }: { note: GuestbookNote; tilt: number }) {
+function NoteCard({ note }: { note: GuestbookNote }) {
   const ep = showEpisode(note.episode);
   const pg = guestbookPage(note.page);
   const date = new Date(note.created_at).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" });
   return (
-    <article className={`relative mb-6 break-inside-avoid rounded-2xl border border-gold/25 bg-card p-5 pt-7 shadow-lg ${TILTS[tilt]}`}>
-      <span aria-hidden="true" className="absolute -top-2.5 left-1/2 h-5 w-20 -translate-x-1/2 rotate-[-2deg] rounded-sm bg-pink/70" />
+    <article className={`relative mb-6 break-inside-avoid rounded-2xl border border-gold/25 bg-card p-5 pt-7 shadow-lg`}>
+      <span aria-hidden="true" className="absolute -top-2.5 left-1/2 h-5 w-20 -translate-x-1/2 rounded-sm bg-pink/70" />
       <p className="whitespace-pre-line text-cream/95">{note.message}</p>
       <footer className="mt-4 text-sm">
         <span className="font-semibold text-gold">{note.name}</span>

@@ -60,23 +60,35 @@ export function useEpisodePlayer(episodeId: string) {
   }, [episodeId]);
 }
 
-// Timestamps (Lisa, 21 Oct): no yellow box - the time itself in marker yellow, with a thin ink drop shadow so it
-// stays readable on the paper background; normal weight, bold on hover (Lisa, 21 Oct).
-const TS = "font-normal text-[#e3b300]"; // same typeface as the text around it (Lisa, 22 Oct)
+// Timestamps (Lisa, 21 Oct): no yellow box - the time itself in marker yellow; normal weight, bold with a thin ink
+// drop shadow on hover (Lisa, 21 Oct); typewriter face (Lisa, 22 Oct). ONE style on every page and in every box
+// (Lisa, 4 Dec 2026, after the redesign: "make them all one style as we used to have it") - the look lives once in
+// the .ts class in src/styles.css, so no page, box or redesign may restyle a time code. Never add a colour, font or
+// weight class to a <Timestamp>; a size class (text-xs / text-sm) is fine.
+
+/** The "▶ 00:12:34" label in the one site-wide time-code style, not clickable (inside a link tile). */
+export function TimestampLabel({ time, className = "" }: { time: string; className?: string }) {
+  if (!time || time === "On camera") return <span className={className}>{time}</span>;
+  return (
+    <span className={`ts ${className}`}>
+      <span aria-hidden="true" className="ts-play">&#9654;</span> {time}
+    </span>
+  );
+}
 
 /** A clickable "▶ 00:12:34" that jumps the player to that moment. */
 export function Timestamp({ episodeId, time, className = "" }: { episodeId: string; time: string; className?: string }) {
   if (!time || time === "On camera") return <span className={className}>{time}</span>;
   const ep = episodes.find((e) => e.id === episodeId);
-  if (!ep?.audioUrl) return <span className={`${TS} ${className}`}>{time}</span>;
+  if (!ep?.audioUrl) return <span className={`ts ${className}`}>{time}</span>;
   return (
     <button
       type="button"
       onClick={() => playEpisodeAt(episodeId, toSeconds(time))}
       title={`Play S${ep.season}E${ep.episode}${ep.part ?? ""} from ${time}`}
-      className={`inline-flex items-center gap-1 self-start ${TS} transition hover:font-bold hover:[text-shadow:1px_1px_0_var(--color-cream)] focus-visible:font-bold focus-visible:[text-shadow:1px_1px_0_var(--color-cream)] ${className}`}
+      className={`ts inline-flex items-center gap-1 self-start ${className}`}
     >
-      <span aria-hidden="true" className="text-[0.75em]">&#9654;</span>
+      <span aria-hidden="true" className="ts-play">&#9654;</span>
       <span className="sr-only">Play from </span>
       {time}
     </button>

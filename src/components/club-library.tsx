@@ -154,7 +154,7 @@ function PosterFigure({ poster, className = "mt-5" }: { poster: Poster; classNam
     >
       <span
         aria-hidden="true"
-        className="absolute -top-3 left-1/4 h-6 w-24 -rotate-3 bg-[rgba(240,230,200,.9)] shadow"
+        className="absolute -top-3 left-1/4 h-6 w-24 bg-[rgba(240,230,200,.9)] shadow"
       />
       <Link to="/library/art/$slug" params={{ slug: poster.page }} className="block">
         <img

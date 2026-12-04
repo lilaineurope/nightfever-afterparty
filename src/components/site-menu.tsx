@@ -17,8 +17,8 @@ export function SiteMenu() {
       {/* Phones (4 Dec 2026): smaller logo and links so logo + AFTERPARTY + Guestbook + search fit 360px; below that the
           links wrap under the logo instead of making the page scroll sideways. */}
       <nav aria-label="Site" className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-2 gap-y-1 px-3 py-2 sm:gap-x-3 xl:px-4">
-        {/* Logo: same treatment as the home AFTERPARTY box - black label, tilted, with a halftone collage offset shadow */}
-        <Link to="/" className="group relative inline-block -rotate-2 whitespace-nowrap font-[family-name:var(--font-flyer)] text-[10.5px] uppercase sm:text-sm">
+        {/* Logo: same treatment as the home AFTERPARTY box - black label, straight (Lisa 4 Dec 2026: no tilted boxes), with a halftone collage offset shadow */}
+        <Link to="/" className="group relative inline-block whitespace-nowrap font-[family-name:var(--font-flyer)] text-[10.5px] uppercase sm:text-sm">
           <span
             aria-hidden="true"
             className="absolute inset-0 translate-x-[4px] translate-y-[4px] bg-cover bg-center"

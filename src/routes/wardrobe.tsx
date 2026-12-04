@@ -56,7 +56,7 @@ const SKINS = {
     small: "text-[#6b5b70]",
     src: "text-[#5c5560]",
     who: "text-[#8a5a00]",
-    ts: "!text-[#8a5a00]",
+    ts: "",
     link: "hover:text-[#c2185b]",
     rule: "border-dashed border-[#cfc6d4]",
     chip: "bevel bg-[#d8d2dc] text-[#1b1820]",

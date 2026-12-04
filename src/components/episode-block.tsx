@@ -22,7 +22,7 @@ function QuoteNote({ ep }: { ep: Episode }) {
   const n = q.quote.length;
   const size = n <= 50 ? "2.4rem" : n <= 85 ? "1.95rem" : "1.7rem";
   return (
-    <figure className="mt-10 max-w-[480px] -rotate-1">
+    <figure className="mt-10 max-w-[480px] ">
       <blockquote style={{ color: "#E2287F", fontFamily: "'Covered By Your Grace', cursive", fontSize: size, lineHeight: 1.25 }}>
         &ldquo;{q.quote}&rdquo;
       </blockquote>
@@ -54,7 +54,7 @@ export function EpisodeBlock({ ep, stats, showDates = false, headingLevel = 3 }:
                     to={episodePath(ep.id)}
                     className="polaroid-link block w-full max-w-[400px] transition hover:-translate-y-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pink"
                   >
-                    <Polaroid ep={ep} stats={stats} Heading={Heading} tilt={ep.episode % 2 ? "-rotate-[1.5deg]" : "rotate-[1.5deg]"} className="w-full" />
+                    <Polaroid ep={ep} stats={stats} Heading={Heading} className="w-full" />
                   </Link>
                 </div>
                 <div className="p-8">
@@ -99,7 +99,6 @@ export function EpisodeBlock({ ep, stats, showDates = false, headingLevel = 3 }:
   );
 }
 
-const CARD_TILT = ["-rotate-1", "rotate-1", "-rotate-[0.5deg]"];
 
 /** The polaroid (Lisa, 22 Oct 2026): the guest's polaroid photo on an instant-print card, with the season line, name,
  *  the guest's description line, and references (pink) and mentions (marker yellow) written in the white strip. */
@@ -142,7 +141,7 @@ export function EpisodeCard({ ep, stats, index = 0 }: { ep: Episode; stats: Epis
   return (
     <Link
       to={episodePath(ep.id)}
-      className={`polaroid-link block transition hover:-translate-y-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pink ${CARD_TILT[index % CARD_TILT.length]}`}
+      className={`polaroid-link block transition hover:-translate-y-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pink`}
     >
       <Polaroid ep={ep} stats={stats} />
     </Link>

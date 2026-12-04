@@ -11,7 +11,7 @@ import {
   type CSSProperties,
   type ReactNode,
 } from "react";
-import { playEpisodeAt, useEpisodePlayer } from "@/components/episode-player";
+import { playEpisodeAt, Timestamp, TimestampLabel, useEpisodePlayer } from "@/components/episode-player";
 import { CoverFace } from "@/components/cover-face";
 import { RoomsMapSection } from "@/components/map-sections";
 import { ShareButton } from "@/components/share-button";
@@ -26,21 +26,11 @@ import "./afterparty-v2.css";
 type Tab = "who" | "timeline" | "timestamp";
 
 const useIso = typeof window === "undefined" ? useEffect : useLayoutEffect;
-const st = (t: string) => (t.startsWith("00:") ? t.slice(3) : t.replace(/^0/, ""));
 
-/** ▶ time code in marker yellow: plays this episode (or another) from that moment. */
+/** ▶ time code: the site's one shared <Timestamp> (same look as every other page and box, Lisa 4 Dec 2026). */
 function T({ ep, t }: { ep: string; t?: string | undefined }) {
   if (!t) return null;
-  return (
-    <button
-      type="button"
-      className="ap2-t"
-      onClick={() => playEpisodeAt(ep, toSeconds(t))}
-      title={`Play from ${t}`}
-    >
-      <span aria-hidden="true">▶</span> {st(t)}
-    </button>
-  );
+  return <Timestamp episodeId={ep} time={t} />;
 }
 
 /** A name: its page when it has one (black, pink on hover), else plain. */
@@ -861,9 +851,7 @@ function LibraryJukebox({ v }: { v: Ap2View }) {
                   tile(
                     t,
                     t.time && (
-                      <span className="ap2-t ap2-tstat">
-                        <span aria-hidden="true">▶</span> {st(t.time)}
-                      </span>
+                      <TimestampLabel time={t.time} className="ap2-tstat" />
                     ),
                   ),
                 )}

@@ -58,7 +58,7 @@ export function Item({ it, kind }: { it: StillToMake; kind?: "Book" | "Film" | u
             {...cardTo(page)}
             tabIndex={-1}
             aria-hidden="true"
-            className="shrink-0 self-start transition hover:-rotate-2"
+            className="shrink-0 self-start transition "
           >
             {coverImg}
           </Link>
@@ -159,7 +159,7 @@ export function StillToMakeBox({ className = "" }: { className?: string }) {
       <div className="relative border-[3px] border-gold bg-card px-4 py-8 shadow-[8px_10px_0_var(--color-gold)] sm:px-10">
         <span
           aria-hidden="true"
-          className="absolute -right-3 -top-5 rotate-[6deg] bg-pink px-4 py-1.5 font-[family-name:var(--font-flyer)] text-xl uppercase text-pink-foreground sm:-right-6"
+          className="absolute -right-3 -top-5 bg-pink px-4 py-1.5 font-[family-name:var(--font-flyer)] text-xl uppercase text-pink-foreground sm:-right-6"
         >
           someone make it!
         </span>

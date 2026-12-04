@@ -10,7 +10,6 @@ import type { Memoriam } from "@/data/memoriam";
 import { QuoteName } from "@/components/quote-name";
 
 const h = "text-xs font-semibold uppercase tracking-[0.2em] text-pink";
-const TILT = [-2, 1.5, -1, 2, -1.5, 1];
 
 /** In memoriam (Lisa, 4 Nov 2026, option C): dates, story, "Remembered by the guests" wall, and their story box.
  *  Sits above the usual A–Z card sections. */
@@ -29,7 +28,7 @@ export function MemoriamSections({ m, name, faces, side }: { m: Memoriam; name: 
         <section>
           <h2 className={`${h} text-center`}>Remembered by the guests</h2>
           <div className={m.said.length === 1 ? "mx-auto mt-10 grid max-w-sm gap-10" : m.said.length === 2 ? "mx-auto mt-10 grid max-w-3xl gap-10 sm:grid-cols-2" : "mt-10 grid gap-10 sm:grid-cols-2 lg:grid-cols-3"}>
-            {m.said.map((s, i) => {
+            {m.said.map((s) => {
               const ep = episodeById(s.episode);
               const code = `S${ep.season}E${ep.episode}${ep.part ?? ""}`;
               const pol = polaroidThumb(s.episode, 240);
@@ -37,12 +36,11 @@ export function MemoriamSections({ m, name, faces, side }: { m: Memoriam; name: 
                 <figure
                   key={`${s.episode}-${s.time}`}
                   className="relative border-2 border-[#111] bg-[#f6f0ea] p-5 pt-8 text-[#111] shadow-[5px_6px_0_#111]"
-                  style={{ transform: `rotate(${TILT[i % TILT.length]}deg)` }}
                 >
-                  <span aria-hidden="true" className="absolute -top-4 left-1/2 h-7 w-24 -translate-x-1/2 rotate-3 bg-[rgba(240,230,200,.9)] shadow" />
+                  <span aria-hidden="true" className="absolute -top-4 left-1/2 h-7 w-24 -translate-x-1/2 bg-[rgba(240,230,200,.9)] shadow" />
                   {/* The polaroid opens that AFTERPARTY (Lisa, 4 Dec 2026) */}
                   {pol && (
-                    <Link to={episodePath(ep.id)} aria-hidden="true" tabIndex={-1} className="absolute -right-4 -top-6 block w-16 rotate-6 border-2 border-[#111] shadow-[3px_3px_0_#111] transition hover:-translate-y-0.5">
+                    <Link to={episodePath(ep.id)} aria-hidden="true" tabIndex={-1} className="absolute -right-4 -top-6 block w-16 border-2 border-[#111] shadow-[3px_3px_0_#111] transition hover:-translate-y-0.5">
                       <img src={pol} alt="" loading="lazy" className="block w-full" />
                     </Link>
                   )}
