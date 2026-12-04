@@ -1,0 +1,3 @@
+cbdb9bc8ad0e64bf330b7562641753b7 transfer/cher/00 Cher polaroid.jpg
+eea662be4abdc5f62d9713518e3692bc transfer/cher/01 Cher polaroid photo (for the site).jpg
+ebf15845e5029fd1827f32ed57a8ad4c transfer/cher/03 Cher source - Harry Langdon 1978 (CC0).jpg
