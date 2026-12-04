@@ -16,6 +16,7 @@ import { CLUB_NIGHTS } from "@/data/club-nights";
 import { BOOK_SHELVES, bookClub, type CollectionItem } from "@/data/collections";
 import { movingImages, SCREEN_SHELVES } from "@/data/moving-images";
 import { coverFor } from "@/data/library-covers";
+import { sleeveFor, songSleeve } from "@/data/song-sleeves";
 import { polaroidThumb } from "@/lib/polaroids";
 import { cardPath } from "@/lib/card-link";
 import type { RandomNight, RandomPick } from "@/lib/random-pick";
@@ -47,7 +48,10 @@ export const pictureOf = (e: Entity): RandomPick["pic"] => {
   const ticket = CLUB_TICKETS[e.slug]?.src;
   if (ticket) return { src: ticket };
   const cover = coverFor(e.name);
-  return cover?.kind === "book" ? { src: cover.src } : undefined;
+  if (cover?.kind === "book") return { src: cover.src };
+  // A song or band: its real sleeve (Lisa, 4 Dec 2026).
+  const sleeve = e.category === "Music" ? sleeveFor(e.name) : undefined;
+  return sleeve ? { src: sleeve.src } : undefined;
 };
 
 type Pools = {
@@ -131,14 +135,21 @@ function buildPools(): Pools {
   const songsOf = new Map<string, RandomPick[]>(
     CLUB_NIGHTS.map((night) => [
       night.slug,
-      night.songs.map((s) => ({
+      night.songs.map((s) => {
+        const title = s.title.replace(/\s*\((12"|7"|single|album version)\)\s*$/i, "");
+        // The real sleeve when the Library has it (Lisa, 4 Dec 2026: music as LP covers).
+        const lib = coverFor(`${s.artist} – '${title}'`) ?? coverFor(`'${title}' – ${s.artist}`);
+        const sleeve = lib?.kind === "book" ? lib : songSleeve(s.artist, title);
+        return {
         kind: "song" as const,
         tag: `Song · ${night.club}`,
-        name: s.title.replace(/\s*\((12"|7"|single|album version)\)\s*$/i, ""),
+        name: title,
+        ...(sleeve ? { pic: { src: sleeve.src } } : {}),
         href: `/jukebox?club=${night.slug}`,
         line: `${s.artist}, ${s.year}`,
         go: "Play it in the Jukebox",
-      })),
+        };
+      }),
     ]),
   );
 

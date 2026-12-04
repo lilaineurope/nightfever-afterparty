@@ -11,6 +11,7 @@ import { episodeQuotes } from "@/data/quotes";
 import { PERSON_PORTRAITS } from "@/data/person-portraits";
 import { CLUB_TICKETS } from "@/data/club-tickets";
 import { coverFor } from "@/data/library-covers";
+import { sleeveFor } from "@/data/song-sleeves";
 import { COME_BACK } from "@/data/interview-next";
 import { SPOTIFY_SONGS, YOUTUBE_VIDEOS, episodeSpotifyUrl } from "@/data/episode-spotify";
 import { AP2_CONTENT, type Ap2TimeIn } from "@/data/afterparty-v2-content";
@@ -288,7 +289,7 @@ export async function afterpartyV2(id: string): Promise<Ap2View | null> {
   // <First>'s work: one row of stamps, the real Library cover behind each.
   const refTime = (n: string, slug?: string) =>
     timed.find((r) => r.name === n || (slug && slugOf(r.name) === slug))?.time;
-  const work: Ap2Work[] = worksOf(guest.slug, (n) => coverFor(n)?.src)
+  const work: Ap2Work[] = worksOf(guest.slug, (n) => coverFor(n)?.src ?? sleeveFor(n)?.src)
     .filter((w) => !w.offShow || content.work?.includes(w.name))
     .filter((w) => !content.workOut?.includes(w.name))
     .slice(0, 6)

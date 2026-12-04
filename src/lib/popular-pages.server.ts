@@ -48,7 +48,14 @@ async function libraryPick(
   if (shelf === "art") {
     const v = (await import("@/lib/art-page.server")).artPageData(slug);
     return v
-      ? { ...base, tag: `Library · ${v.kind}`, name: v.name, pic: { src: v.src }, line: v.forWhat }
+      ? {
+          ...base,
+          tag: `Library · ${v.kind}`,
+          name: v.name,
+          pic: { src: v.src },
+          line: v.forWhat,
+          media: v.kind === "Record sleeve" ? ("lp" as const) : v.kind === "Film poster" || v.kind === "TV title card" ? ("35" as const) : undefined,
+        }
       : undefined;
   }
   if (shelf === "moving-images") {
@@ -60,6 +67,7 @@ async function libraryPick(
           name: v.name,
           pic: { src: v.poster.src },
           line: v.line,
+          media: "35" as const,
         }
       : undefined;
   }
@@ -158,6 +166,7 @@ export async function pickOf(
     name: e.name,
     href: cardPath(e.slug),
     pic,
+    media: club ? undefined : e.category === "Music" ? ("lp" as const) : e.category === "Film" || e.category === "TV" ? ("35" as const) : undefined,
     line:
       ROLE_LINES[e.slug] ??
       (club
