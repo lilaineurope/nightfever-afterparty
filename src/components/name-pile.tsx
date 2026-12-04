@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import { Link } from "@tanstack/react-router";
 import { EntityLink } from "@/components/entity-link";
 import { linkToSlug, useLinks } from "@/lib/link-index";
@@ -18,8 +19,9 @@ export function NamePile({ names, faces }: { names: string[]; faces: Record<stri
         <div className="mt-4 flex flex-wrap gap-x-3 gap-y-4">
           {pics.map((n, i) => (
             <EntityLink key={n} name={n} className="group block w-[84px] text-center">
-              <Face face={faces![n]!} i={i} />
-              <span className="mt-1.5 block text-[11px] leading-tight text-card-foreground/80 transition-colors group-hover:text-pink">{n}</span>
+              <Face face={faces![n]!} i={i}>
+                <span className={NAME}>{n}</span>
+              </Face>
             </EntityLink>
           ))}
         </div>
@@ -42,9 +44,10 @@ export function SlugPile({ items, faces }: { items: { slug: string; name: string
         <div className="mt-4 flex flex-wrap gap-x-3 gap-y-4">
           {pics.map((x, i) => (
             <Link key={x.slug} {...linkToSlug(links, x.slug)} className="group block w-[84px] text-center">
-              <Face face={faces![x.name]!} i={i} />
-              <span className="mt-1.5 block text-[11px] leading-tight text-card-foreground/80 transition-colors group-hover:text-pink">{x.name}</span>
-              {x.sub && <span className="block text-[10px] leading-tight text-muted-foreground">{x.sub}</span>}
+              <Face face={faces![x.name]!} i={i}>
+                <span className={NAME}>{x.name}</span>
+                {x.sub && <span className="mt-0.5 block text-[10px] leading-tight text-[#555]">{x.sub}</span>}
+              </Face>
             </Link>
           ))}
         </div>
@@ -63,7 +66,10 @@ export function SlugPile({ items, faces }: { items: { slug: string; name: string
   );
 }
 
-function Face({ face, i }: { face: { src: string; framed?: boolean; mast?: "light" | "dark" }; i: number }) {
+// Lisa, 4 Dec 2026 ("like the main polaroid"): the name and its line are written INSIDE the white frame, under the photo.
+const NAME = "mt-1.5 block break-words font-[family-name:var(--font-type)] text-[11px] leading-tight text-[#111] transition-colors group-hover:text-pink";
+
+function Face({ face, i, children }: { face: { src: string; framed?: boolean; mast?: "light" | "dark" }; i: number; children?: ReactNode }) {
   return (
     <span
       className="block border border-[#111]/15 bg-white p-1 pb-1.5 shadow-[2px_3px_0_#111] transition-transform group-hover:rotate-0 group-hover:shadow-[3px_4px_0_var(--pink,#e0007a)]"
@@ -82,6 +88,7 @@ function Face({ face, i }: { face: { src: string; framed?: boolean; mast?: "ligh
           <img src={face.src} alt="" loading="lazy" decoding="async" className="block h-full w-full object-cover" />
         )}
       </span>
+      {children}
     </span>
   );
 }
