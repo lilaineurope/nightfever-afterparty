@@ -178,6 +178,8 @@ export async function afterpartyV2(id: string): Promise<Ap2View | null> {
         : view.connector
           ? "GREAT CONNECTOR · HALL OF FAME TOP 100"
           : undefined;
+  // Baseline v3 (Lisa 4 Dec 2026): the guest's ranking goes into the pink label on top.
+  const rank = about?.dropRanking && !about.isHost ? `#${about.dropRanking.rank} of ${about.dropRanking.of}` : undefined;
   const drop =
     about && about.dropMentions > 0
       ? about.isHost
@@ -520,6 +522,7 @@ export async function afterpartyV2(id: string): Promise<Ap2View | null> {
     references: raw.length,
     mentions: raw.reduce((n, r) => n + r.mentions, 0),
     badge,
+    rank,
     released: formatDate(ep.released),
     runtime: ep.runtime,
     since: formatDate(ep.afterpartyLive),

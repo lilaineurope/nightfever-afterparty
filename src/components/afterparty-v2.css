@@ -140,6 +140,12 @@ html:has(.ap2) nav[aria-label="Breadcrumb"] {
   letter-spacing: 0.06em;
   padding: 4px 8px;
 }
+.ap2-label a {
+  color: inherit;
+}
+.ap2-label a:hover {
+  text-decoration: underline;
+}
 .ap2-hon {
   display: flex;
   flex-wrap: wrap;

@@ -261,35 +261,41 @@ export function AfterpartyV2Page({ v }: { v: Ap2View }) {
             </div>
           </div>
           <div className="ap2-right" ref={rightRef}>
-            {/* Baseline v3 (Lisa 4 Dec 2026): no "AFTERPARTY #" label on top. Honours, when a guest
-                has them, are one small typewriter line (option B). */}
-            {v.badge && (
-              <p className="ap2-hon">
-                {v.badge.replace(/ · #/g, " #").split(" · ").map((b, i) =>
-                  /HALL OF FAME/i.test(b) ? (
-                    <Link key={i} to="/hall-of-fame">
-                      <i>★</i>
-                      {honour(b)}
-                    </Link>
-                  ) : /CONNECTOR/i.test(b) ? (
-                    <Link key={i} to="/connections">
-                      <i>◆</i>
-                      {honour(b)}
-                    </Link>
-                  ) : (
-                    <span key={i}>
-                      <i>★</i>
-                      {honour(b)}
-                    </span>
-                  ),
-                )}
-              </p>
-            )}
+            {/* Baseline v3 (Lisa 4 Dec 2026): no "AFTERPARTY #" in the pink label. It keeps the Hall of
+                Fame honour and the guest's ranking; Great Connector is one small typewriter line. */}
+            {(() => {
+              const parts = (v.badge ?? "").replace(/ · #/g, " #").split(" · ").filter(Boolean);
+              const top = [...parts.filter((b) => !/CONNECTOR/i.test(b)), ...(v.rank ? [v.rank.toUpperCase()] : [])];
+              const con = parts.find((b) => /CONNECTOR/i.test(b));
+              return (
+                <>
+                  {top.length > 0 && (
+                    <p className="ap2-label">
+                      ★{" "}
+                      {top.map((b, i) => (
+                        <span key={i}>
+                          {i > 0 && " · "}
+                          {/HALL OF FAME/i.test(b) ? <Link to="/hall-of-fame">{b}</Link> : b}
+                        </span>
+                      ))}
+                    </p>
+                  )}
+                  {con && (
+                    <p className="ap2-hon">
+                      <Link to="/connections">
+                        <i>◆</i>
+                        {honour(con)}
+                      </Link>
+                    </p>
+                  )}
+                </>
+              );
+            })()}
             <p className="ap2-dates">
               {/* One line (baseline, Lisa 4 Dec 2026) */}
               <span className="ap2-dates-rel">Released on </span>WOW {v.released} · {v.runtime} · AFTERPARTY since {v.since}
             </p>
-            {v.drop && <p className="ap2-drop">{v.drop}</p>}
+            {/* The "Top of the drop" line is gone (Lisa 4 Dec 2026); its ranking sits in the pink label. */}
             <p className="ap2-intro">
               {v.intro.map((s, i) => (
                 <span key={i} className="s" style={i < shown ? undefined : { display: "none" }}>

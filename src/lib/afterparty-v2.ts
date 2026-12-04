@@ -195,6 +195,7 @@ export type Ap2View = {
   mentions: number;
   /** The special line in the pink label: host, Hall of Fame top 10 or top 100. */
   badge?: string | undefined;
+  rank?: string | undefined;
   released: string;
   runtime: string;
   since: string;
