@@ -2176,3 +2176,23 @@ a:hover > .nf-35 .nf-35-nm, a:focus-visible > .nf-35 .nf-35-nm { color: #ff4fae;
 .jbx-lpco { position: absolute; inset: 0; background: radial-gradient(circle, #f8f6f1 0 3%, var(--pink) 3.5% 15%, #111 15.5% 17%, #1d1d1d 17.5% 31%, #f8f6f1 31.5% 100%); }
 .jbx-lpplay { position: absolute; right: 3px; bottom: 3px; width: 26px; height: 26px; display: grid; place-items: center; background: var(--pink); color: #fff; border: 2px solid #111; font-family: var(--font-flyer); font-size: 12px; }
 .jbx-strip.hot .jbx-lpplay { background: #111; color: var(--jy, #f2c94c); }
+
+/* Night and party pages at a club with its own header (Lisa, 4 Dec 2026): the club's look, the night's name, the club's ticket. */
+.ch-night .ch-in { padding-bottom: 8px; align-items: center; }
+.ch-night .ch-title { display: flex; flex-wrap: wrap; gap: 4px 16px; margin-top: 14px; }
+.ch-night.ch-night .ch-title span { font-size: 54px; line-height: 1.02; letter-spacing: .02em; margin-right: 0; }
+.ch-night .ch-label { display: table; margin-top: 4px; }
+.ch-night .ch-facts { font-size: 13px; }
+.ch-night .ch-facts .ch-nm { text-decoration: underline dotted; text-underline-offset: 3px; }
+.ch-night .ch-facts .ch-nm:hover { color: var(--color-pink); }
+.ch-night .ch-side > .ch-pol.ch-tix { position: relative; left: auto; top: auto; width: 100%; margin: 6px 0 0; }
+.ch-studio-54.ch-night .ch-title span { font-family: var(--font-flyer); text-transform: uppercase; color: #f3d27a; text-shadow: 0 2px 18px rgba(0,0,0,.6); }
+.ch-danceteria.ch-night .ch-title span { font-family: var(--font-flyer); text-transform: uppercase; color: #0f8a46; }
+.ch-palladium.ch-night .ch-title { gap: 0; }
+.ch-palladium.ch-night .ch-title span { display: inline-block; padding: 12px 10px 8px; }
+.ch-mudd-club.ch-night .ch-title span { padding: 4px 10px 1px; }
+@media (max-width: 760px) {
+  .ch-night.ch-night .ch-title span { font-size: 36px; }
+  .ch-night .ch-title { gap: 2px 10px; }
+  .ch-night .ch-side { max-width: 300px; margin: 0 auto; width: 100%; }
+}
