@@ -1,0 +1,1149 @@
+// The AFTERPARTY guest page redesign (frozen baseline spec v1, 1 Dec 2026 - REDESIGN/Lock baseline): polaroid header on
+// a stripes band in the guest's on-camera colours, then three tabs "Who is <first>" | "Timeline" | "Timestamp". Shown only
+// for every episode in REDESIGN_EPISODES (src/lib/afterparty-v2.ts), rendered by src/components/episode-page.tsx.
+import { Link } from "@tanstack/react-router";
+import {
+  useEffect,
+  useLayoutEffect,
+  useMemo,
+  useRef,
+  useState,
+  type CSSProperties,
+  type ReactNode,
+} from "react";
+import { playEpisodeAt, useEpisodePlayer } from "@/components/episode-player";
+import { CoverFace } from "@/components/cover-face";
+import { RoomsMapSection } from "@/components/map-sections";
+import { ShareButton } from "@/components/share-button";
+import { SiteFooter } from "@/components/site-footer";
+import { cardTo } from "@/lib/card-link";
+import { episodePath } from "@/data/episodes";
+import { toSeconds } from "@/lib/time";
+import type { Ap2Name, Ap2Quote, Ap2TimeRow, Ap2View } from "@/lib/afterparty-v2";
+import "./afterparty-v2.css";
+
+type Tab = "who" | "timeline" | "timestamp";
+
+const useIso = typeof window === "undefined" ? useEffect : useLayoutEffect;
+const st = (t: string) => (t.startsWith("00:") ? t.slice(3) : t.replace(/^0/, ""));
+
+/** ▶ time code in marker yellow: plays this episode (or another) from that moment. */
+function T({ ep, t }: { ep: string; t?: string | undefined }) {
+  if (!t) return null;
+  return (
+    <button
+      type="button"
+      className="ap2-t"
+      onClick={() => playEpisodeAt(ep, toSeconds(t))}
+      title={`Play from ${t}`}
+    >
+      <span aria-hidden="true">▶</span> {st(t)}
+    </button>
+  );
+}
+
+/** A name: its page when it has one (black, pink on hover), else plain. */
+function Nm({ n, className = "" }: { n: Ap2Name; className?: string }) {
+  if (!n.slug) return <span className={className}>{n.name}</span>;
+  return (
+    <Link {...cardTo(n.slug)} className={`ap2-nm ${className}`}>
+      {n.name}
+    </Link>
+  );
+}
+
+function Face({ src, label }: { src?: string | undefined; label: string }) {
+  const ini = label
+    .replace(/\(.*?\)/g, "")
+    .split(/\s+/)
+    .filter((w) => /^[A-Z]/.test(w))
+    .map((w) => w[0])
+    .join("")
+    .slice(0, 2)
+    .toUpperCase();
+  return (
+    <span className="ap2-face">
+      {src ? <img src={src} alt="" loading="lazy" decoding="async" /> : <i>{ini}</i>}
+    </span>
+  );
+}
+
+function H({ children, id }: { children: ReactNode; id?: string }) {
+  return (
+    <h2 id={id} className="ap2-h">
+      {children}
+    </h2>
+  );
+}
+
+function List({ items, max, more }: { items: Ap2Name[]; max?: number; more?: number }) {
+  const shown = max ? items.slice(0, max) : items;
+  return (
+    <>
+      {shown.map((n, i) => (
+        <span key={n.name + i}>
+          {i > 0 && ", "}
+          <Nm n={n} />
+        </span>
+      ))}
+      {more ? <span className="ap2-more"> + {more} more</span> : null}
+    </>
+  );
+}
+
+function QuoteCard({ q, ep, i }: { q: Ap2Quote; ep: string; i?: number }) {
+  return (
+    <figure className="ap2-gq" data-i={i}>
+      <Face src={q.face} label={q.who} />
+      <div>
+        <blockquote className="ap2-hw">“{q.quote}”</blockquote>
+        <figcaption className="ap2-meta">
+          {q.host && <b className="ap2-host">HOST</b>}
+          {q.host ? (
+            <span>{q.who}</span>
+          ) : (
+            <Link to={episodePath(q.episode as never)} className="ap2-nm">
+              {q.who}
+            </Link>
+          )}
+          {!q.host && (
+            <>
+              {" · "}
+              <Link to={episodePath(q.episode as never)} className="ap2-ep">
+                {q.code}
+              </Link>
+            </>
+          )}{" "}
+          <T ep={q.host ? ep : q.episode} t={q.time} /> · {q.on}
+        </figcaption>
+      </div>
+    </figure>
+  );
+}
+
+export function AfterpartyV2Page({ v }: { v: Ap2View }) {
+  useEpisodePlayer(v.id);
+  const [tab, setTab] = useState<Tab>("who");
+  const [club, setClub] = useState<string | null>(null);
+  const F = v.first;
+  const openClub = (name: string) => {
+    setClub(name);
+    setTab("timestamp");
+    document.getElementById("ap2-tabs")?.scrollIntoView({ behavior: "smooth", block: "start" });
+  };
+  const toTimeline = () => {
+    setTab("timeline");
+    document.getElementById("ap2-tabs")?.scrollIntoView({ behavior: "smooth", block: "start" });
+  };
+
+  // The intro grows sentence by sentence until the top box is as tall as the polaroid (phones: 2 sentences).
+  const pcRef = useRef<HTMLDivElement>(null);
+  const rightRef = useRef<HTMLDivElement>(null);
+  const [shown, setShown] = useState(v.intro.length);
+  useIso(() => {
+    const fit = () => {
+      const pc = pcRef.current;
+      const right = rightRef.current;
+      if (!pc || !right) return;
+      if (window.innerWidth <= 700) {
+        right
+          .querySelectorAll<HTMLElement>(".ap2-intro .s")
+          .forEach((s, i) => (s.style.display = i < 2 ? "" : "none"));
+        setShown(Math.min(2, v.intro.length));
+        return;
+      }
+      // Baseline (Lisa 2 Dec): the top box is exactly as tall as the polaroid; the intro drops sentences
+      // until everything in the right column (label to colour style) fits beside it (never fewer than 1).
+      const ss = [...right.querySelectorAll<HTMLElement>(".ap2-intro .s")];
+      ss.forEach((s) => (s.style.display = ""));
+      const left = pc.parentElement!;
+      const padL = parseFloat(getComputedStyle(left).paddingBottom) || 0;
+      const padR = parseFloat(getComputedStyle(right).paddingBottom) || 0;
+      const lim = pc.getBoundingClientRect().bottom + padL;
+      const need = () => {
+        const last = right.lastElementChild as HTMLElement | null;
+        return (last ? last.getBoundingClientRect().bottom : 0) + padR;
+      };
+      let n = ss.length;
+      while (n > 1 && need() > lim + 0.5) {
+        n--;
+        ss[n]!.style.display = "none";
+      }
+      // Still too tall with one sentence (a long quote): the quote letters shrink a little (25px down to 19px).
+      const hq = right.querySelector<HTMLElement>(".ap2-hq");
+      if (hq) {
+        hq.style.fontSize = "";
+        for (let f = 24; f >= 19 && need() > lim + 0.5; f--) hq.style.fontSize = `${f}px`;
+      }
+      ss.forEach((s, i) => (s.style.display = i < n ? "" : "none"));
+      setShown(n);
+    };
+    fit();
+    window.addEventListener("resize", fit);
+    document.fonts?.ready.then(fit);
+    return () => window.removeEventListener("resize", fit);
+  }, [v.intro.length]);
+
+  return (
+    <main className="ap2">
+      <nav className="ap2-menu" aria-label="Site">
+        <Link to="/" className="ap2-logo">
+          Night Fever fan page
+        </Link>
+        <span>
+          <Link to="/episodes" className="ap2-menu-on">
+            AFTERPARTY
+          </Link>
+          <Link to="/guestbook">Guestbook</Link>
+        </span>
+      </nav>
+      <div className="ap2-wrap">
+        <header className="ap2-card">
+          <div className="ap2-left">
+            <div className="ap2-pc" ref={pcRef}>
+              {v.polaroid && <img src={v.polaroid} alt={`${v.name}'s polaroid`} />}
+              <div className="ap2-se">
+                <span>{v.code}</span>
+                <span>#{v.number}</span>
+              </div>
+              <h1 className="ap2-name">{v.name.toUpperCase()}</h1>
+              <p className="ap2-ds">{v.line}</p>
+              <p className="ap2-rf">
+                <b>{v.references}</b> references · <i>{v.mentions}</i> mentions
+              </p>
+            </div>
+          </div>
+          <div className="ap2-right" ref={rightRef}>
+            <p className="ap2-label">
+              ★ AFTERPARTY #{v.number}
+              {v.badge && <span> · {v.badge}</span>}
+            </p>
+            <p className="ap2-dates">
+              Released on WOW {v.released} · {v.runtime}
+              <br />
+              On the AFTERPARTY since {v.since}
+            </p>
+            {v.drop && <p className="ap2-drop">{v.drop}</p>}
+            <p className="ap2-intro">
+              {v.intro.map((s, i) => (
+                <span key={i} className="s" style={i < shown ? undefined : { display: "none" }}>
+                  {s}{" "}
+                </span>
+              ))}
+            </p>
+            <div className="ap2-btns">
+              <button type="button" className="ap2-listen" onClick={() => playEpisodeAt(v.id, 0)}>
+                ▶ Listen
+              </button>
+              <ShareButton
+                path={`/episodes/${v.id}`}
+                title={`${v.name}'s AFTERPARTY – Night Fever`}
+                className="ap2-share"
+              />
+            </div>
+            {v.quote && (
+              <div className="ap2-q">
+                <p className="ap2-hw ap2-hq">“{v.quote.quote}”</p>
+                <p className="ap2-meta">
+                  - {v.quote.who ?? v.name} <T ep={v.id} t={v.quote.time} /> · {v.quote.on}
+                </p>
+              </div>
+            )}
+            {v.colours.length > 0 && (
+              <div className="ap2-cs">
+                <p className="ap2-mono">{F.toUpperCase()}'S COLOUR STYLE IN THE EPISODE</p>
+                <div className="ap2-strip">
+                  {v.colours.map((c) => (
+                    <span key={c.hex + c.name} style={{ background: c.hex }} title={c.name} />
+                  ))}
+                </div>
+              </div>
+            )}
+          </div>
+        </header>
+
+        <div className="ap2-tabs" id="ap2-tabs" role="tablist">
+          {(
+            [
+              ["who", `Who is ${F}`],
+              ["timeline", "Timeline"],
+              ["timestamp", "Timestamp"],
+            ] as [Tab, string][]
+          ).map(([k, label]) => (
+            <button
+              key={k}
+              type="button"
+              role="tab"
+              aria-selected={tab === k}
+              className={tab === k ? "on" : ""}
+              onClick={() => setTab(k)}
+            >
+              {label}
+            </button>
+          ))}
+        </div>
+        <div className="ap2-body">
+          {tab === "who" && <Who v={v} openClub={openClub} toTimeline={toTimeline} />}
+          {tab === "timeline" && <TimelineTab v={v} />}
+          {tab === "timestamp" && <TimestampTab v={v} club={club} setClub={setClub} />}
+          {v.map && (
+            <section className="ap2-sec ap2-map">
+              <RoomsMapSection
+                r={v.map}
+                first={F}
+                id="ap2-nights-out"
+                episode={v.id}
+                title={`Follow ${F}'s nights out`}
+                fit
+              />
+            </section>
+          )}
+        </div>
+      </div>
+      <div className="ap2-foot">
+        <SiteFooter />
+      </div>
+    </main>
+  );
+}
+
+// Baseline (Lisa 2 Dec): one stack of quote boxes, guests first then the hosts (HOST tag), in three tight
+// columns with no gaps. Desktop: each box goes to the shortest column (tallest boxes placed first) so the
+// columns end as level as possible; inside a column the boxes keep their order. Phones: one column.
+function QuoteStack({ all, ep }: { all: Ap2Quote[]; ep: string }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const [cols, setCols] = useState<number[][] | null>(null);
+  useIso(() => {
+    const run = () => {
+      const el = ref.current;
+      if (!el) return;
+      if (window.innerWidth <= 700) {
+        setCols(null);
+        return;
+      }
+      // Heights by quote number (the cards may already sit in columns, out of order).
+      const h: number[] = [];
+      el.querySelectorAll<HTMLElement>(".ap2-gq[data-i]").forEach((c) => {
+        h[Number(c.dataset["i"])] = c.getBoundingClientRect().height;
+      });
+      if (h.length !== all.length || h.some((x) => x === undefined)) return;
+      // Every way of sharing the boxes over 3 columns (3^n, n is small); keep the one whose tallest column is lowest.
+      const n = h.length;
+      let best: number[] = [];
+      let bestMax = Infinity;
+      const pick: number[] = [];
+      const sums = [0, 0, 0];
+      const walk = (i: number) => {
+        if (Math.max(...sums) >= bestMax) return;
+        if (i === n) {
+          bestMax = Math.max(...sums);
+          best = [...pick];
+          return;
+        }
+        for (let c = 0; c < 3; c++) {
+          if (c > 0 && sums[c] === 0 && sums[c - 1] === 0) break;
+          pick[i] = c;
+          sums[c]! += h[i]! + 16;
+          walk(i + 1);
+          sums[c]! -= h[i]! + 16;
+        }
+      };
+      walk(0);
+      const out: number[][] = [[], [], []];
+      best.forEach((c, i) => out[c]!.push(i));
+      out.forEach((c) => c.sort((a, b) => a - b));
+      out.sort((a, b) => (a[0] ?? 99) - (b[0] ?? 99));
+      setCols((prev) => (JSON.stringify(prev) === JSON.stringify(out) ? prev : out));
+    };
+    run();
+    window.addEventListener("resize", run);
+    document.fonts?.ready.then(run);
+    return () => window.removeEventListener("resize", run);
+  }, [all.length]);
+  if (cols)
+    return (
+      <div className="ap2-gqs ap2-gqcols" ref={ref}>
+        {cols.map((c, ci) => (
+          <div key={ci} className="ap2-gqc">
+            {c.map((i) => (
+              <QuoteCard key={i} q={all[i]!} ep={ep} i={i} />
+            ))}
+          </div>
+        ))}
+      </div>
+    );
+  return (
+    <div className="ap2-gqs" ref={ref}>
+      {all.map((q, i) => (
+        <QuoteCard key={i} q={q} ep={ep} i={i} />
+      ))}
+    </div>
+  );
+}
+
+function Who({
+  v,
+  openClub,
+  toTimeline,
+}: {
+  v: Ap2View;
+  openClub: (c: string) => void;
+  toTimeline: () => void;
+}) {
+  const F = v.first;
+  const P = v.pronoun;
+  const quotes = v.guestQuotes;
+  return (
+    <>
+      {(quotes.length > 0 || v.hostQuotes.length > 0) && (
+        <section className="ap2-sec">
+          <H>What the Night Fever guests say about {F}</H>
+          <QuoteStack all={[...quotes, ...v.hostQuotes]} ep={v.id} />
+          {v.dropRows.length > 0 && <DropRows v={v} />}
+        </section>
+      )}
+
+      <section className={`ap2-sec ${v.under.length || v.took.length ? "ap2-two" : "ap2-solo"}`}>
+        <div>
+          <H>Who is {F}</H>
+          <ol className="ap2-story">
+            {v.story.map((m, i) => (
+              <li key={i}>
+                <b>{m.when}</b> · {m.text} <T ep={v.id} t={m.time} />
+              </li>
+            ))}
+          </ol>
+          <button type="button" className="ap2-dark" onClick={toTimeline}>
+            Read {F}'s whole story · Timeline →
+          </button>
+        </div>
+        {(v.under.length > 0 || v.took.length > 0) && (
+          <div>
+            {v.under.length > 0 && (
+              <>
+                <h3 className="ap2-h3">Under the wing of</h3>
+                <ul className="ap2-wing">
+                  {v.under.map((l, i) => (
+                    <li key={i}>
+                      <Nm n={l} /> <span className="ap2-arr">→</span> {l.line}{" "}
+                      <T ep={v.id} t={l.time} />
+                    </li>
+                  ))}
+                </ul>
+              </>
+            )}
+            {v.took.length > 0 && (
+              <>
+                <h3 className="ap2-h3">Took under {P.their} wing</h3>
+                {v.mentorScore && (
+                  <p className="ap2-score">
+                    Mentor score · {v.mentorScore.score} points · {v.mentorScore.helped} helped ·{" "}
+                    {v.mentorScore.voices} voices · #{v.mentorScore.rank} of {v.mentorScore.of} ·{" "}
+                    <Link to="/hall-of-fame-rules">How it's worked out</Link>
+                  </p>
+                )}
+                <ul className="ap2-wing">
+                  {v.took.map((l, i) => (
+                    <li key={i}>
+                      <Nm n={l} /> <span className="ap2-arr">←</span> {l.line}{" "}
+                      <T ep={v.id} t={l.time} />
+                    </li>
+                  ))}
+                </ul>
+              </>
+            )}
+          </div>
+        )}
+      </section>
+
+      {v.peopleTotal > 0 && (
+        <section className="ap2-sec">
+          <H>The people {F} talks about</H>
+          <p className="ap2-sub">
+            {v.peopleTotal} {v.peopleTotal === 1 ? "person" : "people"}, most mentioned first
+          </p>
+          {v.gang.length > 0 && (
+            <div className="ap2-gang">
+              {v.gang.map((p) => (
+                <div key={p.name} className="ap2-gp">
+                  <span className="ap2-gpi">
+                    {(p.pic ?? p.face) && <img src={p.pic ?? p.face} alt="" loading="lazy" />}
+                  </span>
+                  <span className="ap2-cap">
+                    <Nm n={p} />
+                    <span className="ap2-dpl">
+                      <b className="ap2-x">{p.mentions}×</b> <T ep={v.id} t={p.time} />
+                    </span>
+                  </span>
+                </div>
+              ))}
+            </div>
+          )}
+          {v.top.length > 0 && (
+            <div className="ap2-top">
+              {v.top.map((p) => (
+                <div key={p.name} className="ap2-tp">
+                  <Face src={p.face} label={p.name} />
+                  <p>
+                    <Nm n={p} /> <b className="ap2-x">{p.mentions}×</b>
+                  </p>
+                  <p className="ap2-small">{p.line}</p>
+                  <T ep={v.id} t={p.time} />
+                </div>
+              ))}
+            </div>
+          )}
+          {v.andPeople.length > 0 && (
+            <p className="ap2-and">
+              And:{" "}
+              <List
+                items={v.andPeople}
+                more={Math.max(
+                  0,
+                  v.peopleTotal - v.gang.length - v.top.length - v.andPeople.length,
+                )}
+              />
+            </p>
+          )}
+        </section>
+      )}
+
+      {v.work.length > 0 && (
+        <section className="ap2-sec">
+          <H>{F}'s work</H>
+          <div className="ap2-work">
+            {v.work.map((w, i) => {
+              const inner = (
+                <>
+                  {w.cover && <img src={w.cover} alt="" loading="lazy" />}
+                  <span
+                    className={`ap2-stamp ${i % 2 ? "k" : "p"} ${w.name.length > 40 ? "xl" : w.name.length > 22 ? "l" : ""}`}
+                  >
+                    <b>{w.name}</b>
+                    {w.year && <small>{w.year}</small>}
+                  </span>
+                  <span className="ap2-wt">{w.type}</span>
+                </>
+              );
+              return (
+                <div key={w.name} className={`ap2-wk ${w.cover ? "cv" : ""}`}>
+                  {w.slug ? (
+                    <Link {...cardTo(w.slug)} className="ap2-wkl">
+                      {inner}
+                    </Link>
+                  ) : (
+                    <div className="ap2-wkl">{inner}</div>
+                  )}
+                  <span className="ap2-wtime">
+                    <T ep={v.id} t={w.time} />
+                  </span>
+                </div>
+              );
+            })}
+          </div>
+        </section>
+      )}
+
+      {(v.clubs.length > 0 || v.places.length > 0 || v.events.length > 0) && (
+        <section
+          className={`ap2-sec ${v.clubs.length && (v.places.length || v.events.length) ? "ap2-two" : ""}`}
+        >
+          {v.clubs.length > 0 && (
+            <div>
+              <H>Clubs</H>
+              <div className="ap2-tix">
+                {v.clubs.map((c, i) => (
+                  <div
+                    key={c.name}
+                    className={`ap2-tk ${c.bg ? "bg" : i % 2 ? "pk" : "bk"}`}
+                    style={
+                      c.bg
+                        ? ({
+                            backgroundImage: `url(${c.bg})`,
+                            backgroundPosition: c.pos ?? "center",
+                          } as CSSProperties)
+                        : undefined
+                    }
+                  >
+                    <div className="ap2-tkin">
+                      <span className="ap2-adm">ADMIT ONE · {F.toUpperCase()} AT</span>
+                      {c.slug ? (
+                        <Link {...cardTo(c.slug)} className="ap2-tkn">
+                          {c.name}
+                        </Link>
+                      ) : (
+                        <span className="ap2-tkn">{c.name}</span>
+                      )}
+                      <span className="ap2-tkl">{c.line}</span>
+                      <button type="button" className="ap2-tkm" onClick={() => openClub(c.name)}>
+                        ▶ {P.their.toUpperCase()} MOMENTS → TIMESTAMP
+                      </button>
+                    </div>
+                    {c.slug && (
+                      <Link
+                        {...cardTo(c.slug)}
+                        className="ap2-tkside"
+                        aria-label={`${c.name}: club page`}
+                      >
+                        CLUB PAGE →
+                      </Link>
+                    )}
+                  </div>
+                ))}
+              </div>
+              {v.clubsRest.length > 0 && (
+                <p className="ap2-clubrest">
+                  Also in {P.their} episode:{" "}
+                  {v.clubsRest.map((c, i) => (
+                    <span key={c.name}>
+                      {i > 0 && (i === v.clubsRest.length - 1 ? " and " : ", ")}
+                      <Nm n={c} />
+                    </span>
+                  ))}
+                </p>
+              )}
+              <p className="ap2-small">
+                {v.clubsTotal} club{v.clubsTotal === 1 ? "" : "s"} in {P.their} episode
+                {v.clubsTotal > v.clubs.length ? `, ${v.clubs.length} shown` : ""}. Click a ticket:
+                the club's page. Click ▶ {P.their} moments: the Timestamp tab, only that club.
+              </p>
+            </div>
+          )}
+          {(v.places.length > 0 || v.events.length > 0) && (
+            <div>
+              <H>Places and nights out</H>
+              {v.places.length > 0 && (
+                <>
+                  <h3 className="ap2-h3">Places</h3>
+                  <ul className="ap2-lines">
+                    {v.places.map((p) => (
+                      <li key={p.name}>
+                        <Nm n={p} /> · {p.line} <T ep={v.id} t={p.time} />
+                      </li>
+                    ))}
+                  </ul>
+                  {v.placesMore > 0 && (
+                    <button
+                      type="button"
+                      className="ap2-more ap2-link"
+                      onClick={() => openClub("")}
+                    >
+                      + {v.placesMore} more places
+                    </button>
+                  )}
+                </>
+              )}
+              {v.events.length > 0 && (
+                <>
+                  <h3 className="ap2-h3">Events</h3>
+                  <ul className="ap2-lines">
+                    {v.events.map((p) => (
+                      <li key={p.name}>
+                        <Nm n={p} /> · {p.line} <T ep={v.id} t={p.time} />
+                      </li>
+                    ))}
+                  </ul>
+                </>
+              )}
+            </div>
+          )}
+        </section>
+      )}
+
+      <LibraryJukebox v={v} />
+
+      {v.tips.length > 0 && (
+        <section className="ap2-sec">
+          <H>Who to interview next</H>
+          <div className="ap2-cards">
+            {v.tips.map((t) => (
+              <div key={t.name} className="ap2-tip">
+                <p className="ap2-tags">
+                  <b className="pk">{t.tag}</b>
+                  {t.part && <b className="yl">{t.part}</b>}
+                </p>
+                <h3>
+                  <Nm n={t} />
+                </h3>
+                <p>{t.why}</p>
+                <p className="ap2-small">
+                  Said in {v.code.replace(" · ", " ")} <T ep={v.id} t={t.time} />
+                </p>
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
+      {v.ideas.length > 0 && (
+        <section className="ap2-sec">
+          <H>To be published</H>
+          <div className="ap2-cards">
+            {v.ideas.map((t) => (
+              <div key={t.title} className="ap2-tip">
+                <p className="ap2-tags">
+                  <b className="gr">{t.kind}</b>
+                  <b className="yl">{t.status}</b>
+                </p>
+                <h3>{t.title}</h3>
+                <p>{t.text}</p>
+                <p className="ap2-small">
+                  Said in {v.code.replace(" · ", " ")} <T ep={v.id} t={t.time} />
+                  {t.note && <> · {t.note}</>}
+                </p>
+              </div>
+            ))}
+          </div>
+          <Link to="/library" search={{ cat: "publish-this" } as never} className="ap2-dark">
+            What do you want to be made? Tell us →
+          </Link>
+        </section>
+      )}
+    </>
+  );
+}
+
+// Baseline (Lisa 2 Dec): Top of the drop = every other Night Fever guest who names the guest, as a row of their
+// polaroids (like "The people <First> talks about"); each one opens that guest's AFTERPARTY.
+// Baseline (Lisa 4 Dec): every polaroid in these rows is one white frame with the name + line written inside it, under
+// the photo, like the main polaroids (not under the frame).
+function DropRows({ v }: { v: Ap2View }) {
+  const [all, setAll] = useState(false);
+  const rows = all ? v.dropRows : v.dropRows.slice(0, 6);
+  return (
+    <div className="ap2-drops">
+      <p className="ap2-sub">
+        Top of the drop · every other Night Fever guest who names {v.first}. Check out their
+        AFTERPARTIES
+      </p>
+      <div className="ap2-gang">
+        {rows.map((r) => (
+          <Link key={r.episode} to={episodePath(r.episode as never)} className="ap2-gp ap2-dp">
+            <span className="ap2-gpi">
+              {r.face ? (
+                <img src={r.face} alt="" loading="lazy" />
+              ) : (
+                <Face src={undefined} label={r.guest} />
+              )}
+            </span>
+            <span className="ap2-cap">
+              <span className="ap2-nm">{r.guest}</span>
+              <span className="ap2-dpl">
+                {r.code} ·{" "}
+                {r.mentions > 0
+                  ? `${r.mentions} mention${r.mentions === 1 ? "" : "s"}`
+                  : `named ${r.count}×`}
+              </span>
+            </span>
+          </Link>
+        ))}
+      </div>
+      {v.dropRows.length > 6 && (
+        <button type="button" className="ap2-more ap2-link" onClick={() => setAll(!all)}>
+          {all ? "less" : `+ ${v.dropRows.length - 6} more AFTERPARTIES`}
+        </button>
+      )}
+    </div>
+  );
+}
+
+/** <First>'s Library (left) and the AFTERPARTY Jukebox (right): Side A adds clips until it ends level with the Library. */
+function LibraryJukebox({ v }: { v: Ap2View }) {
+  const F = v.first;
+  const P = v.pronoun;
+  const libRef = useRef<HTMLDivElement>(null);
+  const jbRef = useRef<HTMLDivElement>(null);
+  const sleeveRef = useRef<HTMLDivElement>(null);
+  const [n, setN] = useState(Math.min(7, v.clips.length));
+  const hasLib = v.inside.length + v.library.length > 0;
+  useIso(() => {
+    const fit = () => {
+      const L = libRef.current;
+      const J = jbRef.current;
+      if (!J) return;
+      const rows = [...J.querySelectorAll<HTMLElement>(".ap2-jr")];
+      const base = Math.min(7, rows.length);
+      if (!L || window.innerWidth <= 860) {
+        rows.forEach((r, i) => (r.hidden = i >= base));
+        setN(base);
+        return;
+      }
+      // Desktop: add clips in episode order until the Jukebox ends level with the end of the Library.
+      const end = L.getBoundingClientRect().bottom;
+      rows.forEach((r) => (r.hidden = true));
+      let k = 0;
+      for (; k < rows.length; k++) {
+        rows[k]!.hidden = false;
+        if (J.getBoundingClientRect().bottom > end + 1 && k >= 3) {
+          rows[k]!.hidden = true;
+          break;
+        }
+      }
+      setN(k);
+    };
+    fit();
+    window.addEventListener("resize", fit);
+    document.fonts?.ready.then(fit);
+    return () => window.removeEventListener("resize", fit);
+  }, [v.clips.length, v.inside.length, v.library.length]);
+  // The xerox cut-out stands on the pink band: whole face and both shoulders, max 62% of the sleeve, right-aligned.
+  useIso(() => {
+    const fit = () => {
+      const s = sleeveRef.current;
+      const x = s?.querySelector<HTMLImageElement>(".ap2-xp");
+      const t = s?.querySelector<HTMLElement>(".ap2-jbt");
+      const nm = s?.querySelector<HTMLElement>(".ap2-big");
+      if (!s || !x || !t || !x.naturalWidth) return;
+      const S = s.getBoundingClientRect();
+      const band = t.getBoundingClientRect().top - S.top;
+      const top = (nm ? nm.getBoundingClientRect().bottom - S.top : 0) + 8;
+      const h = Math.max(40, band - top);
+      const w = Math.min(S.width * 0.62, (h * x.naturalWidth) / x.naturalHeight);
+      x.style.width = `${w}px`;
+      x.style.bottom = `${S.height - band}px`;
+    };
+    const img = sleeveRef.current?.querySelector<HTMLImageElement>(".ap2-xp");
+    img?.addEventListener("load", fit);
+    fit();
+    window.addEventListener("resize", fit);
+    document.fonts?.ready.then(fit);
+    return () => {
+      window.removeEventListener("resize", fit);
+      img?.removeEventListener("load", fit);
+    };
+  }, [v.cutout]);
+
+  const tile = (t: Ap2View["library"][number], foot: ReactNode) => (
+    <Link key={t.key} to={t.to as never} className="ap2-lt">
+      <span className="ap2-ltc">
+        <CoverFace d={t.design} />
+      </span>
+      <span className="ap2-ltn">{t.name}</span>
+      {foot}
+    </Link>
+  );
+  const ws = v.name.split(/\s+/);
+  return (
+    <section className={`ap2-sec ${hasLib ? "ap2-lj" : ""}`}>
+      {hasLib && (
+        <div ref={libRef}>
+          <H>{F}'s Library</H>
+          {v.inside.length > 0 && (
+            <>
+              <h3 className="ap2-h3">
+                {F} inside · {v.inside.length}
+              </h3>
+              <div className="ap2-tiles">
+                {v.inside.map((t) => tile(t, t.why && <span className="ap2-small">{t.why}</span>))}
+              </div>
+            </>
+          )}
+          {v.library.length > 0 && (
+            <>
+              <h3 className="ap2-h3">
+                {F}'s References · in episode order · {v.library.length}
+              </h3>
+              <div className="ap2-tiles">
+                {v.library.map((t) =>
+                  tile(
+                    t,
+                    t.time && (
+                      <span className="ap2-t ap2-tstat">
+                        <span aria-hidden="true">▶</span> {st(t.time)}
+                      </span>
+                    ),
+                  ),
+                )}
+              </div>
+            </>
+          )}
+          {v.hasLibraryPage && (
+            <Link to="/library/$slug" params={{ slug: v.slug }} className="ap2-dark">
+              Visit {F}'s Library →
+            </Link>
+          )}
+        </div>
+      )}
+      <div>
+        <H>The AFTERPARTY Jukebox</H>
+        <div className="ap2-jb" ref={jbRef}>
+          <div className="ap2-sleeve" ref={sleeveRef}>
+            <div className="ap2-big">
+              {ws.map((w, i) => (
+                <span key={i}>{w.toUpperCase()}</span>
+              ))}
+            </div>
+            <div className="ap2-sub2">
+              {P.their.toUpperCase()} NIGHT FEVER
+              <br />+ {v.clips.length} CLIPS
+            </div>
+            {v.cutout && <img className="ap2-xp" src={v.cutout} alt="" />}
+            <div className="ap2-jbt">
+              <span>
+                {v.code.replace(" · ", " ")} · {v.clips.length} clips · 45 rpm
+              </span>
+              <b>THE AFTERPARTY JUKEBOX</b>
+            </div>
+          </div>
+          <div className="ap2-back">
+            <p className="ap2-sm">TRACK 1 · starts here</p>
+            <div className="ap2-ep1">
+              <T ep={v.id} t="00:00:00" />
+              <span>
+                <b>
+                  Night Fever {v.code.replace(" · ", " ")} · {v.name}
+                </b>{" "}
+                · the whole WOW episode{v.episodeVideo ? "" : ", as sound"}
+                <em>
+                  {v.episodeVideo ? (
+                    <a
+                      href={`https://www.youtube.com/watch?v=${v.episodeVideo}`}
+                      target="_blank"
+                      rel="noreferrer"
+                    >
+                      ▶ Watch it on YouTube ↗
+                    </a>
+                  ) : (
+                    <>
+                      The video is on WOW Presents Plus only ·{" "}
+                      <a href={v.watchUrl} target="_blank" rel="noreferrer">
+                        Watch on WOW ↗
+                      </a>
+                    </>
+                  )}
+                </em>
+              </span>
+            </div>
+            {v.clips.length > 0 && (
+              <>
+                <p className="ap2-sm">
+                  SIDE A · in episode order · {n} of {v.clips.length}
+                </p>
+                {v.clips.map((c, i) => (
+                  <div key={i} className="ap2-jr" hidden={i >= n}>
+                    <T ep={v.id} t={c.time} />
+                    <span>
+                      <b>{c.name}</b> · {c.title}
+                    </span>
+                  </div>
+                ))}
+                <Link
+                  to="/jukebox"
+                  search={{ afterparty: v.id } as never}
+                  className="ap2-more ap2-link"
+                >
+                  Flip it: all {v.clips.length} clips →
+                </Link>
+              </>
+            )}
+            <div className="ap2-jbb">
+              {v.youtube && (
+                <a href={v.youtube.url ?? "#"} target="_blank" rel="noreferrer" className="yt">
+                  ▶ YouTube<small>{v.youtube.count} videos</small>
+                </a>
+              )}
+              {v.spotify && (
+                <a href={v.spotify.url} target="_blank" rel="noreferrer" className="sp">
+                  ♫ Spotify<small>{v.spotify.count} songs</small>
+                </a>
+              )}
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+const WHO_LABEL = { g: "", h: "The hosts", o: "Other guests", d: "With a date we know" } as const;
+
+function TimelineTab({ v }: { v: Ap2View }) {
+  const F = v.first;
+  const [f, setF] = useState<"all" | "g" | "h" | "o" | "d">("all");
+  const rows = v.timeline.filter((r) => f === "all" || r.who === f);
+  const eras = [...new Set(v.timeline.map((r) => r.era))];
+  const count = (k: Ap2TimeRow["who"]) => v.timeline.filter((r) => r.who === k).length;
+  return (
+    <section className="ap2-sec ap2-tl">
+      <div>
+        <H>{F.toUpperCase()}'S TIMELINE</H>
+        <div className="ap2-filters">
+          {(["all", "g", "h", "o", "d"] as const).map((k) => (
+            <button key={k} type="button" className={f === k ? "on" : ""} onClick={() => setF(k)}>
+              {k === "all" ? "Everything" : k === "g" ? F : WHO_LABEL[k]}{" "}
+              <small>{k === "all" ? v.timeline.length : count(k)}</small>
+            </button>
+          ))}
+        </div>
+        {eras.map((era) => {
+          const rs = rows.filter((r) => r.era === era);
+          if (!rs.length) return null;
+          return (
+            <div key={era} id={`era-${era.replace(/\W+/g, "-")}`} className="ap2-era">
+              <h3 className="ap2-erah">{era}</h3>
+              {rs.map((r, i) => (
+                <div key={i} className="ap2-tr">
+                  <span className="ap2-trt">
+                    {r.time ? (
+                      <T ep={r.episode ?? v.id} t={r.time} />
+                    ) : (
+                      <span className="ap2-small">{r.when}</span>
+                    )}
+                  </span>
+                  <div>
+                    <p>
+                      <span className={`ap2-chip ${r.who}`}>
+                        {r.who === "o" && r.face && <img src={r.face} alt="" />}
+                        {r.who === "g"
+                          ? F
+                          : r.who === "h"
+                            ? (r.speaker ?? "Host")
+                            : r.who === "o"
+                              ? r.speaker
+                              : "Our data"}
+                        {r.code && r.who !== "d" && ` · ${r.code}`}
+                      </span>{" "}
+                      {r.when && <b>{r.when}</b>}
+                      {r.when && r.text && " · "}
+                      {r.text}
+                      {r.source && <span className="ap2-small"> ({r.source})</span>}
+                    </p>
+                    {r.quote && <p className="ap2-tq">“{r.quote}”</p>}
+                  </div>
+                </div>
+              ))}
+            </div>
+          );
+        })}
+      </div>
+      <aside className="ap2-side">
+        <h3 className="ap2-h3">Jump to</h3>
+        <ul>
+          {eras.map((e) => (
+            <li key={e}>
+              <a href={`#era-${e.replace(/\W+/g, "-")}`}>{e}</a>
+            </li>
+          ))}
+        </ul>
+        <h3 className="ap2-h3">Who is talking</h3>
+        <p>
+          <span className="ap2-chip g">{F}</span> <span className="ap2-chip h">Host</span>{" "}
+          <span className="ap2-chip o">Other guest</span>{" "}
+          <span className="ap2-chip d">Our data</span>
+        </p>
+        <h3 className="ap2-h3">Sources</h3>
+        <p className="ap2-small">
+          ▶ rows: the episode transcripts, each played from its moment. "Our data" rows: dates from
+          our own pages ({F}'s page and the Timeline), never guessed.
+        </p>
+      </aside>
+    </section>
+  );
+}
+
+type Sort = "here" | "all" | "time";
+const CHIPS = [
+  "People",
+  "Clubs",
+  "Places",
+  "Books & magazines",
+  "Film & TV",
+  "Music",
+  "Events",
+  "Organisations",
+  "Fashion",
+  "Night Fever guests",
+];
+
+function TimestampTab({
+  v,
+  club,
+  setClub,
+}: {
+  v: Ap2View;
+  club: string | null;
+  setClub: (c: string | null) => void;
+}) {
+  const [sort, setSort] = useState<Sort>("here");
+  const [cat, setCat] = useState("Everything");
+  const list = useMemo(() => {
+    const rs = v.refs.filter((r) =>
+      club
+        ? r.name === club
+        : club === ""
+          ? r.chip === "Places"
+          : cat === "Everything" || r.chip === cat,
+    );
+    return [...rs].sort((a, b) =>
+      sort === "time"
+        ? toSeconds(a.time) - toSeconds(b.time)
+        : sort === "all"
+          ? b.everywhere - a.everywhere || b.mentions - a.mentions
+          : b.mentions - a.mentions || toSeconds(a.time) - toSeconds(b.time),
+    );
+  }, [v.refs, sort, cat, club]);
+  const counts = (c: string) => v.refs.filter((r) => r.chip === c).length;
+  return (
+    <section className="ap2-sec">
+      <div className="ap2-player">
+        <button type="button" className="ap2-listen" onClick={() => playEpisodeAt(v.id, 0)}>
+          ▶ Listen
+        </button>
+        <span className="ap2-small">Listen started here · click any time code to jump</span>
+      </div>
+      <div className="ap2-filters">
+        <span className="ap2-small">Sort:</span>
+        {(
+          [
+            ["here", "Most mentioned here"],
+            ["all", "Most mentioned across all"],
+            ["time", "Timestamp"],
+          ] as [Sort, string][]
+        ).map(([k, l]) => (
+          <button
+            key={k}
+            type="button"
+            className={sort === k ? "on" : ""}
+            onClick={() => setSort(k)}
+          >
+            {l}
+          </button>
+        ))}
+      </div>
+      <div className="ap2-filters">
+        {["Everything", ...CHIPS.filter((c) => counts(c) > 0)].map((c) => (
+          <button
+            key={c}
+            type="button"
+            className={cat === c && club === null ? "on" : ""}
+            onClick={() => {
+              setClub(null);
+              setCat(c);
+            }}
+          >
+            {c} <small>{c === "Everything" ? v.refs.length : counts(c)}</small>
+          </button>
+        ))}
+        {club !== null && (
+          <button type="button" className="on" onClick={() => setClub(null)}>
+            {club || "Places"} ✕
+          </button>
+        )}
+      </div>
+      <ul className="ap2-ts">
+        {list.map((r, i) => (
+          <li key={r.name + i}>
+            <T ep={v.id} t={r.time} />
+            <div>
+              <p>
+                <span className="ap2-cat">{r.chip}</span> <Nm n={r} className="ap2-tsn" />
+              </p>
+              <p className="ap2-small">{r.context}</p>
+              {r.heard && <p className="ap2-small">heard as “{r.heard}”</p>}
+            </div>
+            <span className="ap2-x2">{r.mentions}× here</span>
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
