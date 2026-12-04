@@ -17,7 +17,13 @@ import { defineConfig } from "@lovable.dev/vite-tanstack-config";
  * page asked for pictures that were never uploaded (404). This copies those folders into the browser build under the same
  * names (same content -> same hash, and identical files are written once), so the addresses the server hands out exist.
  */
-const SERVER_ONLY_PICTURE_DIRS = ["src/assets/people", "src/assets/clubs"];
+const SERVER_ONLY_PICTURE_DIRS = [
+  "src/assets/people",
+  "src/assets/clubs",
+  // The redesigned AFTERPARTY pages (src/lib/afterparty-v2.server.ts): Jukebox cut-outs and people thumbnails.
+  "src/assets/jukebox-cutouts",
+  "src/assets/people-thumbs",
+];
 
 function serverOnlyPictures(): Plugin {
   let root = process.cwd();

@@ -101,9 +101,15 @@ function cacheKey(request: Request): Request {
   return new Request(url.toString(), { method: "GET" });
 }
 
-function withCacheHeader(response: Response, state: string): Response {
+// Why the cache answered as it did (4 Dec 2026: live pages said "miss" on every load). Shown in x-afterparty-cache-note:
+// whether Cloudflare's waitUntil was found, how the last save of a page into the cache went, and why a page wasn't kept.
+let lastSave = "none yet";
+let lastLookup = "none yet";
+
+function withCacheHeader(response: Response, state: string, note?: string): Response {
   const out = new Response(response.body, response);
   out.headers.set("x-afterparty-cache", state);
+  if (note) out.headers.set("x-afterparty-cache-note", note);
   out.headers.delete(CACHED_AT);
   return out;
 }
@@ -121,7 +127,12 @@ async function store(cache: Cache, key: Request, response: Response): Promise<vo
   const copy = new Response(response.body, response);
   copy.headers.set("cache-control", `public, max-age=${KEEP_SECONDS}`);
   copy.headers.set(CACHED_AT, String(Date.now()));
-  await cache.put(key, copy);
+  try {
+    await cache.put(key, copy);
+    lastSave = `ok ${new Date().toISOString()}`;
+  } catch (err) {
+    lastSave = `failed: ${err instanceof Error ? err.message : String(err)}`.slice(0, 200);
+  }
 }
 
 /** Answers a page visit from the cache when it can; otherwise `render` builds it (and a copy is kept). */
@@ -140,8 +151,10 @@ export async function withPageCache(
   let kept: Response | undefined;
   try {
     kept = await cache.match(key);
-  } catch {
+    lastLookup = kept ? "found" : "not found";
+  } catch (err) {
     kept = undefined;
+    lastLookup = `failed: ${err instanceof Error ? err.message : String(err)}`.slice(0, 200);
   }
   if (kept) {
     const fresh = isFresh(Number(kept.headers.get(CACHED_AT)), Date.now());
@@ -156,10 +169,18 @@ export async function withPageCache(
     if (fresh || wait) return withCacheHeader(kept, fresh ? "hit" : "stale");
   }
   const response = await render();
-  if (!keepable(response)) return withCacheHeader(response, "miss");
+  if (!keepable(response)) {
+    const cc = response.headers.get("cache-control") ?? "-";
+    const why = `not kept: status ${response.status}, type ${response.headers.get("content-type") ?? "-"}, cookie ${response.headers.has("set-cookie") ? "yes" : "no"}, cache-control ${cc}`;
+    return withCacheHeader(response, "miss", why);
+  }
   const [forVisitor, forCache] = response.body ? response.body.tee() : [null, null];
   const visitorResponse = new Response(forVisitor, response);
   const saving = store(cache, key, new Response(forCache, response)).catch(() => undefined);
   if (wait) wait(saving);
-  return withCacheHeader(visitorResponse, "miss");
+  return withCacheHeader(
+    visitorResponse,
+    "miss",
+    `waitUntil ${wait ? "yes" : "no"}; lookup ${lastLookup}; last save ${lastSave}; build ${BUILD_ID}`,
+  );
 }

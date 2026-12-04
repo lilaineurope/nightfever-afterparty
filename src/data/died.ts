@@ -140,6 +140,8 @@ export const DIED: ReadonlySet<string> = new Set([
   "william-f-buckley-jr",
   "yul-brynner",
   "yvonne-craig",
+  // People data clean-up (4 Dec 2026): Mac web check - American Fabulous (1992) film page, LA Filmforum archive.
+  "jeffrey-strouth",
 ]);
 
 /** Black outline: has an In memoriam page or has died. */
