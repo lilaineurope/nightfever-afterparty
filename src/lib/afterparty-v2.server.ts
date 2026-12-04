@@ -109,12 +109,28 @@ function faceOf(slug: string | undefined): string | undefined {
   if (ep) return polaroidThumb(ep, 240);
   return PERSON_PORTRAITS[slug]?.polaroid;
 }
+// 240px copies of the person photos (scripts/people-photo-thumbs.py) for the polaroid rows - the 1024px photos stay the masters.
+const PEOPLE_PHOTOS = import.meta.glob("../assets/people/*-photo.webp", {
+  eager: true,
+  import: "default",
+}) as Record<string, string>;
+const PEOPLE_THUMBS = import.meta.glob("../assets/people-thumbs/*-240.webp", {
+  eager: true,
+  import: "default",
+}) as Record<string, string>;
 /** The square photo only (no printed frame), for the polaroid rows that write the name + line in their own frame. */
 function picOf(slug: string | undefined): string | undefined {
   if (!slug) return undefined;
   const ep = afterpartyForSlug(slug);
   if (ep) return polaroidThumb(ep, 240);
-  return PERSON_PORTRAITS[slug]?.photo;
+  const photo = PERSON_PORTRAITS[slug]?.photo;
+  if (!photo) return undefined;
+  const key = Object.keys(PEOPLE_PHOTOS).find((k) => PEOPLE_PHOTOS[k] === photo);
+  const name = key
+    ?.split("/")
+    .pop()
+    ?.replace(/\.webp$/, "");
+  return (name && PEOPLE_THUMBS[`../assets/people-thumbs/${name}-240.webp`]) || photo;
 }
 
 const yearOf = (s: string): number | undefined => {
