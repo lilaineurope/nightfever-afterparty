@@ -1,5 +1,7 @@
 import "@fontsource/covered-by-your-grace/400.css";
 import type { ReactNode } from "react";
+import { TimestampLabel } from "@/components/episode-player";
+import type { PostLabel } from "@/lib/object-print";
 
 // Music is an LP sleeve, films and TV are a 35mm frame (Lisa, 4 Dec 2026: "make everything music like a lp cover like with
 // Martha's work" and "make everything movie a box with 35mm design"). People stay polaroids, clubs stay photo tickets.
@@ -107,6 +109,41 @@ export function FilmFrame({
           the year at most; the episode and its ▶ timestamp sit under the frame, outside the link. */}
       {!bare && year && <span className="nf-35-ln">{year}</span>}
       {corner && <span className="nf-35-cn">{corner}</span>}
+    </span>
+  );
+}
+
+/** Books and magazines (Lisa, 4 Dec 2026, styleguide: "yes for books and magazine - the ID code line should also say book or
+ *  magazine and add the pink bookmark"): the real cover whole, as it came in the post - a typed white mailing label on the
+ *  lower cover (AFTERPARTY · BOOK / MAGAZINE, title, a second line, episode ▶ time; no barcode - "take the registration code line away") and a pink ribbon bookmark
+ *  the length of the cover ("fit the bookmark to the length of the item, don't overrun"). Books stand 2:3, magazines and newspapers 3:4. No cover: a typed photocopy cover in the same
+ *  object, never invented art. Styles: .nf-ml in src/styles.css. */
+export function MailCover({ name, src, label }: { name: string; src?: string | undefined; label: PostLabel }) {
+  const wide = label.kind === "Magazine" || label.kind === "Newspaper" || label.kind === "Column";
+  return (
+    <span className={`nf-ml${wide ? " mag" : ""}`}>
+      <span className="nf-ml-cv">
+        {src ? (
+          <img src={src} alt={`Cover of ${name}`} loading="lazy" decoding="async" />
+        ) : (
+          <span className="nf-ml-ty" aria-hidden="true">
+            <span className="k">{label.kind}</span>
+            <b>{name}</b>
+            {label.sub && <i>{label.sub}</i>}
+          </span>
+        )}
+        <span className="nf-ml-rb" aria-hidden="true" />
+        <span className="nf-ml-lbl">
+          <span className="h">AFTERPARTY · {label.kind}</span>
+          <b>{name}</b>
+          {label.sub && <i>{label.sub}</i>}
+          {label.code && (
+            <span className="cd">
+              <span className="ep">{label.code}</span> {label.time && <TimestampLabel time={label.time} />}
+            </span>
+          )}
+        </span>
+      </span>
     </span>
   );
 }

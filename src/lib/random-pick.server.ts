@@ -14,6 +14,7 @@ import { CLUB_PROFILES } from "@/data/club-profiles";
 import { CLUB_TICKETS } from "@/data/club-tickets";
 import { CLUB_NIGHTS } from "@/data/club-nights";
 import { BOOK_SHELVES, bookClub, type CollectionItem } from "@/data/collections";
+import { epCode, postKind, ticketPrint } from "@/lib/object-print";
 import { movingImages, SCREEN_SHELVES } from "@/data/moving-images";
 import { coverFor } from "@/data/library-covers";
 import { sleeveFor, songSleeve } from "@/data/song-sleeves";
@@ -127,6 +128,7 @@ function buildPools(): Pools {
         href: cardPath(slug),
         pic: pictureOf(e),
         line: `${where} · ${c.opened}–${c.closed}`,
+        ticket: ticketPrint(c),
       },
     ];
   });
@@ -167,6 +169,12 @@ function buildPools(): Pools {
         href: cardPath(it.slug),
         pic: { src: cover.src },
         line: droppedLine(it),
+        post: {
+          kind: postKind(it.shelf),
+          sub: it.moments[0] ? `Dropped by ${it.moments[0].guest}` : undefined,
+          code: it.moments[0] ? epCode(it.moments[0].code) : undefined,
+          time: it.moments[0]?.time,
+        },
       },
     ];
   });
