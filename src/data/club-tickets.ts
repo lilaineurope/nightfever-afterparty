@@ -6,6 +6,16 @@ import muddClubJukebox from "@/assets/club-tickets/mudd-club-jukebox.webp";
 import limelight from "@/assets/club-tickets/limelight.webp";
 import palladium from "@/assets/club-tickets/palladium.webp";
 import palladiumJukebox from "@/assets/club-tickets/palladium-jukebox.webp";
+import palladiumWarholBasquiat from "@/assets/club-tickets/palladium-warhol-basquiat-1985.webp";
+import palladiumHolly from "@/assets/club-tickets/palladium-holly-woodlawn-1986.webp";
+import palladiumBoyGeorge from "@/assets/club-tickets/palladium-boy-george-1985.webp";
+import palladiumHaring from "@/assets/club-tickets/palladium-haring-party-of-life-1986.webp";
+import palladiumMusto from "@/assets/club-tickets/palladium-musto-downtown-1986.webp";
+import palladiumMadonna from "@/assets/club-tickets/palladium-madonna-homecoming-1985.webp";
+import palladiumGraceJones from "@/assets/club-tickets/palladium-grace-jones-1985.webp";
+import palladiumMensClub from "@/assets/club-tickets/palladium-brill-mens-club-1986.webp";
+import palladiumNeiman from "@/assets/club-tickets/palladium-neiman-card-1986.webp";
+import palladiumAlig from "@/assets/club-tickets/palladium-alig-filthy-mouth-1987.webp";
 import tunnel from "@/assets/club-tickets/tunnel.webp";
 import club57 from "@/assets/club-tickets/club-57.webp";
 import club57Jukebox from "@/assets/club-tickets/club-57-jukebox.webp";
@@ -253,4 +263,92 @@ export const JUKEBOX_PICTURES: Record<string, ClubTicket> = {
     credit: "John Savas \"Got to Be Hip\" flyer, Club 57, 1979 - Gallery 98",
     href: "https://gallery98.org/2024/john-savas-got-to-be-hip-flyer-club-57-1979/",
   },
+};
+
+/** More real posters and cards of a club for the Library and the club page's "The posters" (Lisa, 4 Dec 2026, Palladium:
+ *  "any more posters from palladium which we can add?" - she picked 1, 10 and 6 first, then "keep all the posters"). Keyed
+ *  "<slug>:extra<n>" in CLUB_PIECES (src/data/cover-art.ts). Not used on the Clubs page or the Jukebox. */
+export const MORE_PIECES: Record<string, ClubTicket[]> = {
+  palladium: [
+    {
+      src: palladiumWarholBasquiat,
+      w: 800,
+      h: 1228,
+      alt: "Yellow Palladium poster: Warhol and Basquiat in boxing gloves, \"Warhol * Basquiat Paintings\", Saturday 14 September 1985",
+      credit: "Warhol / Basquiat \"Paintings\" party poster, Palladium, 14 Sep 1985 - Gallery 98",
+      href: "https://gallery98.org/2023/warhol-basquiat-pantings-poster-for-promotional-party-photo-by-michael-halsband-palladium-1985/",
+    },
+    {
+      src: palladiumBoyGeorge,
+      w: 800,
+      h: 1090,
+      alt: "Palladium card for Boy George's birthday party: photo collage, \"Eleven PM, June 14, 1985, Palladium, dress black\"",
+      credit: "Boy George birthday party card, Palladium, 14 Jun 1985 - Gallery 98",
+      href: "https://gallery98.org/2025/palladium-boy-george-birthday-party-card-1985/",
+    },
+    {
+      src: palladiumHolly,
+      w: 800,
+      h: 1028,
+      alt: "Holly Woodlawn's 40th birthday card for the Palladium, with Andy Warhol's \"Happy Birthday Holly\" lips insert",
+      credit: "Holly Woodlawn 40th birthday card with Andy Warhol insert, Palladium, 1986 - Gallery 98",
+      href: "https://gallery98.org/2020/palladium-andy-warhol-happy-birthday-for-holly-woodlawn-folded-card-and-invite-1986/",
+    },
+    {
+      src: palladiumHaring,
+      w: 800,
+      h: 835,
+      alt: "Keith Haring's round cloth cut-out for his Third Annual Party of Life at the Palladium: a globe in a ring of his figures",
+      credit: "Keith Haring, Third Annual Party of Life cloth cut-out, Palladium, 21 May 1986 - Gallery 98",
+      href: "https://gallery98.org/2025/palladium-keith-harings-third-annual-party-of-life-cloth-cut-out-1986/",
+    },
+    {
+      src: palladiumMusto,
+      w: 800,
+      h: 1299,
+      alt: "Pink Random House card for Michael Musto's \"Downtown\" publication party at the Palladium, with Gabriel Rotello's Downtown Follies",
+      credit: "Michael Musto \"Downtown\" publication party card, Palladium, 28 May 1986 - Gallery 98",
+      href: "https://gallery98.org/2018/palladium-michael-mustos-downtown-party-card-1986/",
+    },
+    {
+      src: palladiumMadonna,
+      w: 800,
+      h: 1161,
+      alt: "Palladium postcard invitation to a homecoming party for Madonna: Madonna in pink satin",
+      credit: "Madonna homecoming party card, Palladium, 1985 - Gallery 98",
+      href: "https://gallery98.org/2018/palladium-madonna-homecoming-party-card-1985/",
+    },
+    {
+      src: palladiumGraceJones,
+      w: 800,
+      h: 1101,
+      alt: "Palladium folded card with Grace Jones, 20 December 1985",
+      credit: "Grace Jones folded card, Palladium, 20 Dec 1985 - Gallery 98",
+      href: "https://gallery98.org/2021/palladium-grace-jones-folded-card-1985/",
+    },
+    {
+      src: palladiumMensClub,
+      w: 800,
+      h: 501,
+      alt: "Dianne Brill's Men's Club card for the Palladium: Dianne Brill with a row of men in uniform",
+      credit: "Dianne Brill's Men's Club card, Palladium, 1986 - Gallery 98",
+      href: "https://gallery98.org/2018/palladium-dianne-brills-mens-club-folded-card-and-postcard-1986/",
+    },
+    {
+      src: palladiumNeiman,
+      w: 800,
+      h: 1111,
+      alt: "Palladium card for Nikki Haskell's birthday with a blue LeRoy Neiman drawing of a dancing couple",
+      credit: "Nikki Haskell birthday card, LeRoy Neiman drawing, Palladium, c. 1986 - Gallery 98",
+      href: "https://gallery98.org/2021/palladium-leroy-neiman-nick-ashford-valerie-simpson-cindy-birdsong-card-c-1986/",
+    },
+    {
+      src: palladiumAlig,
+      w: 800,
+      h: 524,
+      alt: "Michael Alig's Filthy Mouth Contest card for the Palladium: four club kids covering their mouths",
+      credit: "Michael Alig's Filthy Mouth Contest card, Palladium, 1987 - Gallery 98",
+      href: "https://gallery98.org/2025/palladium-michael-alig-filthy-mouth-contest-card-1987/",
+    },
+  ],
 };
