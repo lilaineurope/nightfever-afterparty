@@ -241,16 +241,8 @@ export function AfterpartyV2Page({ v }: { v: Ap2View }) {
             </div>
           </div>
           <div className="ap2-right" ref={rightRef}>
-            {/* Baseline v3 (Lisa 4 Dec 2026): no "AFTERPARTY #" on top (23:18); Hall of Fame and Great Connector are
-                off every page for now (23:52). The pink label keeps the guest's ranking: how often the other
-                guests name them. James keeps his host line. */}
-            {(() => {
-              const top = [
-                ...(v.badge && !/HALL OF FAME|CONNECTOR/i.test(v.badge) ? [v.badge] : []),
-                ...(v.rank ? [`NAMED BY OTHER GUESTS · ${v.rank.toUpperCase()}`] : []),
-              ];
-              return top.length > 0 ? <p className="ap2-label">★ {top.join(" · ")}</p> : null;
-            })()}
+            {/* Baseline v3 (Lisa 4 Dec 2026, 23:57): no pink label on top at all (no AFTERPARTY #, no Hall of Fame,
+                Great Connector or ranking). The dates line opens the box. */}
             <p className="ap2-dates">
               {/* One line (baseline, Lisa 4 Dec 2026) */}
               <span className="ap2-dates-rel">Released on </span>WOW {v.released} · {v.runtime} ·
