@@ -99,6 +99,10 @@ export const SAME_AS: Record<string, string> = {
   "julie-jules": "julie-jewels",
   // He spells it Michael Tronn (his own site, Wikipedia's Club Kids); the transcripts heard "Tron" (Lisa, 28 Nov 2026: "spelling - check online").
   "michael-tron": "michael-tronn",
+  // S02E05 heard "Eric Conrad" (Connie's roommate and first door, 1990); S04E02, S06E02 and S06E06 have Erich Conrad, the host of
+  // Beige at B Bar - one man, who spells it Erich (New York magazine's Gay Power list 2001, The Standard 2014). Search pages,
+  // 4 Dec 2026: /explore/erich-conrad had its first Google click while his polaroid sat on the other card.
+  "eric-conrad": "erich-conrad",
 };
 
 // Brackets are dropped from names ("Heaven (London)" is the same Heaven), except where the bracket names a different

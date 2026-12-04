@@ -2741,7 +2741,8 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
   "lahoma-van-zandt": {
     first: "Lahoma",
     story:
-      "Drag queen from Atlanta, Larry Tee's partner in crime, who came to New York with RuPaul and Larry, lived in Nelson Sullivan's house, co-hosted Celebrity Club in the Tunnel basement with Larry - 'the king and queen of Manhattan', he says - and later hung up the wig for publishing.",
+      // Whole first sentence = the Google description (search pages, 4 Dec 2026: the one long sentence was cut with "…").
+      "Atlanta drag queen, Larry Tee's partner in crime, who moved to New York with RuPaul and lived with Nelson Sullivan. With Larry, Lahoma co-hosted Celebrity Club in the Tunnel basement - 'the king and queen of Manhattan', he says - and later hung up the wig for publishing.",
     timeline: [
       ["Atlanta", "Larry Tee's partner in crime"],
       ["1987", "Moves in with Nelson Sullivan at 5 Ninth Avenue, up from Atlanta with RuPaul and Larry Tee"],
@@ -2753,6 +2754,35 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
     rooms: ["Celebrity Club", "Tunnel", "Disco 2000", "Limelight", "Roxy"],
     said: [{ episode: "s01e02", who: "Michael Musto", time: "00:38:35", quote: "Lahoma and RuPaul all moved to New York and lived with Nelson. And Lady Bunny was part of that." }],
     also: { heading: "The crowd", names: ["Nelson Sullivan", "Larry Tee", "RuPaul", "Lady Bunny", "Alexis DiBiasio", "Linda Simpson"] },
+  },
+  // Search pages, 4 Dec 2026: Google's first click on /explore/erich-conrad. One page for "Eric" (S02E05) and "Erich" (SAME_AS in
+  // entities.ts). Quotes from the Mac transcripts (read 4 Dec 2026; "Eric", "Bee Bar", "Dora" are how they heard it). Facts: New
+  // York magazine's "Gay Power 101" list via BizBash (5 Mar 2001: "party promoter and Chelsea Park social director ... the man
+  // behind B Bar's weekly Beige party"); The Standard, 1 Oct 2014 ("Erich Conrad Is NOT a Homophobe": Zig Zag, Thursdays at Le
+  // Bain for almost three years; Beige "lasted 17 years"); Out, May 2011 ("In Memoriam: Beige, But Never Boring"). Living person:
+  // the Donatella door story (S02E05 00:52:17) is left off - Connie calls it folklore.
+  "erich-conrad": {
+    first: "Erich",
+    story:
+      "New York party host who ran Beige, the Tuesday night at B Bar on the Bowery, for seventeen years. In 1990 he shared a flat on Avenue B with Connie Fleming, Mr. Pearl and Chiclet, and Connie's first door was with him; at Club USA he did the door of the Mugler room. At Beige the room mixed club kids, fashion and old legends - Lincoln met Karl Lagerfeld there, James had dinner with Taylor Mead - and, as Fenton remembers, Erich gave out a lot of free dinners. After Beige came Zig Zag, Thursdays at Le Bain.",
+    timeline: [
+      ["1990", "Shares a flat on Avenue B with Connie Fleming, Mr. Pearl and Chiclet; Connie does her first door with him"],
+      ["Early 90s", "Does the door of the Mugler room at Club USA"],
+      ["c. 1994", "Starts Beige, Tuesday nights at B Bar on the Bowery"],
+      ["2001", "On New York magazine's \"Gay Power 101\" list as the man behind Beige"],
+      ["2011", "Beige ends after seventeen years"],
+      ["2010s", "Zig Zag, Thursday nights at Le Bain at the Standard, High Line"],
+    ],
+    liftedUp: ["Connie Fleming"],
+    rooms: ["Beige", "Club USA", "Le Bain"], // B Bar is the Bowery Bar card, same pin as Beige: one pin
+    said: [
+      { episode: "s06e06", who: "Lincoln Palsgrove IV", time: "01:08:04", context: "Lincoln on his night off in the 90s", quote: "The main night that I was not working that I loved going out was Tuesday nights at Beige, Erich Conrad's Beige at B Bar... It would always be a mix of people. I remember meeting Karl Lagerfeld there and thinking, what's he doing here? And it just was a really fun night." },
+      { episode: "s06e06", who: "Lincoln Palsgrove IV", time: "01:09:12", context: "Fenton: \"Erich, he did give out a lot of free dinners, didn't he?\"", quote: "He did. Bless his heart. He was a very good host." },
+      { episode: "s06e06", who: "James St. James", time: "01:08:43", context: "James on Beige", quote: "I always remember having dinner with Taylor Mead there and Anthony Haden-Guest. You didn't really see legends like that anymore in the club scene." },
+      { episode: "s06e02", who: "Christina Visca", time: "00:37:58", context: "Christina on the small rooms upstairs at Club USA", quote: "And then you had the beginning of Erich Conrad. He used to do the door for the Mugler Room... They started out in the small little rooms up there." },
+      { episode: "s02e05", who: "Connie Fleming", time: "00:50:09", context: "James: \"You started with Erich, right? With Erich Conrad.\"", quote: "In nineteen ninety, that was my first door." },
+    ],
+    also: { heading: "Erich's crowd", names: ["Connie Fleming", "Mr. Pearl", "Chiclet", "Mickey Boardman", "Lincoln Palsgrove IV", "Christina Visca", "Karl Lagerfeld", "Taylor Mead", "Anthony Haden-Guest"] },
   },
   "clara-the-carefree-chicken": {
     first: "Clara",

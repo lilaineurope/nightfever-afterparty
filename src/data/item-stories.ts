@@ -800,4 +800,10 @@ const CLIPS: Record<string, NonNullable<ItemStory["film"]>> = {
 
 const MERGED: Record<string, ItemStory> = { ...(AUTO as Record<string, ItemStory>), ...HAND };
 for (const [slug, film] of Object.entries(CLIPS)) if (MERGED[slug] && !MERGED[slug]!.film) MERGED[slug] = { ...MERGED[slug]!, film };
+// Search lines for pages whose story is the automatic one (search pages, 4 Dec 2026: Google sent a visitor to the
+// Mapplethorpe film, whose description was only the row note "Fenton and Randy's documentary, launched at LACMA").
+const SEARCH_LINES: Record<string, string> = {
+  "mapplethorpe-look-at-the-pictures": "Fenton Bailey and Randy Barbato's 2016 film about the photographer Robert Mapplethorpe.",
+};
+for (const [slug, search] of Object.entries(SEARCH_LINES)) if (MERGED[slug] && !MERGED[slug]!.search) MERGED[slug] = { ...MERGED[slug]!, search };
 export const ITEM_STORIES: Record<string, ItemStory> = MERGED;

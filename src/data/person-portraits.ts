@@ -214,8 +214,8 @@ import biancaJaggerPhoto from "@/assets/people/bianca-jagger-photo.webp";
 import biancaJaggerPolaroid from "@/assets/people/bianca-jagger-polaroid.webp";
 import cindyAdamsPhoto from "@/assets/people/cindy-adams-photo.webp";
 import cindyAdamsPolaroid from "@/assets/people/cindy-adams-polaroid.webp";
-import ericConradPhoto from "@/assets/people/eric-conrad-photo.webp";
-import ericConradPolaroid from "@/assets/people/eric-conrad-polaroid.webp";
+import ericConradPhoto from "@/assets/people/erich-conrad-photo.webp";
+import ericConradPolaroid from "@/assets/people/erich-conrad-polaroid.webp";
 import idalisDeleoNPhoto from "@/assets/people/idalis-deleo-n-photo.webp";
 import idalisDeleoNPolaroid from "@/assets/people/idalis-deleo-n-polaroid.webp";
 import nickCavePhoto from "@/assets/people/nick-cave-photo.webp";
@@ -1275,7 +1275,7 @@ export const PERSON_PORTRAITS: Record<string, PersonPortrait> = {
   "thairin-smothers": { photo: thairinSmothersPhoto, polaroid: thairinSmothersPolaroid, focus: "30%", credit: "Illustration made with Gemini, not a photo" },
   "bianca-jagger": { photo: biancaJaggerPhoto, polaroid: biancaJaggerPolaroid, focus: "30%", credit: "Illustration made with Gemini, not a photo" },
   "cindy-adams": { photo: cindyAdamsPhoto, polaroid: cindyAdamsPolaroid, focus: "30%", credit: "Illustration made with Gemini, not a photo" },
-  "eric-conrad": { photo: ericConradPhoto, polaroid: ericConradPolaroid, focus: "30%", credit: "Illustration made with Gemini, not a photo" },
+  "erich-conrad": { photo: ericConradPhoto, polaroid: ericConradPolaroid, focus: "30%", credit: "Illustration made with Gemini, not a photo" },
   "idalis-deleo-n": { photo: idalisDeleoNPhoto, polaroid: idalisDeleoNPolaroid, focus: "30%", credit: "Illustration made with Gemini, not a photo" },
   "nick-cave": { photo: nickCavePhoto, polaroid: nickCavePolaroid, focus: "30%", credit: "Illustration made with Gemini, not a photo" },
   "pauley-perrette": { photo: pauleyPerrettePhoto, polaroid: pauleyPerrettePolaroid, focus: "30%", credit: "Illustration made with Gemini, not a photo" },
