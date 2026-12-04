@@ -386,7 +386,7 @@ function EntityPage() {
             // "Read about it" moves into the story box when it fits (Lisa, 28 Nov 2026, all pages): the short reads go there,
             // a diary's whole entry stays beside the poster in the Library box.
             read={clubReads.fit.length ? <ClubLibrary v={{ posters: [], reads: clubReads.fit }} name={e.name} /> : null}
-            library={e.clubLib && (e.clubLib.posters.length || clubReads.stay.length) ? <ClubLibrary v={{ ...e.clubLib, reads: clubReads.stay }} name={e.name} /> : null}
+            library={e.clubLib && (e.clubLib.posters.length || clubReads.stay.length) ? <ClubLibrary v={{ ...e.clubLib, reads: clubReads.stay }} name={e.name} slug={e.slug} /> : null}
             faces={e.faces}
           />
         )}
