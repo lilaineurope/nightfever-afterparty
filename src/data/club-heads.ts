@@ -46,6 +46,33 @@ import maxsFlyer from "@/assets/club-tickets/max-s-kansas-city.webp";
 import worldTicket from "@/assets/club-heads/world-ticket.webp";
 import worldNoEntiendes from "@/assets/club-heads/world-no-entiendes.webp";
 import worldOhJackie from "@/assets/club-heads/world-oh-jackie-oh.webp";
+// Batch 3 (Lisa, 4 Dec 2026: the next 10 headers).
+import sfTicket from "@/assets/club-heads/sound-factory-ticket.webp";
+import sfBg from "@/assets/club-heads/sound-factory-bg.webp";
+import sfBgPhone from "@/assets/club-heads/sound-factory-bg-phone.webp";
+import sfHaring from "@/assets/club-tickets/sound-factory.webp";
+import sfPride from "@/assets/club-heads/sound-factory-pride-1994.webp";
+import pgTicket from "@/assets/club-heads/paradise-garage-ticket.webp";
+import pgStub from "@/assets/club-tickets/paradise-garage.webp";
+import pgLevan from "@/assets/club-heads/paradise-garage-levan-1986.webp";
+import roxyTicket from "@/assets/club-heads/roxy-ticket.webp";
+import roxyKnockout from "@/assets/club-heads/roxy-knockout-1983.webp";
+import roxySaturdays from "@/assets/club-heads/roxy-saturdays.webp";
+import xenonTicket from "@/assets/club-heads/xenon-ticket.webp";
+import xenonPunk from "@/assets/club-tickets/xenon.webp";
+import xenonFiorucci from "@/assets/club-heads/xenon-fiorucci-1982.webp";
+import usaTicket from "@/assets/club-heads/club-usa-ticket.webp";
+import jackieTicket from "@/assets/club-heads/jackie-60-ticket.webp";
+import jackiePoetry from "@/assets/club-heads/jackie-60-poetry-burlesque.webp";
+import squeezeTicket from "@/assets/club-heads/squeezebox-ticket.webp";
+import cbgbTicket from "@/assets/club-heads/cbgb-ticket.webp";
+import cbgbBg from "@/assets/club-heads/cbgb-bg.webp";
+import cbgbBgPhone from "@/assets/club-heads/cbgb-bg-phone.webp";
+import cbgbBlondie from "@/assets/club-tickets/cbgb.webp";
+import cbgbErasers from "@/assets/club-heads/cbgb-erasers-1977.webp";
+import pepTicket from "@/assets/club-heads/peppermint-lounge-ticket.webp";
+import pepRaybeats from "@/assets/club-heads/peppermint-lounge-raybeats-1981.webp";
+import hurrahTicket from "@/assets/club-heads/hurrah-ticket.webp";
 
 export type ClubHeadQuote = {
   who: string;
@@ -70,7 +97,17 @@ export type ClubHead = {
     | "club-57"
     | "boy-bar"
     | "max-s-kansas-city"
-    | "world";
+    | "world"
+    | "sound-factory"
+    | "paradise-garage"
+    | "roxy"
+    | "xenon"
+    | "club-usa"
+    | "jackie-60"
+    | "squeezebox"
+    | "cbgb"
+    | "peppermint-lounge"
+    | "hurrah";
   /** Real photo behind the header (desktop and phone), when the look has one. */
   bg?: { photo: string; phone: string };
   /** The polaroid: a real square photo; the name and its line are written in the white frame. */
@@ -566,5 +603,375 @@ export const CLUB_HEADS: Record<string, ClubHead> = {
     stamp: "254 EAST 2ND STREET · EAST VILLAGE",
     credit:
       "Photo: inside the World, Kcboling, 1980s or early 90s, via Wikimedia Commons, public domain. Haoui Montaug's No Entiendes flyer and the Oh Jackie Oh! card - Gallery 98.",
+  },
+  // Batch 3 (Lisa, 4 Dec 2026: "1. And 2. Yes" - the next 10 headers): real photos or the club's own cards only.
+  // Sound Factory: the room at 530 West 27th Street (the same room in its Twilo years), the booth behind.
+  "sound-factory": {
+    look: "sound-factory",
+    bg: { photo: sfBg, phone: sfBgPhone },
+    polaroid: {
+      src: sfTicket,
+      alt: "The dance floor at 530 West 27th Street under neon rings and the mirror ball, the Sound Factory room in its Twilo years",
+      w: 564,
+      h: 480,
+      line: "The room at 530 West 27th Street",
+    },
+    pieces: [
+      {
+        src: sfHaring,
+        alt: "Keith Haring's dancing skeletons: Keith Haring and Sound Factory invite you to a costume party on Halloween, 1988",
+        w: 800,
+        h: 594,
+      },
+      {
+        src: sfPride,
+        alt: "Celebrating Life, Gay Pride Weekend at Sound Factory poster, two men in pink, photo by Hans Fahrmeyer, 1994",
+        w: 440,
+        h: 655,
+      },
+    ],
+    intro: [
+      "An after-hours house club in a Chelsea warehouse, opened by Christina Visca and Junior Vasquez: members only, no alcohol, midnight to noon.",
+      "Junior played songs that lasted forever under one mirror ball and four stacks of speakers, and the ballroom houses - the Xtravaganzas first - walked its runway in the morning.",
+    ],
+    quote: {
+      who: "Kevin Aviance",
+      episode: "s03e03",
+      code: "S3 E3",
+      time: "00:17:16",
+      quote:
+        "Sound Factory had the most incredible music... The songs would last forever and ever, and people would lose their mind.",
+      on: "on Junior's music",
+    },
+    crowdHeading: "Who danced till noon",
+    stamp: "530 WEST 27TH STREET · CHELSEA",
+    credit:
+      "Photos: the room in its Twilo years, Leest3, c. 2000, via Wikimedia Commons, public domain. Keith Haring + Sound Factory Halloween card, 1988, and the Gay Pride Weekend poster, 1994 - Gallery 98.",
+  },
+  // Paradise Garage: the old parking garage on King Street - the building as the ticket, the car stub invitation beside it.
+  "paradise-garage": {
+    look: "paradise-garage",
+    polaroid: {
+      src: pgTicket,
+      alt: "84 King Street, the brick garage building where the Paradise Garage was, 2006",
+      w: 432,
+      h: 367,
+      line: "84 King Street, the garage",
+    },
+    pieces: [
+      {
+        src: pgStub,
+        alt: "Paradise Garage car stub and claim check, 84 King Street: Vito and Roman present the Charivari Christmas Party, 12 December 1984",
+        w: 560,
+        h: 1418,
+      },
+      {
+        src: pgLevan,
+        alt: "Keith Haring's drawing of Larry Levan on a dark blue card: Larry Levan's birthday invitation, 1986",
+        w: 480,
+        h: 319,
+      },
+    ],
+    intro: [
+      "Michael Brody built it in an old parking garage in SoHo around a sound system by Richard Long, and Larry Levan played there every weekend for ten years.",
+      "Members only, mostly Black and Latino and gay, no alcohol, dancing till noon - and on summer nights the garage door stood open.",
+    ],
+    quote: {
+      who: "William Norwich",
+      episode: "s06e08",
+      code: "S6 E8",
+      time: "00:03:11",
+      quote:
+        "It was exquisite. In the summer, particularly, you'd open the garage door. I'd never seen anything like it in my life.",
+      on: "on the Paradise Garage",
+    },
+    crowdHeading: "Who went to the Garage",
+    stamp: "84 KING STREET · SOHO",
+    credit:
+      "Photo: 84 King Street, Dpinnyc, 2006, via Wikimedia Commons, public domain. Car stub invite, 1984, and Larry Levan birthday invitation, 1986 - Gallery 98.",
+  },
+  // Roxy: the roller rink by the West Side Highway - the building as the ticket, the rink's own cards.
+  roxy: {
+    look: "roxy",
+    polaroid: {
+      src: roxyTicket,
+      alt: "The Roxy at 515 West 18th Street: a low brick building with a black canopy over the door and ROXY on the wall",
+      w: 760,
+      h: 646,
+      line: "515 West 18th Street",
+    },
+    pieces: [
+      {
+        src: roxyKnockout,
+        alt: "Roxy presents Knockout Night, 15 rounds of fun - it's dancing, it's skating - invitation card with red boxing gloves, 1983",
+        w: 520,
+        h: 344,
+      },
+      {
+        src: roxySaturdays,
+        alt: "John Blair presents Saturdays at Roxy membership card, 1990s",
+        w: 480,
+        h: 285,
+      },
+    ],
+    intro: [
+      "A roller disco by the West Side Highway that turned into a club: in 1982 Kool Lady Blue brought hip-hop downtown on Fridays with Afrika Bambaataa and the Rock Steady Crew.",
+      "In the early 90s Saturdays belonged first to the club kids' Locomotion, then to John Blair's muscle boys, with Lincoln Palsgrove IV on the door.",
+    ],
+    quote: {
+      who: "Lincoln Palsgrove IV",
+      episode: "s06e06",
+      code: "S6 E6",
+      time: "00:42:45",
+      quote:
+        "I can remember vividly having to go down into a massive crowd and pull in Linda Evangelista... To have 400 people out front waiting to get in at midnight was no big deal.",
+      on: "on the Roxy door",
+    },
+    crowdHeading: "Who rolled in",
+    stamp: "515 WEST 18TH STREET · 10TH AVENUE",
+    credit:
+      "Photo: the Roxy, Aloughman, via Wikimedia Commons, public domain. Knockout Night invitation, 1983, and Saturdays at Roxy membership card, 1990s - Gallery 98.",
+  },
+  // Xenon: silver walls and the giant X of light - the membership card as the ticket.
+  xenon: {
+    look: "xenon",
+    polaroid: {
+      src: xenonTicket,
+      alt: "Xenon membership card: the name in silver outline letters on green",
+      w: 582,
+      h: 495,
+      line: "The membership card",
+    },
+    pieces: [
+      {
+        src: xenonPunk,
+        alt: "Hand-lettered poster: Tad Shaffer invites you to Everybody Hates Punk!! at Xenon, 124 W 43rd, costume a must, 1978",
+        w: 800,
+        h: 1130,
+      },
+      {
+        src: xenonFiorucci,
+        alt: "Fiorucci, Natural Feeling in Summer, folded card for Xenon by Philip Monaghan, 1982: little faces on yellow",
+        w: 420,
+        h: 651,
+      },
+    ],
+    intro: [
+      "Howard Stein and Peppo Vanini opened it in the old Henry Miller's Theatre - xenon is element 54, a wink at Studio 54.",
+      "The fashion crowd's disco: silver walls, rays of light from a giant X over the dance floor, dancers in swimsuits, and FIT students in free on Thursdays.",
+    ],
+    quote: {
+      who: "Christina Visca",
+      episode: "s06e02",
+      code: "S6 E2",
+      time: "00:10:33",
+      quote:
+        "On Thursday nights, they would let FIT students in for free, which was a genius idea. We were fashioned out, we got in for free, so when the regular patrons came in, it was filled with good-looking people.",
+      on: "on Thursdays at Xenon",
+    },
+    crowdHeading: "Who got in for free",
+    stamp: "124 WEST 43RD STREET · TIMES SQUARE",
+    credit:
+      "Pictures: Xenon membership card, Everybody Hates Punk poster, 1978, and Fiorucci's Natural Feeling card, 1982 - Gallery 98.",
+  },
+  // Club USA: Times Square neon - the Gender Bender card as the ticket.
+  "club-usa": {
+    look: "club-usa",
+    polaroid: {
+      src: usaTicket,
+      alt: "Ann Bennett and Roz Winter present Gender Bender, an audio-visual experience in the men's and women's bathroom at USA, 218 W 47th St, 1993",
+      w: 760,
+      h: 646,
+      line: "Gender Bender, in the bathrooms, 1993",
+    },
+    pieces: [],
+    intro: [
+      "Peter Gatien's Times Square megaclub in an old theatre: Eric Goode and Serge Becker built it, with a giant slide, a room by Thierry Mugler, one by Jean Paul Gaultier and furniture by H.R. Giger.",
+      "Fenton Bailey calls it the Club Kids' greatest creation - and there was a bar in the bathrooms.",
+    ],
+    quote: {
+      who: "Eric Goode",
+      episode: "s03e06",
+      code: "S3 E6",
+      time: "00:37:10",
+      quote:
+        "We built USA. I put a bar in a bathroom for the first time ever - a bar in the men's and women's bathroom. We had a lot of fun with Peter Gatien's dollars.",
+      on: "on building Club USA",
+    },
+    crowdHeading: "Who slid down",
+    stamp: "218 WEST 47TH STREET · TIMES SQUARE",
+    credit:
+      "Picture: Ann Bennett and Roz Winter's Gender Bender card, Club USA, 1993 - Gallery 98.",
+  },
+  // Jackie 60: Tuesdays in the Meatpacking District - the Jackie 60 family photo card as the ticket.
+  "jackie-60": {
+    look: "jackie-60",
+    polaroid: {
+      src: jackieTicket,
+      alt: "Jackie 60 card, 2000: a black and white group photo of the Jackie 60 crowd in costume",
+      w: 615,
+      h: 523,
+      line: "The Jackie 60 family",
+    },
+    pieces: [
+      {
+        src: jackiePoetry,
+        alt: "All-Star Poetry Burlesque flyer, Jackie 60, 432 West 14th Street: John Giorno, Richard Hell, Chi Chi Valenti and more",
+        w: 520,
+        h: 471,
+      },
+    ],
+    intro: [
+      "Chi Chi Valenti and Johnny Dynell's Tuesday night, made with Kitty Boots and Richard Move: a few tables at Nell's, then a room at 14th and Washington they later bought and called Mother.",
+      "A new theme every week on a thirty-dollar budget, for dominant women, poets, gay men, lesbians, fetish-dressers and everyone who loved them.",
+    ],
+    quote: {
+      who: "Chi Chi Valenti",
+      episode: "s06e03",
+      code: "S6 E3",
+      time: "00:50:15",
+      quote:
+        "Some of these nights we would put together for, say, $30, really. When it began, it was just a few tables at Nell's on a Tuesday night when absolutely no one was there.",
+      on: "on how Jackie 60 began",
+    },
+    crowdHeading: "Who came on Tuesdays",
+    stamp: "432 WEST 14TH STREET · MEATPACKING",
+    credit:
+      "Pictures: Jackie 60 card, 2000, and the All-Star Poetry Burlesque flyer, Jackie 60 - Gallery 98.",
+  },
+  // Squeezebox: drag queens with a live punk band at Don Hill's - the Don Hill's stage as the ticket.
+  squeezebox: {
+    look: "squeezebox",
+    polaroid: {
+      src: squeezeTicket,
+      alt: "The stage at Don Hill's, 511 Greenwich Street, under red and yellow lights: a singer with the crowd's hands reaching up, 2010",
+      w: 760,
+      h: 646,
+      line: "The Don Hill's stage, 2010",
+    },
+    pieces: [],
+    intro: [
+      "A Friday night at Don Hill's rock club on the edge of SoHo, started in April 1994 by Michael Schmidt, Miss Guy, Mistress Formika and Pat Briggs.",
+      "Drag queens sang live with a punk band, go-go dancers of every kind, gay and straight together - and nobody could get a cab there.",
+    ],
+    quote: {
+      who: "Michael Schmidt",
+      episode: "s02e06",
+      code: "S2 E6",
+      time: "00:57:20",
+      quote:
+        "John Waters, in his act to this day, still says Squeezebox was the greatest club in New York City history. He says that on stage.",
+      on: "on Squeezebox's name",
+    },
+    crowdHeading: "Who sang with the band",
+    stamp: "DON HILL'S · 511 GREENWICH STREET",
+    credit:
+      "Photo: the stage at Don Hill's, kimm613, 2010, via Wikimedia Commons, CC BY-SA 2.0; our version is CC BY-SA 2.0 too.",
+  },
+  // CBGB: the Bowery rock club - a band on the CBGB stage behind, Metropolis Video filming inside as the ticket.
+  cbgb: {
+    look: "cbgb",
+    bg: { photo: cbgbBg, phone: cbgbBgPhone },
+    polaroid: {
+      src: cbgbTicket,
+      alt: "Pat Ivers of Metropolis Video filming Orchestra Luna on the CBGB stage, 1975",
+      w: 760,
+      h: 646,
+      line: "Inside CBGB, 1975",
+    },
+    pieces: [
+      {
+        src: cbgbBlondie,
+        alt: "Hand-lettered flyer with a photo of Debbie Harry: Blondie at CBGB's, June 17, 18, 19, 1976",
+        w: 800,
+        h: 621,
+      },
+      {
+        src: cbgbErasers,
+        alt: "The Erasers at CBGB OMFUG, 315 Bowery, flyer, May 1977",
+        w: 520,
+        h: 391,
+      },
+    ],
+    intro: [
+      "Hilly Kristal opened it on the Bowery for country, bluegrass and blues - hence the letters on the awning, CBGB & OMFUG.",
+      "Within months it was the stage of the first punk wave: Television, the Ramones, Patti Smith, Blondie, Talking Heads.",
+    ],
+    quote: {
+      who: "Tish & Snooky",
+      episode: "s05e10",
+      code: "S5 E10",
+      time: "00:35:04",
+      quote:
+        "We were hanging out at Max's first... then CBGB. CBGB became the real haunt of almost everyone.",
+      on: "on the Bowery",
+    },
+    crowdHeading: "Who saw the bands",
+    stamp: "315 BOWERY · AT BLEECKER",
+    credit:
+      "Photos: Metropolis Video at CBGB's, MichaelDOwen, 1975 (CC BY-SA 3.0), and Big Stick live at CBGB, Plaudit (CC BY-SA 4.0), via Wikimedia Commons; our versions keep those licences. Blondie flyer, 1976, and the Erasers flyer, 1977 - Gallery 98.",
+  },
+  // Peppermint Lounge: the Twist - Joey and the Twisters on the Peppermint Lounge stage as the ticket, candy stripes.
+  "peppermint-lounge": {
+    look: "peppermint-lounge",
+    polaroid: {
+      src: pepTicket,
+      alt: "Joey and the Twisters on the stage under the World Famous Peppermint Lounge sign, c. 1962",
+      w: 760,
+      h: 646,
+      line: "The stage, c. 1962",
+    },
+    pieces: [
+      {
+        src: pepRaybeats,
+        alt: "The Raybeats at the Peppermint Lounge flyer, Saturday 7 February 1981, mint green with black stripes",
+        w: 440,
+        h: 570,
+      },
+    ],
+    intro: [
+      "A small bar off Times Square where Joey Dee and the Starliters started the Twist in 1961, and Jackie Kennedy, Garbo and Sinatra came to do it.",
+      "It came back in November 1980 as a new wave club, with the Go-Go's, the Cramps, the Raybeats and Grandmaster Flash on its stage.",
+    ],
+    quote: {
+      who: "Susan Seidelman",
+      episode: "s04e09",
+      code: "S4 E9",
+      time: "00:18:58",
+      quote:
+        "In 1980 or 81, for a couple of months, the Peppermint Lounge got groovy. They put a trapeze above the dance floor, so there would be trapeze artists doing their trapeze stuff.",
+      on: "on the new wave Peppermint Lounge",
+    },
+    crowdHeading: "Who did the Twist",
+    stamp: "128 WEST 45TH STREET · TIMES SQUARE",
+    credit:
+      "Photo: Joey and the Twisters at the Peppermint Lounge, M. Azzara, c. 1962, via Wikimedia Commons, public domain. The Raybeats flyer, 1981 - Gallery 98.",
+  },
+  // Hurrah: the first rock disco, uptown by Lincoln Center - its own entry card as the ticket.
+  hurrah: {
+    look: "hurrah",
+    polaroid: {
+      src: hurrahTicket,
+      alt: "Hurrah complimentary entry card: the name in red script across a cream halftone photo",
+      w: 760,
+      h: 646,
+      line: "The entry card",
+    },
+    pieces: [],
+    intro: [
+      "The first rock disco in New York, uptown by Lincoln Center, opened by Arthur Weinstein months before Studio 54.",
+      "Punk, new wave and no wave on the dance floor, the first music videos on monitors round the room a year before MTV, and Ruth Polsky booking the British bands' first American shows.",
+    ],
+    quote: {
+      who: "Michael Musto",
+      episode: "s01e02",
+      code: "S1 E2",
+      time: "00:09:56",
+      quote: "We debuted at Hurrah, this uptown nightclub, and we were doing great.",
+      on: "on his band's debut",
+    },
+    crowdHeading: "Who came uptown",
+    stamp: "36 WEST 62ND STREET · LINCOLN CENTER",
+    credit: "Picture: Hurrah complimentary entry card - Gallery 98.",
   },
 };
