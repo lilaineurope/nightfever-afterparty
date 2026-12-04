@@ -1606,7 +1606,7 @@ export const AP2_CONTENT: Record<string, Ap2Content> = {
       {
         who: "Richie Rich",
         episode: "s04e08",
-        time: "00:17:24",
+        time: "00:18:19",
         quote:
           "It turned out to be George Michael's Too Funky video with all the supermodels and Connie Girl and Tyra and everybody.",
         on: "Too Funky",
@@ -4917,13 +4917,13 @@ export const AP2_CONTENT: Record<string, Ap2Content> = {
     ],
     story: [
       { when: "Bedsheets", text: "As a boy, drapes and ties sheets into gowns", time: "00:10:53" },
-      { when: "Los Angeles", text: "Art school and the underground clubs", time: "00:01:34" },
-      { when: "1987-88", text: "Arrives in New York and goes to FIT", time: "00:03:02" },
-      { when: "The Tunnel", text: "Finds his people among the Club Kids", time: "00:17:00" },
+      { when: "Los Angeles", text: "Art school and the underground clubs", time: "00:15:20" },
+      { when: "1987-88", text: "Arrives in New York and goes to FIT", time: "00:16:51" },
+      { when: "The Tunnel", text: "Finds his people among the Club Kids", time: "00:19:18" },
       {
         when: "Boy Bar",
         text: "Wins Miss Boy Bar in Japanese drag, then skips the reign",
-        time: "00:22:41",
+        time: "00:23:03",
       },
       {
         when: "Mathu Andersen",
@@ -4933,20 +4933,20 @@ export const AP2_CONTENT: Record<string, Ap2Content> = {
       {
         when: "Love Ball",
         text: "The House of Donna Karan: cast faces peel off into aliens",
-        time: "00:31:42",
+        time: "00:32:03",
       },
       { when: "Paris", text: "Goes with his design book and comes back a model", time: "00:30:56" },
       {
         when: "Levi's",
         text: "The taxi commercial, shot in a closed Times Square",
-        time: "00:42:18",
+        time: "00:42:28",
       },
       {
         when: "RuPaul",
         text: "Decades of gowns, 13 or 14 a season; three Emmys",
-        time: "00:04:18",
+        time: "00:04:28",
       },
-      { when: "Michael Jackson", text: "Designs the This Is It tour wardrobe", time: "00:52:04" },
+      { when: "Michael Jackson", text: "Designs the This Is It tour wardrobe", time: "00:52:31" },
     ],
   },
   s04e05: {
@@ -5188,38 +5188,38 @@ export const AP2_CONTENT: Record<string, Ap2Content> = {
       {
         when: "1980",
         text: "Arrives from Houston; Danceteria is his first club",
-        time: "00:04:44",
+        time: "00:04:54",
       },
       { when: "Vogue", text: "Starts there at 21, paid partly in Polaroid film", time: "00:15:50" },
       {
         when: "Haoui Montaug",
         text: "His first New York boyfriend, the door legend",
-        time: "00:06:36",
+        time: "00:07:04",
       },
       {
         when: "Straight to Hell",
         text: "A 19-year-old cover boy, shirtless in a photo booth",
-        time: "00:17:47",
+        time: "00:19:19",
       },
       { when: "Pyramid Club", text: "In the show five minutes after walking in", time: "00:14:53" },
       {
         when: "About 1984",
         text: "Straight to Hell Sunday nights: John Waters, Fran Lebowitz, Quentin Crisp",
-        time: "00:00:29",
+        time: "00:19:55",
       },
       {
         when: "Bad Boy",
         text: "Monthly men-only nights at Danceteria with the Gaiety's go-go boys",
-        time: "00:23:12",
+        time: "00:22:54",
       },
       { when: "Vanity Fair", text: "His Polaroid of John Sex runs there", time: "00:16:14" },
       {
         when: "1987",
         text: "Pastes up the Andy Warhol memorial poster around the streets",
-        time: "00:52:44",
+        time: "00:55:49",
       },
-      { when: "Quentin Crisp", text: "Throws his 90th birthday party", time: "00:44:11" },
-      { when: "Now", text: "A second book of 80s Polaroids", time: "00:54:31" },
+      { when: "Quentin Crisp", text: "Throws his 90th birthday party", time: "00:44:55" },
+      { when: "Now", text: "A second book of 80s Polaroids", time: "00:54:44" },
     ],
   },
   s04e08: {
@@ -5274,29 +5274,29 @@ export const AP2_CONTENT: Record<string, Ap2Content> = {
       {
         who: "Fenton Bailey",
         time: "01:00:49",
-        quote: "I'm glad you could tell all these stories and continue this history itself.",
+        quote: "I'm glad you could tell all these stories.",
         on: "telling the stories",
       },
     ],
     story: [
-      { when: "Ice Capades", text: "Tours as a skater: his fashion school", time: "00:07:49" },
+      { when: "Ice Capades", text: "Tours as a skater: his fashion school", time: "00:34:00" },
       {
         when: "San Francisco",
         text: "Burger King make-overs, the Ivy and Colossus",
         time: "00:07:00",
       },
-      { when: "Style Summit", text: "Michael Alig flies him to New York", time: "00:13:32" },
-      { when: "Hotel 17", text: "Amanda Lepore is his first friend", time: "00:04:15" },
+      { when: "Style Summit", text: "Michael Alig flies him to New York", time: "00:14:00" },
+      { when: "Hotel 17", text: "Amanda Lepore is his first friend", time: "00:04:20" },
       { when: "Danilo", text: "Learns to airbrush wigs", time: "00:17:07" },
       {
         when: "Club USA",
         text: "The slide, the Mugler room and the Raspberry Smash",
-        time: "00:21:53",
+        time: "00:22:15",
       },
       {
         when: "Joan Rivers",
         text: "Comperes a club kid fashion show on her talk show",
-        time: "00:27:01",
+        time: "00:27:16",
       },
       {
         when: "Susanne Bartsch",
@@ -5306,14 +5306,14 @@ export const AP2_CONTENT: Record<string, Ap2Content> = {
       {
         when: "Heatherette",
         text: "Named after a salon client's answering-machine calls",
-        time: "00:46:31",
+        time: "00:46:36",
       },
       {
         when: "Front row",
         text: "Miss Piggy, silent; Naomi Campbell on the runway",
         time: "00:49:15",
       },
-      { when: "Now", text: "Richerette, a new generation on the runway", time: "00:01:05" },
+      { when: "Now", text: "Richerette, a new generation on the runway", time: "00:02:07" },
     ],
   },
   s04e09: {
@@ -5508,21 +5508,21 @@ export const AP2_CONTENT: Record<string, Ap2Content> = {
     guestQuotes: [],
     hostQuotes: [
       {
-        who: "Fenton Bailey",
+        who: "James St. James",
         time: "00:00:52",
         quote:
           "I thought it might be fun today to talk about some drag kings and drag queens of earlier times",
         on: "drag history",
       },
       {
-        who: "Randy Barbato",
-        time: "00:01:33",
-        quote: "Like there's a gap on the shelves for this and you filled it",
+        who: "Fenton Bailey",
+        time: "00:01:32",
+        quote: "It feels like there's a gap on the shelves for this and you filled it.",
         on: "Glitter and Concrete",
       },
       {
-        who: "Fenton Bailey",
-        time: "01:05:33",
+        who: "James St. James",
+        time: "01:05:39",
         quote:
           "we do have to have you back because as we said we have just scratched the surface here.",
         on: "the goodbye",
@@ -5530,24 +5530,24 @@ export const AP2_CONTENT: Record<string, Ap2Content> = {
     ],
     story: [
       { when: "Fort Lauderdale", text: "Sees her first drag show", time: "01:01:01" },
-      { when: "2011", text: "Starts writing about drag", time: "00:01:19" },
+      { when: "2011", text: "Starts writing about drag", time: "01:03:11" },
       {
         when: "1845",
         text: "New York's masquerade law, used against drag until 2020",
-        time: "00:02:03",
+        time: "00:02:41",
       },
-      { when: "Hamilton Lodge Ball", text: "Harlem balls that drew thousands", time: "00:04:23" },
+      { when: "Hamilton Lodge Ball", text: "Harlem balls that drew thousands", time: "00:47:33" },
       { when: "Julian Eltinge", text: "The RuPaul of his day", time: "00:14:19" },
-      { when: "Bert Savoy", text: "Camp catchphrases and towering feather hats", time: "00:18:29" },
+      { when: "Bert Savoy", text: "Camp catchphrases and towering feather hats", time: "00:20:57" },
       {
         when: "Pansy Craze",
         text: "Carried uptown in the late 20s and early 30s",
-        time: "00:08:52",
+        time: "00:25:14",
       },
-      { when: "Gene Malin", text: "King of the Pansy Craze", time: "00:25:15" },
-      { when: "Mae West", text: "Casts The Drag from a note in a Village bar", time: "00:42:17" },
-      { when: "Gladys Bentley", text: "Harlem's star at the Clam House", time: "00:46:59" },
-      { when: "2024", text: "Glitter and Concrete, a Stonewall Honor Book", time: "00:01:45" },
+      { when: "Gene Malin", text: "King of the Pansy Craze", time: "00:25:20" },
+      { when: "Mae West", text: "Casts The Drag from a note in a Village bar", time: "00:42:58" },
+      { when: "Gladys Bentley", text: "Harlem's star at the Clam House", time: "00:59:27" },
+      { when: "2024", text: "Glitter and Concrete, a Stonewall Honor Book", time: "00:01:50" },
     ],
   },
 };
