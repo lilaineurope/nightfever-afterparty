@@ -1,8 +1,6 @@
 import { abs, jsonLd, pageHead } from "@/lib/seo";
 import { createFileRoute } from "@tanstack/react-router";
-import { useState, type CSSProperties } from "react";
-import tablePic from "@/assets/afterparty-table.webp";
-import tablePhone from "@/assets/afterparty-table-phone.webp";
+import { useState } from "react";
 import { episodes, SEASONS } from "@/data/episodes";
 import { EpisodeBlock } from "@/components/episode-block";
 import { getEpisodesPage } from "@/lib/episodes-page.functions";
@@ -48,13 +46,10 @@ function EpisodesPage() {
   const ranked = order.map((id) => episodes.find((e) => e.id === id)!);
   return (
     <LinkDataProvider value={links}>
-    <main
-      className="page-sky min-h-screen bg-background text-foreground"
-      style={{ "--sky": `url(${tablePic})`, "--sky-phone": `url(${tablePhone})` } as CSSProperties}
-    >
-      {/* Header (Lisa, 29 Oct 2026, "A1"): the table after the party - a Gemini picture in the photocopy halftone, fading after
-          the tagline (scripts/page-headers/fade.py), with the flyer strips. */}
-      <section className="page-head px-4 text-center">
+    <main className="min-h-screen bg-background text-foreground">
+      {/* Header: the flyer strips on plain paper (Lisa, 4 Dec 2026: "redo the afterparty first page - remove the background
+          picture"; was the Gemini "table after the party" halftone from 29 Oct 2026, option "A1"). */}
+      <section className="px-4 pb-8 pt-12 text-center sm:pt-16">
         <h1 className="timeline-title">
           <span className="timeline-strip timeline-strip-ink">Every episode</span>
           <br />

@@ -167,8 +167,11 @@ function Quotes({ i }: { i: Issue }) {
             <li key={q.time} className="lit-quote">
               <blockquote>{q.quote}</blockquote>
               <p className="lit-quote-who">
+                {/* Picture opens its page too (Lisa, 4 Dec 2026: "when you click on the polaroid or item itself, go to the page") */}
                 {pic && (
-                  <img src={pic} alt="" width={240} height={240} loading="lazy" decoding="async" />
+                  <Link to={episodePath(q.episode as never)} aria-hidden="true" tabIndex={-1} className="lit-pic">
+                    <img src={pic} alt="" width={240} height={240} loading="lazy" decoding="async" />
+                  </Link>
                 )}
                 <span>
                   <QuoteName who={q.who} episodeId={q.episode} className="iss-who" />

@@ -205,14 +205,16 @@ function ArtPage() {
                   <blockquote>{q.quote}</blockquote>
                   <p className="lit-quote-who">
                     {q.polaroid && (
-                      <img
-                        src={q.polaroid}
-                        alt=""
-                        width={240}
-                        height={240}
-                        loading="lazy"
-                        decoding="async"
-                      />
+                      <Link to={episodePath(q.episodeId as never)} aria-hidden="true" tabIndex={-1} className="lit-pic">
+                        <img
+                          src={q.polaroid}
+                          alt=""
+                          width={240}
+                          height={240}
+                          loading="lazy"
+                          decoding="async"
+                        />
+                      </Link>
                     )}
                     <span>
                       <QuoteName who={q.who} episodeId={q.episodeId} className="art-name font-semibold" />

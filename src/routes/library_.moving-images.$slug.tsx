@@ -55,13 +55,26 @@ function Name({ p }: { p: Person }) {
   );
 }
 
+/** A person's face; it opens their page when they have one (Lisa, 4 Dec 2026: "when you click on the polaroid or item
+ *  itself, go to the page"). */
+function Face({ p }: { p: Person }) {
+  const img = <img src={p.polaroid} alt="" className="art-face" width={240} height={240} loading="lazy" />;
+  return p.href ? (
+    <a href={p.href} aria-hidden="true" tabIndex={-1} className="art-face-link">
+      {img}
+    </a>
+  ) : (
+    img
+  );
+}
+
 function People({ people }: { people: Person[] }) {
   return (
     <>
       {people.map((p, i) => (
         <span key={p.name}>
           {i > 0 && (i === people.length - 1 ? " and " : ", ")}
-          {p.polaroid && <img src={p.polaroid} alt="" className="art-face" width={240} height={240} loading="lazy" />}
+          {p.polaroid && <Face p={p} />}
           <Name p={p} />
         </span>
       ))}
@@ -300,7 +313,7 @@ function Cast({ v }: { v: ScreenPageView }) {
     <ul className="scr-cast mt-3">
       {shown.map((p, i) => (
         <li key={p.name} className={i < v.leads ? "scr-lead" : undefined}>
-          {p.polaroid && <img src={p.polaroid} alt="" className="art-face" width={240} height={240} loading="lazy" />}
+          {p.polaroid && <Face p={p} />}
           <span>
             <Name p={p} />
             {p.as && <span className="scr-as"> as {p.as}</span>}
@@ -426,7 +439,12 @@ function Said({ v, className = "" }: { v: ScreenPageView; className?: string }) 
           <li key={q.episodeId + q.time} className="lit-quote">
             <blockquote>{q.quote}</blockquote>
             <p className="lit-quote-who">
-              {q.polaroid && <img src={q.polaroid} alt="" width={240} height={240} loading="lazy" decoding="async" />}
+              {/* Picture opens its page too (Lisa, 4 Dec 2026: "when you click on the polaroid or item itself, go to the page") */}
+              {q.polaroid && (
+                <Link to={episodePath(q.episodeId as never)} aria-hidden="true" tabIndex={-1} className="lit-pic">
+                  <img src={q.polaroid} alt="" width={240} height={240} loading="lazy" decoding="async" />
+                </Link>
+              )}
               <span>
                 <QuoteName who={q.who} episodeId={q.episodeId} className="art-name font-semibold" />
                 <br />
@@ -452,7 +470,9 @@ function CameUp({ v, className = "", one = false }: { v: ScreenPageView; classNa
         {v.moments.map((m) => (
           <li key={m.episodeId + m.time}>
             {m.polaroid && (
-              <img src={m.polaroid} alt="" width={240} height={240} loading="lazy" decoding="async" className="art-face" />
+              <Link to={episodePath(m.episodeId as never)} aria-hidden="true" tabIndex={-1} className="art-face-link">
+                <img src={m.polaroid} alt="" width={240} height={240} loading="lazy" decoding="async" className="art-face" />
+              </Link>
             )}
             <div>
               <Link to={episodePath(m.episodeId as never)} className="scr-ep">
