@@ -239,6 +239,7 @@ export const SHARE_PICTURES: ReadonlySet<string> = new Set([
   "dog-day-afternoon",
   "doll-parts",
   "dolph-lundgren",
+  "don-hill",
   "don-hill-s",
   "don-johnson",
   "donald-baechler",
