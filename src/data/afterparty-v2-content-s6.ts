@@ -159,6 +159,20 @@ export const AP2_CONTENT_S6: Record<string, Ap2Content> = {
           "Well, I was terrified of Chi Chi. I mean, oh my God, you know, and now we're great friends",
         on: "the downtown crowd",
       },
+      {
+        who: "Nick Egan",
+        time: "00:27:17",
+        quote: "And Johnny Dynell is a good friend of mine.",
+        on: "a good friend",
+        episode: "s05e04",
+      },
+      {
+        who: "Nick Egan",
+        time: "00:29:49",
+        quote: "Johnny Dynell deserves a lot of credit for really bringing that to the populace of New York.",
+        on: "Johnny's credit",
+        episode: "s05e04",
+      },
     ],
     hostQuotes: [
       {
@@ -330,7 +344,16 @@ export const AP2_CONTENT_S6: Record<string, Ap2Content> = {
     ],
     quoteOn: "on fag hags",
     wear: ["top black", "choker gold"],
-    guestQuotes: [],
+    guestQuotes: [
+      {
+        who: "Trey Speegle",
+        time: "00:41:46",
+        quote:
+          "I was with Patrick McMullan at Nora Burns's show, and we were walking down the street from one thing event to another.",
+        on: "Nora's show",
+        episode: "s04e07",
+      },
+    ],
     hostQuotes: [
       {
         who: "James St. James",
@@ -735,6 +758,14 @@ export const AP2_CONTENT_S6: Record<string, Ap2Content> = {
         quote:
           "We were also all different ethnicities. You know, Desi was Puerto Rican, I was Irish.",
         on: "the club kid apartments",
+      },
+      {
+        who: "Johnny Dynell",
+        time: "00:46:25",
+        quote:
+          "You, Desi, I mean, you know, I mean, I could name them, but you know, the ones that actually went on to do something.",
+        on: "the ones who went on",
+        episode: "s06e03",
       },
     ],
     hostQuotes: [

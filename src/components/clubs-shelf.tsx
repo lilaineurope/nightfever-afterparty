@@ -55,7 +55,6 @@ export function ClubsShelf({ clubs, blocks }: { clubs: Club[]; blocks: ClubBlock
             style={CLUB_TICKETS[c.slug] ? ({ "--ticket": `url(${CLUB_TICKETS[c.slug]!.src})`, "--ticket-pos": CLUB_TICKETS[c.slug]!.pos ?? "center" } as CSSProperties) : undefined}
           >
             <Link to="/jukebox" search={{ club: c.slug }} className="cc-ticket-main">
-              <span className="cc-admit">Admit one · a night at</span>
               {/* Long names get a smaller title so every ticket keeps the same height (Lisa, 14 Nov 2026) */}
               <b className={c.club.length > 15 ? "cc-long" : undefined}>{c.club}</b>
               <span className="cc-sounded">sounded like this</span>

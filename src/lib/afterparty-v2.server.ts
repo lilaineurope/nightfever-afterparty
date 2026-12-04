@@ -443,6 +443,14 @@ export async function afterpartyV2(id: string): Promise<Ap2View | null> {
     }
   }
   library.sort((a, b) => (a.time ? toSeconds(a.time) : 1e9) - (b.time ? toSeconds(b.time) : 1e9));
+  // A club already has its ticket under Clubs, so its "From the club" piece is not shown again in the Library
+  // (baseline, Lisa 5 Dec 2026, 00:10: "the clubs are already mentioned in clubs, they don't need to show up in libraries again").
+  const clubKeys = new Set(clubRefs.flatMap((r) => [slugOf(r.name), r.name.toLowerCase().replace(/^the\s+/, "")]));
+  const isClubPiece = (t: Ap2Tile) =>
+    t.design.look === "art" &&
+    t.design.tag === "From the club" &&
+    (clubKeys.has(t.slug) || clubKeys.has(t.name.toLowerCase().replace(/^the\s+/, "")));
+  for (let i = library.length - 1; i >= 0; i--) if (isClubPiece(library[i]!)) library.splice(i, 1);
 
   // The AFTERPARTY Jukebox: track 1 = the episode, then the clips in episode order.
   const load = VIDEOS[`../data/episode-videos/${id}.json`];

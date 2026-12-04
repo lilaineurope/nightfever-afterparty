@@ -41,12 +41,10 @@ export function DoorTicket({
           )}
         </span>
         <span className="nf-dt-pr">
-          <span className="nf-dt-adm" aria-hidden="true">★ Admit one ★</span>
           <span className="nf-dt-nm">{name}</span>
           {line && <span className="nf-dt-ln">{line}</span>}
         </span>
         <span className="nf-dt-stub" aria-hidden="true">
-          <span className="a">Admit one</span>
           <span className="bar" />
           {no && <span className="n">{no}</span>}
         </span>

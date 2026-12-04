@@ -243,6 +243,28 @@ export const AP2_CONTENT_S5: Record<string, Ap2Content> = {
         quote: "And like Amanda Lepore, I booked a table so she could sit at the end of the ice skating rink.",
         on: "the Rockefeller Center rink",
       },
+      {
+        who: "Kevin Aviance",
+        time: "00:02:12",
+        quote: "You know, you came with Amanda Lepore.",
+        on: "arriving with Amanda",
+        episode: "s03e03",
+      },
+      {
+        who: "Trey Speegle",
+        time: "00:45:05",
+        quote: "Amanda Lepore presented him a cake with a purple feathers.",
+        on: "a cake with purple feathers",
+        episode: "s04e07",
+      },
+      {
+        who: "Richie Rich",
+        time: "00:24:27",
+        quote:
+          "Well, for the obvious, Amanda Lepore, because she's glamorous, she's fabulous. She's my first friend I ever met in New York and we're still boom boom.",
+        on: "her first friend in New York",
+        episode: "s04e08",
+      },
     ],
     story: [
       {
@@ -481,6 +503,14 @@ export const AP2_CONTENT_S5: Record<string, Ap2Content> = {
         time: "00:21:35",
         quote: "I was like the first official party I hosted with Chris Comp and Pebbles,",
         on: "The Building",
+      },
+      {
+        who: "Waltpaper",
+        time: "00:29:58",
+        quote:
+          "And every room had like two club kids living in them: Desi, Aphrodita, Christopher Comp, Sushi, William.",
+        on: "the Club Kid apartment",
+        episode: "s01e06",
       },
     ],
     hostQuotes: [

@@ -531,7 +531,6 @@ function Who({
                     }
                   >
                     <div className="ap2-tkin">
-                      <span className="ap2-adm">ADMIT ONE · {F.toUpperCase()} AT</span>
                       {c.slug ? (
                         <Link {...cardTo(c.slug)} className="ap2-tkn">
                           {c.name}
@@ -581,7 +580,7 @@ function Who({
                   neighbourhoods on one "Also" line, nights out as invitation cards. Nothing tilted. */}
               {v.places.length > 0 && (
                 <>
-                  <h3 className="ap2-h3">Places · most mentioned</h3>
+                  <h3 className="ap2-h3">Most mentioned</h3>
                   <div className="ap2-signs">
                     {v.places.map((p, i) => (
                       <div key={p.name} className="ap2-sign" title={p.line}>
@@ -624,7 +623,6 @@ function Who({
                   <div className="ap2-invs">
                     {v.events.map((p) => (
                       <div key={p.name} className="ap2-inv">
-                        <i>YOU ARE INVITED</i>
                         <b>
                           <Nm n={p} />
                         </b>
@@ -1100,9 +1098,7 @@ function LibraryJukebox({ v }: { v: Ap2View }) {
           )}
           {v.library.length > 0 && (
             <>
-              <h3 className="ap2-h3">
-                {F}'s References · in episode order · {v.library.length}
-              </h3>
+              {/* No subtitle line over the Library (Lisa 5 Dec 2026, 00:06). */}
               <div className="ap2-tiles">
                 {v.library.map((t) =>
                   tile(t, t.time && <TimestampLabel time={t.time} className="ap2-tstat" />),
