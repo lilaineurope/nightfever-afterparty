@@ -393,6 +393,7 @@ function EntityPage() {
             library={e.clubLib && (e.clubLib.posters.length || clubReads.stay.length) ? <ClubLibrary v={{ posters: e.clubLib.posters, reads: clubReads.stay }} name={e.name} slug={e.slug} /> : null}
             posters={!!posterWall}
             stageSide={e.night?.stageClips?.length ? <StageClips night={e.night} /> : null}
+            stagePlay={Object.fromEntries((e.night?.stageClips ?? []).flatMap((v) => (v.who ?? []).map((n) => [n, v.id] as const)).reverse())}
             faces={e.faces}
           />
         )}

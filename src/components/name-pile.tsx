@@ -14,12 +14,16 @@ export function NamePile({
   names,
   faces,
   boxes = false,
+  play,
 }: {
   names: string[];
   faces:
     | Record<string, { src: string; framed?: boolean; ticket?: boolean; mast?: "light" | "dark" }>
     | undefined;
   /** Names without a picture get a box too, with their initials (Lisa, 4 Dec 2026, Palladium's stage). */ boxes?: boolean;
+  /** Name -> a clip of them on the club's stage: a small pink ▶ on their polaroid plays it in the stage clips box (Lisa,
+   *  4 Dec 2026: "can i click an item eg. liberace and it plays in the youtube box next to it"). */
+  play?: Record<string, string> | undefined;
 }) {
   const pics = names.filter((n) => faces?.[n] || boxes);
   const rest = names.filter((n) => !faces?.[n] && !boxes);
@@ -28,15 +32,28 @@ export function NamePile({
       {pics.length > 0 && (
         <div className="mt-4 flex flex-wrap gap-x-3 gap-y-4">
           {pics.map((n, i) => (
-            <EntityLink key={n} name={n} className="group block w-[84px] text-center">
-              {faces?.[n] ? (
-                <Face face={faces[n]!} i={i}>
-                  <span className={NAME}>{n}</span>
-                </Face>
-              ) : (
-                <Blank name={n} i={i} />
+            <div key={n} className="relative">
+              <EntityLink name={n} className="group block w-[84px] text-center">
+                {faces?.[n] ? (
+                  <Face face={faces[n]!} i={i}>
+                    <span className={NAME}>{n}</span>
+                  </Face>
+                ) : (
+                  <Blank name={n} i={i} />
+                )}
+              </EntityLink>
+              {play?.[n] && (
+                <button
+                  type="button"
+                  onClick={() => window.dispatchEvent(new CustomEvent(STAGE_PLAY, { detail: play[n]! }))}
+                  aria-label={`Play ${n} on stage`}
+                  title={`Play ${n} on stage`}
+                  className="absolute -right-2 -top-2 z-10 flex h-7 w-7 items-center justify-center rounded-full border-2 border-[#111] bg-pink text-[11px] text-white shadow-[2px_2px_0_#111] transition-transform hover:scale-110"
+                >
+                  <span aria-hidden>▶</span>
+                </button>
               )}
-            </EntityLink>
+            </div>
           ))}
         </div>
       )}
@@ -50,6 +67,9 @@ export function NamePile({
     </>
   );
 }
+
+/** The event a stage polaroid's ▶ sends with a clip id; the stage clips box (src/components/stage-clips.tsx) plays it. */
+export const STAGE_PLAY = "afterparty:stage-play";
 
 /** The same pile for the A–Z lists under a card ("Also named on these cards", "In the same rooms", "Pops up in the guests'
  *  stories", "On these AFTERPARTY pages" - Lisa, 28 Nov 2026: "don't we show them with picture boxes instead?"). Items link
