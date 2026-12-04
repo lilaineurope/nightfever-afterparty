@@ -10,7 +10,7 @@ import { EntityText } from "../components/entity-text";
 import { SiteFooter } from "@/components/site-footer";
 import { MemoriamSections } from "@/components/memoriam";
 import { ClubProfileSections } from "@/components/club-profile";
-import { ClubHeadSection } from "@/components/club-head";
+import { ClubHeadSection, NightHeadSection } from "@/components/club-head";
 import { CLUB_HEADS } from "@/data/club-heads";
 import { ClubPartsSections } from "@/components/club-parts";
 import { NightPageOthers, NightPageSections } from "@/components/night-page";
@@ -131,7 +131,7 @@ export const Route = createFileRoute("/explore/$slug")({
     // ~3 s LCP). Preload it with the page, the phone crop on phones.
     const pic = d.view.pic;
     // A club with its own header preloads its own real photos instead (Lisa, 4 Dec 2026, src/data/club-heads.ts).
-    const ownHead = d.view.club ? CLUB_HEADS[d.view.slug] : undefined;
+    const ownHead = d.view.club ? CLUB_HEADS[d.view.slug] : d.view.nightPage ? CLUB_HEADS[d.view.nightPage.club] : undefined;
     const picLinks: { rel: string; as: string; href: string; media: string; fetchPriority: "high" }[] = ownHead
       ? [
           ...(ownHead.bg
@@ -209,6 +209,8 @@ function EntityPage() {
   // say" wall holding its quotes, then the story box - all above the map.
   const profileOnTop = profile && !club && (!!e.wall || !!nightPage) ? profile : undefined;
   const clubHead = club ? CLUB_HEADS[e.slug] : undefined;
+  // A night at a club with its own header wears that club's look (Lisa, 4 Dec 2026).
+  const nightHead = nightPage ? CLUB_HEADS[nightPage.club] : undefined;
   const clubReads = { fit: (e.clubLib?.reads ?? []).filter((r) => !r.entry), stay: (e.clubLib?.reads ?? []).filter((r) => !!r.entry) };
   // The poster wall sits next to the club's stage (Lisa, 4 Dec 2026, Palladium); the Library box below keeps the reading.
   const posterWall = e.clubLib && POSTER_WALL.has(e.slug) && e.clubLib.posters.length > 1 ? e.clubLib.posters : null;
@@ -233,7 +235,18 @@ function EntityPage() {
           songs={e.night?.songs?.length}
         />
       )}
-      {!clubHead && <section
+      {nightHead && nightPage && (
+        <NightHeadSection
+          h={nightHead}
+          club={nightPage.club}
+          clubName={nightPage.clubName}
+          name={e.name}
+          kind={nightPage.kind}
+          address={nightPage.address}
+          years={nightPage.years}
+        />
+      )}
+      {!clubHead && !nightHead && <section
         className={`${pic ? "card-head card-head-photo px-4" : cover ? "card-head card-head-cover px-4" : placeMap ? "card-head card-head-place px-4" : "card-head px-4"}`}
         style={
           placeMap ? undefined : (pic

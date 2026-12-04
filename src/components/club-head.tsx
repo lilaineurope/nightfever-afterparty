@@ -242,3 +242,74 @@ export function ClubHeadSection({
     </header>
   );
 }
+
+/** A night or party at a club that has its own header (Lisa, 4 Dec 2026: the night pages get their club's new look - real
+ *  photo, photo ticket, no halftone, no club polaroid). The club's colours and lettering, the night's name, the club's ticket. */
+export function NightHeadSection({
+  h,
+  club,
+  clubName,
+  name,
+  kind,
+  address,
+  years,
+}: {
+  h: ClubHead;
+  club: string;
+  clubName: string;
+  name: string;
+  kind: string;
+  address: string;
+  years: string;
+}) {
+  const bg = h.bg
+    ? ({ "--ch-bg": `url(${h.bg.photo})`, "--ch-bg-phone": `url(${h.bg.phone})` } as CSSProperties)
+    : undefined;
+  return (
+    <header className={`ch ch-${h.look} ch-night`} style={bg}>
+      {h.bg && <div className="ch-bg" aria-hidden="true" />}
+      <div className="ch-in">
+        <div className="ch-main">
+          <Link to="/explore/$slug" params={{ slug: club }} className="ch-back">
+            &larr; {clubName}
+          </Link>
+          <p className="ch-label">
+            ★ {kind} at {clubName}
+          </p>
+          <h1 className="ch-title">
+            {name.split(" ").map((w, i) => (
+              <span key={i}>{w}</span>
+            ))}
+          </h1>
+          <p className="ch-facts">
+            At{" "}
+            <Link to="/explore/$slug" params={{ slug: club }} className="ch-nm">
+              {clubName}
+            </Link>
+            , {address} · the club {years}
+          </p>
+        </div>
+        <div className="ch-side">
+          <figure className="ch-pol ch-tix">
+            <img
+              src={h.polaroid.src}
+              alt={h.polaroid.alt}
+              width={h.polaroid.w}
+              height={h.polaroid.h}
+              fetchPriority="high"
+            />
+            <figcaption>
+              <span className="ch-tix-adm">Admit one · a night at</span>
+              <span className="ch-pol-name">{clubName}</span>
+              <span className="ch-pol-line">{name}</span>
+            </figcaption>
+            <span className="ch-tix-stub" aria-hidden="true">
+              <span className="ch-tix-v">Admit one</span>
+            </span>
+          </figure>
+        </div>
+      </div>
+      <p className="ch-credit">{h.credit}</p>
+    </header>
+  );
+}
