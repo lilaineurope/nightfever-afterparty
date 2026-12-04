@@ -484,6 +484,22 @@ export const AP2_CONTENT: Record<string, Ap2Content> = {
         on: "the Club Kids as a brand",
         episode: "s01e06",
       },
+      {
+        who: "Christopher Comp",
+        time: "00:32:54",
+        quote:
+          "And as much as, you know, Ernie, you know, tried to love him and support him through that, you know, you just can't stop someone when they're, when they're bent on destruction.",
+        on: "standing by Michael",
+        episode: "s05e07a",
+      },
+      {
+        who: "Christopher Comp",
+        time: "00:33:52",
+        quote:
+          "as someone who knew him as intimately as almost anyone could know him except for maybe Kiyoki, you and Ernie. He was never the same",
+        on: "who knew Michael best",
+        episode: "s05e07a",
+      },
     ],
     hostQuotes: [
       {
