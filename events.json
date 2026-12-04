@@ -1,0 +1,114 @@
+[
+ {
+  "number": 1,
+  "event": "Opening night (May 1985)",
+  "status": "existing",
+  "file": "commons-haring-painting-palladium-backdrop-1985-gotfryd.jpg",
+  "picture": "Keith Haring painting the Palladium backdrop, May 1985 - Bernard Gotfryd, Library of Congress, public domain (Commons)"
+ },
+ {
+  "number": 2,
+  "event": "Liberace party",
+  "status": "existing - MERGE with Mood 'Liberace's white-piano party'",
+  "file": "ev-liberace-rockettes-poster-1986.jpg",
+  "picture": "'Liberace and The Rockettes, with Dancing Waters' poster, 1986 - Gallery 98 (also card 'an evening saluting Liberace', 1986)"
+ },
+ {
+  "number": 3,
+  "event": "Gaultier lookalike contest",
+  "status": "existing",
+  "file": "ev-gaultier-lookalike-mask-1987.jpg",
+  "picture": "Gaultier paper mask/invitation, 18 Feb 1987: 'a Gaultier look-alike contest with the winner flown to Paris' - Gallery 98"
+ },
+ {
+  "number": 4,
+  "event": "Grace Jones party",
+  "status": "existing",
+  "file": "ev-grace-jones-card-1985.jpg",
+  "picture": "Grace Jones folded card, 20 Dec 1985 - Gallery 98 (likely; James gives no date)"
+ },
+ {
+  "number": 5,
+  "event": "Drag Aid",
+  "status": "existing (more nights)",
+  "file": "ev-drag-aid-card-1986.jpg",
+  "picture": "Drag-Aid folded card, 1986: AIDS research benefit hosted by Divine, Harvey Fierstein and others - Gallery 98 (David remembers 1984/85; small scan)"
+ },
+ {
+  "number": 6,
+  "event": "Breakfast in Bed with Boy George",
+  "status": "NEW for Palladium (S1E2, S3E6; split with Area)",
+  "file": "ev-boy-george-birthday-breakfast-in-bed-1985.jpg",
+  "picture": "Boy George's birthday party card, 14 Jun 1985 - Gallery 98"
+ },
+ {
+  "number": 7,
+  "event": "Style Summit",
+  "status": "NEW (S6E4, S6E10)",
+  "file": null,
+  "picture": "no poster found"
+ },
+ {
+  "number": 8,
+  "event": "Gay Sundays / Mother's Day party",
+  "status": "NEW (S6E2: Christina's Sundays with Steve Cohn)",
+  "file": "ev-mothers-day-weather-girls-steven-cohn-1986.jpg",
+  "picture": "Steven Cohn presents The Mother's Day Party with The Weather Girls, 1986 - Gallery 98"
+ },
+ {
+  "number": 9,
+  "event": "Filthy Mouth Contest (1987)",
+  "status": "NEW for Palladium - S6E1 row says Danceteria",
+  "file": "ev-filthy-mouth-contest-1987.jpg",
+  "picture": "Filthy Mouth Contest card, 1987 - Gallery 98"
+ },
+ {
+  "number": 10,
+  "event": "Keith Haring's Party of Life (1986)",
+  "status": "NEW for Palladium - card exists only for Paradise Garage",
+  "file": "ev-party-of-life-1986.jpg",
+  "picture": "Haring cloth cut-out, 21 May 1986 - Gallery 98"
+ },
+ {
+  "number": 11,
+  "event": "Princess TNT's birthday",
+  "status": "NEW (S1E7: she danced on the table)",
+  "file": null,
+  "picture": "no poster found"
+ },
+ {
+  "number": 12,
+  "event": "Zigzag New Year's Eve",
+  "status": "existing",
+  "file": null,
+  "picture": "no poster; G98's 1990 NYE card (Deee-Lite + Grace Jones) is a different NYE"
+ },
+ {
+  "number": 13,
+  "event": "Fabulous 500 (Jojo's birthday)",
+  "status": "existing",
+  "file": null,
+  "picture": "no poster found"
+ },
+ {
+  "number": 14,
+  "event": "New Millionaires Club show",
+  "status": "existing",
+  "file": null,
+  "picture": "no poster; G98's Dianne Brill 'Men's Club' (16 Apr 1986) is her birthday bash"
+ },
+ {
+  "number": 15,
+  "event": "Broadway Cares benefit",
+  "status": "existing",
+  "file": null,
+  "picture": "no poster found"
+ },
+ {
+  "number": 16,
+  "event": "Jay-Z's first album release party",
+  "status": "existing (more nights)",
+  "file": null,
+  "picture": "no poster found"
+ }
+]
