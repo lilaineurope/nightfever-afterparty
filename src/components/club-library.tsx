@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { Timestamp } from "@/components/episode-player";
 import { EntityLink } from "@/components/entity-link";
@@ -8,13 +9,142 @@ import { episodePath } from "@/data/episodes";
 import { linkToSlug, useLinks } from "@/lib/link-index";
 import type { CardView, ClubLibraryView } from "@/lib/card-view";
 
-/** Clubs whose page tapes up every Library poster big in "The posters" (Lisa, 4 Dec 2026, Palladium: "also show the
- *  Lichtenstein in the same way as the dianne brill poster just above"). Other clubs show the second one as a line. */
-const POSTERS_ALL_BIG = new Set<string>(["palladium"]);
+/** Clubs whose Library box opens with a wall of all their posters (Lisa, 4 Dec 2026, Palladium: 12 posters and cards -
+ *  "merge a and b - straight boxes, show them all. when click on item click and expand info box"). Other clubs tape up
+ *  the first poster big and show the second one as a line. */
+const POSTER_WALL = new Set<string>(["palladium"]);
 
 const h = "text-xs font-semibold uppercase tracking-[0.2em] text-pink";
 
 type Poster = ClubLibraryView["posters"][number];
+
+/** What a poster was for, when, who made it and who is on it. */
+function PosterFacts({ poster }: { poster: Poster }) {
+  return (
+    <dl className="grid grid-cols-[auto_minmax(0,1fr)] gap-x-3 gap-y-1">
+      {poster.forWhat && (
+        <>
+          <dt className="text-[#6b6460]">What</dt>
+          <dd className="font-semibold">{poster.forWhat}</dd>
+        </>
+      )}
+      {poster.date && (
+        <>
+          <dt className="text-[#6b6460]">When</dt>
+          <dd className="font-semibold">{poster.date}</dd>
+        </>
+      )}
+      {poster.madeBy.map((m) => (
+        <div key={m.name} className="contents">
+          <dt className="text-[#6b6460]">{m.role}</dt>
+          <dd className="font-semibold">
+            <EntityLink name={m.name} className="hover:text-pink" />
+          </dd>
+        </div>
+      ))}
+      {poster.onIt.length > 0 && (
+        <>
+          <dt className="text-[#6b6460]">On it</dt>
+          <dd className="font-semibold">
+            {poster.onIt.map((n, i) => (
+              <span key={n}>
+                {i > 0 && ", "}
+                <EntityLink name={n} className="hover:text-pink" />
+              </span>
+            ))}
+          </dd>
+        </>
+      )}
+    </dl>
+  );
+}
+
+/** A poster's short name on the wall: the piece without ", Palladium, <date>". */
+const shortName = (p: Poster) =>
+  p.piece.split(/, (?=[A-Z][a-z]+(?: [A-Z][a-z]+)*(?:,|$))/)[0]!.replace(/,\s*$/, "");
+
+/** All of a club's posters in straight boxes; a click opens the info box under its row (Lisa, 4 Dec 2026). */
+function PosterWall({ posters, name }: { posters: Poster[]; name: string }) {
+  const [open, setOpen] = useState<number | null>(null);
+  const cur = open === null ? undefined : posters[open];
+  return (
+    <div>
+      <p className={h}>The posters</p>
+      <p className="mt-2 font-sans text-sm text-[#6b6460]">
+        {posters.length} flyers, posters and invitations from{" "}
+        {/^the /i.test(name) ? name : `the ${name}`} · click one to see it big
+      </p>
+      <div className="poster-wall mt-6 grid grid-cols-2 gap-5 [grid-auto-flow:dense] sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6">
+        {posters.map((p, i) => (
+          <div key={p.page} className="contents">
+            <button
+              type="button"
+              onClick={() => setOpen(open === i ? null : i)}
+              aria-expanded={open === i}
+              className={`group flex flex-col border-2 border-[#111] bg-white p-2 text-left shadow-[4px_5px_0_#111] transition-transform hover:-translate-y-0.5 ${open === i ? "outline outline-4 outline-pink" : ""}`}
+            >
+              <span className="flex aspect-[3/4] items-center justify-center bg-[#f6f3ee]">
+                <img
+                  src={p.src}
+                  alt={p.alt ?? p.piece}
+                  width={p.w}
+                  height={p.h}
+                  loading="lazy"
+                  decoding="async"
+                  className="max-h-full max-w-full object-contain"
+                />
+              </span>
+              <span className="mt-2 block font-sans text-[12px] font-semibold leading-snug text-[#111] group-hover:text-pink">
+                {shortName(p)}
+              </span>
+              {p.date && (
+                <span className="mt-0.5 block font-sans text-[11px] text-[#6b6460]">{p.date}</span>
+              )}
+            </button>
+            {open === i && cur && (
+              <figure className="col-span-full grid gap-5 border-2 border-[#111] bg-white p-4 shadow-[5px_6px_0_#111] md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
+                <Link to="/library/art/$slug" params={{ slug: cur.page }} className="block">
+                  <img
+                    src={cur.src}
+                    alt={cur.alt ?? cur.piece}
+                    width={cur.w}
+                    height={cur.h}
+                    decoding="async"
+                    className="mx-auto block h-auto max-h-[640px] w-auto max-w-full"
+                  />
+                </Link>
+                <figcaption className="relative font-sans text-[14px] text-[#111]">
+                  <button
+                    type="button"
+                    onClick={() => setOpen(null)}
+                    aria-label="Close"
+                    className="absolute -right-1 -top-1 h-8 w-8 border-2 border-[#111] bg-white font-bold hover:bg-pink hover:text-white"
+                  >
+                    &times;
+                  </button>
+                  <p className="pr-10 text-[11px] font-semibold uppercase tracking-[0.2em] text-pink">
+                    {shortName(cur)}
+                  </p>
+                  <div className="mt-3">
+                    <PosterFacts poster={cur} />
+                  </div>
+                  <span className="mt-3 block text-[11px] text-[#6b6460]">{cur.credit}</span>
+                  <Link
+                    to="/library/art/$slug"
+                    params={{ slug: cur.page }}
+                    className="mt-3 inline-block text-sm font-bold text-pink hover:text-[#111]"
+                  >
+                    See it in the Library &rarr;
+                  </Link>
+                </figcaption>
+              </figure>
+            )}
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
 
 /** One poster taped up big, with what it was for, who made it and who is on it. */
 function PosterFigure({ poster, className = "mt-5" }: { poster: Poster; className?: string }) {
@@ -38,35 +168,7 @@ function PosterFigure({ poster, className = "mt-5" }: { poster: Poster; classNam
         />
       </Link>
       <figcaption className="mt-3 font-sans text-[13px] text-[#111]">
-        <dl className="grid grid-cols-[auto_minmax(0,1fr)] gap-x-3 gap-y-1">
-          {poster.forWhat && (
-            <>
-              <dt className="text-[#6b6460]">What</dt>
-              <dd className="font-semibold">{poster.forWhat}</dd>
-            </>
-          )}
-          {poster.madeBy.map((m) => (
-            <div key={m.name} className="contents">
-              <dt className="text-[#6b6460]">{m.role}</dt>
-              <dd className="font-semibold">
-                <EntityLink name={m.name} className="hover:text-pink" />
-              </dd>
-            </div>
-          ))}
-          {poster.onIt.length > 0 && (
-            <>
-              <dt className="text-[#6b6460]">On it</dt>
-              <dd className="font-semibold">
-                {poster.onIt.map((n, i) => (
-                  <span key={n}>
-                    {i > 0 && ", "}
-                    <EntityLink name={n} className="hover:text-pink" />
-                  </span>
-                ))}
-              </dd>
-            </>
-          )}
-        </dl>
+        <PosterFacts poster={poster} />
         <span className="mt-2 block text-[11px] text-[#6b6460]">{poster.credit}</span>
         <Link
           to="/library/art/$slug"
@@ -94,52 +196,54 @@ export function ClubLibrary({
 }) {
   const links = useLinks();
   const [poster, ...more] = v.posters;
-  // Every poster taped up big on these clubs (Lisa, 4 Dec 2026: Palladium "also show the Lichtenstein in the same way as
-  // the Dianne Brill poster"); elsewhere the second one stays an "Also in the Library" line.
-  const allBig = !!slug && POSTERS_ALL_BIG.has(slug);
+  const wall = !!slug && POSTER_WALL.has(slug) && v.posters.length > 1;
   return (
     <section
       aria-labelledby="club-library"
       className={
-        poster && v.reads.length > 0
-          ? "grid items-start gap-10 md:grid-cols-[5fr_7fr]"
-          : "mx-auto w-full max-w-2xl"
+        wall
+          ? "grid items-start gap-12"
+          : poster && v.reads.length > 0
+            ? "grid items-start gap-10 md:grid-cols-[5fr_7fr]"
+            : "mx-auto w-full max-w-2xl"
       }
     >
       <h2 id="club-library" className="sr-only">
         {name} in the Library
       </h2>
-      {poster && (
+      {poster && wall && (
+        <div className="md:col-span-2">
+          <PosterWall posters={v.posters} name={name} />
+        </div>
+      )}
+      {poster && !wall && (
         <div>
-          <p className={h}>{allBig && more.length ? "The posters" : "The poster"}</p>
+          <p className={h}>The poster</p>
           <PosterFigure poster={poster} />
-          {allBig
-            ? more.map((m) => <PosterFigure key={m.page} poster={m} className="mt-10" />)
-            : more.map((m) => (
-                <Link
-                  key={m.page}
-                  to="/library/art/$slug"
-                  params={{ slug: m.page }}
-                  className="group mt-5 flex items-center gap-3 font-sans text-xs text-[#6b6460]"
-                >
-                  <img
-                    src={m.src}
-                    alt=""
-                    loading="lazy"
-                    decoding="async"
-                    className="w-14 border border-[#111]"
-                  />
-                  <span>
-                    <b className="text-[#111] group-hover:text-pink">Also in the Library:</b>{" "}
-                    {m.piece}
-                    {m.date && !m.piece.includes(m.date.slice(-4)) ? `, ${m.date}` : ""}
-                  </span>
-                </Link>
-              ))}
+          {more.map((m) => (
+            <Link
+              key={m.page}
+              to="/library/art/$slug"
+              params={{ slug: m.page }}
+              className="group mt-5 flex items-center gap-3 font-sans text-xs text-[#6b6460]"
+            >
+              <img
+                src={m.src}
+                alt=""
+                loading="lazy"
+                decoding="async"
+                className="w-14 border border-[#111]"
+              />
+              <span>
+                <b className="text-[#111] group-hover:text-pink">Also in the Library:</b> {m.piece}
+                {m.date && !m.piece.includes(m.date.slice(-4)) ? `, ${m.date}` : ""}
+              </span>
+            </Link>
+          ))}
         </div>
       )}
       {v.reads.length > 0 && (
-        <div>
+        <div className={wall ? "mx-auto w-full max-w-3xl" : undefined}>
           <p className={h}>Read about it</p>
           <ul className="mt-5 space-y-5">
             {v.reads.map((r) => (
