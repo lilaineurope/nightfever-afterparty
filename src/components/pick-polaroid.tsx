@@ -56,3 +56,43 @@ export function PickPolaroid({
     </span>
   );
 }
+
+/** An event or night (styleguide, Lisa 4 Dec 2026, "yes to all" on Events & nights): its REAL flyer, poster or invitation,
+ *  straight, on a white print edge, the name on a black strip under it. No flyer found: a typed pink photocopy flyer, never
+ *  invented art. Styles: .pk-fly. */
+export function PickFlyer({
+  pic,
+  name,
+  line,
+}: {
+  pic: Pic;
+  name: string;
+  line?: string | undefined;
+}) {
+  return (
+    <span className={`pk-fly${pic ? "" : " typed"}`}>
+      {pic ? (
+        <img src={pic.src} alt={name} loading="lazy" decoding="async" />
+      ) : (
+        <span className="pk-fly-ty" aria-hidden="true">
+          {name}
+        </span>
+      )}
+      <span className="pk-fly-nm">
+        {name}
+        {line && <small>{line}</small>}
+      </span>
+    </span>
+  );
+}
+
+/** Everything else with no picture of its own (organisations, scenes, sounds, words): a typed double-line stamp on plain
+ *  paper with a dashed edge - never an invented picture, and never a polaroid (polaroids are for people). Styles: .pk-stamp. */
+export function PickStamp({ name, line }: { name: string; line?: string | undefined }) {
+  return (
+    <span className="pk-stamp">
+      <span className="pk-stamp-in">{name}</span>
+      {line && <small>{line}</small>}
+    </span>
+  );
+}
