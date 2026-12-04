@@ -2,6 +2,7 @@ import { Timestamp, useEpisodePlayer } from "@/components/episode-player";
 import { linkPlace, showsReadMore } from "@/lib/link-label";
 import { Link } from "@tanstack/react-router";
 import { useEffect, useMemo, useState, type CSSProperties } from "react";
+import { preload } from "react-dom";
 import { Button } from "@/components/ui/button";
 import { EntityLink } from "@/components/entity-link";
 import { EntityText } from "@/components/entity-text";
@@ -55,6 +56,9 @@ export function EpisodePage({ id, view, title, subtitle, released, blurb }: {
   const thisEpisode = episodeById(id);
   // The guest's polaroid photo fills the header box, text on paper cards on top (Lisa, 2 Nov 2026, option B).
   const photo = polaroidThumb(id, 1024);
+  // The photo is a CSS background, which the browser finds late: ask for it with the page (speed, 4 Dec 2026). React puts
+  // this <link rel="preload"> in the page's <head> while the server builds it.
+  if (photo) preload(photo, { as: "image", fetchPriority: "high" });
   // One page per guest (Lisa, 1 Nov 2026): the guest's A–Z card lives on this page too.
   const refs = view.refs;
   const about = view.about ?? undefined;
