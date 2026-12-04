@@ -46,7 +46,10 @@ for (const l of linkable) {
   byStart.set(key, list);
 }
 // A name only counts as a whole word: no letter, digit, "_" or "-" right before or after it.
-const isWordChar = (c: string | undefined) => !!c && /[\w-]/.test(c);
+// (Character codes instead of a regex per letter - speed, 4 Dec 2026: this runs over every card's text at server start.)
+const isWordCode = (c: number) =>
+  (c >= 48 && c <= 57) || (c >= 65 && c <= 90) || (c >= 97 && c <= 122) || c === 95 || c === 45;
+const isWordAt = (text: string, i: number) => i >= 0 && i < text.length && isWordCode(text.charCodeAt(i));
 
 export type Segment = { text: string; slug?: string };
 
@@ -58,11 +61,14 @@ export function linkNames(text: string, selfSlug?: string): Segment[] {
   let last = 0;
   let i = 0;
   while (i < text.length) {
-    const found = isWordChar(text[i - 1])
-      ? undefined
-      : byStart
+    const c = text.charCodeAt(i);
+    // Every linkable name starts with a capital or a digit (see linkable above), so other letters are skipped at once.
+    const canStart = ((c >= 65 && c <= 90) || (c >= 48 && c <= 57)) && !isWordAt(text, i - 1);
+    const found = canStart
+      ? byStart
           .get(text.slice(i, i + 2))
-          ?.find((l) => text.startsWith(l.text, i) && !isWordChar(text[i + l.text.length]));
+          ?.find((l) => text.startsWith(l.text, i) && !isWordAt(text, i + l.text.length))
+      : undefined;
     if (!found) {
       i++;
       continue;

@@ -51,5 +51,7 @@ export default defineConfig({
   },
   vite: {
     plugins: [serverOnlyPictures()],
+    // A new id for every build, so the page cache (src/lib/page-cache.ts) starts afresh after each publish.
+    define: { __AFTERPARTY_BUILD__: JSON.stringify(Date.now().toString(36)) },
   },
 });

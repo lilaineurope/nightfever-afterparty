@@ -1,15 +1,12 @@
 // The [.] in this file name is TanStack Router's escape for a literal dot, so the route is served at /sitemap.xml.
-import { FASHION_DESIGNERS, FASHION_SHOPS, SHOWN_LOOKS } from "@/data/library-fashion";
 import { createFileRoute } from "@tanstack/react-router";
 import { getRouterInstance } from "@tanstack/react-start";
 import { sitemapPathForLocation, sitemapStaticPaths, sitemapXML, type SitemapEntry } from "@/lib/sitemap";
-import { entities, guestOfEpisode, inSitemap } from "@/data/entities";
 import { episodePath, episodes } from "@/data/episodes";
 import { publishedDay } from "@/lib/seo";
-import { ISSUES } from "@/data/issues";
-import { artByPage } from "@/data/cover-art";
-import { screenBySlug } from "@/data/moving-images";
-import { allTapes } from "@/lib/tapes.server";
+// Speed (4 Dec 2026): a server route's file is loaded on EVERY server start, whatever page is asked for, so the A–Z
+// (entities, 3.8 MB) and the Library lists are imported inside the GET handler below, never at the top of this file.
+// At the top they added about half a second to the first visit after each quiet spell (server time-to-first-byte).
 
 // The public site origin.
 const BASE_URL = "https://nightfever-afterparty.com";
@@ -25,7 +22,23 @@ export const Route = createFileRoute("/sitemap.xml")({
             headers: { "Cache-Control": "no-store" },
           });
         }
-        const router = await getRouterInstance();
+        const [
+          router,
+          { entities, guestOfEpisode, inSitemap },
+          { FASHION_DESIGNERS, FASHION_SHOPS, SHOWN_LOOKS },
+          { ISSUES },
+          { artByPage },
+          { screenBySlug },
+          { allTapes },
+        ] = await Promise.all([
+          getRouterInstance(),
+          import("@/data/entities"),
+          import("@/data/library-fashion"),
+          import("@/data/issues"),
+          import("@/data/cover-art"),
+          import("@/data/moving-images"),
+          import("@/lib/tapes.server"),
+        ]);
         // lastmod (SEO check, 4 Nov 2026): an episode page changes when its AFTERPARTY goes up; Home and the
         // Afterparty list change with the newest one. Other pages have no reliable date, so they go without.
         const dated = episodes.flatMap((e) => {
