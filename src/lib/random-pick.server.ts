@@ -102,7 +102,8 @@ function buildPools(): Pools {
   ].flatMap(({ slug, story, tag }) => {
     const e = entityBySlug[slug];
     const pic = e ? pictureOf(e) : undefined;
-    if (!e || afterpartyOf(e) || !pic || NOT_ON_A_NIGHT_OUT.has(slug)) return [];
+    // Who you meet is a person: event and party pages that share PERSON_PROFILES (petting zoo party) stay out.
+    if (!e || e.category !== "Person" || afterpartyOf(e) || !pic || NOT_ON_A_NIGHT_OUT.has(slug)) return [];
     return [
       {
         kind: "person" as const,
