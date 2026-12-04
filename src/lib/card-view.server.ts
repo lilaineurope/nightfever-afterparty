@@ -33,7 +33,7 @@ import { tapesOf } from "@/lib/tapes.server";
 import { allCovers, coverFor } from "@/data/library-covers";
 import { storyPagesFor } from "@/lib/story-links.server";
 import { ITEM_STORIES } from "@/data/item-stories";
-import { CLUB_TICKETS, MORE_PIECES, NIGHT_PHOTOS } from "@/data/club-tickets";
+import { CLUB_TICKETS, JUKEBOX_PICTURES, MORE_PIECES, NIGHT_PHOTOS } from "@/data/club-tickets";
 import { CLUB_PIECES, coverArt, clubPieceFacts } from "@/data/cover-art";
 import { CLUB_READING } from "@/data/club-reading";
 import { bookClub } from "@/data/collections";
@@ -160,7 +160,8 @@ function clubLibraryOf(e: Entity): ClubLibraryView | null {
     .map((it) => {
       const f = clubPieceFacts(it);
       const a = it.art!;
-      return { page: a.page, src: a.src, alt: a.alt, piece: a.piece, credit: a.credit, w: a.w, h: a.h, forWhat: f?.forWhat, date: f?.date, madeBy: f?.madeBy ?? [], onIt: (f?.onIt ?? []).filter((n) => n !== e.name) };
+      const lead = a.src === CLUB_TICKETS[e.slug]?.src || a.src === JUKEBOX_PICTURES[e.slug]?.src;
+      return { page: a.page, src: a.src, alt: a.alt, piece: a.piece, credit: a.credit, w: a.w, h: a.h, forWhat: f?.forWhat, date: f?.date, madeBy: f?.madeBy ?? [], onIt: (f?.onIt ?? []).filter((n) => n !== e.name), lead };
     });
   const reads = (CLUB_READING[e.slug] ?? []).flatMap((r, i) => {
     const it = bookClub.find((b) => b.name === r.name);

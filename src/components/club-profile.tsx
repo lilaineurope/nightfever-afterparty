@@ -11,7 +11,7 @@ const h = "text-xs font-semibold uppercase tracking-[0.2em] text-pink";
 
 /** Club pages (Lisa, 13 Nov 2026): dates, story, "What the guests say", the club's story, its stage and the rooms around it.
  *  Built like the In memoriam sections and sits above the usual A–Z card sections. */
-export function ClubProfileSections({ c, name, slug, night, storyInHead, wall, sound, parts, partsSide, crowd, library, read, posters, faces }: { c: ClubProfile; name: string; slug: string; night: boolean; storyInHead?: boolean; wall?: SaidBox[] | null; sound?: ReactNode; parts?: ReactNode; partsSide?: boolean; crowd?: ClubCrowdView | null; library?: ReactNode; read?: ReactNode; posters?: ReactNode; faces?: Record<string, { src: string; framed?: boolean; mast?: "light" | "dark" }> }) {
+export function ClubProfileSections({ c, name, slug, night, storyInHead, wall, sound, parts, partsSide, crowd, library, read, posters, stageSide, faces }: { c: ClubProfile; name: string; slug: string; night: boolean; storyInHead?: boolean; wall?: SaidBox[] | null; sound?: ReactNode; parts?: ReactNode; partsSide?: boolean; crowd?: ClubCrowdView | null; library?: ReactNode; read?: ReactNode; posters?: boolean; stageSide?: ReactNode; faces?: Record<string, { src: string; framed?: boolean; mast?: "light" | "dark" }> }) {
   const roomsInner =
     c.rooms.length > 0 || (c.also && c.also.names.length > 0) ? (
       <>
@@ -31,15 +31,13 @@ export function ClubProfileSections({ c, name, slug, night, storyInHead, wall, s
     ) : null;
   // With a poster wall (Lisa, 4 Dec 2026, Palladium: "integrate the rooms around it in the box above to the left ... use the
   // freed up space next to on palladium's stage for the poster box") the rooms join the story and the posters take their box.
-  const roomsInStory = !!posters && !!roomsInner;
+  // Since 4 Dec 2026 (Lisa: "add a youtube box next to on stage box") that place is the stage clips box (stageSide).
+  const roomsInStory = !!(posters || stageSide) && !!roomsInner;
   const rooms = roomsInStory
     ? null
     : roomsInner && (
         <section className="rounded-2xl border-2 border-[#111] bg-card p-6 shadow-[6px_7px_0_#111]">{roomsInner}</section>
       );
-  const posterBox = posters ? (
-    <section className="rounded-2xl border-2 border-[#111] bg-card p-6 shadow-[6px_7px_0_#111]">{posters}</section>
-  ) : null;
   const story = (
     <>
       <h3 className={`${h} mt-7`}>{name}'s story</h3>
@@ -123,7 +121,7 @@ export function ClubProfileSections({ c, name, slug, night, storyInHead, wall, s
       )}
 
       {/* On the stage and the rooms around it, each in a box of its own, side by side (Lisa, 28 Nov 2026). */}
-      {(c.stage.length > 0 || (rooms && !beside) || posterBox) && (
+      {(c.stage.length > 0 || (rooms && !beside) || stageSide) && (
         <div className={`mx-auto grid w-full max-w-5xl items-start gap-8 ${beside ? "" : "md:grid-cols-2"}`}>
           {c.stage.length > 0 && (
             <section className="rounded-2xl border-2 border-[#111] bg-card p-6 shadow-[6px_7px_0_#111]">
@@ -133,7 +131,7 @@ export function ClubProfileSections({ c, name, slug, night, storyInHead, wall, s
             </section>
           )}
           {!beside && rooms}
-          {posterBox}
+          {stageSide}
         </div>
       )}
 
