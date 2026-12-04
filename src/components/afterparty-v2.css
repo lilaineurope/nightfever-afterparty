@@ -140,6 +140,32 @@ html:has(.ap2) nav[aria-label="Breadcrumb"] {
   letter-spacing: 0.06em;
   padding: 4px 8px;
 }
+.ap2-hon {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 16px;
+  margin: 0 0 6px;
+  font-family: var(--font-type);
+  font-size: 14px;
+  color: var(--ap2-ink);
+}
+.ap2-hon a,
+.ap2-hon span {
+  color: inherit;
+  text-decoration: underline dotted;
+  text-underline-offset: 3px;
+}
+.ap2-hon span {
+  text-decoration: none;
+}
+.ap2-hon a:hover {
+  color: var(--ap2-pink);
+}
+.ap2-hon i {
+  font-style: normal;
+  color: #b38a00;
+  margin-right: 5px;
+}
 .ap2-dates,
 .ap2-drop {
   font-family: var(--font-mono-body);

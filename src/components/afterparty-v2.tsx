@@ -157,6 +157,17 @@ function cutoutLeftEdges(img: HTMLImageElement): (number | null)[] | null {
   return rows;
 }
 
+// "HALL OF FAME TOP 10 · #3" → "Hall of Fame top 10"; keeps "#3" as is.
+function honour(b: string): string {
+  return b
+    .toLowerCase()
+    .replace(/(^|\s)\S/g, (m) => m.toUpperCase())
+    .replace(/\bOf\b/g, "of")
+    .replace(/\bTop\b/g, "top")
+    .replace(/\bThe\b(?!^)/g, "the")
+    .replace(/^the/, "The");
+}
+
 export function AfterpartyV2Page({ v }: { v: Ap2View }) {
   useEpisodePlayer(v.id);
   const [tab, setTab] = useState<Tab>("who");
@@ -250,10 +261,30 @@ export function AfterpartyV2Page({ v }: { v: Ap2View }) {
             </div>
           </div>
           <div className="ap2-right" ref={rightRef}>
-            <p className="ap2-label">
-              ★ AFTERPARTY #{v.number}
-              {v.badge && <span> · {v.badge}</span>}
-            </p>
+            {/* Baseline v3 (Lisa 4 Dec 2026): no "AFTERPARTY #" label on top. Honours, when a guest
+                has them, are one small typewriter line (option B). */}
+            {v.badge && (
+              <p className="ap2-hon">
+                {v.badge.replace(/ · #/g, " #").split(" · ").map((b, i) =>
+                  /HALL OF FAME/i.test(b) ? (
+                    <Link key={i} to="/hall-of-fame">
+                      <i>★</i>
+                      {honour(b)}
+                    </Link>
+                  ) : /CONNECTOR/i.test(b) ? (
+                    <Link key={i} to="/connections">
+                      <i>◆</i>
+                      {honour(b)}
+                    </Link>
+                  ) : (
+                    <span key={i}>
+                      <i>★</i>
+                      {honour(b)}
+                    </span>
+                  ),
+                )}
+              </p>
+            )}
             <p className="ap2-dates">
               {/* One line (baseline, Lisa 4 Dec 2026) */}
               <span className="ap2-dates-rel">Released on </span>WOW {v.released} · {v.runtime} · AFTERPARTY since {v.since}
