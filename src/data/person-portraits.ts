@@ -1171,6 +1171,10 @@ import joanJettPhoto from "@/assets/people/joan-jett-photo.webp";
 import joanJettPolaroid from "@/assets/people/joan-jett-polaroid.webp";
 import herbRittsPhoto from "@/assets/people/herb-ritts-photo.webp";
 import herbRittsPolaroid from "@/assets/people/herb-ritts-polaroid.webp";
+import gloriaVanderbiltPhoto from "@/assets/people/gloria-vanderbilt-photo.webp";
+import gloriaVanderbiltPolaroid from "@/assets/people/gloria-vanderbilt-polaroid.webp";
+import jayZPhoto from "@/assets/people/jay-z-photo.webp";
+import jayZPolaroid from "@/assets/people/jay-z-polaroid.webp";
 import jeremyIronsPhoto from "@/assets/people/jeremy-irons-photo.webp";
 import jeremyIronsPolaroid from "@/assets/people/jeremy-irons-polaroid.webp";
 import giseleBundchenPhoto from "@/assets/people/gisele-bu-ndchen-photo.webp";
@@ -1808,6 +1812,8 @@ export const PERSON_PORTRAITS: Record<string, PersonPortrait> = {
   "joan-jett": { photo: joanJettPhoto, polaroid: joanJettPolaroid, focus: "30%", credit: "Portrait after a photo by Toglenn, 2013 (CC BY-SA 3.0), in our photocopy style" },
   "herb-ritts": { photo: herbRittsPhoto, polaroid: herbRittsPolaroid, focus: "30%", credit: "Illustration made with Gemini, not a photo" },
   "jeremy-irons": { photo: jeremyIronsPhoto, polaroid: jeremyIronsPolaroid, focus: "30%", credit: "Portrait after a photo by Gage Skidmore, 2015 (CC BY-SA 2.0; our version is CC BY-SA 2.0 too), in our photocopy style" },
+  "gloria-vanderbilt": { photo: gloriaVanderbiltPhoto, polaroid: gloriaVanderbiltPolaroid, focus: "30%", credit: "Illustration made with Gemini, not a photo" },
+  "jay-z": { photo: jayZPhoto, polaroid: jayZPolaroid, focus: "30%", credit: "Illustration made with Gemini, not a photo" },
   "gisele-bu-ndchen": { photo: giseleBundchenPhoto, polaroid: giseleBundchenPolaroid, focus: "30%", credit: "Portrait after a photo by Tiago Chediak, 2006 (CC BY 2.0), in our photocopy style" },
   "jodie-foster": { photo: jodieFosterPhoto, polaroid: jodieFosterPolaroid, focus: "30%", credit: "Portrait after a photo by Bryan Berlin, 2026 (CC BY-SA 4.0), in our photocopy style" },
   "gwen-stefani": { photo: gwenStefaniPhoto, polaroid: gwenStefaniPolaroid, focus: "30%", credit: "Portrait after a photo by Pete Souza, 2016 (public domain), in our photocopy style" },
