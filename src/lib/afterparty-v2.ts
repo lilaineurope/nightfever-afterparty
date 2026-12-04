@@ -122,7 +122,12 @@ export type Ap2Ticket = Ap2Name & {
   time: string;
 };
 
-export type Ap2Line = Ap2Name & { line: string; time: string };
+export type Ap2Line = Ap2Name & {
+  line: string;
+  time: string;
+  mentions?: number | undefined;
+  area?: string | undefined;
+};
 
 export type Ap2Tile = {
   key: string;
@@ -232,6 +237,7 @@ export type Ap2View = {
   clubsRest: Ap2Name[];
   places: Ap2Line[];
   placesMore: number;
+  placesAlso: Ap2Name[];
   events: Ap2Line[];
   inside: Ap2Tile[];
   library: Ap2Tile[];

@@ -622,19 +622,28 @@ function Who({
               </p>
             </div>
           )}
-          {(v.places.length > 0 || v.events.length > 0) && (
+          {(v.places.length > 0 || v.placesAlso.length > 0 || v.events.length > 0) && (
             <div>
               <H>Places and nights out</H>
+              {/* Baseline v3 (Lisa 4 Dec 2026, option B): spots as street signs ranked by mentions, cities and
+                  neighbourhoods on one "Also" line, nights out as invitation cards. Nothing tilted. */}
               {v.places.length > 0 && (
                 <>
-                  <h3 className="ap2-h3">Places</h3>
-                  <ul className="ap2-lines">
-                    {v.places.map((p) => (
-                      <li key={p.name}>
-                        <Nm n={p} /> · {p.line} <T ep={v.id} t={p.time} />
-                      </li>
+                  <h3 className="ap2-h3">Places · most mentioned</h3>
+                  <div className="ap2-signs">
+                    {v.places.map((p, i) => (
+                      <div key={p.name} className="ap2-sign" title={p.line}>
+                        <span className="ap2-sign-r">{i + 1}</span>
+                        <b>
+                          <Nm n={p} />
+                        </b>
+                        <small>
+                          {[p.area, p.mentions ? `${p.mentions}×` : ""].filter(Boolean).join(" · ")}
+                        </small>
+                        <T ep={v.id} t={p.time} />
+                      </div>
                     ))}
-                  </ul>
+                  </div>
                   {v.placesMore > 0 && (
                     <button
                       type="button"
@@ -646,16 +655,35 @@ function Who({
                   )}
                 </>
               )}
+              {v.placesAlso.length > 0 && (
+                <p className="ap2-also">
+                  Also in {P.their} episode:{" "}
+                  {v.placesAlso.map((c, i) => (
+                    <span key={c.name}>
+                      {i > 0 && " · "}
+                      <Nm n={c} />
+                    </span>
+                  ))}
+                </p>
+              )}
               {v.events.length > 0 && (
                 <>
-                  <h3 className="ap2-h3">Events</h3>
-                  <ul className="ap2-lines">
+                  <h3 className="ap2-h3">Nights out</h3>
+                  <div className="ap2-invs">
                     {v.events.map((p) => (
-                      <li key={p.name}>
-                        <Nm n={p} /> · {p.line} <T ep={v.id} t={p.time} />
-                      </li>
+                      <div key={p.name} className="ap2-inv">
+                        <i>YOU ARE INVITED</i>
+                        <b>
+                          <Nm n={p} />
+                        </b>
+                        <small>
+                          {p.mentions && p.mentions > 1 ? `${p.mentions}× · ` : ""}
+                          {p.line}
+                        </small>
+                        <T ep={v.id} t={p.time} />
+                      </div>
                     ))}
-                  </ul>
+                  </div>
                 </>
               )}
             </div>

@@ -2,6 +2,8 @@
 // out from the site's own data is worked out here (references, people, work, clubs, places, Library, Jukebox, mentors,
 // Top of the drop, map, Timestamp); what has to be written from the transcripts (intro, short story, guest quotes,
 // Timeline rows) comes from src/data/afterparty-v2-content.ts. Behind the hidden switch in src/lib/afterparty-v2.ts.
+import { isBroadPlace } from "@/lib/place-kind";
+import { LOCATIONS } from "@/data/locations";
 import { entityFor, guestOfEpisode } from "@/data/entities";
 import { refsOf } from "@/data/episode-refs";
 import { episodeById, episodeCode, afterpartyNumber, stageName } from "@/data/episodes";
@@ -101,6 +103,9 @@ const short = (s: string, n = 120) => {
   return `${cut.slice(0, cut.lastIndexOf(" "))}…`;
 };
 /** "00:14:05" -> "14:05", "01:02:49" -> "1:02:49" (the mock-ups' time codes). */
+const LOC_AREA = new Map(LOCATIONS.map((l) => [l.name, l.area]));
+const placeArea = (n: string) => LOC_AREA.get(n);
+
 export const shortTime = (t: string) => (t.startsWith("00:") ? t.slice(3) : t.replace(/^0/, ""));
 
 const slugOf = (name: string) => entityFor(name)?.slug;
@@ -343,7 +348,8 @@ export async function afterpartyV2(id: string): Promise<Ap2View | null> {
   const clubRefs = timed
     .filter((r) => r.category === "Club")
     .sort((a, b) => b.mentions - a.mentions || toSeconds(a.time) - toSeconds(b.time));
-  const clubsShown = content.clubsShown ?? 6;
+  // Two more club tickets than before (Lisa 4 Dec 2026, with Places option B): 8, or a page's own count + 2.
+  const clubsShown = (content.clubsShown ?? 6) + 2;
   const clubsRest = content.clubsShown
     ? clubRefs.slice(clubsShown).map((r) => ({ name: r.name, slug: slugOf(r.name) }))
     : [];
@@ -361,17 +367,34 @@ export async function afterpartyV2(id: string): Promise<Ap2View | null> {
       time: r.time,
     };
   });
+  // Places and nights out (baseline v3, Lisa 4 Dec 2026, option B): real spots ranked by mentions as street signs;
+  // cities, countries, states and neighbourhoods are not ranked but listed on one "Also in <their> episode" line.
   const placeRefs = timed
     .filter((r) => r.category === "Location")
     .sort((a, b) => b.mentions - a.mentions || toSeconds(a.time) - toSeconds(b.time));
-  const places = placeRefs
-    .slice(0, 6)
-    .map((r) => ({ name: r.name, slug: slugOf(r.name), line: short(r.context, 70), time: r.time }));
+  const spotRefs = placeRefs.filter((r) => !isBroadPlace(r.name));
+  const places = spotRefs.slice(0, 6).map((r) => ({
+    name: r.name,
+    slug: slugOf(r.name),
+    line: short(r.context, 70),
+    time: r.time,
+    mentions: r.mentions,
+    area: placeArea(r.name),
+  }));
+  const placesAlso = placeRefs
+    .filter((r) => isBroadPlace(r.name))
+    .map((r) => ({ name: r.name, slug: slugOf(r.name) }));
   const events = timed
     .filter((r) => r.category === "Event")
     .sort((a, b) => b.mentions - a.mentions || toSeconds(a.time) - toSeconds(b.time))
     .slice(0, 4)
-    .map((r) => ({ name: r.name, slug: slugOf(r.name), line: short(r.context, 70), time: r.time }));
+    .map((r) => ({
+      name: r.name,
+      slug: slugOf(r.name),
+      line: short(r.context, 70),
+      time: r.time,
+      mentions: r.mentions,
+    }));
 
   // <First>'s Library: "<first> inside" (theirs, minus the work stamps), then the References in episode order.
   const gl = guestLibraryData(guest.slug);
@@ -557,7 +580,8 @@ export async function afterpartyV2(id: string): Promise<Ap2View | null> {
     clubsTotal: clubRefs.length,
     clubsRest,
     places,
-    placesMore: Math.max(0, placeRefs.length - places.length),
+    placesMore: Math.max(0, spotRefs.length - places.length),
+    placesAlso,
     events,
     inside,
     library,
