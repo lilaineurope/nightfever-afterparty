@@ -1,1 +1,2903 @@
-{}
+{
+ "The Clash": {
+  "file": "sleeve-the-clash.webp",
+  "credit": "Sleeve via the Cover Art Archive (The Clash, 1977)",
+  "release": "The Clash",
+  "year": "1977"
+ },
+ "Elvis Costello": {
+  "file": "sleeve-elvis-costello.webp",
+  "credit": "Sleeve via the Cover Art Archive (Elvis Costello, 1977)",
+  "release": "My Aim Is True",
+  "year": "1977"
+ },
+ "Deee-Lite": {
+  "file": "sleeve-deee-lite.webp",
+  "credit": "Sleeve via the Cover Art Archive (Deee-Lite, 1994)",
+  "release": "Dewdrops in the Garden",
+  "year": "1994"
+ },
+ "Crass": {
+  "file": "sleeve-crass.webp",
+  "credit": "Sleeve via the Cover Art Archive (Crass, 1979)",
+  "release": "The Feeding of the 5000",
+  "year": "1979"
+ },
+ "Stray Cats": {
+  "file": "sleeve-stray-cats.webp",
+  "credit": "Sleeve via the Cover Art Archive (Stray Cats, 2019)",
+  "release": "40",
+  "year": "2019"
+ },
+ "Devo": {
+  "file": "sleeve-devo.webp",
+  "credit": "Sleeve via the Cover Art Archive (DEVO, 2010)",
+  "release": "Something for Everybody",
+  "year": "2010"
+ },
+ "INXS": {
+  "file": "sleeve-inxs.webp",
+  "credit": "Sleeve via the Cover Art Archive (INXS, 1987)",
+  "release": "Kick",
+  "year": "1987"
+ },
+ "The Fleshtones": {
+  "file": "sleeve-the-fleshtones.webp",
+  "credit": "Sleeve via the Cover Art Archive (The Fleshtones, 1995)",
+  "release": "Laboratory of Sound",
+  "year": "1995"
+ },
+ "Wayne County & the Electric Chairs – 'Toilet Love'": {
+  "file": "sleeve-wayne-county-the-electric-chairs-toilet-love.webp",
+  "credit": "Sleeve via the Cover Art Archive (Wayne County and The Electric Chairs, 1978)",
+  "release": "Blatantly Offenzive EP",
+  "year": "1978"
+ },
+ "C+C Music Factory": {
+  "file": "sleeve-c-c-music-factory.webp",
+  "credit": "Sleeve via the Cover Art Archive (C+C Music Factory, 1990)",
+  "release": "Gonna Make You Sweat",
+  "year": "1990"
+ },
+ "Pulsallama": {
+  "file": "sleeve-pulsallama.webp",
+  "credit": "Sleeve via the Cover Art Archive (Pulsallama, 2020)",
+  "release": "Pulsallama",
+  "year": "2020"
+ },
+ "The Police": {
+  "file": "sleeve-the-police.webp",
+  "credit": "Sleeve via the Cover Art Archive (The Police, 1983)",
+  "release": "Synchronicity",
+  "year": "1983"
+ },
+ "Kevin Aviance – 'Cunty (The Feeling)'": {
+  "file": "sleeve-kevin-aviance-cunty-the-feeling.webp",
+  "credit": "Sleeve via Deezer (Kevin Aviance)",
+  "release": "Cunty (The Feeling)"
+ },
+ "Seduction": {
+  "file": "sleeve-seduction.webp",
+  "credit": "Sleeve via Deezer (Seduction, 2010)",
+  "release": "Nothing Matters Without Love",
+  "year": "2010"
+ },
+ "Z-Factor & Jesse Saunders – 'Fantasy'": {
+  "file": "sleeve-z-factor-jesse-saunders-fantasy.webp",
+  "credit": "Sleeve via Deezer (Z-Factor)",
+  "release": "Dance Party Album"
+ },
+ "Dexys Midnight Runners": {
+  "file": "sleeve-dexys-midnight-runners.webp",
+  "credit": "Sleeve via Deezer (Dexys Midnight Runners, 2015)",
+  "release": "Too Rye Ay",
+  "year": "2015"
+ },
+ "Mitch Ryder & the Detroit Wheels – 'Devil with a Blue Dress On'": {
+  "file": "sleeve-mitch-ryder-the-detroit-wheels-devil-with-a-blue-dress-on.webp",
+  "credit": "Sleeve via Deezer (Mitch Ryder)",
+  "release": "Sockin' It To You: The Complete Dynovoice / New Voice Recordings"
+ },
+ "Chicks on Speed": {
+  "file": "sleeve-chicks-on-speed.webp",
+  "credit": "Sleeve via Deezer (Chicks on Speed, 2003)",
+  "release": "99 Cents",
+  "year": "2003"
+ },
+ "Minty": {
+  "file": "sleeve-minty.webp",
+  "credit": "Sleeve via Deezer (Minty, 2020)",
+  "release": "Open Wide",
+  "year": "2020"
+ },
+ "Pet Shop Boys": {
+  "file": "sleeve-pet-shop-boys.webp",
+  "credit": "Sleeve via Deezer (Pet Shop Boys, 2023)",
+  "release": "SMASH – The Singles 1985 – 2020 (2023 Remaster)",
+  "year": "2023"
+ },
+ "Red Hot Chili Peppers": {
+  "file": "sleeve-red-hot-chili-peppers.webp",
+  "credit": "Sleeve via Deezer (Red Hot Chili Peppers, 1999)",
+  "release": "Californication (Deluxe Edition)",
+  "year": "1999"
+ },
+ "Rush": {
+  "file": "sleeve-rush.webp",
+  "credit": "Sleeve via Deezer (Rush, 2011)",
+  "release": "Moving Pictures (2011 Remaster)",
+  "year": "2011"
+ },
+ "Sonic Youth": {
+  "file": "sleeve-sonic-youth.webp",
+  "credit": "Sleeve via Deezer (Sonic Youth, 1990)",
+  "release": "Goo",
+  "year": "1990"
+ },
+ "The First Ladies of Disco": {
+  "file": "sleeve-the-first-ladies-of-disco.webp",
+  "credit": "Sleeve via Deezer (First Ladies of Disco, 2015)",
+  "release": "Show Some Love (Remixes, Vol. 2)",
+  "year": "2015"
+ },
+ "Wayne County & the Electric Chairs – '(If You Don't Want to Fuck Me, Baby) Fuck Off'": {
+  "file": "sleeve-wayne-county-the-electric-chairs-if-you-don-t-want-to-fuck-me-baby-fuc.webp",
+  "credit": "Sleeve via Deezer (Wayne County & The Electric Chairs)",
+  "release": "Live at Rockpalast Westfalenhalle, Dortmund 9th December 1978"
+ },
+ "Aerosmith": {
+  "file": "sleeve-aerosmith.webp",
+  "credit": "Sleeve via Deezer (Aerosmith, 1994)",
+  "release": "Big Ones",
+  "year": "1994"
+ },
+ "Billie Holiday – 'Good Morning Heartache'": {
+  "file": "sleeve-billie-holiday-good-morning-heartache.webp",
+  "credit": "Sleeve via Deezer (Billie Holiday)",
+  "release": "Singin' The Blues"
+ },
+ "Daphne Guinness – 'Time'": {
+  "file": "sleeve-daphne-guinness-time.webp",
+  "credit": "Sleeve via Deezer (Daphne Guinness)",
+  "release": "Sleep"
+ },
+ "Freeez – 'I.O.U.'": {
+  "file": "sleeve-freeez-i-o-u.webp",
+  "credit": "Sleeve via Deezer (Freeez)",
+  "release": "Gonna Get You (Expanded Edition)"
+ },
+ "Gloria Estefan – 'Everlasting Love'": {
+  "file": "sleeve-gloria-estefan-everlasting-love.webp",
+  "credit": "Sleeve via Deezer (Gloria Estefan)",
+  "release": "Hold Me, Thrill Me, Kiss Me"
+ },
+ "The Beatles": {
+  "file": "sleeve-the-beatles.webp",
+  "credit": "Sleeve via Deezer (The Beatles, 2015)",
+  "release": "1 (Remastered 2015)",
+  "year": "2015"
+ },
+ "The Chemical Brothers": {
+  "file": "sleeve-the-chemical-brothers.webp",
+  "credit": "Sleeve via Deezer (The Chemical Brothers, 1999)",
+  "release": "Surrender",
+  "year": "1999"
+ },
+ "The Psychedelic Furs": {
+  "file": "sleeve-the-psychedelic-furs.webp",
+  "credit": "Sleeve via Deezer (The Psychedelic Furs, 2020)",
+  "release": "Made of Rain",
+  "year": "2020"
+ },
+ "The S.O.U.L. S.Y.S.T.E.M. – 'It's Gonna Be a Lovely Day'": {
+  "file": "sleeve-the-s-o-u-l-s-y-s-t-e-m-it-s-gonna-be-a-lovely-day.webp",
+  "credit": "Sleeve via Deezer (S.O.U.L. S.Y.S.T.E.M.)",
+  "release": "The Bodyguard - Original Soundtrack Album"
+ },
+ "Toilet Boys": {
+  "file": "sleeve-toilet-boys.webp",
+  "credit": "Sleeve via Deezer (Toilet Boys, 2024)",
+  "release": "The Art of Desecration",
+  "year": "2024"
+ },
+ "U2": {
+  "file": "sleeve-u2.webp",
+  "credit": "Sleeve via Deezer (U2, 2007)",
+  "release": "The Joshua Tree",
+  "year": "2007"
+ },
+ "'Tomorrow Never Knows' – The Beatles": {
+  "file": "sleeve-tomorrow-never-knows-the-beatles.webp",
+  "credit": "Sleeve via Deezer (The Beatles)",
+  "release": "Revolver (Remastered 2009)"
+ },
+ "10,000 Maniacs": {
+  "file": "sleeve-10-000-maniacs.webp",
+  "credit": "Sleeve via Deezer (10,000 Maniacs, 1987)",
+  "release": "In My Tribe",
+  "year": "1987"
+ },
+ "Bad Brains": {
+  "file": "sleeve-bad-brains.webp",
+  "credit": "Sleeve via Deezer (Bad Brains, 2013)",
+  "release": "Bad Brains",
+  "year": "2013"
+ },
+ "Björk – 'Jóga'": {
+  "file": "sleeve-bj-rk-j-ga.webp",
+  "credit": "Sleeve via Deezer (Björk)",
+  "release": "Homogenic"
+ },
+ "Bongwater": {
+  "file": "sleeve-bongwater.webp",
+  "credit": "Sleeve via Deezer (Bongwater, 2013)",
+  "release": "The Power of Pussy",
+  "year": "2013"
+ },
+ "Book of Love – 'Boy'": {
+  "file": "sleeve-book-of-love-boy.webp",
+  "credit": "Sleeve via Deezer (Book of Love)",
+  "release": "Book Of Love"
+ },
+ "Bush Tetras – 'Too Many Creeps'": {
+  "file": "sleeve-bush-tetras-too-many-creeps.webp",
+  "credit": "Sleeve via Deezer (Bush Tetras)",
+  "release": "New York Noise – Dance Music From The New York Underground 1978-82"
+ },
+ "Chubby Checker – 'The Twist'": {
+  "file": "sleeve-chubby-checker-the-twist.webp",
+  "credit": "Sleeve via Deezer (Chubby Checker)",
+  "release": "Chubby Checker Classics"
+ },
+ "Daphne Guinness – 'Volcano'": {
+  "file": "sleeve-daphne-guinness-volcano.webp",
+  "credit": "Sleeve via Deezer (Daphne Guinness)",
+  "release": "Volcano (Hercules & Love Affair Remixes)"
+ },
+ "Dominatrix – 'The Dominatrix Sleeps Tonight'": {
+  "file": "sleeve-dominatrix-the-dominatrix-sleeps-tonight.webp",
+  "credit": "Sleeve via Deezer (Dominatrix)",
+  "release": "The Dominatrix Sleeps Tonight"
+ },
+ "Guns N' Roses": {
+  "file": "sleeve-guns-n-roses.webp",
+  "credit": "Sleeve via Deezer (Guns N' Roses, 1991)",
+  "release": "Use Your Illusion I",
+  "year": "1991"
+ },
+ "Ian Dury and the Blockheads": {
+  "file": "sleeve-ian-dury-and-the-blockheads.webp",
+  "credit": "Sleeve via Deezer (Ian Dury, 2007)",
+  "release": "New Boots and Panties!!",
+  "year": "2007"
+ },
+ "Jayne County & A.M. Taylor – 'I Don't Fit In Anywhere'": {
+  "file": "sleeve-jayne-county-a-m-taylor-i-don-t-fit-in-anywhere.webp",
+  "credit": "Sleeve via Deezer (Jayne County)",
+  "release": "I Don't Fit in Anywhere"
+ },
+ "Kevin Aviance – 'Strut'": {
+  "file": "sleeve-kevin-aviance-strut.webp",
+  "credit": "Sleeve via Deezer (Kevin Aviance)",
+  "release": "Strut"
+ },
+ "Kraftwerk": {
+  "file": "sleeve-kraftwerk.webp",
+  "credit": "Sleeve via Deezer (Kraftwerk, 2009)",
+  "release": "The Man-Machine (2009 Remaster)",
+  "year": "2009"
+ },
+ "Laid Back – 'White Horse'": {
+  "file": "sleeve-laid-back-white-horse.webp",
+  "credit": "Sleeve via Deezer (Laid Back)",
+  "release": "Keep Smiling (Remastered Version)"
+ },
+ "Man Parrish – 'Heatstroke'": {
+  "file": "sleeve-man-parrish-heatstroke.webp",
+  "credit": "Sleeve via Deezer (Man Parrish)",
+  "release": "Hip Hop Be Bop (Don't Stop) / Heartstroke"
+ },
+ "Mötley Crüe": {
+  "file": "sleeve-m-tley-cr-e.webp",
+  "credit": "Sleeve via Deezer (Mötley Crüe, 2010)",
+  "release": "New Tattoo",
+  "year": "2010"
+ },
+ "Ram Jam – 'Black Betty'": {
+  "file": "sleeve-ram-jam-black-betty.webp",
+  "credit": "Sleeve via Deezer (Ram Jam)",
+  "release": "Ram Jam"
+ },
+ "Rancid": {
+  "file": "sleeve-rancid.webp",
+  "credit": "Sleeve via Deezer (Rancid, 2003)",
+  "release": "Indestructible",
+  "year": "2003"
+ },
+ "Robin S. – 'Show Me Love'": {
+  "file": "sleeve-robin-s-show-me-love.webp",
+  "credit": "Sleeve via Deezer (Robin S)",
+  "release": "Show Me Love"
+ },
+ "Run-DMC": {
+  "file": "sleeve-run-dmc.webp",
+  "credit": "Sleeve via Deezer (Run-DMC, 1986)",
+  "release": "Raising Hell",
+  "year": "1986"
+ },
+ "Shannon – 'Give Me Tonight'": {
+  "file": "sleeve-shannon-give-me-tonight.webp",
+  "credit": "Sleeve via Deezer (Shannon)",
+  "release": "Let the Music Play"
+ },
+ "Shannon – 'Let the Music Play'": {
+  "file": "sleeve-shannon-let-the-music-play.webp",
+  "credit": "Sleeve via Deezer (Shannon)",
+  "release": "Let the Music Play"
+ },
+ "Shpongle": {
+  "file": "sleeve-shpongle.webp",
+  "credit": "Sleeve via Deezer (Shpongle, 2009)",
+  "release": "Ineffable Mysteries From Shpongleland",
+  "year": "2009"
+ },
+ "T. Rex": {
+  "file": "sleeve-t-rex.webp",
+  "credit": "Sleeve via Deezer (T. Rex, 2012)",
+  "release": "Electric Warrior",
+  "year": "2012"
+ },
+ "Teena Marie – 'Déjà Vu'": {
+  "file": "sleeve-teena-marie-d-j-vu.webp",
+  "credit": "Sleeve via Deezer (Teena Marie)",
+  "release": "Wild And Peaceful"
+ },
+ "Television": {
+  "file": "sleeve-television.webp",
+  "credit": "Sleeve via Deezer (Television, 1994)",
+  "release": "Marquee Moon",
+  "year": "1994"
+ },
+ "The Allman Brothers Band": {
+  "file": "sleeve-the-allman-brothers-band.webp",
+  "credit": "Sleeve via Deezer (The Allman Brothers Band, 2016)",
+  "release": "At Fillmore East",
+  "year": "2016"
+ },
+ "The Damned": {
+  "file": "sleeve-the-damned.webp",
+  "credit": "Sleeve via Deezer (The Damned, 2019)",
+  "release": "Phantasmagoria",
+  "year": "2019"
+ },
+ "The Pretenders": {
+  "file": "sleeve-the-pretenders.webp",
+  "credit": "Sleeve via Deezer (Pretenders, 1987)",
+  "release": "The Singles",
+  "year": "1987"
+ },
+ "The Slits": {
+  "file": "sleeve-the-slits.webp",
+  "credit": "Sleeve via Deezer (The Slits, 2000)",
+  "release": "Cut",
+  "year": "2000"
+ },
+ "The Sugarcubes": {
+  "file": "sleeve-the-sugarcubes.webp",
+  "credit": "Sleeve via Deezer (The Sugarcubes, 1988)",
+  "release": "Life's Too Good",
+  "year": "1988"
+ },
+ "The Sugarcubes – 'Hit'": {
+  "file": "sleeve-the-sugarcubes-hit.webp",
+  "credit": "Sleeve via Deezer (The Sugarcubes)",
+  "release": "Stick Around For Joy"
+ },
+ "The Trammps": {
+  "file": "sleeve-the-trammps.webp",
+  "credit": "Sleeve via Deezer (The Trammps, 2005)",
+  "release": "Disco Inferno",
+  "year": "2005"
+ },
+ "The Voluptuous Horror of Karen Black": {
+  "file": "sleeve-the-voluptuous-horror-of-karen-black.webp",
+  "credit": "Sleeve via Deezer (The Voluptuous Horror of Karen Black, 2005)",
+  "release": "A National Healthcare",
+  "year": "2005"
+ },
+ "The Yardbirds": {
+  "file": "sleeve-the-yardbirds.webp",
+  "credit": "Sleeve via Deezer (The Yardbirds, 2016)",
+  "release": "The Yardbirds, Blue Eyed Blues",
+  "year": "2016"
+ },
+ "This Mortal Coil – 'Holocaust'": {
+  "file": "sleeve-this-mortal-coil-holocaust.webp",
+  "credit": "Sleeve via Deezer (This Mortal Coil)",
+  "release": "It'll End In Tears (Remastered)"
+ },
+ "'Dancing in the Dark' video – Bruce Springsteen": {
+  "file": "sleeve-dancing-in-the-dark-video-bruce-springsteen.webp",
+  "credit": "Sleeve via Deezer (Bruce Springsteen)",
+  "release": "Born In The U.S.A."
+ },
+ "'Eddie's Teddy' (Rocky Horror)": {
+  "file": "sleeve-eddie-s-teddy-rocky-horror.webp",
+  "credit": "Sleeve via Deezer (ROCKY HORROR)",
+  "release": "Rocky Horror"
+ },
+ "A Flock of Seagulls": {
+  "file": "sleeve-a-flock-of-seagulls.webp",
+  "credit": "Sleeve via Deezer (A Flock of Seagulls, 2026)",
+  "release": "A Flock of Seagulls",
+  "year": "2026"
+ },
+ "ABC": {
+  "file": "sleeve-abc.webp",
+  "credit": "Sleeve via Deezer (ABC, 1998)",
+  "release": "The Lexicon Of Love",
+  "year": "1998"
+ },
+ "AC/DC": {
+  "file": "sleeve-ac-dc.webp",
+  "credit": "Sleeve via Deezer (AC/DC, 2014)",
+  "release": "Back In Black",
+  "year": "2014"
+ },
+ "Apotheosis – 'O Fortuna'": {
+  "file": "sleeve-apotheosis-o-fortuna.webp",
+  "credit": "Sleeve via Deezer (Apotheosis)",
+  "release": "Ô Fortuna (Gladiators Excalibur 90's Rave Nation Anthem)"
+ },
+ "B.J. Thomas – 'Raindrops Keep Fallin' on My Head'": {
+  "file": "sleeve-b-j-thomas-raindrops-keep-fallin-on-my-head.webp",
+  "credit": "Sleeve via Deezer (B. J. Thomas)",
+  "release": "Raindrops Keep Fallin' On My Head"
+ },
+ "Bay City Rollers": {
+  "file": "sleeve-bay-city-rollers.webp",
+  "credit": "Sleeve via Deezer (Bay City Rollers, 2014)",
+  "release": "Bay City Rollers",
+  "year": "2014"
+ },
+ "Berlin (band)": {
+  "file": "sleeve-berlin-band.webp",
+  "credit": "Sleeve via Deezer (Berlin, 1983)",
+  "release": "Pleasure Victim",
+  "year": "1983"
+ },
+ "Björk – 'Venus as a Boy'": {
+  "file": "sleeve-bj-rk-venus-as-a-boy.webp",
+  "credit": "Sleeve via Deezer (Björk)",
+  "release": "Debut"
+ },
+ "Buddy Holly": {
+  "file": "sleeve-buddy-holly.webp",
+  "credit": "Sleeve via Deezer (Buddy Holly, 1999)",
+  "release": "Buddy Holly",
+  "year": "1999"
+ },
+ "Butthole Surfers": {
+  "file": "sleeve-butthole-surfers.webp",
+  "credit": "Sleeve via Deezer (Butthole Surfers, 1996)",
+  "release": "Electriclarryland",
+  "year": "1996"
+ },
+ "Buzzcocks": {
+  "file": "sleeve-buzzcocks.webp",
+  "credit": "Sleeve via Deezer (Buzzcocks, 1992)",
+  "release": "Singles Going Steady",
+  "year": "1992"
+ },
+ "Champagne (Amanda Lepore)": {
+  "file": "sleeve-champagne-amanda-lepore.webp",
+  "credit": "Sleeve via Deezer (Amanda Lepore)",
+  "release": "Introducing...Amanda Lepore"
+ },
+ "Clipse": {
+  "file": "sleeve-clipse.webp",
+  "credit": "Sleeve via Deezer (Clipse, 2025)",
+  "release": "Let God Sort Em Out",
+  "year": "2025"
+ },
+ "Coldplay": {
+  "file": "sleeve-coldplay.webp",
+  "credit": "Sleeve via Deezer (Coldplay, 2015)",
+  "release": "A Head Full of Dreams",
+  "year": "2015"
+ },
+ "Commodores": {
+  "file": "sleeve-commodores.webp",
+  "credit": "Sleeve via Deezer (Commodores, 2009)",
+  "release": "Gold",
+  "year": "2009"
+ },
+ "Creedence Clearwater Revival": {
+  "file": "sleeve-creedence-clearwater-revival.webp",
+  "credit": "Sleeve via Deezer (Creedence Clearwater Revival, 2008)",
+  "release": "Cosmo's Factory (Expanded Edition)",
+  "year": "2008"
+ },
+ "Cycle Sluts from Hell": {
+  "file": "sleeve-cycle-sluts-from-hell.webp",
+  "credit": "Sleeve via Deezer (Cycle Sluts From Hell, 2009)",
+  "release": "Cycle Sluts From Hell",
+  "year": "2009"
+ },
+ "Daphne Guinness – 'Hip Neck Spine'": {
+  "file": "sleeve-daphne-guinness-hip-neck-spine.webp",
+  "credit": "Sleeve via Deezer (Daphne Guinness)",
+  "release": "Hip Neck Spine"
+ },
+ "Daphne Guinness – 'Mishima'": {
+  "file": "sleeve-daphne-guinness-mishima.webp",
+  "credit": "Sleeve via Deezer (Daphne Guinness)",
+  "release": "Mishima (Joe Goddard Remixes)"
+ },
+ "David Bowie – 'Andy Warhol'": {
+  "file": "sleeve-david-bowie-andy-warhol.webp",
+  "credit": "Sleeve via Deezer (David Bowie)",
+  "release": "Hunky Dory (2015 Remaster)"
+ },
+ "Depeche Mode": {
+  "file": "sleeve-depeche-mode.webp",
+  "credit": "Sleeve via Deezer (Depeche Mode, 1998)",
+  "release": "The Singles 86-98",
+  "year": "1998"
+ },
+ "Doug Lazy – 'Let It Roll'": {
+  "file": "sleeve-doug-lazy-let-it-roll.webp",
+  "credit": "Sleeve via Deezer (Doug Lazy)",
+  "release": "Doug Lazy Gettin' Crazy"
+ },
+ "Fatboy Slim": {
+  "file": "sleeve-fatboy-slim.webp",
+  "credit": "Sleeve via Deezer (Fatboy Slim, 2014)",
+  "release": "Fatboy Slim Presents Bem Brasil",
+  "year": "2014"
+ },
+ "Grace Jones – 'That's the Trouble'": {
+  "file": "sleeve-grace-jones-that-s-the-trouble.webp",
+  "credit": "Sleeve via Deezer (Grace Jones)",
+  "release": "Portfolio"
+ },
+ "Green Day": {
+  "file": "sleeve-green-day.webp",
+  "credit": "Sleeve via Deezer (Green Day, 2004)",
+  "release": "American Idiot (Deluxe)",
+  "year": "2004"
+ },
+ "Iggy Pop – 'Nightclubbing'": {
+  "file": "sleeve-iggy-pop-nightclubbing.webp",
+  "credit": "Sleeve via Deezer (Iggy Pop)",
+  "release": "The Idiot"
+ },
+ "John Sex – 'Hustle with My Muscle'": {
+  "file": "sleeve-john-sex-hustle-with-my-muscle.webp",
+  "credit": "Sleeve via Deezer (John Sex)",
+  "release": "Mondo New York: Original Motion Picture Soundtrack"
+ },
+ "Johnny Thunders and the Heartbreakers": {
+  "file": "sleeve-johnny-thunders-and-the-heartbreakers.webp",
+  "credit": "Sleeve via Deezer (Johnny Thunders and The Heartbreakers, 2009)",
+  "release": "Vive la Revolution",
+  "year": "2009"
+ },
+ "Kajagoogoo": {
+  "file": "sleeve-kajagoogoo.webp",
+  "credit": "Sleeve via Deezer (Kajagoogoo, 2004)",
+  "release": "White Feathers",
+  "year": "2004"
+ },
+ "Kraftwerk – 'Radioactivity'": {
+  "file": "sleeve-kraftwerk-radioactivity.webp",
+  "credit": "Sleeve via Deezer (Kraftwerk)",
+  "release": "Radio-Activity (2009 Remaster)"
+ },
+ "Leftfield": {
+  "file": "sleeve-leftfield.webp",
+  "credit": "Sleeve via Deezer (Leftfield, 2000)",
+  "release": "Leftism",
+  "year": "2000"
+ },
+ "Man 2 Man": {
+  "file": "sleeve-man-2-man.webp",
+  "credit": "Sleeve via Deezer (Man 2 Man, 2007)",
+  "release": "Male Stripper (Retrospective 1983-1990)",
+  "year": "2007"
+ },
+ "Man Parrish – 'Boogie Down Bronx'": {
+  "file": "sleeve-man-parrish-boogie-down-bronx.webp",
+  "credit": "Sleeve via Deezer (Man Parrish)",
+  "release": "Hip Hop Be Bop"
+ },
+ "Man Parrish – 'Six Simple Synthesizers'": {
+  "file": "sleeve-man-parrish-six-simple-synthesizers.webp",
+  "credit": "Sleeve via Deezer (Man Parrish)",
+  "release": "Hip Hop Be Bop"
+ },
+ "Minty – 'Useless Man'": {
+  "file": "sleeve-minty-useless-man.webp",
+  "credit": "Sleeve via Deezer (Minty)",
+  "release": "Useless Man"
+ },
+ "Mission of Burma": {
+  "file": "sleeve-mission-of-burma.webp",
+  "credit": "Sleeve via Deezer (Mission Of Burma, 2008)",
+  "release": "vs.",
+  "year": "2008"
+ },
+ "Motörhead": {
+  "file": "sleeve-mot-rhead.webp",
+  "credit": "Sleeve via Deezer (Motörhead, 1991)",
+  "release": "1916",
+  "year": "1991"
+ },
+ "Motörhead – 'Ace of Spades'": {
+  "file": "sleeve-mot-rhead-ace-of-spades.webp",
+  "credit": "Sleeve via Deezer (Motörhead)",
+  "release": "Ace of Spades (Expanded Edition)"
+ },
+ "Mott the Hoople": {
+  "file": "sleeve-mott-the-hoople.webp",
+  "credit": "Sleeve via Deezer (Mott the Hoople, 1972)",
+  "release": "All The Young Dudes (Expanded Edition)",
+  "year": "1972"
+ },
+ "Mumps (band)": {
+  "file": "sleeve-mumps-band.webp",
+  "credit": "Sleeve via Deezer (Mumps, 2021)",
+  "release": "Rock & Roll This, Rock & Roll That: Best Case Scenario, You've Got Mumps",
+  "year": "2021"
+ },
+ "N.E.R.D": {
+  "file": "sleeve-n-e-r-d.webp",
+  "credit": "Sleeve via Deezer (N.E.R.D, 2017)",
+  "release": "NO ONE EVER REALLY DIES",
+  "year": "2017"
+ },
+ "Nelly – 'Hot in Herre'": {
+  "file": "sleeve-nelly-hot-in-herre.webp",
+  "credit": "Sleeve via Deezer (Nelly)",
+  "release": "Nellyville"
+ },
+ "New Edition": {
+  "file": "sleeve-new-edition.webp",
+  "credit": "Sleeve via Deezer (New Edition, 1996)",
+  "release": "Home Again",
+  "year": "1996"
+ },
+ "Oasis": {
+  "file": "sleeve-oasis.webp",
+  "credit": "Sleeve via Deezer (Oasis, 1995)",
+  "release": "(What's The Story) Morning Glory?",
+  "year": "1995"
+ },
+ "Ohio Players – 'Skin Tight'": {
+  "file": "sleeve-ohio-players-skin-tight.webp",
+  "credit": "Sleeve via Deezer (Ohio Players)",
+  "release": "Skin Tight"
+ },
+ "Pearl Jam": {
+  "file": "sleeve-pearl-jam.webp",
+  "credit": "Sleeve via Deezer (Pearl Jam, 1992)",
+  "release": "Ten",
+  "year": "1992"
+ },
+ "Psychotica": {
+  "file": "sleeve-psychotica.webp",
+  "credit": "Sleeve via Deezer (Psychotica, 2012)",
+  "release": "Psychotica",
+  "year": "2012"
+ },
+ "Public Enemy": {
+  "file": "sleeve-public-enemy.webp",
+  "credit": "Sleeve via Deezer (Public Enemy, 2014)",
+  "release": "It Takes A Nation Of Millions To Hold Us Back (Deluxe Edition)",
+  "year": "2014"
+ },
+ "RuPaul – 'Looking Good, Feeling Gorgeous'": {
+  "file": "sleeve-rupaul-looking-good-feeling-gorgeous.webp",
+  "credit": "Sleeve via Deezer (RuPaul)",
+  "release": "RuPaul Red Hot"
+ },
+ "S Club 7": {
+  "file": "sleeve-s-club-7.webp",
+  "credit": "Sleeve via Deezer (S Club, 2009)",
+  "release": "S Club",
+  "year": "2009"
+ },
+ "Santana": {
+  "file": "sleeve-santana.webp",
+  "credit": "Sleeve via Deezer (Santana, 2011)",
+  "release": "Supernatural (Legacy Edition)",
+  "year": "2011"
+ },
+ "Scissor Sisters": {
+  "file": "sleeve-scissor-sisters.webp",
+  "credit": "Sleeve via Deezer (Scissor Sisters, 2012)",
+  "release": "Magic Hour",
+  "year": "2012"
+ },
+ "Scraping Foetus off the Wheel": {
+  "file": "sleeve-scraping-foetus-off-the-wheel.webp",
+  "credit": "Sleeve via Deezer (Scraping Foetus Off The Wheel, 2010)",
+  "release": "Nail",
+  "year": "2010"
+ },
+ "Screamin' Rachael – 'Fun with Bad Boys'": {
+  "file": "sleeve-screamin-rachael-fun-with-bad-boys.webp",
+  "credit": "Sleeve via Deezer (Screamin' Rachael)",
+  "release": "Fun With Bad Boys"
+ },
+ "Screamin' Rachael – 'The Real Thing'": {
+  "file": "sleeve-screamin-rachael-the-real-thing.webp",
+  "credit": "Sleeve via Deezer (Screamin' Rachael)",
+  "release": "Screamdiva"
+ },
+ "Searching (INXS)": {
+  "file": "sleeve-searching-inxs.webp",
+  "credit": "Sleeve via Deezer (INXS)",
+  "release": "Elegantly Wasted (Remastered)"
+ },
+ "Seduction – '(You're My One and Only) True Love'": {
+  "file": "sleeve-seduction-you-re-my-one-and-only-true-love.webp",
+  "credit": "Sleeve via Deezer (Seduction)",
+  "release": "Nothing Matters Without Love"
+ },
+ "Sharon Needles – 'Hail Satan'": {
+  "file": "sleeve-sharon-needles-hail-satan.webp",
+  "credit": "Sleeve via Deezer (Sharon Needles)",
+  "release": "PG-13"
+ },
+ "Sheryl Crow – 'All I Wanna Do'": {
+  "file": "sleeve-sheryl-crow-all-i-wanna-do.webp",
+  "credit": "Sleeve via Deezer (Sheryl Crow)",
+  "release": "Tuesday Night Music Club"
+ },
+ "Silent Night (Stevie Nicks)": {
+  "file": "sleeve-silent-night-stevie-nicks.webp",
+  "credit": "Sleeve via Deezer (Stevie Nicks)",
+  "release": "A Very Special Christmas"
+ },
+ "Sister Sledge": {
+  "file": "sleeve-sister-sledge.webp",
+  "credit": "Sleeve via Deezer (Sister Sledge, 1979)",
+  "release": "We Are Family (1995 Remaster)",
+  "year": "1979"
+ },
+ "Soft Cell – 'Tainted Love'": {
+  "file": "sleeve-soft-cell-tainted-love.webp",
+  "credit": "Sleeve via Deezer (Soft Cell)",
+  "release": "Non Stop Erotic Cabaret (Deluxe Edition)"
+ },
+ "Sounds of Blackness – 'The Pressure'": {
+  "file": "sleeve-sounds-of-blackness-the-pressure.webp",
+  "credit": "Sleeve via Deezer (Sounds of Blackness)",
+  "release": "Evolution Of Gospel"
+ },
+ "Steps": {
+  "file": "sleeve-steps.webp",
+  "credit": "Sleeve via Deezer (Steps, 2017)",
+  "release": "Tears On The Dancefloor",
+  "year": "2017"
+ },
+ "Strafe – 'Set It Off'": {
+  "file": "sleeve-strafe-set-it-off.webp",
+  "credit": "Sleeve via Deezer (Strafe)",
+  "release": "\"the original\" Set It Off"
+ },
+ "Tears for Fears": {
+  "file": "sleeve-tears-for-fears.webp",
+  "credit": "Sleeve via Deezer (Tears for Fears, 2025)",
+  "release": "Songs From The Big Chair",
+  "year": "2025"
+ },
+ "The Bears": {
+  "file": "sleeve-the-bears.webp",
+  "credit": "Sleeve via Deezer (The Bears, 2009)",
+  "release": "The Bears",
+  "year": "2009"
+ },
+ "The Black Crowes": {
+  "file": "sleeve-the-black-crowes.webp",
+  "credit": "Sleeve via Deezer (The Black Crowes, 2002)",
+  "release": "The Southern Harmony And Musical Companion",
+  "year": "2002"
+ },
+ "The Boswell Sisters": {
+  "file": "sleeve-the-boswell-sisters.webp",
+  "credit": "Sleeve via Deezer (The Boswell Sisters, 1995)",
+  "release": "That's How Rhythm Was Born",
+  "year": "1995"
+ },
+ "The Cars": {
+  "file": "sleeve-the-cars.webp",
+  "credit": "Sleeve via Deezer (The Cars, 1978)",
+  "release": "The Cars",
+  "year": "1978"
+ },
+ "The Crystal Method": {
+  "file": "sleeve-the-crystal-method.webp",
+  "credit": "Sleeve via Deezer (The Crystal Method, 2020)",
+  "release": "Vegas",
+  "year": "2020"
+ },
+ "The Donnas": {
+  "file": "sleeve-the-donnas.webp",
+  "credit": "Sleeve via Deezer (The Donnas, 2003)",
+  "release": "Spend The Night (U.S. Version)",
+  "year": "2003"
+ },
+ "The Human League": {
+  "file": "sleeve-the-human-league.webp",
+  "credit": "Sleeve via Deezer (The Human League, 2012)",
+  "release": "All The Best",
+  "year": "2012"
+ },
+ "The Kinks": {
+  "file": "sleeve-the-kinks.webp",
+  "credit": "Sleeve via Deezer (The Kinks, 1970)",
+  "release": "Lola Versus Powerman and the Moneygoround, Pt. 1",
+  "year": "1970"
+ },
+ "The Shirelles – 'Boys'": {
+  "file": "sleeve-the-shirelles-boys.webp",
+  "credit": "Sleeve via Deezer (The Shirelles)",
+  "release": "Tonight's The Night"
+ },
+ "The Soup Dragons": {
+  "file": "sleeve-the-soup-dragons.webp",
+  "credit": "Sleeve via Deezer (The Soup Dragons, 1990)",
+  "release": "Lovegod (Deluxe / Remastered)",
+  "year": "1990"
+ },
+ "The Stranglers": {
+  "file": "sleeve-the-stranglers.webp",
+  "credit": "Sleeve via Deezer (The Stranglers, 1991)",
+  "release": "Feline",
+  "year": "1991"
+ },
+ "The Temptations": {
+  "file": "sleeve-the-temptations.webp",
+  "credit": "Sleeve via Deezer (The Temptations, 1972)",
+  "release": "All Directions",
+  "year": "1972"
+ },
+ "The Trammps – 'Disco Inferno'": {
+  "file": "sleeve-the-trammps-disco-inferno.webp",
+  "credit": "Sleeve via Deezer (The Trammps)",
+  "release": "Disco Inferno"
+ },
+ "The Tubes": {
+  "file": "sleeve-the-tubes.webp",
+  "credit": "Sleeve via Deezer (The Tubes, 2007)",
+  "release": "The Completion Backward Principle",
+  "year": "2007"
+ },
+ "The Velvet Underground – 'Heroin'": {
+  "file": "sleeve-the-velvet-underground-heroin.webp",
+  "credit": "Sleeve via Deezer (The Velvet Underground)",
+  "release": "The Velvet Underground & Nico 45th Anniversary"
+ },
+ "The Who": {
+  "file": "sleeve-the-who.webp",
+  "credit": "Sleeve via Deezer (The Who, 2003)",
+  "release": "Who's Next (Deluxe Edition)",
+  "year": "2003"
+ },
+ "This Mortal Coil": {
+  "file": "sleeve-this-mortal-coil.webp",
+  "credit": "Sleeve via Deezer (This Mortal Coil, 2012)",
+  "release": "It'll End In Tears (Remastered)",
+  "year": "2012"
+ },
+ "Wayne County – 'Cream in My Jeans'": {
+  "file": "sleeve-wayne-county-cream-in-my-jeans.webp",
+  "credit": "Sleeve via Deezer (Wayne County & The Electric Chairs)",
+  "release": "Live at Rockpalast Westfalenhalle, Dortmund 9th December 1978"
+ },
+ "Wu-Tang Clan": {
+  "file": "sleeve-wu-tang-clan.webp",
+  "credit": "Sleeve via Deezer (Wu-Tang Clan, 1993)",
+  "release": "Enter The Wu-Tang (36 Chambers) [Expanded Edition]",
+  "year": "1993"
+ },
+ "X": {
+  "file": "sleeve-x.webp",
+  "credit": "Sleeve via Deezer (X, 1980)",
+  "release": "Los Angeles",
+  "year": "1980"
+ },
+ "Yazoo": {
+  "file": "sleeve-yazoo.webp",
+  "credit": "Sleeve via Deezer (Yazoo, 2003)",
+  "release": "Upstairs at Eric’s",
+  "year": "2003"
+ },
+ "MFSB – 'Love Is the Message'": {
+  "file": "sleeve-mfsb-love-is-the-message.webp",
+  "credit": "Sleeve via Deezer (MFSB)",
+  "release": "Love Is The Message"
+ },
+ "Diana Ross – 'Love Hangover'": {
+  "file": "sleeve-diana-ross-love-hangover.webp",
+  "credit": "Sleeve via Deezer (Diana Ross)",
+  "release": "Diana Ross"
+ },
+ "Ashford & Simpson – 'Bourgie' Bourgie''": {
+  "file": "sleeve-ashford-simpson-bourgie-bourgie.webp",
+  "credit": "Sleeve via Deezer (Ashford & Simpson)",
+  "release": "Performance"
+ },
+ "Donna Summer – 'I Feel Love'": {
+  "file": "sleeve-donna-summer-i-feel-love.webp",
+  "credit": "Sleeve via Deezer (Donna Summer)",
+  "release": "I Remember Yesterday"
+ },
+ "Sylvester – 'Over and Over'": {
+  "file": "sleeve-sylvester-over-and-over.webp",
+  "credit": "Sleeve via Deezer (Sylvester)",
+  "release": "Sylvester"
+ },
+ "The Chi-Lites – 'My First Mistake'": {
+  "file": "sleeve-the-chi-lites-my-first-mistake.webp",
+  "credit": "Sleeve via Deezer (The Chi-Lites)",
+  "release": "The Fantastic Chi-Lites"
+ },
+ "Phreek – 'Weekend'": {
+  "file": "sleeve-phreek-weekend.webp",
+  "credit": "Sleeve via Deezer (Phreek)",
+  "release": "Weekend (Tommy Musto Mix)"
+ },
+ "Instant Funk – 'I Got My Mind Made Up (Larry Levan mix)'": {
+  "file": "sleeve-instant-funk-i-got-my-mind-made-up-larry-levan-mix.webp",
+  "credit": "Sleeve via Deezer (Instant Funk)",
+  "release": "I Got My Mind Made Up (You Can Get It Girl)"
+ },
+ "Sister Sledge – 'Lost in Music'": {
+  "file": "sleeve-sister-sledge-lost-in-music.webp",
+  "credit": "Sleeve via Deezer (Sister Sledge)",
+  "release": "Dimitri From Paris presents Le CHIC Remix"
+ },
+ "Stephanie Mills – 'Put Your Body in It'": {
+  "file": "sleeve-stephanie-mills-put-your-body-in-it.webp",
+  "credit": "Sleeve via Deezer (Stephanie Mills)",
+  "release": "Gold"
+ },
+ "Chicago – 'Street Player'": {
+  "file": "sleeve-chicago-street-player.webp",
+  "credit": "Sleeve via Deezer (Chicago)",
+  "release": "Chicago 13 (Expanded & Remastered)"
+ },
+ "Talking Heads – 'I Zimbra'": {
+  "file": "sleeve-talking-heads-i-zimbra.webp",
+  "credit": "Sleeve via Deezer (Talking Heads)",
+  "release": "Fear of Music (Deluxe Version)"
+ },
+ "Loleatta Holloway – 'Love Sensation'": {
+  "file": "sleeve-loleatta-holloway-love-sensation.webp",
+  "credit": "Sleeve via Deezer (Loleatta Holloway)",
+  "release": "Love Sensation"
+ },
+ "Taana Gardner – 'Heartbeat (club version)'": {
+  "file": "sleeve-taana-gardner-heartbeat-club-version.webp",
+  "credit": "Sleeve via Deezer (Taana Gardner)",
+  "release": "Heartbeat"
+ },
+ "Inner Life – 'Ain't No Mountain High Enough'": {
+  "file": "sleeve-inner-life-ain-t-no-mountain-high-enough.webp",
+  "credit": "Sleeve via Deezer (Inner Life)",
+  "release": "Inner Life"
+ },
+ "Grace Jones – 'Pull Up to the Bumper'": {
+  "file": "sleeve-grace-jones-pull-up-to-the-bumper.webp",
+  "credit": "Sleeve via Deezer (Grace Jones)",
+  "release": "Nightclubbing"
+ },
+ "ESG – 'Moody'": {
+  "file": "sleeve-esg-moody.webp",
+  "credit": "Sleeve via Deezer (ESG)",
+  "release": "The Moody EP"
+ },
+ "D-Train – 'You're the One for Me'": {
+  "file": "sleeve-d-train-you-re-the-one-for-me.webp",
+  "credit": "Sleeve via Deezer (D Train)",
+  "release": "You're the One for Me"
+ },
+ "Peech Boys – 'Don't Make Me Wait'": {
+  "file": "sleeve-peech-boys-don-t-make-me-wait.webp",
+  "credit": "Sleeve via Deezer (Peech Boys)",
+  "release": "Genius Of Time"
+ },
+ "Klein & M.B.O. – 'Dirty Talk'": {
+  "file": "sleeve-klein-m-b-o-dirty-talk.webp",
+  "credit": "Sleeve via Deezer (Klein & M.B.O.)",
+  "release": "Dirty Talk"
+ },
+ "Yazoo – 'Situation'": {
+  "file": "sleeve-yazoo-situation.webp",
+  "credit": "Sleeve via Deezer (Yazoo)",
+  "release": "Situation (The François K Remixes)"
+ },
+ "Imagination – 'Just an Illusion'": {
+  "file": "sleeve-imagination-just-an-illusion.webp",
+  "credit": "Sleeve via Deezer (Imagination)",
+  "release": "In the Heat of the Night"
+ },
+ "Gwen Guthrie – 'Padlock (Larry Levan mix)'": {
+  "file": "sleeve-gwen-guthrie-padlock-larry-levan-mix.webp",
+  "credit": "Sleeve via Deezer (Gwen Guthrie)",
+  "release": "Portrait"
+ },
+ "Grace Jones – 'Slave to the Rhythm'": {
+  "file": "sleeve-grace-jones-slave-to-the-rhythm.webp",
+  "credit": "Sleeve via Deezer (Grace Jones)",
+  "release": "Island Life"
+ },
+ "Crown Heights Affair – 'Dreaming a Dream (Goes Dancin')'": {
+  "file": "sleeve-crown-heights-affair-dreaming-a-dream-goes-dancin.webp",
+  "credit": "Sleeve via Deezer (Crown Heights Affair)",
+  "release": "Dreaming a Dream"
+ },
+ "Shalamar – 'Right in the Socket'": {
+  "file": "sleeve-shalamar-right-in-the-socket.webp",
+  "credit": "Sleeve via Deezer (Shalamar)",
+  "release": "Big Fun (Bonus Track Version)"
+ },
+ "Melba Moore – 'Pick Me Up, I'll Dance'": {
+  "file": "sleeve-melba-moore-pick-me-up-i-ll-dance.webp",
+  "credit": "Sleeve via Deezer (Melba Moore)",
+  "release": "Melba"
+ },
+ "Cher – 'Take Me Home'": {
+  "file": "sleeve-cher-take-me-home.webp",
+  "credit": "Sleeve via Deezer (Cher)",
+  "release": "Take Me Home"
+ },
+ "Change – 'Angel in My Pocket'": {
+  "file": "sleeve-change-angel-in-my-pocket.webp",
+  "credit": "Sleeve via Deezer (Change)",
+  "release": "The Glow of Love (Original Album and Rare Tracks)"
+ },
+ "Colonel Abrams – 'Music Is the Answer'": {
+  "file": "sleeve-colonel-abrams-music-is-the-answer.webp",
+  "credit": "Sleeve via Deezer (Colonel Abrams)",
+  "release": "Music Is the Answer"
+ },
+ "John Rocca – 'I Want It to Be Real'": {
+  "file": "sleeve-john-rocca-i-want-it-to-be-real.webp",
+  "credit": "Sleeve via Deezer (John Rocca)",
+  "release": "Once Upon a Time in NYC"
+ },
+ "The Clash – 'The Magnificent Dance'": {
+  "file": "sleeve-the-clash-the-magnificent-dance.webp",
+  "credit": "Sleeve via Deezer (The Clash)",
+  "release": "Sound System"
+ },
+ "Thelma Houston – 'I'm Here Again'": {
+  "file": "sleeve-thelma-houston-i-m-here-again.webp",
+  "credit": "Sleeve via Deezer (Thelma Houston)",
+  "release": "The Devil In Me"
+ },
+ "Loleatta Holloway – 'Dreamin''": {
+  "file": "sleeve-loleatta-holloway-dreamin.webp",
+  "credit": "Sleeve via Deezer (Loleatta Holloway)",
+  "release": "Loleatta"
+ },
+ "Billy Paul – 'Let's Make a Baby'": {
+  "file": "sleeve-billy-paul-let-s-make-a-baby.webp",
+  "credit": "Sleeve via Deezer (Billy Paul)",
+  "release": "When Love Is New"
+ },
+ "C.J. & Co. – 'Devil's Gun'": {
+  "file": "sleeve-c-j-co-devil-s-gun.webp",
+  "credit": "Sleeve via Deezer (C.J. & Co.)",
+  "release": "USA Disco"
+ },
+ "Chic – 'Le Freak'": {
+  "file": "sleeve-chic-le-freak.webp",
+  "credit": "Sleeve via Deezer (Chic)",
+  "release": "C'est Chic (2018 Remaster)"
+ },
+ "Michael Zager Band – 'Let's All Chant'": {
+  "file": "sleeve-michael-zager-band-let-s-all-chant.webp",
+  "credit": "Sleeve via Deezer (Michael Zager Band)",
+  "release": "Let's All Chant"
+ },
+ "G.Q. – 'Disco Nights (Rock-Freak)'": {
+  "file": "sleeve-g-q-disco-nights-rock-freak.webp",
+  "credit": "Sleeve via Deezer (G.Q.)",
+  "release": "Disco Nights (Expanded Edition)"
+ },
+ "Donna Summer – 'Last Dance'": {
+  "file": "sleeve-donna-summer-last-dance.webp",
+  "credit": "Sleeve via Deezer (Donna Summer)",
+  "release": "Love To Love You Donna"
+ },
+ "Cheryl Lynn – 'Got to Be Real'": {
+  "file": "sleeve-cheryl-lynn-got-to-be-real.webp",
+  "credit": "Sleeve via Deezer (Cheryl Lynn)",
+  "release": "Cheryl Lynn (Expanded Edition)"
+ },
+ "Instant Funk – 'I Got My Mind Made Up'": {
+  "file": "sleeve-instant-funk-i-got-my-mind-made-up.webp",
+  "credit": "Sleeve via Deezer (Instant Funk)",
+  "release": "Instant Funk (Remastered 2022)"
+ },
+ "Karen Young – 'Hot Shot'": {
+  "file": "sleeve-karen-young-hot-shot.webp",
+  "credit": "Sleeve via Deezer (Karen Young)",
+  "release": "Hot Shot"
+ },
+ "Patrick Juvet – 'I Love America'": {
+  "file": "sleeve-patrick-juvet-i-love-america.webp",
+  "credit": "Sleeve via Deezer (Patrick Juvet)",
+  "release": "Got A Feeling (I Love America)"
+ },
+ "Musique – 'In the Bush'": {
+  "file": "sleeve-musique-in-the-bush.webp",
+  "credit": "Sleeve via Deezer (Musique)",
+  "release": "Keep On Jumpin'"
+ },
+ "Dan Hartman – 'Instant Replay'": {
+  "file": "sleeve-dan-hartman-instant-replay.webp",
+  "credit": "Sleeve via Deezer (Dan Hartman)",
+  "release": "Keep The Fire Burnin'"
+ },
+ "Peaches & Herb – 'Shake Your Groove Thing'": {
+  "file": "sleeve-peaches-herb-shake-your-groove-thing.webp",
+  "credit": "Sleeve via Deezer (Peaches & Herb)",
+  "release": "2 Hot!"
+ },
+ "Joe Simon – 'Love Vibration'": {
+  "file": "sleeve-joe-simon-love-vibration.webp",
+  "credit": "Sleeve via Deezer (Joe Simon)",
+  "release": "Love Vibration (DJ Spinna Remix)"
+ },
+ "Loleatta Holloway – 'Hit and Run'": {
+  "file": "sleeve-loleatta-holloway-hit-and-run.webp",
+  "credit": "Sleeve via Deezer (Loleatta Holloway)",
+  "release": "Loleatta"
+ },
+ "Gary Criss – 'Rio de Janeiro'": {
+  "file": "sleeve-gary-criss-rio-de-janeiro.webp",
+  "credit": "Sleeve via Deezer (Gary Criss)",
+  "release": "Rio De Janeiro"
+ },
+ "Orlando Riva Sound – 'Moon Boots'": {
+  "file": "sleeve-orlando-riva-sound-moon-boots.webp",
+  "credit": "Sleeve via Deezer (Orlando Riva Sound)",
+  "release": "Body to Body Boogie"
+ },
+ "Ish – 'Don't Stop'": {
+  "file": "sleeve-ish-don-t-stop.webp",
+  "credit": "Sleeve via Deezer (Ish)",
+  "release": "Ish"
+ },
+ "A Taste of Honey – 'Boogie Oogie Oogie'": {
+  "file": "sleeve-a-taste-of-honey-boogie-oogie-oogie.webp",
+  "credit": "Sleeve via Deezer (A Taste of Honey)",
+  "release": "Classic Masters (Remastered 2002)"
+ },
+ "Grace Jones – 'I Need a Man'": {
+  "file": "sleeve-grace-jones-i-need-a-man.webp",
+  "credit": "Sleeve via Deezer (Grace Jones)",
+  "release": "Portfolio"
+ },
+ "The Emotions – 'Best of My Love'": {
+  "file": "sleeve-the-emotions-best-of-my-love.webp",
+  "credit": "Sleeve via Deezer (The Emotions)",
+  "release": "Rejoice"
+ },
+ "Al Green – 'I'm Still in Love with You'": {
+  "file": "sleeve-al-green-i-m-still-in-love-with-you.webp",
+  "credit": "Sleeve via Deezer (Al Green)",
+  "release": "I'm Still in Love with You"
+ },
+ "Herbie Mann – 'You Are the Song'": {
+  "file": "sleeve-herbie-mann-you-are-the-song.webp",
+  "credit": "Sleeve via Deezer (Herbie Mann)",
+  "release": "Herbie Mann & Fire Island"
+ },
+ "War – 'City, Country, City'": {
+  "file": "sleeve-war-city-country-city.webp",
+  "credit": "Sleeve via Deezer (War)",
+  "release": "The World is a Ghetto"
+ },
+ "Anthony White – 'I Can't Turn You Loose'": {
+  "file": "sleeve-anthony-white-i-can-t-turn-you-loose.webp",
+  "credit": "Sleeve via Deezer (Anthony White)",
+  "release": "I Can't Turn You Loose"
+ },
+ "Linda Clifford – 'If My Friends Could See Me Now'": {
+  "file": "sleeve-linda-clifford-if-my-friends-could-see-me-now.webp",
+  "credit": "Sleeve via Deezer (Linda Clifford)",
+  "release": "Disco Revisited"
+ },
+ "The Rolling Stones – 'Miss You'": {
+  "file": "sleeve-the-rolling-stones-miss-you.webp",
+  "credit": "Sleeve via Deezer (The Rolling Stones)",
+  "release": "Some Girls (Deluxe Version)"
+ },
+ "The Jacksons – 'Body'": {
+  "file": "sleeve-the-jacksons-body.webp",
+  "credit": "Sleeve via Deezer (The Jacksons)",
+  "release": "Victory"
+ },
+ "Afrika Bambaataa & the Soulsonic Force – 'Planet Rock'": {
+  "file": "sleeve-afrika-bambaataa-the-soulsonic-force-planet-rock.webp",
+  "credit": "Sleeve via Deezer (Afrika Bambaataa)",
+  "release": "Planet Rock (Digital 45)"
+ },
+ "Jorge Ben – 'Taj Mahal'": {
+  "file": "sleeve-jorge-ben-taj-mahal.webp",
+  "credit": "Sleeve via Deezer (Jorge Ben Jor)",
+  "release": "Africa Brasil"
+ },
+ "David Bowie – 'Ashes to Ashes'": {
+  "file": "sleeve-david-bowie-ashes-to-ashes.webp",
+  "credit": "Sleeve via Deezer (David Bowie)",
+  "release": "Scary Monsters (And Super Creeps) (2017 Remaster)"
+ },
+ "Sade – 'Smooth Operator'": {
+  "file": "sleeve-sade-smooth-operator.webp",
+  "credit": "Sleeve via Deezer (Sade)",
+  "release": "Diamond Life"
+ },
+ "The Smiths – 'This Charming Man'": {
+  "file": "sleeve-the-smiths-this-charming-man.webp",
+  "credit": "Sleeve via Deezer (The Smiths)",
+  "release": "The Sound of the Smiths (Deluxe; 2008 Remaster)"
+ },
+ "Liquid Liquid – 'Cavern'": {
+  "file": "sleeve-liquid-liquid-cavern.webp",
+  "credit": "Sleeve via Deezer (Liquid Liquid)",
+  "release": "Liquid Liquid"
+ },
+ "Konk – 'Konk Party'": {
+  "file": "sleeve-konk-konk-party.webp",
+  "credit": "Sleeve via Deezer (Konk)",
+  "release": "Konk Party 12\""
+ },
+ "Kid Creole and the Coconuts – 'Annie, I'm Not Your Daddy'": {
+  "file": "sleeve-kid-creole-and-the-coconuts-annie-i-m-not-your-daddy.webp",
+  "credit": "Sleeve via Deezer (Kid Creole and The Coconuts)",
+  "release": "Tropical Gangsters"
+ },
+ "Run-DMC – 'It's Like That'": {
+  "file": "sleeve-run-dmc-it-s-like-that.webp",
+  "credit": "Sleeve via Deezer (Run-DMC)",
+  "release": "RUN DMC \"High Profile: The Original Rhymes\""
+ },
+ "LL Cool J – 'I Can't Live Without My Radio'": {
+  "file": "sleeve-ll-cool-j-i-can-t-live-without-my-radio.webp",
+  "credit": "Sleeve via Deezer (LL Cool J)",
+  "release": "Radio"
+ },
+ "Cyndi Lauper – 'Girls Just Want to Have Fun'": {
+  "file": "sleeve-cyndi-lauper-girls-just-want-to-have-fun.webp",
+  "credit": "Sleeve via Deezer (Cyndi Lauper)",
+  "release": "She's So Unusual"
+ },
+ "Devo – 'Whip It'": {
+  "file": "sleeve-devo-whip-it.webp",
+  "credit": "Sleeve via Deezer (DEVO)",
+  "release": "Oh No It's Devo / Freedom Of Choice"
+ },
+ "The Go-Go's – 'We Got the Beat'": {
+  "file": "sleeve-the-go-go-s-we-got-the-beat.webp",
+  "credit": "Sleeve via Deezer (The Go-Go's)",
+  "release": "Beauty And The Beat (30th Anniversary Deluxe Edition)"
+ },
+ "Gang of Four – 'To Hell with Poverty'": {
+  "file": "sleeve-gang-of-four-to-hell-with-poverty.webp",
+  "credit": "Sleeve via Deezer (Gang of Four)",
+  "release": "A Brief History Of The 20th Century"
+ },
+ "Pylon – 'Cool'": {
+  "file": "sleeve-pylon-cool.webp",
+  "credit": "Sleeve via Deezer (Pylon)",
+  "release": "Cool (Extra) / Cool (Razz Tape)"
+ },
+ "The Feelies – 'Fa Cé-La'": {
+  "file": "sleeve-the-feelies-fa-c-la.webp",
+  "credit": "Sleeve via Deezer (The Feelies)",
+  "release": "Crazy Rhythms"
+ },
+ "Alan Vega – 'Jukebox Babe'": {
+  "file": "sleeve-alan-vega-jukebox-babe.webp",
+  "credit": "Sleeve via Deezer (Alan Vega)",
+  "release": "Jukebox Babe"
+ },
+ "Ministry – 'Cold Life'": {
+  "file": "sleeve-ministry-cold-life.webp",
+  "credit": "Sleeve via Deezer (Ministry)",
+  "release": "Twelve Inch Singles (Expanded Edition)"
+ },
+ "Tito Puente – 'Oye Como Va'": {
+  "file": "sleeve-tito-puente-oye-como-va.webp",
+  "credit": "Sleeve via Deezer (Tito Puente)",
+  "release": "El Rey Bravo"
+ },
+ "Killing Joke – 'Wardance'": {
+  "file": "sleeve-killing-joke-wardance.webp",
+  "credit": "Sleeve via Deezer (Killing Joke)",
+  "release": "Killing Joke"
+ },
+ "New Order – 'Blue Monday'": {
+  "file": "sleeve-new-order-blue-monday.webp",
+  "credit": "Sleeve via Deezer (New Order)",
+  "release": "Singles (2016 Remaster)"
+ },
+ "Whodini – 'Haunted House of Rock'": {
+  "file": "sleeve-whodini-haunted-house-of-rock.webp",
+  "credit": "Sleeve via Deezer (Whodini)",
+  "release": "Whodini (Expanded Edition)"
+ },
+ "Yello – 'I Love You'": {
+  "file": "sleeve-yello-i-love-you.webp",
+  "credit": "Sleeve via Deezer (Yello)",
+  "release": "You Gotta Say Yes To Another Excess (Remastered 2005)"
+ },
+ "The Flirts – 'Jukebox (Don't Put Another Dime)'": {
+  "file": "sleeve-the-flirts-jukebox-don-t-put-another-dime.webp",
+  "credit": "Sleeve via Deezer (The Flirts)",
+  "release": "10 Cents For A Dance"
+ },
+ "Billy Idol – 'White Wedding'": {
+  "file": "sleeve-billy-idol-white-wedding.webp",
+  "credit": "Sleeve via Deezer (Billy Idol)",
+  "release": "Billy Idol (Expanded Edition)"
+ },
+ "The Masterdon Committee – 'Funkbox Party'": {
+  "file": "sleeve-the-masterdon-committee-funkbox-party.webp",
+  "credit": "Sleeve via Deezer (The Masterdon Committee)",
+  "release": "Funkbox Party"
+ },
+ "Gwen Guthrie – 'Padlock'": {
+  "file": "sleeve-gwen-guthrie-padlock.webp",
+  "credit": "Sleeve via Deezer (Gwen Guthrie)",
+  "release": "Portrait"
+ },
+ "Bruce Springsteen – 'Born in the U.S.A.'": {
+  "file": "sleeve-bruce-springsteen-born-in-the-u-s-a.webp",
+  "credit": "Sleeve via Deezer (Bruce Springsteen)",
+  "release": "Born In The U.S.A."
+ },
+ "John Coltrane – 'My Favorite Things'": {
+  "file": "sleeve-john-coltrane-my-favorite-things.webp",
+  "credit": "Sleeve via Deezer (John Coltrane)",
+  "release": "My Favorite Things (Deluxe Edition)"
+ },
+ "Charlie Parker – 'Ko-Ko'": {
+  "file": "sleeve-charlie-parker-ko-ko.webp",
+  "credit": "Sleeve via Deezer (Charlie Parker)",
+  "release": "On Savoy: Charlie Parker"
+ },
+ "Ornette Coleman – 'Lonely Woman'": {
+  "file": "sleeve-ornette-coleman-lonely-woman.webp",
+  "credit": "Sleeve via Deezer (Ornette Coleman)",
+  "release": "The Shape Of Jazz To Come"
+ },
+ "Depeche Mode – 'People Are People'": {
+  "file": "sleeve-depeche-mode-people-are-people.webp",
+  "credit": "Sleeve via Deezer (Depeche Mode)",
+  "release": "Some Great Reward (Deluxe)"
+ },
+ "Talking Heads – 'Once in a Lifetime'": {
+  "file": "sleeve-talking-heads-once-in-a-lifetime.webp",
+  "credit": "Sleeve via Deezer (Talking Heads)",
+  "release": "Remain in Light (Deluxe Version)"
+ },
+ "Fela Kuti – 'Zombie'": {
+  "file": "sleeve-fela-kuti-zombie.webp",
+  "credit": "Sleeve via Deezer (Fela Kuti)",
+  "release": "Zombie"
+ },
+ "Frank Zappa – 'Mudd Club'": {
+  "file": "sleeve-frank-zappa-mudd-club.webp",
+  "credit": "Sleeve via Deezer (Frank Zappa)",
+  "release": "You Are What You Is"
+ },
+ "Ramones – 'The Return of Jackie and Judy'": {
+  "file": "sleeve-ramones-the-return-of-jackie-and-judy.webp",
+  "credit": "Sleeve via Deezer (Ramones)",
+  "release": "End of the Century (Expanded 2005 Remaster)"
+ },
+ "Elliott Murphy – 'Off the Shelf'": {
+  "file": "sleeve-elliott-murphy-off-the-shelf.webp",
+  "credit": "Sleeve via Deezer (Elliott Murphy)",
+  "release": "Murph the Surf (Remastered)"
+ },
+ "Talking Heads – 'Life During Wartime'": {
+  "file": "sleeve-talking-heads-life-during-wartime.webp",
+  "credit": "Sleeve via Deezer (Talking Heads)",
+  "release": "Stop Making Sense (Live)"
+ },
+ "Talking Heads – 'The Big Country'": {
+  "file": "sleeve-talking-heads-the-big-country.webp",
+  "credit": "Sleeve via Deezer (Talking Heads)",
+  "release": "More Songs About Buildings and Food"
+ },
+ "Talking Heads – 'Warning Sign'": {
+  "file": "sleeve-talking-heads-warning-sign.webp",
+  "credit": "Sleeve via Deezer (Talking Heads)",
+  "release": "More Songs About Buildings and Food"
+ },
+ "Talking Heads – 'Paper'": {
+  "file": "sleeve-talking-heads-paper.webp",
+  "credit": "Sleeve via Deezer (Talking Heads)",
+  "release": "Fear of Music"
+ },
+ "Talking Heads – 'Heaven'": {
+  "file": "sleeve-talking-heads-heaven.webp",
+  "credit": "Sleeve via Deezer (Talking Heads)",
+  "release": "Fear of Music (Deluxe Version)"
+ },
+ "Talking Heads – 'Memories Can't Wait'": {
+  "file": "sleeve-talking-heads-memories-can-t-wait.webp",
+  "credit": "Sleeve via Deezer (Talking Heads)",
+  "release": "Fear of Music"
+ },
+ "Talking Heads – 'Air'": {
+  "file": "sleeve-talking-heads-air.webp",
+  "credit": "Sleeve via Deezer (Talking Heads)",
+  "release": "Fear of Music"
+ },
+ "Talking Heads – 'Psycho Killer'": {
+  "file": "sleeve-talking-heads-psycho-killer.webp",
+  "credit": "Sleeve via Deezer (Talking Heads)",
+  "release": "Talking Heads '77"
+ },
+ "Frank Zappa – 'Chunga's Revenge'": {
+  "file": "sleeve-frank-zappa-chunga-s-revenge.webp",
+  "credit": "Sleeve via Deezer (Frank Zappa)",
+  "release": "Chunga's Revenge"
+ },
+ "Frank Zappa – 'Keep It Greasey'": {
+  "file": "sleeve-frank-zappa-keep-it-greasey.webp",
+  "credit": "Sleeve via Deezer (Frank Zappa)",
+  "release": "Joe's Garage Acts I, II & III"
+ },
+ "Frank Zappa – 'City of Tiny Lites'": {
+  "file": "sleeve-frank-zappa-city-of-tiny-lites.webp",
+  "credit": "Sleeve via Deezer (Frank Zappa)",
+  "release": "Sheik Yerbouti"
+ },
+ "Frank Zappa – 'You Are What You Is'": {
+  "file": "sleeve-frank-zappa-you-are-what-you-is.webp",
+  "credit": "Sleeve via Deezer (Frank Zappa)",
+  "release": "You Are What You Is"
+ },
+ "Frank Zappa – 'Easy Meat'": {
+  "file": "sleeve-frank-zappa-easy-meat.webp",
+  "credit": "Sleeve via Deezer (Frank Zappa)",
+  "release": "Halloween 78 (Super Deluxe / Live At The Palladium, NYC - October 1978)"
+ },
+ "Frank Zappa – 'Joe's Garage'": {
+  "file": "sleeve-frank-zappa-joe-s-garage.webp",
+  "credit": "Sleeve via Deezer (Frank Zappa)",
+  "release": "ZAPPAtite - Frank Zappa's Tastiest Tracks"
+ },
+ "Judas Priest – 'Hell Bent for Leather'": {
+  "file": "sleeve-judas-priest-hell-bent-for-leather.webp",
+  "credit": "Sleeve via Deezer (Judas Priest)",
+  "release": "Killing Machine"
+ },
+ "Judas Priest – 'Beyond the Realms of Death'": {
+  "file": "sleeve-judas-priest-beyond-the-realms-of-death.webp",
+  "credit": "Sleeve via Deezer (Judas Priest)",
+  "release": "Stained Class"
+ },
+ "Judas Priest – 'The Green Manalishi (With the Two Prong Crown)'": {
+  "file": "sleeve-judas-priest-the-green-manalishi-with-the-two-prong-crown.webp",
+  "credit": "Sleeve via Deezer (Judas Priest)",
+  "release": "Killing Machine"
+ },
+ "Judas Priest – 'Victim of Changes'": {
+  "file": "sleeve-judas-priest-victim-of-changes.webp",
+  "credit": "Sleeve via Deezer (Judas Priest)",
+  "release": "Sad Wings of Destiny"
+ },
+ "The Psychedelic Furs – 'India'": {
+  "file": "sleeve-the-psychedelic-furs-india.webp",
+  "credit": "Sleeve via Deezer (The Psychedelic Furs)",
+  "release": "The Psychedelic Furs"
+ },
+ "The Psychedelic Furs – 'Sister Europe'": {
+  "file": "sleeve-the-psychedelic-furs-sister-europe.webp",
+  "credit": "Sleeve via Deezer (The Psychedelic Furs)",
+  "release": "The Psychedelic Furs"
+ },
+ "The Psychedelic Furs – 'Imitation of Christ'": {
+  "file": "sleeve-the-psychedelic-furs-imitation-of-christ.webp",
+  "credit": "Sleeve via Deezer (The Psychedelic Furs)",
+  "release": "The Psychedelic Furs"
+ },
+ "Suicide – 'Ghost Rider'": {
+  "file": "sleeve-suicide-ghost-rider.webp",
+  "credit": "Sleeve via Deezer (Suicide)",
+  "release": "Suicide (Remastered 2019)"
+ },
+ "The Cramps – 'Human Fly'": {
+  "file": "sleeve-the-cramps-human-fly.webp",
+  "credit": "Sleeve via Deezer (The Cramps)",
+  "release": "Off The Bone"
+ },
+ "The Cramps – 'Surfin' Bird'": {
+  "file": "sleeve-the-cramps-surfin-bird.webp",
+  "credit": "Sleeve via Deezer (The Cramps)",
+  "release": "Off The Bone"
+ },
+ "Screamin' Jay Hawkins – 'I Put a Spell on You'": {
+  "file": "sleeve-screamin-jay-hawkins-i-put-a-spell-on-you.webp",
+  "credit": "Sleeve via Deezer (Screamin' Jay Hawkins)",
+  "release": "Cow Fingers And Mosquito Pie"
+ },
+ "Johnny Thunders – 'Pipeline'": {
+  "file": "sleeve-johnny-thunders-pipeline.webp",
+  "credit": "Sleeve via Deezer (Johnny Thunders)",
+  "release": "So Alone"
+ },
+ "Johnny Thunders – 'In Cold Blood'": {
+  "file": "sleeve-johnny-thunders-in-cold-blood.webp",
+  "credit": "Sleeve via Deezer (Johnny Thunders)",
+  "release": "Hurt me"
+ },
+ "James Brown – 'Get Up (I Feel Like Being a) Sex Machine'": {
+  "file": "sleeve-james-brown-get-up-i-feel-like-being-a-sex-machine.webp",
+  "credit": "Sleeve via Deezer (James Brown)",
+  "release": "Get On Up - The James Brown Story (Original Motion Picture Soundtrack)"
+ },
+ "Michael Jackson – 'Don't Stop 'Til You Get Enough'": {
+  "file": "sleeve-michael-jackson-don-t-stop-til-you-get-enough.webp",
+  "credit": "Sleeve via Deezer (Michael Jackson)",
+  "release": "Off the Wall"
+ },
+ "Grandmaster Flash – 'The Adventures of Grandmaster Flash on the Wheels of Steel'": {
+  "file": "sleeve-grandmaster-flash-the-adventures-of-grandmaster-flash-on-the-wheels-of.webp",
+  "credit": "Sleeve via Deezer (Grandmaster Flash & The Furious Five)",
+  "release": "The Message (EP)"
+ },
+ "The Supremes – 'Where Did Our Love Go'": {
+  "file": "sleeve-the-supremes-where-did-our-love-go.webp",
+  "credit": "Sleeve via Deezer (The Supremes)",
+  "release": "Where Did Our Love Go: 40th Anniversary Edition"
+ },
+ "Marianne Faithfull – 'Broken English'": {
+  "file": "sleeve-marianne-faithfull-broken-english.webp",
+  "credit": "Sleeve via Deezer (Marianne Faithfull)",
+  "release": "Broken English"
+ },
+ "X – 'Los Angeles'": {
+  "file": "sleeve-x-los-angeles.webp",
+  "credit": "Sleeve via Deezer (X)",
+  "release": "Los Angeles"
+ },
+ "The Young and the Useless – 'On the Way to Tetnus'": {
+  "file": "sleeve-the-young-and-the-useless-on-the-way-to-tetnus.webp",
+  "credit": "Sleeve via Deezer (The Young And The Useless)",
+  "release": "The Young And The Useless"
+ },
+ "James Chance and the Contortions – 'Contort Yourself'": {
+  "file": "sleeve-james-chance-and-the-contortions-contort-yourself.webp",
+  "credit": "Sleeve via Deezer (James Chance & The Contortions)",
+  "release": "Buy"
+ },
+ "Die Doraus & Die Marinas – 'Fred vom Jupiter'": {
+  "file": "sleeve-die-doraus-die-marinas-fred-vom-jupiter.webp",
+  "credit": "Sleeve via Deezer (Die Doraus & Die Marinas)",
+  "release": "Blumen und Narzissen"
+ },
+ "Guns N' Roses – 'Welcome to the Jungle'": {
+  "file": "sleeve-guns-n-roses-welcome-to-the-jungle.webp",
+  "credit": "Sleeve via Deezer (Guns N' Roses)",
+  "release": "Appetite For Destruction (Super Deluxe Edition)"
+ },
+ "Guns N' Roses – 'Used to Love Her'": {
+  "file": "sleeve-guns-n-roses-used-to-love-her.webp",
+  "credit": "Sleeve via Deezer (Guns N' Roses)",
+  "release": "G N' R Lies"
+ },
+ "Pearl Jam – 'Alive'": {
+  "file": "sleeve-pearl-jam-alive.webp",
+  "credit": "Sleeve via Deezer (Pearl Jam)",
+  "release": "Ten"
+ },
+ "Pearl Jam – 'Even Flow'": {
+  "file": "sleeve-pearl-jam-even-flow.webp",
+  "credit": "Sleeve via Deezer (Pearl Jam)",
+  "release": "Ten"
+ },
+ "Pearl Jam – 'Jeremy'": {
+  "file": "sleeve-pearl-jam-jeremy.webp",
+  "credit": "Sleeve via Deezer (Pearl Jam)",
+  "release": "Ten"
+ },
+ "Pearl Jam – 'Black'": {
+  "file": "sleeve-pearl-jam-black.webp",
+  "credit": "Sleeve via Deezer (Pearl Jam)",
+  "release": "Ten"
+ },
+ "Skid Row – 'Slave to the Grind'": {
+  "file": "sleeve-skid-row-slave-to-the-grind.webp",
+  "credit": "Sleeve via Deezer (Skid Row)",
+  "release": "Slave to the Grind"
+ },
+ "Skid Row – 'Monkey Business'": {
+  "file": "sleeve-skid-row-monkey-business.webp",
+  "credit": "Sleeve via Deezer (Skid Row)",
+  "release": "Slave to the Grind"
+ },
+ "Fight – 'War of Words'": {
+  "file": "sleeve-fight-war-of-words.webp",
+  "credit": "Sleeve via Deezer (Fight)",
+  "release": "War Of Words Remixed & Remastered 2007"
+ },
+ "Fight – 'Nailed to the Gun'": {
+  "file": "sleeve-fight-nailed-to-the-gun.webp",
+  "credit": "Sleeve via Deezer (Fight)",
+  "release": "War Of Words Remixed & Remastered 2007"
+ },
+ "Marilyn Manson – 'Lunchbox'": {
+  "file": "sleeve-marilyn-manson-lunchbox.webp",
+  "credit": "Sleeve via Deezer (Marilyn Manson)",
+  "release": "Portrait Of An American Family"
+ },
+ "KMFDM – 'Juke Joint Jezebel'": {
+  "file": "sleeve-kmfdm-juke-joint-jezebel.webp",
+  "credit": "Sleeve via Deezer (KMFDM)",
+  "release": "Nihil"
+ },
+ "Slipknot – 'Spit It Out'": {
+  "file": "sleeve-slipknot-spit-it-out.webp",
+  "credit": "Sleeve via Deezer (Slipknot)",
+  "release": "Slipknot (10th Anniversary Edition)"
+ },
+ "Slipknot – 'Surfacing'": {
+  "file": "sleeve-slipknot-surfacing.webp",
+  "credit": "Sleeve via Deezer (Slipknot)",
+  "release": "Slipknot"
+ },
+ "VNV Nation – 'Beloved'": {
+  "file": "sleeve-vnv-nation-beloved.webp",
+  "credit": "Sleeve via Deezer (VNV Nation)",
+  "release": "Futureperfect"
+ },
+ "Mescalinum United – 'We Have Arrived'": {
+  "file": "sleeve-mescalinum-united-we-have-arrived.webp",
+  "credit": "Sleeve via Deezer (Mescalinum United)",
+  "release": "We Have Arrived (Remastered 2017)"
+ },
+ "WestBam – 'Mayday Anthem'": {
+  "file": "sleeve-westbam-mayday-anthem.webp",
+  "credit": "Sleeve via Deezer (Westbam)",
+  "release": "The Mayday Anthem"
+ },
+ "Speedy J – 'Something for Your Mind'": {
+  "file": "sleeve-speedy-j-something-for-your-mind.webp",
+  "credit": "Sleeve via Deezer (Speedy J)",
+  "release": "Something for Your Mind (The Remixes)(Remastered 2021)"
+ },
+ "Hole in One – 'X-Paradise'": {
+  "file": "sleeve-hole-in-one-x-paradise.webp",
+  "credit": "Sleeve via Deezer (Hole in One)",
+  "release": "Tales From The Planet Onhcet II (Expanded Version)"
+ },
+ "Meat Beat Manifesto – 'Mindstream (Aphex Twin remix)'": {
+  "file": "sleeve-meat-beat-manifesto-mindstream-aphex-twin-remix.webp",
+  "credit": "Sleeve via Deezer (Meat Beat Manifesto)",
+  "release": "Mindstream"
+ },
+ "Green Velvet – 'Preacher Man'": {
+  "file": "sleeve-green-velvet-preacher-man.webp",
+  "credit": "Sleeve via Deezer (Green Velvet)",
+  "release": "Chapters of Green Velvet"
+ },
+ "Cajmere – 'Percolator'": {
+  "file": "sleeve-cajmere-percolator.webp",
+  "credit": "Sleeve via Deezer (Cajmere)",
+  "release": "Percolator (Original Mix)"
+ },
+ "TC 1992 – 'Funky Guitar (FPI Funky Mix)'": {
+  "file": "sleeve-tc-1992-funky-guitar-fpi-funky-mix.webp",
+  "credit": "Sleeve via Deezer (Tc 1992)",
+  "release": "Funky Guitar"
+ },
+ "The Tom Wilson Project – 'Techno Cat'": {
+  "file": "sleeve-the-tom-wilson-project-techno-cat.webp",
+  "credit": "Sleeve via Deezer (Tom Wilson)",
+  "release": "Technocat"
+ },
+ "Johnny Kemp – 'Just Got Paid'": {
+  "file": "sleeve-johnny-kemp-just-got-paid.webp",
+  "credit": "Sleeve via Deezer (Johnny Kemp)",
+  "release": "Secrets of Flying (Expanded Edition)"
+ },
+ "Queen Pen – 'Party Ain't a Party'": {
+  "file": "sleeve-queen-pen-party-ain-t-a-party.webp",
+  "credit": "Sleeve via Deezer (Queen Pen)",
+  "release": "My Melody"
+ },
+ "Jayo Felony – 'Whatcha Gonna Do'": {
+  "file": "sleeve-jayo-felony-whatcha-gonna-do.webp",
+  "credit": "Sleeve via Deezer (Jayo Felony)",
+  "release": "Whatcha Gonna Do"
+ },
+ "Onyx – 'The Tunnel'": {
+  "file": "sleeve-onyx-the-tunnel.webp",
+  "credit": "Sleeve via Deezer (Onyx)",
+  "release": "Wakedafucup"
+ },
+ "Nas – 'Blue Benz'": {
+  "file": "sleeve-nas-blue-benz.webp",
+  "credit": "Sleeve via Deezer (Nas)",
+  "release": "King's Disease"
+ },
+ "Deborah Cox – 'Who Do U Love (Morales Classic Club Mix)'": {
+  "file": "sleeve-deborah-cox-who-do-u-love-morales-classic-club-mix.webp",
+  "credit": "Sleeve via Deezer (Deborah Cox)",
+  "release": "Deborah Cox (Expanded)"
+ },
+ "Plastikman – 'Spastik'": {
+  "file": "sleeve-plastikman-spastik.webp",
+  "credit": "Sleeve via Deezer (Plastikman)",
+  "release": "Recycled Plastik"
+ },
+ "Craig Mack – 'Flava in Ya Ear (Remix)'": {
+  "file": "sleeve-craig-mack-flava-in-ya-ear-remix.webp",
+  "credit": "Sleeve via Deezer (Craig Mack)",
+  "release": "Project: Funk Da World"
+ },
+ "Mary J. Blige – 'I'm Goin' Down'": {
+  "file": "sleeve-mary-j-blige-i-m-goin-down.webp",
+  "credit": "Sleeve via Deezer (Mary J. Blige)",
+  "release": "Reflections - A Retrospective"
+ },
+ "Junior M.A.F.I.A. – 'Get Money'": {
+  "file": "sleeve-junior-m-a-f-i-a-get-money.webp",
+  "credit": "Sleeve via Deezer (Junior M.A.F.I.A.)",
+  "release": "Conspiracy (PA)"
+ },
+ "The Notorious B.I.G. – 'One More Chance (Stay With Me Remix)'": {
+  "file": "sleeve-the-notorious-b-i-g-one-more-chance-stay-with-me-remix.webp",
+  "credit": "Sleeve via Deezer (The Notorious B.I.G.)",
+  "release": "One More Chance"
+ },
+ "Mobb Deep – 'Shook Ones Pt. II'": {
+  "file": "sleeve-mobb-deep-shook-ones-pt-ii.webp",
+  "credit": "Sleeve via Deezer (Mobb Deep)",
+  "release": "The Infamous"
+ },
+ "Lost Boyz – 'Jeeps, Lex Coups, Bimaz & Benz'": {
+  "file": "sleeve-lost-boyz-jeeps-lex-coups-bimaz-benz.webp",
+  "credit": "Sleeve via Deezer (Lost Boyz)",
+  "release": "Legal Drug Money"
+ },
+ "LL Cool J – 'Doin' It'": {
+  "file": "sleeve-ll-cool-j-doin-it.webp",
+  "credit": "Sleeve via Deezer (LL Cool J)",
+  "release": "All World"
+ },
+ "Jay-Z feat. The Notorious B.I.G. – 'Brooklyn's Finest'": {
+  "file": "sleeve-jay-z-feat-the-notorious-b-i-g-brooklyn-s-finest.webp",
+  "credit": "Sleeve via Deezer (JAY Z)",
+  "release": "Reasonable Doubt"
+ },
+ "Busta Rhymes – 'Put Your Hands Where My Eyes Could See'": {
+  "file": "sleeve-busta-rhymes-put-your-hands-where-my-eyes-could-see.webp",
+  "credit": "Sleeve via Deezer (Busta Rhymes)",
+  "release": "When Disaster Strikes..."
+ },
+ "Lord Tariq & Peter Gunz – 'Deja Vu (Uptown Baby)'": {
+  "file": "sleeve-lord-tariq-peter-gunz-deja-vu-uptown-baby.webp",
+  "credit": "Sleeve via Deezer (Lord Tariq)",
+  "release": "Make It Reign"
+ },
+ "Jay-Z – 'Where I'm From'": {
+  "file": "sleeve-jay-z-where-i-m-from.webp",
+  "credit": "Sleeve via Deezer (JAY Z)",
+  "release": "In My Lifetime, Vol. 1"
+ },
+ "Cam'ron feat. Mase – 'Horse & Carriage'": {
+  "file": "sleeve-cam-ron-feat-mase-horse-carriage.webp",
+  "credit": "Sleeve via Deezer (Cam'ron)",
+  "release": "Confessions Of Fire"
+ },
+ "Jermaine Dupri feat. Jay-Z – 'Money Ain't a Thang'": {
+  "file": "sleeve-jermaine-dupri-feat-jay-z-money-ain-t-a-thang.webp",
+  "credit": "Sleeve via Deezer (Jermaine Dupri)",
+  "release": "Life In 1472 (The Original Soundtrack)"
+ },
+ "Juvenile – 'Ha'": {
+  "file": "sleeve-juvenile-ha.webp",
+  "credit": "Sleeve via Deezer (Juvenile)",
+  "release": "400 Degreez"
+ },
+ "Aaliyah – 'Are You That Somebody?'": {
+  "file": "sleeve-aaliyah-are-you-that-somebody.webp",
+  "credit": "Sleeve via Deezer (Aaliyah)",
+  "release": "I Care 4 U"
+ },
+ "Eminem – 'My Name Is'": {
+  "file": "sleeve-eminem-my-name-is.webp",
+  "credit": "Sleeve via Deezer (Eminem)",
+  "release": "The Slim Shady LP"
+ },
+ "Nas feat. Puff Daddy – 'Hate Me Now'": {
+  "file": "sleeve-nas-feat-puff-daddy-hate-me-now.webp",
+  "credit": "Sleeve via Deezer (Nas)",
+  "release": "I Am..."
+ },
+ "Pharoahe Monch – 'Simon Says'": {
+  "file": "sleeve-pharoahe-monch-simon-says.webp",
+  "credit": "Sleeve via Deezer (Pharoahe Monch)",
+  "release": "Internal Affairs"
+ },
+ "Ja Rule – 'Holla Holla'": {
+  "file": "sleeve-ja-rule-holla-holla.webp",
+  "credit": "Sleeve via Deezer (Ja Rule)",
+  "release": "Venni Vetti Vecci"
+ },
+ "Jay-Z feat. Beanie Sigel & Amil – 'Do It Again (Put Ya Hands Up)'": {
+  "file": "sleeve-jay-z-feat-beanie-sigel-amil-do-it-again-put-ya-hands-up.webp",
+  "credit": "Sleeve via Deezer (JAY Z)",
+  "release": "Vol. 3... Life And Times Of S. Carter"
+ },
+ "Memphis Bleek – 'My Mind Right'": {
+  "file": "sleeve-memphis-bleek-my-mind-right.webp",
+  "credit": "Sleeve via Deezer (Memphis Bleek)",
+  "release": "The Understanding"
+ },
+ "Madonna – 'Crazy for You'": {
+  "file": "sleeve-madonna-crazy-for-you.webp",
+  "credit": "Sleeve via Deezer (Madonna)",
+  "release": "Something to Remember"
+ },
+ "Einstürzende Neubauten – 'Yü-Gung (Fütter mein Ego)'": {
+  "file": "sleeve-einst-rzende-neubauten-y-gung-f-tter-mein-ego.webp",
+  "credit": "Sleeve via Deezer (Einstürzende Neubauten)",
+  "release": "Halber Mensch"
+ },
+ "Chuck Berry – 'Johnny B. Goode'": {
+  "file": "sleeve-chuck-berry-johnny-b-goode.webp",
+  "credit": "Sleeve via Deezer (Chuck Berry)",
+  "release": "Chuck Berry"
+ },
+ "Chuck Berry – 'Roll Over Beethoven'": {
+  "file": "sleeve-chuck-berry-roll-over-beethoven.webp",
+  "credit": "Sleeve via Deezer (Chuck Berry)",
+  "release": "Berry Is On Top"
+ },
+ "The Bangles – 'Eternal Flame'": {
+  "file": "sleeve-the-bangles-eternal-flame.webp",
+  "credit": "Sleeve via Deezer (The Bangles)",
+  "release": "Something That You Said"
+ },
+ "The Bangles – 'Walk Like an Egyptian'": {
+  "file": "sleeve-the-bangles-walk-like-an-egyptian.webp",
+  "credit": "Sleeve via Deezer (The Bangles)",
+  "release": "Different Light"
+ },
+ "Bananarama – 'Venus'": {
+  "file": "sleeve-bananarama-venus.webp",
+  "credit": "Sleeve via Deezer (Bananarama)",
+  "release": "True Confessions (Collector's Edition)"
+ },
+ "Bananarama – 'Cruel Summer'": {
+  "file": "sleeve-bananarama-cruel-summer.webp",
+  "credit": "Sleeve via Deezer (Bananarama)",
+  "release": "Bananarama (Collector's Edition)"
+ },
+ "Front 242 – 'Headhunter'": {
+  "file": "sleeve-front-242-headhunter.webp",
+  "credit": "Sleeve via Deezer (Front 242)",
+  "release": "Front by Front"
+ },
+ "Neil Young – 'Rockin' in the Free World'": {
+  "file": "sleeve-neil-young-rockin-in-the-free-world.webp",
+  "credit": "Sleeve via Deezer (Neil Young)",
+  "release": "Freedom"
+ },
+ "Peter Murphy – 'Cuts You Up'": {
+  "file": "sleeve-peter-murphy-cuts-you-up.webp",
+  "credit": "Sleeve via Deezer (Peter Murphy)",
+  "release": "Deep"
+ },
+ "Soda Stereo – 'De música ligera'": {
+  "file": "sleeve-soda-stereo-de-m-sica-ligera.webp",
+  "credit": "Sleeve via Deezer (Soda Stereo)",
+  "release": "El Ultimo Concierto B"
+ },
+ "Soda Stereo – 'En la ciudad de la furia'": {
+  "file": "sleeve-soda-stereo-en-la-ciudad-de-la-furia.webp",
+  "credit": "Sleeve via Deezer (Soda Stereo)",
+  "release": "Comfort Y Musica Para Volar"
+ },
+ "Skunk Anansie – 'Brazen (Weep)'": {
+  "file": "sleeve-skunk-anansie-brazen-weep.webp",
+  "credit": "Sleeve via Deezer (Skunk Anansie)",
+  "release": "Brazen (Weep)"
+ },
+ "Depeche Mode – 'It's No Good (Club 69 Future Mix)'": {
+  "file": "sleeve-depeche-mode-it-s-no-good-club-69-future-mix.webp",
+  "credit": "Sleeve via Deezer (Depeche Mode)",
+  "release": "Remixes 81>04"
+ },
+ "Jaydee – 'Plastic Dreams'": {
+  "file": "sleeve-jaydee-plastic-dreams.webp",
+  "credit": "Sleeve via Deezer (Jaydee)",
+  "release": "Plastic Dreams"
+ },
+ "Faithless – 'Insomnia'": {
+  "file": "sleeve-faithless-insomnia.webp",
+  "credit": "Sleeve via Deezer (Faithless)",
+  "release": "Reverence / Irreverence"
+ },
+ "Elton John – 'Rocket Man'": {
+  "file": "sleeve-elton-john-rocket-man.webp",
+  "credit": "Sleeve via Deezer (Elton John)",
+  "release": "Honky Chateau"
+ },
+ "Whitney Houston – 'I Will Always Love You'": {
+  "file": "sleeve-whitney-houston-i-will-always-love-you.webp",
+  "credit": "Sleeve via Deezer (Whitney Houston)",
+  "release": "The Bodyguard - Original Soundtrack Album"
+ },
+ "Deborah Cox – 'Things Just Ain't the Same (Hex Hector Mix)'": {
+  "file": "sleeve-deborah-cox-things-just-ain-t-the-same-hex-hector-mix.webp",
+  "credit": "Sleeve via Deezer (Deborah Cox)",
+  "release": "Remixed"
+ },
+ "Laurent Garnier – 'Crispy Bacon'": {
+  "file": "sleeve-laurent-garnier-crispy-bacon.webp",
+  "credit": "Sleeve via Deezer (Laurent Garnier)",
+  "release": "30"
+ },
+ "Basement Jaxx – 'Fly Life'": {
+  "file": "sleeve-basement-jaxx-fly-life.webp",
+  "credit": "Sleeve via Deezer (Basement Jaxx)",
+  "release": "Ep3"
+ },
+ "Fugazi – 'Margin Walker'": {
+  "file": "sleeve-fugazi-margin-walker.webp",
+  "credit": "Sleeve via Deezer (Fugazi)",
+  "release": "13 Songs"
+ },
+ "Fugazi – 'Waiting Room'": {
+  "file": "sleeve-fugazi-waiting-room.webp",
+  "credit": "Sleeve via Deezer (Fugazi)",
+  "release": "13 Songs"
+ },
+ "Fugazi – 'Suggestion'": {
+  "file": "sleeve-fugazi-suggestion.webp",
+  "credit": "Sleeve via Deezer (Fugazi)",
+  "release": "13 Songs"
+ },
+ "Joan Jett & the Blackhearts – 'I Love Rock 'n' Roll'": {
+  "file": "sleeve-joan-jett-the-blackhearts-i-love-rock-n-roll.webp",
+  "credit": "Sleeve via Deezer (Joan Jett and the Blackhearts)",
+  "release": "I Love Rock 'N' Roll (Expanded Edition)"
+ },
+ "Aretha Franklin – 'A Deeper Love'": {
+  "file": "sleeve-aretha-franklin-a-deeper-love.webp",
+  "credit": "Sleeve via Deezer (Aretha Franklin)",
+  "release": "Dance Vault Mixes - (Pride) A Deeper Love"
+ },
+ "Crystal Waters – '100% Pure Love'": {
+  "file": "sleeve-crystal-waters-100-pure-love.webp",
+  "credit": "Sleeve via Deezer (Crystal Waters)",
+  "release": "Storyteller"
+ },
+ "Pulsallama – 'The Devil Lives in My Husband's Body'": {
+  "file": "sleeve-pulsallama-the-devil-lives-in-my-husband-s-body.webp",
+  "credit": "Sleeve via Deezer (Pulsallama)",
+  "release": "Pulsallama"
+ },
+ "Klaus Nomi – 'Total Eclipse'": {
+  "file": "sleeve-klaus-nomi-total-eclipse.webp",
+  "credit": "Sleeve via Deezer (Klaus Nomi)",
+  "release": "Klaus Nomi"
+ },
+ "The Fuzztones – 'She's Wicked'": {
+  "file": "sleeve-the-fuzztones-she-s-wicked.webp",
+  "credit": "Sleeve via Deezer (The Fuzztones)",
+  "release": "Lysergic Emanations (Remastered)"
+ },
+ "The Fall – 'Totally Wired'": {
+  "file": "sleeve-the-fall-totally-wired.webp",
+  "credit": "Sleeve via Deezer (The Fall)",
+  "release": "Grotesque (After the Gramme) (Expanded Edition)"
+ },
+ "Fab 5 Freddy – 'Change the Beat'": {
+  "file": "sleeve-fab-5-freddy-change-the-beat.webp",
+  "credit": "Sleeve via Deezer (Fab 5 Freddy)",
+  "release": "Change the Beat (AKA Une Sale Histoire)"
+ },
+ "Teenage Jesus and the Jerks – 'Orphans'": {
+  "file": "sleeve-teenage-jesus-and-the-jerks-orphans.webp",
+  "credit": "Sleeve via Deezer (Teenage Jesus & The Jerks)",
+  "release": "Live 1977-1979"
+ },
+ "Julie Andrews – 'The Sound of Music'": {
+  "file": "sleeve-julie-andrews-the-sound-of-music.webp",
+  "credit": "Sleeve via Deezer (Julie Andrews)",
+  "release": "Classic Julie - Classic Broadway"
+ },
+ "Nirvana – 'School'": {
+  "file": "sleeve-nirvana-school.webp",
+  "credit": "Sleeve via Deezer (Nirvana)",
+  "release": "Bleach (Deluxe Edition)"
+ },
+ "Nirvana – 'Floyd the Barber'": {
+  "file": "sleeve-nirvana-floyd-the-barber.webp",
+  "credit": "Sleeve via Deezer (Nirvana)",
+  "release": "Bleach (Deluxe Edition)"
+ },
+ "Nirvana – 'Love Buzz'": {
+  "file": "sleeve-nirvana-love-buzz.webp",
+  "credit": "Sleeve via Deezer (Nirvana)",
+  "release": "Bleach (Deluxe Edition)"
+ },
+ "Nirvana – 'Dive'": {
+  "file": "sleeve-nirvana-dive.webp",
+  "credit": "Sleeve via Deezer (Nirvana)",
+  "release": "Incesticide"
+ },
+ "Nirvana – 'Polly'": {
+  "file": "sleeve-nirvana-polly.webp",
+  "credit": "Sleeve via Deezer (Nirvana)",
+  "release": "Nevermind (Remastered)"
+ },
+ "Nirvana – 'Big Cheese'": {
+  "file": "sleeve-nirvana-big-cheese.webp",
+  "credit": "Sleeve via Deezer (Nirvana)",
+  "release": "Bleach (Deluxe Edition)"
+ },
+ "Nirvana – 'Spank Thru'": {
+  "file": "sleeve-nirvana-spank-thru.webp",
+  "credit": "Sleeve via Deezer (Nirvana)",
+  "release": "Bleach (Deluxe Edition)"
+ },
+ "Nirvana – 'About a Girl'": {
+  "file": "sleeve-nirvana-about-a-girl.webp",
+  "credit": "Sleeve via Deezer (Nirvana)",
+  "release": "MTV Unplugged In New York"
+ },
+ "Nirvana – 'Negative Creep'": {
+  "file": "sleeve-nirvana-negative-creep.webp",
+  "credit": "Sleeve via Deezer (Nirvana)",
+  "release": "Bleach (Deluxe Edition)"
+ },
+ "Nirvana – 'Blew'": {
+  "file": "sleeve-nirvana-blew.webp",
+  "credit": "Sleeve via Deezer (Nirvana)",
+  "release": "Bleach (Deluxe Edition)"
+ },
+ "Nirvana – 'In Bloom'": {
+  "file": "sleeve-nirvana-in-bloom.webp",
+  "credit": "Sleeve via Deezer (Nirvana)",
+  "release": "Nevermind (Remastered)"
+ },
+ "Nirvana – 'Breed'": {
+  "file": "sleeve-nirvana-breed.webp",
+  "credit": "Sleeve via Deezer (Nirvana)",
+  "release": "Nevermind (Remastered)"
+ },
+ "Nirvana – 'Stain'": {
+  "file": "sleeve-nirvana-stain.webp",
+  "credit": "Sleeve via Deezer (Nirvana)",
+  "release": "Incesticide"
+ },
+ "Nirvana – 'Been a Son'": {
+  "file": "sleeve-nirvana-been-a-son.webp",
+  "credit": "Sleeve via Deezer (Nirvana)",
+  "release": "Incesticide"
+ },
+ "They Might Be Giants – 'Cowtown'": {
+  "file": "sleeve-they-might-be-giants-cowtown.webp",
+  "credit": "Sleeve via Deezer (They Might Be Giants)",
+  "release": "Lincoln"
+ },
+ "They Might Be Giants – 'I Hope That I Get Old Before I Die'": {
+  "file": "sleeve-they-might-be-giants-i-hope-that-i-get-old-before-i-die.webp",
+  "credit": "Sleeve via Deezer (They Might Be Giants)",
+  "release": "They Might Be Giants"
+ },
+ "Red Hot Chili Peppers – 'True Men Don't Kill Coyotes'": {
+  "file": "sleeve-red-hot-chili-peppers-true-men-don-t-kill-coyotes.webp",
+  "credit": "Sleeve via Deezer (Red Hot Chili Peppers)",
+  "release": "The Red Hot Chili Peppers (Expanded Edition / 2002 Remaster)"
+ },
+ "Psychic TV – 'What Goes On'": {
+  "file": "sleeve-psychic-tv-what-goes-on.webp",
+  "credit": "Sleeve via Deezer (Psychic TV)",
+  "release": "Live In Berlin II (Live)"
+ },
+ "Psychic TV – 'Candy Says'": {
+  "file": "sleeve-psychic-tv-candy-says.webp",
+  "credit": "Sleeve via Deezer (Psychic TV)",
+  "release": "Live In Berlin II (Live)"
+ },
+ "Sterling Void & Paris Brightledge – 'It's All Right'": {
+  "file": "sleeve-sterling-void-paris-brightledge-it-s-all-right.webp",
+  "credit": "Sleeve via Deezer (Sterling Void)",
+  "release": "It's All Right (Eric Kupper Remix)"
+ },
+ "Donny Hathaway – 'The Ghetto'": {
+  "file": "sleeve-donny-hathaway-the-ghetto.webp",
+  "credit": "Sleeve via Deezer (Donny Hathaway)",
+  "release": "Everything Is Everything"
+ },
+ "The Notorious B.I.G. – 'Big Poppa'": {
+  "file": "sleeve-the-notorious-b-i-g-big-poppa.webp",
+  "credit": "Sleeve via Deezer (The Notorious B.I.G.)",
+  "release": "Ready to Die (The Remaster)"
+ },
+ "Funkadelic – 'One Nation Under a Groove'": {
+  "file": "sleeve-funkadelic-one-nation-under-a-groove.webp",
+  "credit": "Sleeve via Deezer (Funkadelic)",
+  "release": "One Nation Under A Groove (UK)"
+ },
+ "Public Enemy – 'Rebel Without a Pause'": {
+  "file": "sleeve-public-enemy-rebel-without-a-pause.webp",
+  "credit": "Sleeve via Deezer (Public Enemy)",
+  "release": "It Takes A Nation Of Millions To Hold Us Back (Deluxe Edition)"
+ },
+ "Eric B. & Rakim – 'Paid in Full'": {
+  "file": "sleeve-eric-b-rakim-paid-in-full.webp",
+  "credit": "Sleeve via Deezer (Eric B. & Rakim)",
+  "release": "Paid In Full"
+ },
+ "The Smiths – 'How Soon Is Now?'": {
+  "file": "sleeve-the-smiths-how-soon-is-now.webp",
+  "credit": "Sleeve via Deezer (The Smiths)",
+  "release": "The Sound of the Smiths (Deluxe; 2008 Remaster)"
+ },
+ "Beastie Boys – 'Fight for Your Right'": {
+  "file": "sleeve-beastie-boys-fight-for-your-right.webp",
+  "credit": "Sleeve via Deezer (Beastie Boys)",
+  "release": "Licensed To Ill"
+ },
+ "Schoolly D – 'P.S.K. What Does It Mean?'": {
+  "file": "sleeve-schoolly-d-p-s-k-what-does-it-mean.webp",
+  "credit": "Sleeve via Deezer (Schoolly D)",
+  "release": "Schoolly D"
+ },
+ "Run-DMC – 'Walk This Way'": {
+  "file": "sleeve-run-dmc-walk-this-way.webp",
+  "credit": "Sleeve via Deezer (Run-DMC)",
+  "release": "RUN DMC \"High Profile: The Original Rhymes\""
+ },
+ "A Tribe Called Quest – 'Can I Kick It?'": {
+  "file": "sleeve-a-tribe-called-quest-can-i-kick-it.webp",
+  "credit": "Sleeve via Deezer (A Tribe Called Quest)",
+  "release": "People's Instinctive Travels and the Paths of Rhythm (25th Anniversary Edition)"
+ },
+ "Ramones – 'Judy Is a Punk'": {
+  "file": "sleeve-ramones-judy-is-a-punk.webp",
+  "credit": "Sleeve via Deezer (Ramones)",
+  "release": "Ramones (40th Anniversary Deluxe Edition; 2016 Remaster)"
+ },
+ "Ramones – 'Beat on the Brat'": {
+  "file": "sleeve-ramones-beat-on-the-brat.webp",
+  "credit": "Sleeve via Deezer (Ramones)",
+  "release": "Ramones (40th Anniversary Deluxe Edition; 2016 Remaster)"
+ },
+ "Ramones – 'Blitzkrieg Bop'": {
+  "file": "sleeve-ramones-blitzkrieg-bop.webp",
+  "credit": "Sleeve via Deezer (Ramones)",
+  "release": "Ramones (40th Anniversary Deluxe Edition; 2016 Remaster)"
+ },
+ "Ramones – '53rd & 3rd'": {
+  "file": "sleeve-ramones-53rd-3rd.webp",
+  "credit": "Sleeve via Deezer (Ramones)",
+  "release": "Ramones (40th Anniversary Deluxe Edition; 2016 Remaster)"
+ },
+ "Talking Heads – 'Tentative Decisions'": {
+  "file": "sleeve-talking-heads-tentative-decisions.webp",
+  "credit": "Sleeve via Deezer (Talking Heads)",
+  "release": "Talking Heads '77"
+ },
+ "Tuff Darts – 'All for the Love of Rock & Roll (live)'": {
+  "file": "sleeve-tuff-darts-all-for-the-love-of-rock-roll-live.webp",
+  "credit": "Sleeve via Deezer (Tuff Darts)",
+  "release": "Live At CBGB's"
+ },
+ "Mink DeVille – 'Let Me Dream If I Want To (live)'": {
+  "file": "sleeve-mink-deville-let-me-dream-if-i-want-to-live.webp",
+  "credit": "Sleeve via Deezer (Mink DeVille)",
+  "release": "Live At CBGB's"
+ },
+ "The Shirts – 'Poe (live)'": {
+  "file": "sleeve-the-shirts-poe-live.webp",
+  "credit": "Sleeve via Deezer (The Shirts)",
+  "release": "Live At Paradise 1979"
+ },
+ "Laughing Dogs – 'I Need a Million (live)'": {
+  "file": "sleeve-laughing-dogs-i-need-a-million-live.webp",
+  "credit": "Sleeve via Deezer (Laughing Dogs)",
+  "release": "Live At CBGB's"
+ },
+ "The Miamis – 'We Deliver (live)'": {
+  "file": "sleeve-the-miamis-we-deliver-live.webp",
+  "credit": "Sleeve via Deezer (The Miamis)",
+  "release": "Live At CBGB's"
+ },
+ "Stuart's Hammer – 'Everybody's Depraved (live)'": {
+  "file": "sleeve-stuart-s-hammer-everybody-s-depraved-live.webp",
+  "credit": "Sleeve via Deezer (Stuart's Hammer)",
+  "release": "Live At CBGB's"
+ },
+ "Blondie – 'X Offender'": {
+  "file": "sleeve-blondie-x-offender.webp",
+  "credit": "Sleeve via Deezer (Blondie)",
+  "release": "Blondie (Remastered 2001)"
+ },
+ "Richard Hell & the Voidoids – 'Love Comes in Spurts'": {
+  "file": "sleeve-richard-hell-the-voidoids-love-comes-in-spurts.webp",
+  "credit": "Sleeve via Deezer (Richard Hell & The Voidoids)",
+  "release": "Blank Generation (40th Anniversary Deluxe Edition)"
+ },
+ "The Dictators – 'Two Tub Man'": {
+  "file": "sleeve-the-dictators-two-tub-man.webp",
+  "credit": "Sleeve via Deezer (The Dictators)",
+  "release": "Go Girl Crazy!"
+ },
+ "Dead Boys – 'Sonic Reducer (live)'": {
+  "file": "sleeve-dead-boys-sonic-reducer-live.webp",
+  "credit": "Sleeve via Deezer (Dead Boys)",
+  "release": "Time Warp Baby (Live)"
+ },
+ "Bad Brains – 'Big Takeover (live)'": {
+  "file": "sleeve-bad-brains-big-takeover-live.webp",
+  "credit": "Sleeve via Deezer (Bad Brains)",
+  "release": "The Youth Are Getting Restless (Live at the Paradiso, Amsterdam 1987)"
+ },
+ "Bad Brains – 'Banned in D.C. (live)'": {
+  "file": "sleeve-bad-brains-banned-in-d-c-live.webp",
+  "credit": "Sleeve via Deezer (Bad Brains)",
+  "release": "The Youth Are Getting Restless (Live at the Paradiso, Amsterdam 1987)"
+ },
+ "Mumps – 'Crocodile Tears'": {
+  "file": "sleeve-mumps-crocodile-tears.webp",
+  "credit": "Sleeve via Deezer (Mumps)",
+  "release": "Crocodile Tears"
+ },
+ "Cherry Vanilla – 'Hard as a Rock'": {
+  "file": "sleeve-cherry-vanilla-hard-as-a-rock.webp",
+  "credit": "Sleeve via Deezer (Cherry Vanilla)",
+  "release": "Bad Girl"
+ },
+ "Johnny Thunders & the Heartbreakers – 'Born to Lose'": {
+  "file": "sleeve-johnny-thunders-the-heartbreakers-born-to-lose.webp",
+  "credit": "Sleeve via Deezer (Johnny Thunders & The Heartbreakers)",
+  "release": "L.A.M.F. - The Lost '77 Mixes"
+ },
+ "The Cramps – 'Garbage Man'": {
+  "file": "sleeve-the-cramps-garbage-man.webp",
+  "credit": "Sleeve via Deezer (The Cramps)",
+  "release": "Bad Music For Bad People"
+ },
+ "Television – 'Marquee Moon'": {
+  "file": "sleeve-television-marquee-moon.webp",
+  "credit": "Sleeve via Deezer (Television)",
+  "release": "Marquee Moon"
+ },
+ "Patti Smith – 'Piss Factory'": {
+  "file": "sleeve-patti-smith-piss-factory.webp",
+  "credit": "Sleeve via Deezer (Patti Smith)",
+  "release": "Hey Joe / Piss Factory"
+ },
+ "Patti Smith – 'Redondo Beach'": {
+  "file": "sleeve-patti-smith-redondo-beach.webp",
+  "credit": "Sleeve via Deezer (Patti Smith)",
+  "release": "Horses"
+ },
+ "Patti Smith – 'Free Money'": {
+  "file": "sleeve-patti-smith-free-money.webp",
+  "credit": "Sleeve via Deezer (Patti Smith)",
+  "release": "Horses"
+ },
+ "Patti Smith – 'Land'": {
+  "file": "sleeve-patti-smith-land.webp",
+  "credit": "Sleeve via Deezer (Patti Smith)",
+  "release": "Horses"
+ },
+ "Patti Smith – 'Gloria'": {
+  "file": "sleeve-patti-smith-gloria.webp",
+  "credit": "Sleeve via Deezer (Patti Smith)",
+  "release": "Horses"
+ },
+ "Patti Smith – 'Elegie'": {
+  "file": "sleeve-patti-smith-elegie.webp",
+  "credit": "Sleeve via Deezer (Patti Smith)",
+  "release": "Horses"
+ },
+ "The Velvet Underground – 'I'm Waiting for the Man (live at Max's)'": {
+  "file": "sleeve-the-velvet-underground-i-m-waiting-for-the-man-live-at-max-s.webp",
+  "credit": "Sleeve via Deezer (The Velvet Underground)",
+  "release": "Live at Max's Kansas City (Expanded; 2015 Remaster)"
+ },
+ "The Velvet Underground – 'Sweet Jane (live at Max's)'": {
+  "file": "sleeve-the-velvet-underground-sweet-jane-live-at-max-s.webp",
+  "credit": "Sleeve via Deezer (The Velvet Underground)",
+  "release": "Live at Max's Kansas City (Expanded; 2015 Remaster)"
+ },
+ "The Velvet Underground – 'Pale Blue Eyes (live at Max's)'": {
+  "file": "sleeve-the-velvet-underground-pale-blue-eyes-live-at-max-s.webp",
+  "credit": "Sleeve via Deezer (The Velvet Underground)",
+  "release": "Live at Max's Kansas City (Expanded; 2015 Remaster)"
+ },
+ "The Velvet Underground – 'Femme Fatale (live at Max's)'": {
+  "file": "sleeve-the-velvet-underground-femme-fatale-live-at-max-s.webp",
+  "credit": "Sleeve via Deezer (The Velvet Underground)",
+  "release": "Live at Max's Kansas City (Expanded; 2015 Remaster)"
+ },
+ "Mott the Hoople – 'All the Young Dudes'": {
+  "file": "sleeve-mott-the-hoople-all-the-young-dudes.webp",
+  "credit": "Sleeve via Deezer (Mott the Hoople)",
+  "release": "All The Young Dudes (Expanded Edition)"
+ },
+ "David Bowie – 'The Jean Genie'": {
+  "file": "sleeve-david-bowie-the-jean-genie.webp",
+  "credit": "Sleeve via Deezer (David Bowie)",
+  "release": "Aladdin Sane (2013 Remaster)"
+ },
+ "Iggy and the Stooges – 'Search and Destroy (Bowie mix)'": {
+  "file": "sleeve-iggy-and-the-stooges-search-and-destroy-bowie-mix.webp",
+  "credit": "Sleeve via Deezer (Iggy & the Stooges)",
+  "release": "Raw Power (50th Anniversary Legacy Edition)"
+ },
+ "New York Dolls – 'Personality Crisis'": {
+  "file": "sleeve-new-york-dolls-personality-crisis.webp",
+  "credit": "Sleeve via Deezer (New York Dolls)",
+  "release": "New York Dolls"
+ },
+ "Bruce Springsteen – 'Spirit in the Night'": {
+  "file": "sleeve-bruce-springsteen-spirit-in-the-night.webp",
+  "credit": "Sleeve via Deezer (Bruce Springsteen)",
+  "release": "Greetings from Asbury Park, N.J."
+ },
+ "Bob Marley & the Wailers – 'Stir It Up'": {
+  "file": "sleeve-bob-marley-the-wailers-stir-it-up.webp",
+  "credit": "Sleeve via Deezer (Bob Marley & The Wailers)",
+  "release": "Catch A Fire"
+ },
+ "Big Star – 'Thirteen'": {
+  "file": "sleeve-big-star-thirteen.webp",
+  "credit": "Sleeve via Deezer (Big Star)",
+  "release": "#1 Record (Remastered)"
+ },
+ "Wayne County & the Backstreet Boys – 'Max's Kansas City 1976'": {
+  "file": "sleeve-wayne-county-the-backstreet-boys-max-s-kansas-city-1976.webp",
+  "credit": "Sleeve via Deezer (Wayne County & the Backstreet Boys)",
+  "release": "Max's Kansas City: 1976 & Beyond (Expanded)"
+ },
+ "Cherry Vanilla – 'Shake Your Ashes'": {
+  "file": "sleeve-cherry-vanilla-shake-your-ashes.webp",
+  "credit": "Sleeve via Deezer (Cherry Vanilla and her Staten Island Band)",
+  "release": "Max's Kansas City: 1976 & Beyond (Expanded)"
+ },
+ "Suicide – 'Rocket USA'": {
+  "file": "sleeve-suicide-rocket-usa.webp",
+  "credit": "Sleeve via Deezer (Suicide)",
+  "release": "Suicide (Remastered 2019)"
+ },
+ "Pere Ubu – 'Final Solution'": {
+  "file": "sleeve-pere-ubu-final-solution.webp",
+  "credit": "Sleeve via Deezer (Pere Ubu)",
+  "release": "The Shape of Things"
+ },
+ "Blondie – 'Rip Her to Shreds'": {
+  "file": "sleeve-blondie-rip-her-to-shreds.webp",
+  "credit": "Sleeve via Deezer (Blondie)",
+  "release": "Blondie (Remastered 2001)"
+ },
+ "Devo – 'Jocko Homo'": {
+  "file": "sleeve-devo-jocko-homo.webp",
+  "credit": "Sleeve via Deezer (DEVO)",
+  "release": "Q: Are We Not Men? A: We Are Devo / Devo Live"
+ },
+ "The Cars – 'Just What I Needed'": {
+  "file": "sleeve-the-cars-just-what-i-needed.webp",
+  "credit": "Sleeve via Deezer (The Cars)",
+  "release": "The Cars (Deluxe Edition)"
+ },
+ "Johnny Thunders & the Heartbreakers – 'M.I.A. (live at Max's)'": {
+  "file": "sleeve-johnny-thunders-the-heartbreakers-m-i-a-live-at-max-s.webp",
+  "credit": "Sleeve via Deezer (Johnny Thunders & The Heartbreakers)",
+  "release": "Max's Kansas City: 1976 & Beyond (Expanded)"
+ },
+ "Underground Sound of Lisbon – 'So Get Up (Junior's Factory Mix)'": {
+  "file": "sleeve-underground-sound-of-lisbon-so-get-up-junior-s-factory-mix.webp",
+  "credit": "Sleeve via Deezer (Underground Sound Of Lisbon)",
+  "release": "So Get Up - 10th Aniversary Edition"
+ },
+ "Sounds of Blackness – 'The Pressure Pt. 1'": {
+  "file": "sleeve-sounds-of-blackness-the-pressure-pt-1.webp",
+  "credit": "Sleeve via Deezer (Sounds of Blackness)",
+  "release": "Evolution Of Gospel"
+ },
+ "4th Measure Men – '4 You'": {
+  "file": "sleeve-4th-measure-men-4-you.webp",
+  "credit": "Sleeve via Deezer (4th Measure Men)",
+  "release": "4 You"
+ },
+ "X-Press 2 – 'London Xpress'": {
+  "file": "sleeve-x-press-2-london-xpress.webp",
+  "credit": "Sleeve via Deezer (X-Press 2)",
+  "release": "London Xpress"
+ },
+ "DSK – 'What Would We Do'": {
+  "file": "sleeve-dsk-what-would-we-do.webp",
+  "credit": "Sleeve via Deezer (DSK)",
+  "release": "What Would We Do (Junior Boy's Own Mixes)"
+ },
+ "Aly-Us – 'Follow Me'": {
+  "file": "sleeve-aly-us-follow-me.webp",
+  "credit": "Sleeve via Deezer (Aly-Us)",
+  "release": "Follow Me"
+ },
+ "S.O.U.L. S.Y.S.T.E.M. – 'It's Gonna Be a Lovely Day'": {
+  "file": "sleeve-s-o-u-l-s-y-s-t-e-m-it-s-gonna-be-a-lovely-day.webp",
+  "credit": "Sleeve via Deezer (S.O.U.L. S.Y.S.T.E.M.)",
+  "release": "The Bodyguard - Original Soundtrack Album"
+ },
+ "Ultra Naté – 'It's Over Now'": {
+  "file": "sleeve-ultra-nat-it-s-over-now.webp",
+  "credit": "Sleeve via Deezer (Ultra Naté)",
+  "release": "Grime, Silk, Thunder"
+ },
+ "Grace Jones – 'Love on Top of Love'": {
+  "file": "sleeve-grace-jones-love-on-top-of-love.webp",
+  "credit": "Sleeve via Deezer (Grace Jones)",
+  "release": "Bulletproof Heart"
+ },
+ "Junior Vasquez – 'Get Your Hands Off My Man (Junior's Sound Factory Mix)'": {
+  "file": "sleeve-junior-vasquez-get-your-hands-off-my-man-junior-s-sound-factory-mix.webp",
+  "credit": "Sleeve via Deezer (Junior Vasquez)",
+  "release": "Get Your Hands Off My Man"
+ },
+ "Junior Vasquez – 'X (Sound Factory Mix)'": {
+  "file": "sleeve-junior-vasquez-x-sound-factory-mix.webp",
+  "credit": "Sleeve via Deezer (Junior Vasquez)",
+  "release": "Get Your Hands Off My Man"
+ },
+ "Joy Division – 'Transmission (Live Les Bains Douches, 18 December 1979)'": {
+  "file": "sleeve-joy-division-transmission-live-les-bains-douches-18-december-1979.webp",
+  "credit": "Sleeve via Deezer (Joy Division)",
+  "release": "Les Bains Douches 18 December 1979"
+ },
+ "Joy Division – 'Love Will Tear Us Apart (Live Les Bains Douches, 18 December 1979)'": {
+  "file": "sleeve-joy-division-love-will-tear-us-apart-live-les-bains-douches-18-decembe.webp",
+  "credit": "Sleeve via Deezer (Joy Division)",
+  "release": "Les Bains Douches 18 December 1979"
+ },
+ "Joy Division – 'Shadowplay (Live Les Bains Douches, 18 December 1979)'": {
+  "file": "sleeve-joy-division-shadowplay-live-les-bains-douches-18-december-1979.webp",
+  "credit": "Sleeve via Deezer (Joy Division)",
+  "release": "Les Bains Douches 18 December 1979"
+ },
+ "Joy Division – 'Disorder (Live Les Bains Douches, 18 December 1979)'": {
+  "file": "sleeve-joy-division-disorder-live-les-bains-douches-18-december-1979.webp",
+  "credit": "Sleeve via Deezer (Joy Division)",
+  "release": "Les Bains Douches 18 December 1979"
+ },
+ "James Chance & the Contortions – 'Contort Yourself (Live aux Bains Douches)'": {
+  "file": "sleeve-james-chance-the-contortions-contort-yourself-live-aux-bains-douches.webp",
+  "credit": "Sleeve via Deezer (James Chance & The Contortions)",
+  "release": "Live Aux Bains Douches - Paris 1980"
+ },
+ "James Chance & the Contortions – 'Don't Stop Till You Get Enough (Live aux Bains Douches)'": {
+  "file": "sleeve-james-chance-the-contortions-don-t-stop-till-you-get-enough-live-aux-b.webp",
+  "credit": "Sleeve via Deezer (James Chance & The Contortions)",
+  "release": "Live Aux Bains Douches - Paris 1980"
+ },
+ "Depeche Mode – 'New Life (Remix)'": {
+  "file": "sleeve-depeche-mode-new-life-remix.webp",
+  "credit": "Sleeve via Deezer (Depeche Mode)",
+  "release": "Speak & Spell | The 12\" Singles"
+ },
+ "Suicide – 'Dream Baby Dream'": {
+  "file": "sleeve-suicide-dream-baby-dream.webp",
+  "credit": "Sleeve via Deezer (Suicide)",
+  "release": "Dream Baby Dream"
+ },
+ "Dead Kennedys – 'Holiday in Cambodia (Single Version)'": {
+  "file": "sleeve-dead-kennedys-holiday-in-cambodia-single-version.webp",
+  "credit": "Sleeve via Deezer (Dead Kennedys)",
+  "release": "Fresh Fruit For Rotting Vegetables (Expanded Edition)"
+ },
+ "Echo & the Bunnymen – 'The Killing Moon'": {
+  "file": "sleeve-echo-the-bunnymen-the-killing-moon.webp",
+  "credit": "Sleeve via Deezer (Echo and the Bunnymen)",
+  "release": "Ocean Rain (Expanded; 2007 Remaster)"
+ },
+ "Les Rita Mitsouko – 'Marcia Baïla'": {
+  "file": "sleeve-les-rita-mitsouko-marcia-ba-la.webp",
+  "credit": "Sleeve via Deezer (Les Rita Mitsouko)",
+  "release": "Rita Mitsouko"
+ },
+ "The Jesus and Mary Chain – 'Just Like Honey'": {
+  "file": "sleeve-the-jesus-and-mary-chain-just-like-honey.webp",
+  "credit": "Sleeve via Deezer (The Jesus and Mary Chain)",
+  "release": "Psychocandy"
+ },
+ "The Supremes – 'You Keep Me Hangin' On'": {
+  "file": "sleeve-the-supremes-you-keep-me-hangin-on.webp",
+  "credit": "Sleeve via Deezer (The Supremes)",
+  "release": "The Supremes Sing Holland, Dozier, Holland"
+ },
+ "M – 'Pop Muzik'": {
+  "file": "sleeve-m-pop-muzik.webp",
+  "credit": "Sleeve via Deezer (M / Robin Scott)",
+  "release": "New York, London, Paris, Munich (Expanded Edition)"
+ },
+ "Telex – 'Moskow Diskow'": {
+  "file": "sleeve-telex-moskow-diskow.webp",
+  "credit": "Sleeve via Deezer (Telex)",
+  "release": "Looking For Saint-Tropez (Remastered)"
+ },
+ "Elton Motello – 'Jet Boy, Jet Girl'": {
+  "file": "sleeve-elton-motello-jet-boy-jet-girl.webp",
+  "credit": "Sleeve via Deezer (Elton Motello)",
+  "release": "Jet Boy"
+ },
+ "Instant Funk – 'I Got My Mind Made Up (You Can Get It Girl)'": {
+  "file": "sleeve-instant-funk-i-got-my-mind-made-up-you-can-get-it-girl.webp",
+  "credit": "Sleeve via Deezer (Instant Funk)",
+  "release": "I Got My Mind Made Up (You Can Get It Girl)"
+ },
+ "Martin Circus – 'Disco Circus'": {
+  "file": "sleeve-martin-circus-disco-circus.webp",
+  "credit": "Sleeve via Deezer (Martin Circus)",
+  "release": "Disco Circus (Full Length Version)"
+ },
+ "Roxy Music – 'True to Life'": {
+  "file": "sleeve-roxy-music-true-to-life.webp",
+  "credit": "Sleeve via Deezer (Roxy Music)",
+  "release": "Avalon"
+ },
+ "Klaus Nomi – 'Lightning Strikes'": {
+  "file": "sleeve-klaus-nomi-lightning-strikes.webp",
+  "credit": "Sleeve via Deezer (Klaus Nomi)",
+  "release": "Klaus Nomi"
+ },
+ "Klaus Nomi – 'The Cold Song'": {
+  "file": "sleeve-klaus-nomi-the-cold-song.webp",
+  "credit": "Sleeve via Deezer (Klaus Nomi)",
+  "release": "The Cold Song"
+ },
+ "Bee Gees – 'Nights on Broadway'": {
+  "file": "sleeve-bee-gees-nights-on-broadway.webp",
+  "credit": "Sleeve via Deezer (Bee Gees)",
+  "release": "The Ultimate Bee Gees"
+ },
+ "Van McCoy – 'The Hustle'": {
+  "file": "sleeve-van-mccoy-the-hustle.webp",
+  "credit": "Sleeve via Deezer (Van McCoy)",
+  "release": "Disco Baby"
+ },
+ "Andrea True Connection – 'N.Y., You Got Me Dancing'": {
+  "file": "sleeve-andrea-true-connection-n-y-you-got-me-dancing.webp",
+  "credit": "Sleeve via Deezer (Andrea True Connection)",
+  "release": "More, More, More"
+ },
+ "Neil Sedaka – 'Happy Birthday Sweet Sixteen'": {
+  "file": "sleeve-neil-sedaka-happy-birthday-sweet-sixteen.webp",
+  "credit": "Sleeve via Deezer (Neil Sedaka)",
+  "release": "Collections"
+ },
+ "Patrick Hernandez – 'Born to Be Alive'": {
+  "file": "sleeve-patrick-hernandez-born-to-be-alive.webp",
+  "credit": "Sleeve via Deezer (Patrick Hernandez)",
+  "release": "Born to Be Alive (The Original)"
+ },
+ "Chic – 'Good Times'": {
+  "file": "sleeve-chic-good-times.webp",
+  "credit": "Sleeve via Deezer (Chic)",
+  "release": "Risqué"
+ },
+ "Love De-Luxe – 'Here Comes That Sound Again'": {
+  "file": "sleeve-love-de-luxe-here-comes-that-sound-again.webp",
+  "credit": "Sleeve via Deezer (Love De-Luxe)",
+  "release": "Here Comes That Sound Again"
+ },
+ "Diana Ross – 'The Boss'": {
+  "file": "sleeve-diana-ross-the-boss.webp",
+  "credit": "Sleeve via Deezer (Diana Ross)",
+  "release": "The Boss (Expanded Edition)"
+ },
+ "Michael Jackson – 'Rock with You'": {
+  "file": "sleeve-michael-jackson-rock-with-you.webp",
+  "credit": "Sleeve via Deezer (Michael Jackson)",
+  "release": "Off the Wall"
+ },
+ "Sugarhill Gang – 'Rapper's Delight'": {
+  "file": "sleeve-sugarhill-gang-rapper-s-delight.webp",
+  "credit": "Sleeve via Deezer (The Sugarhill Gang)",
+  "release": "The Sugarhill Gang (30th Anniversary Edition / Expanded Version)"
+ },
+ "Donna Summer & Barbra Streisand – 'No More Tears (Enough Is Enough)'": {
+  "file": "sleeve-donna-summer-barbra-streisand-no-more-tears-enough-is-enough.webp",
+  "credit": "Sleeve via Deezer (Barbra Streisand)",
+  "release": "Duets"
+ },
+ "Régine – 'Je survivrai'": {
+  "file": "sleeve-r-gine-je-survivrai.webp",
+  "credit": "Sleeve via Deezer (Regine)",
+  "release": "Je survivrai"
+ },
+ "Phil Collins – 'In The Air Tonight'": {
+  "file": "sleeve-phil-collins-in-the-air-tonight.webp",
+  "credit": "Sleeve via Deezer (Phil Collins)",
+  "release": "The Singles (Expanded)"
+ },
+ "Traci Lords – 'Control'": {
+  "file": "sleeve-traci-lords-control.webp",
+  "credit": "Sleeve via Deezer (Traci Lords)",
+  "release": "Control"
+ },
+ "Lou Reed – 'Walk on the Wild Side'": {
+  "file": "sleeve-lou-reed-walk-on-the-wild-side.webp",
+  "credit": "Sleeve via Deezer (Lou Reed)",
+  "release": "Transformer"
+ },
+ "Big Brother & The Holding Company, Janis Joplin – 'Piece of My Heart'": {
+  "file": "sleeve-big-brother-the-holding-company-janis-joplin-piece-of-my-heart.webp",
+  "credit": "Sleeve via Deezer (Big Brother & The Holding Company)",
+  "release": "Cheap Thrills"
+ },
+ "Blondie – 'Heart Of Glass'": {
+  "file": "sleeve-blondie-heart-of-glass.webp",
+  "credit": "Sleeve via Deezer (Blondie)",
+  "release": "Heart Of Glass"
+ },
+ "Sex Pistols – 'Anarchy In The UK'": {
+  "file": "sleeve-sex-pistols-anarchy-in-the-uk.webp",
+  "credit": "Sleeve via Deezer (Sex Pistols)",
+  "release": "Never Mind The Bollocks, Here’s The Sex Pistols"
+ },
+ "Dead Or Alive – 'You Spin Me Round (Like a Record)'": {
+  "file": "sleeve-dead-or-alive-you-spin-me-round-like-a-record.webp",
+  "credit": "Sleeve via Deezer (Dead or Alive)",
+  "release": "You Spin Me Round Promo CD"
+ },
+ "Holly Johnson – 'Americanos'": {
+  "file": "sleeve-holly-johnson-americanos.webp",
+  "credit": "Sleeve via Deezer (Holly Johnson)",
+  "release": "Blast"
+ },
+ "Nico – 'These Days (Visualizer)'": {
+  "file": "sleeve-nico-these-days-visualizer.webp",
+  "credit": "Sleeve via Deezer (Nico)",
+  "release": "Chelsea Girl"
+ },
+ "RuPaul – 'Supermodel (You Better Work)'": {
+  "file": "sleeve-rupaul-supermodel-you-better-work.webp",
+  "credit": "Sleeve via Deezer (RuPaul)",
+  "release": "Supermodel of the World"
+ },
+ "Ike & Tina Turner – 'Proud Mary (1971) | LIVE'": {
+  "file": "sleeve-ike-tina-turner-proud-mary-1971-live.webp",
+  "credit": "Sleeve via Deezer (Ike & Tina Turner)",
+  "release": "Live In Paris"
+ },
+ "Dickie Landry – 'Fifteen Saxophones'": {
+  "file": "sleeve-dickie-landry-fifteen-saxophones.webp",
+  "credit": "Sleeve via Deezer (Dickie Landry)",
+  "release": "Fifteen Saxophones"
+ },
+ "Billy Preston – 'Nothing From Nothing • TopPop'": {
+  "file": "sleeve-billy-preston-nothing-from-nothing-toppop.webp",
+  "credit": "Sleeve via Deezer (Billy Preston)",
+  "release": "The Kids & Me"
+ },
+ "Evelyn \"Champagne\" King – 'Shame (Audio)'": {
+  "file": "sleeve-evelyn-champagne-king-shame-audio.webp",
+  "credit": "Sleeve via Deezer (Evelyn \"champagne\" King)",
+  "release": "Legends"
+ },
+ "Beyoncé – 'PURE/HONEY'": {
+  "file": "sleeve-beyonc-pure-honey.webp",
+  "credit": "Sleeve via Deezer (Beyoncé)",
+  "release": "RENAISSANCE"
+ },
+ "George Kranz – 'Din Daa Daa'": {
+  "file": "sleeve-george-kranz-din-daa-daa.webp",
+  "credit": "Sleeve via Deezer (George Kranz)",
+  "release": "Din daa daa (Original version 1983)"
+ },
+ "Sylvester – 'You Make Me Feel (Mighty Real)'": {
+  "file": "sleeve-sylvester-you-make-me-feel-mighty-real.webp",
+  "credit": "Sleeve via Deezer (Sylvester)",
+  "release": "Step II"
+ },
+ "Dean Martin – 'That's Amore'": {
+  "file": "sleeve-dean-martin-that-s-amore.webp",
+  "credit": "Sleeve via Deezer (Dean Martin)",
+  "release": "At The Movies"
+ },
+ "Miles Davis – 'So What'": {
+  "file": "sleeve-miles-davis-so-what.webp",
+  "credit": "Sleeve via Deezer (Miles Davis)",
+  "release": "Kind Of Blue (Legacy Edition)"
+ },
+ "The Rolling Stones – 'Jumpin' Jack Flash [4K]'": {
+  "file": "sleeve-the-rolling-stones-jumpin-jack-flash-4k.webp",
+  "credit": "Sleeve via Deezer (The Rolling Stones)",
+  "release": "Hot Rocks 1964-1971"
+ },
+ "The Police – 'Roxanne'": {
+  "file": "sleeve-the-police-roxanne.webp",
+  "credit": "Sleeve via Deezer (The Police)",
+  "release": "Outlandos D'Amour (Remastered 2003)"
+ },
+ "Larry Tee & Princess Superstar – 'Licky'": {
+  "file": "sleeve-larry-tee-princess-superstar-licky.webp",
+  "credit": "Sleeve via Deezer (Larry Tee)",
+  "release": "Club Badder"
+ },
+ "Hole – 'Celebrity Skin'": {
+  "file": "sleeve-hole-celebrity-skin.webp",
+  "credit": "Sleeve via Deezer (Hole)",
+  "release": "Celebrity Skin"
+ },
+ "Blondie – 'Dreaming'": {
+  "file": "sleeve-blondie-dreaming.webp",
+  "credit": "Sleeve via Deezer (Blondie)",
+  "release": "Eat To The Beat"
+ },
+ "Iggy Pop – 'Lust For Life'": {
+  "file": "sleeve-iggy-pop-lust-for-life.webp",
+  "credit": "Sleeve via Deezer (Iggy Pop)",
+  "release": "Lust For Life"
+ },
+ "Billy Idol – 'White Wedding Pt 1'": {
+  "file": "sleeve-billy-idol-white-wedding-pt-1.webp",
+  "credit": "Sleeve via Deezer (Billy Idol)",
+  "release": "Vital Idol"
+ },
+ "Yusuf / Cat Stevens – 'Wild World (Live, 1971)'": {
+  "file": "sleeve-yusuf-cat-stevens-wild-world-live-1971.webp",
+  "credit": "Sleeve via Deezer (Yusuf / Cat Stevens)",
+  "release": "Tea For The Tillerman (Super Deluxe)"
+ },
+ "Stevie Nicks – 'Edge of Seventeen'": {
+  "file": "sleeve-stevie-nicks-edge-of-seventeen.webp",
+  "credit": "Sleeve via Deezer (Stevie Nicks)",
+  "release": "Bella Donna (Deluxe Edition)"
+ },
+ "Berlin – 'Take My Breath Away'": {
+  "file": "sleeve-berlin-take-my-breath-away.webp",
+  "credit": "Sleeve via Deezer (Berlin)",
+  "release": "Top Gun - Motion Picture Soundtrack (Special Expanded Edition)"
+ },
+ "Adam & The Ants – 'Antmusic'": {
+  "file": "sleeve-adam-the-ants-antmusic.webp",
+  "credit": "Sleeve via Deezer (Adam & The Ants)",
+  "release": "Kings of the Wild Frontier (Deluxe Edition)"
+ },
+ "Madonna – 'Lucky Star'": {
+  "file": "sleeve-madonna-lucky-star.webp",
+  "credit": "Sleeve via Deezer (Madonna)",
+  "release": "Madonna"
+ },
+ "Grace Jones – 'Pull Up To The Bumper'": {
+  "file": "sleeve-grace-jones-pull-up-to-the-bumper.webp",
+  "credit": "Sleeve via Deezer (Grace Jones)",
+  "release": "Nightclubbing"
+ },
+ "Doris Day – 'Que Sera Sera'": {
+  "file": "sleeve-doris-day-que-sera-sera.webp",
+  "credit": "Sleeve via Deezer (Doris Day)",
+  "release": "50's Classics"
+ },
+ "Juliette Lewis – 'Any Way You Want'": {
+  "file": "sleeve-juliette-lewis-any-way-you-want.webp",
+  "credit": "Sleeve via Deezer (Juliette Lewis)",
+  "release": "Future Deep"
+ },
+ "David Bowie & Gail Ann Dorsey – 'Under Pressure | Live in Dublin - A Reality Tour'": {
+  "file": "sleeve-david-bowie-gail-ann-dorsey-under-pressure-live-in-dublin-a-reality-to.webp",
+  "credit": "Sleeve via Deezer (David Bowie)",
+  "release": "I Can't Give Everything Away (2002 - 2016)"
+ },
+ "Iggy & The Stooges – 'Search And Destroy (Bowie Mix) (Audio)'": {
+  "file": "sleeve-iggy-the-stooges-search-and-destroy-bowie-mix-audio.webp",
+  "credit": "Sleeve via Deezer (Iggy & the Stooges)",
+  "release": "Raw Power (Iggy Mix - 2023 Remaster)"
+ },
+ "Eartha Kitt – 'Santa Baby'": {
+  "file": "sleeve-eartha-kitt-santa-baby.webp",
+  "credit": "Sleeve via Deezer (Eartha Kitt)",
+  "release": "Heavenly Eartha"
+ },
+ "Levon Helm – 'The Weight (Live)'": {
+  "file": "sleeve-levon-helm-the-weight-live.webp",
+  "credit": "Sleeve via Deezer (Levon Helm)",
+  "release": "Down In New Orleans '78 (LIVE 1978)"
+ },
+ "Jodie Harsh – 'My House'": {
+  "file": "sleeve-jodie-harsh-my-house.webp",
+  "credit": "Sleeve via Deezer (Jodie Harsh)",
+  "release": "My House"
+ },
+ "Kylie Minogue – 'Can't Get You Out Of My Head'": {
+  "file": "sleeve-kylie-minogue-can-t-get-you-out-of-my-head.webp",
+  "credit": "Sleeve via Deezer (Kylie Minogue)",
+  "release": "Fever"
+ },
+ "Belinda Carlisle – 'Heaven Is A Place On Earth'": {
+  "file": "sleeve-belinda-carlisle-heaven-is-a-place-on-earth.webp",
+  "credit": "Sleeve via Deezer (Belinda Carlisle)",
+  "release": "Heaven Is a Place on Earth"
+ },
+ "Visage – 'Fade To Grey'": {
+  "file": "sleeve-visage-fade-to-grey.webp",
+  "credit": "Sleeve via Deezer (Visage)",
+  "release": "Classic 80's"
+ },
+ "Culture Club – 'Do You Really Want To Hurt Me'": {
+  "file": "sleeve-culture-club-do-you-really-want-to-hurt-me.webp",
+  "credit": "Sleeve via Deezer (Culture Club)",
+  "release": "Kissing To Be Clever"
+ },
+ "Amy Winehouse – 'Back To Black'": {
+  "file": "sleeve-amy-winehouse-back-to-black.webp",
+  "credit": "Sleeve via Deezer (Amy Winehouse)",
+  "release": "Back To Black"
+ },
+ "Afrika Bambaataa & The Soulsonic Force – 'Planet Rock'": {
+  "file": "sleeve-afrika-bambaataa-the-soulsonic-force-planet-rock.webp",
+  "credit": "Sleeve via Deezer (Afrika Bambaataa)",
+  "release": "Planet Rock (Digital 45)"
+ },
+ "David Morales – 'Needin' U'": {
+  "file": "sleeve-david-morales-needin-u.webp",
+  "credit": "Sleeve via Deezer (David Morales)",
+  "release": "Needin' U (Original Mistake Radio Edit)"
+ },
+ "Celeda, Danny Tenaglia – 'Music Is The Answer'": {
+  "file": "sleeve-celeda-danny-tenaglia-music-is-the-answer.webp",
+  "credit": "Sleeve via Deezer (Danny Tenaglia)",
+  "release": "Tourism"
+ },
+ "Debbie Gibson – 'Only in My Dreams'": {
+  "file": "sleeve-debbie-gibson-only-in-my-dreams.webp",
+  "credit": "Sleeve via Deezer (Debbie Gibson)",
+  "release": "Out Of The Blue"
+ },
+ "Adam Lambert – 'Whataya Want from Me'": {
+  "file": "sleeve-adam-lambert-whataya-want-from-me.webp",
+  "credit": "Sleeve via Deezer (Adam Lambert)",
+  "release": "For Your Entertainment"
+ },
+ "Divine – 'I'm So Beautiful'": {
+  "file": "sleeve-divine-i-m-so-beautiful.webp",
+  "credit": "Sleeve via Deezer (Divine)",
+  "release": "I'm so Beautiful"
+ },
+ "Missy Elliott – 'The Rain (Supa Dupa Fly)'": {
+  "file": "sleeve-missy-elliott-the-rain-supa-dupa-fly.webp",
+  "credit": "Sleeve via Deezer (Missy Elliott)",
+  "release": "Supa Dupa Fly"
+ },
+ "The Cure – 'Just Like Heaven'": {
+  "file": "sleeve-the-cure-just-like-heaven.webp",
+  "credit": "Sleeve via Deezer (The Cure)",
+  "release": "Kiss Me Kiss Me Kiss Me (Deluxe Edition)"
+ },
+ "Natalie Merchant – 'Carnival'": {
+  "file": "sleeve-natalie-merchant-carnival.webp",
+  "credit": "Sleeve via Deezer (Natalie Merchant)",
+  "release": "Tigerlily"
+ },
+ "Moby – 'Go'": {
+  "file": "sleeve-moby-go.webp",
+  "credit": "Sleeve via Deezer (Moby)",
+  "release": "Go (Remixes)"
+ }
+}

@@ -1,6 +1,8 @@
 // Real record sleeves for the LP covers (Lisa, 4 Dec 2026: "for the music and songs make sure you have the cover pictures").
-// Fetched once from the Cover Art Archive (MusicBrainz) by REDESIGN/LP covers and 35mm (4 Dec 2026)/Sleeves/fetch_sleeves.py on
-// the Mac, checked on contact sheets, and hosted here (src/assets/sleeves) - visitors never contact MusicBrainz.
+// Fetched once on the Mac (REDESIGN/LP covers and 35mm (4 Dec 2026)/Sleeves/: fetch_sleeves.py = Cover Art Archive, then
+// fetch_sleeves_deezer.py = Deezer's free search, as MusicBrainz kept refusing), checked by eye on contact sheets (47 wrong
+// matches, karaoke and various-artist compilations dropped), and hosted here (src/assets/sleeves, 400 px webp) - visitors
+// never contact either service. Each entry's credit names its source.
 // Keyed by the Jukebox name ("Chic – 'Le Freak'", or a band's own name for the album it is best known for). A cover in
 // library-covers.ts / work-covers.json always wins; these are used only where music shows as an LP sleeve.
 import SLEEVES from "./song-sleeves.json";
