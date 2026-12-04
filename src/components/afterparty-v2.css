@@ -81,6 +81,30 @@ html:has(.ap2) nav[aria-label="Breadcrumb"] {
   color: var(--ap2-pink) !important;
   font-weight: 600;
 }
+/* Phones (4 Dec 2026): logo on one line, tighter links, wrap rather than scroll sideways. */
+@media (max-width: 639px) {
+  .ap2-menu {
+    flex-wrap: wrap;
+    gap: 6px 8px;
+    padding-top: 10px;
+    padding-bottom: 10px;
+  }
+  .ap2-logo {
+    white-space: nowrap;
+    font-size: 11px;
+    padding: 3px 6px;
+  }
+  .ap2-menu > span {
+    margin-left: auto;
+  }
+  .ap2-menu span a {
+    font-size: 12px;
+    margin-left: 10px;
+  }
+  .ap2 .ap2-menu .ap2-search {
+    margin-left: 8px;
+  }
+}
 
 .ap2-wrap {
   max-width: 1000px;
