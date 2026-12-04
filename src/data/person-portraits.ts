@@ -214,8 +214,8 @@ import biancaJaggerPhoto from "@/assets/people/bianca-jagger-photo.webp";
 import biancaJaggerPolaroid from "@/assets/people/bianca-jagger-polaroid.webp";
 import cindyAdamsPhoto from "@/assets/people/cindy-adams-photo.webp";
 import cindyAdamsPolaroid from "@/assets/people/cindy-adams-polaroid.webp";
-import ericConradPhoto from "@/assets/people/eric-conrad-photo.webp";
-import ericConradPolaroid from "@/assets/people/eric-conrad-polaroid.webp";
+import ericConradPhoto from "@/assets/people/erich-conrad-photo.webp";
+import ericConradPolaroid from "@/assets/people/erich-conrad-polaroid.webp";
 import idalisDeleoNPhoto from "@/assets/people/idalis-deleo-n-photo.webp";
 import idalisDeleoNPolaroid from "@/assets/people/idalis-deleo-n-polaroid.webp";
 import nickCavePhoto from "@/assets/people/nick-cave-photo.webp";
@@ -987,6 +987,14 @@ import juanDubosePhoto from "@/assets/people/juan-dubose-photo.webp";
 import juanDubosePolaroid from "@/assets/people/juan-dubose-polaroid.webp";
 import brianMcnallyPhoto from "@/assets/people/brian-mcnally-photo.webp";
 import brianMcnallyPolaroid from "@/assets/people/brian-mcnally-polaroid.webp";
+import paulJabaraPhoto from "@/assets/people/paul-jabara-photo.webp";
+import paulJabaraPolaroid from "@/assets/people/paul-jabara-polaroid.webp";
+import sylvesterPhoto from "@/assets/people/sylvester-photo.webp";
+import sylvesterPolaroid from "@/assets/people/sylvester-polaroid.webp";
+import izoraArmsteadPhoto from "@/assets/people/izora-armstead-photo.webp";
+import izoraArmsteadPolaroid from "@/assets/people/izora-armstead-polaroid.webp";
+import ryanBurkePhoto from "@/assets/people/ryan-burke-photo.webp";
+import ryanBurkePolaroid from "@/assets/people/ryan-burke-polaroid.webp";
 import donHillPhoto from "@/assets/people/don-hill-photo.webp";
 import donHillPolaroid from "@/assets/people/don-hill-polaroid.webp";
 import brigidBerlinPhoto from "@/assets/people/brigid-berlin-photo.webp";
@@ -1161,6 +1169,16 @@ import imanPhoto from "@/assets/people/iman-photo.webp";
 import imanPolaroid from "@/assets/people/iman-polaroid.webp";
 import joanJettPhoto from "@/assets/people/joan-jett-photo.webp";
 import joanJettPolaroid from "@/assets/people/joan-jett-polaroid.webp";
+import herbRittsPhoto from "@/assets/people/herb-ritts-photo.webp";
+import herbRittsPolaroid from "@/assets/people/herb-ritts-polaroid.webp";
+import gloriaVanderbiltPhoto from "@/assets/people/gloria-vanderbilt-photo.webp";
+import gloriaVanderbiltPolaroid from "@/assets/people/gloria-vanderbilt-polaroid.webp";
+import jayZPhoto from "@/assets/people/jay-z-photo.webp";
+import jayZPolaroid from "@/assets/people/jay-z-polaroid.webp";
+import missPiggyPhoto from "@/assets/people/miss-piggy-photo.webp";
+import missPiggyPolaroid from "@/assets/people/miss-piggy-polaroid.webp";
+import jeremyIronsPhoto from "@/assets/people/jeremy-irons-photo.webp";
+import jeremyIronsPolaroid from "@/assets/people/jeremy-irons-polaroid.webp";
 import giseleBundchenPhoto from "@/assets/people/gisele-bu-ndchen-photo.webp";
 import giseleBundchenPolaroid from "@/assets/people/gisele-bu-ndchen-polaroid.webp";
 import jodieFosterPhoto from "@/assets/people/jodie-foster-photo.webp";
@@ -1275,7 +1293,7 @@ export const PERSON_PORTRAITS: Record<string, PersonPortrait> = {
   "thairin-smothers": { photo: thairinSmothersPhoto, polaroid: thairinSmothersPolaroid, focus: "30%", credit: "Illustration made with Gemini, not a photo" },
   "bianca-jagger": { photo: biancaJaggerPhoto, polaroid: biancaJaggerPolaroid, focus: "30%", credit: "Illustration made with Gemini, not a photo" },
   "cindy-adams": { photo: cindyAdamsPhoto, polaroid: cindyAdamsPolaroid, focus: "30%", credit: "Illustration made with Gemini, not a photo" },
-  "eric-conrad": { photo: ericConradPhoto, polaroid: ericConradPolaroid, focus: "30%", credit: "Illustration made with Gemini, not a photo" },
+  "erich-conrad": { photo: ericConradPhoto, polaroid: ericConradPolaroid, focus: "30%", credit: "Illustration made with Gemini, not a photo" },
   "idalis-deleo-n": { photo: idalisDeleoNPhoto, polaroid: idalisDeleoNPolaroid, focus: "30%", credit: "Illustration made with Gemini, not a photo" },
   "nick-cave": { photo: nickCavePhoto, polaroid: nickCavePolaroid, focus: "30%", credit: "Illustration made with Gemini, not a photo" },
   "pauley-perrette": { photo: pauleyPerrettePhoto, polaroid: pauleyPerrettePolaroid, focus: "30%", credit: "Illustration made with Gemini, not a photo" },
@@ -1703,6 +1721,10 @@ export const PERSON_PORTRAITS: Record<string, PersonPortrait> = {
   "gwen-guthrie": { photo: gwenGuthriePhoto, polaroid: gwenGuthriePolaroid, focus: "30%", credit: "Illustration made with Gemini, not a photo" },
   "juan-dubose": { photo: juanDubosePhoto, polaroid: juanDubosePolaroid, focus: "30%", credit: "Illustration made with Gemini, not a photo" },
   "brian-mcnally": { photo: brianMcnallyPhoto, polaroid: brianMcnallyPolaroid, focus: "30%", credit: "Illustration made with Gemini, not a photo" },
+  "paul-jabara": { photo: paulJabaraPhoto, polaroid: paulJabaraPolaroid, focus: "30%", credit: "Illustration made with Gemini, not a photo" },
+  "sylvester": { photo: sylvesterPhoto, polaroid: sylvesterPolaroid, focus: "30%", credit: "Illustration made with Gemini, not a photo" },
+  "izora-armstead": { photo: izoraArmsteadPhoto, polaroid: izoraArmsteadPolaroid, focus: "30%", credit: "Illustration made with Gemini, not a photo" },
+  "ryan-burke": { photo: ryanBurkePhoto, polaroid: ryanBurkePolaroid, focus: "30%", credit: "Illustration made with Gemini, not a photo" },
   "don-hill": { photo: donHillPhoto, polaroid: donHillPolaroid, focus: "30%", credit: "Illustration made with Gemini, not a photo" },
   "brigid-berlin": { photo: brigidBerlinPhoto, polaroid: brigidBerlinPolaroid, focus: "30%", credit: "Illustration made with Gemini, not a photo" },
   "lady-fag": { photo: ladyFagPhoto, polaroid: ladyFagPolaroid, focus: "30%", credit: "Illustration made with Gemini, not a photo" },
@@ -1790,6 +1812,11 @@ export const PERSON_PORTRAITS: Record<string, PersonPortrait> = {
   "ike-turner": { photo: ikeTurnerPhoto, polaroid: ikeTurnerPolaroid, focus: "30%", credit: "Portrait after a photo by Rob Mieremet, 1971 (CC0), in our photocopy style" },
   "iman": { photo: imanPhoto, polaroid: imanPolaroid, focus: "30%", credit: "Portrait after a photo by Kingkongphoto & celebrity-photos.com, 1996 (CC BY-SA 2.0), in our photocopy style" },
   "joan-jett": { photo: joanJettPhoto, polaroid: joanJettPolaroid, focus: "30%", credit: "Portrait after a photo by Toglenn, 2013 (CC BY-SA 3.0), in our photocopy style" },
+  "herb-ritts": { photo: herbRittsPhoto, polaroid: herbRittsPolaroid, focus: "30%", credit: "Illustration made with Gemini, not a photo" },
+  "jeremy-irons": { photo: jeremyIronsPhoto, polaroid: jeremyIronsPolaroid, focus: "30%", credit: "Portrait after a photo by Gage Skidmore, 2015 (CC BY-SA 2.0; our version is CC BY-SA 2.0 too), in our photocopy style" },
+  "gloria-vanderbilt": { photo: gloriaVanderbiltPhoto, polaroid: gloriaVanderbiltPolaroid, focus: "30%", credit: "Illustration made with Gemini, not a photo" },
+  "jay-z": { photo: jayZPhoto, polaroid: jayZPolaroid, focus: "30%", credit: "Illustration made with Gemini, not a photo" },
+  "miss-piggy": { photo: missPiggyPhoto, polaroid: missPiggyPolaroid, focus: "50%", credit: "Illustration made with Gemini, not a photo (a Walk of Fame-style star, not a real one)" },
   "gisele-bu-ndchen": { photo: giseleBundchenPhoto, polaroid: giseleBundchenPolaroid, focus: "30%", credit: "Portrait after a photo by Tiago Chediak, 2006 (CC BY 2.0), in our photocopy style" },
   "jodie-foster": { photo: jodieFosterPhoto, polaroid: jodieFosterPolaroid, focus: "30%", credit: "Portrait after a photo by Bryan Berlin, 2026 (CC BY-SA 4.0), in our photocopy style" },
   "gwen-stefani": { photo: gwenStefaniPhoto, polaroid: gwenStefaniPolaroid, focus: "30%", credit: "Portrait after a photo by Pete Souza, 2016 (public domain), in our photocopy style" },

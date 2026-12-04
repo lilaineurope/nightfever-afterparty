@@ -43,7 +43,15 @@ function Window({ p }: { p: RandomPick }) {
         {p.name}
       </span>
     );
-  // A whole polaroid card (person and club pages): show only its photo (40-680 px of the 720 px wide card).
+  // A club: its window is a photo ticket, notches and all (Lisa, 4 Dec 2026, "3").
+  if (p.pic.ticket)
+    return (
+      <span className="rn-tix">
+        <img src={p.pic.src} alt="" decoding="async" className={p.pic.framed ? "nf-tix-crop" : undefined} />
+        <span className="rn-tix-adm">Admit one</span>
+      </span>
+    );
+  // A whole polaroid card (person pages): show only its photo (40-680 px of the 720 px wide card).
   if (p.pic.framed)
     return (
       <img

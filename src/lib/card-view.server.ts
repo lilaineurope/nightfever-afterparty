@@ -1,12 +1,13 @@
 // Server side of the A–Z card page (page weight, 16 Nov 2026): loads the whole A–Z, works out what one card shows and
 // every name -> card answer its links need, and sends just that (CardView, src/lib/card-view.ts). Only the server and
 // the server function in card-view.functions.ts load this file.
+import { clubPicture } from "@/lib/club-picture";
 import { LOOKS_SHOWN } from "@/data/collections-light";
 import { SHARE_PICTURES } from "@/data/share-pictures";
 import { notFound, redirect } from "@tanstack/react-router";
 import { afterpartyOf, entityBySlug, entityFor, SAME_AS, slugify, episodeShort, isThinCard, relatedTo, type Entity } from "@/data/entities";
 import { namedOn } from "@/lib/name-links";
-import { jukebox } from "@/data/collections";
+import { clubsMentioned, jukebox } from "@/data/collections";
 import { clubNightFor } from "@/data/club-nights";
 import { MEMORIAM } from "@/data/memoriam";
 import { CLUB_PROFILES } from "@/data/club-profiles";
@@ -55,7 +56,7 @@ const workLogo = (n: string): string | undefined => {
 /** The picture for a name in a story box (Lisa, 27 Nov 2026: make the pages "sticky"): the person's polaroid, their
  *  AFTERPARTY polaroid, the club's polaroid or ticket, the diary keeper's polaroid, else a Library cover. Names without
  *  one stay plain chips. */
-type Face = { src: string; framed?: boolean; mast?: "light" | "dark" };
+type Face = { src: string; framed?: boolean; ticket?: boolean; mast?: "light" | "dark" };
 const faceOf = (n: string): Face | undefined => {
   const e = entityFor(n);
   const s = e?.slug ?? slugify(n);
@@ -64,6 +65,9 @@ const faceOf = (n: string): Face | undefined => {
   // Person and club polaroids are whole polaroid cards (photo at 40-680 px of a 720 x 892 card): the pile shows the photo part.
   const framed = PERSON_PORTRAITS[s]?.polaroid ?? CLUB_PROFILES[s]?.portrait?.polaroid;
   if (framed && PERSON_PORTRAITS[s]) return { src: framed, framed: true };
+  // A club is a photo ticket, never a polaroid (Lisa, 4 Dec 2026, "3").
+  const club = clubPicture(s);
+  if (club) return club;
   const flat =
     (ep ? polaroidThumb(ep, 240) : undefined) ??
     (framed ? undefined : CLUB_TICKETS[s]?.src) ??
@@ -323,6 +327,8 @@ function cardView(e: Entity): CardView {
     }
   }
   const crowd = club ? clubCrowdOf(e, club.stage) : null;
+  // Club header rank (Lisa, 4 Dec 2026, club headers round 2): "#3 most talked about of 304", from the same counts as the Clubs page.
+  const clubRank = club ? clubRankOf(e.slug) : null;
   if (crowd) {
     crowd.regulars.forEach(L.name);
     crowd.posters.forEach((p) => L.name(p.name));
@@ -481,6 +487,7 @@ function cardView(e: Entity): CardView {
     parts,
     nightPage,
     crowd,
+    clubRank,
     clubLib,
     pic,
     profile: roomsShown(profile),
@@ -560,4 +567,15 @@ export function cardPageData(slug: string) {
     portrait: !!PERSON_PORTRAITS[e.slug],
     view: cardView(e),
   };
+}
+
+let clubOrder: Map<string, { rank: number; mentions: number; episodes: number }> | undefined;
+function clubRankOf(slug: string): { rank: number; of: number; mentions: number; episodes: number } | null {
+  clubOrder ??= new Map(
+    [...clubsMentioned]
+      .sort((a, b) => b.mentions - a.mentions)
+      .map((c, i) => [c.slug, { rank: i + 1, mentions: c.mentions, episodes: c.episodes }]),
+  );
+  const r = clubOrder.get(slug);
+  return r ? { ...r, of: clubOrder.size } : null;
 }

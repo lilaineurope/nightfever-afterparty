@@ -10,6 +10,8 @@ import { EntityText } from "../components/entity-text";
 import { SiteFooter } from "@/components/site-footer";
 import { MemoriamSections } from "@/components/memoriam";
 import { ClubProfileSections } from "@/components/club-profile";
+import { ClubHeadSection } from "@/components/club-head";
+import { CLUB_HEADS } from "@/data/club-heads";
 import { ClubPartsSections } from "@/components/club-parts";
 import { NightPageOthers, NightPageSections } from "@/components/night-page";
 import { ClubNightPlaylist } from "@/components/club-night";
@@ -52,7 +54,10 @@ export const Route = createFileRoute("/explore/$slug")({
     // Who someone is in the title (Lisa, 27 Nov 2026, "A1"): "Peppo Vanini – co-owner of Xenon nightclub, New York".
     const role = ROLE_LINES[d.slug];
     // Kept within what Google shows (siteTitle, SEO check 29 Nov 2026): the fullest wording that fits, then shorter ones.
-    const clubName = club ? (club.aka && !d.name.includes(club.aka) ? club.aka : d.name) : "";
+    // Only a fuller form of the name ("CBGB & OMFUG", "Save the Robots") replaces it: a description aka ("home of Disco
+    // 2000", "Tuesdays, later at Mother") or a nickname ("Elmo", "the 82 Club") hid the name people search for (search
+    // pages, 4 Dec 2026: Club 82's first Google click, its title read "the 82 Club").
+    const clubName = club ? (club.aka && club.aka.toLowerCase().includes(d.name.toLowerCase()) && club.aka !== d.name ? club.aka : d.name) : "";
     const title = mem
       ? // When the whole line is too long, the role still beats "in memoriam" (search pages, 29 Nov 2026: people find Dean
         // Johnson through "dean and the weenies", which his title dropped).
@@ -60,7 +65,9 @@ export const Route = createFileRoute("/explore/$slug")({
       : club
         ? siteTitle([`${clubName} (${years}) – ${club.city ?? "New York"} club`, `${clubName} (${years})`])
         : role
-          ? siteTitle([`${d.name} – ${role}`, d.name])
+          ? // A bracketed other name ("Lahoma van Zandt (John Witherspoon)") left no room for the role, so the title fell
+            // back to the bare name (search pages, 4 Dec 2026): the name without its bracket keeps the role.
+            siteTitle([`${d.name} – ${role}`, `${d.name.replace(/\s*\([^)]*\)\s*$/, "")} – ${role}`, d.name])
           : siteTitle([`${d.name} - ${d.category}`, d.name]);
     // Clean story line + "Mentioned in N Night Fever episodes" (SEO check, 4 Nov 2026): no research notes, no long code lists.
     const description = mem || club ? pageDescription(d.name, mem?.story ?? d.story, d.episodes) : cardDescription(d.name, d.story, d.episodes);
@@ -122,7 +129,19 @@ export const Route = createFileRoute("/explore/$slug")({
     // The header photo is a CSS background, which the browser finds late (daily check 28 Nov 2026: person headers had a
     // ~3 s LCP). Preload it with the page, the phone crop on phones.
     const pic = d.view.pic;
-    const picLinks: { rel: string; as: string; href: string; media: string; fetchPriority: "high" }[] = pic
+    // A club with its own header preloads its own real photos instead (Lisa, 4 Dec 2026, src/data/club-heads.ts).
+    const ownHead = d.view.club ? CLUB_HEADS[d.view.slug] : undefined;
+    const picLinks: { rel: string; as: string; href: string; media: string; fetchPriority: "high" }[] = ownHead
+      ? [
+          ...(ownHead.bg
+            ? [
+                { rel: "preload", as: "image", href: ownHead.bg.phone, media: "(max-width: 639px)", fetchPriority: "high" as const },
+                { rel: "preload", as: "image", href: ownHead.bg.photo, media: "(min-width: 640px)", fetchPriority: "high" as const },
+              ]
+            : []),
+          { rel: "preload", as: "image", href: ownHead.polaroid.src, media: "all", fetchPriority: "high" },
+        ]
+      : pic
       ? [
           { rel: "preload", as: "image", href: pic.phone ?? pic.photo, media: "(max-width: 639px)", fetchPriority: "high" },
           { rel: "preload", as: "image", href: pic.photo, media: "(min-width: 640px)", fetchPriority: "high" },
@@ -188,6 +207,7 @@ function EntityPage() {
   // An event, party or night with its own story (Lisa, 28 Nov 2026, petting zoo party): story, then one "What the guests
   // say" wall holding its quotes, then the story box - all above the map.
   const profileOnTop = profile && !club && (!!e.wall || !!nightPage) ? profile : undefined;
+  const clubHead = club ? CLUB_HEADS[e.slug] : undefined;
   const clubReads = { fit: (e.clubLib?.reads ?? []).filter((r) => !r.entry), stay: (e.clubLib?.reads ?? []).filter((r) => !!r.entry) };
 
   return (
@@ -196,7 +216,21 @@ function EntityPage() {
       {/* A–Z card header (Lisa, 30 Oct 2026, "tiles 4"): the disco-ball mirror tiles of the people polaroids as big pink/black dots, behind flyer strips. */}
       {/* People with a polaroid (Lisa, 2 Nov 2026, "combo 3"): their photo fills the header, the name sits on a taped card and the
           polaroid is taped on the right with its credit. */}
-      <section
+      {/* Clubs with a header of their own (Lisa, 4 Dec 2026, club headers round 2): real photos, the club's own look. */}
+      {clubHead && club && (
+        <ClubHeadSection
+          h={clubHead}
+          slug={e.slug}
+          name={e.name}
+          years={`${club.opened} – ${club.closed}`}
+          address={club.address}
+          area={e.mapBand?.pin?.area}
+          rank={e.clubRank}
+          crowd={e.crowd}
+          songs={e.night?.songs?.length}
+        />
+      )}
+      {!clubHead && <section
         className={`${pic ? "card-head card-head-photo px-4" : cover ? "card-head card-head-cover px-4" : placeMap ? "card-head card-head-place px-4" : "card-head px-4"}`}
         style={
           placeMap ? undefined : (pic
@@ -327,13 +361,14 @@ function EntityPage() {
             </p>
           )}
         </div>
-      </section>
+      </section>}
 
       <div className={`mx-auto ${item ? "max-w-6xl space-y-14 pt-12" : mem || club || nightPage || profile || place || e.mapBand ? "max-w-5xl space-y-14" : diary ? "max-w-4xl space-y-14" : "max-w-4xl space-y-12"} px-6 pb-20`}>
         {mem && <MemoriamSections m={mem} name={e.name} faces={e.faces} side={<ConnectionsBox v={e} inside />} />}
         {club && (
           <ClubProfileSections
             c={club}
+            storyInHead={!!clubHead}
             name={e.name}
             slug={e.slug}
             night={!!e.night}
