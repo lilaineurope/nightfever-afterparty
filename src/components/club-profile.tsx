@@ -11,7 +11,7 @@ const h = "text-xs font-semibold uppercase tracking-[0.2em] text-pink";
 
 /** Club pages (Lisa, 13 Nov 2026): dates, story, "What the guests say", the club's story, its stage and the rooms around it.
  *  Built like the In memoriam sections and sits above the usual A–Z card sections. */
-export function ClubProfileSections({ c, name, slug, night, storyInHead, wall, sound, parts, partsSide, crowd, library, read, posters, stageSide, faces }: { c: ClubProfile; name: string; slug: string; night: boolean; storyInHead?: boolean; wall?: SaidBox[] | null; sound?: ReactNode; parts?: ReactNode; partsSide?: boolean; crowd?: ClubCrowdView | null; library?: ReactNode; read?: ReactNode; posters?: boolean; stageSide?: ReactNode; faces?: Record<string, { src: string; framed?: boolean; mast?: "light" | "dark" }> }) {
+export function ClubProfileSections({ c, name, slug, night, storyInHead, wall, sound, parts, partsSide, crowd, library, read, posters, stageSide, stagePlay, faces }: { c: ClubProfile; name: string; slug: string; night: boolean; storyInHead?: boolean; wall?: SaidBox[] | null; sound?: ReactNode; parts?: ReactNode; partsSide?: boolean; crowd?: ClubCrowdView | null; library?: ReactNode; read?: ReactNode; posters?: boolean; stageSide?: ReactNode; stagePlay?: Record<string, string>; faces?: Record<string, { src: string; framed?: boolean; mast?: "light" | "dark" }> }) {
   const roomsInner =
     c.rooms.length > 0 || (c.also && c.also.names.length > 0) ? (
       <>
@@ -127,7 +127,7 @@ export function ClubProfileSections({ c, name, slug, night, storyInHead, wall, s
             <section className="rounded-2xl border-2 border-[#111] bg-card p-6 shadow-[6px_7px_0_#111]">
               <h2 className={h}>On {name}'s stage</h2>
               {/* Every name on Palladium's stage gets a box, with or without a polaroid (Lisa, 4 Dec 2026). */}
-              <NamePile names={c.stage} faces={faces} boxes={slug === "palladium"} />
+              <NamePile names={c.stage} faces={faces} boxes={slug === "palladium"} play={stagePlay} />
             </section>
           )}
           {!beside && rooms}

@@ -25,7 +25,7 @@ export type ClubNight = {
   footage?: { id: string; title: string }[]; // videos filmed inside the club (and songs named after it), from its YouTube playlist - the Jukebox's "On film" section
   /** Acts filmed on the club's own stage, in a YouTube box beside "On <club>'s stage"; the club page then drops its "sounded
    *  like this" box and that box links to the Jukebox instead (Lisa, 4 Dec 2026, Palladium). */
-  stageClips?: { id: string; title: string }[];
+  stageClips?: { id: string; title: string; /** who of the club's stage names is in it */ who?: string[]; start?: number }[];
   sources: Source[];
   songs: ClubSong[];
 };
@@ -531,6 +531,13 @@ const pd: ClubNight = {
     { id: "je1Y9gg7wVI", title: "Breakin' jam at the Palladium, 1993" },
     { id: "-GAaSyOiZak", title: "Prince's one-off show at the Palladium, 14 July 1994" },
     { id: "ef1enmfLEEM", title: "Junior Vasquez's Arena closing party, 31 Aug 1997" },
+    // The people of "On Palladium's stage" seen at the club (Lisa, 4 Dec 2026: "have you checked for all performances of
+    // people in the on stage box? add them to the playlist"). Searched for all 20; who is in each comes from its title and
+    // description.
+    { id: "7sZSabmEsRw", title: "Michael Musto and Tish Gervais in Gabriel Rotello's Scene Queens, 1986 (Nelson Sullivan)", who: ["Michael Musto"] },
+    { id: "Zfxqu5pTuUI", title: "Michael Musto's all-star birthday party with Rudolf, Judy Tenuta and Emo Philips (Nelson Sullivan)", who: ["Michael Musto", "Rudolf Piper"] },
+    { id: "nnEAFshOUxA", title: "Opening night, 14 May 1985: Andy Warhol, Boy George, Bianca Jagger, Christopher Reeve", who: ["Andy Warhol", "Boy George"] },
+    { id: "6oT6Bc1q6qc", title: "A look inside the Palladium, 1986: Boy George, Marilyn, Rick James, Debbie Harry, Grace Jones", who: ["Boy George"] },
   ],
   sources: [
     { key: "A", label: "Wikipedia - Palladium (New York City)", href: "https://en.wikipedia.org/wiki/Palladium_(New_York_City)" },

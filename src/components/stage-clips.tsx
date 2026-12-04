@@ -1,4 +1,5 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { STAGE_PLAY } from "@/components/name-pile";
 import { Link } from "@tanstack/react-router";
 import { VideoScreen } from "@/components/video-screen";
 import { playlistUrl } from "@/data/club-night-labels";
@@ -11,7 +12,20 @@ const h = "text-xs font-semibold uppercase tracking-[0.2em] text-pink";
  *  that link to the 'on stage' youtube box"). Nothing loads from YouTube until a visitor presses play. */
 export function StageClips({ night }: { night: ClubNight }) {
   const clips = night.stageClips ?? [];
-  const [now, setNow] = useState<{ id: string; title: string } | null>(null);
+  const [now, setNow] = useState<{ id: string; title: string; start?: number | undefined } | null>(null);
+  const box = useRef<HTMLElement>(null);
+  // A ▶ on a stage polaroid plays that person's clip here; on a phone the box is further down, so it scrolls into view.
+  useEffect(() => {
+    const on = (e: Event) => {
+      const v = clips.find((c) => c.id === (e as CustomEvent<string>).detail);
+      if (!v) return;
+      setNow(v);
+      const r = box.current?.getBoundingClientRect();
+      if (r && (r.top < 0 || r.top > window.innerHeight * 0.6)) box.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+    };
+    window.addEventListener(STAGE_PLAY, on);
+    return () => window.removeEventListener(STAGE_PLAY, on);
+  }, [clips]);
   const [failed, setFailed] = useState<string[]>([]);
   const list = clips.filter((v) => !failed.includes(v.id));
   const next = (from: { id: string }) => {
@@ -20,15 +34,17 @@ export function StageClips({ night }: { night: ClubNight }) {
   };
   const pick = list[0];
   return (
-    <section aria-labelledby="stage-clips" className="rounded-2xl border-2 border-[#111] bg-card p-6 shadow-[6px_7px_0_#111]">
+    <section ref={box} aria-labelledby="stage-clips" className="rounded-2xl border-2 border-[#111] bg-card p-6 shadow-[6px_7px_0_#111]">
       <h2 id="stage-clips" className={h}>On stage, on film</h2>
       {pick && (
         <>
           <div className="lit-jbx-screen mt-4">
             {now ? (
               <VideoScreen
+                key={now.id}
                 vid={now.id}
                 title={now.title}
+                start={now.start}
                 onEnd={() => next(now)}
                 onFail={() => {
                   setFailed((f) => [...f, now.id]);
