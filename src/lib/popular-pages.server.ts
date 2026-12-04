@@ -17,6 +17,7 @@ import { polaroidThumb } from "@/lib/polaroids";
 import { cardPath } from "@/lib/card-link";
 import { NOT_ON_A_NIGHT_OUT, pictureOf } from "@/lib/random-pick.server";
 import type { PopularPick } from "@/lib/popular-pages";
+import { epCode, ticketPrint } from "@/lib/object-print";
 
 const BOXES = 3;
 /** How long a GoatCounter answer about a day still being counted is kept before it is asked again. */
@@ -166,7 +167,24 @@ export async function pickOf(
     name: e.name,
     href: cardPath(e.slug),
     pic,
-    media: club ? undefined : e.category === "Music" ? ("lp" as const) : e.category === "Film" || e.category === "TV" ? ("35" as const) : undefined,
+    media: club
+      ? undefined
+      : e.category === "Music"
+        ? ("lp" as const)
+        : e.category === "Film" || e.category === "TV"
+          ? ("35" as const)
+          : e.category === "Book" || e.category === "Publication"
+            ? ("post" as const)
+            : undefined,
+    ...(club ? { ticket: ticketPrint(club) } : {}),
+    ...(e.category === "Book" || e.category === "Publication"
+      ? {
+          post: {
+            kind: e.category === "Book" ? ("Book" as const) : ("Magazine" as const),
+            ...(firstHeard(e) ?? {}),
+          },
+        }
+      : {}),
     line:
       ROLE_LINES[e.slug] ??
       (club
@@ -175,6 +193,12 @@ export async function pickOf(
     visits,
     when,
   };
+}
+
+/** Where a book or magazine is first talked about, for its mailing label: "S1 E2" and its ▶ time. */
+function firstHeard(e: { refs: { episode?: string | undefined; time: string }[] }) {
+  const r = e.refs.find((x) => x.episode);
+  return r?.episode ? { code: epCode(r.episode), time: r.time } : undefined;
 }
 
 const DAY_MS = 86_400_000;

@@ -1,51 +1,66 @@
 import { useRouter } from "@tanstack/react-router";
 import type { PopularPick } from "@/lib/popular-pages";
-import { TicketPhoto } from "@/components/club-ticket";
-import { FilmFrame, LpCover } from "@/components/media-covers";
+import { DoorTicket } from "@/components/club-ticket";
+import { FilmFrame, LpCover, MailCover } from "@/components/media-covers";
+import { PickPolaroid } from "@/components/pick-polaroid";
 
 // "Most popular today" on the home page (Lisa, 29 Nov 2026: "on home page - daily pick 3 episode most popular today - 3 boxes",
 // "i would like to have a live for real that day most popular", "we refresh the most popular same time as the daily pick, at
-// midnight"): right under the Daily pick, three polaroids of the same size - the pages real visitors opened most in the 24
-// hours before midnight, from GoatCounter (src/lib/popular-pages.server.ts, worked out on the server
-// with the rest of the home page). Every kind of page counts: AFTERPARTIES, people, clubs and every Library page (Lisa, 29 Nov
-// 2026: "we also include any other pages like clubs or libary items"). Quiet days are topped up with this week's most visited
-// pages. Just the polaroid: no visit counts and no line under the heading (Lisa, 29 Nov 2026: "dont show the amount of
-// visits just the polaroid", "remove that ... line underneath most popular today").
+// midnight"): right under the Daily pick, the three pages real visitors opened most in the 24 hours before midnight, from
+// GoatCounter (src/lib/popular-pages.server.ts, worked out on the server with the rest of the home page). Every kind of page
+// counts: AFTERPARTIES, people, clubs and every Library page. Quiet days are topped up with this week's most visited pages.
+// No visit counts (Lisa: "dont show the amount of visits just the polaroid").
+// Lisa, 4 Dec 2026 (AFTERPARTY styleguide): "keep most popular today on the homepage setup as it is but use this way how to
+// show the boxes" - the same heading and row, but each pick in its own object with its name inside it: people polaroids,
+// clubs door tickets, films and TV 35mm, music LP sleeves, books and magazines with a mailing label. No small labels on top.
+// Random night out (random-pick.tsx) uses the same row and objects.
 
-function Photo({ p }: { p: PopularPick }) {
-  // No picture yet: the name, typed big on pink, so every popular page still gets its box.
-  if (!p.pic)
+/** One pick as its styleguide object. Also used by Random night out. */
+export function PickObject({
+  p,
+  tint = 0,
+}: {
+  p: Pick<PopularPick, "kind" | "tag" | "name" | "pic" | "media" | "line" | "ticket" | "post">;
+  tint?: number;
+}) {
+  if (p.media === "lp")
     return (
-      <span className="flex h-full w-full items-center justify-center bg-pink p-[8%] text-center font-[family-name:var(--font-flyer)] text-[clamp(22px,3vw,34px)] uppercase leading-tight text-pink-foreground">
-        {p.name}
-      </span>
+      <LpCover name={p.name} src={p.pic?.src} tag={p.tag.replace(/^Library · /, "")} tint={tint} />
     );
-  // A whole polaroid card (person and club pages): show only its photo (40-680 px of the 720 px wide card).
-  if (p.pic.framed)
+  if (p.media === "35")
+    return <FilmFrame name={p.name} src={p.pic?.src} tag={/TV/.test(p.tag) ? "TV" : "Film"} />;
+  if (p.media === "post" && p.post)
+    return <MailCover name={p.name} src={p.pic?.src} label={p.post} />;
+  if (p.ticket || p.pic?.ticket)
     return (
-      <img
-        src={p.pic.src}
-        alt={p.name}
-        loading="lazy"
-        decoding="async"
-        className="!h-auto max-w-none"
-        style={{ margin: "-6.25% 0 0 -6.25%", width: "112.5%" }}
+      <DoorTicket
+        src={p.pic?.src}
+        framed={p.pic?.framed}
+        name={p.name}
+        line={p.ticket?.line ?? p.line}
+        no={p.ticket?.no}
       />
     );
-  // An AFTERPARTY polaroid fills the square; a club ticket, poster, cover or drawing sits whole on paper.
-  return p.kind === "guest" || /\/polaroid-[^/]*$/.test(p.pic.src) ? (
-    <img src={p.pic.src} alt={p.name} loading="lazy" decoding="async" />
-  ) : (
-    <img
-      src={p.pic.src}
-      alt={p.name}
-      loading="lazy"
-      decoding="async"
-      className="bg-[#f3efe3] p-[6%]"
-      style={{ objectFit: "contain" }}
+  return (
+    <PickPolaroid
+      pic={p.pic}
+      name={p.name}
+      top={p.kind === "guest" ? p.tag : undefined}
+      line={p.line}
     />
   );
 }
+
+/** The cell width per object, so a row of mixed things lines up (styleguide: polaroid and ticket full width, 35mm 90%,
+ *  LP 94%, book or magazine 72%). */
+export const cellClass = (p: Pick<PopularPick, "media" | "post">) =>
+  p.media === "35"
+    ? "k-35"
+    : p.media === "lp"
+      ? "k-lp"
+      : p.media === "post" && p.post
+        ? "k-post"
+        : "k-full";
 
 export function PopularToday({ picks }: { picks: PopularPick[] }) {
   const router = useRouter();
@@ -60,53 +75,17 @@ export function PopularToday({ picks }: { picks: PopularPick[] }) {
       <h2 id="popular-today" className="border-b-[3px] border-gold pb-2 text-4xl sm:text-[44px]">
         Most popular today
       </h2>
-      <div className="mt-7 grid gap-7 sm:grid-cols-2 lg:grid-cols-3">
+      <div className="nf-row nf-row-3 mt-7">
         {picks.map((p, i) => (
-          <a
-            key={p.key}
-            href={p.href}
-            onClick={go(p.href)}
-            className={`polaroid-link group block transition hover:-translate-y-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pink`}
-          >
-            {p.media === "lp" ? (
-              <span className="pop-media">
-                <LpCover name={p.name} src={p.pic?.src} tag={p.tag} tint={i} />
-                {p.line && <span className="mt-2 block text-[13.5px] leading-snug">{p.line}</span>}
-              </span>
-            ) : p.media === "35" ? (
-              <span className="pop-media">
-                <FilmFrame name={p.name} src={p.pic?.src} tag={p.tag.replace(/^Library · /, "")} />
-              </span>
-            ) : p.pic?.ticket ? (
-              // A club: a photo ticket, ADMIT ONE and its name printed over the photo (Lisa, 4 Dec 2026, "3": polaroids are for people).
-              <span className="nf-tix nf-tix-lg">
-                <TicketPhoto src={p.pic.src} framed={p.pic.framed} alt={p.name} />
-                <span className="nf-tix-print">
-                  <span className="nf-tix-adm">Admit one · a night at</span>
-                  <span className="nf-tix-name">{p.name}</span>
-                  {p.line && <span className="nf-tix-line">{p.line}</span>}
-                </span>
-                <span className="nf-tix-stub" aria-hidden="true">
-                  <span className="nf-tix-v">Admit one</span>
-                </span>
-              </span>
-            ) : (
-              <div className="polaroid">
-                <span className="polaroid-photo">
-                  <Photo p={p} />
-                </span>
-                <span className="mt-3.5 block text-xs uppercase">{p.tag}</span>
-                <span className="mt-0.5 block font-[family-name:var(--font-flyer)] text-[26px] uppercase leading-tight transition group-hover:text-pink">
-                  {p.name}
-                </span>
-                {p.line && (
-                  <span className="mt-1.5 block text-[13.5px] leading-snug text-cream/75">
-                    {p.line}
-                  </span>
-                )}
-              </div>
-            )}
-          </a>
+          <div key={p.key} className={`nf-cell ${cellClass(p)}`}>
+            <a
+              href={p.href}
+              onClick={go(p.href)}
+              className="polaroid-link group block transition hover:-translate-y-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pink"
+            >
+              <PickObject p={p} tint={i} />
+            </a>
+          </div>
         ))}
       </div>
     </section>
