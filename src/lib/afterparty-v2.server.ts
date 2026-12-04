@@ -2,6 +2,8 @@
 // out from the site's own data is worked out here (references, people, work, clubs, places, Library, Jukebox, mentors,
 // Top of the drop, map, Timestamp); what has to be written from the transcripts (intro, short story, guest quotes,
 // Timeline rows) comes from src/data/afterparty-v2-content.ts. Behind the hidden switch in src/lib/afterparty-v2.ts.
+import { isBroadPlace } from "@/lib/place-kind";
+import { LOCATIONS } from "@/data/locations";
 import { entityFor, guestOfEpisode } from "@/data/entities";
 import { refsOf } from "@/data/episode-refs";
 import { episodeById, episodeCode, afterpartyNumber, stageName } from "@/data/episodes";
@@ -34,6 +36,17 @@ import type {
   Ap2View,
   Ap2Work,
 } from "@/lib/afterparty-v2";
+import { PLACE_PICTURES } from "@/data/place-pictures";
+import { EVENT_COVERS } from "@/data/event-covers";
+
+/** The picture behind a place or night out (Lisa 5 Dec 2026): its own, else an event's drawn cover. */
+const placePic = (slug: string | undefined) => {
+  if (!slug) return undefined;
+  const p = PLACE_PICTURES[slug];
+  if (p) return { src: p.src, pos: p.pos, credit: p.credit, logo: p.logo };
+  const e = EVENT_COVERS[slug];
+  return e ? { src: e.src, credit: "Drawn for the AFTERPARTY" } : undefined;
+};
 
 const HOSTS = new Set(["James St. James", "Fenton Bailey", "Randy Barbato"]);
 const CUTOUTS = import.meta.glob("../assets/jukebox-cutouts/*.webp", {
@@ -101,6 +114,9 @@ const short = (s: string, n = 120) => {
   return `${cut.slice(0, cut.lastIndexOf(" "))}…`;
 };
 /** "00:14:05" -> "14:05", "01:02:49" -> "1:02:49" (the mock-ups' time codes). */
+const LOC_AREA = new Map(LOCATIONS.map((l) => [l.name, l.area]));
+const placeArea = (n: string) => LOC_AREA.get(n);
+
 export const shortTime = (t: string) => (t.startsWith("00:") ? t.slice(3) : t.replace(/^0/, ""));
 
 const slugOf = (name: string) => entityFor(name)?.slug;
@@ -178,6 +194,11 @@ export async function afterpartyV2(id: string): Promise<Ap2View | null> {
         : view.connector
           ? "GREAT CONNECTOR · HALL OF FAME TOP 100"
           : undefined;
+  // Baseline v3 (Lisa 4 Dec 2026): the guest's ranking goes into the pink label on top.
+  const rank =
+    about?.dropRanking && !about.isHost
+      ? `#${about.dropRanking.rank} of ${about.dropRanking.of}`
+      : undefined;
   const drop =
     about && about.dropMentions > 0
       ? about.isHost
@@ -226,10 +247,38 @@ export async function afterpartyV2(id: string): Promise<Ap2View | null> {
       host,
     };
   };
-  const guestQuotes = content.guestQuotes.slice(0, content.quotesMax ?? 6).map((x) => quoteOf(x));
+  // Baseline (Lisa 4 Dec 2026): at most 9 quotes, from as many different people as possible - one each first, then a
+  // second each, and a third or more only when that is what it takes to fill 9.
+  const QUOTES_MAX = 9;
+  const pickQuotes = <Q extends { who: string }>(qs: Q[], max: number): Q[] => {
+    const out: Q[] = [];
+    for (let round = 1; out.length < max && out.length < qs.length; round++) {
+      const seen = new Map<string, number>();
+      for (const q of qs) {
+        const n = (seen.get(q.who) ?? 0) + 1;
+        seen.set(q.who, n);
+        if (n === round && out.length < max) out.push(q);
+      }
+      if (round > qs.length) break;
+    }
+    // keep the hand-made order
+    return qs.filter((q) => out.includes(q));
+  };
+  const guestQuotes = pickQuotes(
+    content.guestQuotes,
+    Math.min(QUOTES_MAX, content.quotesMax ?? QUOTES_MAX),
+  ).map((x) => quoteOf(x));
+  // Host lines only fill up to 6, and never more than 2 from the same person (Lisa 4 Dec 2026, Ernie Glam:
+  // "it's 3 times James"): better a shorter box than the same voice three times.
+  const hostSeen = new Map<string, number>();
   const hostQuotes =
     guestQuotes.length < 6
       ? (content.hostQuotes ?? [])
+          .filter((x) => {
+            const n = (hostSeen.get(x.who) ?? 0) + 1;
+            hostSeen.set(x.who, n);
+            return n <= 2;
+          })
           .slice(0, 6 - guestQuotes.length)
           .map((x) => quoteOf({ ...x, episode: id }, true))
       : [];
@@ -244,6 +293,8 @@ export async function afterpartyV2(id: string): Promise<Ap2View | null> {
         face: NO_GANG.has(stageName(e.guest)) ? undefined : faceOf(b.host),
         mentions: b.mentions,
         count: b.count,
+        // What they said, for the click-and-expand under their polaroid (Lisa, 4 Dec 2026).
+        said: b.moments.slice(0, 4).map((m) => ({ time: m.time, text: m.context })),
       };
     })
     .sort((a, b) => b.mentions - a.mentions || b.count - a.count);
@@ -274,6 +325,8 @@ export async function afterpartyV2(id: string): Promise<Ap2View | null> {
       mentions: r.mentions,
       line: short(r.context, 110),
       time: r.time,
+      said: r.context,
+      guestEp: slug ? afterpartyForSlug(slug) : undefined,
     };
   };
   // Baseline (Lisa 2 Dec): "The people <First> talks about" and "people <First> names" are ONE box, nobody twice:
@@ -286,14 +339,19 @@ export async function afterpartyV2(id: string): Promise<Ap2View | null> {
   const rest = people.filter((r) => !gangNames.has(r.name));
   const top = rest.slice(0, 10).map(asPerson);
   const andPeople = rest.slice(10, 30).map((r) => ({ name: r.name, slug: slugOf(r.name) }));
+  // Baseline (Lisa 4 Dec 2026): everyone as a polaroid box, most mentioned first (2 rows, then "more").
+  const peopleAll = people
+    .map(asPerson)
+    .map((p) => ({ ...p, pic: p.face ? (picOf(p.slug) ?? p.face) : undefined }));
 
   // <First>'s work: one row of stamps, the real Library cover behind each.
-  const refTime = (n: string, slug?: string) =>
-    timed.find((r) => r.name === n || (slug && slugOf(r.name) === slug))?.time;
+  const refOf = (n: string, slug?: string) =>
+    timed.find((r) => r.name === n || (slug && slugOf(r.name) === slug));
+  const refTime = (n: string, slug?: string) => refOf(n, slug)?.time;
   const work: Ap2Work[] = worksOf(guest.slug, (n) => coverFor(n)?.src ?? sleeveFor(n)?.src)
     .filter((w) => !w.offShow || content.work?.includes(w.name))
     .filter((w) => !content.workOut?.includes(w.name))
-    .slice(0, 6)
+    // No cap: full rows show, the rest opens with "more" (baseline, Lisa 4 Dec 2026).
     .map((w) => ({
       name: w.name.replace(/\s*\((column|film|TV series|book|album)\)$/i, ""),
       slug: w.slug,
@@ -301,6 +359,7 @@ export async function afterpartyV2(id: string): Promise<Ap2View | null> {
       year: w.year,
       cover: w.cover,
       time: refTime(w.name, w.slug),
+      said: refOf(w.name, w.slug)?.context,
     }));
   const workNames = new Set(worksOf(guest.slug).map((w) => w.name));
 
@@ -308,7 +367,9 @@ export async function afterpartyV2(id: string): Promise<Ap2View | null> {
   const clubRefs = timed
     .filter((r) => r.category === "Club")
     .sort((a, b) => b.mentions - a.mentions || toSeconds(a.time) - toSeconds(b.time));
-  const clubsShown = content.clubsShown ?? 6;
+  // Four more club tickets than before (Lisa 4 Dec 2026: +2 with Places option B, +2 more at 23:41): 10,
+  // or a page's own count + 4.
+  const clubsShown = (content.clubsShown ?? 6) + 4;
   const clubsRest = content.clubsShown
     ? clubRefs.slice(clubsShown).map((r) => ({ name: r.name, slug: slugOf(r.name) }))
     : [];
@@ -326,17 +387,36 @@ export async function afterpartyV2(id: string): Promise<Ap2View | null> {
       time: r.time,
     };
   });
+  // Places and nights out (baseline v3, Lisa 4 Dec 2026, option B): real spots ranked by mentions as street signs;
+  // cities, countries, states and neighbourhoods are not ranked but listed on one "Also in <their> episode" line.
   const placeRefs = timed
     .filter((r) => r.category === "Location")
     .sort((a, b) => b.mentions - a.mentions || toSeconds(a.time) - toSeconds(b.time));
-  const places = placeRefs
-    .slice(0, 6)
-    .map((r) => ({ name: r.name, slug: slugOf(r.name), line: short(r.context, 70), time: r.time }));
+  const spotRefs = placeRefs.filter((r) => !isBroadPlace(r.name));
+  const places = spotRefs.slice(0, 6).map((r) => ({
+    name: r.name,
+    slug: slugOf(r.name),
+    line: short(r.context, 70),
+    time: r.time,
+    mentions: r.mentions,
+    area: placeArea(r.name),
+    pic: placePic(slugOf(r.name)),
+  }));
+  const placesAlso = placeRefs
+    .filter((r) => isBroadPlace(r.name))
+    .map((r) => ({ name: r.name, slug: slugOf(r.name) }));
   const events = timed
     .filter((r) => r.category === "Event")
     .sort((a, b) => b.mentions - a.mentions || toSeconds(a.time) - toSeconds(b.time))
     .slice(0, 4)
-    .map((r) => ({ name: r.name, slug: slugOf(r.name), line: short(r.context, 70), time: r.time }));
+    .map((r) => ({
+      name: r.name,
+      slug: slugOf(r.name),
+      line: short(r.context, 70),
+      time: r.time,
+      mentions: r.mentions,
+      pic: placePic(slugOf(r.name)),
+    }));
 
   // <First>'s Library: "<first> inside" (theirs, minus the work stamps), then the References in episode order.
   const gl = guestLibraryData(guest.slug);
@@ -376,6 +456,14 @@ export async function afterpartyV2(id: string): Promise<Ap2View | null> {
     }
   }
   library.sort((a, b) => (a.time ? toSeconds(a.time) : 1e9) - (b.time ? toSeconds(b.time) : 1e9));
+  // A club already has its ticket under Clubs, so its "From the club" piece is not shown again in the Library
+  // (baseline, Lisa 5 Dec 2026, 00:10: "the clubs are already mentioned in clubs, they don't need to show up in libraries again").
+  const clubKeys = new Set(clubRefs.flatMap((r) => [slugOf(r.name), r.name.toLowerCase().replace(/^the\s+/, "")]));
+  const isClubPiece = (t: Ap2Tile) =>
+    t.design.look === "art" &&
+    t.design.tag === "From the club" &&
+    (clubKeys.has(t.slug) || clubKeys.has(t.name.toLowerCase().replace(/^the\s+/, "")));
+  for (let i = library.length - 1; i >= 0; i--) if (isClubPiece(library[i]!)) library.splice(i, 1);
 
   // The AFTERPARTY Jukebox: track 1 = the episode, then the clips in episode order.
   const load = VIDEOS[`../data/episode-videos/${id}.json`];
@@ -496,6 +584,7 @@ export async function afterpartyV2(id: string): Promise<Ap2View | null> {
     references: raw.length,
     mentions: raw.reduce((n, r) => n + r.mentions, 0),
     badge,
+    rank,
     released: formatDate(ep.released),
     runtime: ep.runtime,
     since: formatDate(ep.afterpartyLive),
@@ -512,6 +601,7 @@ export async function afterpartyV2(id: string): Promise<Ap2View | null> {
     took,
     mentorScore,
     gang,
+    peopleAll,
     top,
     peopleTotal: people.length,
     andPeople,
@@ -520,7 +610,8 @@ export async function afterpartyV2(id: string): Promise<Ap2View | null> {
     clubsTotal: clubRefs.length,
     clubsRest,
     places,
-    placesMore: Math.max(0, placeRefs.length - places.length),
+    placesMore: Math.max(0, spotRefs.length - places.length),
+    placesAlso,
     events,
     inside,
     library,

@@ -108,6 +108,30 @@ export const AP2_CONTENT: Record<string, Ap2Content> = {
         quote: "Absolutely. I saw Dianne at an art opening probably a couple months ago.",
         on: "running into her today",
       },
+      {
+        who: "Michael Musto",
+        time: "00:53:01",
+        quote:
+          "But one thing I loved about the 80s and the celebrity on scene, Rudolf, who was Danceteria, Majordomo, and Dianne Brill were the couple. They were like the ruling couple. And they were straight out of a comic book.",
+        on: "the ruling couple of the 80s",
+        episode: "s01e02",
+      },
+      {
+        who: "Cat Marnell",
+        time: "00:10:40",
+        quote:
+          "The thing where you have Dianne Brill every time she walks in the room, the gimmick is that you go Dianne Brill.",
+        on: "walking into a room",
+        episode: "s03e09",
+      },
+      {
+        who: "James St. James",
+        time: "00:05:37",
+        quote:
+          "Hello with Dianne Brill and I made the connection that she was a downtown superstar. She was an it girl and Andy Warhol was still having it girls.",
+        on: "a downtown it girl",
+        episode: "s06e01",
+      },
     ],
     story: [
       { when: "1958", text: "Born in Tampa; her mother Noni grew up in Havana", time: "00:21:04" },
@@ -217,6 +241,22 @@ export const AP2_CONTENT: Record<string, Ap2Content> = {
         quote: "You could always find Saban there and Musto.",
         on: "the VIP room at the 80s Limelight",
       },
+      {
+        who: "Really Denise",
+        time: "00:47:16",
+        quote:
+          "I remember there's a picture of like Michael Musto and myself. I'm like wearing a bustier with flash bulbs on it.",
+        on: "a picture together",
+        episode: "s05e07b",
+      },
+      {
+        who: "James St. James",
+        time: "00:18:45",
+        quote:
+          "Musto was very much a champion of you guys and he put it in my head that you guys were people to watch.",
+        on: "championing the Club Kids",
+        episode: "s06e01",
+      },
     ],
     story: [
       { when: "1955", text: "Born in Brooklyn; grows up in Bensonhurst", time: "00:05:46" },
@@ -275,6 +315,29 @@ export const AP2_CONTENT: Record<string, Ap2Content> = {
         quote:
           "Yes. And only because Lisa will never let me forget it. And it was a night at the Gaiety.",
         on: "meeting Lisa and James",
+      },
+      {
+        who: "James St. James",
+        time: "00:14:56",
+        quote: "I met Lisa the first day of school.",
+        on: "meeting her at school",
+        episode: "s06e01",
+      },
+      {
+        who: "Lincoln Palsgrove IV",
+        time: "01:03:38",
+        quote:
+          "Lisa E and me going like, oh my God, I have to meet James St. James when I would be reading my details magazine because you were just ubiquitous and you remained so through many iterations, which I just think is so fascinating as a testament to your personality.",
+        on: "reading about James with Lisa E",
+        episode: "s06e06",
+      },
+      {
+        who: "James St. James",
+        time: "00:15:11",
+        quote:
+          "saw her walk in and it was just like slow motion, like the hair, the wind was in her hair and she gave the smile and she just dazzled me and I just looked at her and was like, who is this girl?",
+        on: "the first time he saw her",
+        episode: "s06e01",
       },
     ],
     hostQuotes: [
@@ -394,6 +457,28 @@ export const AP2_CONTENT: Record<string, Ap2Content> = {
         on: "working for him at the Limelight",
         episode: "s02e03",
       },
+      {
+        who: "Rudolf Piper",
+        time: "00:44:34",
+        quote: "Peter, on the other hand, never went to any other club.",
+        on: "staying in his own clubs",
+        episode: "s01e07",
+      },
+      {
+        who: "Christina Visca",
+        time: "00:16:24",
+        quote:
+          "He was just a little teddy bear. He was just he was giggling and laughing and he was such a wonderful warm personality that I don't remember when he was running clubs it felt it felt like I got to know a different side of Peter.",
+        on: "the warm side of Peter",
+        episode: "s06e02",
+      },
+      {
+        who: "Christina Visca",
+        time: "00:45:37",
+        quote: "You want characters in a way in your nightclub and Peter was genius for that.",
+        on: "casting characters",
+        episode: "s06e02",
+      },
     ],
     hostQuotes: [
       {
@@ -483,6 +568,22 @@ export const AP2_CONTENT: Record<string, Ap2Content> = {
           "I think a lot of that rippled down from people like Ernie Glam and Michael Alig, where they embraced the branding aspect of the group.",
         on: "the Club Kids as a brand",
         episode: "s01e06",
+      },
+      {
+        who: "Christopher Comp",
+        time: "00:32:54",
+        quote:
+          "And as much as, you know, Ernie, you know, tried to love him and support him through that, you know, you just can't stop someone when they're, when they're bent on destruction.",
+        on: "standing by Michael",
+        episode: "s05e07a",
+      },
+      {
+        who: "Christopher Comp",
+        time: "00:33:52",
+        quote:
+          "as someone who knew him as intimately as almost anyone could know him except for maybe Kiyoki, you and Ernie. He was never the same",
+        on: "who knew Michael best",
+        episode: "s05e07a",
       },
     ],
     hostQuotes: [
@@ -625,6 +726,29 @@ export const AP2_CONTENT: Record<string, Ap2Content> = {
         on: "their band Boob",
         episode: "s06e09",
       },
+      {
+        who: "Mickey Boardman",
+        time: "01:01:39",
+        quote:
+          "James and Michael and Walt and Desi. I mean, those, you know, those are icons of, you know, of nightlife",
+        on: "nightlife icons",
+        episode: "s04e02",
+      },
+      {
+        who: "Christopher Comp",
+        time: "00:31:52",
+        quote:
+          "Look at Desi Monster, you know amazing amazing things, you know, look at Walt Cassidy incredible artist, you know, look at look at Jenny Talia, you know in her contributions to Society, you know, those are amazing amazing things",
+        on: "what the Club Kids became",
+        episode: "s05e07a",
+      },
+      {
+        who: "Kenneth Hash",
+        time: "00:25:24",
+        quote: "My favorite club aesthetically was when me and Walt hosted in the bathroom at Tunnel.",
+        on: "hosting the Tunnel bathroom",
+        episode: "s06e10",
+      },
     ],
     story: [
       {
@@ -736,6 +860,44 @@ export const AP2_CONTENT: Record<string, Ap2Content> = {
           "I remember famously when Rudolf, who I know you've interviewed, came to New York to visit Bruno Schmidt, and Bruno brought him to our loft.",
         on: "his first trip to New York",
         episode: "s06e03",
+      },
+      {
+        who: "Dianne Brill",
+        time: "00:15:56",
+        quote:
+          "Oh my God, poor Rudolf. Poor Rudolf, he worked so hard to open up that club and it was one of the few clubs that had his own money in it.",
+        on: "his own money in the club",
+        episode: "s01e01",
+      },
+      {
+        who: "Moby",
+        time: "00:28:28",
+        quote: "that was Rudolf's place basically the club on Hubert Street",
+        on: "Rudolf's place",
+        episode: "s01e09",
+      },
+      {
+        who: "Trey Speegle",
+        time: "00:22:56",
+        quote:
+          "So I talked to Rudolf about that, and he gave me once a month, which is much easier to do than every week.",
+        on: "a monthly night",
+        episode: "s04e07",
+      },
+      {
+        who: "Really Denise",
+        time: "00:42:11",
+        quote:
+          "He literally grabbed me by the hand like traipsed me right into Rudolf's office and he said, Rudolf, she's much too fabulous to be working upstairs.",
+        on: "being sent to Rudolf's office",
+        episode: "s05e07b",
+      },
+      {
+        who: "Dianne Brill",
+        time: "00:41:43",
+        quote: "I know Rudolf felt he was kind of the godfather of you guys, and he was the godfather.",
+        on: "the godfather",
+        episode: "s01e01",
       },
     ],
     story: [
@@ -1067,6 +1229,14 @@ export const AP2_CONTENT: Record<string, Ap2Content> = {
         on: "her public access show",
         episode: "s06e05",
       },
+      {
+        who: "Nora Burns",
+        time: "00:56:52",
+        quote:
+          "I brought my friends down to perform like Joey and Varla and Coco Prue and, you know, Dina Martina, so, and they would always stay with us.",
+        on: "bringing friends to perform",
+        episode: "s06e05",
+      },
     ],
     story: [
       {
@@ -1147,6 +1317,13 @@ export const AP2_CONTENT: Record<string, Ap2Content> = {
         quote:
           "that was one of those nights I introduced Michelle and RuPaul on the dance floor of Red Zone. And I remember Ru was like, who is that?",
         on: "introducing her to RuPaul",
+      },
+      {
+        who: "Lincoln Palsgrove IV",
+        time: "00:54:51",
+        quote: "It's probably the same way he sized up Michelle and said, who is that?",
+        on: "being spotted",
+        episode: "s06e06",
       },
     ],
     hostQuotes: [
@@ -1282,6 +1459,20 @@ export const AP2_CONTENT: Record<string, Ap2Content> = {
           "Tony Zanetta played Andy Warhol and you know, Cherry Vanilla and you know, Jayne County and everybody was in it.",
         on: "rehearsing Pork",
       },
+      {
+        who: "Cherry Vanilla",
+        time: "00:29:59",
+        quote: "And the first play I did was The Birth of a Nation by Wayne County back then, now Jayne County.",
+        on: "Cherry's first play",
+        episode: "s03e05",
+      },
+      {
+        who: "Dustin Pittman",
+        time: "00:04:32",
+        quote: "You know, Jayne County, Wayne County, you know, everybody. You just didn't get into that back room.",
+        on: "the back room",
+        episode: "s04e05",
+      },
     ],
     hostQuotes: [
       {
@@ -1400,6 +1591,37 @@ export const AP2_CONTENT: Record<string, Ap2Content> = {
           "'Cause I said to Susanne, Susanne, get a table. Oh, my kids are coming, but we don't need a table.",
         on: "the House of Field ball",
       },
+      {
+        who: "Joey Arias",
+        time: "00:52:38",
+        quote:
+          "Susanne would pop in, and it wasn't part of that, but it was just part of this gang, this wild group of people.",
+        on: "part of the gang",
+        episode: "s01e10",
+      },
+      {
+        who: "Linda Simpson",
+        time: "00:55:56",
+        quote:
+          "and then what happened is that club scene embraced it, especially Susanne Bartsch and other promoters, and so it became a huge hit to use drag queens at the clubs, and this corresponded with the club kid scene really expanding.",
+        on: "drag queens in the clubs",
+        episode: "s02e09",
+      },
+      {
+        who: "Christopher Comp",
+        time: "00:10:42",
+        quote:
+          "like a party that Susanne Bartsch throws, you know, that is really feeling like, oh, shit, I can just like, let it hang out and be myself.",
+        on: "her parties",
+        episode: "s05e07a",
+      },
+      {
+        who: "Chi Chi Valenti",
+        time: "00:36:54",
+        quote: "Like Susanne got the idea for The Love Ball from reading that, etc.",
+        on: "the idea for the Love Ball",
+        episode: "s06e03",
+      },
     ],
     hostQuotes: [
       {
@@ -1474,7 +1696,15 @@ export const AP2_CONTENT: Record<string, Ap2Content> = {
     ],
     quoteOn: "on the dance floor",
     wear: ["top white", "lipstick red"],
-    guestQuotes: [],
+    guestQuotes: [
+      {
+        who: "Michael Schmidt",
+        time: "00:13:11",
+        quote: "You know, I never really understood prior to being with Nikki that art was a way of life.",
+        on: "art as a way of life",
+        episode: "s02e06",
+      },
+    ],
     hostQuotes: [
       {
         who: "James St. James",
@@ -2399,6 +2629,36 @@ export const AP2_CONTENT: Record<string, Ap2Content> = {
         quote: "She ran the makeup counter at Pat Field's for like second half of the 80s.",
         on: "Lauren Pine at the store",
       },
+      {
+        who: "Larry Tee",
+        time: "00:24:18",
+        quote: "She was the stylist with Pat for Sex in the City.",
+        on: "styling Sex and the City",
+        episode: "s03e08",
+      },
+      {
+        who: "Miss Guy",
+        time: "00:35:25",
+        quote: "I mean, I love Pat. She was so great to me.",
+        on: "Pat's kindness",
+        episode: "s03e10",
+      },
+      {
+        who: "Christina Visca",
+        time: "00:40:10",
+        quote:
+          "And I did great parties there, like Pat Field's birthday, and great DJs played, and you could eat sushi.",
+        on: "her birthday party",
+        episode: "s06e02",
+      },
+      {
+        who: "Kenneth Hash",
+        time: "00:17:00",
+        quote:
+          "One day, Farrah Fawcett came into Pat's store and I had bootleg T-shirts like little tiny T-shirts from Charlie's Angels, and she told me that I own the rights to that and I'm not getting paid.",
+        on: "a bootleg T-shirt",
+        episode: "s06e10",
+      },
     ],
     story: [
       {
@@ -2849,6 +3109,13 @@ export const AP2_CONTENT: Record<string, Ap2Content> = {
         time: "00:42:42",
         quote: "The smash hit of COVID lockdown was directed by Eric.",
         on: "Tiger King",
+      },
+      {
+        who: "Michael Musto",
+        time: "00:56:28",
+        quote: "It was a club co-owned by Eric Goode who went on to direct Tiger King. He made it big too.",
+        on: "Area and Tiger King",
+        episode: "s01e02",
       },
     ],
     story: [
@@ -3829,6 +4096,21 @@ export const AP2_CONTENT: Record<string, Ap2Content> = {
         time: "01:03:38",
         quote: "you were just ubiquitous and you remained so through many iterations",
         on: "reading about James in Details",
+      },
+      {
+        who: "Luis Xtravaganza Camacho",
+        time: "00:19:21",
+        quote: "Yeah, I think We saw James St. James there. Of course, we did.",
+        on: "seeing James out",
+        episode: "s01e08",
+      },
+      {
+        who: "Joey Arias",
+        time: "01:08:13",
+        quote:
+          "And all of us together with James St. James, that here we are, like still surviving in the world, arts, and we're at in our careers.",
+        on: "still surviving",
+        episode: "s01e10",
       },
     ],
     story: [
@@ -5435,6 +5717,14 @@ export const AP2_CONTENT: Record<string, Ap2Content> = {
         time: "00:34:06",
         quote: "And Kenny put it on. And then Ann, I think, comes walking out.",
         on: "the first afternoon at Club 57",
+      },
+      {
+        who: "Trey Speegle",
+        time: "00:42:54",
+        quote:
+          "he made quite a famous documentary-style TV show called Made for TV with Ann Magnuson, where she performs as all of these different characters.",
+        on: "Made for TV",
+        episode: "s04e07",
       },
     ],
     hostQuotes: [

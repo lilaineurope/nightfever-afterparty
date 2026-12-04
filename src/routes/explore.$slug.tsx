@@ -39,6 +39,9 @@ import { LinkDataProvider } from "@/lib/link-index";
 import "@fontsource/covered-by-your-grace/400.css";
 
 
+// Hall of Fame and Great Connector badges on person pages: off for now (Lisa 4 Dec 2026). Set true to bring them back.
+const SHOW_HONOURS = false;
+
 export const Route = createFileRoute("/explore/$slug")({
   staticData: { sitemap: true },
   // The server works out the card and sends only what this page shows (page weight, 16 Nov 2026): the whole A–Z never
@@ -284,7 +287,8 @@ function EntityPage() {
             <span className="timeline-strip timeline-strip-ink">{e.name}</span>
           </h1>
           {/* Badges (Lisa, 21 Nov 2026): gold for the Hall of Fame top 10, pink for places 11-100 of the top 100 (great connectors, src/lib/connector-rank.ts) - one badge per person. */}
-          {(e.tree || e.connector) && (
+          {/* Off on every page for now (Lisa 4 Dec 2026, 23:52: "drop the hall of fame and great connector for now for all pages"). */}
+          {SHOW_HONOURS && (e.tree || e.connector) && (
             <p className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2 text-xs font-semibold uppercase tracking-wider text-cream">
               {e.tree && <span className="inline-flex items-center gap-2"><HallOfFameBadge rank={e.tree.rank} small />{TREE_ON_PAGE.has(e.slug) ? <a href="#mentor-tree" className="hover:text-pink">Hall of Fame</a> : <Link to="/hall-of-fame" className="hover:text-pink">Hall of Fame</Link>}</span>}
               {e.connector && !e.tree && <span className="inline-flex items-center gap-2"><ConnectorBadge rank={e.connector} small /><Link to="/hall-of-fame" hash="top-100" className="hover:text-pink">Great connector</Link></span>}

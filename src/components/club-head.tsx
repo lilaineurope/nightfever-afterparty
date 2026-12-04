@@ -55,7 +55,6 @@ export function ClubHeadSection({
         fetchPriority="high"
       />
       <figcaption>
-        <span className="ch-tix-adm">Admit one · a night at</span>
         <span className="ch-pol-name">{name}</span>
         <span className="ch-pol-line">{h.polaroid.line}</span>
         {mentions > 0 && (
@@ -65,7 +64,6 @@ export function ClubHeadSection({
         )}
       </figcaption>
       <span className="ch-tix-stub" aria-hidden="true">
-        <span className="ch-tix-v">Admit one</span>
         {rank && (
           <span className="ch-tix-no">
             Nº<b>{rank.rank}</b>of {rank.of}
@@ -299,12 +297,10 @@ export function NightHeadSection({
               fetchPriority="high"
             />
             <figcaption>
-              <span className="ch-tix-adm">Admit one · a night at</span>
               <span className="ch-pol-name">{clubName}</span>
               <span className="ch-pol-line">{name}</span>
             </figcaption>
             <span className="ch-tix-stub" aria-hidden="true">
-              <span className="ch-tix-v">Admit one</span>
             </span>
           </figure>
         </div>

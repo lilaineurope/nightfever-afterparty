@@ -97,6 +97,10 @@ export type Ap2Person = Ap2Name & {
   mentions: number;
   line: string;
   time: string;
+  /** What the guest said about them (click and expand under the polaroid). */
+  said?: string | undefined;
+  /** Their own AFTERPARTY, when they were a guest (their actual polaroid). */
+  guestEp?: string | undefined;
 };
 
 export type Ap2Work = {
@@ -107,6 +111,8 @@ export type Ap2Work = {
   year?: string | undefined;
   cover?: string | undefined;
   time?: string | undefined;
+  /** What was said about it in the episode (click and expand). */
+  said?: string | undefined;
 };
 
 export type Ap2Ticket = Ap2Name & {
@@ -116,7 +122,14 @@ export type Ap2Ticket = Ap2Name & {
   time: string;
 };
 
-export type Ap2Line = Ap2Name & { line: string; time: string };
+export type Ap2Line = Ap2Name & {
+  line: string;
+  time: string;
+  mentions?: number | undefined;
+  area?: string | undefined;
+  /** A picture or logo behind the box (Lisa 5 Dec 2026). */
+  pic?: { src: string; pos?: string | undefined; credit?: string | undefined; logo?: boolean | undefined } | undefined;
+};
 
 export type Ap2Tile = {
   key: string;
@@ -189,6 +202,7 @@ export type Ap2View = {
   mentions: number;
   /** The special line in the pink label: host, Hall of Fame top 10 or top 100. */
   badge?: string | undefined;
+  rank?: string | undefined;
   released: string;
   runtime: string;
   since: string;
@@ -206,6 +220,7 @@ export type Ap2View = {
     face?: string | undefined;
     mentions: number;
     count: number;
+    said: { time: string; text: string }[];
   }[];
   andNames: Ap2Quote[];
   story: { when: string; text: string; time: string }[];
@@ -214,6 +229,7 @@ export type Ap2View = {
   mentorScore?:
     { score: number; helped: number; voices: number; rank: number; of: number } | undefined;
   gang: Ap2Person[];
+  peopleAll: Ap2Person[];
   top: Ap2Person[];
   peopleTotal: number;
   andPeople: Ap2Name[];
@@ -223,6 +239,7 @@ export type Ap2View = {
   clubsRest: Ap2Name[];
   places: Ap2Line[];
   placesMore: number;
+  placesAlso: Ap2Name[];
   events: Ap2Line[];
   inside: Ap2Tile[];
   library: Ap2Tile[];

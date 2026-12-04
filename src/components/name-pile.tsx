@@ -141,7 +141,6 @@ function Face({
       <span className="nf-tix nf-tix-s">
         <TicketPhoto src={face.src} framed={face.framed} />
         <span className="nf-tix-band">
-          <span className="nf-tix-adm">Admit one</span>
           {children}
         </span>
       </span>

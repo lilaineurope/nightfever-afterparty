@@ -13,9 +13,7 @@
   font-family: var(--font-type);
   min-height: 100vh;
 }
-html:has(.ap2) header.sticky {
-  display: none;
-}
+/* Baseline v3 (Lisa 4 Dec 2026): the guest pages use the same site header as every other page. */
 .ap2 a:not(.map-btn) {
   color: inherit;
 }
@@ -30,82 +28,6 @@ html:has(.ap2) nav[aria-label="Breadcrumb"] {
   padding: 0;
   cursor: pointer;
 }
-.ap2-menu {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  max-width: 1072px;
-  margin: 0 auto;
-  padding: 14px 16px;
-  border-bottom: 2px solid var(--ap2-ink);
-}
-.ap2-menu {
-  max-width: none;
-  padding: 14px max(16px, calc((100% - 1072px) / 2));
-}
-.ap2-logo {
-  font-family: var(--font-flyer);
-  background: var(--ap2-ink);
-  color: #fff !important;
-  padding: 4px 10px;
-  font-size: 14px;
-  text-transform: uppercase;
-  transform: none;
-  display: inline-block;
-}
-.ap2-menu span a {
-  font-family: var(--font-mono-body);
-  font-size: 13px;
-  margin-left: 18px;
-}
-.ap2-menu span a:hover {
-  color: var(--ap2-pink);
-}
-.ap2-menu > span {
-  display: inline-flex;
-  align-items: center;
-}
-.ap2 .ap2-menu .ap2-search {
-  margin-left: 18px;
-  border: 1px solid var(--ap2-rule);
-  border-radius: 6px;
-  padding: 5px 8px;
-  display: inline-flex;
-  align-items: center;
-}
-.ap2 .ap2-menu .ap2-search:hover {
-  color: var(--ap2-pink);
-  border-color: var(--ap2-pink);
-}
-.ap2-menu-on {
-  color: var(--ap2-pink) !important;
-  font-weight: 600;
-}
-/* Phones (4 Dec 2026): logo on one line, tighter links, wrap rather than scroll sideways. */
-@media (max-width: 639px) {
-  .ap2-menu {
-    flex-wrap: wrap;
-    gap: 6px 8px;
-    padding-top: 10px;
-    padding-bottom: 10px;
-  }
-  .ap2-logo {
-    white-space: nowrap;
-    font-size: 11px;
-    padding: 3px 6px;
-  }
-  .ap2-menu > span {
-    margin-left: auto;
-  }
-  .ap2-menu span a {
-    font-size: 12px;
-    margin-left: 10px;
-  }
-  .ap2 .ap2-menu .ap2-search {
-    margin-left: 8px;
-  }
-}
-
 .ap2-wrap {
   max-width: 1000px;
   margin: 0 auto;
@@ -124,52 +46,8 @@ html:has(.ap2) nav[aria-label="Breadcrumb"] {
   border-right: 2px solid var(--ap2-ink);
 }
 .ap2-pc {
-  background: #fff;
-  padding: 12px 12px 14px;
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.28);
-}
-.ap2-pc img {
-  width: 100%;
-  display: block;
-  aspect-ratio: 1;
-  object-fit: cover;
-}
-.ap2-se {
-  font-family: var(--font-mono-body);
-  font-size: 12px;
-  margin-top: 8px;
-  display: flex;
-  justify-content: space-between;
-}
-.ap2-name {
-  font-family: var(--font-flyer);
-  font-size: 26px;
-  line-height: 1.02;
-  margin: 2px 0 0;
-  overflow-wrap: anywhere;
-}
-.ap2-ds {
-  font-family: var(--font-mono-body);
-  font-size: 12px;
-  line-height: 1.35;
-  margin-top: 4px;
-  color: #444;
-}
-.ap2-rf {
-  font-family: var(--font-mono-body);
-  font-size: 11px;
-  margin-top: 6px;
-}
-.ap2-rf b {
-  background: var(--ap2-pink);
-  color: #fff;
-  padding: 0 4px;
-  font-weight: 600;
-}
-.ap2-rf i {
-  font-style: normal;
-  background: var(--ap2-yellow);
-  padding: 0 4px;
+  /* The list's own polaroid (.polaroid in styles.css, Polaroid in episode-block.tsx) - nothing restyled here. */
+  font-family: var(--font-type);
 }
 .ap2-right {
   padding: 28px;
@@ -486,14 +364,44 @@ html:has(.ap2) nav[aria-label="Breadcrumb"] {
   color: var(--ap2-pink);
 }
 .ap2-score {
-  font-family: var(--font-mono-body);
-  font-size: 11.5px;
   background: #fff;
-  border: 1px solid #cfc8b8;
-  padding: 6px 8px;
-  margin-bottom: 12px;
+  border: 2px solid var(--ap2-ink);
+  padding: 8px 10px 9px;
+  margin: 4px 0 14px;
+  font-family: var(--font-type);
+}
+.ap2-score-t {
+  display: block;
+  font-family: var(--font-flyer);
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ap2-pink);
+}
+.ap2-score dl {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin: 6px 0 6px;
+}
+.ap2-score dl > div {
+  text-align: center;
+  padding: 0 4px;
+}
+.ap2-score dl > div + div {
+  border-left: 1px solid #cfc8b8;
+}
+.ap2-score dt {
+  font-family: var(--font-flyer);
+  font-size: 20px;
+  line-height: 1.1;
+}
+.ap2-score dd {
+  margin: 0;
+  font-size: 12px;
+  color: var(--ap2-grey);
 }
 .ap2-score a {
+  font-size: 12.5px;
   color: var(--ap2-pink);
 }
 
@@ -800,27 +708,37 @@ html:has(.ap2) nav[aria-label="Breadcrumb"] {
   background: var(--ap2-card);
   border-bottom: 2px solid var(--ap2-ink);
 }
-.ap2-big {
+/* Baseline v3 (Lisa 4 Dec 2026): name and clip line sit together top left, so the cut-out can grow. */
+.ap2-stop {
   position: absolute;
   left: 18px;
   top: 16px;
+  bottom: calc(26% + 16px);
+  z-index: 1;
+  pointer-events: none;
+}
+/* For cut-outs with wide shoulders the clip line goes back down above the band, if that fits bigger. */
+.ap2-sleeve.sub-low .ap2-sub2 {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  margin: 0;
+  white-space: nowrap;
+}
+.ap2-big {
   font-family: var(--font-flyer);
   font-size: 40px;
   line-height: 0.98;
-  z-index: 1;
 }
 .ap2-big span {
   display: block;
 }
 .ap2-sub2 {
-  position: absolute;
-  left: 18px;
-  bottom: calc(26% + 16px);
+  margin-top: 10px;
   font-family: var(--font-mono-body);
   font-size: 11px;
   letter-spacing: 0.12em;
   color: var(--ap2-grey);
-  z-index: 1;
 }
 .ap2-xp {
   position: absolute;
@@ -1250,4 +1168,287 @@ html:has(.ap2) nav[aria-label="Breadcrumb"] {
 .ap2-wmep {
   font-family: var(--font-type);
   font-size: 12px;
+}
+
+/* "Released on WOW <date> · <length> · AFTERPARTY since <date>" on ONE line (baseline, Lisa 4 Dec 2026). Phones drop
+   "Released on" and set the line small enough to fit the column. */
+.ap2-dates {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+@media (max-width: 640px) {
+  .ap2-dates-rel {
+    display: none;
+  }
+  .ap2 .ap2-dates {
+    font-size: min(12.5px, calc((100vw - 76px) / 34));
+  }
+}
+
+/* Top of the drop inside the guest-quote box (baseline, Lisa 4 Dec 2026): the guests' ACTUAL polaroids (.polaroid from
+   the AFTERPARTY list, small), picture = click and expand what they said, name = their AFTERPARTY page. */
+.ap2-drops {
+  margin-top: 18px;
+}
+.ap2-pgrid {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 12px;
+}
+@media (max-width: 640px) {
+  .ap2-pgrid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .ap2-pgrid .polaroid-sm-name {
+    font-size: 9.5px;
+    overflow-wrap: normal;
+    hyphens: auto;
+  }
+}
+.ap2-pgrid .polaroid-sm {
+  font-family: var(--font-type);
+  color: var(--ap2-ink);
+  padding: 7% 7% 9%;
+}
+.ap2-pgrid .polaroid-sm.is-open {
+  box-shadow: 0 0 0 3px var(--ap2-pink), 0 10px 22px rgb(0 0 0 / 0.25);
+}
+.ap2-pgrid button.polaroid-photo {
+  width: 100%;
+  padding: 0;
+  border: 0;
+  cursor: pointer;
+}
+.polaroid-sm-se {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 8px;
+  font-size: 10px;
+  text-transform: uppercase;
+}
+.polaroid-sm-name {
+  display: block;
+  margin-top: 2px;
+  font-family: var(--font-flyer);
+  font-size: 13px;
+  line-height: 1.1;
+  text-transform: uppercase;
+  color: var(--ap2-ink);
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+.polaroid-sm-name:hover {
+  color: var(--ap2-pink);
+}
+.polaroid-sm-foot {
+  display: block;
+  margin-top: 3px;
+  font-size: 10.5px;
+  color: #555;
+}
+.ap2-dropsaid {
+  margin-top: 14px;
+  background: var(--ap2-card);
+  border: 2px solid var(--ap2-ink);
+  box-shadow: 4px 4px 0 var(--ap2-ink);
+  padding: 12px 14px;
+}
+.ap2-dropsaid-h {
+  font-family: var(--font-mono-body);
+  font-size: 12px;
+  margin-bottom: 6px;
+}
+.ap2-dropsaid li {
+  font-family: var(--font-type);
+  font-size: 14px;
+  line-height: 1.45;
+  padding: 4px 0;
+  border-top: 1px solid var(--ap2-rule);
+}
+.ap2-dropsaid li:first-child {
+  border-top: 0;
+}
+
+.ap2-pgrid .polaroid-photo .ap2-face {
+  width: 100%;
+  height: 100%;
+  border-radius: 0;
+}
+.ap2-pmore {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  cursor: pointer;
+  font-family: var(--font-flyer);
+  font-size: 14px;
+  color: var(--ap2-pink);
+  text-transform: uppercase;
+  min-height: 100%;
+}
+.ap2-pmore:hover {
+  color: var(--ap2-ink);
+}
+/* Work pieces: the picture is a button (click and expand) */
+.ap2-wbtn {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  text-align: inherit;
+  font: inherit;
+  color: inherit;
+}
+.ap2-wk.is-open,
+.ap2-wm.is-open .ap2-wbtn {
+  outline: 3px solid var(--ap2-pink);
+  outline-offset: 2px;
+}
+
+/* Places and nights out (baseline v3, Lisa 4 Dec 2026, option B): street signs and invitation cards. */
+.ap2-signs,
+.ap2-invs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin: 6px 0 4px;
+  padding: 2px;
+}
+.ap2-sign {
+  position: relative;
+  background: #0f6b3a;
+  color: #fff;
+  border: 2px solid #fff;
+  outline: 2px solid #0f6b3a;
+  padding: 7px 34px 8px 10px;
+  min-width: 0;
+}
+.ap2-sign b {
+  display: block;
+  font-family: var(--font-flyer);
+  font-weight: 400;
+  font-size: 15px;
+  line-height: 1.05;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  overflow-wrap: break-word;
+}
+.ap2 .ap2-sign b a {
+  color: #fff;
+  text-decoration: none;
+}
+.ap2 .ap2-sign b a:hover {
+  color: #ffd1e8;
+}
+.ap2-sign small {
+  display: block;
+  font-family: var(--font-type);
+  font-size: 11.5px;
+  opacity: 0.9;
+  margin-top: 3px;
+}
+.ap2-sign-r {
+  position: absolute;
+  top: 6px;
+  right: 8px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #fff;
+  color: #0f6b3a;
+  font-family: var(--font-flyer);
+  font-size: 12px;
+  display: grid;
+  place-items: center;
+}
+.ap2-sign .ts {
+  display: inline-block;
+  margin-top: 5px;
+  background: var(--ap2-ink);
+  padding: 0 4px;
+}
+.ap2-also {
+  font-family: var(--font-type);
+  font-size: 13px;
+  color: var(--ap2-grey);
+  margin: 8px 0 4px;
+}
+.ap2-inv {
+  background: #fff;
+  border: 2px solid var(--ap2-pink);
+  box-shadow: 3px 3px 0 var(--ap2-ink);
+  padding: 8px 10px;
+  text-align: center;
+  min-width: 0;
+}
+.ap2-inv i {
+  display: block;
+  font-style: normal;
+  font-family: var(--font-type);
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  color: var(--ap2-pink);
+}
+.ap2-inv b {
+  display: block;
+  font-family: var(--font-flyer);
+  font-weight: 400;
+  font-size: 15px;
+  text-transform: uppercase;
+  line-height: 1.05;
+  margin: 3px 0;
+  overflow-wrap: break-word;
+}
+.ap2-inv small {
+  display: block;
+  font-family: var(--font-type);
+  font-size: 12.5px;
+  color: #444;
+  line-height: 1.3;
+}
+.ap2-inv .ts {
+  display: inline-block;
+  margin-top: 4px;
+}
+
+/* A picture or logo behind a place or night out (baseline, Lisa 5 Dec 2026): the photo fills the box under a tint so the
+   name stays readable; a logo sits whole on the right. Pictures: src/data/place-pictures.ts. */
+.ap2-sign.has-pic {
+  background:
+    linear-gradient(rgba(15, 107, 58, 0.62), rgba(15, 107, 58, 0.3)),
+    var(--pic) var(--pic-pos, center) / cover no-repeat,
+    #0f6b3a;
+}
+.ap2-inv.has-pic {
+  background:
+    linear-gradient(rgba(255, 255, 255, 0.88), rgba(255, 255, 255, 0.6)),
+    var(--pic) var(--pic-pos, center) / cover no-repeat,
+    #fff;
+}
+.ap2-sign.has-pic b,
+.ap2-sign.has-pic small {
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.75);
+}
+.ap2-sign.has-logo,
+.ap2-inv.has-logo {
+  background-image: var(--pic);
+  background-repeat: no-repeat;
+  background-position: right 8px bottom 8px;
+  background-size: auto 34px;
+}
+.ap2-sign.has-logo {
+  padding-right: 34px;
+  padding-bottom: 46px;
+}
+.ap2-inv.has-logo {
+  padding-bottom: 46px;
+}
+.ap2-inv.has-pic .ts {
+  background: var(--ap2-ink);
+  padding: 0 4px;
 }

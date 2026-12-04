@@ -11,16 +11,22 @@ import {
   type CSSProperties,
   type ReactNode,
 } from "react";
-import { playEpisodeAt, Timestamp, TimestampLabel, useEpisodePlayer } from "@/components/episode-player";
+import {
+  playEpisodeAt,
+  Timestamp,
+  TimestampLabel,
+  useEpisodePlayer,
+} from "@/components/episode-player";
 import { CoverFace } from "@/components/cover-face";
 import { RoomsMapSection } from "@/components/map-sections";
 import { ShareButton } from "@/components/share-button";
 import { SiteFooter } from "@/components/site-footer";
-import { SiteSearch } from "@/components/site-search";
 import { cardTo } from "@/lib/card-link";
-import { episodePath } from "@/data/episodes";
+import { episodeById, episodePath } from "@/data/episodes";
+import type { EpisodeStats } from "@/data/episode-stats";
+import { Polaroid } from "@/components/episode-block";
 import { toSeconds } from "@/lib/time";
-import type { Ap2Name, Ap2Quote, Ap2TimeRow, Ap2View } from "@/lib/afterparty-v2";
+import type { Ap2Line, Ap2Name, Ap2Quote, Ap2TimeRow, Ap2View } from "@/lib/afterparty-v2";
 import "./afterparty-v2.css";
 import { FilmFrame, LpCover } from "@/components/media-covers";
 
@@ -58,6 +64,12 @@ function Face({ src, label }: { src?: string | undefined; label: string }) {
       {src ? <img src={src} alt="" loading="lazy" decoding="async" /> : <i>{ini}</i>}
     </span>
   );
+}
+
+/** A place's picture or logo as the box background (Lisa 5 Dec 2026): CSS variables read by .has-pic / .has-logo. */
+function picStyle(pic: Ap2Line["pic"]): CSSProperties | undefined {
+  if (!pic) return undefined;
+  return { "--pic": `url(${pic.src})`, "--pic-pos": pic.pos ?? "center" } as CSSProperties;
 }
 
 function H({ children, id }: { children: ReactNode; id?: string }) {
@@ -117,6 +129,42 @@ function QuoteCard({ q, ep, i }: { q: Ap2Quote; ep: string; i?: number }) {
       </div>
     </figure>
   );
+}
+
+// Per row of a transparent cut-out: where its first visible pixel sits, as a share of the width
+// (null = an empty row). Read once per image from its alpha channel; null when the canvas can't read it.
+const CUTOUT_EDGES = new Map<string, (number | null)[] | null>();
+function cutoutLeftEdges(img: HTMLImageElement): (number | null)[] | null {
+  const key = img.currentSrc || img.src;
+  if (CUTOUT_EDGES.has(key)) return CUTOUT_EDGES.get(key) ?? null;
+  let rows: (number | null)[] | null = null;
+  try {
+    const W = 96;
+    const R = 48;
+    const c = document.createElement("canvas");
+    c.width = W;
+    c.height = R;
+    const g = c.getContext("2d", { willReadFrequently: true });
+    if (g) {
+      g.drawImage(img, 0, 0, W, R);
+      const d = g.getImageData(0, 0, W, R).data;
+      rows = [];
+      for (let y = 0; y < R; y++) {
+        let fx: number | null = null;
+        for (let xx = 0; xx < W; xx++) {
+          if (d[(y * W + xx) * 4 + 3]! > 24) {
+            fx = xx / W;
+            break;
+          }
+        }
+        rows.push(fx);
+      }
+    }
+  } catch {
+    rows = null;
+  }
+  CUTOUT_EDGES.set(key, rows);
+  return rows;
 }
 
 export function AfterpartyV2Page({ v }: { v: Ap2View }) {
@@ -184,46 +232,29 @@ export function AfterpartyV2Page({ v }: { v: Ap2View }) {
 
   return (
     <main className="ap2">
-      <nav className="ap2-menu" aria-label="Site">
-        <Link to="/" className="ap2-logo">
-          Night Fever fan page
-        </Link>
-        <span>
-          <Link to="/episodes" className="ap2-menu-on">
-            AFTERPARTY
-          </Link>
-          <Link to="/guestbook">Guestbook</Link>
-          {/* The site search stays in the menu (Lisa, 4 Dec 2026), as on every other page. */}
-          <SiteSearch className="ap2-search" />
-        </span>
-      </nav>
       <div className="ap2-wrap">
         <header className="ap2-card">
           <div className="ap2-left">
+            {/* The same polaroid as on the AFTERPARTY list (baseline, Lisa 4 Dec 2026: "the polaroid on the afterparty
+                list is also the same polaroid on the guests page"). */}
             <div className="ap2-pc" ref={pcRef}>
-              {v.polaroid && <img src={v.polaroid} alt={`${v.name}'s polaroid`} />}
-              <div className="ap2-se">
-                <span>{v.code}</span>
-                <span>#{v.number}</span>
-              </div>
-              <h1 className="ap2-name">{v.name.toUpperCase()}</h1>
-              <p className="ap2-ds">{v.line}</p>
-              <p className="ap2-rf">
-                <b>{v.references}</b> references · <i>{v.mentions}</i> mentions
-              </p>
+              <Polaroid
+                ep={episodeById(v.id)}
+                stats={{ references: v.references, mentions: v.mentions } as EpisodeStats}
+                Heading="h1"
+                className="w-full"
+              />
             </div>
           </div>
           <div className="ap2-right" ref={rightRef}>
-            <p className="ap2-label">
-              ★ AFTERPARTY #{v.number}
-              {v.badge && <span> · {v.badge}</span>}
-            </p>
+            {/* Baseline v3 (Lisa 4 Dec 2026, 23:57): no pink label on top at all (no AFTERPARTY #, no Hall of Fame,
+                Great Connector or ranking). The dates line opens the box. */}
             <p className="ap2-dates">
-              Released on WOW {v.released} · {v.runtime}
-              <br />
-              On the AFTERPARTY since {v.since}
+              {/* One line (baseline, Lisa 4 Dec 2026) */}
+              <span className="ap2-dates-rel">Released on </span>WOW {v.released} · {v.runtime} ·
+              AFTERPARTY since {v.since}
             </p>
-            {v.drop && <p className="ap2-drop">{v.drop}</p>}
+            {/* The "Top of the drop" line is gone (Lisa 4 Dec 2026); its ranking sits in the pink label. */}
             <p className="ap2-intro">
               {v.intro.map((s, i) => (
                 <span key={i} className="s" style={i < shown ? undefined : { display: "none" }}>
@@ -435,13 +466,7 @@ function Who({
             {v.took.length > 0 && (
               <>
                 <h3 className="ap2-h3">Took under {P.their} wing</h3>
-                {v.mentorScore && (
-                  <p className="ap2-score">
-                    Mentor score · {v.mentorScore.score} points · {v.mentorScore.helped} helped ·{" "}
-                    {v.mentorScore.voices} voices · #{v.mentorScore.rank} of {v.mentorScore.of} ·{" "}
-                    <Link to="/hall-of-fame-rules">How it's worked out</Link>
-                  </p>
-                )}
+                {/* Mentor score is off every page for now (Lisa 4 Dec 2026, 23:53). */}
                 <ul className="ap2-wing">
                   {v.took.map((l, i) => (
                     <li key={i}>
@@ -462,110 +487,31 @@ function Who({
           <p className="ap2-sub">
             {v.peopleTotal} {v.peopleTotal === 1 ? "person" : "people"}, most mentioned first
           </p>
-          {v.gang.length > 0 && (
-            <div className="ap2-gang">
-              {v.gang.map((p) => (
-                <div key={p.name} className="ap2-gp">
-                  <span className="ap2-gpi">
-                    {(p.pic ?? p.face) && <img src={p.pic ?? p.face} alt="" loading="lazy" />}
-                  </span>
-                  <span className="ap2-cap">
-                    <Nm n={p} />
-                    <span className="ap2-dpl">
-                      <b className="ap2-x">{p.mentions}×</b> <T ep={v.id} t={p.time} />
-                    </span>
-                  </span>
-                </div>
-              ))}
-            </div>
-          )}
-          {v.top.length > 0 && (
-            <div className="ap2-top">
-              {v.top.map((p) => (
-                <div key={p.name} className="ap2-tp">
-                  <Face src={p.face} label={p.name} />
-                  <p>
-                    <Nm n={p} /> <b className="ap2-x">{p.mentions}×</b>
-                  </p>
-                  <p className="ap2-small">{p.line}</p>
-                  <T ep={v.id} t={p.time} />
-                </div>
-              ))}
-            </div>
-          )}
-          {v.andPeople.length > 0 && (
-            <p className="ap2-and">
-              And:{" "}
-              <List
-                items={v.andPeople}
-                more={Math.max(
-                  0,
-                  v.peopleTotal - v.gang.length - v.top.length - v.andPeople.length,
-                )}
-              />
-            </p>
-          )}
+          <PolaroidGrid
+            items={v.peopleAll.map((p) => ({
+              key: p.name,
+              name: p.name,
+              slug: p.slug,
+              guestEp: p.guestEp,
+              pic: p.pic,
+              top: `${p.mentions}×`,
+              foot: "",
+              said: p.said ? [{ time: p.time, text: p.said }] : [],
+              saidEp: v.id,
+              saidHead: (
+                <>
+                  {F} on <Nm n={p} />
+                </>
+              ),
+            }))}
+          />
         </section>
       )}
 
       {v.work.length > 0 && (
         <section className="ap2-sec">
           <H>{F}'s work</H>
-          <div className="ap2-work">
-            {v.work.map((w, i) => {
-              // Music is an LP sleeve, films and TV a 35mm frame (Lisa, 4 Dec 2026); the rest keep the stamp tile.
-              const media =
-                w.type === "MUSIC" ? (
-                  <LpCover name={w.name} year={w.year} src={w.cover} tint={i} />
-                ) : w.type === "FILM" || w.type === "TV" ? (
-                  <FilmFrame name={w.name} year={w.year} src={w.cover} tag={w.type === "TV" ? "TV" : "Film"} />
-                ) : null;
-              if (media)
-                return (
-                  <div key={w.name} className={`ap2-wm ${w.type === "MUSIC" ? "lp" : "f35"}`}>
-                    {w.slug ? (
-                      <Link {...cardTo(w.slug)} className="block">
-                        {media}
-                      </Link>
-                    ) : (
-                      media
-                    )}
-                    {w.time && (
-                      <span className="ap2-wmt">
-                        {w.type !== "MUSIC" && <span className="ap2-wmep">{v.code.replace(" · ", " ")} </span>}
-                        <T ep={v.id} t={w.time} />
-                      </span>
-                    )}
-                  </div>
-                );
-              const inner = (
-                <>
-                  {w.cover && <img src={w.cover} alt="" loading="lazy" />}
-                  <span
-                    className={`ap2-stamp ${i % 2 ? "k" : "p"} ${w.name.length > 40 ? "xl" : w.name.length > 22 ? "l" : ""}`}
-                  >
-                    <b>{w.name}</b>
-                    {w.year && <small>{w.year}</small>}
-                  </span>
-                  <span className="ap2-wt">{w.type}</span>
-                </>
-              );
-              return (
-                <div key={w.name} className={`ap2-wk ${w.cover ? "cv" : ""}`}>
-                  {w.slug ? (
-                    <Link {...cardTo(w.slug)} className="ap2-wkl">
-                      {inner}
-                    </Link>
-                  ) : (
-                    <div className="ap2-wkl">{inner}</div>
-                  )}
-                  <span className="ap2-wtime">
-                    <T ep={v.id} t={w.time} />
-                  </span>
-                </div>
-              );
-            })}
-          </div>
+          <WorkRow v={v} />
         </section>
       )}
 
@@ -591,7 +537,6 @@ function Who({
                     }
                   >
                     <div className="ap2-tkin">
-                      <span className="ap2-adm">ADMIT ONE · {F.toUpperCase()} AT</span>
                       {c.slug ? (
                         <Link {...cardTo(c.slug)} className="ap2-tkn">
                           {c.name}
@@ -634,19 +579,33 @@ function Who({
               </p>
             </div>
           )}
-          {(v.places.length > 0 || v.events.length > 0) && (
+          {(v.places.length > 0 || v.placesAlso.length > 0 || v.events.length > 0) && (
             <div>
               <H>Places and nights out</H>
+              {/* Baseline v3 (Lisa 4 Dec 2026, option B): spots as street signs ranked by mentions, cities and
+                  neighbourhoods on one "Also" line, nights out as invitation cards. Nothing tilted. */}
               {v.places.length > 0 && (
                 <>
-                  <h3 className="ap2-h3">Places</h3>
-                  <ul className="ap2-lines">
-                    {v.places.map((p) => (
-                      <li key={p.name}>
-                        <Nm n={p} /> · {p.line} <T ep={v.id} t={p.time} />
-                      </li>
+                  <h3 className="ap2-h3">Most mentioned</h3>
+                  <div className="ap2-signs">
+                    {v.places.map((p, i) => (
+                      <div
+                        key={p.name}
+                        className={`ap2-sign${p.pic ? (p.pic.logo ? " has-logo" : " has-pic") : ""}`}
+                        title={p.pic?.credit ? `${p.line}\n${p.pic.credit}` : p.line}
+                        style={picStyle(p.pic)}
+                      >
+                        <span className="ap2-sign-r">{i + 1}</span>
+                        <b>
+                          <Nm n={p} />
+                        </b>
+                        <small>
+                          {[p.area, p.mentions ? `${p.mentions}×` : ""].filter(Boolean).join(" · ")}
+                        </small>
+                        <T ep={v.id} t={p.time} />
+                      </div>
                     ))}
-                  </ul>
+                  </div>
                   {v.placesMore > 0 && (
                     <button
                       type="button"
@@ -658,16 +617,39 @@ function Who({
                   )}
                 </>
               )}
+              {v.placesAlso.length > 0 && (
+                <p className="ap2-also">
+                  Also in {P.their} episode:{" "}
+                  {v.placesAlso.map((c, i) => (
+                    <span key={c.name}>
+                      {i > 0 && " · "}
+                      <Nm n={c} />
+                    </span>
+                  ))}
+                </p>
+              )}
               {v.events.length > 0 && (
                 <>
-                  <h3 className="ap2-h3">Events</h3>
-                  <ul className="ap2-lines">
+                  <h3 className="ap2-h3">Nights out</h3>
+                  <div className="ap2-invs">
                     {v.events.map((p) => (
-                      <li key={p.name}>
-                        <Nm n={p} /> · {p.line} <T ep={v.id} t={p.time} />
-                      </li>
+                      <div
+                        key={p.name}
+                        className={`ap2-inv${p.pic ? (p.pic.logo ? " has-logo" : " has-pic") : ""}`}
+                        title={p.pic?.credit}
+                        style={picStyle(p.pic)}
+                      >
+                        <b>
+                          <Nm n={p} />
+                        </b>
+                        <small>
+                          {p.mentions && p.mentions > 1 ? `${p.mentions}× · ` : ""}
+                          {p.line}
+                        </small>
+                        <T ep={v.id} t={p.time} />
+                      </div>
                     ))}
-                  </ul>
+                  </div>
                 </>
               )}
             </div>
@@ -727,46 +709,271 @@ function Who({
   );
 }
 
-// Baseline (Lisa 2 Dec): Top of the drop = every other Night Fever guest who names the guest, as a row of their
-// polaroids (like "The people <First> talks about"); each one opens that guest's AFTERPARTY.
-// Baseline (Lisa 4 Dec): every polaroid in these rows is one white frame with the name + line written inside it, under
-// the photo, like the main polaroids (not under the frame).
-function DropRows({ v }: { v: Ap2View }) {
+/** <First>'s work (baseline, Lisa 4 Dec 2026): one row; 2 or at most 3 rows only when they are full, the rest opens
+ *  with "more". A click on a picture opens what was said about it; its name there goes to its page. */
+function WorkRow({ v }: { v: Ap2View }) {
+  const [ref, cols] = useCols(5);
   const [all, setAll] = useState(false);
-  const rows = all ? v.dropRows : v.dropRows.slice(0, 6);
+  const [open, setOpen] = useState<string | null>(null);
+  const n = v.work.length;
+  const fullRows = Math.min(3, Math.floor(n / cols));
+  const cap = n <= cols ? n : fullRows * cols;
+  const list = all ? v.work : v.work.slice(0, cap);
+  const shown = v.work.find((w) => w.name === open);
   return (
-    <div className="ap2-drops">
-      <p className="ap2-sub">
-        Top of the drop · every other Night Fever guest who names {v.first}. Check out their
-        AFTERPARTIES
-      </p>
-      <div className="ap2-gang">
-        {rows.map((r) => (
-          <Link key={r.episode} to={episodePath(r.episode as never)} className="ap2-gp ap2-dp">
-            <span className="ap2-gpi">
-              {r.face ? (
-                <img src={r.face} alt="" loading="lazy" />
-              ) : (
-                <Face src={undefined} label={r.guest} />
-              )}
-            </span>
-            <span className="ap2-cap">
-              <span className="ap2-nm">{r.guest}</span>
-              <span className="ap2-dpl">
-                {r.code} ·{" "}
-                {r.mentions > 0
-                  ? `${r.mentions} mention${r.mentions === 1 ? "" : "s"}`
-                  : `named ${r.count}×`}
+    <>
+      <div className="ap2-work" ref={ref}>
+        {list.map((w, i) => {
+          const isOpen = open === w.name;
+          const toggle = () => setOpen(isOpen ? null : w.name);
+          // Music is an LP sleeve, films and TV a 35mm frame (Lisa, 4 Dec 2026); the rest keep the stamp tile.
+          const media =
+            w.type === "MUSIC" ? (
+              <LpCover name={w.name} year={w.year} src={w.cover} tint={i} />
+            ) : w.type === "FILM" || w.type === "TV" ? (
+              <FilmFrame
+                name={w.name}
+                year={w.year}
+                src={w.cover}
+                tag={w.type === "TV" ? "TV" : "Film"}
+              />
+            ) : null;
+          if (media)
+            return (
+              <div
+                key={w.name}
+                className={`ap2-wm ${w.type === "MUSIC" ? "lp" : "f35"} ${isOpen ? "is-open" : ""}`}
+              >
+                <button type="button" className="ap2-wbtn" onClick={toggle} aria-expanded={isOpen}>
+                  {media}
+                </button>
+                {w.time && (
+                  <span className="ap2-wmt">
+                    {w.type !== "MUSIC" && (
+                      <span className="ap2-wmep">{v.code.replace(" · ", " ")} </span>
+                    )}
+                    <T ep={v.id} t={w.time} />
+                  </span>
+                )}
+              </div>
+            );
+          return (
+            <div
+              key={w.name}
+              className={`ap2-wk ${w.cover ? "cv" : ""} ${isOpen ? "is-open" : ""}`}
+            >
+              <button
+                type="button"
+                className="ap2-wkl ap2-wbtn"
+                onClick={toggle}
+                aria-expanded={isOpen}
+              >
+                {w.cover && <img src={w.cover} alt="" loading="lazy" />}
+                <span
+                  className={`ap2-stamp ${i % 2 ? "k" : "p"} ${w.name.length > 40 ? "xl" : w.name.length > 22 ? "l" : ""}`}
+                >
+                  <b>{w.name}</b>
+                  {w.year && <small>{w.year}</small>}
+                </span>
+                <span className="ap2-wt">{w.type}</span>
+              </button>
+              <span className="ap2-wtime">
+                <T ep={v.id} t={w.time} />
               </span>
-            </span>
-          </Link>
-        ))}
+            </div>
+          );
+        })}
       </div>
-      {v.dropRows.length > 6 && (
+      {n > cap && (
         <button type="button" className="ap2-more ap2-link" onClick={() => setAll(!all)}>
-          {all ? "less" : `+ ${v.dropRows.length - 6} more AFTERPARTIES`}
+          {all ? "less" : `+ ${n - cap} more`}
         </button>
       )}
+      {shown && (
+        <SaidBox
+          head={
+            <>
+              {shown.slug ? (
+                <Link {...cardTo(shown.slug)} className="ap2-nm">
+                  {shown.name}
+                </Link>
+              ) : (
+                <b>{shown.name}</b>
+              )}{" "}
+              · {shown.type}
+              {shown.year ? ` · ${shown.year}` : ""}
+            </>
+          }
+          ep={v.id}
+          said={[{ time: shown.time, text: shown.said ?? `${v.first} on ${shown.name}` }]}
+        />
+      )}
+    </>
+  );
+}
+
+/** How many columns a grid shows right now (desktop and phone differ), so rows can be counted. */
+function useCols(fallback: number) {
+  const ref = useRef<HTMLDivElement>(null);
+  const [cols, setCols] = useState(fallback);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const read = () =>
+      setCols(
+        Math.max(1, getComputedStyle(el).gridTemplateColumns.split(" ").filter(Boolean).length),
+      );
+    read();
+    const ro = new ResizeObserver(read);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
+  return [ref, cols] as const;
+}
+
+/** What was said, opened under a row by a click on a picture (click and expand). */
+function SaidBox({
+  head,
+  ep,
+  said,
+}: {
+  head: ReactNode;
+  ep: string;
+  said: { time?: string | undefined; text: string }[];
+}) {
+  return (
+    <div className="ap2-dropsaid">
+      <p className="ap2-dropsaid-h">{head}</p>
+      <ul>
+        {said.map((m, i) => (
+          <li key={i}>
+            {m.time && <T ep={ep} t={m.time} />} {m.text}
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
+type GridItem = {
+  key: string;
+  name: string;
+  slug?: string | undefined;
+  /** A guest: their actual AFTERPARTY polaroid (the card on the AFTERPARTY list). */
+  guestEp?: string | undefined;
+  pic?: string | undefined;
+  top?: string | undefined;
+  foot: string;
+  said: { time?: string | undefined; text: string }[];
+  saidEp: string;
+  saidHead: ReactNode;
+};
+
+/** Polaroid boxes, most mentioned first: at most 2 rows, then a "more" box that opens all of them (baseline, Lisa
+ *  4 Dec 2026). A click on a picture opens what was said underneath; a click on the name goes to their page. */
+function PolaroidGrid({ items }: { items: GridItem[] }) {
+  const [ref, cols] = useCols(8);
+  const [all, setAll] = useState(false);
+  const [open, setOpen] = useState<string | null>(null);
+  const cap = cols * 2;
+  const rows = all || items.length <= cap ? items : items.slice(0, cap - 1);
+  const shown = items.find((x) => x.key === open);
+  return (
+    <>
+      <div className="ap2-pgrid" ref={ref}>
+        {rows.map((x) => {
+          const isOpen = open === x.key;
+          const toggle = x.said.length ? () => setOpen(isOpen ? null : x.key) : undefined;
+          if (x.guestEp)
+            return (
+              <Polaroid
+                key={x.key}
+                ep={episodeById(x.guestEp)}
+                compact
+                open={isOpen}
+                onPhoto={toggle}
+                className={isOpen ? "is-open" : ""}
+                foot={x.foot}
+              />
+            );
+          const pic = x.pic ? (
+            <img src={x.pic} alt="" loading="lazy" />
+          ) : (
+            <Face src={undefined} label={x.name} />
+          );
+          return (
+            <div key={x.key} className={`polaroid polaroid-sm ${isOpen ? "is-open" : ""}`}>
+              {toggle ? (
+                <button
+                  type="button"
+                  className="polaroid-photo"
+                  onClick={toggle}
+                  aria-expanded={isOpen}
+                  aria-label={`What was said about ${x.name}`}
+                >
+                  {pic}
+                </button>
+              ) : (
+                <span className="polaroid-photo">{pic}</span>
+              )}
+              {x.top && (
+                <span className="polaroid-sm-se">
+                  <span>{x.top}</span>
+                </span>
+              )}
+              {x.slug ? (
+                <Link {...cardTo(x.slug)} className="polaroid-sm-name">
+                  {x.name}
+                </Link>
+              ) : (
+                <span className="polaroid-sm-name">{x.name}</span>
+              )}
+              {x.foot && <span className="polaroid-sm-foot">{x.foot}</span>}
+            </div>
+          );
+        })}
+        {items.length > cap && (
+          <button
+            type="button"
+            className="polaroid polaroid-sm ap2-pmore"
+            onClick={() => setAll(!all)}
+          >
+            {all ? "less" : `+ ${items.length - (cap - 1)} more`}
+          </button>
+        )}
+      </div>
+      {shown && <SaidBox head={shown.saidHead} ep={shown.saidEp} said={shown.said} />}
+    </>
+  );
+}
+
+// Top of the drop, inside "What the Night Fever guests say about <First>" (baseline, Lisa 4 Dec 2026): no sub-heading;
+// every other guest who names <First> as their ACTUAL polaroid (the same card as on the AFTERPARTY list).
+function DropRows({ v }: { v: Ap2View }) {
+  return (
+    <div className="ap2-drops">
+      <PolaroidGrid
+        items={v.dropRows.map((r) => ({
+          key: r.episode,
+          name: r.guest,
+          slug: r.slug,
+          guestEp: r.episode,
+          foot:
+            r.mentions > 0
+              ? `${r.mentions} mention${r.mentions === 1 ? "" : "s"}`
+              : `named ${r.count}×`,
+          said: r.said,
+          saidEp: r.episode,
+          saidHead: (
+            <>
+              <Link to={episodePath(r.episode as never)} className="ap2-nm">
+                {r.guest}
+              </Link>{" "}
+              · {r.code} on {v.first}
+            </>
+          ),
+        }))}
+      />
     </div>
   );
 }
@@ -810,20 +1017,63 @@ function LibraryJukebox({ v }: { v: Ap2View }) {
     document.fonts?.ready.then(fit);
     return () => window.removeEventListener("resize", fit);
   }, [v.clips.length, v.inside.length, v.library.length]);
-  // The xerox cut-out stands on the pink band: whole face and both shoulders, max 62% of the sleeve, right-aligned.
+  // Baseline v3 (Lisa 4 Dec 2026): the xerox cut-out stands on the pink band, right-aligned, as big as
+  // the sleeve allows: whole head and both shoulders, never cropped. Its see-through corners may pass
+  // behind the name and the clip line, but no visible pixel touches them (checked row by row on the
+  // cut-out's own alpha channel).
   useIso(() => {
     const fit = () => {
       const s = sleeveRef.current;
       const x = s?.querySelector<HTMLImageElement>(".ap2-xp");
       const t = s?.querySelector<HTMLElement>(".ap2-jbt");
-      const nm = s?.querySelector<HTMLElement>(".ap2-big");
       if (!s || !x || !t || !x.naturalWidth) return;
       const S = s.getBoundingClientRect();
+      const ar = x.naturalWidth / x.naturalHeight;
       const band = t.getBoundingClientRect().top - S.top;
-      const top = (nm ? nm.getBoundingClientRect().bottom - S.top : 0) + 8;
-      const h = Math.max(40, band - top);
-      const w = Math.min(S.width * 0.62, (h * x.naturalWidth) / x.naturalHeight);
-      x.style.width = `${w}px`;
+      const gap = 8;
+      const right = 4;
+      const left = cutoutLeftEdges(x);
+      const best = () => {
+        const blocks = [...s.querySelectorAll<HTMLElement>(".ap2-big span, .ap2-sub2")].map((e) => {
+          const r = e.getBoundingClientRect();
+          return {
+            top: r.top - S.top - gap,
+            bottom: r.bottom - S.top + gap,
+            right: r.right - S.left + gap,
+          };
+        });
+        const fits = (w: number) => {
+          const h = w / ar;
+          const x0 = S.width - right - w;
+          const y0 = band - h;
+          if (x0 < gap || y0 < gap) return false;
+          if (!left) return blocks.every((k) => k.bottom <= y0 || x0 >= k.right);
+          return blocks.every((k) =>
+            left.every((fx, i) => {
+              const yTop = y0 + (i / left.length) * h;
+              const yBot = y0 + ((i + 1) / left.length) * h;
+              if (yBot <= k.top || yTop >= k.bottom || fx === null) return true;
+              return x0 + fx * w >= k.right;
+            }),
+          );
+        };
+        let lo = 0;
+        let hi = Math.min(S.width - right - gap, (band - gap) * ar);
+        for (let i = 0; i < 18; i++) {
+          const mid = (lo + hi) / 2;
+          if (fits(mid)) lo = mid;
+          else hi = mid;
+        }
+        return lo;
+      };
+      // Try the clip line under the name and down above the band; keep whichever lets the cut-out grow most.
+      s.classList.remove("sub-low");
+      const high = best();
+      s.classList.add("sub-low");
+      const low = best();
+      if (high >= low) s.classList.remove("sub-low");
+      const lo = Math.max(40, high, low);
+      x.style.width = `${lo}px`;
       x.style.bottom = `${S.height - band}px`;
     };
     const img = sleeveRef.current?.querySelector<HTMLImageElement>(".ap2-xp");
@@ -864,17 +1114,10 @@ function LibraryJukebox({ v }: { v: Ap2View }) {
           )}
           {v.library.length > 0 && (
             <>
-              <h3 className="ap2-h3">
-                {F}'s References · in episode order · {v.library.length}
-              </h3>
+              {/* No subtitle line over the Library (Lisa 5 Dec 2026, 00:06). */}
               <div className="ap2-tiles">
                 {v.library.map((t) =>
-                  tile(
-                    t,
-                    t.time && (
-                      <TimestampLabel time={t.time} className="ap2-tstat" />
-                    ),
-                  ),
+                  tile(t, t.time && <TimestampLabel time={t.time} className="ap2-tstat" />),
                 )}
               </div>
             </>
@@ -890,14 +1133,16 @@ function LibraryJukebox({ v }: { v: Ap2View }) {
         <H>The AFTERPARTY Jukebox</H>
         <div className="ap2-jb" ref={jbRef}>
           <div className="ap2-sleeve" ref={sleeveRef}>
-            <div className="ap2-big">
-              {ws.map((w, i) => (
-                <span key={i}>{w.toUpperCase()}</span>
-              ))}
-            </div>
-            <div className="ap2-sub2">
-              {P.their.toUpperCase()} NIGHT FEVER
-              <br />+ {v.clips.length} CLIPS
+            <div className="ap2-stop">
+              <div className="ap2-big">
+                {ws.map((w, i) => (
+                  <span key={i}>{w.toUpperCase()}</span>
+                ))}
+              </div>
+              <div className="ap2-sub2">
+                {P.their.toUpperCase()} NIGHT FEVER
+                <br />+ {v.clips.length} CLIPS
+              </div>
             </div>
             {v.cutout && <img className="ap2-xp" src={v.cutout} alt="" />}
             <div className="ap2-jbt">
