@@ -907,7 +907,6 @@ a.jbx-srckey:hover { background: var(--pink); color: #fff; }
 .card-facts dd { margin: 0; }
 .card-facts-by { display: flex; align-items: center; gap: 10px; }
 .card-facts-by img { width: 46px; height: 46px; object-fit: cover; border: 2px solid #111; transform: none; flex: none; }
-.card-facts-by > a { flex: none; display: block; line-height: 0; }
 /* The boxes under the header (src/components/library-item.tsx). */
 /* Who dropped it (Lisa, 21 Nov 2026: "too messy"): each guest's polaroid with what they said - see the Front page below. */
 .lit-drop { display: grid; grid-template-columns: 96px 1fr; gap: 18px; align-items: start; background: #fff; border: 2px solid #111; box-shadow: 5px 5px 0 #111; padding: 14px 16px; }
@@ -1291,7 +1290,6 @@ a.jbx-srckey:hover { background: var(--pink); color: #fff; }
 .lit-story-at:hover { color: var(--color-pink); }
 .lit-story-cv { width: 34px; height: 34px; object-fit: cover; border: 1px solid #f4f1ea; }
 .lit-story-cv-none { border-color: transparent; }
-.lit-story-cv-link { display: block; line-height: 0; }
 .lit-story-ch-nm { color: #f4f1ea; text-decoration: none; }
 a.lit-story-ch-nm { font-weight: 600; }
 a.lit-story-ch-nm:hover { color: var(--color-pink); }

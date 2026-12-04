@@ -120,14 +120,7 @@ function LookPage() {
                   Whose look
                 </h2>
                 <p className="look-who mt-3">
-                  {v.who.polaroid &&
-                    (v.who.href ? (
-                      <a href={v.who.href} aria-hidden="true" tabIndex={-1} className="art-face-link">
-                        <img src={v.who.polaroid} alt="" className="art-face" width={240} height={240} loading="lazy" />
-                      </a>
-                    ) : (
-                      <img src={v.who.polaroid} alt="" className="art-face" width={240} height={240} loading="lazy" />
-                    ))}
+                  {v.who.polaroid && <img src={v.who.polaroid} alt="" className="art-face" width={240} height={240} loading="lazy" />}
                   <Name n={v.who} />
                   <span className="text-sm font-normal text-muted-foreground">
                     {" "}
@@ -205,11 +198,7 @@ function LookPage() {
             <ul className="art-moments mt-4">
               {v.moments.map((m) => (
                 <li key={m.episodeId + m.time}>
-                  {m.polaroid && (
-                    <Link to={episodePath(m.episodeId as never)} aria-hidden="true" tabIndex={-1} className="art-face-link">
-                      <img src={m.polaroid} alt="" width={240} height={240} loading="lazy" decoding="async" className="art-face" />
-                    </Link>
-                  )}
+                  {m.polaroid && <img src={m.polaroid} alt="" width={240} height={240} loading="lazy" decoding="async" className="art-face" />}
                   <div>
                     <Link to={episodePath(m.episodeId as never)} className="art-name font-semibold">
                       {m.short} · {m.guest}

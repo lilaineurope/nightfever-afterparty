@@ -38,11 +38,8 @@ export function MemoriamSections({ m, name, faces, side }: { m: Memoriam; name: 
                   className="relative border-2 border-[#111] bg-[#f6f0ea] p-5 pt-8 text-[#111] shadow-[5px_6px_0_#111]"
                 >
                   <span aria-hidden="true" className="absolute -top-4 left-1/2 h-7 w-24 -translate-x-1/2 bg-[rgba(240,230,200,.9)] shadow" />
-                  {/* The polaroid opens that AFTERPARTY (Lisa, 4 Dec 2026) */}
                   {pol && (
-                    <Link to={episodePath(ep.id)} aria-hidden="true" tabIndex={-1} className="absolute -right-4 -top-6 block w-16 border-2 border-[#111] shadow-[3px_3px_0_#111] transition hover:-translate-y-0.5">
-                      <img src={pol} alt="" loading="lazy" className="block w-full" />
-                    </Link>
+                    <img src={pol} alt="" loading="lazy" className="absolute -right-4 -top-6 w-16 border-2 border-[#111] shadow-[3px_3px_0_#111]" />
                   )}
                   <blockquote className="font-[family-name:var(--font-type)] text-[15px] leading-relaxed">
                     {/* Lisa, 5 Nov 2026: pictures must never sit on text - the first lines wrap around the guest polaroid */}
