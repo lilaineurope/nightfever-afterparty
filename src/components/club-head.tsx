@@ -273,7 +273,9 @@ export function NightHeadSection({
           <Link to="/explore/$slug" params={{ slug: club }} className="ch-back">
             &larr; {clubName}
           </Link>
-          <p className="ch-label">★ {kind} at {clubName}</p>
+          <p className="ch-label">
+            ★ {kind} at {clubName}
+          </p>
           <h1 className="ch-title">
             {name.split(" ").map((w, i) => (
               <span key={i}>{w}</span>
@@ -289,7 +291,13 @@ export function NightHeadSection({
         </div>
         <div className="ch-side">
           <figure className="ch-pol ch-tix">
-            <img src={h.polaroid.src} alt={h.polaroid.alt} width={h.polaroid.w} height={h.polaroid.h} fetchPriority="high" />
+            <img
+              src={h.polaroid.src}
+              alt={h.polaroid.alt}
+              width={h.polaroid.w}
+              height={h.polaroid.h}
+              fetchPriority="high"
+            />
             <figcaption>
               <span className="ch-tix-adm">Admit one · a night at</span>
               <span className="ch-pol-name">{clubName}</span>
