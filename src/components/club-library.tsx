@@ -194,7 +194,7 @@ function DiaryEntry({ entry, episode, short }: { entry: Entry; episode: string; 
   return (
     <div className="club-entry col-span-2">
       <div
-        className={cut ? "relative max-h-72 overflow-hidden" : undefined}
+        className={cut ? "relative max-h-[36rem] overflow-hidden md:max-h-[88rem]" : undefined}
         style={cut ? { maskImage: "linear-gradient(#000 60%, transparent)", WebkitMaskImage: "linear-gradient(#000 60%, transparent)" } : undefined}
       >
       <p className="club-entry-title">{entry.title}</p>
@@ -246,7 +246,7 @@ export function ClubLibrary({
       aria-labelledby="club-library"
       className={
         wall
-          ? "grid items-start gap-10 md:grid-cols-2"
+          ? "grid items-start gap-10 md:grid-cols-[2fr_3fr]"
           : poster && v.reads.length > 0
             ? "grid items-start gap-10 md:grid-cols-[5fr_7fr]"
             : "mx-auto w-full max-w-2xl"
@@ -258,7 +258,8 @@ export function ClubLibrary({
       {wall && leads.length > 0 && (
         <div className="min-w-0">
           <p className={h}>The posters</p>
-          <div className={`mt-5 grid items-start gap-6 ${leads.length > 1 ? "grid-cols-2" : ""}`}>
+          {/* Stacked, so the diary beside them runs longer (Lisa, 4 Dec 2026: "poster lichtenstein underneath dianne brill"). */}
+          <div className="mt-5 grid items-start gap-8">
             {leads.map((p) => (
               <PosterFigure key={p.page} poster={p} className="" compact />
             ))}
