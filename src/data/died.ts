@@ -54,6 +54,7 @@ export const DIED: ReadonlySet<string> = new Set([
   "george-plimpton",
   "gertrude-stein",
   "gloria-steinem",
+  "gloria-vanderbilt",
   "gore-vidal",
   "greta-garbo",
   "guccio-gucci",
