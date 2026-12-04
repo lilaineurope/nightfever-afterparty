@@ -2521,3 +2521,34 @@ a:hover > .nf-35 .nf-35-nm, a:focus-visible > .nf-35 .nf-35-nm { color: #ff4fae;
 .pk-stamp small { font-family: var(--font-type); font-size: 11.5px; color: #555; }
 .polaroid-link:hover .pk-stamp-in, .polaroid-link:focus-visible .pk-stamp-in { color: var(--color-pink); border-color: var(--color-pink); }
 @media (max-width: 639px) { .pk-fly-ty { font-size: 15px; } .pk-fly-nm { font-size: 11px; } .pk-fly-nm small { font-size: 9.5px; } .pk-stamp-in { font-size: 12px; padding: 6px 7px; } .pk-stamp small { font-size: 9.5px; } }
+
+/* Random night out: black box, pink shadow, identical pink-edged boxes (Lisa, 5 Dec 2026). Each object as big as it fits. */
+.rn-box { border: 3px solid #111; background: #111; color: #f4f1ea; box-shadow: 8px 10px 0 var(--color-pink); padding: 28px 24px 30px; }
+@media (min-width: 640px) { .rn-box { padding: 30px 32px 32px; } }
+.rn-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; margin-top: 24px; list-style: none; padding: 0; }
+@media (min-width: 1024px) { .rn-row { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 34px; } }
+.rn-frame { display: flex; align-items: center; justify-content: center; aspect-ratio: 4 / 5; min-width: 0; overflow: hidden; background: #f4f1ea; border: 3px solid var(--color-pink); padding: 10px; }
+@media (max-width: 639px) { .rn-frame { padding: 6px; } }
+.rn-frame > a { display: block; flex: none; width: 100%; }
+.rn-frame.k-full > a { width: 98%; }
+.rn-frame.k-lp > a { width: 96%; }
+.rn-frame.k-35 > a { width: 86%; }
+.rn-frame.k-post > a { width: 82%; }
+.rn-frame.k-fly > a { width: 76%; }
+.rn-frame .nf-35-nm { font-size: 17px; }
+.rn-frame .rn-wait { aspect-ratio: auto; height: 100%; }
+.rn-box .nf-35 { box-shadow: 0 0 0 1px #3d3a36; }
+.rn-spin .rn-frame > a { animation: rn-blur .18s linear infinite; }
+@media (prefers-reduced-motion: reduce) { .rn-spin .rn-frame > a { animation: none; opacity: .6; } }
+.rn-fit { display: block; transform-origin: center; }
+@media (max-width: 639px) {
+  .rn-frame .nf-35-nm { font-size: 14px; }
+  .rn-frame .nf-35-edge span:nth-child(2) { display: none; }
+}
+/* The guest AFTERPARTY pages reset every button (.ap2 button in afterparty-v2.css); Spin again! keeps its pink button there too. */
+.rn-box .rn-btn { border: 2px solid var(--color-pink); background: var(--color-pink); color: var(--color-pink-foreground, #fff); padding: 8px 20px; font-size: 12px; line-height: 16px; font-weight: 600; text-transform: uppercase; }
+.rn-box .rn-btn:hover { background: #111; color: #f4f1ea; }
+@media (max-width: 639px) {
+  .rn-frame .nf-35 { padding: 6px 13px 8px; } .rn-frame .nf-35::before { left: 3px; } .rn-frame .nf-35::after { right: 3px; }
+  .rn-frame .nf-35-nm { font-size: 12px; overflow-wrap: normal; }
+}

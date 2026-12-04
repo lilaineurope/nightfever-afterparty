@@ -71,9 +71,6 @@ function asPick(
   };
 }
 
-/** A guest's AFTERPARTY page (/episodes/s05e03, /episodes/s05e07a) - the AFTERPARTY list at /episodes keeps the box. */
-const isGuestAfterparty = (path: string) => /^\/episodes\/s\d{2}e\d{2}[a-z]?\/?$/.test(path);
-
 export function RandomPickBox({ className = "" }: { className?: string }) {
   const draw = useServerFn(getRandomNight);
   const router = useRouter();
@@ -81,6 +78,32 @@ export function RandomPickBox({ className = "" }: { className?: string }) {
   const [night, setNight] = useState<RandomNight | null>(null);
   const [state, setState] = useState<"idle" | "spinning" | "error">("idle");
   const box = useRef<HTMLElement>(null);
+  const row = useRef<HTMLUListElement>(null);
+
+  // Every pink box is the same size and each pick fills it as far as it can (Lisa, 5 Dec 2026): an object taller than its
+  // box (a ticket with a long address, a polaroid with a long name, a phone screen) is scaled down until it fits.
+  useEffect(() => {
+    const ul = row.current;
+    if (!ul) return;
+    const fit = () =>
+      ul.querySelectorAll<HTMLElement>(".rn-fit").forEach((el) => {
+        el.style.transform = "";
+        const frame = el.closest<HTMLElement>(".rn-frame");
+        if (!frame) return;
+        const cs = getComputedStyle(frame);
+        const room = frame.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
+        const h = el.offsetHeight;
+        if (h > room && room > 0) el.style.transform = `scale(${(room / h).toFixed(3)})`;
+      });
+    fit();
+    const ro = new ResizeObserver(fit);
+    ro.observe(ul);
+    ul.addEventListener("load", fit, true);
+    return () => {
+      ro.disconnect();
+      ul.removeEventListener("load", fit, true);
+    };
+  }, [night]);
 
   const spin = useCallback(
     async (first = false) => {
@@ -129,59 +152,61 @@ export function RandomPickBox({ className = "" }: { className?: string }) {
     void router.navigate({ href });
   };
 
-  // Every page except the guest AFTERPARTY pages (Lisa, 28 Nov 2026: "publish for all pages, except guest afterparty pages").
-  if (isGuestAfterparty(pathname)) return null;
+  // Every page, the guest AFTERPARTY pages too (Lisa, 5 Dec 2026, on the same-size pink box: "yes, like this from now onwards.
+  // add to every page in the bottom"). Until then the guest AFTERPARTY pages had no box (Lisa, 28 Nov 2026).
 
   const spinning = state === "spinning";
   return (
     <section ref={box} aria-labelledby="random-night-heading" className={className}>
-      {/* Same heading and row as Most popular today (Lisa, 4 Dec 2026): no black box, no square windows, no intro or story
-          line ("drop the subtitle", "drop this"), no small labels on top ("take this away"). */}
-      <h2
-        id="random-night-heading"
-        className="border-b-[3px] border-gold pb-2 text-4xl sm:text-[44px]"
-      >
-        Random <span className="text-pink">night out</span>
-      </h2>
-      <ul className={`nf-row nf-row-4 mt-7${spinning ? " rn-spin" : ""}`} aria-live="polite">
-        {REELS.map(({ key, q }, i) => {
-          const p = night?.[key];
-          if (!p)
+      {/* Back in the black box with the pink shadow (Lisa, 5 Dec 2026: "random night out should be in a black box again draw
+          a pink line around items", then "make the pink box always the same size and fit the items in as much as possible"):
+          every pick in an identical pink-edged box, its own object as big as it fits. No intro, no story line, no labels. */}
+      <div className="rn-box">
+        <h2 id="random-night-heading" className="text-3xl leading-[0.95] text-[#f4f1ea]">
+          Random <span className="text-pink">night out</span>
+        </h2>
+        <ul ref={row} className={`rn-row${spinning ? " rn-spin" : ""}`} aria-live="polite">
+          {REELS.map(({ key, q }, i) => {
+            const p = night?.[key];
+            if (!p)
+              return (
+                <li key={key} className="rn-frame">
+                  <span className="rn-wait" aria-label={q}>
+                    ?
+                  </span>
+                </li>
+              );
+            const pick = asPick(p);
             return (
-              <li key={key} className="nf-cell k-full">
-                <span className="rn-wait" aria-label={q}>
-                  ?
-                </span>
+              <li key={key} className={`rn-frame ${cellClass(pick)}`}>
+                <a
+                  href={p.href}
+                  onClick={go(p.href)}
+                  aria-label={`${q}: ${p.name}`}
+                  className="polaroid-link group bg-transparent transition hover:-translate-y-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pink"
+                  key={p.href}
+                >
+                  <span className="rn-fit">
+                    <PickObject p={pick} tint={i} />
+                  </span>
+                </a>
               </li>
             );
-          const pick = asPick(p);
-          return (
-            <li key={key} className={`nf-cell ${cellClass(pick)}`}>
-              <a
-                href={p.href}
-                onClick={go(p.href)}
-                aria-label={`${q}: ${p.name}`}
-                className="polaroid-link group block bg-transparent transition hover:-translate-y-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pink"
-                key={p.href}
-              >
-                <PickObject p={pick} tint={i} />
-              </a>
-            </li>
-          );
-        })}
-      </ul>
-      <div className="mt-7 flex flex-wrap items-center gap-4">
-        <button
-          type="button"
-          onClick={() => void spin()}
-          disabled={spinning}
-          className="whitespace-nowrap border-2 border-pink bg-pink px-5 py-2 text-xs font-semibold uppercase text-pink-foreground transition hover:bg-[#111] hover:border-[#111] hover:text-[#f4f1ea] disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pink"
-        >
-          {spinning ? "Spinning…" : "Spin again!"}
-        </button>
-        {state === "error" && (
-          <span className="text-xs text-pink">The reels got stuck - please spin again.</span>
-        )}
+          })}
+        </ul>
+        <div className="mt-7 flex flex-wrap items-center gap-4">
+          <button
+            type="button"
+            onClick={() => void spin()}
+            disabled={spinning}
+            className="rn-btn whitespace-nowrap border-2 border-pink bg-pink px-5 py-2 text-xs font-semibold uppercase text-pink-foreground transition hover:bg-[#111] hover:text-[#f4f1ea] disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pink"
+          >
+            {spinning ? "Spinning…" : "Spin again!"}
+          </button>
+          {state === "error" && (
+            <span className="text-xs text-[#f6e06a]">The reels got stuck - please spin again.</span>
+          )}
+        </div>
       </div>
     </section>
   );
