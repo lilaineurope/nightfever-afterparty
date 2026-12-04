@@ -124,52 +124,8 @@ html:has(.ap2) nav[aria-label="Breadcrumb"] {
   border-right: 2px solid var(--ap2-ink);
 }
 .ap2-pc {
-  background: #fff;
-  padding: 12px 12px 14px;
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.28);
-}
-.ap2-pc img {
-  width: 100%;
-  display: block;
-  aspect-ratio: 1;
-  object-fit: cover;
-}
-.ap2-se {
-  font-family: var(--font-mono-body);
-  font-size: 12px;
-  margin-top: 8px;
-  display: flex;
-  justify-content: space-between;
-}
-.ap2-name {
-  font-family: var(--font-flyer);
-  font-size: 26px;
-  line-height: 1.02;
-  margin: 2px 0 0;
-  overflow-wrap: anywhere;
-}
-.ap2-ds {
-  font-family: var(--font-mono-body);
-  font-size: 12px;
-  line-height: 1.35;
-  margin-top: 4px;
-  color: #444;
-}
-.ap2-rf {
-  font-family: var(--font-mono-body);
-  font-size: 11px;
-  margin-top: 6px;
-}
-.ap2-rf b {
-  background: var(--ap2-pink);
-  color: #fff;
-  padding: 0 4px;
-  font-weight: 600;
-}
-.ap2-rf i {
-  font-style: normal;
-  background: var(--ap2-yellow);
-  padding: 0 4px;
+  /* The list's own polaroid (.polaroid in styles.css, Polaroid in episode-block.tsx) - nothing restyled here. */
+  font-family: var(--font-type);
 }
 .ap2-right {
   padding: 28px;
@@ -1250,4 +1206,144 @@ html:has(.ap2) nav[aria-label="Breadcrumb"] {
 .ap2-wmep {
   font-family: var(--font-type);
   font-size: 12px;
+}
+
+/* "Released on WOW <date> · <length> · AFTERPARTY since <date>" on ONE line (baseline, Lisa 4 Dec 2026). Phones drop
+   "Released on" and set the line small enough to fit the column. */
+.ap2-dates {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+@media (max-width: 640px) {
+  .ap2-dates-rel {
+    display: none;
+  }
+  .ap2 .ap2-dates {
+    font-size: min(12.5px, calc((100vw - 76px) / 34));
+  }
+}
+
+/* Top of the drop inside the guest-quote box (baseline, Lisa 4 Dec 2026): the guests' ACTUAL polaroids (.polaroid from
+   the AFTERPARTY list, small), picture = click and expand what they said, name = their AFTERPARTY page. */
+.ap2-drops {
+  margin-top: 18px;
+}
+.ap2-pgrid {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 12px;
+}
+@media (max-width: 640px) {
+  .ap2-pgrid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .ap2-pgrid .polaroid-sm-name {
+    font-size: 9.5px;
+    overflow-wrap: normal;
+    hyphens: auto;
+  }
+}
+.ap2-pgrid .polaroid-sm {
+  font-family: var(--font-type);
+  color: var(--ap2-ink);
+  padding: 7% 7% 9%;
+}
+.ap2-pgrid .polaroid-sm.is-open {
+  box-shadow: 0 0 0 3px var(--ap2-pink), 0 10px 22px rgb(0 0 0 / 0.25);
+}
+.ap2-pgrid button.polaroid-photo {
+  width: 100%;
+  padding: 0;
+  border: 0;
+  cursor: pointer;
+}
+.polaroid-sm-se {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 8px;
+  font-size: 10px;
+  text-transform: uppercase;
+}
+.polaroid-sm-name {
+  display: block;
+  margin-top: 2px;
+  font-family: var(--font-flyer);
+  font-size: 13px;
+  line-height: 1.1;
+  text-transform: uppercase;
+  color: var(--ap2-ink);
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+.polaroid-sm-name:hover {
+  color: var(--ap2-pink);
+}
+.polaroid-sm-foot {
+  display: block;
+  margin-top: 3px;
+  font-size: 10.5px;
+  color: #555;
+}
+.ap2-dropsaid {
+  margin-top: 14px;
+  background: var(--ap2-card);
+  border: 2px solid var(--ap2-ink);
+  box-shadow: 4px 4px 0 var(--ap2-ink);
+  padding: 12px 14px;
+}
+.ap2-dropsaid-h {
+  font-family: var(--font-mono-body);
+  font-size: 12px;
+  margin-bottom: 6px;
+}
+.ap2-dropsaid li {
+  font-family: var(--font-type);
+  font-size: 14px;
+  line-height: 1.45;
+  padding: 4px 0;
+  border-top: 1px solid var(--ap2-rule);
+}
+.ap2-dropsaid li:first-child {
+  border-top: 0;
+}
+
+.ap2-pgrid .polaroid-photo .ap2-face {
+  width: 100%;
+  height: 100%;
+  border-radius: 0;
+}
+.ap2-pmore {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  cursor: pointer;
+  font-family: var(--font-flyer);
+  font-size: 14px;
+  color: var(--ap2-pink);
+  text-transform: uppercase;
+  min-height: 100%;
+}
+.ap2-pmore:hover {
+  color: var(--ap2-ink);
+}
+/* Work pieces: the picture is a button (click and expand) */
+.ap2-wbtn {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  text-align: inherit;
+  font: inherit;
+  color: inherit;
+}
+.ap2-wk.is-open,
+.ap2-wm.is-open .ap2-wbtn {
+  outline: 3px solid var(--ap2-pink);
+  outline-offset: 2px;
 }

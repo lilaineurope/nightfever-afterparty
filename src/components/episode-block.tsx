@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import { formatDate } from "@/lib/time";
 import { Link } from "@tanstack/react-router";
 import { EntityLink } from "./entity-link";
@@ -102,20 +103,51 @@ export function EpisodeBlock({ ep, stats, showDates = false, headingLevel = 3 }:
 
 
 /** The polaroid (Lisa, 22 Oct 2026): the guest's polaroid photo on an instant-print card, with the season line, name,
- *  the guest's description line, and references (pink) and mentions (marker yellow) written in the white strip. */
-function Polaroid({ ep, stats, Heading = "span", tilt = "", className = "" }: {
+ *  the guest's description line, and references (pink) and mentions (marker yellow) written in the white strip.
+ *  The SAME polaroid sits on the AFTERPARTY list and on the guest's own page (baseline, Lisa 4 Dec 2026). */
+export function Polaroid({ ep, stats, Heading = "span", tilt = "", className = "", compact, onPhoto, open, foot }: {
   ep: Episode;
-  stats: EpisodeStats;
-  Heading?: "h2" | "h3" | "span";
+  stats?: EpisodeStats;
+  Heading?: "h1" | "h2" | "h3" | "span";
   tilt?: string;
   className?: string;
+  /** Small version (Top of the drop rows): photo, S · E line and name only - the name links to the AFTERPARTY page. */
+  compact?: boolean;
+  /** The photo is a button (click and expand, Lisa 4 Dec 2026). */
+  onPhoto?: (() => void) | undefined;
+  open?: boolean;
+  /** A line written under the name in the compact version. */
+  foot?: ReactNode;
 }) {
-  const photo = polaroidThumb(ep.id, 512);
+  const photo = polaroidThumb(ep.id, compact ? 240 : 512);
   const line = guestLine(ep.id);
+  const img = photo && <img src={photo} alt={ep.guest} width={compact ? 240 : 512} height={compact ? 240 : 512} loading="lazy" />;
+  if (compact)
+    return (
+      <div className={`polaroid polaroid-sm ${className}`}>
+        {onPhoto ? (
+          <button type="button" className="polaroid-photo" onClick={onPhoto} aria-expanded={open} aria-label={`What ${ep.guest} said`}>
+            {img}
+          </button>
+        ) : (
+          <span className="polaroid-photo">{img}</span>
+        )}
+        <span className="polaroid-sm-se">
+          <span>
+            S{ep.season} · E{ep.episode}{ep.part}
+          </span>
+          <span>{afterpartyNumber(ep.id)}</span>
+        </span>
+        <Link to={episodePath(ep.id)} className="polaroid-sm-name">
+          {stageName(ep.guest)}
+        </Link>
+        {foot && <span className="polaroid-sm-foot">{foot}</span>}
+      </div>
+    );
   return (
     <div className={`polaroid ${tilt} ${className}`}>
       <span className="polaroid-photo">
-        {photo && <img src={photo} alt={ep.guest} width={512} height={512} loading="lazy" />}
+        {img}
       </span>
       <span className="mt-3.5 flex items-baseline justify-between text-xs uppercase">
         <span>
@@ -130,8 +162,8 @@ function Polaroid({ ep, stats, Heading = "span", tilt = "", className = "" }: {
       <Heading className="mt-0.5 block font-[family-name:var(--font-flyer)] text-[26px] uppercase leading-tight">{ep.guest}</Heading>
       {line && <span className="mt-1.5 block text-[13.5px] leading-snug text-cream/75">{line}</span>}
       <span className="mt-2 block text-[13px]">
-        <span className="bg-pink px-1 text-pink-foreground">{stats.references}</span> references ·{" "}
-        <span className="bg-highlight px-1 text-cream">{stats.mentions}</span> mentions
+        <span className="bg-pink px-1 text-pink-foreground">{stats?.references ?? 0}</span> references ·{" "}
+        <span className="bg-highlight px-1 text-cream">{stats?.mentions ?? 0}</span> mentions
       </span>
     </div>
   );

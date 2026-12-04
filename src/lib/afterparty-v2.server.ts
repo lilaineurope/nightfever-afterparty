@@ -226,7 +226,24 @@ export async function afterpartyV2(id: string): Promise<Ap2View | null> {
       host,
     };
   };
-  const guestQuotes = content.guestQuotes.slice(0, content.quotesMax ?? 6).map((x) => quoteOf(x));
+  // Baseline (Lisa 4 Dec 2026): at most 9 quotes, from as many different people as possible - one each first, then a
+  // second each, and a third or more only when that is what it takes to fill 9.
+  const QUOTES_MAX = 9;
+  const pickQuotes = <Q extends { who: string }>(qs: Q[], max: number): Q[] => {
+    const out: Q[] = [];
+    for (let round = 1; out.length < max && out.length < qs.length; round++) {
+      const seen = new Map<string, number>();
+      for (const q of qs) {
+        const n = (seen.get(q.who) ?? 0) + 1;
+        seen.set(q.who, n);
+        if (n === round && out.length < max) out.push(q);
+      }
+      if (round > qs.length) break;
+    }
+    // keep the hand-made order
+    return qs.filter((q) => out.includes(q));
+  };
+  const guestQuotes = pickQuotes(content.guestQuotes, Math.min(QUOTES_MAX, content.quotesMax ?? QUOTES_MAX)).map((x) => quoteOf(x));
   const hostQuotes =
     guestQuotes.length < 6
       ? (content.hostQuotes ?? [])
@@ -244,6 +261,8 @@ export async function afterpartyV2(id: string): Promise<Ap2View | null> {
         face: NO_GANG.has(stageName(e.guest)) ? undefined : faceOf(b.host),
         mentions: b.mentions,
         count: b.count,
+        // What they said, for the click-and-expand under their polaroid (Lisa, 4 Dec 2026).
+        said: b.moments.slice(0, 4).map((m) => ({ time: m.time, text: m.context })),
       };
     })
     .sort((a, b) => b.mentions - a.mentions || b.count - a.count);
@@ -274,6 +293,8 @@ export async function afterpartyV2(id: string): Promise<Ap2View | null> {
       mentions: r.mentions,
       line: short(r.context, 110),
       time: r.time,
+      said: r.context,
+      guestEp: slug ? afterpartyForSlug(slug) : undefined,
     };
   };
   // Baseline (Lisa 2 Dec): "The people <First> talks about" and "people <First> names" are ONE box, nobody twice:
@@ -286,14 +307,16 @@ export async function afterpartyV2(id: string): Promise<Ap2View | null> {
   const rest = people.filter((r) => !gangNames.has(r.name));
   const top = rest.slice(0, 10).map(asPerson);
   const andPeople = rest.slice(10, 30).map((r) => ({ name: r.name, slug: slugOf(r.name) }));
+  // Baseline (Lisa 4 Dec 2026): everyone as a polaroid box, most mentioned first (2 rows, then "more").
+  const peopleAll = people.map(asPerson).map((p) => ({ ...p, pic: p.face ? (picOf(p.slug) ?? p.face) : undefined }));
 
   // <First>'s work: one row of stamps, the real Library cover behind each.
-  const refTime = (n: string, slug?: string) =>
-    timed.find((r) => r.name === n || (slug && slugOf(r.name) === slug))?.time;
+  const refOf = (n: string, slug?: string) => timed.find((r) => r.name === n || (slug && slugOf(r.name) === slug));
+  const refTime = (n: string, slug?: string) => refOf(n, slug)?.time;
   const work: Ap2Work[] = worksOf(guest.slug, (n) => coverFor(n)?.src ?? sleeveFor(n)?.src)
     .filter((w) => !w.offShow || content.work?.includes(w.name))
     .filter((w) => !content.workOut?.includes(w.name))
-    .slice(0, 6)
+    // No cap: full rows show, the rest opens with "more" (baseline, Lisa 4 Dec 2026).
     .map((w) => ({
       name: w.name.replace(/\s*\((column|film|TV series|book|album)\)$/i, ""),
       slug: w.slug,
@@ -301,6 +324,7 @@ export async function afterpartyV2(id: string): Promise<Ap2View | null> {
       year: w.year,
       cover: w.cover,
       time: refTime(w.name, w.slug),
+      said: refOf(w.name, w.slug)?.context,
     }));
   const workNames = new Set(worksOf(guest.slug).map((w) => w.name));
 
@@ -512,6 +536,7 @@ export async function afterpartyV2(id: string): Promise<Ap2View | null> {
     took,
     mentorScore,
     gang,
+    peopleAll,
     top,
     peopleTotal: people.length,
     andPeople,

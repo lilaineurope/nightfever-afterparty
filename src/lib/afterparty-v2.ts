@@ -97,6 +97,10 @@ export type Ap2Person = Ap2Name & {
   mentions: number;
   line: string;
   time: string;
+  /** What the guest said about them (click and expand under the polaroid). */
+  said?: string | undefined;
+  /** Their own AFTERPARTY, when they were a guest (their actual polaroid). */
+  guestEp?: string | undefined;
 };
 
 export type Ap2Work = {
@@ -107,6 +111,8 @@ export type Ap2Work = {
   year?: string | undefined;
   cover?: string | undefined;
   time?: string | undefined;
+  /** What was said about it in the episode (click and expand). */
+  said?: string | undefined;
 };
 
 export type Ap2Ticket = Ap2Name & {
@@ -206,6 +212,7 @@ export type Ap2View = {
     face?: string | undefined;
     mentions: number;
     count: number;
+    said: { time: string; text: string }[];
   }[];
   andNames: Ap2Quote[];
   story: { when: string; text: string; time: string }[];
@@ -214,6 +221,7 @@ export type Ap2View = {
   mentorScore?:
     { score: number; helped: number; voices: number; rank: number; of: number } | undefined;
   gang: Ap2Person[];
+  peopleAll: Ap2Person[];
   top: Ap2Person[];
   peopleTotal: number;
   andPeople: Ap2Name[];
