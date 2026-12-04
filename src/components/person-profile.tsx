@@ -11,7 +11,6 @@ import { QuoteName } from "@/components/quote-name";
 import { ProfileVideos } from "@/components/profile-videos";
 
 const h = "text-xs font-semibold uppercase tracking-[0.2em] text-pink";
-const TILT = [-2, 1.5, -1, 2, -1.5, 1];
 /** At most nine boxes on the wall (Lisa's quote-wall rule); a More button opens the rest. */
 const SHOW = 9;
 
@@ -75,11 +74,10 @@ export function PersonProfileSections({ m, name, faces, more = [], saidOnTop = f
                 <figure
                   key={`${s.episode}-${s.time}`}
                   className="relative border-2 border-[#111] bg-[#f6f0ea] p-5 pt-8 text-[#111] shadow-[5px_6px_0_#111]"
-                  style={{ transform: `rotate(${TILT[i % TILT.length]}deg)` }}
                 >
-                  <span aria-hidden="true" className="absolute -top-4 left-1/2 h-7 w-24 -translate-x-1/2 rotate-3 bg-[rgba(240,230,200,.9)] shadow" />
+                  <span aria-hidden="true" className="absolute -top-4 left-1/2 h-7 w-24 -translate-x-1/2 bg-[rgba(240,230,200,.9)] shadow" />
                   {pol && (
-                    <Link to={episodePath(ep.id)} aria-hidden="true" tabIndex={-1} className="absolute -right-4 -top-6 block w-16 rotate-6 border-2 border-[#111] shadow-[3px_3px_0_#111] transition hover:-translate-y-0.5">
+                    <Link to={episodePath(ep.id)} aria-hidden="true" tabIndex={-1} className="absolute -right-4 -top-6 block w-16 border-2 border-[#111] shadow-[3px_3px_0_#111] transition hover:-translate-y-0.5">
                       <img src={pol} alt="" loading="lazy" className="block w-full" />
                     </Link>
                   )}

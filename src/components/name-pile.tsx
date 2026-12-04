@@ -4,9 +4,7 @@ import { EntityLink } from "@/components/entity-link";
 import { linkToSlug, useLinks } from "@/lib/link-index";
 import { TicketPhoto } from "@/components/club-ticket";
 
-const chip =
-  "rounded-full border border-border bg-secondary px-3 py-1 text-xs text-secondary-foreground transition hover:border-pink hover:bg-pink hover:text-pink-foreground";
-const TILT = [-3, 2, -1.5, 2.5, -2, 1];
+const chip = "rounded-full border border-border bg-secondary px-3 py-1 text-xs text-secondary-foreground transition hover:border-pink hover:bg-pink hover:text-pink-foreground";
 
 /** The names in a story box (rooms, who they lifted up, a club's stage, "also" lists) as a pile of small polaroids
  *  (Lisa, 27 Nov 2026: make the pages "cohesive and sticky"): every name that has a picture on the site - a person's
@@ -120,10 +118,7 @@ function Face({
   // A club: a photo ticket, ADMIT ONE and its name printed over the photo (Lisa, 4 Dec 2026, "3": polaroids are for people).
   if (face.ticket)
     return (
-      <span
-        className="nf-tix nf-tix-s"
-        style={{ transform: `rotate(${TILT[i % TILT.length]}deg)` }}
-      >
+      <span className="nf-tix nf-tix-s">
         <TicketPhoto src={face.src} framed={face.framed} />
         <span className="nf-tix-band">
           <span className="nf-tix-adm">Admit one</span>
@@ -134,7 +129,6 @@ function Face({
   return (
     <span
       className="block border border-[#111]/15 bg-white p-1 pb-1.5 shadow-[2px_3px_0_#111] transition-transform group-hover:rotate-0 group-hover:shadow-[3px_4px_0_var(--pink,#e0007a)]"
-      style={{ transform: `rotate(${TILT[i % TILT.length]}deg)` }}
     >
       <span className="block aspect-square w-full overflow-hidden">
         {face.mast ? (
@@ -186,7 +180,6 @@ function Blank({ name, i }: { name: string; i: number }) {
   return (
     <span
       className="block border border-[#111]/15 bg-white p-1 pb-1.5 shadow-[2px_3px_0_#111] transition-transform group-hover:rotate-0 group-hover:shadow-[3px_4px_0_var(--pink,#e0007a)]"
-      style={{ transform: `rotate(${TILT[i % TILT.length]}deg)` }}
     >
       <span className="flex aspect-square w-full items-center justify-center bg-[#ece6dc] font-[family-name:var(--font-flyer)] text-2xl text-[#111]/45 transition-colors group-hover:text-pink">
         {initials}

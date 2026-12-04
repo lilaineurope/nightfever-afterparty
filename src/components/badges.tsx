@@ -39,7 +39,7 @@ function BigStamp({ ink, title, line, rank, seed, label }: { ink: string; title:
   return (
     <svg viewBox="0 0 240 170" role="img" aria-label={label} className="h-24 w-auto shrink-0 sm:h-28">
       <defs><Ink id={id} seed={seed} patchy /></defs>
-      <g transform="rotate(-8 120 85)" filter={`url(#ink${id})`} mask={`url(#mask${id})`} fill={ink}>
+      <g filter={`url(#ink${id})`} mask={`url(#mask${id})`} fill={ink}>
         <rect x="22" y="30" width="196" height="110" rx="10" fill="none" stroke={ink} strokeWidth="6" />
         <rect x="32" y="40" width="176" height="90" rx="6" fill="none" stroke={ink} strokeWidth="2" />
         <text x="120" y="70" textAnchor="middle" fontFamily="var(--font-flyer)" fontSize={title.length > 12 ? 17 : 22}>{title}</text>

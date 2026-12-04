@@ -36,9 +36,9 @@ function Index() {
             <br />
             Fever
             <br />
-            {/* "Afterparty" box (Lisa, 21 Oct): solid pink letters on a black box, tilted, whose offset shadow is cut
+            {/* "Afterparty" box (Lisa, 21 Oct): solid pink letters on a black box, straight since 4 Dec 2026 (Lisa: no tilted boxes), whose offset shadow is cut
                 out of a halftone photocopy of the jukebox collage */}
-            <span className="relative mt-[0.12em] inline-block -rotate-[1.5deg] text-[11.6cqw] leading-[0.95]">
+            <span className="relative mt-[0.12em] inline-block text-[11.6cqw] leading-[0.95]">
               <span
                 aria-hidden="true"
                 className="absolute inset-0 translate-x-[0.1em] translate-y-[0.11em] bg-cover bg-center"

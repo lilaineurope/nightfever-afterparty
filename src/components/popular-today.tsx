@@ -10,7 +10,6 @@ import { TicketPhoto } from "@/components/club-ticket";
 // 2026: "we also include any other pages like clubs or libary items"). Quiet days are topped up with this week's most visited
 // pages. Just the polaroid: no visit counts and no line under the heading (Lisa, 29 Nov 2026: "dont show the amount of
 // visits just the polaroid", "remove that ... line underneath most popular today").
-const CARD_TILT = ["rotate-1", "-rotate-[0.5deg]", "-rotate-1"];
 
 function Photo({ p }: { p: PopularPick }) {
   // No picture yet: the name, typed big on pink, so every popular page still gets its box.
@@ -61,12 +60,12 @@ export function PopularToday({ picks }: { picks: PopularPick[] }) {
         Most popular today
       </h2>
       <div className="mt-7 grid gap-7 sm:grid-cols-2 lg:grid-cols-3">
-        {picks.map((p, i) => (
+        {picks.map((p) => (
           <a
             key={p.key}
             href={p.href}
             onClick={go(p.href)}
-            className={`polaroid-link group block transition hover:-translate-y-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pink ${CARD_TILT[i % CARD_TILT.length]}`}
+            className={`polaroid-link group block transition hover:-translate-y-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pink`}
           >
             {p.pic?.ticket ? (
               // A club: a photo ticket, ADMIT ONE and its name printed over the photo (Lisa, 4 Dec 2026, "3": polaroids are for people).

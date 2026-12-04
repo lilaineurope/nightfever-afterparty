@@ -12,7 +12,6 @@ import { QuoteName } from "@/components/quote-name";
 // B's "Around the corner" with walking distances and the Timeline box. Data: src/lib/place-view.server.ts.
 
 const h = "text-xs font-semibold uppercase tracking-[0.2em] text-pink";
-const TILT = [-2, 1.5, -1, 2, -1.5, 1, -2, 1.5, -1];
 
 /** The drawn map behind the name card: the place in pink, clubs as black dots, other places as open dots. Pins are
  *  approximate, from the public address; the street grid is drawn, not traced. */
@@ -76,8 +75,8 @@ export function PlaceSections({ p, name, events }: { p: PlaceView; name: string;
         <section className="pt-6">
           <h2 className={`${h} text-center`}>Who was there</h2>
           <div className="mt-8 flex flex-wrap justify-center gap-5">
-            {p.who.slice(0, 12).map((w, i) => (
-              <Link key={w.episode} to={episodePath(w.episode as never)} className="place-polaroid" style={{ transform: `rotate(${TILT[i % TILT.length]}deg)` }}>
+            {p.who.slice(0, 12).map((w) => (
+              <Link key={w.episode} to={episodePath(w.episode as never)} className="place-polaroid">
                 {w.polaroid ? <img src={w.polaroid} alt="" loading="lazy" width={240} height={240} /> : <span className="place-polaroid-blank" aria-hidden="true" />}
                 <span className="place-polaroid-name">{w.guest}</span>
                 <span className="place-polaroid-ep">{w.short}</span>
@@ -101,15 +100,14 @@ export function PlaceSections({ p, name, events }: { p: PlaceView; name: string;
         <section>
           <h2 className={`${h} text-center`}>What the guests say</h2>
           <div className={boxes.length === 1 ? "mx-auto mt-10 grid max-w-sm gap-10" : boxes.length === 2 ? "mx-auto mt-10 grid max-w-3xl gap-10 sm:grid-cols-2" : "mt-10 grid gap-10 sm:grid-cols-2 lg:grid-cols-3"}>
-            {boxes.map((w, i) => (
+            {boxes.map((w) => (
               <figure
                 key={w.episode}
                 className="relative border-2 border-[#111] bg-[#f6f0ea] p-5 pt-8 text-[#111] shadow-[5px_6px_0_#111]"
-                style={{ transform: `rotate(${TILT[i % TILT.length]! / 2}deg)` }}
               >
-                <span aria-hidden="true" className="absolute -top-4 left-1/2 h-7 w-24 -translate-x-1/2 rotate-3 bg-[rgba(240,230,200,.9)] shadow" />
+                <span aria-hidden="true" className="absolute -top-4 left-1/2 h-7 w-24 -translate-x-1/2 bg-[rgba(240,230,200,.9)] shadow" />
                 {w.polaroid && (
-                  <Link to={episodePath(w.episode as never)} aria-hidden="true" tabIndex={-1} className="absolute -right-4 -top-6 block w-16 rotate-6 border-2 border-[#111] shadow-[3px_3px_0_#111] transition hover:-translate-y-0.5">
+                  <Link to={episodePath(w.episode as never)} aria-hidden="true" tabIndex={-1} className="absolute -right-4 -top-6 block w-16 border-2 border-[#111] shadow-[3px_3px_0_#111] transition hover:-translate-y-0.5">
                     <img src={w.polaroid} alt="" loading="lazy" className="block w-full" />
                   </Link>
                 )}

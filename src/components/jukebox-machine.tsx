@@ -538,7 +538,7 @@ export function JukeboxMachine({
             </i>
             {m && (
               <small>
-                in {code} <Timestamp episodeId={ep.id} time={m.time} className="jbx-ts" />
+                in {code} <Timestamp episodeId={ep.id} time={m.time} />
                 {seen}
               </small>
             )}
@@ -570,7 +570,7 @@ export function JukeboxMachine({
               {e.m.context ? ` · ${e.m.context}` : ""}
             </i>
             <small>
-              in {code} <Timestamp episodeId={ep.id} time={e.m.time} className="jbx-ts" />
+              in {code} <Timestamp episodeId={ep.id} time={e.m.time} />
               {seen}
             </small>
           </div>
@@ -599,7 +599,7 @@ export function JukeboxMachine({
           <small>
             {c.time ? (
               <>
-                in {code} <Timestamp episodeId={ep.id} time={c.time} className="jbx-ts" />
+                in {code} <Timestamp episodeId={ep.id} time={c.time} />
               </>
             ) : (
               <>in {code}</>
@@ -652,7 +652,7 @@ export function JukeboxMachine({
                   {clip.time && clip.ep && (
                     <p className="jbx-drop">
                       dropped in {stageName(episodeById(clip.ep).guest)}&rsquo;s episode, S{episodeById(clip.ep).season}E{episodeById(clip.ep).episode}{episodeById(clip.ep).part}{" "}
-                      <Timestamp episodeId={clip.ep} time={clip.time} className="jbx-ts" />
+                      <Timestamp episodeId={clip.ep} time={clip.time} />
                     </p>
                   )}
                 </>
@@ -664,7 +664,7 @@ export function JukeboxMachine({
               {!clip && shownAt && !(club && !now) && (
                 <p className="jbx-drop">
                   dropped {shownItem.mentions || 1}× on Night Fever · {ep && shownAt.episodeId === ep.id ? "in" : "first by"} {shownAt.guest}, {shownAt.code}{" "}
-                  <Timestamp episodeId={shownAt.episodeId} time={shownAt.time} className="jbx-ts" />
+                  <Timestamp episodeId={shownAt.episodeId} time={shownAt.time} />
                 </p>
               )}
             </div>
@@ -762,7 +762,7 @@ export function JukeboxMachine({
                           {s.guest && (
                             <>
                               {" · "}
-                              <Link {...cardTo(s.guest.slug)} className="jbx-ts">Night Fever guest: {s.guest.label} →</Link>
+                              <Link {...cardTo(s.guest.slug)}>Night Fever guest: {s.guest.label} →</Link>
                             </>
                           )}
                         </small>

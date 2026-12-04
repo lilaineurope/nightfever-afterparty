@@ -19,7 +19,7 @@ export function TipBox({ className = "" }: { className?: string }) {
       <div className="relative w-full max-w-[400px] border-[3px] border-gold bg-card px-6 py-6 shadow-[8px_10px_0_var(--color-gold)]">
         <span
           aria-hidden="true"
-          className="absolute -right-3 -top-5 rotate-[8deg] bg-pink px-3 py-1 font-[family-name:var(--font-flyer)] text-xl uppercase text-pink-foreground"
+          className="absolute -right-3 -top-5 bg-pink px-3 py-1 font-[family-name:var(--font-flyer)] text-xl uppercase text-pink-foreground"
         >
           tip!
         </span>
