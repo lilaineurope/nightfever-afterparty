@@ -11,12 +11,16 @@ import {
   type CSSProperties,
   type ReactNode,
 } from "react";
-import { playEpisodeAt, Timestamp, TimestampLabel, useEpisodePlayer } from "@/components/episode-player";
+import {
+  playEpisodeAt,
+  Timestamp,
+  TimestampLabel,
+  useEpisodePlayer,
+} from "@/components/episode-player";
 import { CoverFace } from "@/components/cover-face";
 import { RoomsMapSection } from "@/components/map-sections";
 import { ShareButton } from "@/components/share-button";
 import { SiteFooter } from "@/components/site-footer";
-import { SiteSearch } from "@/components/site-search";
 import { cardTo } from "@/lib/card-link";
 import { episodeById, episodePath } from "@/data/episodes";
 import type { EpisodeStats } from "@/data/episode-stats";
@@ -233,19 +237,6 @@ export function AfterpartyV2Page({ v }: { v: Ap2View }) {
 
   return (
     <main className="ap2">
-      <nav className="ap2-menu" aria-label="Site">
-        <Link to="/" className="ap2-logo">
-          Night Fever fan page
-        </Link>
-        <span>
-          <Link to="/episodes" className="ap2-menu-on">
-            AFTERPARTY
-          </Link>
-          <Link to="/guestbook">Guestbook</Link>
-          {/* The site search stays in the menu (Lisa, 4 Dec 2026), as on every other page. */}
-          <SiteSearch className="ap2-search" />
-        </span>
-      </nav>
       <div className="ap2-wrap">
         <header className="ap2-card">
           <div className="ap2-left">
@@ -265,7 +256,10 @@ export function AfterpartyV2Page({ v }: { v: Ap2View }) {
                 Fame honour and the guest's ranking; Great Connector is one small typewriter line. */}
             {(() => {
               const parts = (v.badge ?? "").replace(/ · #/g, " #").split(" · ").filter(Boolean);
-              const top = [...parts.filter((b) => !/CONNECTOR/i.test(b)), ...(v.rank ? [v.rank.toUpperCase()] : [])];
+              const top = [
+                ...parts.filter((b) => !/CONNECTOR/i.test(b)),
+                ...(v.rank ? [v.rank.toUpperCase()] : []),
+              ];
               const con = parts.find((b) => /CONNECTOR/i.test(b));
               return (
                 <>
@@ -293,7 +287,8 @@ export function AfterpartyV2Page({ v }: { v: Ap2View }) {
             })()}
             <p className="ap2-dates">
               {/* One line (baseline, Lisa 4 Dec 2026) */}
-              <span className="ap2-dates-rel">Released on </span>WOW {v.released} · {v.runtime} · AFTERPARTY since {v.since}
+              <span className="ap2-dates-rel">Released on </span>WOW {v.released} · {v.runtime} ·
+              AFTERPARTY since {v.since}
             </p>
             {/* The "Top of the drop" line is gone (Lisa 4 Dec 2026); its ranking sits in the pink label. */}
             <p className="ap2-intro">
@@ -742,25 +737,43 @@ function WorkRow({ v }: { v: Ap2View }) {
             w.type === "MUSIC" ? (
               <LpCover name={w.name} year={w.year} src={w.cover} tint={i} />
             ) : w.type === "FILM" || w.type === "TV" ? (
-              <FilmFrame name={w.name} year={w.year} src={w.cover} tag={w.type === "TV" ? "TV" : "Film"} />
+              <FilmFrame
+                name={w.name}
+                year={w.year}
+                src={w.cover}
+                tag={w.type === "TV" ? "TV" : "Film"}
+              />
             ) : null;
           if (media)
             return (
-              <div key={w.name} className={`ap2-wm ${w.type === "MUSIC" ? "lp" : "f35"} ${isOpen ? "is-open" : ""}`}>
+              <div
+                key={w.name}
+                className={`ap2-wm ${w.type === "MUSIC" ? "lp" : "f35"} ${isOpen ? "is-open" : ""}`}
+              >
                 <button type="button" className="ap2-wbtn" onClick={toggle} aria-expanded={isOpen}>
                   {media}
                 </button>
                 {w.time && (
                   <span className="ap2-wmt">
-                    {w.type !== "MUSIC" && <span className="ap2-wmep">{v.code.replace(" · ", " ")} </span>}
+                    {w.type !== "MUSIC" && (
+                      <span className="ap2-wmep">{v.code.replace(" · ", " ")} </span>
+                    )}
                     <T ep={v.id} t={w.time} />
                   </span>
                 )}
               </div>
             );
           return (
-            <div key={w.name} className={`ap2-wk ${w.cover ? "cv" : ""} ${isOpen ? "is-open" : ""}`}>
-              <button type="button" className="ap2-wkl ap2-wbtn" onClick={toggle} aria-expanded={isOpen}>
+            <div
+              key={w.name}
+              className={`ap2-wk ${w.cover ? "cv" : ""} ${isOpen ? "is-open" : ""}`}
+            >
+              <button
+                type="button"
+                className="ap2-wkl ap2-wbtn"
+                onClick={toggle}
+                aria-expanded={isOpen}
+              >
                 {w.cover && <img src={w.cover} alt="" loading="lazy" />}
                 <span
                   className={`ap2-stamp ${i % 2 ? "k" : "p"} ${w.name.length > 40 ? "xl" : w.name.length > 22 ? "l" : ""}`}
@@ -812,7 +825,10 @@ function useCols(fallback: number) {
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
-    const read = () => setCols(Math.max(1, getComputedStyle(el).gridTemplateColumns.split(" ").filter(Boolean).length));
+    const read = () =>
+      setCols(
+        Math.max(1, getComputedStyle(el).gridTemplateColumns.split(" ").filter(Boolean).length),
+      );
     read();
     const ro = new ResizeObserver(read);
     ro.observe(el);
@@ -822,7 +838,15 @@ function useCols(fallback: number) {
 }
 
 /** What was said, opened under a row by a click on a picture (click and expand). */
-function SaidBox({ head, ep, said }: { head: ReactNode; ep: string; said: { time?: string | undefined; text: string }[] }) {
+function SaidBox({
+  head,
+  ep,
+  said,
+}: {
+  head: ReactNode;
+  ep: string;
+  said: { time?: string | undefined; text: string }[];
+}) {
   return (
     <div className="ap2-dropsaid">
       <p className="ap2-dropsaid-h">{head}</p>
@@ -878,11 +902,21 @@ function PolaroidGrid({ items }: { items: GridItem[] }) {
                 foot={x.foot}
               />
             );
-          const pic = x.pic ? <img src={x.pic} alt="" loading="lazy" /> : <Face src={undefined} label={x.name} />;
+          const pic = x.pic ? (
+            <img src={x.pic} alt="" loading="lazy" />
+          ) : (
+            <Face src={undefined} label={x.name} />
+          );
           return (
             <div key={x.key} className={`polaroid polaroid-sm ${isOpen ? "is-open" : ""}`}>
               {toggle ? (
-                <button type="button" className="polaroid-photo" onClick={toggle} aria-expanded={isOpen} aria-label={`What was said about ${x.name}`}>
+                <button
+                  type="button"
+                  className="polaroid-photo"
+                  onClick={toggle}
+                  aria-expanded={isOpen}
+                  aria-label={`What was said about ${x.name}`}
+                >
                   {pic}
                 </button>
               ) : (
@@ -905,7 +939,11 @@ function PolaroidGrid({ items }: { items: GridItem[] }) {
           );
         })}
         {items.length > cap && (
-          <button type="button" className="polaroid polaroid-sm ap2-pmore" onClick={() => setAll(!all)}>
+          <button
+            type="button"
+            className="polaroid polaroid-sm ap2-pmore"
+            onClick={() => setAll(!all)}
+          >
             {all ? "less" : `+ ${items.length - (cap - 1)} more`}
           </button>
         )}
@@ -926,7 +964,10 @@ function DropRows({ v }: { v: Ap2View }) {
           name: r.guest,
           slug: r.slug,
           guestEp: r.episode,
-          foot: r.mentions > 0 ? `${r.mentions} mention${r.mentions === 1 ? "" : "s"}` : `named ${r.count}×`,
+          foot:
+            r.mentions > 0
+              ? `${r.mentions} mention${r.mentions === 1 ? "" : "s"}`
+              : `named ${r.count}×`,
           said: r.said,
           saidEp: r.episode,
           saidHead: (
@@ -1001,7 +1042,11 @@ function LibraryJukebox({ v }: { v: Ap2View }) {
       const best = () => {
         const blocks = [...s.querySelectorAll<HTMLElement>(".ap2-big span, .ap2-sub2")].map((e) => {
           const r = e.getBoundingClientRect();
-          return { top: r.top - S.top - gap, bottom: r.bottom - S.top + gap, right: r.right - S.left + gap };
+          return {
+            top: r.top - S.top - gap,
+            bottom: r.bottom - S.top + gap,
+            right: r.right - S.left + gap,
+          };
         });
         const fits = (w: number) => {
           const h = w / ar;
@@ -1080,12 +1125,7 @@ function LibraryJukebox({ v }: { v: Ap2View }) {
               </h3>
               <div className="ap2-tiles">
                 {v.library.map((t) =>
-                  tile(
-                    t,
-                    t.time && (
-                      <TimestampLabel time={t.time} className="ap2-tstat" />
-                    ),
-                  ),
+                  tile(t, t.time && <TimestampLabel time={t.time} className="ap2-tstat" />),
                 )}
               </div>
             </>

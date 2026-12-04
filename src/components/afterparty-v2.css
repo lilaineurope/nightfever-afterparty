@@ -13,9 +13,7 @@
   font-family: var(--font-type);
   min-height: 100vh;
 }
-html:has(.ap2) header.sticky {
-  display: none;
-}
+/* Baseline v3 (Lisa 4 Dec 2026): the guest pages use the same site header as every other page. */
 .ap2 a:not(.map-btn) {
   color: inherit;
 }
@@ -30,82 +28,6 @@ html:has(.ap2) nav[aria-label="Breadcrumb"] {
   padding: 0;
   cursor: pointer;
 }
-.ap2-menu {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  max-width: 1072px;
-  margin: 0 auto;
-  padding: 14px 16px;
-  border-bottom: 2px solid var(--ap2-ink);
-}
-.ap2-menu {
-  max-width: none;
-  padding: 14px max(16px, calc((100% - 1072px) / 2));
-}
-.ap2-logo {
-  font-family: var(--font-flyer);
-  background: var(--ap2-ink);
-  color: #fff !important;
-  padding: 4px 10px;
-  font-size: 14px;
-  text-transform: uppercase;
-  transform: none;
-  display: inline-block;
-}
-.ap2-menu span a {
-  font-family: var(--font-mono-body);
-  font-size: 13px;
-  margin-left: 18px;
-}
-.ap2-menu span a:hover {
-  color: var(--ap2-pink);
-}
-.ap2-menu > span {
-  display: inline-flex;
-  align-items: center;
-}
-.ap2 .ap2-menu .ap2-search {
-  margin-left: 18px;
-  border: 1px solid var(--ap2-rule);
-  border-radius: 6px;
-  padding: 5px 8px;
-  display: inline-flex;
-  align-items: center;
-}
-.ap2 .ap2-menu .ap2-search:hover {
-  color: var(--ap2-pink);
-  border-color: var(--ap2-pink);
-}
-.ap2-menu-on {
-  color: var(--ap2-pink) !important;
-  font-weight: 600;
-}
-/* Phones (4 Dec 2026): logo on one line, tighter links, wrap rather than scroll sideways. */
-@media (max-width: 639px) {
-  .ap2-menu {
-    flex-wrap: wrap;
-    gap: 6px 8px;
-    padding-top: 10px;
-    padding-bottom: 10px;
-  }
-  .ap2-logo {
-    white-space: nowrap;
-    font-size: 11px;
-    padding: 3px 6px;
-  }
-  .ap2-menu > span {
-    margin-left: auto;
-  }
-  .ap2-menu span a {
-    font-size: 12px;
-    margin-left: 10px;
-  }
-  .ap2 .ap2-menu .ap2-search {
-    margin-left: 8px;
-  }
-}
-
 .ap2-wrap {
   max-width: 1000px;
   margin: 0 auto;

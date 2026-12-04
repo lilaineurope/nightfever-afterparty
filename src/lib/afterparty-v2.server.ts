@@ -179,7 +179,10 @@ export async function afterpartyV2(id: string): Promise<Ap2View | null> {
           ? "GREAT CONNECTOR · HALL OF FAME TOP 100"
           : undefined;
   // Baseline v3 (Lisa 4 Dec 2026): the guest's ranking goes into the pink label on top.
-  const rank = about?.dropRanking && !about.isHost ? `#${about.dropRanking.rank} of ${about.dropRanking.of}` : undefined;
+  const rank =
+    about?.dropRanking && !about.isHost
+      ? `#${about.dropRanking.rank} of ${about.dropRanking.of}`
+      : undefined;
   const drop =
     about && about.dropMentions > 0
       ? about.isHost
@@ -245,7 +248,10 @@ export async function afterpartyV2(id: string): Promise<Ap2View | null> {
     // keep the hand-made order
     return qs.filter((q) => out.includes(q));
   };
-  const guestQuotes = pickQuotes(content.guestQuotes, Math.min(QUOTES_MAX, content.quotesMax ?? QUOTES_MAX)).map((x) => quoteOf(x));
+  const guestQuotes = pickQuotes(
+    content.guestQuotes,
+    Math.min(QUOTES_MAX, content.quotesMax ?? QUOTES_MAX),
+  ).map((x) => quoteOf(x));
   const hostQuotes =
     guestQuotes.length < 6
       ? (content.hostQuotes ?? [])
@@ -310,10 +316,13 @@ export async function afterpartyV2(id: string): Promise<Ap2View | null> {
   const top = rest.slice(0, 10).map(asPerson);
   const andPeople = rest.slice(10, 30).map((r) => ({ name: r.name, slug: slugOf(r.name) }));
   // Baseline (Lisa 4 Dec 2026): everyone as a polaroid box, most mentioned first (2 rows, then "more").
-  const peopleAll = people.map(asPerson).map((p) => ({ ...p, pic: p.face ? (picOf(p.slug) ?? p.face) : undefined }));
+  const peopleAll = people
+    .map(asPerson)
+    .map((p) => ({ ...p, pic: p.face ? (picOf(p.slug) ?? p.face) : undefined }));
 
   // <First>'s work: one row of stamps, the real Library cover behind each.
-  const refOf = (n: string, slug?: string) => timed.find((r) => r.name === n || (slug && slugOf(r.name) === slug));
+  const refOf = (n: string, slug?: string) =>
+    timed.find((r) => r.name === n || (slug && slugOf(r.name) === slug));
   const refTime = (n: string, slug?: string) => refOf(n, slug)?.time;
   const work: Ap2Work[] = worksOf(guest.slug, (n) => coverFor(n)?.src ?? sleeveFor(n)?.src)
     .filter((w) => !w.offShow || content.work?.includes(w.name))
