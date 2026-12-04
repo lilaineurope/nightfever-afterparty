@@ -278,7 +278,7 @@ export const SHARE_PICTURES: ReadonlySet<string> = new Set([
   "elvis-presley",
   "emily-in-paris",
   "emperor-s-new-clothes",
-  "eric-conrad",
+  "erich-conrad",
   "essential-elizabeth-stone",
   "ethyl-eichelberger",
   "eugenia-sheppard",

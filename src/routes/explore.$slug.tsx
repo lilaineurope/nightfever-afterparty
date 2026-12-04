@@ -54,7 +54,10 @@ export const Route = createFileRoute("/explore/$slug")({
     // Who someone is in the title (Lisa, 27 Nov 2026, "A1"): "Peppo Vanini – co-owner of Xenon nightclub, New York".
     const role = ROLE_LINES[d.slug];
     // Kept within what Google shows (siteTitle, SEO check 29 Nov 2026): the fullest wording that fits, then shorter ones.
-    const clubName = club ? (club.aka && !d.name.includes(club.aka) ? club.aka : d.name) : "";
+    // Only a fuller form of the name ("CBGB & OMFUG", "Save the Robots") replaces it: a description aka ("home of Disco
+    // 2000", "Tuesdays, later at Mother") or a nickname ("Elmo", "the 82 Club") hid the name people search for (search
+    // pages, 4 Dec 2026: Club 82's first Google click, its title read "the 82 Club").
+    const clubName = club ? (club.aka && club.aka.toLowerCase().includes(d.name.toLowerCase()) && club.aka !== d.name ? club.aka : d.name) : "";
     const title = mem
       ? // When the whole line is too long, the role still beats "in memoriam" (search pages, 29 Nov 2026: people find Dean
         // Johnson through "dean and the weenies", which his title dropped).
@@ -62,7 +65,9 @@ export const Route = createFileRoute("/explore/$slug")({
       : club
         ? siteTitle([`${clubName} (${years}) – ${club.city ?? "New York"} club`, `${clubName} (${years})`])
         : role
-          ? siteTitle([`${d.name} – ${role}`, d.name])
+          ? // A bracketed other name ("Lahoma van Zandt (John Witherspoon)") left no room for the role, so the title fell
+            // back to the bare name (search pages, 4 Dec 2026): the name without its bracket keeps the role.
+            siteTitle([`${d.name} – ${role}`, `${d.name.replace(/\s*\([^)]*\)\s*$/, "")} – ${role}`, d.name])
           : siteTitle([`${d.name} - ${d.category}`, d.name]);
     // Clean story line + "Mentioned in N Night Fever episodes" (SEO check, 4 Nov 2026): no research notes, no long code lists.
     const description = mem || club ? pageDescription(d.name, mem?.story ?? d.story, d.episodes) : cardDescription(d.name, d.story, d.episodes);
