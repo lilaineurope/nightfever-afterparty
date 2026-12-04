@@ -44,9 +44,7 @@ function Nm({ n, className = "" }: { n: Ap2Name; className?: string }) {
   );
 }
 
-/** A small face; it opens the person's page when they have one (Lisa, 4 Dec 2026: "when you click on the polaroid or
- *  item itself, go to the page"). */
-function Face({ src, label, slug }: { src?: string | undefined; label: string; slug?: string | undefined }) {
+function Face({ src, label }: { src?: string | undefined; label: string }) {
   const ini = label
     .replace(/\(.*?\)/g, "")
     .split(/\s+/)
@@ -55,14 +53,11 @@ function Face({ src, label, slug }: { src?: string | undefined; label: string; s
     .join("")
     .slice(0, 2)
     .toUpperCase();
-  const pic = src ? <img src={src} alt="" loading="lazy" decoding="async" /> : <i>{ini}</i>;
-  if (slug)
-    return (
-      <Link {...cardTo(slug)} className="ap2-face" aria-hidden="true" tabIndex={-1}>
-        {pic}
-      </Link>
-    );
-  return <span className="ap2-face">{pic}</span>;
+  return (
+    <span className="ap2-face">
+      {src ? <img src={src} alt="" loading="lazy" decoding="async" /> : <i>{ini}</i>}
+    </span>
+  );
 }
 
 function H({ children, id }: { children: ReactNode; id?: string }) {
@@ -91,7 +86,7 @@ function List({ items, max, more }: { items: Ap2Name[]; max?: number; more?: num
 function QuoteCard({ q, ep, i }: { q: Ap2Quote; ep: string; i?: number }) {
   return (
     <figure className="ap2-gq" data-i={i}>
-      <Face src={q.face} label={q.who} slug={q.slug} />
+      <Face src={q.face} label={q.who} />
       <div>
         <blockquote className="ap2-hw">“{q.quote}”</blockquote>
         <figcaption className="ap2-meta">
@@ -471,15 +466,9 @@ function Who({
             <div className="ap2-gang">
               {v.gang.map((p) => (
                 <div key={p.name} className="ap2-gp">
-                  {p.slug ? (
-                    <Link {...cardTo(p.slug)} className="ap2-gpi" aria-hidden="true" tabIndex={-1}>
-                      {(p.pic ?? p.face) && <img src={p.pic ?? p.face} alt="" loading="lazy" />}
-                    </Link>
-                  ) : (
-                    <span className="ap2-gpi">
-                      {(p.pic ?? p.face) && <img src={p.pic ?? p.face} alt="" loading="lazy" />}
-                    </span>
-                  )}
+                  <span className="ap2-gpi">
+                    {(p.pic ?? p.face) && <img src={p.pic ?? p.face} alt="" loading="lazy" />}
+                  </span>
                   <span className="ap2-cap">
                     <Nm n={p} />
                     <span className="ap2-dpl">
@@ -494,7 +483,7 @@ function Who({
             <div className="ap2-top">
               {v.top.map((p) => (
                 <div key={p.name} className="ap2-tp">
-                  <Face src={p.face} label={p.name} slug={p.slug} />
+                  <Face src={p.face} label={p.name} />
                   <p>
                     <Nm n={p} /> <b className="ap2-x">{p.mentions}×</b>
                   </p>

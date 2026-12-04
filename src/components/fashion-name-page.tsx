@@ -63,16 +63,9 @@ function Picture({ v }: { v: FashionPageView }) {
   if (v.polaroid)
     return (
       <figure className="look-photo">
-        {/* The polaroid opens the person's page (their AFTERPARTY or A–Z card) when there is one (Lisa, 4 Dec 2026) */}
-        {(v.maker?.href ?? v.card?.href) ? (
-          <a href={(v.maker?.href ?? v.card?.href)!} className="art-frame fsh-page-polaroid block">
-            <img src={v.polaroid} alt={`${v.maker?.name ?? v.name} - polaroid`} decoding="async" />
-          </a>
-        ) : (
-          <div className="art-frame fsh-page-polaroid">
-            <img src={v.polaroid} alt={`${v.maker?.name ?? v.name} - polaroid`} decoding="async" />
-          </div>
-        )}
+        <div className="art-frame fsh-page-polaroid">
+          <img src={v.polaroid} alt={`${v.maker?.name ?? v.name} - polaroid`} decoding="async" />
+        </div>
         <figcaption>
           {v.maker ? `${v.maker.name}, who made ${v.name}. ` : ""}
           {v.polaroidCredit}
@@ -234,12 +227,7 @@ export function FashionNamePage({ v }: { v: FashionPageView }) {
             <ul className="art-moments mt-4">
               {v.moments.map((m) => (
                 <li key={m.episodeId + m.time}>
-                  {/* Picture opens its page too (Lisa, 4 Dec 2026: "when you click on the polaroid or item itself, go to the page") */}
-                  {m.polaroid && (
-                    <Link to={episodePath(m.episodeId as never)} aria-hidden="true" tabIndex={-1} className="art-face-link">
-                      <img src={m.polaroid} alt="" width={240} height={240} loading="lazy" decoding="async" className="art-face" />
-                    </Link>
-                  )}
+                  {m.polaroid && <img src={m.polaroid} alt="" width={240} height={240} loading="lazy" decoding="async" className="art-face" />}
                   <div>
                     <Link to={episodePath(m.episodeId as never)} className="art-name font-semibold">
                       {m.short} · {m.guest}

@@ -134,15 +134,17 @@ function ArtPage() {
                       <dd>
                         {r.people.map(
                           (p) =>
-                            p.polaroid &&
-                            (p.href ? (
-                              // The face opens the same page as the name (baseline v3, 4 Dec 2026).
-                              <a key={p.name} href={p.href} aria-hidden="true" tabIndex={-1} className="art-face-link">
-                                <img src={p.polaroid} alt="" className="art-face" width={240} height={240} loading="lazy" />
-                              </a>
-                            ) : (
-                              <img key={p.name} src={p.polaroid} alt="" className="art-face" width={240} height={240} loading="lazy" />
-                            )),
+                            p.polaroid && (
+                              <img
+                                key={p.name}
+                                src={p.polaroid}
+                                alt=""
+                                className="art-face"
+                                width={240}
+                                height={240}
+                                loading="lazy"
+                              />
+                            ),
                         )}
                         <People people={r.people} />
                       </dd>
@@ -203,16 +205,14 @@ function ArtPage() {
                   <blockquote>{q.quote}</blockquote>
                   <p className="lit-quote-who">
                     {q.polaroid && (
-                      <Link to={episodePath(q.episodeId as never)} aria-hidden="true" tabIndex={-1} className="lit-pic">
-                        <img
-                          src={q.polaroid}
-                          alt=""
-                          width={240}
-                          height={240}
-                          loading="lazy"
-                          decoding="async"
-                        />
-                      </Link>
+                      <img
+                        src={q.polaroid}
+                        alt=""
+                        width={240}
+                        height={240}
+                        loading="lazy"
+                        decoding="async"
+                      />
                     )}
                     <span>
                       <QuoteName who={q.who} episodeId={q.episodeId} className="art-name font-semibold" />
@@ -236,9 +236,15 @@ function ArtPage() {
               {v.moments.map((m) => (
                 <li key={m.episodeId + m.time}>
                   {m.polaroid && (
-                    <Link to={episodePath(m.episodeId as never)} aria-hidden="true" tabIndex={-1} className="art-face-link">
-                      <img src={m.polaroid} alt="" width={240} height={240} loading="lazy" decoding="async" className="art-face" />
-                    </Link>
+                    <img
+                      src={m.polaroid}
+                      alt=""
+                      width={240}
+                      height={240}
+                      loading="lazy"
+                      decoding="async"
+                      className="art-face"
+                    />
                   )}
                   <div>
                     <Link to={episodePath(m.episodeId as never)} className="art-name font-semibold">
