@@ -10,7 +10,7 @@ export type PopularPick = {
   /** Always a page on this site. */
   href: string;
   /** framed: the picture is already a whole polaroid card (person and club pages), so only its photo is shown. */
-  pic?: { src: string; framed?: boolean } | undefined;
+  pic?: { src: string; framed?: boolean; ticket?: boolean } | undefined;
   /** Who or what it is, in a few words. */
   line: string;
   /** Visits (GoatCounter) in the time `when` says: the 24 hours before midnight, the week before it, or the snapshot month
