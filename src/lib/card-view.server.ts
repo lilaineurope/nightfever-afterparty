@@ -1,6 +1,7 @@
 // Server side of the A–Z card page (page weight, 16 Nov 2026): loads the whole A–Z, works out what one card shows and
 // every name -> card answer its links need, and sends just that (CardView, src/lib/card-view.ts). Only the server and
 // the server function in card-view.functions.ts load this file.
+import { clubPicture } from "@/lib/club-picture";
 import { LOOKS_SHOWN } from "@/data/collections-light";
 import { SHARE_PICTURES } from "@/data/share-pictures";
 import { notFound, redirect } from "@tanstack/react-router";
@@ -55,7 +56,7 @@ const workLogo = (n: string): string | undefined => {
 /** The picture for a name in a story box (Lisa, 27 Nov 2026: make the pages "sticky"): the person's polaroid, their
  *  AFTERPARTY polaroid, the club's polaroid or ticket, the diary keeper's polaroid, else a Library cover. Names without
  *  one stay plain chips. */
-type Face = { src: string; framed?: boolean; mast?: "light" | "dark" };
+type Face = { src: string; framed?: boolean; ticket?: boolean; mast?: "light" | "dark" };
 const faceOf = (n: string): Face | undefined => {
   const e = entityFor(n);
   const s = e?.slug ?? slugify(n);
@@ -64,6 +65,9 @@ const faceOf = (n: string): Face | undefined => {
   // Person and club polaroids are whole polaroid cards (photo at 40-680 px of a 720 x 892 card): the pile shows the photo part.
   const framed = PERSON_PORTRAITS[s]?.polaroid ?? CLUB_PROFILES[s]?.portrait?.polaroid;
   if (framed && PERSON_PORTRAITS[s]) return { src: framed, framed: true };
+  // A club is a photo ticket, never a polaroid (Lisa, 4 Dec 2026, "3").
+  const club = clubPicture(s);
+  if (club) return club;
   const flat =
     (ep ? polaroidThumb(ep, 240) : undefined) ??
     (framed ? undefined : CLUB_TICKETS[s]?.src) ??

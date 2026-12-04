@@ -1728,3 +1728,347 @@ main.episode-page a.map-btn:not([class*="bg-"]):not([class~="border"]):not([clas
   .ch-fl2 { width: 110px; right: -26px; top: 10px; }
   .ch-fl3 { display: none; }
 }
+
+
+/* Clubs are photo tickets, people are polaroids (Lisa, 4 Dec 2026: "like a ticket design but i want the picture as big as the
+   35mm", then "3": the photo is the ticket). The photo fills the ticket, ADMIT ONE and the name are printed over its lower
+   part, cut-out notches either side of a perforated stub. src/components/club-ticket.tsx. */
+.nf-tix { --tk: #efe3c4; --ink: #1a1a1a; --acc: #e0007a; --nx: 44px; position: relative; display: block; overflow: hidden; background: #111; color: #fff; border-radius: 6px;
+  -webkit-mask: radial-gradient(circle 10px at calc(100% - var(--nx)) 0, #0000 98%, #000) top/100% 51% no-repeat, radial-gradient(circle 10px at calc(100% - var(--nx)) 100%, #0000 98%, #000) bottom/100% 51% no-repeat;
+          mask: radial-gradient(circle 10px at calc(100% - var(--nx)) 0, #0000 98%, #000) top/100% 51% no-repeat, radial-gradient(circle 10px at calc(100% - var(--nx)) 100%, #0000 98%, #000) bottom/100% 51% no-repeat; }
+.nf-tix-ph { display: block; overflow: hidden; aspect-ratio: 1; }
+.nf-tix-ph img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.nf-tix-ph img.nf-tix-crop, .rn-tix img.nf-tix-crop { width: 112.5%; max-width: none; height: auto; margin: -6.25% 0 0 -6.25%; }
+.nf-tix-adm { display: block; font-family: var(--font-type); font-size: 10.5px; letter-spacing: .22em; text-transform: uppercase; color: #f2c94c; }
+.nf-tix-print { position: absolute; left: 0; right: var(--nx); bottom: 0; padding: 40px 14px 14px; background: linear-gradient(transparent, rgba(0,0,0,.84) 45%); }
+.nf-tix-name { display: block; margin-top: 2px; font-family: var(--font-flyer); font-size: 26px; line-height: 1; text-transform: uppercase; color: #fff; transition: color .15s; }
+.nf-tix-line { display: block; margin-top: 5px; font-family: var(--font-type); font-size: 12.5px; line-height: 1.35; color: #e6e1d6; }
+a:hover .nf-tix-name, a:focus-visible .nf-tix-name { color: var(--color-pink); }
+.nf-tix-stub { position: absolute; top: 0; right: 0; bottom: 0; width: var(--nx); display: flex; flex-direction: column; align-items: center; justify-content: center;
+  background: var(--tk); color: var(--ink); border-left: 2px dashed rgba(0,0,0,.45); }
+.nf-tix-v { writing-mode: vertical-rl; transform: rotate(180deg); font-family: var(--font-flyer); font-size: 16px; letter-spacing: .14em; text-transform: uppercase; color: var(--acc); }
+.nf-tix-lg { box-shadow: 0 1px 1px rgb(0 0 0 / .18), 0 16px 30px rgb(0 0 0 / .3); }
+/* Small: the picture piles. Notches on both sides, ADMIT ONE and the name printed over the photo. */
+.nf-tix-s { --nx: 0px; border-radius: 4px; box-shadow: 2px 3px 0 #111; transition: transform .15s, box-shadow .15s;
+  -webkit-mask: radial-gradient(circle 5px at 0 50%, #0000 98%, #000) left/51% 100% no-repeat, radial-gradient(circle 5px at 100% 50%, #0000 98%, #000) right/51% 100% no-repeat;
+          mask: radial-gradient(circle 5px at 0 50%, #0000 98%, #000) left/51% 100% no-repeat, radial-gradient(circle 5px at 100% 50%, #0000 98%, #000) right/51% 100% no-repeat; }
+.group:hover .nf-tix-s { transform: rotate(0deg) !important; }
+.nf-tix-band { position: absolute; left: 0; right: 0; bottom: 0; padding: 14px 4px 5px; text-align: center; background: linear-gradient(transparent, rgba(0,0,0,.86) 45%); }
+.nf-tix-band .nf-tix-adm { font-size: 6.5px; letter-spacing: .18em; }
+.nf-tix-band > span:nth-child(2) { margin-top: 1px; color: #fff; font-size: 10.5px; }
+.group:hover .nf-tix-band > span:nth-child(2) { color: #ff6fb5; }
+.nf-tix-band > span:nth-child(3) { color: #ddd; }
+/* Random night out: the club's window is a ticket too. */
+.rn-tix { position: relative; display: block; width: 100%; height: 100%; overflow: hidden;
+  -webkit-mask: radial-gradient(circle 8px at 0 50%, #0000 98%, #000) left/51% 100% no-repeat, radial-gradient(circle 8px at 100% 50%, #0000 98%, #000) right/51% 100% no-repeat;
+          mask: radial-gradient(circle 8px at 0 50%, #0000 98%, #000) left/51% 100% no-repeat, radial-gradient(circle 8px at 100% 50%, #0000 98%, #000) right/51% 100% no-repeat; }
+.rn-tix img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.rn-tix-adm { position: absolute; left: 0; right: 0; bottom: 0; padding: 14px 0 6px; text-align: center; font-family: var(--font-type); font-size: 9px; letter-spacing: .2em; text-transform: uppercase; color: #f2c94c; background: linear-gradient(transparent, rgba(0,0,0,.8) 50%); }
+/* The club header: the ticket takes the polaroid's place. */
+.ch-pol.ch-tix { --tk: #efe3c4; --ink: #1a1a1a; --acc: #e0007a; position: relative; overflow: hidden; padding: 0; background: #111; color: #fff; border-radius: 7px;
+  -webkit-mask: radial-gradient(circle 11px at calc(100% - 48px) 0, #0000 98%, #000) top/100% 51% no-repeat, radial-gradient(circle 11px at calc(100% - 48px) 100%, #0000 98%, #000) bottom/100% 51% no-repeat;
+          mask: radial-gradient(circle 11px at calc(100% - 48px) 0, #0000 98%, #000) top/100% 51% no-repeat, radial-gradient(circle 11px at calc(100% - 48px) 100%, #0000 98%, #000) bottom/100% 51% no-repeat; }
+.ch-wall > .ch-pol.ch-tix { position: absolute; }
+.ch-pol.ch-tix::before { display: none; }
+.ch-pol.ch-tix img { aspect-ratio: 4 / 3.4; }
+.ch-pol.ch-tix figcaption { position: absolute; left: 0; right: 48px; bottom: 0; padding: 48px 16px 14px; background: linear-gradient(transparent, rgba(0,0,0,.84) 42%); }
+.ch-tix-adm { display: block; font-family: var(--font-type); font-size: 10.5px; letter-spacing: .22em; text-transform: uppercase; color: var(--acc); }
+.ch-pol.ch-tix .ch-pol-name { margin-top: 3px; color: #fff; }
+.ch-pol.ch-tix .ch-pol-line { color: #e6e1d6; font-family: var(--font-type); }
+.ch-pol.ch-tix .ch-rf { color: #fff; }
+.ch-tix-stub { position: absolute; top: 0; right: 0; bottom: 0; width: 48px; display: flex; flex-direction: column; align-items: center; justify-content: space-between; padding: 14px 0;
+  background: var(--tk); color: var(--ink); border-left: 2px dashed rgba(0,0,0,.45); }
+.ch-tix-v { writing-mode: vertical-rl; transform: rotate(180deg); font-family: var(--font-flyer); font-size: 17px; letter-spacing: .14em; text-transform: uppercase; color: var(--acc); }
+.ch-tix-no { font-family: var(--font-type); font-size: 10.5px; line-height: 1.15; text-align: center; }
+.ch-tix-no b { display: block; font-family: var(--font-flyer); font-weight: 400; font-size: 21px; }
+.ch-studio-54 .ch-pol.ch-tix { --tk: #141110; --ink: #ecd48e; --acc: #d9b25a; }
+.ch-studio-54 .ch-tix-stub { background-image: linear-gradient(120deg, #1d1915, #0d0b0a); border-left-color: rgba(236,212,142,.5); }
+.ch-mudd-club .ch-pol.ch-tix { --tk: #f3f0e8; --ink: #111; --acc: #111; }
+.ch-mudd-club .ch-pol.ch-tix .ch-tix-adm { color: #ddd; }
+
+/* The next 10 club headers (Lisa, 4 Dec 2026: each club in its own spirit, real photos only, the photo ticket in place of the
+   polaroid). Shared parts first: the photo behind (desktop + phone), the ticket on a wall of the club's own flyers. */
+.ch-bg { position: absolute; inset: 0; background: var(--ch-bg) center / cover no-repeat; }
+.ch-bg::after { content: ""; position: absolute; inset: 0; background: var(--ch-shade, rgba(0,0,0,.6)); }
+:where(.ch-wall) > .ch-pol { left: 24px; top: 36px; width: 340px; margin: 0; transform: rotate(2deg); z-index: 3; }
+.ch-wall-1 { height: 540px; }
+.ch-wall-1 .ch-fl1 { left: auto; right: -26px; top: 292px; width: 150px; transform: rotate(5deg); }
+.ch-pass { display: block; height: auto; }
+@media (max-width: 760px) {
+  .ch-bg { background-image: var(--ch-bg-phone); }
+  .ch-bg::after { background: var(--ch-shade-m, rgba(0,0,0,.7)); }
+  :where(.ch-wall) > .ch-pol { left: 50%; margin-left: -135px; width: 270px; top: 18px; }
+  .ch-wall-1 { height: 400px; }
+  .ch-wall-1 .ch-fl1 { right: -12px; top: 200px; width: 118px; }
+}
+
+/* Area: a gallery at night, the corridor of lit vitrines along the entrance; the club's invitations shown in them. */
+.ch-area { background: #0d1012; color: #e9ecea; border-bottom: 3px solid #bfe8dc;
+  background-image: radial-gradient(ellipse 260px 380px at 82% 0, rgba(191,232,220,.16), transparent 70%), radial-gradient(ellipse 200px 300px at 55% 0, rgba(191,232,220,.08), transparent 70%),
+    repeating-linear-gradient(90deg, transparent 0 120px, rgba(191,232,220,.035) 120px 250px, transparent 250px 262px); }
+.ch-area .ch-title span { font-family: var(--font-flyer); font-size: 88px; line-height: 1; letter-spacing: .5em; margin-right: -.5em; text-transform: uppercase; color: #fff; text-shadow: 0 0 28px rgba(191,232,220,.45); }
+.ch-area .ch-stamp { background: transparent; border: 1px solid rgba(233,236,234,.6); color: #e9ecea; transform: none; letter-spacing: .12em; font-size: 13px; }
+.ch-area .ch-label { display: table; background: #e9ecea; color: #0d1012; }
+.ch-area .ch-facts { color: #b9c2bf; }
+.ch-area .ch-listen { background: #e9ecea; color: #0d1012; border-color: #e9ecea; }
+.ch-area .ch-share { color: #e9ecea; border-color: rgba(233,236,234,.7); }
+.ch-area .ch-listen:hover, .ch-area .ch-share:hover { box-shadow: 0 0 18px rgba(191,232,220,.5); }
+.ch-area .ch-q { border-left: 3px solid #bfe8dc; padding-left: 16px; }
+.ch-area .ch-q p { font-size: 20px; line-height: 1.4; color: #fff; }
+.ch-area .ch-q footer { color: #b9c2bf; }
+.ch-area .ch-ep { color: #ff6fb4; }
+.ch-area .ch-pol.ch-tix { --tk: #e9ecea; --ink: #0d1012; --acc: #0d1012; box-shadow: 0 0 50px rgba(191,232,220,.22), 0 18px 36px rgba(0,0,0,.7); }
+.ch-area .ch-tix-adm { color: #bfe8dc; }
+.ch-area .ch-fl { padding: 9px; background: rgba(233,236,234,.05); border: 1px solid rgba(191,232,220,.4); box-shadow: 0 0 34px rgba(191,232,220,.16), inset 0 0 18px rgba(191,232,220,.1); }
+.ch-area .ch-fl1 { left: -28px; top: 330px; width: 170px; transform: rotate(-3deg); }
+.ch-area .ch-fl2 { right: -18px; top: 300px; width: 150px; transform: rotate(3deg); }
+.ch-area .ch-crowd h2 { color: #bfe8dc; }
+.ch-area .ch-crowd h2 span { color: #b9c2bf; }
+.ch-area .ch-more { color: #bfe8dc; }
+
+/* Limelight: the church. Its stained-glass colours along the top, the church behind, a serif sign. */
+.ch-limelight { --ch-shade: linear-gradient(90deg, #0d0710 0%, rgba(13,7,16,.92) 42%, rgba(13,7,16,.5) 74%, rgba(13,7,16,.78) 100%), linear-gradient(180deg, transparent 45%, #0d0710 100%);
+  --ch-shade-m: linear-gradient(180deg, rgba(13,7,16,.55), #0d0710 55%); background: #0d0710; color: #eee4f0; border-bottom: 3px solid #b3122e; }
+.ch-limelight::before { content: ""; position: absolute; z-index: 1; left: 0; right: 0; top: 0; height: 7px; background: linear-gradient(90deg, #b3122e 0 14%, #1d3f9e 14% 27%, #e3b23c 27% 38%, #1c7a4c 38% 50%, #b3122e 50% 63%, #6a2a9c 63% 75%, #1d3f9e 75% 88%, #e3b23c 88%); }
+.ch-limelight .ch-bg { opacity: .75; }
+.ch-limelight .ch-title { display: flex; flex-wrap: wrap; gap: 0 14px; }
+.ch-limelight .ch-title span { font-family: Georgia, "Times New Roman", serif; font-weight: 700; font-size: 76px; line-height: 1; letter-spacing: .05em; text-transform: uppercase; color: #f4e9d0; text-shadow: 0 0 26px rgba(214,40,70,.65); }
+.ch-limelight .ch-stamp { background: transparent; color: #f2d58a; border-color: #f2d58a; transform: none; font-family: Georgia, serif; letter-spacing: .14em; font-size: 13px; }
+.ch-limelight .ch-label { display: table; background: #b3122e; color: #fff; }
+.ch-limelight .ch-facts { color: #d4c6d8; }
+.ch-limelight .ch-listen { background: #b3122e; border-color: #b3122e; color: #fff; }
+.ch-limelight .ch-share { color: #fff; border-color: #e9d9ef; }
+.ch-limelight .ch-listen:hover, .ch-limelight .ch-share:hover { box-shadow: 0 0 0 2px #f2d58a; }
+.ch-limelight .ch-q p { font-family: Georgia, serif; font-style: italic; font-size: 22px; line-height: 1.35; color: #f2d58a; }
+.ch-limelight .ch-q footer { color: #d4c6d8; }
+.ch-limelight .ch-ep { color: #ff6fb4; }
+.ch-limelight .ch-pol.ch-tix { --tk: #1a0f1d; --ink: #f2d58a; --acc: #e3b23c; box-shadow: 0 0 40px rgba(179,18,46,.35), 0 18px 40px rgba(0,0,0,.75); }
+.ch-limelight .ch-tix-stub { border-left-color: rgba(242,213,138,.5); }
+.ch-limelight .ch-crowd h2 { color: #f2d58a; }
+.ch-limelight .ch-crowd h2 span { color: #d4c6d8; }
+.ch-limelight .ch-more { color: #f2d58a; }
+
+/* Tunnel: the freight warehouse by the Hudson. The long lobby behind, steel, hazard stripes and the railroad tracks. */
+.ch-tunnel { --ch-shade: linear-gradient(90deg, #15171a 0%, rgba(21,23,26,.9) 42%, rgba(21,23,26,.35) 75%, rgba(21,23,26,.7) 100%), linear-gradient(180deg, transparent 50%, #15171a 100%);
+  --ch-shade-m: linear-gradient(180deg, rgba(21,23,26,.45), #15171a 55%); background: #15171a; color: #e8e8e2;
+  border-bottom: 12px solid transparent; border-image: repeating-linear-gradient(-45deg, #f2c200 0 14px, #111 14px 28px) 12; }
+.ch-tunnel .ch-title { display: flex; flex-wrap: wrap; gap: 0 .35em; }
+.ch-tunnel .ch-title span { font-family: var(--font-flyer); font-size: 80px; line-height: .95; letter-spacing: .1em; text-transform: uppercase; color: #f2c200; text-shadow: 4px 4px 0 #000; }
+.ch-tunnel .ch-stamp { background: #111; color: #f2c200; border-color: #f2c200; transform: none; font-family: var(--font-mono-body); font-weight: 600; letter-spacing: .08em; font-size: 13px; }
+.ch-tunnel .ch-label { display: table; background: #f2c200; color: #111; }
+.ch-tunnel .ch-facts { color: #c9cac4; }
+.ch-tunnel .ch-listen { background: #f2c200; border-color: #f2c200; color: #111; }
+.ch-tunnel .ch-share { color: #fff; border-color: #c9cac4; }
+.ch-tunnel .ch-listen:hover, .ch-tunnel .ch-share:hover { box-shadow: 4px 4px 0 #000; }
+.ch-tunnel .ch-q { background: rgba(0,0,0,.55); border-left: 6px solid #f2c200; padding: 12px 16px; }
+.ch-tunnel .ch-q p { font-size: 19px; line-height: 1.4; color: #fff; }
+.ch-tunnel .ch-q footer { color: #c9cac4; }
+.ch-tunnel .ch-ep { color: #ff6fb4; }
+.ch-tunnel .ch-pol.ch-tix { --tk: #2a2d31; --ink: #f2c200; --acc: #f2c200; transform: rotate(-1.5deg); box-shadow: 0 18px 40px rgba(0,0,0,.75); }
+.ch-tunnel .ch-tix-adm { color: #f2c200; }
+.ch-tunnel .ch-tix-stub { border-left-color: rgba(242,194,0,.5); }
+.ch-tunnel .ch-crowd h2 { color: #f2c200; }
+.ch-tunnel .ch-crowd h2 span { color: #c9cac4; }
+.ch-tunnel .ch-more { color: #f2c200; }
+.ch-tunnel .ch-crowd::after { content: ""; display: block; height: 30px; margin-top: 22px;
+  background: linear-gradient(#9aa0a6, #5d6267) 0 6px / 100% 4px no-repeat, linear-gradient(#9aa0a6, #5d6267) 0 22px / 100% 4px no-repeat, repeating-linear-gradient(90deg, #4b3a29 0 12px, transparent 12px 40px) 0 0 / 100% 30px no-repeat; }
+
+/* Danceteria: new wave on four floors. The green drink ticket as the name sign, pastel shapes, the floor directory. */
+.ch-danceteria { background: #f4f1e8; color: #161616; border-bottom: 3px solid #0f8a46;
+  background-image: radial-gradient(rgba(224,0,122,.22) 1.6px, transparent 2px), linear-gradient(135deg, transparent 0 62%, rgba(40,181,168,.18) 62% 63.5%, transparent 63.5% 70%, rgba(242,201,76,.28) 70% 71.5%, transparent 71.5%);
+  background-size: 26px 26px, 100% 100%; }
+.ch-danceteria::before { content: ""; position: absolute; right: 6%; top: 18px; width: 120px; height: 120px; border-radius: 50%; background: #f2c94c; opacity: .55; }
+.ch-danceteria::after { content: ""; position: absolute; left: 46%; top: 0; width: 0; height: 0; border-left: 70px solid transparent; border-right: 70px solid transparent; border-top: 110px solid rgba(40,181,168,.35); }
+.ch-danceteria .ch-pass { width: 400px; max-width: 92%; transform: rotate(-2deg); box-shadow: 0 10px 24px rgba(0,0,0,.28); }
+.ch-danceteria .ch-stamp { background: #0f6b3a; color: #fff; border-color: #0f6b3a; transform: none; font-family: var(--font-mono-body); letter-spacing: .1em; font-size: 12.5px; }
+.ch-danceteria .ch-label { display: table; background: var(--color-pink); color: #fff; }
+.ch-danceteria .ch-facts { color: #333; }
+.ch-danceteria .ch-listen { background: #111; color: #fff; border-color: #111; }
+.ch-danceteria .ch-share { background: #fff; color: #111; border-color: #111; }
+.ch-danceteria .ch-listen:hover, .ch-danceteria .ch-share:hover { box-shadow: 4px 4px 0 #28b5a8; }
+.ch-danceteria .ch-q { background: #fff; border: 2px solid #111; box-shadow: 6px 6px 0 #28b5a8; padding: 12px 16px 10px; }
+.ch-danceteria .ch-q p { font-size: 19px; line-height: 1.38; }
+.ch-danceteria .ch-q footer { color: #333; }
+.ch-danceteria .ch-pol.ch-tix { --tk: #f4f1e8; --ink: #0f8a46; --acc: #0f8a46; transform: rotate(-2deg); box-shadow: 8px 8px 0 #f2c94c, 0 14px 30px rgba(0,0,0,.35); }
+.ch-danceteria .ch-tix-adm { color: #7fe0a8; }
+.ch-danceteria .ch-fl1 { left: auto; right: -14px; top: 300px; width: 230px; transform: rotate(4deg); }
+.ch-danceteria .ch-crowd h2 { display: inline-block; background: #0f8a46; color: #fff; padding: 4px 10px; }
+.ch-danceteria .ch-crowd h2 span { color: #e6f5ec; }
+.ch-danceteria .ch-gp:nth-child(odd) { box-shadow: 4px 4px 0 #28b5a8; }
+.ch-danceteria .ch-gp:nth-child(even) { box-shadow: 4px 4px 0 #f2c94c; }
+.ch-danceteria .ch-more { color: #0f8a46; }
+
+/* Pyramid Club: the door on Avenue A, pink and black, the pyramid behind the ticket. */
+.ch-pyramid-club { --ch-shade: linear-gradient(90deg, #0b0a0b 0%, rgba(11,10,11,.93) 46%, rgba(50,0,30,.55) 78%, rgba(11,10,11,.82) 100%), linear-gradient(180deg, transparent 45%, #0b0a0b 100%);
+  --ch-shade-m: linear-gradient(180deg, rgba(30,0,18,.6), #0b0a0b 55%); background: #0b0a0b; color: #f7e6f0; border-bottom: 3px solid #ff2d95; }
+.ch-pyramid-club .ch-title { display: flex; flex-wrap: wrap; gap: 0 14px; align-items: baseline; }
+.ch-pyramid-club .ch-title span { font-family: var(--font-flyer); font-size: 76px; line-height: 1; text-transform: uppercase; color: #ff2d95; text-shadow: 0 0 22px rgba(255,45,149,.45); }
+.ch-pyramid-club .ch-title span:last-child { color: #fff; }
+.ch-pyramid-club .ch-title::before { content: ""; width: 0; height: 0; border-left: 30px solid transparent; border-right: 30px solid transparent; border-bottom: 52px solid #f2c94c; align-self: center; }
+.ch-pyramid-club .ch-stamp { background: transparent; color: #ff9fcb; border-color: #ff2d95; transform: none; letter-spacing: .12em; font-size: 13px; }
+.ch-pyramid-club .ch-label { display: table; background: #ff2d95; color: #fff; }
+.ch-pyramid-club .ch-facts { color: #d9c3cf; }
+.ch-pyramid-club .ch-listen { background: #ff2d95; border-color: #ff2d95; color: #fff; }
+.ch-pyramid-club .ch-share { color: #fff; border-color: #f7e6f0; }
+.ch-pyramid-club .ch-listen:hover, .ch-pyramid-club .ch-share:hover { box-shadow: 0 0 18px rgba(255,45,149,.7); }
+.ch-pyramid-club .ch-q p { font-family: "Covered By Your Grace", cursive; font-size: 25px; line-height: 1.2; color: #ffd0e6; }
+.ch-pyramid-club .ch-q footer { color: #d9c3cf; }
+.ch-pyramid-club .ch-ep { color: #ff6fb4; }
+.ch-pyramid-club .ch-wall::before { content: ""; position: absolute; z-index: 0; left: -6px; top: -14px; width: 400px; height: 360px; background: linear-gradient(160deg, #ff2d95, #a3005a); clip-path: polygon(50% 0, 100% 100%, 0 100%); opacity: .9; }
+.ch-pyramid-club .ch-pol.ch-tix { --tk: #111; --ink: #ff2d95; --acc: #ff2d95; top: 96px; box-shadow: 0 18px 40px rgba(0,0,0,.8); }
+.ch-pyramid-club .ch-tix-stub { border-left-color: rgba(255,45,149,.6); }
+.ch-pyramid-club .ch-tix-adm { color: #ff9fcb; }
+.ch-pyramid-club .ch-wall-1 { height: 520px; }
+.ch-pyramid-club .ch-fl1 { top: 300px; }
+.ch-pyramid-club .ch-crowd h2 { color: #ff2d95; }
+.ch-pyramid-club .ch-crowd h2 span { color: #d9c3cf; }
+.ch-pyramid-club .ch-gp:nth-child(odd) { transform: rotate(-2deg); }
+.ch-pyramid-club .ch-gp:nth-child(even) { transform: rotate(2deg); }
+.ch-pyramid-club .ch-gp:hover { transform: rotate(0) translateY(-4px); }
+.ch-pyramid-club .ch-more { color: #ff2d95; }
+
+/* Palladium: the movie palace on 14th Street. Its marquee as the name sign with a border of bulbs, the street behind. */
+.ch-palladium { --ch-shade: linear-gradient(90deg, #0c0b0e 0%, rgba(12,11,14,.92) 44%, rgba(12,11,14,.45) 76%, rgba(12,11,14,.75) 100%), linear-gradient(180deg, transparent 45%, #0c0b0e 100%);
+  --ch-shade-m: linear-gradient(180deg, rgba(12,11,14,.5), #0c0b0e 55%); background: #0c0b0e; color: #f1ece4; border-bottom: 3px solid #c8102e; }
+.ch-palladium .ch-title { display: inline-block; padding: 13px; background: radial-gradient(circle, #ffe9a3 3.2px, rgba(255,233,163,.25) 4.5px, transparent 6px) 0 0 / 19px 19px, #6e0b14; box-shadow: 0 0 34px rgba(255,200,90,.3); }
+.ch-palladium .ch-title span { display: block; background: #120d0f; color: #ffe9a3; font-family: var(--font-flyer); font-size: 64px; line-height: 1; letter-spacing: .08em; padding: 14px 22px 10px; text-transform: uppercase; text-shadow: 0 0 14px rgba(255,210,120,.7); }
+.ch-palladium .ch-stamp { background: transparent; color: #ffe9a3; border-color: #ffe9a3; transform: none; letter-spacing: .14em; font-size: 13px; }
+.ch-palladium .ch-label { display: table; background: #ffe9a3; color: #111; }
+.ch-palladium .ch-facts { color: #d6cfc4; }
+.ch-palladium .ch-listen { background: #c8102e; border-color: #c8102e; color: #fff; }
+.ch-palladium .ch-share { color: #fff; border-color: #f1ece4; }
+.ch-palladium .ch-listen:hover, .ch-palladium .ch-share:hover { box-shadow: 0 0 0 2px #ffe9a3; }
+.ch-palladium .ch-q p { font-size: 20px; line-height: 1.4; color: #ffe9a3; }
+.ch-palladium .ch-q footer { color: #d6cfc4; }
+.ch-palladium .ch-ep { color: #ff6fb4; }
+.ch-palladium .ch-pol.ch-tix { --tk: #f5efe0; --ink: #c8102e; --acc: #c8102e; box-shadow: 0 18px 40px rgba(0,0,0,.75); }
+.ch-palladium .ch-tix-adm { color: #ffe9a3; }
+.ch-palladium .ch-wall { height: 600px; }
+.ch-palladium .ch-fl1 { left: -34px; top: 300px; width: 160px; transform: rotate(-6deg); }
+.ch-palladium .ch-fl2 { left: auto; right: -18px; top: 322px; width: 150px; transform: rotate(5deg); }
+.ch-palladium .ch-crowd h2 { color: #ffe9a3; }
+.ch-palladium .ch-crowd h2 span { color: #d6cfc4; }
+.ch-palladium .ch-more { color: #ffe9a3; }
+
+/* Club 57: the basement under the church on St. Mark's Place. Monster movie lettering, flyers, the church-hall floor. */
+.ch-club-57 { background: #101a12; color: #eaf2e0; border-bottom: 3px solid #b6ff3b; isolation: isolate; }
+.ch-club-57::after { content: ""; position: absolute; z-index: -1; left: 0; right: 0; bottom: 0; height: 150px; background: repeating-conic-gradient(#1b2a1d 0 25%, #24382a 0 50%) 0 0 / 44px 44px; -webkit-mask: linear-gradient(transparent, #000); mask: linear-gradient(transparent, #000); }
+.ch-club-57 .ch-title { display: flex; gap: 0 16px; flex-wrap: wrap; }
+.ch-club-57 .ch-title span { font-family: var(--font-flyer); font-size: 96px; line-height: .95; text-transform: uppercase; color: #b6ff3b; text-shadow: 5px 5px 0 #4a1460, 0 0 34px rgba(182,255,59,.3); transform: skewY(-4deg); }
+.ch-club-57 .ch-stamp { background: #b6ff3b; color: #111; border-color: #b6ff3b; transform: rotate(-1.5deg); font-size: 14px; }
+.ch-club-57 .ch-label { display: table; background: #4a1460; color: #fff; }
+.ch-club-57 .ch-facts { color: #c5d0bd; }
+.ch-club-57 .ch-listen { background: #b6ff3b; border-color: #b6ff3b; color: #111; }
+.ch-club-57 .ch-share { color: #eaf2e0; border-color: #eaf2e0; }
+.ch-club-57 .ch-listen:hover, .ch-club-57 .ch-share:hover { box-shadow: 4px 4px 0 #4a1460; }
+.ch-club-57 .ch-q { background: rgba(182,255,59,.08); border-left: 4px solid #b6ff3b; padding: 12px 16px; }
+.ch-club-57 .ch-q p { font-size: 19px; line-height: 1.4; color: #fff; }
+.ch-club-57 .ch-q footer { color: #c5d0bd; }
+.ch-club-57 .ch-ep { color: #ff6fb4; }
+.ch-club-57 .ch-pol.ch-tix { --tk: #1d2b1f; --ink: #b6ff3b; --acc: #b6ff3b; top: 70px; transform: rotate(-2deg); box-shadow: 0 18px 40px rgba(0,0,0,.75); }
+.ch-club-57 .ch-tix-stub { border-left-color: rgba(182,255,59,.5); }
+.ch-club-57 .ch-tix-adm { color: #b6ff3b; }
+.ch-club-57 .ch-wall { height: 600px; }
+.ch-club-57 .ch-fl1 { left: auto; right: -20px; top: 0; width: 200px; transform: rotate(5deg); z-index: 1; }
+.ch-club-57 .ch-fl2 { right: auto; left: -24px; top: 330px; width: 160px; transform: rotate(-5deg); }
+.ch-club-57 .ch-crowd h2 { color: #b6ff3b; }
+.ch-club-57 .ch-crowd h2 span { color: #c5d0bd; }
+.ch-club-57 .ch-more { color: #b6ff3b; }
+
+/* Boy Bar: the little upstairs stage. Red curtains at the sides, a spotlight on the ticket, sequin lettering. */
+.ch-boy-bar { background: #140709; color: #fbeef0; border-bottom: 3px solid #ff5fa2;
+  background-image: radial-gradient(ellipse 380px 460px at 74% 30%, rgba(255,240,220,.17), transparent 70%), linear-gradient(180deg, #1d080c, #140709 60%); }
+.ch-boy-bar::before, .ch-boy-bar::after { content: ""; position: absolute; top: 0; bottom: 0; width: 60px; background: repeating-linear-gradient(90deg, #4f0812 0 16px, #8e1426 16px 26px, #5c0a16 26px 40px); box-shadow: 0 0 30px rgba(0,0,0,.6); }
+.ch-boy-bar::before { left: 0; border-radius: 0 0 40px 0; }
+.ch-boy-bar::after { right: 0; border-radius: 0 0 0 40px; }
+.ch-boy-bar .ch-title { display: flex; gap: 0 16px; flex-wrap: wrap; }
+.ch-boy-bar .ch-title span { font-family: var(--font-flyer); font-size: 88px; line-height: 1; text-transform: uppercase; color: transparent;
+  background: radial-gradient(circle, rgba(255,255,255,.95) .8px, transparent 1.4px) 0 0 / 5px 5px, linear-gradient(180deg, #ffe0ee, #ff5fa2 55%, #c2185b); -webkit-background-clip: text; background-clip: text; filter: drop-shadow(0 0 14px rgba(255,95,162,.45)); }
+.ch-boy-bar .ch-stamp { background: transparent; color: #ffd6e7; border-color: #ff5fa2; transform: none; letter-spacing: .12em; font-size: 13px; }
+.ch-boy-bar .ch-label { display: table; background: #ff5fa2; color: #fff; }
+.ch-boy-bar .ch-facts { color: #e0c8cd; }
+.ch-boy-bar .ch-listen { background: #ff5fa2; border-color: #ff5fa2; color: #fff; }
+.ch-boy-bar .ch-share { color: #fff; border-color: #fbeef0; }
+.ch-boy-bar .ch-listen:hover, .ch-boy-bar .ch-share:hover { box-shadow: 0 0 18px rgba(255,95,162,.7); }
+.ch-boy-bar .ch-q p { font-family: "Covered By Your Grace", cursive; font-size: 26px; line-height: 1.18; color: #ffd6e7; }
+.ch-boy-bar .ch-q footer { color: #e0c8cd; }
+.ch-boy-bar .ch-ep { color: #ff8fc0; }
+.ch-boy-bar .ch-pol.ch-tix { --tk: #f8e9ee; --ink: #8e1426; --acc: #d81b60; box-shadow: 0 0 60px rgba(255,240,220,.18), 0 18px 40px rgba(0,0,0,.75); }
+.ch-boy-bar .ch-tix-adm { color: #ffd6e7; }
+.ch-boy-bar .ch-wall-1 { height: 470px; }
+.ch-boy-bar .ch-fl1 { left: auto; right: -8px; top: 352px; width: 250px; transform: rotate(-2deg); }
+.ch-boy-bar .ch-crowd h2 { color: #ff8fc0; }
+.ch-boy-bar .ch-crowd h2 span { color: #e0c8cd; }
+.ch-boy-bar .ch-more { color: #ff8fc0; }
+@media (max-width: 1220px) { .ch-boy-bar::before, .ch-boy-bar::after { width: 14px; } }
+
+/* Max's Kansas City: the back room under Dan Flavin's red light, the building behind, neon-tube lettering. */
+.ch-max-s-kansas-city { --ch-shade: radial-gradient(ellipse 70% 60% at 75% 0, rgba(255,30,40,.32), transparent 70%), linear-gradient(90deg, #0b0506 0%, rgba(11,5,6,.93) 45%, rgba(60,0,8,.6) 78%, rgba(11,5,6,.82) 100%), linear-gradient(180deg, transparent 45%, #0b0506 100%);
+  --ch-shade-m: linear-gradient(180deg, rgba(60,0,8,.6), #0b0506 55%); background: #0b0506; color: #f6e9e6; border-bottom: 3px solid #ff2a2a; }
+.ch-max-s-kansas-city::before { content: ""; position: absolute; z-index: 1; left: 0; right: 0; top: 0; height: 6px; background: #ff4646; box-shadow: 0 0 18px 6px rgba(255,40,40,.6), 0 0 90px 24px rgba(255,0,0,.22); }
+.ch-max-s-kansas-city .ch-title { display: flex; gap: 0 14px; flex-wrap: wrap; }
+.ch-max-s-kansas-city .ch-title span { font-family: var(--font-flyer); font-size: 62px; line-height: 1.02; text-transform: uppercase; color: #ffecec; text-shadow: 0 0 6px #ff2a2a, 0 0 18px #ff2a2a, 0 0 40px rgba(255,42,42,.6); }
+.ch-max-s-kansas-city .ch-stamp { background: transparent; color: #fff; border-color: #fff; transform: none; letter-spacing: .14em; font-size: 13px; }
+.ch-max-s-kansas-city .ch-label { display: table; background: #ff2a2a; color: #fff; }
+.ch-max-s-kansas-city .ch-facts { color: #dccbc8; }
+.ch-max-s-kansas-city .ch-listen { background: #ff2a2a; border-color: #ff2a2a; color: #fff; }
+.ch-max-s-kansas-city .ch-share { color: #fff; border-color: #f6e9e6; }
+.ch-max-s-kansas-city .ch-listen:hover, .ch-max-s-kansas-city .ch-share:hover { box-shadow: 0 0 18px rgba(255,42,42,.8); }
+.ch-max-s-kansas-city .ch-q p { font-size: 19px; line-height: 1.42; color: #fff; }
+.ch-max-s-kansas-city .ch-q footer { color: #dccbc8; }
+.ch-max-s-kansas-city .ch-ep { color: #ff8fc0; }
+.ch-max-s-kansas-city .ch-pol.ch-tix { --tk: #f3ece2; --ink: #b5121b; --acc: #b5121b; box-shadow: 0 0 50px rgba(255,42,42,.3), 0 18px 40px rgba(0,0,0,.75); }
+.ch-max-s-kansas-city .ch-tix-adm { color: #ff9a9a; }
+.ch-max-s-kansas-city .ch-wall-1 { height: 460px; }
+.ch-max-s-kansas-city .ch-fl1 { left: auto; right: -12px; top: 338px; width: 240px; transform: rotate(-3deg); }
+.ch-max-s-kansas-city .ch-crowd h2 { color: #ff6b6b; }
+.ch-max-s-kansas-city .ch-crowd h2 span { color: #dccbc8; }
+.ch-max-s-kansas-city .ch-more { color: #ff6b6b; }
+
+/* The World: the Crystal Room - chandelier sparkle on deep blue, the room itself as the ticket. */
+.ch-world { background: #070a1a; color: #eef1ff; border-bottom: 3px solid #c9d4ff;
+  background-image: radial-gradient(rgba(255,255,255,.6) 1px, transparent 1.6px), radial-gradient(rgba(190,205,255,.45) 1px, transparent 1.7px), radial-gradient(ellipse 50% 55% at 76% 0, rgba(120,150,255,.28), transparent 70%);
+  background-size: 37px 41px, 53px 47px, 100% 100%; background-position: 0 0, 13px 19px, 0 0; }
+.ch-world .ch-title { display: flex; gap: 0 16px; flex-wrap: wrap; }
+.ch-world .ch-title span { font-family: var(--font-flyer); font-size: 82px; line-height: 1; text-transform: uppercase; color: #fff; text-shadow: 0 0 18px rgba(140,170,255,.85), 0 0 46px rgba(140,170,255,.4); }
+.ch-world .ch-stamp { background: transparent; color: #c9d4ff; border-color: #c9d4ff; transform: none; letter-spacing: .14em; font-size: 13px; }
+.ch-world .ch-label { display: table; background: #c9d4ff; color: #0a0f2a; }
+.ch-world .ch-facts { color: #c3c9e6; }
+.ch-world .ch-listen { background: #c9d4ff; border-color: #c9d4ff; color: #0a0f2a; }
+.ch-world .ch-share { color: #fff; border-color: #eef1ff; }
+.ch-world .ch-listen:hover, .ch-world .ch-share:hover { box-shadow: 0 0 20px rgba(160,185,255,.8); }
+.ch-world .ch-q p { font-family: Georgia, serif; font-style: italic; font-size: 21px; line-height: 1.38; color: #dfe6ff; }
+.ch-world .ch-q footer { color: #c3c9e6; }
+.ch-world .ch-ep { color: #ff8fc0; }
+.ch-world .ch-pol.ch-tix { --tk: #0f1533; --ink: #c9d4ff; --acc: #c9d4ff; box-shadow: 0 0 50px rgba(140,170,255,.28), 0 18px 40px rgba(0,0,0,.75); }
+.ch-world .ch-tix-stub { border-left-color: rgba(201,212,255,.5); }
+.ch-world .ch-tix-adm { color: #c9d4ff; }
+.ch-world .ch-wall { height: 540px; }
+.ch-world .ch-fl1 { left: -26px; top: 326px; width: 200px; transform: rotate(-5deg); }
+.ch-world .ch-fl2 { left: auto; right: -16px; top: 350px; width: 190px; transform: rotate(4deg); }
+.ch-world .ch-crowd h2 { color: #c9d4ff; }
+.ch-world .ch-crowd h2 span { color: #c3c9e6; }
+.ch-world .ch-more { color: #c9d4ff; }
+
+@media (max-width: 760px) {
+  .ch-area .ch-title span { font-size: 60px; }
+  .ch-limelight .ch-title span, .ch-pyramid-club .ch-title span, .ch-world .ch-title span, .ch-boy-bar .ch-title span { font-size: 56px; }
+  .ch-tunnel .ch-title span, .ch-club-57 .ch-title span { font-size: 64px; }
+  .ch-palladium .ch-title span { font-size: 44px; padding: 10px 14px 7px; }
+  .ch-max-s-kansas-city .ch-title span { font-size: 44px; }
+  .ch-danceteria .ch-pass { width: 300px; }
+  .ch-danceteria::before, .ch-danceteria::after { display: none; }
+  .ch-area .ch-wall, .ch-palladium .ch-wall, .ch-club-57 .ch-wall, .ch-world .ch-wall { height: 440px; }
+  .ch-area .ch-fl1, .ch-palladium .ch-fl1, .ch-world .ch-fl1 { left: -14px; top: 250px; width: 120px; }
+  .ch-area .ch-fl2, .ch-palladium .ch-fl2, .ch-world .ch-fl2 { right: -14px; top: 266px; width: 118px; }
+  .ch-club-57 .ch-pol.ch-tix { top: 40px; }
+  .ch-club-57 .ch-fl1 { width: 130px; right: -16px; }
+  .ch-club-57 .ch-fl2 { width: 110px; top: 270px; left: -14px; }
+  .ch-danceteria .ch-fl1, .ch-boy-bar .ch-fl1, .ch-max-s-kansas-city .ch-fl1 { width: 170px; top: 262px; }
+  .ch-pyramid-club .ch-wall::before { width: 300px; height: 270px; left: 50%; margin-left: -150px; }
+  .ch-pyramid-club .ch-pol.ch-tix { top: 70px; }
+  .ch-pyramid-club .ch-wall-1 { height: 430px; }
+  .ch-pyramid-club .ch-fl1 { top: 280px; }
+  .ch-boy-bar .ch-wall-1, .ch-max-s-kansas-city .ch-wall-1 { height: 350px; }
+  .ch-world .ch-wall { height: 380px; }
+}

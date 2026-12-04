@@ -8,7 +8,7 @@ export type RandomPick = {
   /** Always a page on this site (no outside links). */
   href: string;
   /** framed: the picture is already a whole polaroid card (person and club pages), so it isn't framed again. */
-  pic?: { src: string; framed?: boolean } | undefined;
+  pic?: { src: string; framed?: boolean; ticket?: boolean } | undefined;
   line: string;
   /** The button text, when "Go there" doesn't fit ("Go to the AFTERPARTY", "Play it in the Jukebox"). */
   go?: string | undefined;
