@@ -68,6 +68,8 @@ export type Ap2Quote = {
 
 export type Ap2Person = Ap2Name & {
   face?: string | undefined;
+  /** The square photo for a polaroid frame (name + line written in the frame, like the main polaroids). */
+  pic?: string | undefined;
   mentions: number;
   line: string;
   time: string;

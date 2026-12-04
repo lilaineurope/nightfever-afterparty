@@ -467,11 +467,13 @@ function Who({
               {v.gang.map((p) => (
                 <div key={p.name} className="ap2-gp">
                   <span className="ap2-gpi">
-                    {p.face && <img src={p.face} alt="" loading="lazy" />}
+                    {(p.pic ?? p.face) && <img src={p.pic ?? p.face} alt="" loading="lazy" />}
                   </span>
-                  <Nm n={p} />
-                  <span className="ap2-dpl">
-                    <b className="ap2-x">{p.mentions}×</b> <T ep={v.id} t={p.time} />
+                  <span className="ap2-cap">
+                    <Nm n={p} />
+                    <span className="ap2-dpl">
+                      <b className="ap2-x">{p.mentions}×</b> <T ep={v.id} t={p.time} />
+                    </span>
                   </span>
                 </div>
               ))}
@@ -702,6 +704,8 @@ function Who({
 
 // Baseline (Lisa 2 Dec): Top of the drop = every other Night Fever guest who names the guest, as a row of their
 // polaroids (like "The people <First> talks about"); each one opens that guest's AFTERPARTY.
+// Baseline (Lisa 4 Dec): every polaroid in these rows is one white frame with the name + line written inside it, under
+// the photo, like the main polaroids (not under the frame).
 function DropRows({ v }: { v: Ap2View }) {
   const [all, setAll] = useState(false);
   const rows = all ? v.dropRows : v.dropRows.slice(0, 6);
@@ -721,12 +725,14 @@ function DropRows({ v }: { v: Ap2View }) {
                 <Face src={undefined} label={r.guest} />
               )}
             </span>
-            <span className="ap2-nm">{r.guest}</span>
-            <span className="ap2-dpl">
-              {r.code} ·{" "}
-              {r.mentions > 0
-                ? `${r.mentions} mention${r.mentions === 1 ? "" : "s"}`
-                : `named ${r.count}×`}
+            <span className="ap2-cap">
+              <span className="ap2-nm">{r.guest}</span>
+              <span className="ap2-dpl">
+                {r.code} ·{" "}
+                {r.mentions > 0
+                  ? `${r.mentions} mention${r.mentions === 1 ? "" : "s"}`
+                  : `named ${r.count}×`}
+              </span>
             </span>
           </Link>
         ))}
