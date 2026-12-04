@@ -275,9 +275,11 @@ export async function afterpartyV2(id: string): Promise<Ap2View | null> {
     };
   };
   // Baseline (Lisa 2 Dec): "The people <First> talks about" and "people <First> names" are ONE box, nobody twice:
-  // a polaroid row (the 6 most mentioned with a picture), then cards for the next 10, then the rest as names.
+  // the polaroid rows, then cards for the next 10, then the rest as names.
+  // Lisa 4 Dec 2026: "cross check all the polaroids we created with the episode pages" - EVERY person who has a
+  // polaroid shows it here (most mentioned first, 6 to a row), so nobody with a polaroid ends up as initials or a name.
   const withFace = people.map(asPerson).filter((p) => p.face);
-  const gang = withFace.slice(0, 6).map((p) => ({ ...p, pic: picOf(p.slug) ?? p.face }));
+  const gang = withFace.map((p) => ({ ...p, pic: picOf(p.slug) ?? p.face }));
   const gangNames = new Set(gang.map((p) => p.name));
   const rest = people.filter((r) => !gangNames.has(r.name));
   const top = rest.slice(0, 10).map(asPerson);
