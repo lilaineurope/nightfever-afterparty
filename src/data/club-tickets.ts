@@ -16,6 +16,12 @@ import palladiumGraceJones from "@/assets/club-tickets/palladium-grace-jones-198
 import palladiumMensClub from "@/assets/club-tickets/palladium-brill-mens-club-1986.webp";
 import palladiumNeiman from "@/assets/club-tickets/palladium-neiman-card-1986.webp";
 import palladiumAlig from "@/assets/club-tickets/palladium-alig-filthy-mouth-1987.webp";
+import palladiumLiberace from "@/assets/club-tickets/palladium-liberace-rockettes-1986.webp";
+import palladiumLiberaceCard from "@/assets/club-tickets/palladium-liberace-salute-1986.webp";
+import palladiumGaultier from "@/assets/club-tickets/palladium-gaultier-mask-1987.webp";
+import palladiumDragAid from "@/assets/club-tickets/palladium-drag-aid-1986.webp";
+import palladiumMothersDay from "@/assets/club-tickets/palladium-mothers-day-1986.webp";
+import palladiumHaringBackdrop from "@/assets/club-tickets/palladium-haring-backdrop-1985.webp";
 import tunnel from "@/assets/club-tickets/tunnel.webp";
 import club57 from "@/assets/club-tickets/club-57.webp";
 import club57Jukebox from "@/assets/club-tickets/club-57-jukebox.webp";
@@ -286,6 +292,7 @@ export const MORE_PIECES: Record<string, ClubTicket[]> = {
       w: 800,
       h: 1090,
       alt: "Palladium card for Boy George's birthday party: photo collage, \"Eleven PM, June 14, 1985, Palladium, dress black\"",
+      party: "Breakfast in Bed with Boy George",
       credit: "Boy George birthday party card, Palladium, 14 Jun 1985 - Gallery 98",
       href: "https://gallery98.org/2025/palladium-boy-george-birthday-party-card-1985/",
     },
@@ -351,8 +358,64 @@ export const MORE_PIECES: Record<string, ClubTicket[]> = {
       w: 800,
       h: 524,
       alt: "Michael Alig's Filthy Mouth Contest card for the Palladium: four club kids covering their mouths",
+      party: "Filthy Mouth Contest",
       credit: "Michael Alig's Filthy Mouth Contest card, Palladium, 1987 - Gallery 98",
       href: "https://gallery98.org/2025/palladium-michael-alig-filthy-mouth-contest-card-1987/",
     },
+    // Lisa, 4 Dec 2026: "palladium events and partys - check for more and find posters and background pictures for the boxes".
+    {
+      src: palladiumLiberace,
+      w: 800,
+      h: 1234,
+      alt: "Palladium poster: Liberace in a blue sequinned cape, \"Liberace and The Rockettes, with Dancing Waters\"",
+      party: "Liberace party",
+      credit: "Liberace and The Rockettes, with Dancing Waters folded poster, Palladium, 1986 - Gallery 98",
+      href: "https://gallery98.org/2021/palladium-liberace-and-the-rockettes-with-dancing-waters-poster-1986/",
+    },
+    {
+      src: palladiumLiberaceCard,
+      w: 800,
+      h: 1222,
+      alt: "Palladium card: Liberace in a white cape, \"Fabulous Fantasy saluting Liberace and the Rockettes\", Sunday 19 October 1986",
+      credit: "Fabulous Fantasy saluting Liberace card, Palladium, 19 Oct 1986 - Gallery 98",
+      href: "https://gallery98.org/2018/palladium-liberace-card-1986/",
+    },
+    {
+      src: palladiumGaultier,
+      w: 800,
+      h: 849,
+      alt: "Jean Paul Gaultier paper mask invitation to the Gaultier look-alike contest at the Palladium",
+      party: "Gaultier lookalike contest",
+      credit: "Jean Paul Gaultier mask invitation, Palladium, 18 Feb 1987 - Gallery 98",
+      href: "https://gallery98.org/2020/palladium-jean-paul-gautier-paper-mask-1987/",
+    },
+    {
+      src: palladiumDragAid,
+      w: 500,
+      h: 696,
+      alt: "Drag-Aid card for the Palladium: a black silhouette in a long dress",
+      party: "Drag Aid",
+      credit: "Drag-Aid card, Palladium, 1986 - Gallery 98",
+      href: "https://gallery98.org/2010/drag-aid-1986/",
+    },
+    {
+      src: palladiumMothersDay,
+      w: 800,
+      h: 1259,
+      alt: "Palladium card: Steven Cohn presents the Mother's Day Party with The Weather Girls, Sunday evening, May 11",
+      credit: "Steven Cohn's Mother's Day Party card with The Weather Girls, Palladium, 1986 - Gallery 98",
+      href: "https://gallery98.org/2023/the-weather-girls-steven-cohn-presents-the-mothers-day-party-invitation-card-palladium-1986/",
+    },
   ],
+};
+
+/** A real photo for a night's box when no poster is known (Lisa, 4 Dec 2026: "find posters and background pictures for the
+ *  boxes"), keyed "<club>:<tile title>". Public domain or free photos only. */
+export const NIGHT_PHOTOS: Record<string, { src: string; alt: string; credit: string; href: string }> = {
+  "palladium:Opening night": {
+    src: palladiumHaringBackdrop,
+    alt: "Keith Haring kneeling on his painted backdrop for the Palladium, May 1985",
+    credit: "Keith Haring painting the Palladium backdrop, May 1985 - Bernard Gotfryd, Library of Congress (public domain)",
+    href: "https://www.loc.gov/pictures/item/2020731197/",
+  },
 };
