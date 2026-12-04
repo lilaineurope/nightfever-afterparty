@@ -116,7 +116,7 @@ export function FilmFrame({
 /** Books and magazines (Lisa, 4 Dec 2026, styleguide: "yes for books and magazine - the ID code line should also say book or
  *  magazine and add the pink bookmark"): the real cover whole, as it came in the post - a typed white mailing label on the
  *  lower cover (AFTERPARTY · BOOK / MAGAZINE, title, a second line, episode ▶ time; no barcode - "take the registration code line away") and a pink ribbon bookmark
- *  hanging out of the bottom. Books stand 2:3, magazines and newspapers 3:4. No cover: a typed photocopy cover in the same
+ *  the length of the cover ("fit the bookmark to the length of the item, don't overrun"). Books stand 2:3, magazines and newspapers 3:4. No cover: a typed photocopy cover in the same
  *  object, never invented art. Styles: .nf-ml in src/styles.css. */
 export function MailCover({ name, src, label }: { name: string; src?: string | undefined; label: PostLabel }) {
   const wide = label.kind === "Magazine" || label.kind === "Newspaper" || label.kind === "Column";
