@@ -2435,7 +2435,7 @@ a:hover > .nf-35 .nf-35-nm, a:focus-visible > .nf-35 .nf-35-nm { color: #ff4fae;
 @media (min-width: 1024px) {
   .nf-row { gap: 28px; }
   .nf-row-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .nf-row-3 > .nf-cell, .nf-row-3 > .nf-cell:last-child:nth-child(3) { grid-column: auto; width: auto; padding: 0 34px; }
+  .nf-row-3 > .nf-cell, .nf-row-3 > .nf-cell:last-child:nth-child(3) { grid-column: auto; width: auto; justify-self: stretch; padding: 0 34px; }
   .nf-row-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .nf-row-4 > .nf-cell { padding: 0 6px; }
 }
