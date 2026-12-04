@@ -212,7 +212,7 @@ export function ClubLibrary({
         {name} in the Library
       </h2>
       {poster && wall && (
-        <div className="md:col-span-2">
+        <div className="min-w-0">
           <PosterWall posters={v.posters} name={name} />
         </div>
       )}
