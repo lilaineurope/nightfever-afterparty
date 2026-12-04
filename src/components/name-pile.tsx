@@ -4,30 +4,51 @@ import { EntityLink } from "@/components/entity-link";
 import { linkToSlug, useLinks } from "@/lib/link-index";
 import { TicketPhoto } from "@/components/club-ticket";
 
-const chip = "rounded-full border border-border bg-secondary px-3 py-1 text-xs text-secondary-foreground transition hover:border-pink hover:bg-pink hover:text-pink-foreground";
+const chip =
+  "rounded-full border border-border bg-secondary px-3 py-1 text-xs text-secondary-foreground transition hover:border-pink hover:bg-pink hover:text-pink-foreground";
 const TILT = [-3, 2, -1.5, 2.5, -2, 1];
 
 /** The names in a story box (rooms, who they lifted up, a club's stage, "also" lists) as a pile of small polaroids
  *  (Lisa, 27 Nov 2026: make the pages "cohesive and sticky"): every name that has a picture on the site - a person's
  *  polaroid, a guest's AFTERPARTY polaroid, a club's polaroid or ticket, a Library cover - shows it, so the next page
  *  is a face to tap instead of a word. Names without a picture stay chips, after the pictures. */
-export function NamePile({ names, faces }: { names: string[]; faces: Record<string, { src: string; framed?: boolean; ticket?: boolean; mast?: "light" | "dark" }> | undefined }) {
-  const pics = names.filter((n) => faces?.[n]);
-  const rest = names.filter((n) => !faces?.[n]);
+export function NamePile({
+  names,
+  faces,
+  boxes = false,
+}: {
+  names: string[];
+  faces:
+    | Record<string, { src: string; framed?: boolean; ticket?: boolean; mast?: "light" | "dark" }>
+    | undefined;
+  /** Names without a picture get a box too, with their initials (Lisa, 4 Dec 2026, Palladium's stage). */ boxes?: boolean;
+}) {
+  const pics = names.filter((n) => faces?.[n] || boxes);
+  const rest = names.filter((n) => !faces?.[n] && !boxes);
   return (
     <>
       {pics.length > 0 && (
         <div className="mt-4 flex flex-wrap gap-x-3 gap-y-4">
           {pics.map((n, i) => (
             <EntityLink key={n} name={n} className="group block w-[84px] text-center">
-              <Face face={faces![n]!} i={i}>
-                <span className={NAME}>{n}</span>
-              </Face>
+              {faces?.[n] ? (
+                <Face face={faces[n]!} i={i}>
+                  <span className={NAME}>{n}</span>
+                </Face>
+              ) : (
+                <Blank name={n} i={i} />
+              )}
             </EntityLink>
           ))}
         </div>
       )}
-      {rest.length > 0 && <div className="mt-3 flex flex-wrap gap-2">{rest.map((x) => <EntityLink key={x} name={x} className={chip} />)}</div>}
+      {rest.length > 0 && (
+        <div className="mt-3 flex flex-wrap gap-2">
+          {rest.map((x) => (
+            <EntityLink key={x} name={x} className={chip} />
+          ))}
+        </div>
+      )}
     </>
   );
 }
@@ -35,7 +56,15 @@ export function NamePile({ names, faces }: { names: string[]; faces: Record<stri
 /** The same pile for the A–Z lists under a card ("Also named on these cards", "In the same rooms", "Pops up in the guests'
  *  stories", "On these AFTERPARTY pages" - Lisa, 28 Nov 2026: "don't we show them with picture boxes instead?"). Items link
  *  by slug; `sub` is the small grey line under the name (the episode code, or what kind of page it is). */
-export function SlugPile({ items, faces }: { items: { slug: string; name: string; sub?: string | undefined }[]; faces: Record<string, { src: string; framed?: boolean; ticket?: boolean; mast?: "light" | "dark" }> | undefined }) {
+export function SlugPile({
+  items,
+  faces,
+}: {
+  items: { slug: string; name: string; sub?: string | undefined }[];
+  faces:
+    | Record<string, { src: string; framed?: boolean; ticket?: boolean; mast?: "light" | "dark" }>
+    | undefined;
+}) {
   const links = useLinks();
   const pics = items.filter((x) => faces?.[x.name]);
   const rest = items.filter((x) => !faces?.[x.name]);
@@ -44,10 +73,18 @@ export function SlugPile({ items, faces }: { items: { slug: string; name: string
       {pics.length > 0 && (
         <div className="mt-4 flex flex-wrap gap-x-3 gap-y-4">
           {pics.map((x, i) => (
-            <Link key={x.slug} {...linkToSlug(links, x.slug)} className="group block w-[84px] text-center">
+            <Link
+              key={x.slug}
+              {...linkToSlug(links, x.slug)}
+              className="group block w-[84px] text-center"
+            >
               <Face face={faces![x.name]!} i={i}>
                 <span className={NAME}>{x.name}</span>
-                {x.sub && <span className="mt-0.5 block text-[10px] leading-tight text-[#555]">{x.sub}</span>}
+                {x.sub && (
+                  <span className="mt-0.5 block text-[10px] leading-tight text-[#555]">
+                    {x.sub}
+                  </span>
+                )}
               </Face>
             </Link>
           ))}
@@ -68,13 +105,25 @@ export function SlugPile({ items, faces }: { items: { slug: string; name: string
 }
 
 // Lisa, 4 Dec 2026 ("like the main polaroid"): the name and its line are written INSIDE the white frame, under the photo.
-const NAME = "mt-1.5 block break-words font-[family-name:var(--font-type)] text-[11px] leading-tight text-[#111] transition-colors group-hover:text-pink";
+const NAME =
+  "mt-1.5 block break-words font-[family-name:var(--font-type)] text-[11px] leading-tight text-[#111] transition-colors group-hover:text-pink";
 
-function Face({ face, i, children }: { face: { src: string; framed?: boolean; ticket?: boolean; mast?: "light" | "dark" }; i: number; children?: ReactNode }) {
+function Face({
+  face,
+  i,
+  children,
+}: {
+  face: { src: string; framed?: boolean; ticket?: boolean; mast?: "light" | "dark" };
+  i: number;
+  children?: ReactNode;
+}) {
   // A club: a photo ticket, ADMIT ONE and its name printed over the photo (Lisa, 4 Dec 2026, "3": polaroids are for people).
   if (face.ticket)
     return (
-      <span className="nf-tix nf-tix-s" style={{ transform: `rotate(${TILT[i % TILT.length]}deg)` }}>
+      <span
+        className="nf-tix nf-tix-s"
+        style={{ transform: `rotate(${TILT[i % TILT.length]}deg)` }}
+      >
         <TicketPhoto src={face.src} framed={face.framed} />
         <span className="nf-tix-band">
           <span className="nf-tix-adm">Admit one</span>
@@ -90,17 +139,59 @@ function Face({ face, i, children }: { face: { src: string; framed?: boolean; ti
       <span className="block aspect-square w-full overflow-hidden">
         {face.mast ? (
           // A magazine masthead: the whole logo on paper (or on black for a white logo).
-          <span className={`flex h-full w-full items-center justify-center p-1.5 ${face.mast === "dark" ? "bg-[#111]" : "bg-[#f4efe6]"}`}>
-            <img src={face.src} alt="" loading="lazy" decoding="async" className="block max-h-full w-full object-contain" />
+          <span
+            className={`flex h-full w-full items-center justify-center p-1.5 ${face.mast === "dark" ? "bg-[#111]" : "bg-[#f4efe6]"}`}
+          >
+            <img
+              src={face.src}
+              alt=""
+              loading="lazy"
+              decoding="async"
+              className="block max-h-full w-full object-contain"
+            />
           </span>
         ) : face.framed ? (
           // A whole polaroid card: show only its photo (40-680 px of the 720 px wide card).
-          <img src={face.src} alt="" loading="lazy" decoding="async" className="block w-[112.5%] max-w-none" style={{ margin: "-6.25% 0 0 -6.25%" }} />
+          <img
+            src={face.src}
+            alt=""
+            loading="lazy"
+            decoding="async"
+            className="block w-[112.5%] max-w-none"
+            style={{ margin: "-6.25% 0 0 -6.25%" }}
+          />
         ) : (
-          <img src={face.src} alt="" loading="lazy" decoding="async" className="block h-full w-full object-cover" />
+          <img
+            src={face.src}
+            alt=""
+            loading="lazy"
+            decoding="async"
+            className="block h-full w-full object-cover"
+          />
         )}
       </span>
       {children}
+    </span>
+  );
+}
+
+/** A name with no picture yet, in the same white frame: its initials on paper (Lisa, 4 Dec 2026). */
+function Blank({ name, i }: { name: string; i: number }) {
+  const initials = name
+    .split(/\s+/)
+    .filter((w) => /^[A-Z]/.test(w))
+    .slice(0, 2)
+    .map((w) => w[0])
+    .join("");
+  return (
+    <span
+      className="block border border-[#111]/15 bg-white p-1 pb-1.5 shadow-[2px_3px_0_#111] transition-transform group-hover:rotate-0 group-hover:shadow-[3px_4px_0_var(--pink,#e0007a)]"
+      style={{ transform: `rotate(${TILT[i % TILT.length]}deg)` }}
+    >
+      <span className="flex aspect-square w-full items-center justify-center bg-[#ece6dc] font-[family-name:var(--font-flyer)] text-2xl text-[#111]/45 transition-colors group-hover:text-pink">
+        {initials}
+      </span>
+      <span className={NAME}>{name}</span>
     </span>
   );
 }

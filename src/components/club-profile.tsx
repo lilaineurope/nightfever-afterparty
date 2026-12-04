@@ -128,7 +128,8 @@ export function ClubProfileSections({ c, name, slug, night, storyInHead, wall, s
           {c.stage.length > 0 && (
             <section className="rounded-2xl border-2 border-[#111] bg-card p-6 shadow-[6px_7px_0_#111]">
               <h2 className={h}>On {name}'s stage</h2>
-              <NamePile names={c.stage} faces={faces} />
+              {/* Every name on Palladium's stage gets a box, with or without a polaroid (Lisa, 4 Dec 2026). */}
+              <NamePile names={c.stage} faces={faces} boxes={slug === "palladium"} />
             </section>
           )}
           {!beside && rooms}
