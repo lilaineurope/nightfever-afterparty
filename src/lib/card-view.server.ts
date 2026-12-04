@@ -6,7 +6,7 @@ import { SHARE_PICTURES } from "@/data/share-pictures";
 import { notFound, redirect } from "@tanstack/react-router";
 import { afterpartyOf, entityBySlug, entityFor, SAME_AS, slugify, episodeShort, isThinCard, relatedTo, type Entity } from "@/data/entities";
 import { namedOn } from "@/lib/name-links";
-import { jukebox } from "@/data/collections";
+import { clubsMentioned, jukebox } from "@/data/collections";
 import { clubNightFor } from "@/data/club-nights";
 import { MEMORIAM } from "@/data/memoriam";
 import { CLUB_PROFILES } from "@/data/club-profiles";
@@ -323,6 +323,8 @@ function cardView(e: Entity): CardView {
     }
   }
   const crowd = club ? clubCrowdOf(e, club.stage) : null;
+  // Club header rank (Lisa, 4 Dec 2026, club headers round 2): "#3 most talked about of 304", from the same counts as the Clubs page.
+  const clubRank = club ? clubRankOf(e.slug) : null;
   if (crowd) {
     crowd.regulars.forEach(L.name);
     crowd.posters.forEach((p) => L.name(p.name));
@@ -481,6 +483,7 @@ function cardView(e: Entity): CardView {
     parts,
     nightPage,
     crowd,
+    clubRank,
     clubLib,
     pic,
     profile: roomsShown(profile),
@@ -560,4 +563,15 @@ export function cardPageData(slug: string) {
     portrait: !!PERSON_PORTRAITS[e.slug],
     view: cardView(e),
   };
+}
+
+let clubOrder: Map<string, { rank: number; mentions: number; episodes: number }> | undefined;
+function clubRankOf(slug: string): { rank: number; of: number; mentions: number; episodes: number } | null {
+  clubOrder ??= new Map(
+    [...clubsMentioned]
+      .sort((a, b) => b.mentions - a.mentions)
+      .map((c, i) => [c.slug, { rank: i + 1, mentions: c.mentions, episodes: c.episodes }]),
+  );
+  const r = clubOrder.get(slug);
+  return r ? { ...r, of: clubOrder.size } : null;
 }
