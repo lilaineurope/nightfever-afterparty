@@ -1,15 +1,15 @@
 import { Link } from "@tanstack/react-router";
-import { useState } from "react";
 import { SiteSearch } from "@/components/site-search";
 
 // The page list lives in src/lib/pages.ts (shared with search, contact form and guestbook).
 export { PAGES } from "@/lib/pages";
-import { PAGES } from "@/lib/pages";
+import { TOP_MENU } from "@/lib/pages";
 // A small copy of the home collage (480px, ~40 KB): the menu shows it only as a 4px edge, and it loads on every page.
 import logoShadow from "@/assets/menu-logo-shadow.webp";
 
+// Top menu (Lisa, 4 Dec 2026: "top menu will only have afterparty and guestbook" on Home, then "every other pages follow
+// the home page menu update"): on EVERY page only AFTERPARTY and Guestbook, on phones too, plus the search button (Lisa 14:20: "search button in all menus and home page, keep"); no Menu button.
 export function SiteMenu() {
-  const [open, setOpen] = useState(false);
   const item =
     "block whitespace-nowrap rounded-lg px-1.5 py-2 text-sm font-medium text-cream/80 transition hover:text-pink xl:px-2";
   return (
@@ -24,19 +24,8 @@ export function SiteMenu() {
           />
           <span className="relative block bg-gold px-2 py-1 text-gold-foreground transition group-hover:bg-pink">Night Fever fan page</span>
         </Link>
-        <div className="flex items-center gap-2 lg:hidden">
-          <SiteSearch />
-          <button
-            type="button"
-            className="rounded-lg border border-border px-3 py-1.5 text-sm text-cream"
-            aria-expanded={open}
-            onClick={() => setOpen(!open)}
-          >
-            Menu
-          </button>
-        </div>
-        <ul className="hidden items-center gap-0.5 lg:flex">
-          {PAGES.map((p) => (
+        <ul className="flex items-center gap-0.5">
+          {TOP_MENU.map((p) => (
             <li key={p.to}>
               <Link to={p.to} className={item} activeOptions={{ exact: true }} activeProps={{ className: "text-gold" }}>
                 {p.label}
@@ -48,17 +37,6 @@ export function SiteMenu() {
           </li>
         </ul>
       </nav>
-      {open && (
-        <ul className="border-t border-border px-4 pb-3 lg:hidden">
-          {PAGES.map((p) => (
-            <li key={p.to}>
-              <Link to={p.to} className={item} onClick={() => setOpen(false)} activeOptions={{ exact: true }} activeProps={{ className: "text-gold" }}>
-                {p.label}
-              </Link>
-            </li>
-          ))}
-        </ul>
-      )}
     </header>
   );
 }
