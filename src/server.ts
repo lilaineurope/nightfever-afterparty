@@ -2,7 +2,6 @@ import "./lib/error-capture";
 
 import { consumeLastCapturedError } from "./lib/error-capture";
 import { renderErrorPage } from "./lib/error-page";
-import { withPageCache } from "./lib/page-cache";
 
 type ServerEntry = {
   fetch: (request: Request, env: unknown, ctx: unknown) => Promise<Response> | Response;
@@ -77,13 +76,11 @@ export default {
     try {
       const leaked = leakedRouteTarget(new URL(request.url).pathname);
       if (leaked) return new Response(null, { status: 301, headers: { location: leaked } });
-      // Page cache (speed, 4 Dec 2026, src/lib/page-cache.ts): a kept page is answered before the server code is even
-      // loaded, so a visit that hits the cache skips the server waking up as well as building the page.
-      return await withPageCache(request, ctx, async () => {
-        const handler = await getServerEntry();
-        const response = await handler.fetch(request, env, ctx);
-        return await normalizeCatastrophicSsrResponse(response);
-      });
+      // No page cache here: Lovable runs the site as a dynamically-loaded Cloudflare worker, where the Cache API is not
+      // supported ("Cache API is not yet supported for dynamically-loaded workers", live check 4 Dec 2026, PR #300).
+      const handler = await getServerEntry();
+      const response = await handler.fetch(request, env, ctx);
+      return await normalizeCatastrophicSsrResponse(response);
     } catch (error) {
       console.error(error);
       return new Response(renderErrorPage(), {
