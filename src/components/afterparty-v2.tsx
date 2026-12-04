@@ -97,7 +97,13 @@ function QuoteCard({ q, ep, i }: { q: Ap2Quote; ep: string; i?: number }) {
         <figcaption className="ap2-meta">
           {q.host && <b className="ap2-host">HOST</b>}
           {q.host ? (
-            <span>{q.who}</span>
+            q.slug ? (
+              <Link {...cardTo(q.slug)} className="ap2-nm">
+                {q.who}
+              </Link>
+            ) : (
+              <span>{q.who}</span>
+            )
           ) : (
             <Link to={episodePath(q.episode as never)} className="ap2-nm">
               {q.who}
