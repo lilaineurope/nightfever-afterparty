@@ -474,16 +474,34 @@ button.ap2-t:hover {
   grid-template-columns: repeat(6, 1fr);
   gap: 14px;
 }
+/* Baseline (Lisa 4 Dec): the polaroid is ONE white frame - photo, then the name and its line written in the white strip
+   under it, like the main polaroids. */
 .ap2-gp {
+  display: flex;
+  flex-direction: column;
   text-align: center;
   font-size: 13px;
+  background: #fff;
+  padding: 6px 6px 10px;
+  box-shadow: 1px 2px 4px rgba(0, 0, 0, 0.2);
 }
 .ap2-gpi {
   display: block;
-  background: #fff;
-  padding: 6px 6px 18px;
-  box-shadow: 1px 2px 4px rgba(0, 0, 0, 0.2);
-  margin-bottom: 8px;
+}
+.ap2-cap {
+  display: block;
+  padding: 9px 2px 0;
+}
+.ap2-cap .ap2-nm,
+.ap2-cap > span:first-child {
+  display: block;
+  font-family: var(--font-type);
+  font-size: 14px;
+  line-height: 1.2;
+  color: var(--ap2-ink);
+}
+.ap2-cap .ap2-dpl {
+  margin-top: 4px;
 }
 .ap2-gpi img {
   width: 100%;
@@ -1113,6 +1131,17 @@ button.ap2-t:hover {
   }
   .ap2-gang {
     grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+  }
+  .ap2-gp {
+    padding: 5px 5px 8px;
+  }
+  .ap2-cap .ap2-nm,
+  .ap2-cap > span:first-child {
+    font-size: 12.5px;
+  }
+  .ap2-cap .ap2-dpl {
+    font-size: 10px;
   }
   .ap2-top {
     grid-template-columns: repeat(2, 1fr);
