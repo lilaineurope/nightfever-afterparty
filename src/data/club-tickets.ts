@@ -46,6 +46,9 @@ export type ClubTicket = {
   h?: number;
   /** CSS background-position for the Clubs ticket, when the middle of a tall poster isn't the best part. */
   pos?: string;
+  /** The club night or party (its title in src/data/club-parts.ts) this poster was made for: its tile on the club page
+   *  shows the poster (Lisa, 4 Dec 2026, Palladium: "add posters to the party boxes background"). */
+  party?: string;
 };
 
 export const CLUB_TICKETS: Record<string, ClubTicket> = {
@@ -323,6 +326,7 @@ export const MORE_PIECES: Record<string, ClubTicket[]> = {
       w: 800,
       h: 1101,
       alt: "Palladium folded card with Grace Jones, 20 December 1985",
+      party: "Grace Jones party",
       credit: "Grace Jones folded card, Palladium, 20 Dec 1985 - Gallery 98",
       href: "https://gallery98.org/2021/palladium-grace-jones-folded-card-1985/",
     },

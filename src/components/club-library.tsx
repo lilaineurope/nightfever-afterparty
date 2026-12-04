@@ -12,7 +12,7 @@ import type { CardView, ClubLibraryView } from "@/lib/card-view";
 /** Clubs whose Library box opens with a wall of all their posters (Lisa, 4 Dec 2026, Palladium: 12 posters and cards -
  *  "merge a and b - straight boxes, show them all. when click on item click and expand info box"). Other clubs tape up
  *  the first poster big and show the second one as a line. */
-const POSTER_WALL = new Set<string>(["palladium"]);
+export const POSTER_WALL = new Set<string>(["palladium"]);
 
 const h = "text-xs font-semibold uppercase tracking-[0.2em] text-pink";
 
@@ -64,7 +64,7 @@ const shortName = (p: Poster) =>
   p.piece.split(/, (?=[A-Z][a-z]+(?: [A-Z][a-z]+)*(?:,|$))/)[0]!.replace(/,\s*$/, "");
 
 /** All of a club's posters in straight boxes; a click opens the info box under its row (Lisa, 4 Dec 2026). */
-function PosterWall({ posters, name }: { posters: Poster[]; name: string }) {
+export function PosterWall({ posters, name, narrow = false }: { posters: Poster[]; name: string; narrow?: boolean }) {
   const [open, setOpen] = useState<number | null>(null);
   const cur = open === null ? undefined : posters[open];
   return (
@@ -74,7 +74,7 @@ function PosterWall({ posters, name }: { posters: Poster[]; name: string }) {
         {posters.length} flyers, posters and invitations from{" "}
         {/^the /i.test(name) ? name : `the ${name}`} · click one to see it big
       </p>
-      <div className="poster-wall mt-6 grid grid-cols-2 gap-5 [grid-auto-flow:dense] sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6">
+      <div className={`poster-wall mt-6 grid grid-cols-2 gap-5 [grid-auto-flow:dense] sm:grid-cols-3 ${narrow ? "" : "md:grid-cols-4 lg:grid-cols-6"}`}>
         {posters.map((p, i) => (
           <div key={p.page} className="contents">
             <button
@@ -102,7 +102,7 @@ function PosterWall({ posters, name }: { posters: Poster[]; name: string }) {
               )}
             </button>
             {open === i && cur && (
-              <figure className="col-span-full grid gap-5 border-2 border-[#111] bg-white p-4 shadow-[5px_6px_0_#111] md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
+              <figure className={`col-span-full grid gap-5 border-2 border-[#111] bg-white p-4 shadow-[5px_6px_0_#111] ${narrow ? "" : "md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]"}`}>
                 <Link to="/library/art/$slug" params={{ slug: cur.page }} className="block">
                   <img
                     src={cur.src}

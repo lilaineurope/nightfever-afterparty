@@ -33,7 +33,7 @@ import { tapesOf } from "@/lib/tapes.server";
 import { allCovers, coverFor } from "@/data/library-covers";
 import { storyPagesFor } from "@/lib/story-links.server";
 import { ITEM_STORIES } from "@/data/item-stories";
-import { CLUB_TICKETS } from "@/data/club-tickets";
+import { CLUB_TICKETS, MORE_PIECES } from "@/data/club-tickets";
 import { CLUB_PIECES, coverArt, clubPieceFacts } from "@/data/cover-art";
 import { CLUB_READING } from "@/data/club-reading";
 import { bookClub } from "@/data/collections";
@@ -182,7 +182,9 @@ function clubLibraryOf(e: Entity): ClubLibraryView | null {
 function nightCover(slug: string, title: string, kind: string, club: string, i: number): CoverDesign {
   const refs = entityBySlug[slug]?.refs ?? [];
   const foot = { mentions: refs.reduce((n, r) => n + r.mentions, 0), afterparties: new Set(refs.map((r) => r.episode)).size };
-  const pic = i === 0 ? CLUB_PROFILES[club]?.portrait?.polaroid : undefined;
+  // A night with its own real poster shows it (Lisa, 4 Dec 2026, Palladium: "add posters to the party boxes").
+  const poster = MORE_PIECES[club]?.find((t) => t.party === title)?.src;
+  const pic = poster ?? (i === 0 ? CLUB_PROFILES[club]?.portrait?.polaroid : undefined);
   return pic
     ? { name: title, foot, look: "art", src: pic, alt: title, tag: kind, lines: [entityBySlug[club]?.name ?? ""] }
     : { name: title, foot, look: "type", colour: i % 2 ? "lib-pink" : "lib-ink", kind };

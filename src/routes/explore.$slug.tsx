@@ -16,7 +16,7 @@ import { ClubPartsSections } from "@/components/club-parts";
 import { NightPageOthers, NightPageSections } from "@/components/night-page";
 import { ClubNightPlaylist } from "@/components/club-night";
 import { ProfileVideos } from "@/components/profile-videos";
-import { ClubLibrary, EventLibrary } from "@/components/club-library";
+import { ClubLibrary, EventLibrary, POSTER_WALL, PosterWall } from "@/components/club-library";
 import { SaidWall } from "@/components/said-wall";
 import { PersonProfileSections } from "@/components/person-profile";
 import { DiarySections } from "@/components/diary";
@@ -209,6 +209,8 @@ function EntityPage() {
   const profileOnTop = profile && !club && (!!e.wall || !!nightPage) ? profile : undefined;
   const clubHead = club ? CLUB_HEADS[e.slug] : undefined;
   const clubReads = { fit: (e.clubLib?.reads ?? []).filter((r) => !r.entry), stay: (e.clubLib?.reads ?? []).filter((r) => !!r.entry) };
+  // The poster wall sits next to the club's stage (Lisa, 4 Dec 2026, Palladium); the Library box below keeps the reading.
+  const posterWall = e.clubLib && POSTER_WALL.has(e.slug) && e.clubLib.posters.length > 1 ? e.clubLib.posters : null;
 
   return (
     <LinkDataProvider value={e.links}>
@@ -386,7 +388,8 @@ function EntityPage() {
             // "Read about it" moves into the story box when it fits (Lisa, 28 Nov 2026, all pages): the short reads go there,
             // a diary's whole entry stays beside the poster in the Library box.
             read={clubReads.fit.length ? <ClubLibrary v={{ posters: [], reads: clubReads.fit }} name={e.name} /> : null}
-            library={e.clubLib && (e.clubLib.posters.length || clubReads.stay.length) ? <ClubLibrary v={{ ...e.clubLib, reads: clubReads.stay }} name={e.name} slug={e.slug} /> : null}
+            library={e.clubLib && ((!posterWall && e.clubLib.posters.length) || clubReads.stay.length) ? <ClubLibrary v={{ posters: posterWall ? [] : e.clubLib.posters, reads: clubReads.stay }} name={e.name} slug={e.slug} /> : null}
+            posters={posterWall ? <PosterWall posters={posterWall} name={e.name} narrow /> : null}
             faces={e.faces}
           />
         )}
