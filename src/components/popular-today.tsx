@@ -1,5 +1,6 @@
 import { useRouter } from "@tanstack/react-router";
 import type { PopularPick } from "@/lib/popular-pages";
+import { TicketPhoto } from "@/components/club-ticket";
 
 // "Most popular today" on the home page (Lisa, 29 Nov 2026: "on home page - daily pick 3 episode most popular today - 3 boxes",
 // "i would like to have a live for real that day most popular", "we refresh the most popular same time as the daily pick, at
@@ -67,20 +68,35 @@ export function PopularToday({ picks }: { picks: PopularPick[] }) {
             onClick={go(p.href)}
             className={`polaroid-link group block transition hover:-translate-y-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pink ${CARD_TILT[i % CARD_TILT.length]}`}
           >
-            <div className="polaroid">
-              <span className="polaroid-photo">
-                <Photo p={p} />
-              </span>
-              <span className="mt-3.5 block text-xs uppercase">{p.tag}</span>
-              <span className="mt-0.5 block font-[family-name:var(--font-flyer)] text-[26px] uppercase leading-tight transition group-hover:text-pink">
-                {p.name}
-              </span>
-              {p.line && (
-                <span className="mt-1.5 block text-[13.5px] leading-snug text-cream/75">
-                  {p.line}
+            {p.pic?.ticket ? (
+              // A club: a photo ticket, ADMIT ONE and its name printed over the photo (Lisa, 4 Dec 2026, "3": polaroids are for people).
+              <span className="nf-tix nf-tix-lg">
+                <TicketPhoto src={p.pic.src} framed={p.pic.framed} alt={p.name} />
+                <span className="nf-tix-print">
+                  <span className="nf-tix-adm">Admit one · a night at</span>
+                  <span className="nf-tix-name">{p.name}</span>
+                  {p.line && <span className="nf-tix-line">{p.line}</span>}
                 </span>
-              )}
-            </div>
+                <span className="nf-tix-stub" aria-hidden="true">
+                  <span className="nf-tix-v">Admit one</span>
+                </span>
+              </span>
+            ) : (
+              <div className="polaroid">
+                <span className="polaroid-photo">
+                  <Photo p={p} />
+                </span>
+                <span className="mt-3.5 block text-xs uppercase">{p.tag}</span>
+                <span className="mt-0.5 block font-[family-name:var(--font-flyer)] text-[26px] uppercase leading-tight transition group-hover:text-pink">
+                  {p.name}
+                </span>
+                {p.line && (
+                  <span className="mt-1.5 block text-[13.5px] leading-snug text-cream/75">
+                    {p.line}
+                  </span>
+                )}
+              </div>
+            )}
           </a>
         ))}
       </div>

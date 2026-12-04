@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import { Link } from "@tanstack/react-router";
 import { EntityLink } from "@/components/entity-link";
 import { linkToSlug, useLinks } from "@/lib/link-index";
+import { TicketPhoto } from "@/components/club-ticket";
 
 const chip = "rounded-full border border-border bg-secondary px-3 py-1 text-xs text-secondary-foreground transition hover:border-pink hover:bg-pink hover:text-pink-foreground";
 const TILT = [-3, 2, -1.5, 2.5, -2, 1];
@@ -10,7 +11,7 @@ const TILT = [-3, 2, -1.5, 2.5, -2, 1];
  *  (Lisa, 27 Nov 2026: make the pages "cohesive and sticky"): every name that has a picture on the site - a person's
  *  polaroid, a guest's AFTERPARTY polaroid, a club's polaroid or ticket, a Library cover - shows it, so the next page
  *  is a face to tap instead of a word. Names without a picture stay chips, after the pictures. */
-export function NamePile({ names, faces }: { names: string[]; faces: Record<string, { src: string; framed?: boolean; mast?: "light" | "dark" }> | undefined }) {
+export function NamePile({ names, faces }: { names: string[]; faces: Record<string, { src: string; framed?: boolean; ticket?: boolean; mast?: "light" | "dark" }> | undefined }) {
   const pics = names.filter((n) => faces?.[n]);
   const rest = names.filter((n) => !faces?.[n]);
   return (
@@ -34,7 +35,7 @@ export function NamePile({ names, faces }: { names: string[]; faces: Record<stri
 /** The same pile for the A–Z lists under a card ("Also named on these cards", "In the same rooms", "Pops up in the guests'
  *  stories", "On these AFTERPARTY pages" - Lisa, 28 Nov 2026: "don't we show them with picture boxes instead?"). Items link
  *  by slug; `sub` is the small grey line under the name (the episode code, or what kind of page it is). */
-export function SlugPile({ items, faces }: { items: { slug: string; name: string; sub?: string | undefined }[]; faces: Record<string, { src: string; framed?: boolean; mast?: "light" | "dark" }> | undefined }) {
+export function SlugPile({ items, faces }: { items: { slug: string; name: string; sub?: string | undefined }[]; faces: Record<string, { src: string; framed?: boolean; ticket?: boolean; mast?: "light" | "dark" }> | undefined }) {
   const links = useLinks();
   const pics = items.filter((x) => faces?.[x.name]);
   const rest = items.filter((x) => !faces?.[x.name]);
@@ -69,7 +70,18 @@ export function SlugPile({ items, faces }: { items: { slug: string; name: string
 // Lisa, 4 Dec 2026 ("like the main polaroid"): the name and its line are written INSIDE the white frame, under the photo.
 const NAME = "mt-1.5 block break-words font-[family-name:var(--font-type)] text-[11px] leading-tight text-[#111] transition-colors group-hover:text-pink";
 
-function Face({ face, i, children }: { face: { src: string; framed?: boolean; mast?: "light" | "dark" }; i: number; children?: ReactNode }) {
+function Face({ face, i, children }: { face: { src: string; framed?: boolean; ticket?: boolean; mast?: "light" | "dark" }; i: number; children?: ReactNode }) {
+  // A club: a photo ticket, ADMIT ONE and its name printed over the photo (Lisa, 4 Dec 2026, "3": polaroids are for people).
+  if (face.ticket)
+    return (
+      <span className="nf-tix nf-tix-s" style={{ transform: `rotate(${TILT[i % TILT.length]}deg)` }}>
+        <TicketPhoto src={face.src} framed={face.framed} />
+        <span className="nf-tix-band">
+          <span className="nf-tix-adm">Admit one</span>
+          {children}
+        </span>
+      </span>
+    );
   return (
     <span
       className="block border border-[#111]/15 bg-white p-1 pb-1.5 shadow-[2px_3px_0_#111] transition-transform group-hover:rotate-0 group-hover:shadow-[3px_4px_0_var(--pink,#e0007a)]"

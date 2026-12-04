@@ -172,7 +172,7 @@ export const CLUB_TICKETS: Record<string, ClubTicket> = {
     href: "https://gallery98.org/2025/pyramid-cancer-benefit-invitation-wendy-wild-born-wild-night/",
   },
   // Jillian Jonas photo, 7 Nov 2026: Village Preservation and Jillian Jonas approved ONE Boy Bar photo on the Clubs page (6 Nov),
-  // credited to her and Village Preservation with a link to their post. Not for the Jukebox or anywhere else on the site.
+  // credited to her and Village Preservation with a link to their post. Not for the Jukebox. Her #104 "Forever in Blue Jeans" photo is the Boy Bar polaroid (src/assets/clubs/boy-bar-polaroid.webp, Lisa 4 Dec 2026).
   "boy-bar": {
     src: boyBar,
     w: 800,

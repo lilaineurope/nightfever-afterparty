@@ -14,7 +14,7 @@ export const episodeQuotes: Record<string, EpisodeQuote> = {
   s02e08: { quote: "There was something I found in ACT UP that was sort of antithetical to the scene. It was very nurturing... whereas we were ruthless and bitchy.", time: "00:41:54" }, // Michelangelo Signorile
   s03e01: { quote: "I mean, you could call it craziness, but I call it originality.", time: "00:22:25" }, // Patricia Field
   s03e06: { quote: "People say I'm in the hospitality business. I was in the in-hospitality business, because Area was terribly uncomfortable.", time: "00:31:53" }, // Eric Goode
-  s04e08: { quote: "I think in a way Heatherette was a little bit too ahead of its time.", time: "00:02:07" }, // Richie Rich
+  s04e08: { quote: "I think in a way Heatherette was a little bit too ahead of its time.", time: "00:02:40" }, // Richie Rich
   s04e10: { quote: "These were like primal caves that we could all go into and dance around the bonfire and do cave paintings and feel less alone.", time: "00:45:11" }, // Ann Magnuson
   s05e03: { quote: "Oh, I didn't know that these were real diamonds.", time: "00:37:21" }, // Amanda Lepore
   s05e04: { quote: "Ego isn't necessarily a bad thing. You have to have an ego to do what any of us do.", time: "00:11:06" }, // Nick Egan

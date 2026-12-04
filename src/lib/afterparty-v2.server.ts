@@ -1,0 +1,544 @@
+// Server side of the AFTERPARTY guest page redesign (frozen baseline spec v1, 1 Dec 2026). Everything that can be worked
+// out from the site's own data is worked out here (references, people, work, clubs, places, Library, Jukebox, mentors,
+// Top of the drop, map, Timestamp); what has to be written from the transcripts (intro, short story, guest quotes,
+// Timeline rows) comes from src/data/afterparty-v2-content.ts. Behind the hidden switch in src/lib/afterparty-v2.ts.
+import { entityFor, guestOfEpisode } from "@/data/entities";
+import { refsOf } from "@/data/episode-refs";
+import { episodeById, episodeCode, afterpartyNumber, stageName } from "@/data/episodes";
+import { afterpartyForSlug } from "@/data/afterparty-of";
+import { GUEST_LINES } from "@/data/guest-lines";
+import { episodeQuotes } from "@/data/quotes";
+import { PERSON_PORTRAITS } from "@/data/person-portraits";
+import { CLUB_TICKETS } from "@/data/club-tickets";
+import { coverFor } from "@/data/library-covers";
+import { COME_BACK } from "@/data/interview-next";
+import { SPOTIFY_SONGS, YOUTUBE_VIDEOS, episodeSpotifyUrl } from "@/data/episode-spotify";
+import { AP2_CONTENT, type Ap2TimeIn } from "@/data/afterparty-v2-content";
+import TIMELINE_DRAFT from "@/data/afterparty-v2-timeline.json";
+import TIMELINE_DRAFT_S6 from "@/data/afterparty-v2-timeline-s6.json";
+import { episodeView } from "@/lib/episode-view.server";
+import { guestLibraryData } from "@/lib/guest-library.server";
+import { episodeMapOf } from "@/lib/map-view.server";
+import { libraryOf, worksOf, type WorkKind } from "@/lib/works";
+import { polaroidThumb } from "@/lib/polaroids";
+import { formatDate, toSeconds } from "@/lib/time";
+import type { Ref } from "@/lib/guest-about";
+import type {
+  Ap2Line,
+  Ap2Person,
+  Ap2Quote,
+  Ap2Ref,
+  Ap2Tile,
+  Ap2TimeRow,
+  Ap2View,
+  Ap2Work,
+} from "@/lib/afterparty-v2";
+
+const HOSTS = new Set(["James St. James", "Fenton Bailey", "Randy Barbato"]);
+const CUTOUTS = import.meta.glob("../assets/jukebox-cutouts/*.webp", {
+  eager: true,
+  import: "default",
+}) as Record<string, string>;
+const VIDEOS = import.meta.glob("../data/episode-videos/*.json", { import: "default" }) as Record<
+  string,
+  () => Promise<unknown>
+>;
+
+const PRONOUNS = {
+  her: { they: "she", their: "her", them: "her" },
+  his: { they: "he", their: "his", them: "him" },
+  their: { they: "they", their: "their", them: "them" },
+} as const;
+
+/** The work stamp's type (Lisa 30 Nov: Night Fever and The WOW Report are PODCAST). */
+const TYPE: Record<WorkKind, string> = {
+  Book: "BOOK",
+  Diary: "DIARY",
+  Magazine: "MAGAZINE",
+  Paper: "PAPER",
+  Column: "COLUMN",
+  Film: "FILM",
+  TV: "SHOW",
+  Podcast: "PODCAST",
+  Music: "MUSIC",
+  Club: "CLUB",
+  Play: "PLAY",
+};
+const PODCASTS = /^(night fever|the wow report)$/i;
+
+/** Timestamp tab category chips (spec section 5). */
+const CHIP: Record<string, string> = {
+  Person: "People",
+  Club: "Clubs",
+  Location: "Places",
+  Book: "Books & magazines",
+  Publication: "Books & magazines",
+  Film: "Film & TV",
+  TV: "Film & TV",
+  Music: "Music",
+  Event: "Events",
+  Organisation: "Organisations",
+  Mood: "Fashion",
+};
+
+/** Never a polaroid on these pages (standing rules: no polaroid for Angel Melendez or Freeze Riggs; Trump and Giuliani stay out of the Hall of Fame too). */
+const NO_GANG = new Set([
+  "Andre 'Angel' Melendez",
+  "Robert 'Freeze' Riggs",
+  "Donald Trump",
+  "Rudy Giuliani",
+]);
+
+/** Colour names in an on-camera Mood row that are the room, not what the guest wears (spec: only what they WEAR). */
+const NOT_WORN =
+  /\b(wall|walls|wallpaper|room|shelf|shelves|shelving|book|books|bookshelf|spines?|panel|panelling|curtains?|mic|microphone|sofa|poster|chair|lamp|window|cabinet|orchids?|wood|steel|screen-print|print black|skin|hair|daybed|studio|gear)\b/i;
+
+const short = (s: string, n = 120) => {
+  const t = s.replace(/\s+/g, " ").trim();
+  if (t.length <= n) return t;
+  const cut = t.slice(0, n);
+  return `${cut.slice(0, cut.lastIndexOf(" "))}…`;
+};
+/** "00:14:05" -> "14:05", "01:02:49" -> "1:02:49" (the mock-ups' time codes). */
+export const shortTime = (t: string) => (t.startsWith("00:") ? t.slice(3) : t.replace(/^0/, ""));
+
+const slugOf = (name: string) => entityFor(name)?.slug;
+/** A person's polaroid: their AFTERPARTY polaroid, else their person-page polaroid. */
+function faceOf(slug: string | undefined): string | undefined {
+  if (!slug) return undefined;
+  const ep = afterpartyForSlug(slug);
+  if (ep) return polaroidThumb(ep, 240);
+  return PERSON_PORTRAITS[slug]?.polaroid;
+}
+// 240px copies of the person photos (scripts/people-photo-thumbs.py) for the polaroid rows - the 1024px photos stay the masters.
+const PEOPLE_PHOTOS = import.meta.glob("../assets/people/*-photo.webp", {
+  eager: true,
+  import: "default",
+}) as Record<string, string>;
+const PEOPLE_THUMBS = import.meta.glob("../assets/people-thumbs/*-240.webp", {
+  eager: true,
+  import: "default",
+}) as Record<string, string>;
+/** The square photo only (no printed frame), for the polaroid rows that write the name + line in their own frame. */
+function picOf(slug: string | undefined): string | undefined {
+  if (!slug) return undefined;
+  const ep = afterpartyForSlug(slug);
+  if (ep) return polaroidThumb(ep, 240);
+  const photo = PERSON_PORTRAITS[slug]?.photo;
+  if (!photo) return undefined;
+  const key = Object.keys(PEOPLE_PHOTOS).find((k) => PEOPLE_PHOTOS[k] === photo);
+  const name = key
+    ?.split("/")
+    .pop()
+    ?.replace(/\.webp$/, "");
+  return (name && PEOPLE_THUMBS[`../assets/people-thumbs/${name}-240.webp`]) || photo;
+}
+
+const yearOf = (s: string): number | undefined => {
+  const m = s.match(/\b(1[89]\d\d|20[0-3]\d)s?\b/);
+  if (!m) return undefined;
+  const y = Number(m[1]);
+  return /late/i.test(s) ? y + 7 : /mid/i.test(s) ? y + 5 : /early/i.test(s) ? y + 2 : y;
+};
+const eraOf = (y: number) =>
+  y < 1970
+    ? "Before 1970"
+    : y >= 2000
+      ? y >= 2010
+        ? "Since 2010"
+        : "2000s"
+      : `${Math.floor(y / 10) * 10}s`;
+
+const cache = new Map<string, Ap2View>();
+
+export async function afterpartyV2(id: string): Promise<Ap2View | null> {
+  const hit = cache.get(id);
+  if (hit) return hit;
+  const content = AP2_CONTENT[id];
+  const view = episodeView(id);
+  const guest = guestOfEpisode(id);
+  if (!content || !view || !guest) return null;
+  const ep = episodeById(id);
+  const name = stageName(ep.guest).replace(/["“”]/g, "");
+  const first = content.first ?? name.split(/\s+/)[0]!;
+  const about = view.about;
+  const raw = refsOf(id) as Ref[];
+  const timed = raw.filter((r) => r.time && r.time !== "On camera");
+  const isGuest = (n: string) =>
+    slugOf(n) === guest.slug || n === ep.guest || !!content.me?.includes(n);
+
+  // Header
+  const number = afterpartyNumber(id);
+  const badge =
+    guest.slug === "james-st-james"
+      ? "THE HOST TAKES THE GUEST CHAIR"
+      : view.tree
+        ? `HALL OF FAME TOP 10 · #${view.tree.rank}`
+        : view.connector
+          ? "GREAT CONNECTOR · HALL OF FAME TOP 100"
+          : undefined;
+  const drop =
+    about && about.dropMentions > 0
+      ? about.isHost
+        ? `Top of the drop · ${about.dropMentions} mentions · in ${about.byEpisode.length} AFTERPARTIES · the host, not ranked`
+        : `Top of the drop · ${about.dropMentions} mentions · in ${about.byEpisode.length} AFTERPARTIES${about.dropRanking ? ` · #${about.dropRanking.rank} of ${about.dropRanking.of} guests` : ""}`
+      : undefined;
+  const q = episodeQuotes[id];
+  const look = raw.find(
+    (r) =>
+      r.category === "Mood" &&
+      r.time === "On camera" &&
+      /on-camera look/i.test(r.name) &&
+      (!/^(James|Fenton|Randy)'s/.test(r.name) ||
+        (guest.slug === "james-st-james" && /^James's/.test(r.name))),
+  );
+  const colours = (look?.colours ?? [])
+    .map((c) => {
+      const m = c.match(/^(.*)\s+(#[0-9A-Fa-f]{6})$/);
+      return m ? { name: m[1]!, hex: m[2]! } : undefined;
+    })
+    .filter((c): c is { name: string; hex: string } => !!c)
+    .filter((c) => (content.wear ? content.wear.includes(c.name) : !NOT_WORN.test(c.name)));
+
+  // What the Night Fever guests say: written from the transcripts (content), polaroid + links filled in here.
+  const quoteOf = (x: (typeof content.guestQuotes)[number], host = false): Ap2Quote => {
+    // The speaker is that episode's guest: their own page when the name alone doesn't find it ("Jenny Talia", "Kenneth Hash").
+    const slug = host
+      ? undefined
+      : (slugOf(x.who) ?? (x.episode ? guestOfEpisode(x.episode)?.slug : undefined));
+    const own = host ? undefined : afterpartyForSlug(slug ?? "");
+    return {
+      who: x.who,
+      slug,
+      face: host
+        ? (PERSON_PORTRAITS[slugOf(x.who) ?? ""]?.polaroid ??
+          (x.who === "James St. James" ? polaroidThumb("s06e01", 240) : undefined))
+        : own
+          ? polaroidThumb(own, 240)
+          : faceOf(slug),
+      episode: x.episode ?? id,
+      code: episodeCode(x.episode ?? id).replace(" ", " "),
+      time: x.time,
+      quote: x.quote,
+      on: x.on,
+      host,
+    };
+  };
+  const guestQuotes = content.guestQuotes.slice(0, content.quotesMax ?? 6).map((x) => quoteOf(x));
+  const hostQuotes =
+    guestQuotes.length < 6
+      ? (content.hostQuotes ?? [])
+          .slice(0, 6 - guestQuotes.length)
+          .map((x) => quoteOf({ ...x, episode: id }, true))
+      : [];
+  const dropRows = (about?.byEpisode ?? [])
+    .map((b) => {
+      const e = episodeById(b.id);
+      return {
+        episode: b.id,
+        code: episodeCode(b.id),
+        guest: stageName(e.guest),
+        slug: b.host,
+        face: NO_GANG.has(stageName(e.guest)) ? undefined : faceOf(b.host),
+        mentions: b.mentions,
+        count: b.count,
+      };
+    })
+    .sort((a, b) => b.mentions - a.mentions || b.count - a.count);
+
+  // Under the wing of / Took under their wing, with the Mentor score
+  const lineOf = (who: string, line: string, time: string): Ap2Line => {
+    const n = who.replace(/ \(as heard\)$/, "");
+    return { name: n, slug: slugOf(n), line, time };
+  };
+  const m = about?.mentor;
+  const under = (m?.mentors ?? []).map((l) => lineOf(l.mentor, l.line, l.time));
+  const took = (m?.mentees ?? []).map((l) => lineOf(l.mentee, l.line, l.time));
+  const mentorScore =
+    m && m.rank > 0
+      ? { score: m.score, helped: m.people, voices: m.voices, rank: m.rank, of: m.of }
+      : undefined;
+
+  // The people the guest talks about (most mentioned first); the hosts are left out.
+  const people = timed
+    .filter((r) => r.category === "Person" && !isGuest(r.name) && !HOSTS.has(r.name))
+    .sort((a, b) => b.mentions - a.mentions || toSeconds(a.time) - toSeconds(b.time));
+  const asPerson = (r: Ref): Ap2Person => {
+    const slug = r.link ? slugOf(r.name) : slugOf(r.name);
+    return {
+      name: r.name,
+      slug,
+      face: NO_GANG.has(r.name) ? undefined : faceOf(slug),
+      mentions: r.mentions,
+      line: short(r.context, 110),
+      time: r.time,
+    };
+  };
+  // Baseline (Lisa 2 Dec): "The people <First> talks about" and "people <First> names" are ONE box, nobody twice:
+  // a polaroid row (the 6 most mentioned with a picture), then cards for the next 10, then the rest as names.
+  const withFace = people.map(asPerson).filter((p) => p.face);
+  const gang = withFace.slice(0, 6).map((p) => ({ ...p, pic: picOf(p.slug) ?? p.face }));
+  const gangNames = new Set(gang.map((p) => p.name));
+  const rest = people.filter((r) => !gangNames.has(r.name));
+  const top = rest.slice(0, 10).map(asPerson);
+  const andPeople = rest.slice(10, 30).map((r) => ({ name: r.name, slug: slugOf(r.name) }));
+
+  // <First>'s work: one row of stamps, the real Library cover behind each.
+  const refTime = (n: string, slug?: string) =>
+    timed.find((r) => r.name === n || (slug && slugOf(r.name) === slug))?.time;
+  const work: Ap2Work[] = worksOf(guest.slug, (n) => coverFor(n)?.src)
+    .filter((w) => !w.offShow || content.work?.includes(w.name))
+    .filter((w) => !content.workOut?.includes(w.name))
+    .slice(0, 6)
+    .map((w) => ({
+      name: w.name.replace(/\s*\((column|film|TV series|book|album)\)$/i, ""),
+      slug: w.slug,
+      type: PODCASTS.test(w.name) ? "PODCAST" : TYPE[w.kind],
+      year: w.year,
+      cover: w.cover,
+      time: refTime(w.name, w.slug),
+    }));
+  const workNames = new Set(worksOf(guest.slug).map((w) => w.name));
+
+  // Clubs (tickets) and Places and nights out
+  const clubRefs = timed
+    .filter((r) => r.category === "Club")
+    .sort((a, b) => b.mentions - a.mentions || toSeconds(a.time) - toSeconds(b.time));
+  const clubsShown = content.clubsShown ?? 6;
+  const clubsRest = content.clubsShown
+    ? clubRefs.slice(clubsShown).map((r) => ({ name: r.name, slug: slugOf(r.name) }))
+    : [];
+  const clubs = clubRefs.slice(0, clubsShown).map((r) => {
+    const slug = slugOf(r.name);
+    const t = slug ? CLUB_TICKETS[slug] : undefined;
+    return {
+      name: r.name,
+      slug,
+      line:
+        content.clubLines?.[r.name] ??
+        (r.mentions > 1 ? `${r.mentions} mentions` : short(r.context, 40)),
+      bg: t?.src,
+      pos: t?.pos,
+      time: r.time,
+    };
+  });
+  const placeRefs = timed
+    .filter((r) => r.category === "Location")
+    .sort((a, b) => b.mentions - a.mentions || toSeconds(a.time) - toSeconds(b.time));
+  const places = placeRefs
+    .slice(0, 6)
+    .map((r) => ({ name: r.name, slug: slugOf(r.name), line: short(r.context, 70), time: r.time }));
+  const events = timed
+    .filter((r) => r.category === "Event")
+    .sort((a, b) => b.mentions - a.mentions || toSeconds(a.time) - toSeconds(b.time))
+    .slice(0, 4)
+    .map((r) => ({ name: r.name, slug: slugOf(r.name), line: short(r.context, 70), time: r.time }));
+
+  // <First>'s Library: "<first> inside" (theirs, minus the work stamps), then the References in episode order.
+  const gl = guestLibraryData(guest.slug);
+  const hrefOf = (l: { to: string; slug: string }) => l.to.replace("$slug", l.slug);
+  const timeOfTile = (n: string) => refTime(n, slugOf(n));
+  const seen = new Set<string>();
+  const inside: Ap2Tile[] = [];
+  const library: Ap2Tile[] = [];
+  for (const c of gl?.categories ?? []) {
+    for (const t of c.own) {
+      if (seen.has(t.key) || workNames.has(t.name)) continue;
+      seen.add(t.key);
+      seen.add(`name:${t.name}`);
+      inside.push({
+        key: t.key,
+        name: t.name,
+        to: hrefOf(t.link),
+        slug: t.link.slug,
+        design: t.design,
+        why: t.why,
+      });
+    }
+  }
+  for (const c of gl?.categories ?? []) {
+    for (const t of c.dropped) {
+      if (seen.has(t.key) || seen.has(`name:${t.name}`) || workNames.has(t.name)) continue;
+      seen.add(t.key);
+      seen.add(`name:${t.name}`);
+      library.push({
+        key: t.key,
+        name: t.name,
+        to: hrefOf(t.link),
+        slug: t.link.slug,
+        design: t.design,
+        time: timeOfTile(t.name),
+      });
+    }
+  }
+  library.sort((a, b) => (a.time ? toSeconds(a.time) : 1e9) - (b.time ? toSeconds(b.time) : 1e9));
+
+  // The AFTERPARTY Jukebox: track 1 = the episode, then the clips in episode order.
+  const load = VIDEOS[`../data/episode-videos/${id}.json`];
+  const vids = ((load ? await load() : []) ?? []) as {
+    id: string;
+    name: string;
+    cat: string;
+    time: string;
+    title: string;
+    of?: string;
+  }[];
+  const clips = vids
+    .filter((v) => v.cat !== "Night Fever")
+    .sort((a, b) => toSeconds(a.time) - toSeconds(b.time))
+    .map((v) => ({ time: v.time, name: v.name, title: short(v.title, 48) }));
+  const episodeVideo = vids.find((v) => v.cat === "Night Fever" && v.of === id)?.id;
+
+  // Who to interview next / To be published (only when the episode suggests some)
+  const lib = libraryOf(guest.slug);
+  const back = new Set(COME_BACK.map((t) => t.name));
+  const tips = lib.tips.map((t) => ({
+    name: t.name,
+    slug: slugOf(t.name),
+    tag: back.has(t.name) ? "COME BACK" : "NEW FACE",
+    part: back.has(t.name) && isGuest(t.name) ? "PART TWO" : undefined,
+    why: t.why,
+    time: t.time,
+  }));
+  const ideas = lib.ideas.map((i) => ({
+    kind: i.kind === "Film" ? "FILM" : "BOOK",
+    title: i.title,
+    status:
+      i.made === "in the works"
+        ? "IN THE WORKS"
+        : i.made === "made"
+          ? "MADE"
+          : i.made === "partly"
+            ? "PARTLY MADE"
+            : i.made === "lost"
+              ? "LOST"
+              : "NOT YET",
+    text: i.why,
+    time: i.time ?? "",
+    note: i.status,
+  }));
+
+  // Timeline: rows written from the transcripts (content) + what our own data knows (the A–Z card and the Timeline page).
+  const rows: Ap2TimeRow[] = [];
+  const faceForEp = (e: string) => polaroidThumb(e, 240);
+  // Drafted rows (reference lines with a year, who says it from the transcript speaker; other guests' dated moments),
+  // the rows written by hand, and the short story's dated moments.
+  const drafted =
+    (TIMELINE_DRAFT as Record<string, Ap2TimeIn[]>)[id] ??
+    (TIMELINE_DRAFT_S6 as Record<string, Ap2TimeIn[]>)[id] ??
+    [];
+  const fromStory: Ap2TimeIn[] = content.story
+    .filter((m) => yearOf(m.when))
+    .map((m) => ({ when: m.when, who: "g", time: m.time, text: m.text }));
+  for (const r of [...fromStory, ...(content.timeline ?? []), ...drafted]) {
+    const y = r.sort ?? yearOf(r.when) ?? 9999;
+    rows.push({
+      era: eraOf(y),
+      sort: y,
+      when: r.when,
+      who: r.who,
+      speaker: r.speaker,
+      face: r.who === "o" && r.episode ? faceForEp(r.episode) : undefined,
+      episode: r.episode ?? id,
+      code: r.episode && r.episode !== id ? episodeCode(r.episode) : undefined,
+      time: r.time,
+      text: r.text,
+      quote: r.quote,
+      source: r.source,
+    });
+  }
+  for (const r of about?.rows ?? []) {
+    const y = yearOf(r.when);
+    if (!y) continue;
+    rows.push({
+      era: eraOf(y),
+      sort: y + 0.5,
+      when: r.when,
+      who: "d",
+      text: r.title ? `${r.title}: ${r.text}` : r.text,
+      source: r.event ? "our Timeline" : `our ${first} page`,
+    });
+  }
+  rows.sort(
+    (a, b) =>
+      a.sort - b.sort || (a.time ? toSeconds(a.time) : 0) - (b.time ? toSeconds(b.time) : 0),
+  );
+
+  // Timestamp tab: every reference, with its category chip.
+  const refs: Ap2Ref[] = view.refs
+    .filter((r) => r.time && r.time !== "On camera")
+    .map((r) => ({
+      time: r.time,
+      category: r.category,
+      chip:
+        r.guestSlug && !isGuest(r.name) ? "Night Fever guests" : (CHIP[r.category] ?? r.category),
+      name: r.name,
+      slug: r.link ? slugOf(r.name) : undefined,
+      context: r.context,
+      heard: r.heard && r.heard !== r.name && r.heard !== "—" ? r.heard : undefined,
+      mentions: r.mentions,
+      everywhere: r.everywhere,
+    }));
+
+  const out: Ap2View = {
+    id,
+    first,
+    name,
+    pronoun: PRONOUNS[content.pronoun],
+    code: `S${ep.season} · E${ep.episode}${ep.part ?? ""}`,
+    number,
+    line: GUEST_LINES[id] ?? "",
+    polaroid: polaroidThumb(id, 512),
+    references: raw.length,
+    mentions: raw.reduce((n, r) => n + r.mentions, 0),
+    badge,
+    released: formatDate(ep.released),
+    runtime: ep.runtime,
+    since: formatDate(ep.afterpartyLive),
+    drop,
+    intro: content.intro,
+    quote: q ? { quote: q.quote, time: q.time, on: content.quoteOn, who: q.who } : undefined,
+    colours,
+    guestQuotes,
+    hostQuotes,
+    dropRows,
+    andNames: [],
+    story: content.story,
+    under,
+    took,
+    mentorScore,
+    gang,
+    top,
+    peopleTotal: people.length,
+    andPeople,
+    work,
+    clubs,
+    clubsTotal: clubRefs.length,
+    clubsRest,
+    places,
+    placesMore: Math.max(0, placeRefs.length - places.length),
+    events,
+    inside,
+    library,
+    hasLibraryPage: !!gl,
+    slug: guest.slug,
+    cutout: CUTOUTS[`../assets/jukebox-cutouts/${guest.slug}.webp`],
+    clips,
+    episodeVideo,
+    watchUrl: ep.watchUrl,
+    youtube: YOUTUBE_VIDEOS[id]
+      ? { url: ep.youtubePlaylistUrl, count: YOUTUBE_VIDEOS[id]! }
+      : undefined,
+    spotify:
+      SPOTIFY_SONGS[id] && episodeSpotifyUrl(id)
+        ? { url: episodeSpotifyUrl(id)!, count: SPOTIFY_SONGS[id]! }
+        : undefined,
+    tips,
+    ideas,
+    map: episodeMapOf(id),
+    timeline: rows,
+    refs,
+  };
+  cache.set(id, out);
+  return out;
+}

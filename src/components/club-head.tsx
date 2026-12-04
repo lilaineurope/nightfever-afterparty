@@ -45,7 +45,8 @@ export function ClubHeadSection({
     : undefined;
 
   const polaroid = (
-    <figure className="ch-pol">
+    // A photo ticket, not a polaroid: polaroids are for people (Lisa, 4 Dec 2026, "3": the photo is the ticket).
+    <figure className="ch-pol ch-tix">
       <img
         src={h.polaroid.src}
         alt={h.polaroid.alt}
@@ -54,6 +55,7 @@ export function ClubHeadSection({
         fetchPriority="high"
       />
       <figcaption>
+        <span className="ch-tix-adm">Admit one · a night at</span>
         <span className="ch-pol-name">{name}</span>
         <span className="ch-pol-line">{h.polaroid.line}</span>
         {mentions > 0 && (
@@ -62,6 +64,14 @@ export function ClubHeadSection({
           </span>
         )}
       </figcaption>
+      <span className="ch-tix-stub" aria-hidden="true">
+        <span className="ch-tix-v">Admit one</span>
+        {rank && (
+          <span className="ch-tix-no">
+            Nº<b>{rank.rank}</b>of {rank.of}
+          </span>
+        )}
+      </span>
     </figure>
   );
 
@@ -73,14 +83,14 @@ export function ClubHeadSection({
           <Link to="/inside-the-clubs" className="ch-back">
             &larr; All the clubs
           </Link>
-          {h.look === "studio-54" ? (
+          {h.titlePic ? (
             <h1 className="ch-title">
               <img
                 className="ch-pass"
-                src={h.pieces[0]!.src}
-                alt={h.pieces[0]!.alt}
-                width={h.pieces[0]!.w}
-                height={h.pieces[0]!.h}
+                src={h.titlePic.src}
+                alt={h.titlePic.alt}
+                width={h.titlePic.w}
+                height={h.titlePic.h}
               />
               <span className="sr-only">{name}</span>
             </h1>
@@ -130,8 +140,8 @@ export function ClubHeadSection({
           </blockquote>
         </div>
         <div className="ch-side">
-          {h.look === "mudd-club" ? (
-            <div className="ch-wall">
+          {h.pieces.length > 0 ? (
+            <div className={`ch-wall ch-wall-${h.pieces.length}`}>
               {polaroid}
               {h.pieces.map((p, i) => (
                 <img

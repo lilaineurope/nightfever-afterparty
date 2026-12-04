@@ -365,6 +365,7 @@ export const SHARE_PICTURES: ReadonlySet<string> = new Set([
   "hedwig-and-the-angry-inch",
   "henny-garfunkel",
   "henry-geldzahler",
+  "herb-ritts",
   "hilly-kristal",
   "hitting-hard",
   "holland-taylor",
