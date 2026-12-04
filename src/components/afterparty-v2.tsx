@@ -16,6 +16,7 @@ import { CoverFace } from "@/components/cover-face";
 import { RoomsMapSection } from "@/components/map-sections";
 import { ShareButton } from "@/components/share-button";
 import { SiteFooter } from "@/components/site-footer";
+import { SiteSearch } from "@/components/site-search";
 import { cardTo } from "@/lib/card-link";
 import { episodePath } from "@/data/episodes";
 import { toSeconds } from "@/lib/time";
@@ -200,6 +201,8 @@ export function AfterpartyV2Page({ v }: { v: Ap2View }) {
             AFTERPARTY
           </Link>
           <Link to="/guestbook">Guestbook</Link>
+          {/* The site search stays in the menu (Lisa, 4 Dec 2026), as on every other page. */}
+          <SiteSearch className="ap2-search" />
         </span>
       </nav>
       <div className="ap2-wrap">

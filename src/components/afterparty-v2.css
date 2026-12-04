@@ -61,6 +61,22 @@ html:has(.ap2) nav[aria-label="Breadcrumb"] {
 .ap2-menu span a:hover {
   color: var(--ap2-pink);
 }
+.ap2-menu > span {
+  display: inline-flex;
+  align-items: center;
+}
+.ap2 .ap2-menu .ap2-search {
+  margin-left: 18px;
+  border: 1px solid var(--ap2-rule);
+  border-radius: 6px;
+  padding: 5px 8px;
+  display: inline-flex;
+  align-items: center;
+}
+.ap2 .ap2-menu .ap2-search:hover {
+  color: var(--ap2-pink);
+  border-color: var(--ap2-pink);
+}
 .ap2-menu-on {
   color: var(--ap2-pink) !important;
   font-weight: 600;
