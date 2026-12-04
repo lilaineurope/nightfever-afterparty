@@ -109,6 +109,29 @@ function faceOf(slug: string | undefined): string | undefined {
   if (ep) return polaroidThumb(ep, 240);
   return PERSON_PORTRAITS[slug]?.polaroid;
 }
+// 240px copies of the person photos (scripts/people-photo-thumbs.py) for the polaroid rows - the 1024px photos stay the masters.
+const PEOPLE_PHOTOS = import.meta.glob("../assets/people/*-photo.webp", {
+  eager: true,
+  import: "default",
+}) as Record<string, string>;
+const PEOPLE_THUMBS = import.meta.glob("../assets/people-thumbs/*-240.webp", {
+  eager: true,
+  import: "default",
+}) as Record<string, string>;
+/** The square photo only (no printed frame), for the polaroid rows that write the name + line in their own frame. */
+function picOf(slug: string | undefined): string | undefined {
+  if (!slug) return undefined;
+  const ep = afterpartyForSlug(slug);
+  if (ep) return polaroidThumb(ep, 240);
+  const photo = PERSON_PORTRAITS[slug]?.photo;
+  if (!photo) return undefined;
+  const key = Object.keys(PEOPLE_PHOTOS).find((k) => PEOPLE_PHOTOS[k] === photo);
+  const name = key
+    ?.split("/")
+    .pop()
+    ?.replace(/\.webp$/, "");
+  return (name && PEOPLE_THUMBS[`../assets/people-thumbs/${name}-240.webp`]) || photo;
+}
 
 const yearOf = (s: string): number | undefined => {
   const m = s.match(/\b(1[89]\d\d|20[0-3]\d)s?\b/);
@@ -253,7 +276,7 @@ export async function afterpartyV2(id: string): Promise<Ap2View | null> {
   // Baseline (Lisa 2 Dec): "The people <First> talks about" and "people <First> names" are ONE box, nobody twice:
   // a polaroid row (the 6 most mentioned with a picture), then cards for the next 10, then the rest as names.
   const withFace = people.map(asPerson).filter((p) => p.face);
-  const gang = withFace.slice(0, 6);
+  const gang = withFace.slice(0, 6).map((p) => ({ ...p, pic: picOf(p.slug) ?? p.face }));
   const gangNames = new Set(gang.map((p) => p.name));
   const rest = people.filter((r) => !gangNames.has(r.name));
   const top = rest.slice(0, 10).map(asPerson);
