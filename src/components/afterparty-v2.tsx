@@ -1367,22 +1367,46 @@ function LibraryJukebox({ v }: { v: Ap2View }) {
   );
 }
 
-const WHO_LABEL = { g: "", h: "The hosts", o: "Other guests", d: "With a date we know" } as const;
+/** The hosts in the order Lisa wants them (5 Dec 2026): James, Fenton, then the other host, Randy. */
+const HOSTS = [
+  ["james", "James", /james/i],
+  ["fenton", "Fenton", /fenton/i],
+  ["randy", "Randy", /randy/i],
+] as const;
+type Who = "g" | "james" | "fenton" | "randy" | "o" | "d";
+/** Who a row is: the guest, one host by name, another guest, or our own data. */
+const whoOf = (r: Ap2TimeRow): Who =>
+  r.who === "h" ? (HOSTS.find(([, , re]) => re.test(r.speaker ?? ""))?.[0] ?? "james") : r.who;
+/** A host's first name(s): "Fenton Bailey or Randy Barbato" -> "Fenton or Randy". */
+const hostName = (s?: string) =>
+  s ? s.split(/\s+or\s+/).map((n) => n.split(" ")[0]).join(" or ") : "James";
 
 function TimelineTab({ v }: { v: Ap2View }) {
   const F = v.first;
-  const [f, setF] = useState<"all" | "g" | "h" | "o" | "d">("all");
-  const rows = v.timeline.filter((r) => f === "all" || r.who === f);
+  const [f, setF] = useState<"all" | Who>("all");
+  const rows = v.timeline.filter((r) => f === "all" || whoOf(r) === f);
   const eras = [...new Set(v.timeline.map((r) => r.era))];
-  const count = (k: Ap2TimeRow["who"]) => v.timeline.filter((r) => r.who === k).length;
+  const count = (k: Who) => v.timeline.filter((r) => whoOf(r) === k).length;
+  // Sorted: the guest, James, Fenton, Randy, other guests, our data. Hosts only when they talk on this page.
+  const order: Who[] = (["g", "james", "fenton", "randy", "o", "d"] as const).filter(
+    (k) => k === "g" || count(k) > 0,
+  );
+  const label = (k: Who) =>
+    k === "g"
+      ? F
+      : k === "o"
+        ? "Other guest"
+        : k === "d"
+          ? "Our data"
+          : (HOSTS.find(([h]) => h === k)?.[1] ?? "");
   return (
     <section className="ap2-sec ap2-tl">
       <div>
         <H>{F.toUpperCase()}'S TIMELINE</H>
         <div className="ap2-filters">
-          {(["all", "g", "h", "o", "d"] as const).map((k) => (
+          {(["all", ...order] as const).map((k) => (
             <button key={k} type="button" className={f === k ? "on" : ""} onClick={() => setF(k)}>
-              {k === "all" ? "Everything" : k === "g" ? F : WHO_LABEL[k]}{" "}
+              {k === "all" ? "Everything" : k === "o" ? "Other guests" : k === "d" ? "With a date we know" : label(k)}{" "}
               <small>{k === "all" ? v.timeline.length : count(k)}</small>
             </button>
           ))}
@@ -1404,12 +1428,12 @@ function TimelineTab({ v }: { v: Ap2View }) {
                   </span>
                   <div>
                     <p>
-                      <span className={`ap2-chip ${r.who}`}>
+                      <span className={`ap2-chip ${r.who} ${whoOf(r)}`}>
                         {r.who === "o" && r.face && <img src={r.face} alt="" />}
                         {r.who === "g"
                           ? F
                           : r.who === "h"
-                            ? (r.speaker ?? "Host")
+                            ? hostName(r.speaker)
                             : r.who === "o"
                               ? r.speaker
                               : "Our data"}
@@ -1438,10 +1462,15 @@ function TimelineTab({ v }: { v: Ap2View }) {
           ))}
         </ul>
         <h3 className="ap2-h3">Who is talking</h3>
-        <p>
-          <span className="ap2-chip g">{F}</span> <span className="ap2-chip h">Host</span>{" "}
-          <span className="ap2-chip o">Other guest</span>{" "}
-          <span className="ap2-chip d">Our data</span>
+        <p className="ap2-who">
+          {order.map((k) => (
+            <span
+              key={k}
+              className={`ap2-chip ${k === "g" || k === "o" || k === "d" ? k : `h ${k}`}`}
+            >
+              {label(k)}
+            </span>
+          ))}
         </p>
         <h3 className="ap2-h3">Sources</h3>
         <p className="ap2-small">
