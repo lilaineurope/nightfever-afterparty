@@ -38,6 +38,7 @@ import type {
 } from "@/lib/afterparty-v2";
 import { PLACE_PICTURES } from "@/data/place-pictures";
 import { EVENT_COVERS } from "@/data/event-covers";
+import { CLUB_NIGHT_PICTURES } from "@/data/club-night-pictures";
 
 /** Nights out are nights: parties, shows, openings, contests, balls - with a page of their own (Lisa 5 Dec 2026: the
  *  Killing of Angel Melendez "doesn't show up as a night out", "no page, no night out"). Deaths, crimes, trials, wars,
@@ -46,13 +47,15 @@ const NOT_A_NIGHT =
   /\b(killing|murders?|death|died|disappearance|assassination|funeral|memorial|attacks?|accident|crash|war|pandemic|crisis|trial|grand jury|bust|crackdown|strike|riots?|act|law|legislation|section 28|movement|depression|sobriety|scare|protests?|bashing|chase|seminars?|eclipse|invasion|craze|sighting|story|commercial|posters?|strike)\b/i;
 const isNightOut = (name: string) => !!slugOf(name) && !NOT_A_NIGHT.test(name);
 
-/** The picture behind a place or night out (Lisa 5 Dec 2026): its own, else an event's drawn cover. */
+/** The picture behind a place or night out (Lisa 5 Dec 2026): its own, else an event's drawn cover, else its club's picture. */
 const placePic = (slug: string | undefined) => {
   if (!slug) return undefined;
   const p = PLACE_PICTURES[slug];
   if (p) return { src: p.src, pos: p.pos, credit: p.credit, logo: p.logo };
   const e = EVENT_COVERS[slug];
-  return e ? { src: e.src, credit: "Drawn for the AFTERPARTY" } : undefined;
+  if (e) return { src: e.src, credit: "Drawn for the AFTERPARTY" };
+  const c = CLUB_NIGHT_PICTURES[slug];
+  return c ? { src: c.src, credit: c.credit } : undefined;
 };
 
 const HOSTS = new Set(["James St. James", "Fenton Bailey", "Randy Barbato"]);
