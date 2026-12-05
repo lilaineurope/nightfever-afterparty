@@ -15,7 +15,7 @@ import { CLUB_HEADS } from "@/data/club-heads";
 import { ClubPartsSections } from "@/components/club-parts";
 import { NightPageOthers, NightPageSections } from "@/components/night-page";
 import { ClubNightPlaylist } from "@/components/club-night";
-import { ProfileVideos } from "@/components/profile-videos";
+import { ProfileVideos, withFilmedHere } from "@/components/profile-videos";
 import { StageClips } from "@/components/stage-clips";
 import { ClubLibrary, EventLibrary } from "@/components/club-library";
 import { ClubCrowd } from "@/components/club-crowd";
@@ -217,6 +217,7 @@ function EntityPage() {
   const storyInHead = profile && !profileOnTop && !mem && !club && e.category === "Person" ? profile.story : undefined;
   // LIVING PEOPLE BASELINE, rule 4 (Lisa, 5 Dec 2026, Lahoma: "add a youtube video box next to it [the work box] ... and add
   // that little pink play button to the work box item"): "<first> on film" stands beside the work box, the tiles' ▶ play in it.
+  const clubFilms = withFilmedHere(e.night?.footage ?? [], e.filmedHere);
   const filmByWork = !!storyInHead && !!profile?.videos?.length && e.works.length > 0;
   const clubHead = club ? CLUB_HEADS[e.slug] : undefined;
   // A night at a club with its own header wears that club's look (Lisa, 4 Dec 2026).
@@ -401,7 +402,8 @@ function EntityPage() {
             wall={e.wall}
             // Palladium baseline (Lisa, 5 Dec 2026): On film under the quotes; the club night's "sounded like this" sits beside
             // the club's stage - inside the stage clips box where there are clips, as its own box where there are none.
-            sound={e.night?.footage && e.night.footage.length > 0 ? <ProfileVideos videos={e.night.footage} playlist={e.night.youtubePlaylist} first={e.night.club} /> : null}
+            // + the videos person pages tag as filmed at the club (living people baseline rule 5, Lisa 5 Dec 2026).
+            sound={clubFilms.length > 0 ? <ProfileVideos videos={clubFilms} playlist={e.night?.youtubePlaylist} first={e.night?.club ?? e.name} /> : null}
             parts={e.parts ? <ClubPartsSections p={e.parts} name={e.name} /> : null}
             crowd={e.crowd}
             // "Read about it" moves into the story box when it fits (Lisa, 28 Nov 2026, all pages): the short reads go there,

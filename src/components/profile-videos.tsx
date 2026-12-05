@@ -7,6 +7,11 @@ const h = "text-xs font-semibold uppercase tracking-[0.2em] text-pink";
  *  the "<first> on film" box next to the work plays it. */
 export const WORK_PLAY = "afterparty:work-play";
 
+/** A place's own films (its club night's footage) and then the videos person pages tag as filmed there, each once. */
+export function withFilmedHere(own: { id: string; title: string }[], here: { id: string; title: string }[] = []) {
+  return [...own, ...here.filter((v) => !own.some((o) => o.id === v.id))];
+}
+
 /** "On film" on person pages (Lisa, 27 Nov 2026, Clara the Carefree Chicken: "make a playlist on youtube and put a video
  *  box on the page"): the same jukebox cabinet as the Library's trailer box - screen on the left, the videos on the right,
  *  nothing loads from YouTube until a visitor presses play. Opens our AFTERPARTY playlist on YouTube when there is one. */

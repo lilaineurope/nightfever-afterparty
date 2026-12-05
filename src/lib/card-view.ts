@@ -97,6 +97,8 @@ export type CardView = {
   /** The card's own Jukebox entry (songs, artists, stage bands get a player). */
   music: { name: string; shelf: string; spotify?: string | undefined } | null;
   night: ClubNight | null;
+  /** Videos filmed here, tagged on person pages (living people baseline rule 5, Lisa 5 Dec 2026, src/lib/filmed-at.ts). */
+  filmedHere: { id: string; title: string }[];
   mem: Memoriam | null;
   club: ClubProfile | null;
   /** The club's theme nights and parties, folded in from their own cards (Lisa, 22 Nov 2026, src/data/club-parts.ts). */

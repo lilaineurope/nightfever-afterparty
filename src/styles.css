@@ -1245,6 +1245,8 @@ a.jbx-srckey:hover { background: var(--pink); color: #fff; }
   .work-film .lit-jbx { grid-template-columns: minmax(0, 1fr); }
   .work-film .lit-jbx-r { margin-top: 16px; }
   .work-film .lit-jbx-sel { max-height: 340px; overflow-y: auto; padding-right: 6px; }
+  /* A long work list: the video box rides along beside it. */
+  .work-film .on-film { position: sticky; top: 96px; }
 }
 .work-film .on-film { scroll-margin-top: 24px; }
 /* The small boxes side by side in one row, all the same height, a rule between them. */

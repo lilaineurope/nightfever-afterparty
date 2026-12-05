@@ -1,4 +1,4 @@
-import { ProfileVideos } from "@/components/profile-videos";
+import { ProfileVideos, withFilmedHere } from "@/components/profile-videos";
 import { Link } from "@tanstack/react-router";
 import { ClubNightPlaylist } from "@/components/club-night";
 import { MusicPlayer } from "@/components/music-player";
@@ -94,6 +94,7 @@ export function CardSections({ v, skipRefs = false, skipEvents = false, skipConn
   const links = useLinks();
   // A club page shows its theme nights and parties in their own boxes above (club-parts.tsx), not again here.
   const refs = v.parts ? v.refs.filter((r) => !v.parts!.names.includes(r.name)) : v.refs;
+  const onFilm = withFilmedHere(v.night?.footage ?? [], v.filmedHere);
 
 
   return (
@@ -102,7 +103,8 @@ export function CardSections({ v, skipRefs = false, skipEvents = false, skipConn
       {/* A club page shows its night and On film right under the quotes (club-profile.tsx, Lisa 27 Nov 2026). */}
       {/* "On film" on club pages too (Lisa, 27 Nov 2026: "Las bains page has the video box missing"): the films shot inside the
           club from its Jukebox night, in the same jukebox cabinet as a person's videos. */}
-      {!v.club && v.night?.footage && v.night.footage.length > 0 && <ProfileVideos videos={v.night.footage} playlist={v.night.youtubePlaylist} first={v.night.club} />}
+      {/* + the videos filmed here that person pages tag (living people baseline rule 5, Lisa 5 Dec 2026). */}
+      {!v.club && onFilm.length > 0 && <ProfileVideos videos={onFilm} playlist={v.night?.youtubePlaylist} first={v.night?.club ?? v.name} />}
       {v.night && !v.club && <ClubNightPlaylist night={v.night} />}
       <GuestBox g={v.guest ? guestBySlug[v.guest] : undefined} />
 

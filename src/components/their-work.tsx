@@ -12,14 +12,14 @@ import { WORK_PLAY } from "@/components/profile-videos";
 const h = "text-xs font-semibold uppercase tracking-[0.2em] text-pink";
 
 export const LABEL: Record<WorkKind, string> = {
-  Book: "Book", Diary: "Diary", Magazine: "Magazine", Paper: "Newspaper", Column: "Column", Film: "Film", TV: "TV", Podcast: "Podcast", Music: "Music", Club: "Club", Play: "Stage",
+  Book: "Book", Diary: "Diary", Magazine: "Magazine", Paper: "Newspaper", Column: "Column", Film: "Film", TV: "TV", Podcast: "Podcast", Music: "Music", Club: "Club", Event: "Event", Play: "Stage",
 };
 export const GROUP: Record<WorkKind, string> = {
   Book: "Books", Diary: "Books", Magazine: "Magazines & papers", Paper: "Magazines & papers", Column: "Columns & articles",
-  Film: "Films", TV: "TV & videos", Podcast: "Podcasts", Music: "Music", Club: "Clubs", Play: "On stage",
+  Film: "Films", TV: "TV & videos", Podcast: "Podcasts", Music: "Music", Club: "Clubs", Event: "Nights & events", Play: "On stage",
 };
 const COLOUR: Record<WorkKind, string> = {
-  Book: "lib-ink", Diary: "lib-diary", Magazine: "lib-pink", Paper: "lib-news", Column: "lib-col", Film: "lib-ink", TV: "lib-pink", Podcast: "lib-col", Music: "lib-news", Club: "lib-diary", Play: "lib-pink",
+  Book: "lib-ink", Diary: "lib-diary", Magazine: "lib-pink", Paper: "lib-news", Column: "lib-col", Film: "lib-ink", TV: "lib-pink", Podcast: "lib-col", Music: "lib-news", Club: "lib-diary", Event: "lib-pink", Play: "lib-pink",
 };
 
 export function Cover({ w }: { w: PersonWork }) {
