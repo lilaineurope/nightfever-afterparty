@@ -33,7 +33,7 @@ export const MADE_BY: Record<string, Maker[]> = {
   "Area": [m("Eric Goode", "Opened it", 1983), m("Shawn Hausman", "Opened it", 1983)],
   "Standard Hotels": [m("Shawn Hausman", "Designed them")],
   "Celebrity Club": [m("Larry Tee", "Hosted it"), m("Lahoma van Zandt (John Witherspoon)", "Hosted it")],
-  // Lahoma hostessed the Mars bingo night (Nelson Sullivan's tape "A Night at Mars in 1989", her last bingo game).
+  // Lahoma hostessed the Mars bingo night (Nelson Sullivan's tape "A Night at Mars in 1989", Lahoma's last bingo game).
   "Mars": [m("Lahoma van Zandt (John Witherspoon)", "Hosted the bingo", 1989)],
   "Taboo": [m("Leigh Bowery", "Ran it", 1985)],
   "The Cars – 'Hello Again' video": [m("John Sex", "In it", 1984)],

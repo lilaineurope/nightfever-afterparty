@@ -2752,7 +2752,7 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
       ["80s", "Sings in Now Explosion and in Larry Tee's La Palace de Beauté, and plays the title role in Wayne Hollowell's film Police Lady, with RuPaul"],
       ["1987", "Moves in with Nelson Sullivan at 5 Ninth Avenue, up from Atlanta with RuPaul and Larry Tee"],
       ["Late 80s", "Co-hosts Celebrity Club in the Tunnel basement with Larry Tee"],
-      ["1989", "Hosts her last bingo night at Mars"],
+      ["1989", "Lahoma's last bingo night at Mars"],
       ["90s", "Busy at Disco 2000 at the Limelight; out at the Roxy with Larry Tee"],
       ["Later", "Hangs up the wig for publishing, and saves the box of archive photos"],
     ],
