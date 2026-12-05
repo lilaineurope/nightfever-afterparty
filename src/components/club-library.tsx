@@ -217,6 +217,9 @@ function DiaryEntry({ entry, episode, short }: { entry: Entry; episode: string; 
   );
 }
 
+/** Club pages whose posters all sit in one wall box instead of a big lead poster above a "More posters" box. */
+const ONE_POSTER_BOX = new Set(["studio-54"]);
+
 /** "The poster + read about it" (Lisa, 27 Nov 2026, option L2): the club's own flyer or ticket from the Library's Cover art &
  *  posters, taped up big with what it was for and who made it, and beside it the books, diaries and papers a guest ties to
  *  the club, each with its ▶ moment. Either half shows on its own when the other is empty. */
@@ -239,6 +242,17 @@ export function ClubLibrary({
   const leads = !wall ? [] : flagged.length ? flagged : v.posters.slice(0, 1);
   const rest = wall ? v.posters.filter((p) => !leads.includes(p)) : [];
   const side = wall && v.reads.length > 0;
+  // Studio 54 only (Lisa, 6 Dec 2026: "studio 54 only - merge the poster boxes"): the admission pass and the 14 more posters
+  // share one box, the pass first.
+  if (wall && slug && ONE_POSTER_BOX.has(slug) && !side)
+    return (
+      <section aria-labelledby="club-library" className="rounded-2xl border-2 border-[#111] bg-card p-6 shadow-[6px_7px_0_#111]">
+        <h2 id="club-library" className="sr-only">
+          {name} in the Library
+        </h2>
+        <PosterWall posters={[...leads, ...rest]} name={name} narrow={leads.length + rest.length < 4} />
+      </section>
+    );
   return (
     <section
       aria-labelledby="club-library"
