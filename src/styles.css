@@ -2569,3 +2569,17 @@ a:hover > .nf-35 .nf-35-nm, a:focus-visible > .nf-35 .nf-35-nm { color: #ff4fae;
 .ap2-wm.f35 .nf-35 { width: 141px; }
 .ap2-wm.f35 .ap2-wmt { text-align: center; }
 .ap2-wm.f35 .nf-35-tt { font-size: 13px; padding: 6px; } .ap2-wm.f35 .nf-35-tt.l, .ap2-wm.f35 .nf-35-tt.xl { font-size: 11px; }
+
+/* Every name on every page (baseline, Lisa 5 Dec 2026, 00:58: "write names like Wilhelmina - bold and turn every name
+   into a link, turn pink when hover over. apply to everything"): the bold sans of the story names, no underline, pink on
+   hover. Guest AFTERPARTY pages use .ap2-nm (src/components/afterparty-v2.css), the rest .nf-name. */
+.nf-name {
+  font-family: var(--font-flyer) !important;
+  font-weight: 400 !important;
+  text-decoration: none !important;
+  letter-spacing: normal;
+}
+a.nf-name:hover,
+a.nf-name:focus-visible {
+  color: var(--color-pink) !important;
+}

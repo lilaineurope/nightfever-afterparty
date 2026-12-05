@@ -13,9 +13,11 @@ export function EntityLink({
   children?: ReactNode;
 }) {
   const card = useLinks().cardForName(name);
-  if (!card) return <span className={className}>{children ?? name}</span>;
+  // A plain name gets the site's name style: bold sans, pink on hover (baseline, Lisa 5 Dec 2026).
+  const cls = children ? className : `nf-name ${className ?? ""}`;
+  if (!card) return <span className={cls}>{children ?? name}</span>;
   return (
-    <Link {...linkTo(card)} className={className}>
+    <Link {...linkTo(card)} className={cls}>
       {children ?? name}
     </Link>
   );

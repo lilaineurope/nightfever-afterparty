@@ -4,7 +4,7 @@ import { linkToSlug, useLinks } from "@/lib/link-index";
 import { LINK_CLASS, ShowText, showParts } from "@/components/show-text";
 
 const NAME_CLASS =
-  "text-cream/90 underline decoration-pink/40 decoration-dotted underline-offset-2 transition hover:text-pink";
+  "nf-name text-cream/90 transition hover:text-pink";
 
 // Every visible mention of the show or its production company links out.
 // With `self` set (the card's own name), every other known name in the text links to its own card.

@@ -566,7 +566,7 @@ function MapPage() {
                                 {i > 0 && ", "}
                                 <Link
                                   {...cardTo(p.slug)}
-                                  className="font-semibold text-[#111] transition-colors hover:text-pink"
+                                  className="nf-name text-[#111] transition-colors hover:text-pink"
                                 >
                                   {p.name}
                                 </Link>
@@ -584,7 +584,7 @@ function MapPage() {
                                 {i > 0 && ", "}
                                 <Link
                                   {...cardTo(p.slug)}
-                                  className="font-semibold text-[#111] transition-colors hover:text-pink"
+                                  className="nf-name text-[#111] transition-colors hover:text-pink"
                                 >
                                   {p.name}
                                 </Link>
@@ -602,7 +602,7 @@ function MapPage() {
                                   {BUILT.has(l.ep) ? (
                                     <Link
                                       to={episodePath(l.ep as never)}
-                                      className="font-semibold text-[#111] transition-colors hover:text-pink focus-visible:text-pink"
+                                      className="nf-name text-[#111] transition-colors hover:text-pink focus-visible:text-pink"
                                     >
                                       {episodeShort(l.ep)} · {episodeById(l.ep).guest}
                                     </Link>

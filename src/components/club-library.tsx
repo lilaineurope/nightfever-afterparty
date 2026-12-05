@@ -314,7 +314,7 @@ export function ClubLibrary({
                   </span>
                   <Link
                     {...linkToSlug(links, r.slug)}
-                    className="font-semibold text-[#111] hover:text-pink"
+                    className="nf-name text-[#111] hover:text-pink"
                   >
                     {r.name}
                   </Link>
