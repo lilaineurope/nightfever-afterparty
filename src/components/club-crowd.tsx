@@ -132,7 +132,7 @@ export function ClubCrowd({
         On the list
       </h2>
       <p className="mt-1 text-center text-xs text-[#6b6460]">
-        {name} · {address} · who else was there
+        {[name, address, "who else was there"].filter(Boolean).join(" · ")}
       </p>
 
       {story ? (

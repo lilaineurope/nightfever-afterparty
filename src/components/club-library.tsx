@@ -9,11 +9,6 @@ import { episodePath } from "@/data/episodes";
 import { linkToSlug, useLinks } from "@/lib/link-index";
 import type { CardView, ClubLibraryView } from "@/lib/card-view";
 
-/** Clubs whose Library box opens with a wall of all their posters (Lisa, 4 Dec 2026, Palladium: 12 posters and cards -
- *  "merge a and b - straight boxes, show them all. when click on item click and expand info box"). Other clubs tape up
- *  the first poster big and show the second one as a line. */
-export const POSTER_WALL = new Set<string>(["palladium"]);
-
 const h = "text-xs font-semibold uppercase tracking-[0.2em] text-pink";
 
 type Poster = ClubLibraryView["posters"][number];
@@ -236,32 +231,37 @@ export function ClubLibrary({
 }) {
   const links = useLinks();
   const [poster, ...more] = v.posters;
-  const wall = !!slug && POSTER_WALL.has(slug) && v.posters.length > 1;
-  // A poster-wall club (Lisa, 4 Dec 2026, Palladium): its own two posters taped up big beside the diary, the rest in a
-  // wall below.
-  const leads = wall ? v.posters.filter((p) => p.lead) : [];
-  const rest = wall ? v.posters.filter((p) => !p.lead) : [];
+  // Every club page (slug given) lays its Library box out like Palladium's (Palladium baseline, Lisa 5 Dec 2026; first
+  // built for Palladium 4 Dec 2026): the club's own posters (its ticket and Jukebox picture, else its first poster) taped up
+  // big on the left, the reading on the right, every other poster in a "More posters" wall below.
+  const wall = !!slug && v.posters.length > 0;
+  const flagged = wall ? v.posters.filter((p) => p.lead) : [];
+  const leads = !wall ? [] : flagged.length ? flagged : v.posters.slice(0, 1);
+  const rest = wall ? v.posters.filter((p) => !leads.includes(p)) : [];
+  const side = wall && v.reads.length > 0;
   return (
     <section
       aria-labelledby="club-library"
       className={
-        wall
+        side
           ? "grid items-start gap-10 md:grid-cols-[2fr_3fr]"
-          : poster && v.reads.length > 0
-            ? "grid items-start gap-10 md:grid-cols-[5fr_7fr]"
-            : "mx-auto w-full max-w-2xl"
+          : wall
+            ? "mx-auto grid w-full max-w-5xl items-start gap-10"
+            : poster && v.reads.length > 0
+              ? "grid items-start gap-10 md:grid-cols-[5fr_7fr]"
+              : "mx-auto w-full max-w-2xl"
       }
     >
       <h2 id="club-library" className="sr-only">
         {name} in the Library
       </h2>
       {wall && leads.length > 0 && (
-        <div className="min-w-0">
-          <p className={h}>The posters</p>
+        <div className={side ? "min-w-0" : "mx-auto w-full max-w-2xl"}>
+          <p className={h}>{leads.length > 1 ? "The posters" : "The poster"}</p>
           {/* Stacked, so the diary beside them runs longer (Lisa, 4 Dec 2026: "poster lichtenstein underneath dianne brill"). */}
           <div className="mt-5 grid items-start gap-8">
             {leads.map((p) => (
-              <PosterFigure key={p.page} poster={p} className="" compact />
+              <PosterFigure key={p.page} poster={p} className="" compact={side} />
             ))}
           </div>
         </div>
@@ -293,7 +293,7 @@ export function ClubLibrary({
         </div>
       )}
       {v.reads.length > 0 && (
-        <div className={wall ? "min-w-0" : undefined}>
+        <div className={side ? "min-w-0" : undefined}>
           <p className={h}>Read about it</p>
           <ul className="mt-5 space-y-5">
             {v.reads.map((r) => (
@@ -335,7 +335,7 @@ export function ClubLibrary({
                 </span>
                 {r.entry && (
                   // The whole entry, as told on the show (Lisa, 28 Nov 2026: "lots of space next to the poster").
-                  <DiaryEntry entry={r.entry} episode={r.episode} short={wall} />
+                  <DiaryEntry entry={r.entry} episode={r.episode} short={side} />
                 )}
               </li>
             ))}
@@ -343,8 +343,8 @@ export function ClubLibrary({
         </div>
       )}
       {wall && rest.length > 0 && (
-        <section className="rounded-2xl border-2 border-[#111] bg-card p-6 shadow-[6px_7px_0_#111] md:col-span-2">
-          <PosterWall posters={rest} name={name} more />
+        <section className={`rounded-2xl border-2 border-[#111] bg-card p-6 shadow-[6px_7px_0_#111] ${side ? "md:col-span-2" : ""}`}>
+          <PosterWall posters={rest} name={name} more narrow={rest.length < 4} />
         </section>
       )}
     </section>

@@ -17,7 +17,8 @@ import { NightPageOthers, NightPageSections } from "@/components/night-page";
 import { ClubNightPlaylist } from "@/components/club-night";
 import { ProfileVideos } from "@/components/profile-videos";
 import { StageClips } from "@/components/stage-clips";
-import { ClubLibrary, EventLibrary, POSTER_WALL } from "@/components/club-library";
+import { ClubLibrary, EventLibrary } from "@/components/club-library";
+import { ClubCrowd } from "@/components/club-crowd";
 import { SaidWall } from "@/components/said-wall";
 import { PersonProfileSections } from "@/components/person-profile";
 import { DiarySections } from "@/components/diary";
@@ -215,8 +216,6 @@ function EntityPage() {
   // A night at a club with its own header wears that club's look (Lisa, 4 Dec 2026).
   const nightHead = nightPage ? CLUB_HEADS[nightPage.club] : undefined;
   const clubReads = { fit: (e.clubLib?.reads ?? []).filter((r) => !r.entry), stay: (e.clubLib?.reads ?? []).filter((r) => !!r.entry) };
-  // The poster wall sits next to the club's stage (Lisa, 4 Dec 2026, Palladium); the Library box below keeps the reading.
-  const posterWall = e.clubLib && POSTER_WALL.has(e.slug) && e.clubLib.posters.length > 1 ? e.clubLib.posters : null;
 
   return (
     <LinkDataProvider value={e.links}>
@@ -393,23 +392,16 @@ function EntityPage() {
             slug={e.slug}
             night={!!e.night}
             wall={e.wall}
-            sound={e.night ? (
-              <>
-                {/* On film first, then "A night at ... sounded like this" (Lisa, 28 Nov 2026: "swap"). */}
-                {e.night.footage && e.night.footage.length > 0 && <ProfileVideos videos={e.night.footage} playlist={e.night.youtubePlaylist} first={e.night.club} />}
-                {/* With clips from its stage the playlist moves into that box (Lisa, 4 Dec 2026, Palladium). */}
-                {!e.night.stageClips?.length && <ClubNightPlaylist night={e.night} />}
-              </>
-            ) : null}
+            // Palladium baseline (Lisa, 5 Dec 2026): On film under the quotes; the club night's "sounded like this" sits beside
+            // the club's stage - inside the stage clips box where there are clips, as its own box where there are none.
+            sound={e.night?.footage && e.night.footage.length > 0 ? <ProfileVideos videos={e.night.footage} playlist={e.night.youtubePlaylist} first={e.night.club} /> : null}
             parts={e.parts ? <ClubPartsSections p={e.parts} name={e.name} /> : null}
-            partsSide={!!e.parts && e.parts.groups.length === 1 && e.parts.groups[0]!.parts.length <= 2}
             crowd={e.crowd}
             // "Read about it" moves into the story box when it fits (Lisa, 28 Nov 2026, all pages): the short reads go there,
-            // a diary's whole entry stays beside the poster in the Library box.
+            // a diary's whole entry stays beside the posters in the Library box.
             read={clubReads.fit.length ? <ClubLibrary v={{ posters: [], reads: clubReads.fit }} name={e.name} /> : null}
             library={e.clubLib && (e.clubLib.posters.length || clubReads.stay.length) ? <ClubLibrary v={{ posters: e.clubLib.posters, reads: clubReads.stay }} name={e.name} slug={e.slug} /> : null}
-            posters={!!posterWall}
-            stageSide={e.night?.stageClips?.length ? <StageClips night={e.night} /> : null}
+            stageSide={e.night?.stageClips?.length ? <StageClips night={e.night} /> : e.night ? <ClubNightPlaylist night={e.night} side={club.stage.length > 0} /> : null}
             stagePlay={Object.fromEntries((e.night?.stageClips ?? []).flatMap((v) => (v.who ?? []).map((n) => [n, v.id] as const)).reverse())}
             faces={e.faces}
           />
@@ -424,6 +416,11 @@ function EntityPage() {
         {nightPage && <NightPageSections v={nightPage} name={e.name} />}
         {/* An event (or a club with no page of its own) shows its guests' words first, like a night (Lisa, 28 Nov 2026). */}
         {e.wall && !club && <SaidWall items={e.wall} name={e.name} id="card-said" />}
+        {/* A club without a club profile (Celebrity Club, Taboo) lists its people on "On the list" under the wall, like every
+            club page (Lisa, 5 Dec 2026, with the Palladium club baseline): who told us about it and its regulars. */}
+        {!club && e.wall && e.crowd && e.category === "Club" && (e.crowd.told.length > 0 || e.crowd.regulars.length > 0) && (
+          <ClubCrowd c={{ ...e.crowd, posters: [] }} name={e.name} address={e.mapBand?.pin?.area ?? ""} faces={e.faces} />
+        )}
         {/* ... and its story box right under the wall, above the map ("the petting zoo party's story above the map box"). */}
         {profileOnTop && (
           <PersonProfileSections
