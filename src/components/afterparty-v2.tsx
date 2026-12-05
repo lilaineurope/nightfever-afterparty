@@ -504,7 +504,7 @@ function Who({
               pic: p.pic,
               top: `${p.mentions}×`,
               foot: "",
-              said: p.said ? [{ time: p.time, text: p.said }] : [],
+              said: momentsOf(v, p, { time: p.time, text: p.said || p.line || `${F} on ${p.name}` }),
               saidEp: v.id,
               saidHead: (
                 <>
@@ -545,8 +545,8 @@ function Who({
               <p className="ap2-small">
                 {v.clubsTotal} club{v.clubsTotal === 1 ? "" : "s"} in {P.their} episode
                 {v.clubsTotal > v.clubs.length ? `, ${v.clubs.length} shown` : ""}. Click a ticket:
-                the club's page. Click ▶ {P.their} moments: what was said, with the time codes,
-                right under it.
+                what was said, with the time codes, right under it. Click the club's name: its
+                page.
               </p>
             </div>
           )}
@@ -558,14 +558,19 @@ function Who({
               {v.places.length > 0 && (
                 <>
                   <h3 className="ap2-h3">Most mentioned</h3>
-                  <div className="ap2-signs">
-                    {v.places.map((p, i) => (
+                  <ExpandGrid
+                    className="ap2-signs"
+                    items={v.places}
+                    keyOf={(p) => p.name}
+                    fallbackCols={2}
+                    cell={(p, i, isOpen, toggle) => (
                       <div
                         key={p.name}
-                        className={`ap2-sign${p.pic ? (p.pic.logo ? " has-logo" : " has-pic") : ""}`}
+                        className={`ap2-sign ap2-ce${p.pic ? (p.pic.logo ? " has-logo" : " has-pic") : ""}${isOpen ? " is-open" : ""}`}
                         title={p.pic?.credit ? `${p.line}\n${p.pic.credit}` : p.line}
                         style={picStyle(p.pic)}
                       >
+                        <ExpandHit open={isOpen} label={p.name} onClick={toggle} />
                         <span className="ap2-sign-r">{i + 1}</span>
                         <b>
                           <Nm n={p} />
@@ -575,8 +580,19 @@ function Who({
                         </small>
                         <T ep={v.id} t={p.time} />
                       </div>
-                    ))}
-                  </div>
+                    )}
+                    box={(p) => (
+                      <SaidBox
+                        head={
+                          <>
+                            <Nm n={p} /> · {v.code.replace(" · ", " ")}
+                          </>
+                        }
+                        ep={v.id}
+                        said={momentsOf(v, p, { time: p.time, text: p.line })}
+                      />
+                    )}
+                  />
                   {v.placesMore > 0 && (
                     <button
                       type="button"
@@ -602,14 +618,19 @@ function Who({
               {v.events.length > 0 && (
                 <>
                   <h3 className="ap2-h3">Nights out</h3>
-                  <div className="ap2-invs">
-                    {v.events.map((p) => (
+                  <ExpandGrid
+                    className="ap2-invs"
+                    items={v.events}
+                    keyOf={(p) => p.name}
+                    fallbackCols={2}
+                    cell={(p, _i, isOpen, toggle) => (
                       <div
                         key={p.name}
-                        className={`ap2-inv${p.pic ? (p.pic.logo ? " has-logo" : " has-pic") : ""}`}
+                        className={`ap2-inv ap2-ce${p.pic ? (p.pic.logo ? " has-logo" : " has-pic") : ""}${isOpen ? " is-open" : ""}`}
                         title={p.pic?.credit}
                         style={picStyle(p.pic)}
                       >
+                        <ExpandHit open={isOpen} label={p.name} onClick={toggle} />
                         <b>
                           <Nm n={p} />
                         </b>
@@ -619,8 +640,19 @@ function Who({
                         </small>
                         <T ep={v.id} t={p.time} />
                       </div>
-                    ))}
-                  </div>
+                    )}
+                    box={(p) => (
+                      <SaidBox
+                        head={
+                          <>
+                            <Nm n={p} /> · {v.code.replace(" · ", " ")}
+                          </>
+                        }
+                        ep={v.id}
+                        said={momentsOf(v, p, { time: p.time, text: p.line })}
+                      />
+                    )}
+                  />
                 </>
               )}
             </div>
@@ -633,9 +665,14 @@ function Who({
       {v.tips.length > 0 && (
         <section className="ap2-sec">
           <H>Who to interview next</H>
-          <div className="ap2-cards">
-            {v.tips.map((t) => (
-              <div key={t.name} className="ap2-tip">
+          <ExpandGrid
+            className="ap2-cards"
+            items={v.tips}
+            keyOf={(t) => t.name}
+            fallbackCols={2}
+            cell={(t, _i, isOpen, toggle) => (
+              <div key={t.name} className={`ap2-tip ap2-ce${isOpen ? " is-open" : ""}`}>
+                <ExpandHit open={isOpen} label={t.name} onClick={toggle} />
                 <p className="ap2-tags">
                   <b className="pk">{t.tag}</b>
                   {t.part && <b className="yl">{t.part}</b>}
@@ -644,33 +681,65 @@ function Who({
                   <Nm n={t} />
                 </h3>
                 <p>{t.why}</p>
-                <p className="ap2-small">
-                  Said in {v.code.replace(" · ", " ")} <T ep={v.id} t={t.time} />
-                </p>
               </div>
-            ))}
-          </div>
+            )}
+            box={(t) => {
+              // The tip itself first, then everything else said about them in this episode.
+              const tip = { time: t.time, text: t.why };
+              const rest = momentsOf(v, t).filter((m) => m.time !== t.time);
+              return (
+                <SaidBox
+                  head={
+                    <>
+                      <Nm n={t} /> · {t.tag} · {v.code.replace(" · ", " ")}
+                    </>
+                  }
+                  ep={v.id}
+                  said={[tip, ...rest].sort(
+                    (a, b) => toSeconds(a.time ?? "0") - toSeconds(b.time ?? "0"),
+                  )}
+                />
+              );
+            }}
+          />
         </section>
       )}
       {v.ideas.length > 0 && (
         <section className="ap2-sec">
           <H>To be published</H>
-          <div className="ap2-cards">
-            {v.ideas.map((t) => (
-              <div key={t.title} className="ap2-tip">
+          <ExpandGrid
+            className="ap2-cards"
+            items={v.ideas}
+            keyOf={(t) => t.title}
+            fallbackCols={2}
+            cell={(t, _i, isOpen, toggle) => (
+              <div key={t.title} className={`ap2-tip ap2-ce${isOpen ? " is-open" : ""}`}>
+                <ExpandHit open={isOpen} label={t.title} onClick={toggle} />
                 <p className="ap2-tags">
                   <b className="gr">{t.kind}</b>
                   <b className="yl">{t.status}</b>
                 </p>
                 <h3>{t.title}</h3>
                 <p>{t.text}</p>
-                <p className="ap2-small">
-                  Said in {v.code.replace(" · ", " ")} <T ep={v.id} t={t.time} />
-                  {t.note && <> · {t.note}</>}
-                </p>
               </div>
-            ))}
-          </div>
+            )}
+            box={(t) => (
+              <SaidBox
+                head={
+                  <>
+                    <b>{t.title}</b> · {t.kind} · {v.code.replace(" · ", " ")}
+                  </>
+                }
+                ep={v.id}
+                said={[
+                  { time: t.time, text: t.text },
+                  ...momentsOf(v, { name: t.title }).filter((m) => m.time !== t.time),
+                ]
+                  .sort((a, b) => toSeconds(a.time ?? "0") - toSeconds(b.time ?? "0"))
+                  .concat(t.note ? [{ text: t.note }] : [])}
+              />
+            )}
+          />
           <Link to="/library" search={{ cat: "publish-this" } as never} className="ap2-dark">
             What do you want to be made? Tell us →
           </Link>
@@ -725,15 +794,8 @@ function WorkRow({ v }: { v: Ap2View }) {
                   >
                     {media}
                   </button>
-                  {/* The 35mm frame is bare, so its episode and time stay under it (Lisa 5 Dec 2026, #338). */}
-                  {w.time && (
-                    <span className="ap2-wmt">
-                      {w.type !== "MUSIC" && (
-                        <span className="ap2-wmep">{v.code.replace(" · ", " ")} </span>
-                      )}
-                      <T ep={v.id} t={w.time} />
-                    </span>
-                  )}
+                  {/* No title or time line under a work box (Lisa 5 Dec 2026, 01:05): the episode and ▶ time open
+                      with the quotes under the row (click and expand). */}
                 </div>
               );
             return (
@@ -773,11 +835,14 @@ function WorkRow({ v }: { v: Ap2View }) {
                     <b>{shown.name}</b>
                   )}{" "}
                   · {shown.type}
-                  {shown.year ? ` · ${shown.year}` : ""}
+                  {shown.year ? ` · ${shown.year}` : ""} · {v.code.replace(" · ", " ")}
                 </>
               }
               ep={v.id}
-              said={[{ time: shown.time, text: shown.said ?? `${v.first} on ${shown.name}` }]}
+              said={momentsOf(v, shown, {
+                time: shown.time,
+                text: shown.said ?? `${v.first} on ${shown.name}`,
+              })}
             />
           ),
         )}
@@ -810,30 +875,106 @@ function useCols(fallback: number) {
   return [ref, cols] as const;
 }
 
-/** The club tickets. "▶ <their> moments" opens what was said about the club, with the time codes, right under the
- *  ticket's row (baseline, Lisa 5 Dec 2026, 01:00: "turn these into a click and expand principle underneath with list of
- *  quotes and timestamps as usual"), instead of jumping to the Timestamp tab. */
+type Said = { time?: string | undefined; text: string };
+
+/** Every moment in this episode about one name, in episode order: its reference rows, then the story and Timeline lines
+ *  of this episode that name it. The one list every click-and-expand box shows (baseline, Lisa 5 Dec 2026). */
+function momentsOf(
+  v: Ap2View,
+  n: { name: string; slug?: string | undefined },
+  fallback?: Said,
+): Said[] {
+  const said: Said[] = [];
+  const key = n.name
+    .replace(/\s*\(.*?\)\s*/g, " ")
+    .replace(/^the\s+/i, "")
+    .trim()
+    .toLowerCase();
+  const names = (t?: string) => key.length > 3 && !!t && t.toLowerCase().includes(key);
+  const add = (time: string | undefined, text: string) => {
+    if (!text) return;
+    if (time ? said.some((m) => m.time === time) : said.some((m) => m.text === text)) return;
+    said.push({ time, text });
+  };
+  for (const r of v.refs)
+    if (r.name === n.name || (n.slug && r.slug === n.slug)) add(r.time, r.context);
+  for (const st of v.story) if (names(st.text)) add(st.time, st.text);
+  for (const t of v.timeline)
+    if (t.time && (!t.episode || t.episode === v.id) && (names(t.text) || names(t.quote)))
+      add(t.time, t.quote ? `“${t.quote}”` : t.text);
+  if (!said.length && fallback) add(fallback.time, fallback.text);
+  return said.sort((a, b) => toSeconds(a.time ?? "0") - toSeconds(b.time ?? "0"));
+}
+
+/** Click and expand on a box that also holds links (a name, a club page, a ▶ time): a see-through button over the
+ *  whole box opens what was said under its row; the links inside sit above it and keep doing their own job. */
+function ExpandHit({
+  open,
+  label,
+  onClick,
+}: {
+  open: boolean;
+  label: string;
+  onClick: () => void;
+}) {
+  return (
+    <button
+      type="button"
+      className="ap2-hit"
+      aria-expanded={open}
+      aria-label={`What was said about ${label}`}
+      onClick={onClick}
+    />
+  );
+}
+
+/** A grid of boxes where a click on a box opens what was said about it right under its row (baseline, Lisa 5 Dec
+ *  2026: "apply a click and expand principle right under the box which shows the quotes and timestamps", to every box
+ *  on every guest page). */
+function ExpandGrid<X>({
+  className,
+  items,
+  keyOf,
+  fallbackCols,
+  cell,
+  box,
+}: {
+  className: string;
+  items: X[];
+  keyOf: (x: X) => string;
+  fallbackCols: number;
+  cell: (x: X, i: number, open: boolean, toggle: () => void) => ReactNode;
+  box: (x: X) => ReactNode;
+}) {
+  const [ref, cols] = useCols(fallbackCols);
+  const [open, setOpen] = useState<string | null>(null);
+  const idx = items.findIndex((x) => keyOf(x) === open);
+  return (
+    <div className={className} ref={ref}>
+      {withBoxUnderRow(
+        items.map((x, i) => {
+          const k = keyOf(x);
+          const isOpen = open === k;
+          return cell(x, i, isOpen, () => setOpen(isOpen ? null : k));
+        }),
+        idx,
+        cols,
+        idx >= 0 ? box(items[idx]!) : null,
+      )}
+    </div>
+  );
+}
+
+/** The club tickets. A click on the ticket (or "▶ <their> moments") opens what was said about the club, with the time
+ *  codes, right under the ticket's row (baseline, Lisa 5 Dec 2026, 01:00: "turn these into a click and expand principle
+ *  underneath with list of quotes and timestamps as usual"); the club's name and "CLUB PAGE →" open its page. */
 function ClubTickets({ v }: { v: Ap2View }) {
   const P = v.pronoun;
   const [ref, cols] = useCols(2);
   const [open, setOpen] = useState<string | null>(null);
   const shown = v.clubs.find((c) => c.name === open);
   // Every moment in this episode: its reference line, then the story and timeline lines that name the club.
-  const said: { time: string; text: string }[] = [];
-  if (shown) {
-    const key = shown.name.replace(/^the\s+/i, "").toLowerCase();
-    const names = (t?: string) => !!t && t.toLowerCase().includes(key);
-    const add = (time: string | undefined, text: string) => {
-      if (time && !said.some((m) => m.time === time)) said.push({ time, text });
-    };
-    for (const r of v.refs) if (r.name === shown.name) add(r.time, r.context);
-    for (const st of v.story) if (names(st.text)) add(st.time, st.text);
-    for (const t of v.timeline)
-      if ((!t.episode || t.episode === v.id) && (names(t.text) || names(t.quote)))
-        add(t.time, t.quote ? `“${t.quote}”` : t.text);
-    if (!said.length) add(shown.time, shown.line);
-    said.sort((a, b) => toSeconds(a.time) - toSeconds(b.time));
-  }
+  const said = shown ? momentsOf(v, shown, { time: shown.time, text: shown.line }) : [];
   return (
     <div className="ap2-tix" ref={ref}>
       {withBoxUnderRow(
@@ -852,6 +993,11 @@ function ClubTickets({ v }: { v: Ap2View }) {
                   : undefined
               }
             >
+              <ExpandHit
+                open={isOpen}
+                label={c.name}
+                onClick={() => setOpen(isOpen ? null : c.name)}
+              />
               <div className="ap2-tkin">
                 {c.slug ? (
                   <Link {...cardTo(c.slug)} className="ap2-tkn">
@@ -914,15 +1060,10 @@ function LibTiles({ v, tiles }: { v: Ap2View; tiles: Ap2View["library"] }) {
   const [ref, cols] = useCols(6);
   const [open, setOpen] = useState<string | null>(null);
   const shown = tiles.find((t) => t.key === open);
-  const said: { time?: string | undefined; text: string }[] = [];
-  if (shown) {
-    for (const r of v.refs)
-      if (r.name === shown.name && !said.some((m) => m.time === r.time))
-        said.push({ time: r.time, text: r.context });
-    said.sort((a, b) => toSeconds(a.time ?? "0") - toSeconds(b.time ?? "0"));
-    if (shown.why) said.unshift({ text: shown.why });
-    if (!said.length) said.push({ time: shown.time, text: `${v.first} on ${shown.name}` });
-  }
+  const said: Said[] = shown
+    ? momentsOf(v, shown, { time: shown.time, text: `${v.first} on ${shown.name}` })
+    : [];
+  if (shown?.why && !said.some((m) => m.text === shown.why)) said.unshift({ text: shown.why });
   return (
     <div className="ap2-tiles" ref={ref}>
       {withBoxUnderRow(
@@ -1122,7 +1263,9 @@ function DropRows({ v }: { v: Ap2View }) {
             r.mentions > 0
               ? `${r.mentions} mention${r.mentions === 1 ? "" : "s"}`
               : `named ${r.count}×`,
-          said: r.said,
+          said: r.said.length
+            ? r.said
+            : [{ text: `${r.guest} names ${v.first} ${r.count}× in ${r.code}` }],
           saidEp: r.episode,
           saidHead: (
             <>
