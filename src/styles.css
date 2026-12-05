@@ -2601,3 +2601,28 @@ a.nf-name:hover,
 a.nf-name:focus-visible {
   color: var(--color-pink) !important;
 }
+
+/* A real photo behind every box of a club page (Lisa, 6 Dec 2026, Studio 54 first; src/data/club-box-bgs.ts). The photo is
+   black and white under a cream veil so the text stays readable; a box without a picture keeps its plain look. */
+.club-bgs { --veil: rgba(251, 248, 241, 0.8); }
+.club-bgs section[aria-labelledby="club-said"] { --bg: var(--bg-said); }
+.club-bgs section.on-film { --bg: var(--bg-film); }
+.club-bgs section[data-box="nights"] { --bg: var(--bg-nights); }
+.club-bgs section[aria-labelledby="who-else"] { --bg: var(--bg-list); }
+.club-bgs section[data-box="stage"] { --bg: var(--bg-stage); }
+.club-bgs section[aria-labelledby="club-night"] { --bg: var(--bg-sound); }
+.club-bgs section[aria-labelledby="club-library"] { --bg: var(--bg-library); }
+.club-bgs section[aria-labelledby="where-it-was"] { --bg: var(--bg-map); }
+.club-bgs section:is([aria-labelledby="club-said"], .on-film, [data-box="nights"], [aria-labelledby="who-else"], [data-box="stage"], [aria-labelledby="club-night"], [aria-labelledby="club-library"], [aria-labelledby="where-it-was"]) {
+  background-image: linear-gradient(var(--veil), var(--veil)), var(--bg);
+  background-size: cover;
+  background-position: center;
+}
+/* The unboxed ones (quotes, On film, the map) get a frame round the picture. */
+.club-bgs section:is([aria-labelledby="club-said"], .on-film, [aria-labelledby="where-it-was"]) {
+  padding: 28px 22px;
+  border: 2px solid #111;
+  border-radius: 16px;
+  box-shadow: 6px 7px 0 #111;
+}
+.club-bgs-credit { margin-top: 1.5rem; font-size: 11px; line-height: 1.5; color: #6b6460; text-align: center; }

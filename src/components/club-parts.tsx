@@ -36,7 +36,7 @@ export function ClubPartsSections({ p, name }: { p: ClubPartsView; name: string 
   return (
     <>
       {p.groups.map((g) => (
-        <section key={g.heading} className="rounded-2xl border-2 border-[#111] bg-card p-6 shadow-[6px_7px_0_#111]">
+        <section key={g.heading} data-box="nights" className="rounded-2xl border-2 border-[#111] bg-card p-6 shadow-[6px_7px_0_#111]">
           <h2 className={h}>{name}'s {g.heading.toLowerCase()}</h2>
           {g.intro.length > 0 && (
             <div className="mt-3 space-y-3">
