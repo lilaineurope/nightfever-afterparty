@@ -202,52 +202,6 @@ export function ClubHeadSection({
               </a>
             )}
           </div>
-          {h.look === "studio-54" && (
-            <svg
-              className="ch-rope"
-              viewBox="0 0 1200 120"
-              preserveAspectRatio="none"
-              aria-hidden="true"
-            >
-              <defs>
-                <linearGradient id="ch-vel" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0" stopColor="#e2324a" />
-                  <stop offset=".45" stopColor="#9c0f24" />
-                  <stop offset="1" stopColor="#4a0510" />
-                </linearGradient>
-                <linearGradient id="ch-brass" x1="0" x2="1">
-                  <stop offset="0" stopColor="#7a5a17" />
-                  <stop offset=".35" stopColor="#f6dc8c" />
-                  <stop offset=".6" stopColor="#c79a35" />
-                  <stop offset="1" stopColor="#6d4f12" />
-                </linearGradient>
-              </defs>
-              <path
-                d="M70 52 C 330 125, 470 125, 600 60 C 730 125, 870 125, 1130 52"
-                fill="none"
-                stroke="#2a0207"
-                strokeWidth="20"
-                strokeLinecap="round"
-                opacity=".5"
-                transform="translate(0,6)"
-              />
-              <path
-                d="M70 52 C 330 125, 470 125, 600 60 C 730 125, 870 125, 1130 52"
-                fill="none"
-                stroke="url(#ch-vel)"
-                strokeWidth="16"
-                strokeLinecap="round"
-              />
-              <g fill="url(#ch-brass)">
-                <rect x="60" y="44" width="20" height="80" rx="4" />
-                <circle cx="70" cy="40" r="14" />
-                <rect x="590" y="52" width="20" height="72" rx="4" />
-                <circle cx="600" cy="48" r="14" />
-                <rect x="1120" y="44" width="20" height="80" rx="4" />
-                <circle cx="1130" cy="40" r="14" />
-              </g>
-            </svg>
-          )}
         </div>
       )}
       <p className="ch-credit">{h.credit}</p>
