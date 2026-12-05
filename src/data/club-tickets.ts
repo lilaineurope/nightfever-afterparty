@@ -22,6 +22,20 @@ import palladiumGaultier from "@/assets/club-tickets/palladium-gaultier-mask-198
 import palladiumDragAid from "@/assets/club-tickets/palladium-drag-aid-1986.webp";
 import palladiumMothersDay from "@/assets/club-tickets/palladium-mothers-day-1986.webp";
 import palladiumHaringBackdrop from "@/assets/club-tickets/palladium-haring-backdrop-1985.webp";
+import s54NightParty from "@/assets/club-tickets/studio-54-night-premiere-party-1978.webp";
+import s54NightMagazine from "@/assets/club-tickets/studio-54-night-magazine-1978.webp";
+import s54Europa from "@/assets/club-tickets/studio-54-europa-fashion-show-1979.webp";
+import s54GraceJones from "@/assets/club-tickets/studio-54-grace-jones-mask-1980.webp";
+import s54BowWowWow from "@/assets/club-tickets/studio-54-bow-wow-wow-record-1981.webp";
+import s54Berlin from "@/assets/club-tickets/studio-54-berlin-night-nina-hagen-1981.webp";
+import s54Heaven17 from "@/assets/club-tickets/studio-54-heaven-17-1981.webp";
+import s54Nona from "@/assets/club-tickets/studio-54-nona-hendryx-mink-deville-1981.webp";
+import s54FranklinFurnace from "@/assets/club-tickets/studio-54-franklin-furnace-larry-rivers-1982.webp";
+import s54Flip from "@/assets/club-tickets/studio-54-flip-grandmaster-flash-1983.webp";
+import s54Decal from "@/assets/club-tickets/studio-54-decal-1980s.webp";
+import s54Madonna from "@/assets/club-tickets/studio-54-desperately-seeking-madonna-1985.webp";
+import s54VillagePeople from "@/assets/club-tickets/studio-54-village-people-1985.webp";
+import s54Nikki from "@/assets/club-tickets/studio-54-nikki-haskell-party-1985.webp";
 import tunnel from "@/assets/club-tickets/tunnel.webp";
 import club57 from "@/assets/club-tickets/club-57.webp";
 import club57Jukebox from "@/assets/club-tickets/club-57-jukebox.webp";
@@ -278,6 +292,124 @@ export const JUKEBOX_PICTURES: Record<string, ClubTicket> = {
  *  "any more posters from palladium which we can add?" - she picked 1, 10 and 6 first, then "keep all the posters"). Keyed
  *  "<slug>:extra<n>" in CLUB_PIECES (src/data/cover-art.ts). Not used on the Clubs page or the Jukebox. */
 export const MORE_PIECES: Record<string, ClubTicket[]> = {
+  // Studio 54 (Lisa, 5 Dec 2026: "can't you find more artwork, posters, etc from studio 54?"): its Gallery 98 cards, posters
+  // and pieces from 1978 to 1985, in date order. Left out: the Bow Wow Wow poster (nude picnic photo), the Helmut Newton card
+  // (nude), the La Rocka centerfold, the networking card (too small), magazines and books about the club.
+  "studio-54": [
+    {
+      src: s54NightParty,
+      w: 800,
+      h: 1056,
+      alt: "Purple card: \"Celebration of the Premiere Issue - Anton Perich presents NIGHT, fort nightly, at Studio 54, 254 W 54st, Tuesday August 1, 1978 10PM\", with Victor Hugo's painted flower",
+      credit: "NIGHT magazine premiere party card, art by Victor Hugo, Studio 54, 1 Aug 1978 - Gallery 98",
+      href: "https://gallery98.org/2019/studio-54-victor-hugo-night-magazine-premiere-issue-party-card-1978/",
+    },
+    {
+      src: s54NightMagazine,
+      w: 800,
+      h: 1067,
+      alt: "NIGHT magazine No. 1, September 1978, the Studio 54 special: Rod Stewart and Alana Hamilton on the cover over a crowd photo, signed by Anton Perich",
+      credit: "NIGHT magazine No. 1, Studio 54 special, September 1978 - Gallery 98",
+      href: "https://gallery98.org/2021/night-magazine-anton-perich-issue-1-september-1978/",
+    },
+    {
+      src: s54Europa,
+      w: 800,
+      h: 1401,
+      alt: "Folded card on yellowed paper with a drawn goddess: \"Europa proudly presents our Fall Fashion Show Party at Studio 54, October 22, 1979\"",
+      credit: "Europa Fall Fashion Show Party card, Studio 54, 22 Oct 1979 - Gallery 98",
+      href: "https://gallery98.org/2023/fall-fashion-show-party-at-studio-54-presented-by-europa-folded-card-1979/",
+    },
+    {
+      src: s54GraceJones,
+      w: 800,
+      h: 800,
+      alt: "Paper mask of Grace Jones' face, painted by Richard Bernstein, handed out at Studio 54 for her single \"Warm Leatherette\"",
+      credit: "Grace Jones paper mask by Richard Bernstein, Studio 54, c. 1980 - Gallery 98",
+      href: "https://gallery98.org/2019/studio-54-grace-jones-richard-bernstein-paper-mask-c-1980/",
+    },
+    {
+      src: s54BowWowWow,
+      w: 800,
+      h: 809,
+      alt: "Black 7-inch record with a blue label: \"Studio 54 New York presents The Mile High Club - Bow Wow Wow, 30th September 1981, not for sale, promotional copy only\"",
+      party: "Bow Wow Wow",
+      credit: "Bow Wow Wow party record (the invitation), Studio 54, 30 Sep 1981 - Gallery 98",
+      href: "https://gallery98.org/2019/studio-54-mile-high-club-mclaren-barbarossa-ashman-gorman-tour-deiffel-bow-wow-wow-vinyl-record-1981/",
+    },
+    {
+      src: s54Berlin,
+      w: 800,
+      h: 521,
+      alt: "Modern Classix card \"Berlin 1920's\": black and white photo of 1920s cabaret dancers, for Berlin Night with Malaria and Nina Hagen at Studio 54",
+      credit: "Berlin Night card, Modern Classix (Jim Fouratt and Rudolf), Studio 54, 7 Oct 1981 - Gallery 98",
+      href: "https://gallery98.org/2019/studio-54-jim-fouratt-rudolf-berlin-night-malaria-nina-hagen-card-1981/",
+    },
+    {
+      src: s54Heaven17,
+      w: 800,
+      h: 516,
+      alt: "Modern Classix card for Heaven 17 (Sheffield, Edinburgh, London): collage of the band at a mixing desk and in business suits",
+      credit: "Heaven 17 card, Modern Classix (Jim Fouratt and Rudolf), Studio 54, 11 Nov 1981 - Gallery 98",
+      href: "https://gallery98.org/2019/studio-54-jim-fouratt-and-rudolf-modern-classix-heaven-17-1981/",
+    },
+    {
+      src: s54Nona,
+      w: 800,
+      h: 1206,
+      alt: "Modern Classix folded card with drawn cocktail glasses and diamonds: \"Presents two major American artists at Studio 54\" - Nona Hendryx and Mink DeVille",
+      credit: "Nona Hendryx and Mink DeVille card, Modern Classix, Studio 54, 1981 - Gallery 98",
+      href: "https://gallery98.org/2025/nona-hendryx-mink-deville-two-major-american-artists-presented-by-modern-classix-events-studio-54-folded-card-1981/",
+    },
+    {
+      src: s54FranklinFurnace,
+      w: 800,
+      h: 1009,
+      alt: "Comic-style card drawn by Larry Rivers: \"Studio Fifty-Four invites you to an evening of music and dancing featuring Larry Rivers and Howard Brofsky with the East 13th St. Band\", 254 W. 54, Friday April 2, 10 P.M.",
+      credit: "Larry Rivers and the East 13th St Band, Franklin Furnace benefit card, Studio 54, 2 Apr 1982 - Gallery 98",
+      href: "https://gallery98.org/2018/studio-54-east-13th-st-band-franklin-furnace-benefit-card-1982/",
+    },
+    {
+      src: s54Flip,
+      w: 800,
+      h: 1094,
+      alt: "Red and black card: \"A Midnight Fashion Show celebrating the second anniversary of FLIP Original American Clothing - special guest models: members of Grandmaster Flash and the Furious Five\", Studio 54, Friday October 7",
+      credit: "FLIP fashion show card with Grandmaster Flash and the Furious Five, Studio 54, c. 1983 - Gallery 98",
+      href: "https://gallery98.org/2021/studio-54-flip-grandmaster-flash-and-the-furious-five-card-c-1983/",
+    },
+    {
+      src: s54Decal,
+      w: 800,
+      h: 448,
+      alt: "Studio 54 decal: the 54 logo in silver glitter with \"Studio\" and \"New York\"",
+      credit: "Studio 54 decal, early 1980s - Gallery 98",
+      href: "https://gallery98.org/2023/two-decals-for-studio-54-early-1980s/",
+    },
+    {
+      src: s54Madonna,
+      w: 800,
+      h: 1183,
+      alt: "Black and white close-up of Madonna on the card for the \"Desperately Seeking Madonna\" party at Studio 54",
+      credit: "\"Desperately Seeking Madonna\" party card, Studio 54, 1985 - Gallery 98",
+      href: "https://gallery98.org/2018/studio-54-desperately-seeking-madonna-card-1985/",
+    },
+    {
+      src: s54VillagePeople,
+      w: 800,
+      h: 534,
+      alt: "Card with a black and white photo of the Village People in their costumes, for Jacques Morali's musical bash at Studio 54",
+      credit: "Village People card, Studio 54, 15 Jun 1985 - Gallery 98",
+      href: "https://gallery98.org/2010/village-people-1985/",
+    },
+    {
+      src: s54Nikki,
+      w: 800,
+      h: 560,
+      alt: "Invitation card for \"Party Party\" in honor of Nikki Haskell, \"The Queen of Parties\", at Studio 54: three black and white party photos",
+      credit: "\"Party Party\" in honor of Nikki Haskell, invitation card, Studio 54, 1985 - Gallery 98",
+      href: "https://gallery98.org/2023/party-party-in-honor-of-nikki-haskell-the-queen-of-parties-invitation-card-studio-54-1985/",
+    },
+  ],
   palladium: [
     {
       src: palladiumWarholBasquiat,
