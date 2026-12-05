@@ -12,9 +12,11 @@
  *  "In the band", "About them" (a film or book about the person)... */
 export type MadeRole = string;
 
-export type Maker = { name: string; role: MadeRole; year?: number | undefined };
+export type Maker = { name: string; role: MadeRole; year?: number | undefined; kind?: "Place" | undefined };
 
 const m = (name: string, role: MadeRole, year?: number): Maker => ({ name, role, year });
+/** A place they made (a hotel, a restaurant): shown as a Place in their work box, not as a book. */
+const place = (name: string, role: MadeRole, year?: number): Maker => ({ name, role, year, kind: "Place" });
 /** The same role for several people. */
 const all = (role: MadeRole, year: number | undefined, ...names: string[]): Maker[] => names.map((n) => m(n, role, year));
 const WOW = (role: MadeRole, year?: number) => all(role, year, "Fenton Bailey", "Randy Barbato");
@@ -30,8 +32,8 @@ export const MADE_BY: Record<string, Maker[]> = {
   "Hurrah": [m("Jim Fouratt", "Made it the first rock disco")],
   "Peppermint Lounge": [m("Jim Fouratt", "Ran the new one, with Rudolf Piper", 1980)],
   "Pravda": [m("Jim Fouratt", "Worked there, hired by Rudolf Piper", 1980)],
-  "Area": [m("Eric Goode", "Opened it", 1983), m("Shawn Hausman", "Opened it", 1983)],
-  "Standard Hotels": [m("Shawn Hausman", "Designed them")],
+  "Area": [m("Eric Goode", "Opened it", 1983), m("Shawn Hausman", "Opened it", 1983), m("Stephan Lupino", "Photographed the nights")],
+  "Standard Hotels": [place("Shawn Hausman", "Designed them")],
   "Celebrity Club": [m("Larry Tee", "Hosted it"), m("Lahoma van Zandt (John Witherspoon)", "Hosted it")],
   // Lahoma hostessed the Mars bingo night (Nelson Sullivan's tape "A Night at Mars in 1989", Lahoma's last bingo game).
   "Mars": [m("Lahoma van Zandt (John Witherspoon)", "Hosted the bingo", 1989)],
@@ -40,7 +42,18 @@ export const MADE_BY: Record<string, Maker[]> = {
   "Pyramid Club": [m("Lahoma van Zandt (John Witherspoon)", "Sang there", 1985)],
   "Stringfellows": [m("Lahoma van Zandt (John Witherspoon)", "Sang backup there")],
   "Tunnel": [m("Lahoma van Zandt (John Witherspoon)", "On stage at Flloyd's 70s Show", 1988)],
-  "Love Ball": [m("Lahoma van Zandt (John Witherspoon)", "Modelled Body Map")],
+  "Love Ball": [m("Lahoma van Zandt (John Witherspoon)", "Modelled Body Map"), m("Laurie Pike", "MC for the cameras", 1989)],
+  // Living people baseline, run 1 (Lisa 5 Dec 2026: "apply baseline to all people pages ... top 10 first"): the work their
+  // pages already tell (the story, the timeline and the guests' quotes), as tiles in their work box.
+  "Beige": [m("Erich Conrad", "Hosted it, Tuesdays at B Bar", 1994)],
+  "Club USA": [m("Erich Conrad", "Did the door of the Mugler room")],
+  "Le Bain": [m("Erich Conrad", "Hosted Zig Zag, Thursdays")],
+  "Odeon": [place("Lynn Wagenknecht", "Opened it, with Keith McNally", 1980)],
+  "Cafe Luxembourg": [place("Lynn Wagenknecht", "Opened it, with Keith McNally", 1983)],
+  "Nell's": [m("Lynn Wagenknecht", "Opened it, with Nell Campbell and Keith McNally", 1986)],
+  "Mudd Club": [m("Shawn Hausman", "Made the basement room, with Eric Goode")],
+  "Disco 2000": [m("Clara the Carefree Chicken", "Go-go danced in the cage")],
+  "The World, Captured by Stephan Lupino": [m("Stephan Lupino", "Photographed it", 1988)],
   "Taboo": [m("Leigh Bowery", "Ran it", 1985)],
   "The Cars – 'Hello Again' video": [m("John Sex", "In it", 1984)],
 
@@ -279,7 +292,7 @@ export const MADE_BY: Record<string, Maker[]> = {
   "Love (TV series)": [m("Lesley Arfin", "Created it", 2016)],
   "Madonna – 'Secret' music video": [m("Madonna", "Made it", 1994), m("Kevin Aviance", "In it", 1994)],
   "Man Parrish Stories": [m("Man Parrish", "Made it")],
-  "Manhattan Cable": [...WOW("Made it", 1991)],
+  "Manhattan Cable": [...WOW("Made it", 1991), m("Laurie Pike", "Hosted it", 1991)],
   "NCIS": [m("Pauley Perrette", "Starred in it", 2003)],
   "Peeew!": [m("Ernie Glam", "Made it"), m("Michael Alig", "Made it")],
   "Pose": [m("Michaela Jaé (MJ) Rodriguez", "Starred in it", 2018), m("Dominique Jackson", "Starred in it", 2018), m("Angelica Ross", "Starred in it", 2018)],

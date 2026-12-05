@@ -87,6 +87,7 @@ const TYPE: Record<WorkKind, string> = {
   Music: "MUSIC",
   Club: "CLUB",
   Event: "EVENT",
+  Place: "PLACE",
   Play: "PLAY",
 };
 const PODCASTS = /^(night fever|the wow report)$/i;

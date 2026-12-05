@@ -22,7 +22,7 @@ import { BOOK_FACTS_EXTRA } from "@/data/book-facts-extra";
 import { BOOKS_TO_WRITE, FILMS_TO_MAKE, type StillToMake } from "@/data/still-to-make";
 import { COME_BACK, NEW_FACES, type InterviewTip } from "@/data/interview-next";
 
-export type WorkKind = "Book" | "Diary" | "Magazine" | "Paper" | "Column" | "Film" | "TV" | "Podcast" | "Music" | "Club" | "Event" | "Play";
+export type WorkKind = "Book" | "Diary" | "Magazine" | "Paper" | "Column" | "Film" | "TV" | "Podcast" | "Music" | "Club" | "Event" | "Place" | "Play";
 
 export type PersonWork = {
   /** The work's A–Z card; missing for a work no guest has dropped yet. */
@@ -42,7 +42,7 @@ export type PersonWork = {
   coverName?: string | undefined;
 };
 
-const KIND_ORDER: WorkKind[] = ["Book", "Diary", "Magazine", "Paper", "Column", "Film", "TV", "Podcast", "Music", "Club", "Event", "Play"];
+const KIND_ORDER: WorkKind[] = ["Book", "Diary", "Magazine", "Paper", "Column", "Film", "TV", "Podcast", "Music", "Club", "Event", "Place", "Play"];
 const SHELF_KIND: Record<string, WorkKind> = { books: "Book", diaries: "Diary", magazines: "Magazine", newspapers: "Paper", columns: "Column" };
 const libraryBySlug = new Map(bookClub.map((b) => [b.slug, b]));
 
@@ -111,6 +111,7 @@ function kindOf(slug: string | undefined, fallback?: string): WorkKind {
   const cat = fallback ?? "";
   if (cat === "Film" || cat === "TV" || cat === "Podcast" || cat === "Music" || cat === "Club" || cat === "Event") return cat;
   if (cat === "Publication") return "Magazine";
+  if (cat === "Location") return "Place"; // a restaurant, a hotel (living people baseline run 1, 6 Dec 2026)
   return "Book";
 }
 
@@ -185,7 +186,7 @@ function build(): Index {
     if (a) for (const n of a.names) add(n, { slug: e.slug, name: e.name, category: "Music" }, a.song ? "Sang it" : "Made it");
   }
   // Everything else.
-  for (const [work, makers] of Object.entries(MADE_BY)) for (const m of makers) add(m.name, { name: work }, m.role, m.year);
+  for (const [work, makers] of Object.entries(MADE_BY)) for (const m of makers) add(m.name, m.kind ? { name: work, kind: m.kind } : { name: work }, m.role, m.year);
   for (const [person, works] of Object.entries(OTHER_WORKS))
     for (const w of works) add(person, { name: w.title, kind: w.kind, offShow: !w.card }, w.role, w.year);
   return idx;
