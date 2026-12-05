@@ -41,7 +41,7 @@ function columnsOf<T extends { quote?: string | undefined; context?: string | un
 
 /** Person pages (Lisa, 20 Nov 2026, Kim Hastreiter first): story, "What the guests say" wall, and their story box -
  *  the In memoriam layout for people who are still with us. Sits above the usual A–Z card sections. */
-export function PersonProfileSections({ m, name, faces, more = [], saidOnTop = false, part = "all", read, side }: { m: PersonProfile; name: string; faces?: Record<string, { src: string; framed?: boolean; mast?: "light" | "dark" }>; more?: SaidBox[]; saidOnTop?: boolean; part?: "all" | "story" | "media"; read?: ReactNode; side?: ReactNode }) {
+export function PersonProfileSections({ m, name, faces, more = [], saidOnTop = false, part = "all", read, side, storyInHead = false }: { m: PersonProfile; name: string; faces?: Record<string, { src: string; framed?: boolean; mast?: "light" | "dark" }>; more?: SaidBox[]; saidOnTop?: boolean; part?: "all" | "story" | "media"; read?: ReactNode; side?: ReactNode; storyInHead?: boolean }) {
   const first = m.first ?? name.split(" ")[0];
   // Every episode that talks about them is a box (Lisa, 28 Nov 2026): their quotes first, then each other mention with
   // what was said, labelled "On the show" like the club and event walls.
@@ -54,7 +54,8 @@ export function PersonProfileSections({ m, name, faces, more = [], saidOnTop = f
   const shown = all ? said : said.slice(0, SHOW);
   return (
     <>
-      {!saidOnTop && (
+      {/* Living people: the story is on the name card in the header (storyInHead, Lisa 5 Dec 2026). */}
+      {!saidOnTop && !storyInHead && (
         <div className="pt-4 text-center">
           <p className="mx-auto max-w-2xl text-card-foreground/85"><EntityText text={m.story} self={name} /></p>
         </div>

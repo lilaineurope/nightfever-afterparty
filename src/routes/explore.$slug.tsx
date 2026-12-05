@@ -212,6 +212,9 @@ function EntityPage() {
   // An event, party or night with its own story (Lisa, 28 Nov 2026, petting zoo party): story, then one "What the guests
   // say" wall holding its quotes, then the story box - all above the map.
   const profileOnTop = profile && !club && (!!e.wall || !!nightPage) ? profile : undefined;
+  // LIVING PEOPLE BASELINE (Lisa, 5 Dec 2026, Lahoma van Zandt: "put the description text underneath the name on the top
+  // left"): on a living person's page the story sits on the name card under the name, not as a paragraph under the header.
+  const storyInHead = profile && !profileOnTop && !mem && !club && e.category === "Person" ? profile.story : undefined;
   const clubHead = club ? CLUB_HEADS[e.slug] : undefined;
   // A night at a club with its own header wears that club's look (Lisa, 4 Dec 2026).
   const nightHead = nightPage ? CLUB_HEADS[nightPage.club] : undefined;
@@ -285,6 +288,7 @@ function EntityPage() {
           <h1 className="card-title">
             <span className="timeline-strip timeline-strip-ink">{e.name}</span>
           </h1>
+          {storyInHead && <p className="card-story"><EntityText text={storyInHead} self={e.name} /></p>}
           {/* Badges (Lisa, 21 Nov 2026): gold for the Hall of Fame top 10, pink for places 11-100 of the top 100 (great connectors, src/lib/connector-rank.ts) - one badge per person. */}
           {/* Off on every page for now (Lisa 4 Dec 2026, 23:52: "drop the hall of fame and great connector for now for all pages"). */}
           {SHOW_HONOURS && (e.tree || e.connector) && (
@@ -435,7 +439,7 @@ function EntityPage() {
         {profile && (profileOnTop ? (
           <PersonProfileSections m={profile} name={e.name} faces={e.faces} saidOnTop part="media" />
         ) : (
-          <PersonProfileSections m={profile} name={e.name} faces={e.faces} more={e.saidMore ?? []} side={<ConnectionsBox v={e} inside />} />
+          <PersonProfileSections m={profile} name={e.name} faces={e.faces} more={e.saidMore ?? []} storyInHead={!!storyInHead} side={<ConnectionsBox v={e} inside />} />
         ))}
         {/* "<first>'s work" (Lisa, 22 Nov 2026): their books, papers, films, TV, podcasts and music, under their story. */}
         <TheirWork works={e.works} first={mem || profile ? ((mem ?? profile)!.first ?? e.name.split(" ")[0]!) : e.name.replace(/\s*\(.*\)$/, "")} />
