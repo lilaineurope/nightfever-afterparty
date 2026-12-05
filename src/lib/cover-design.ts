@@ -48,7 +48,7 @@ const COLUMN_IN: Record<string, { paper: string; head: string; writer?: string; 
 export type CoverFoot = { by: string } | { mentions: number; afterparties: number };
 
 export type CoverDesign = { name: string; foot: CoverFoot } & (
-  | { look: "art"; src: string; alt: string; tag: string; lines: string[] }
+  | { look: "art"; src: string; alt: string; tag: string; lines: string[]; media?: "lp" | "35" | undefined }
   | { look: "screen"; src?: string | undefined; alt: string; tag: string; full: boolean }
   | { look: "diary"; src: string }
   | { look: "column"; face?: string | undefined; head: string; paper: string }
@@ -79,8 +79,19 @@ export function coverDesign(item: CollectionItem, tint: number): CoverDesign {
       look: "art",
       src: item.art.src,
       alt: `${item.art.piece} - ${name}`,
-      tag: item.shelf === "club-pieces" ? "From the club" : item.art.piece,
+      // The tag says what the guest talks about - the song, the film - not "Sleeve" or "Poster" (Lisa, 5 Dec 2026).
+      tag: item.shelf === "club-pieces" ? "From the club" : (item.art.type ?? item.art.piece),
       lines,
+      media:
+        item.shelf === "club-pieces"
+          ? undefined
+          : /^(Sleeve|Sheet music cover)$/.test(item.art.piece)
+            ? "lp"
+            : /^(Poster|Title card)$/.test(item.art.piece)
+              ? item.art.type && /^(Song|Album|Artist|Musical|Sound & scene)$/.test(item.art.type)
+                ? "lp"
+                : "35"
+              : undefined,
     };
   }
   // Moving Images (Lisa, 24 Nov 2026): the poster or title card whole on black, like Cover art & posters, tagged Film / TV /

@@ -10,6 +10,7 @@ import { CLUB_TICKETS, JUKEBOX_PICTURES, MORE_PIECES, type ClubTicket } from "./
 import { entityBySlug, entityFor, slugify, type Entity } from "./entities";
 import { allCovers } from "./library-covers";
 import { MADE_BY } from "./made-by";
+import { musicTag } from "./music-kind";
 
 /** The shelves of the category, in this order. */
 export const ART_SHELVES: Shelf[] = [
@@ -35,6 +36,9 @@ const DESIGN =
 const designersOf = (name: string): string[] =>
   (MADE_BY[name] ?? []).filter((m) => DESIGN.test(m.role)).map((m) => m.name);
 
+/** What the work is: Song, Album, Artist... for music, Film or TV - never "Sleeve" or "Poster" (Lisa, 5 Dec 2026). */
+const typeOf = (e: Entity): string => (e.category === "Music" ? musicTag(e.name) : e.category);
+
 function piece(
   e: Entity,
   shelf: ArtGroup,
@@ -45,7 +49,7 @@ function piece(
   return {
     ...toItem(e, shelf, [e.category]),
     name,
-    art: { ...art, page, designers: designersOf(e.name) },
+    art: { ...art, page, designers: designersOf(e.name), type: typeOf(e) },
   };
 }
 

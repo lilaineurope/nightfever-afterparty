@@ -33,14 +33,14 @@ export function CoverFace({ d }: { d: CoverDesign }) {
       return <FashionCover item={d.item} />;
     case "art":
       // Music is an LP sleeve, films and TV a 35mm frame (Lisa, 4 Dec 2026); flyers and tickets stay as they are.
-      if (/^(Sleeve|Sheet music cover)$/.test(d.tag))
+      if (d.media === "lp")
         return (
           <span className="lib-media">
             <LpCover name={d.name} src={d.src} tag={d.tag} />
             {strip(d.lines.map((l) => <span key={l} className="lib-art-by">{l}</span>))}
           </span>
         );
-      if (/^(Poster|Title card)$/.test(d.tag))
+      if (d.media === "35")
         return (
           <span className="lib-media">
             <FilmFrame name={d.name} src={d.src} tag={d.tag} bare />
