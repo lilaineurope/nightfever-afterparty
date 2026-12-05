@@ -29,6 +29,7 @@ import { libraryItemView, storyView } from "@/lib/library-item.server";
 import { placeView } from "@/lib/place-view.server";
 import { mapSectionOf, roomsMapOf } from "@/lib/map-view.server";
 import { worksOf } from "@/lib/works";
+import { filmedAt } from "@/lib/filmed-at";
 import { tapesOf } from "@/lib/tapes.server";
 import { allCovers, coverFor } from "@/data/library-covers";
 import { sleeveFor, songSleeve } from "@/data/song-sleeves";
@@ -47,9 +48,15 @@ const workCover = (n: string): string | undefined => {
   if (c?.kind === "book") return c.src;
   const sleeve = sleeveFor(n)?.src; // a record: its real sleeve (Lisa, 4 Dec 2026)
   if (sleeve) return sleeve;
-  const s = slugify(n);
-  return clubPhoto(s);
+  const s = entityFor(n)?.slug ?? slugify(n);
+  // Every work box has a picture behind it (living people baseline rule 6, Lisa 5 Dec 2026: "make sure there are background
+  // pictures to the boxes"): the club's photo, its drawn header (Mars), the photo of the club it ran inside (Celebrity Club
+  // in the Tunnel's basement), an event's own picture (the Love Ball's invitation). Nothing found: typed, and reported.
+  return clubPhoto(s) ?? CLUB_PROFILES[s]?.portrait?.photo ?? (INSIDE[s] ? clubPhoto(INSIDE[s]!) : undefined) ??
+    (entityBySlug[s]?.category === "Event" ? PERSON_PORTRAITS[s]?.photo : undefined);
 };
+/** A club night that ran inside another club wears that club's photo. */
+const INSIDE: Record<string, string> = { "celebrity-club": "tunnel" };
 /** A club night's songs with their real sleeves, for the LP covers on the club page (Lisa, 4 Dec 2026). */
 const withSleeves = <N extends { songs: { artist: string; title: string }[] }>(n: N | undefined) =>
   n && { ...n, songs: n.songs.map((s) => ({ ...s, cover: songCover(s.artist, s.title) })) };
@@ -509,6 +516,8 @@ function cardView(e: Entity): CardView {
     connections,
     music: j ? { name: j.name, shelf: j.shelf, spotify: j.spotify } : null,
     night: withSleeves(clubNightFor(e.slug)) ?? null,
+    // A person page with videos of its own (an event like the Love Ball) adds them to its own video box instead.
+    filmedHere: e.category === "Person" || profile?.videos?.length ? [] : filmedAt(e.slug),
     mem: roomsShown(mem),
     club,
     parts,
@@ -517,7 +526,11 @@ function cardView(e: Entity): CardView {
     clubRank,
     clubLib,
     pic,
-    profile: roomsShown(profile),
+    profile: roomsShown(
+      profile?.videos?.length && e.category !== "Person"
+        ? { ...profile, videos: [...profile.videos, ...filmedAt(e.slug).filter((v) => !profile.videos!.some((x) => x.id === v.id))] }
+        : profile,
+    ),
     diary,
     column,
     tree,

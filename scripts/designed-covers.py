@@ -64,7 +64,7 @@ def cover(item: dict, out: str) -> None:
     im = Image.new("RGB", (w, h), PAPER)
     d = ImageDraw.Draw(im)
     halftone(d, w, h, sum(map(ord, item["title"])))
-    # Title on black tape, slightly tilted, across the middle.
+    # Title on black tape across the middle - straight (Lisa, 4 Dec 2026: nothing tilted on any page).
     pad = int(w * 0.07)
     f, lines = fit(d, item["title"].upper().split(), FLYER, w - 2 * pad - 40, int(w * 0.15), 4)
     lh = int(f.size * 1.08)
@@ -72,8 +72,7 @@ def cover(item: dict, out: str) -> None:
     td = ImageDraw.Draw(tape)
     for i, line in enumerate(lines):
         td.text((20, 14 + i * lh), line, font=f, fill=PAPER)
-    tape = tape.rotate(-2.5, expand=True, resample=Image.BICUBIC)
-    im.paste(tape, (pad - 10, int(h * 0.44) - tape.height // 2), tape)
+    im.paste(tape, (pad, int(h * 0.44) - tape.height // 2), tape)
     # What it is, typed on a paper strip near the bottom.
     tf = ImageFont.truetype(TYPE, int(w * 0.042))
     line = item["line"]
@@ -82,7 +81,6 @@ def cover(item: dict, out: str) -> None:
     sd = ImageDraw.Draw(strip)
     sd.rectangle((0, 0, tw - 1, strip.height - 1), outline=INK, width=3)
     sd.text((18, int(tf.size * 0.4)), line, font=tf, fill=INK)
-    strip = strip.rotate(1.5, expand=True, resample=Image.BICUBIC)
     im.paste(strip, (pad, int(h * 0.80)), strip)
     # Small print: who made this cover.
     sf = ImageFont.truetype(TYPE, int(w * 0.026))

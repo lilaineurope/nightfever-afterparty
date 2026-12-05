@@ -77,15 +77,18 @@ export const STAGE_PLAY = "afterparty:stage-play";
 export function SlugPile({
   items,
   faces,
+  boxes = false,
 }: {
   items: { slug: string; name: string; sub?: string | undefined }[];
   faces:
     | Record<string, { src: string; framed?: boolean; ticket?: boolean; mast?: "light" | "dark" }>
     | undefined;
+  /** People without a polaroid get the placeholder box with their initials, never a grey chip (Lisa, 5 Dec 2026). */
+  boxes?: boolean;
 }) {
   const links = useLinks();
-  const pics = items.filter((x) => faces?.[x.name]);
-  const rest = items.filter((x) => !faces?.[x.name]);
+  const pics = items.filter((x) => faces?.[x.name] || boxes);
+  const rest = items.filter((x) => !faces?.[x.name] && !boxes);
   return (
     <>
       {pics.length > 0 && (
@@ -96,14 +99,18 @@ export function SlugPile({
               {...linkToSlug(links, x.slug)}
               className="group block w-[84px] text-center"
             >
-              <Face face={faces![x.name]!} i={i}>
-                <span className={NAME}>{x.name}</span>
-                {x.sub && (
-                  <span className="mt-0.5 block text-[10px] leading-tight text-[#555]">
-                    {x.sub}
-                  </span>
-                )}
-              </Face>
+              {faces?.[x.name] ? (
+                <Face face={faces![x.name]!} i={i}>
+                  <span className={NAME}>{x.name}</span>
+                  {x.sub && (
+                    <span className="mt-0.5 block text-[10px] leading-tight text-[#555]">
+                      {x.sub}
+                    </span>
+                  )}
+                </Face>
+              ) : (
+                <Blank name={x.name} i={i} sub={x.sub} />
+              )}
             </Link>
           ))}
         </div>
@@ -189,7 +196,7 @@ function Face({
 }
 
 /** A name with no picture yet, in the same white frame: its initials on paper (Lisa, 4 Dec 2026). */
-function Blank({ name, i }: { name: string; i: number }) {
+function Blank({ name, i, sub }: { name: string; i: number; sub?: string | undefined }) {
   const initials = name
     .split(/\s+/)
     .filter((w) => /^[A-Z]/.test(w))
@@ -204,6 +211,7 @@ function Blank({ name, i }: { name: string; i: number }) {
         {initials}
       </span>
       <span className={NAME}>{name}</span>
+      {sub && <span className="mt-0.5 block text-[10px] leading-tight text-[#555]">{sub}</span>}
     </span>
   );
 }

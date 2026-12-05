@@ -1,6 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { FilmFrame, LpCover } from "@/components/media-covers";
 import type { PersonWork, WorkKind } from "@/lib/works";
+import { WORK_PLAY } from "@/components/profile-videos";
 
 // "<first>'s work" (Lisa, 22 Nov 2026: Gabriel Rotello's page should show OutWeek; every person's own books, papers, films,
 // TV, podcasts and music on their page). The Library newsstand look: real covers where we have them, typed covers for the
@@ -11,14 +12,14 @@ import type { PersonWork, WorkKind } from "@/lib/works";
 const h = "text-xs font-semibold uppercase tracking-[0.2em] text-pink";
 
 export const LABEL: Record<WorkKind, string> = {
-  Book: "Book", Diary: "Diary", Magazine: "Magazine", Paper: "Newspaper", Column: "Column", Film: "Film", TV: "TV", Podcast: "Podcast", Music: "Music", Club: "Club", Play: "Stage",
+  Book: "Book", Diary: "Diary", Magazine: "Magazine", Paper: "Newspaper", Column: "Column", Film: "Film", TV: "TV", Podcast: "Podcast", Music: "Music", Club: "Club", Event: "Event", Play: "Stage",
 };
 export const GROUP: Record<WorkKind, string> = {
   Book: "Books", Diary: "Books", Magazine: "Magazines & papers", Paper: "Magazines & papers", Column: "Columns & articles",
-  Film: "Films", TV: "TV & videos", Podcast: "Podcasts", Music: "Music", Club: "Clubs", Play: "On stage",
+  Film: "Films", TV: "TV & videos", Podcast: "Podcasts", Music: "Music", Club: "Clubs", Event: "Nights & events", Play: "On stage",
 };
 const COLOUR: Record<WorkKind, string> = {
-  Book: "lib-ink", Diary: "lib-diary", Magazine: "lib-pink", Paper: "lib-news", Column: "lib-col", Film: "lib-ink", TV: "lib-pink", Podcast: "lib-col", Music: "lib-news", Club: "lib-diary", Play: "lib-pink",
+  Book: "lib-ink", Diary: "lib-diary", Magazine: "lib-pink", Paper: "lib-news", Column: "lib-col", Film: "lib-ink", TV: "lib-pink", Podcast: "lib-col", Music: "lib-news", Club: "lib-diary", Event: "lib-pink", Play: "lib-pink",
 };
 
 export function Cover({ w }: { w: PersonWork }) {
@@ -59,7 +60,24 @@ export function Cover({ w }: { w: PersonWork }) {
   );
 }
 
-export function TheirWork({ works, first, id = "their-work" }: { works: PersonWork[]; first: string; id?: string }) {
+/** The little pink ▶ on a work tile (Lisa, 5 Dec 2026, living people baseline): plays the work's video in the
+ *  "<first> on film" box next to the work box - the same button as the stage polaroids' ▶ on the club pages. */
+function PlayWork({ name, vid }: { name: string; vid: string | undefined }) {
+  if (!vid) return null;
+  return (
+    <button
+      type="button"
+      onClick={() => window.dispatchEvent(new CustomEvent(WORK_PLAY, { detail: vid }))}
+      aria-label={`Play the video of ${name}`}
+      title={`Play the video of ${name}`}
+      className="absolute -right-2 -top-2 z-10 flex h-7 w-7 items-center justify-center rounded-full border-2 border-[#111] bg-pink text-[11px] text-white shadow-[2px_2px_0_#111] transition-transform hover:scale-110"
+    >
+      <span aria-hidden>▶</span>
+    </button>
+  );
+}
+
+export function TheirWork({ works, first, id = "their-work", play }: { works: PersonWork[]; first: string; id?: string; play?: Record<string, string> | undefined }) {
   if (!works.length) return null;
   const onShow = works.filter((w) => !w.offShow);
   const off = works.filter((w) => w.offShow);
@@ -86,12 +104,14 @@ export function TheirWork({ works, first, id = "their-work" }: { works: PersonWo
                 <Link to="/explore/$slug" params={{ slug: w.slug! }} className="lib-hit">
                   <Cover w={w} />
                 </Link>
+                <PlayWork name={w.name} vid={play?.[w.name]} />
               </li>
             ))}
             {/* Works no guest has dropped yet: same row when the list is short, dashed, no link. */}
             {!many && i === all.length - 1 && off.map((w) => (
               <li key={w.name} className="lib-item their-work-off">
                 <Cover w={w} />
+                <PlayWork name={w.name} vid={play?.[w.name]} />
               </li>
             ))}
           </ul>
@@ -102,6 +122,7 @@ export function TheirWork({ works, first, id = "their-work" }: { works: PersonWo
           {off.map((w) => (
             <li key={w.name} className="lib-item their-work-off">
               <Cover w={w} />
+              <PlayWork name={w.name} vid={play?.[w.name]} />
             </li>
           ))}
         </ul>
@@ -113,6 +134,7 @@ export function TheirWork({ works, first, id = "their-work" }: { works: PersonWo
             {off.map((w) => (
               <li key={w.name} className="lib-item their-work-off">
                 <Cover w={w} />
+                <PlayWork name={w.name} vid={play?.[w.name]} />
               </li>
             ))}
           </ul>

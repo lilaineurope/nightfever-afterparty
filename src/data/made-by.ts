@@ -33,6 +33,14 @@ export const MADE_BY: Record<string, Maker[]> = {
   "Area": [m("Eric Goode", "Opened it", 1983), m("Shawn Hausman", "Opened it", 1983)],
   "Standard Hotels": [m("Shawn Hausman", "Designed them")],
   "Celebrity Club": [m("Larry Tee", "Hosted it"), m("Lahoma van Zandt (John Witherspoon)", "Hosted it")],
+  // Lahoma hostessed the Mars bingo night (Nelson Sullivan's tape "A Night at Mars in 1989", Lahoma's last bingo game).
+  "Mars": [m("Lahoma van Zandt (John Witherspoon)", "Hosted the bingo", 1989)],
+  // Living people baseline, rule 5 (Lisa, 5 Dec 2026: "a video says 'at the pyramid club' hence add pyramid club box"): the
+  // places a person's videos show them performing at go in their work box, with the video on the ▶.
+  "Pyramid Club": [m("Lahoma van Zandt (John Witherspoon)", "Sang there", 1985)],
+  "Stringfellows": [m("Lahoma van Zandt (John Witherspoon)", "Sang backup there")],
+  "Tunnel": [m("Lahoma van Zandt (John Witherspoon)", "On stage at Flloyd's 70s Show", 1988)],
+  "Love Ball": [m("Lahoma van Zandt (John Witherspoon)", "Modelled Body Map")],
   "Taboo": [m("Leigh Bowery", "Ran it", 1985)],
   "The Cars – 'Hello Again' video": [m("John Sex", "In it", 1984)],
 
@@ -350,7 +358,10 @@ export const MADE_BY: Record<string, Maker[]> = {
   "The B-Sides": [m("Bebe Buell", "In the band")],
   "The Gargoyles": [m("Bebe Buell", "In the band")],
   "Dose": [m("Larry Tee", "In the band")],
-  "Now Explosion": [m("Larry Tee", "In the band")],
+  // Lahoma's work box (Lisa, 5 Dec 2026, living people baseline: "check if there is more work of that person to add"):
+  // Now Explosion's original line-up and La Palace de Beauté's backup singers, per Nelson Sullivan's tapes on YouTube.
+  "Now Explosion": [m("Larry Tee", "In the band"), m("Lahoma van Zandt (John Witherspoon)", "In the band")],
+  "La Palace de Beauté": [m("Lahoma van Zandt (John Witherspoon)", "Sang backup")],
   "The Tea Set": [m("Nick Egan", "In the band")],
   "Back in Time for Tea": [m("Nick Egan", "In the band")],
   "Man 2 Man": [m("Man Parrish", "In the band")],
@@ -502,6 +513,10 @@ export type OtherWork = {
 };
 
 export const OTHER_WORKS: Record<string, OtherWork[]> = {
+  // Wayne Hollowell's camp cop film: Lahoma in the title role, RuPaul as Gypsy Sanchez (Lisa, 5 Dec 2026, living people baseline).
+  // Its own page (rule 6, Lisa 5 Dec 2026: "if page doesn't exist for the item, create one and use the item's baseline"):
+  // a film card with its designed poster (work-covers.json) and story + the whole film (item-stories.ts "police-lady").
+  "Lahoma van Zandt (John Witherspoon)": [{ title: "Police Lady", kind: "Film", role: "Starred in it", card: "Film" }],
   "Cynthia Heimel": [
     { title: "A Girl's Guide to Chaos", kind: "Play", role: "Wrote it", year: 1986 },
   ],

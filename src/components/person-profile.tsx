@@ -41,7 +41,7 @@ function columnsOf<T extends { quote?: string | undefined; context?: string | un
 
 /** Person pages (Lisa, 20 Nov 2026, Kim Hastreiter first): story, "What the guests say" wall, and their story box -
  *  the In memoriam layout for people who are still with us. Sits above the usual A–Z card sections. */
-export function PersonProfileSections({ m, name, faces, more = [], saidOnTop = false, part = "all", read, side }: { m: PersonProfile; name: string; faces?: Record<string, { src: string; framed?: boolean; mast?: "light" | "dark" }>; more?: SaidBox[]; saidOnTop?: boolean; part?: "all" | "story" | "media"; read?: ReactNode; side?: ReactNode }) {
+export function PersonProfileSections({ m, name, faces, more = [], saidOnTop = false, part = "all", read, side, storyInHead = false, filmByWork = false }: { m: PersonProfile; name: string; faces?: Record<string, { src: string; framed?: boolean; mast?: "light" | "dark" }>; more?: SaidBox[]; saidOnTop?: boolean; part?: "all" | "story" | "media"; read?: ReactNode; side?: ReactNode; storyInHead?: boolean; filmByWork?: boolean }) {
   const first = m.first ?? name.split(" ")[0];
   // Every episode that talks about them is a box (Lisa, 28 Nov 2026): their quotes first, then each other mention with
   // what was said, labelled "On the show" like the club and event walls.
@@ -54,7 +54,8 @@ export function PersonProfileSections({ m, name, faces, more = [], saidOnTop = f
   const shown = all ? said : said.slice(0, SHOW);
   return (
     <>
-      {!saidOnTop && (
+      {/* Living people: the story is on the name card in the header (storyInHead, Lisa 5 Dec 2026). */}
+      {!saidOnTop && !storyInHead && (
         <div className="pt-4 text-center">
           <p className="mx-auto max-w-2xl text-card-foreground/85"><EntityText text={m.story} self={name} /></p>
         </div>
@@ -145,10 +146,12 @@ export function PersonProfileSections({ m, name, faces, more = [], saidOnTop = f
           </ol>
         </div>
         <div>
+          {/* LIVING PEOPLE BASELINE (Lisa, 5 Dec 2026, Lahoma's crowd): a person without a polaroid is never a grey chip - it gets the
+              usual placeholder box (initials in the white frame, `boxes`), and the missing polaroid is reported to the coordinator. */}
           {m.liftedUp.length > 0 && (
             <>
               <h2 className={h}>Who {first} lifted up</h2>
-              <NamePile names={m.liftedUp} faces={faces} />
+              <NamePile names={m.liftedUp} faces={faces} boxes />
             </>
           )}
           {m.rooms.length > 0 && (
@@ -160,7 +163,7 @@ export function PersonProfileSections({ m, name, faces, more = [], saidOnTop = f
           {m.also && m.also.names.length > 0 && (
             <>
               <h2 className={`${h} [&:not(:first-child)]:mt-6`}>{m.also.heading}</h2>
-              <NamePile names={m.also.names} faces={faces} />
+              <NamePile names={m.also.names} faces={faces} boxes />
             </>
           )}
           {/* The page's Connections, next to the story (Lisa, 29 Nov 2026: Grandmaster Flash, Linda Evangelista). */}
@@ -173,7 +176,8 @@ export function PersonProfileSections({ m, name, faces, more = [], saidOnTop = f
       )}
 
       {/* On film right under the story box, above the map (Lisa, 28 Nov 2026: "love ball on film above map"). */}
-      {part !== "media" && m.videos && m.videos.length > 0 && <ProfileVideos videos={m.videos} playlist={m.playlist} first={first!} />}
+      {/* Living people: "<first> on film" sits next to the work box instead (filmByWork, Lisa 5 Dec 2026). */}
+      {part !== "media" && !filmByWork && m.videos && m.videos.length > 0 && <ProfileVideos videos={m.videos} playlist={m.playlist} first={first!} />}
       {part !== "story" && m.jukebox && <ProfileJukebox episode={m.jukebox} first={first!} />}
     </>
   );

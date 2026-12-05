@@ -809,6 +809,8 @@ a.jbx-srckey:hover { background: var(--pink); color: #fff; }
 .card-namecard { position: relative; background: color-mix(in oklab, var(--card) 95%, transparent); border: 2px solid #111; box-shadow: 5px 6px 0 #111; padding: 26px 22px 22px; transform: none; }
 .card-namecard::before { content: ""; position: absolute; top: -16px; left: 40%; width: 120px; height: 30px; background: rgba(240,230,200,.88); transform: none; box-shadow: 0 1px 2px rgba(0,0,0,.25); }
 .card-head-photo + div { padding-top: 40px; }
+/* Living people baseline (Lisa, 5 Dec 2026): the story sits on the name card under the name. */
+.card-story { margin-top: 16px; font: 15px/1.6 var(--font-type); color: #111; }
 /* In memoriam A–Z pages (Lisa, 4 Nov 2026): black IN MEMORIAM band + "aka" line on the name card (band moved off the photo corner 5 Nov 2026). */
 /* Diary pages (Lisa, 21 Nov 2026): every moment a diary comes up on the show; the words read out of it sit on a ruled
    burgundy-margined diary page under a yellow highlighter, and the moment gets a READ ALOUD stamp. */
@@ -1235,6 +1237,18 @@ a.jbx-srckey:hover { background: var(--pink); color: #fff; }
   .lit-jbx-r { align-self: stretch; display: flex; flex-direction: column; justify-content: center; }
 }
 @media (max-width: 859px) { .lit-jbx { padding: 22px 18px 0; } .lit-jbx .lit-jbx-grille { margin: 18px -18px 0; } .lit-jbx-r { margin-top: 16px; } }
+/* Living people baseline, rule 4 (Lisa, 5 Dec 2026, Lahoma): "<first> on film" stands next to the work box - work left,
+   the jukebox right (screen on top, the list under it, scrolling when long); stacked on phones. */
+.work-film { display: grid; gap: 56px 40px; }
+@media (min-width: 1024px) {
+  .work-film { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; }
+  .work-film .lit-jbx { grid-template-columns: minmax(0, 1fr); }
+  .work-film .lit-jbx-r { margin-top: 16px; }
+  .work-film .lit-jbx-sel { max-height: 340px; overflow-y: auto; padding-right: 6px; }
+  /* A long work list: the video box rides along beside it. */
+  .work-film .on-film { position: sticky; top: 96px; }
+}
+.work-film .on-film { scroll-margin-top: 24px; }
 /* The small boxes side by side in one row, all the same height, a rule between them. */
 .lit-row { display: grid; align-items: stretch; border-top: 2px solid #111; border-bottom: 2px solid #111; }
 @media (min-width: 760px) { .lit-row-2, .lit-row-3, .lit-row-4 { grid-template-columns: 1fr 1fr; } }
@@ -1757,8 +1771,10 @@ a:hover .nf-tix-name, a:focus-visible .nf-tix-name { color: var(--color-pink); }
 .group:hover .nf-tix-s { transform: none !important; }
 .nf-tix-band { position: absolute; left: 0; right: 0; bottom: 0; padding: 14px 4px 5px; text-align: center; background: linear-gradient(transparent, rgba(0,0,0,.86) 45%); }
 .nf-tix-band .nf-tix-adm { font-size: 6.5px; letter-spacing: .18em; }
-.nf-tix-band > span:nth-child(2) { margin-top: 1px; color: #fff; font-size: 10.5px; }
-.group:hover .nf-tix-band > span:nth-child(2) { color: #ff6fb5; }
+/* The club's name is always readable on the ticket, not only on hover (Lisa, 5 Dec 2026, Lahoma's rooms). Since ADMIT ONE
+   went (4 Dec) the name is the band's FIRST span, so it is picked by class-less span, not by position. */
+.nf-tix-band > span:not(.nf-tix-adm):first-of-type, .nf-tix-band > span:nth-child(2) { margin-top: 1px; color: #fff; font-size: 11px; font-weight: 700; text-shadow: 0 1px 2px rgba(0,0,0,.8); }
+.group:hover .nf-tix-band > span:not(.nf-tix-adm):first-of-type, .group:hover .nf-tix-band > span:nth-child(2) { color: #ff6fb5; }
 .nf-tix-band > span:nth-child(3) { color: #ddd; }
 /* Random night out: the club's window is a ticket too. */
 .rn-tix { position: relative; display: block; width: 100%; height: 100%; overflow: hidden;

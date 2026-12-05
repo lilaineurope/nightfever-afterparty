@@ -707,6 +707,25 @@ const HAND: Record<string, ItemStory> = {
     since: [],
     sources: ["Wikipedia: McQueen (film)", "The film's credits (TMDB)", "Our Library publications (no reviews or mentions yet)"],
   },
+  // Lahoma's film (living people baseline rule 6, Lisa 5 Dec 2026: "if page doesn't exist for the item, create one and use
+  // the item's baseline"). Facts: the film's own YouTube description (misterrichardson) and Nelson Sullivan's tapes.
+  "police-lady": {
+    intro:
+      "Wayne Hollowell's camp cop film: Lahoma van Zandt is Police Detective Popper Anderson, out to find the Singing Peek Sisters, kidnapped by the Manson gang - with RuPaul as Gypsy Sanchez.",
+    film: { id: "QX03FQk3PMk", title: "Lahoma & RuPaul starring in \"Police Lady\" - the whole film", channel: "misterrichardson" },
+    reviews: [],
+    facts: [
+      { label: "Directed by", value: "Wayne Hollowell" },
+      { label: "Length", value: "30 minutes" },
+      { label: "Sequel", value: "Police Lady 2" },
+    ],
+    inIt: [
+      { name: "Lahoma van Zandt (John Witherspoon)", note: "Police Detective Popper Anderson" },
+      { name: "RuPaul", note: "Gypsy Sanchez" },
+    ],
+    since: [],
+    sources: ["The film's own YouTube description (misterrichardson)", "Our Library publications (no reviews or mentions yet)"],
+  },
   "big-johnson": {
     intro:
       "Lola Rocknrolla's documentary about the wild life and mysterious death of Dean Johnson, named after a Velvet Mafia song. Dean's sister Beth is one of its producers.",
