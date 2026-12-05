@@ -38,14 +38,17 @@ import type {
 } from "@/lib/afterparty-v2";
 import { PLACE_PICTURES } from "@/data/place-pictures";
 import { EVENT_COVERS } from "@/data/event-covers";
+import { CLUB_NIGHT_PICTURES } from "@/data/club-night-pictures";
 
-/** The picture behind a place or night out (Lisa 5 Dec 2026): its own, else an event's drawn cover. */
+/** The picture behind a place or night out (Lisa 5 Dec 2026): its own, else an event's drawn cover, else its club's picture. */
 const placePic = (slug: string | undefined) => {
   if (!slug) return undefined;
   const p = PLACE_PICTURES[slug];
   if (p) return { src: p.src, pos: p.pos, credit: p.credit, logo: p.logo };
   const e = EVENT_COVERS[slug];
-  return e ? { src: e.src, credit: "Drawn for the AFTERPARTY" } : undefined;
+  if (e) return { src: e.src, credit: "Drawn for the AFTERPARTY" };
+  const c = CLUB_NIGHT_PICTURES[slug];
+  return c ? { src: c.src, credit: c.credit } : undefined;
 };
 
 const HOSTS = new Set(["James St. James", "Fenton Bailey", "Randy Barbato"]);
