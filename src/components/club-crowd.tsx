@@ -55,7 +55,7 @@ export function ClubCrowd({
         <span className="flex flex-wrap items-baseline gap-x-2 font-sans">
           <Link
             to={episodePath(t.episode as never)}
-            className="text-sm font-bold text-[#111] hover:text-pink"
+            className="nf-name text-sm text-[#111] hover:text-pink"
           >
             {t.guest}
           </Link>

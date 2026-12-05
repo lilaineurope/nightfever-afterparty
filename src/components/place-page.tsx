@@ -136,7 +136,7 @@ export function PlaceSections({ p, name, events }: { p: PlaceView; name: string;
                   <li key={n.slug} className="place-near">
                     <span>
                       <span aria-hidden="true" className={n.club ? "place-key place-key-club" : "place-key"} />
-                      <Link {...linkToSlug(links, n.slug)} className="hover:text-pink">{n.name}</Link>
+                      <Link {...linkToSlug(links, n.slug)} className="nf-name hover:text-pink">{n.name}</Link>
                     </span>
                     <span className="text-muted-foreground">{walk(n.metres)}</span>
                   </li>

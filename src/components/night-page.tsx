@@ -82,7 +82,7 @@ export function NightPageOthers({ v }: { v: NightPageView }) {
                 </Link>
                 <Link
                   {...linkToSlug(links, o.slug)}
-                  className="mt-3 block font-semibold leading-snug text-[#111] transition-colors hover:text-pink"
+                  className="nf-name mt-3 block leading-snug text-[#111] transition-colors hover:text-pink"
                 >
                   {o.title}
                 </Link>
