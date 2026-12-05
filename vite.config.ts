@@ -25,6 +25,10 @@ const SERVER_ONLY_PICTURE_DIRS = [
   "src/assets/people-thumbs",
   // Real record sleeves for the LP covers (src/data/song-sleeves.ts, used only by *.server.ts).
   "src/assets/sleeves",
+  // Pictures behind the places and nights out on the AFTERPARTY guest pages (src/data/place-pictures.ts) and the drawn event
+  // covers (src/data/event-covers.ts) - both read only by *.server.ts (Lisa 5 Dec 2026: the live boxes asked for 404s).
+  "src/assets/place-pictures",
+  "src/assets/events",
 ];
 
 function serverOnlyPictures(): Plugin {
