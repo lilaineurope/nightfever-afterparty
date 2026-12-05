@@ -1275,6 +1275,8 @@ import rosannaArquettePhoto from "@/assets/people/rosanna-arquette-photo.webp";
 import rosannaArquettePolaroid from "@/assets/people/rosanna-arquette-polaroid.webp";
 import karenBinnsPhoto from "@/assets/people/karen-binns-photo.webp";
 import karenBinnsPolaroid from "@/assets/people/karen-binns-polaroid.webp";
+import harveyFiersteinPhoto from "@/assets/people/harvey-fierstein-photo.webp";
+import harveyFiersteinPolaroid from "@/assets/people/harvey-fierstein-polaroid.webp";
 import billyPrestonPhoto from "@/assets/people/billy-preston-photo.webp";
 import billyPrestonPolaroid from "@/assets/people/billy-preston-polaroid.webp";
 import phyllisDillerPhoto from "@/assets/people/phyllis-diller-photo.webp";
@@ -2062,6 +2064,7 @@ export const PERSON_PORTRAITS: Record<string, PersonPortrait> = {
   "carrie-donovan": { photo: carrieDonovanPhoto, polaroid: carrieDonovanPolaroid, focus: "30%", credit: "Illustration made with Gemini, not a photo" },
   "rosanna-arquette": { photo: rosannaArquettePhoto, polaroid: rosannaArquettePolaroid, focus: "30%", credit: "Illustration made with Gemini, not a photo" },
   "karen-binns": { photo: karenBinnsPhoto, polaroid: karenBinnsPolaroid, focus: "30%", credit: "Illustration made with Gemini, not a photo" },
+  "harvey-fierstein": { photo: harveyFiersteinPhoto, polaroid: harveyFiersteinPolaroid, focus: "30%", credit: "Illustration made with Gemini, not a photo" },
   "billy-preston": { photo: billyPrestonPhoto, polaroid: billyPrestonPolaroid, focus: "30%", credit: "Illustration made with Gemini, not a photo" },
   "phyllis-diller": { photo: phyllisDillerPhoto, polaroid: phyllisDillerPolaroid, focus: "30%", credit: "Illustration made with Gemini, not a photo" },
   "ingrid-superstar": { photo: ingridSuperstarPhoto, polaroid: ingridSuperstarPolaroid, focus: "30%", credit: "Illustration made with Gemini, not a photo" },

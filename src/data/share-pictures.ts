@@ -390,6 +390,7 @@ export const SHARE_PICTURES: ReadonlySet<string> = new Set([
   "hapi-phace",
   "happy-clothes-a-film-about-patricia-field",
   "harper-s-and-queen",
+  "harvey-fierstein",
   "headlines-and-deadlines",
   "heart-of-glass-blondie",
   "heartbreak-kid",
