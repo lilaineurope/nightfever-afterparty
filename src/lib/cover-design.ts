@@ -48,7 +48,16 @@ const COLUMN_IN: Record<string, { paper: string; head: string; writer?: string; 
 export type CoverFoot = { by: string } | { mentions: number; afterparties: number };
 
 export type CoverDesign = { name: string; foot: CoverFoot } & (
-  | { look: "art"; src: string; alt: string; tag: string; lines: string[] }
+  | {
+      look: "art";
+      src: string;
+      alt: string;
+      /** The label: what the guest talks about (Song, Record, Film, TV...), or "From the club" for a club's own piece. */
+      tag: string;
+      lines: string[];
+      /** Sleeves draw as an LP, posters and title cards as a 35mm frame (Lisa, 4 Dec 2026). */
+      media?: "lp" | "35" | undefined;
+    }
   | { look: "screen"; src?: string | undefined; alt: string; tag: string; full: boolean }
   | { look: "diary"; src: string }
   | { look: "column"; face?: string | undefined; head: string; paper: string }
@@ -56,6 +65,19 @@ export type CoverDesign = { name: string; foot: CoverFoot } & (
   | { look: "type"; colour: string; kind: string; mast?: string | undefined }
   | { look: "fashion"; item: FashionItem }
 );
+
+/** A record on the Library's sleeve shelf, as the guest talks about it: a song (Artist – 'Title', a single, sheet music),
+ *  a music video, or else the record itself. */
+export function musicKind(name: string, credit: string, piece: string): string {
+  if (/\bvideo\b/i.test(name)) return "Video";
+  if (
+    /[–-]\s*'.+'|^'.+'\s*[–-]/.test(name) ||
+    /\bsingle\b/i.test(credit) ||
+    piece === "Sheet music cover"
+  )
+    return "Song";
+  return "Record";
+}
 
 export function coverDesign(item: CollectionItem, tint: number): CoverDesign {
   const cover = coverFor(item.name);
@@ -73,14 +95,36 @@ export function coverDesign(item: CollectionItem, tint: number): CoverDesign {
       ...(item.shelf === "club-pieces" ? [item.art.piece] : []),
       ...(item.art.designers.length > 0 ? [`Cover: ${item.art.designers.join(" & ")}`] : []),
     ];
+    // The label says what the guest talks about, not what the picture is (Lisa, 5 Dec 2026, on David Bowie's 'Boys Keep
+    // Swinging' and RuPaul's 'Supermodel' labelled SLEEVE: "the guest doesn't refer to the sleeve, he refers to the songs").
+    const piece = item.art.piece;
+    const media =
+      item.shelf === "sleeves"
+        ? "lp"
+        : item.shelf === "posters" || item.shelf === "title-cards"
+          ? "35"
+          : undefined;
+    const tag =
+      item.shelf === "club-pieces"
+        ? "From the club"
+        : item.shelf === "sleeves"
+          ? musicKind(name, item.art.credit, piece)
+          : item.shelf === "posters"
+            ? "Film"
+            : item.shelf === "title-cards"
+              ? piece === "Podcast art"
+                ? "Podcast"
+                : "TV"
+              : piece;
     return {
       name,
       foot,
       look: "art",
       src: item.art.src,
-      alt: `${item.art.piece} - ${name}`,
-      tag: item.shelf === "club-pieces" ? "From the club" : item.art.piece,
+      alt: `${piece} - ${name}`,
+      tag,
       lines,
+      media,
     };
   }
   // Moving Images (Lisa, 24 Nov 2026): the poster or title card whole on black, like Cover art & posters, tagged Film / TV /

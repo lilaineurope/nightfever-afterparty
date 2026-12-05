@@ -708,6 +708,7 @@ function WorkRow({ v }: { v: Ap2View }) {
                   year={w.year}
                   src={w.cover}
                   tag={w.type === "TV" ? "TV" : "Film"}
+                  bare
                 />
               ) : null;
             if (media)
@@ -724,7 +725,15 @@ function WorkRow({ v }: { v: Ap2View }) {
                   >
                     {media}
                   </button>
-                  {/* No title or time line under the box: the box shows them, a click opens what was said (Lisa 5 Dec 2026). */}
+                  {/* The 35mm frame is bare, so its episode and time stay under it (Lisa 5 Dec 2026, #338). */}
+                  {w.time && (
+                    <span className="ap2-wmt">
+                      {w.type !== "MUSIC" && (
+                        <span className="ap2-wmep">{v.code.replace(" · ", " ")} </span>
+                      )}
+                      <T ep={v.id} t={w.time} />
+                    </span>
+                  )}
                 </div>
               );
             return (
