@@ -39,6 +39,13 @@ import type {
 import { PLACE_PICTURES } from "@/data/place-pictures";
 import { EVENT_COVERS } from "@/data/event-covers";
 
+/** Nights out are nights: parties, shows, openings, contests, balls - with a page of their own (Lisa 5 Dec 2026: the
+ *  Killing of Angel Melendez "doesn't show up as a night out", "no page, no night out"). Deaths, crimes, trials, wars,
+ *  laws, protests, movements and the like stay in the Timestamp tab. */
+const NOT_A_NIGHT =
+  /\b(killing|murders?|death|died|disappearance|assassination|funeral|memorial|attacks?|accident|crash|war|pandemic|crisis|trial|grand jury|bust|crackdown|strike|riots?|act|law|legislation|section 28|movement|depression|sobriety|scare|protests?|bashing|chase|seminars?|eclipse|invasion|craze|sighting|story|commercial|posters?|strike)\b/i;
+const isNightOut = (name: string) => !!slugOf(name) && !NOT_A_NIGHT.test(name);
+
 /** The picture behind a place or night out (Lisa 5 Dec 2026): its own, else an event's drawn cover. */
 const placePic = (slug: string | undefined) => {
   if (!slug) return undefined;
@@ -406,7 +413,7 @@ export async function afterpartyV2(id: string): Promise<Ap2View | null> {
     .filter((r) => isBroadPlace(r.name))
     .map((r) => ({ name: r.name, slug: slugOf(r.name) }));
   const events = timed
-    .filter((r) => r.category === "Event")
+    .filter((r) => r.category === "Event" && isNightOut(r.name))
     .sort((a, b) => b.mentions - a.mentions || toSeconds(a.time) - toSeconds(b.time))
     .slice(0, 4)
     .map((r) => ({
