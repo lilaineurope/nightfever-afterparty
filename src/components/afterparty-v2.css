@@ -989,6 +989,12 @@ html:has(.ap2) nav[aria-label="Breadcrumb"] {
   background: #fff;
   border: 1px solid var(--ap2-ink);
 }
+/* Who is talking: the guest, James, Fenton, Randy, other guests, our data - in that order (Lisa 5 Dec 2026). */
+.ap2-who {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
 .ap2-side ul {
   list-style: none;
   padding: 0;
