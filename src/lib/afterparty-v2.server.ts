@@ -596,7 +596,8 @@ export async function afterpartyV2(id: string): Promise<Ap2View | null> {
     hostQuotes,
     dropRows,
     andNames: [],
-    story: content.story,
+    // A story line that starts with a name links it (baseline, Lisa 5 Dec 2026: every name a link).
+    story: content.story.map((st) => ({ ...st, slug: slugOf(st.when) })),
     under,
     took,
     mentorScore,

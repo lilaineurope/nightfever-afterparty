@@ -139,11 +139,21 @@ html:has(.ap2) nav[aria-label="Breadcrumb"] {
 }
 
 /* Time codes use the site-wide .ts style (src/styles.css) - one look on every page (Lisa, 4 Dec 2026). */
-.ap2-nm {
-  text-decoration: underline;
-  text-decoration-style: dotted;
-  text-decoration-color: var(--ap2-pink);
-  text-underline-offset: 3px;
+/* Every name (baseline, Lisa 5 Dec 2026, 00:58: "write names like Wilhelmina - bold and turn every name into a link, turn
+   pink when hover over"): the story's bold sans, ink, no underline; pink on hover. */
+.ap2-nm,
+.ap2-nolink,
+.ap2-story b {
+  font-family: var(--font-flyer);
+  font-weight: 400;
+  text-decoration: none;
+}
+.ap2 a.ap2-nm {
+  color: var(--ap2-ink);
+  text-decoration: none;
+}
+.ap2 a.ap2-nm:hover {
+  color: var(--ap2-pink);
 }
 .ap2-nm:hover,
 .ap2-tkn:hover,
@@ -1366,11 +1376,13 @@ html:has(.ap2) nav[aria-label="Breadcrumb"] {
   display: grid;
   place-items: center;
 }
-.ap2-sign .ts {
+/* Time codes on signs and cards: the page standard, small yellow ▶ 00:00:00, no chip (Lisa 5 Dec 2026, 01:01). */
+.ap2-sign .ts,
+.ap2-inv .ts {
   display: inline-block;
   margin-top: 5px;
-  background: var(--ap2-ink);
-  padding: 0 4px;
+  font-size: 13px;
+  line-height: 1.3;
 }
 .ap2-also {
   font-family: var(--font-type);
@@ -1411,10 +1423,6 @@ html:has(.ap2) nav[aria-label="Breadcrumb"] {
   color: #444;
   line-height: 1.3;
 }
-.ap2-inv .ts {
-  display: inline-block;
-  margin-top: 4px;
-}
 
 /* A picture or logo behind a place or night out (baseline, Lisa 5 Dec 2026): the photo fills the box under a tint so the
    name stays readable; a logo sits whole on the right. Pictures: src/data/place-pictures.ts. */
@@ -1448,10 +1456,7 @@ html:has(.ap2) nav[aria-label="Breadcrumb"] {
 .ap2-inv.has-logo {
   padding-bottom: 46px;
 }
-.ap2-inv.has-pic .ts {
-  background: var(--ap2-ink);
-  padding: 0 4px;
-}
+
 
 /* Click and expand opens right under the clicked box's row, full width (baseline, Lisa 5 Dec 2026). */
 .ap2-said-row {
@@ -1461,4 +1466,18 @@ html:has(.ap2) nav[aria-label="Breadcrumb"] {
 .ap2-said-row > .ap2-dropsaid {
   margin-top: 0;
   margin-bottom: 0;
+}
+/* Library tiles are buttons now: a click opens the quotes underneath (Lisa 5 Dec 2026). */
+button.ap2-lt {
+  border: 0;
+  padding: 0;
+  background: none;
+  cursor: pointer;
+  text-align: left;
+  width: 100%;
+}
+button.ap2-lt.is-open .ap2-ltc,
+button.ap2-lt:hover .ap2-ltc {
+  outline: 3px solid var(--ap2-pink);
+  outline-offset: 2px;
 }
