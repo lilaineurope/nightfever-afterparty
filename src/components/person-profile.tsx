@@ -146,7 +146,7 @@ export function PersonProfileSections({ m, name, faces, more = [], saidOnTop = f
           </ol>
         </div>
         <div>
-          {/* LIVING PEOPLE BASELINE (Lisa, 5 Dec 2026, Lahoma's crowd): a name without a polaroid is never a grey chip - it gets the
+          {/* LIVING PEOPLE BASELINE (Lisa, 5 Dec 2026, Lahoma's crowd): a person without a polaroid is never a grey chip - it gets the
               usual placeholder box (initials in the white frame, `boxes`), and the missing polaroid is reported to the coordinator. */}
           {m.liftedUp.length > 0 && (
             <>
@@ -157,7 +157,7 @@ export function PersonProfileSections({ m, name, faces, more = [], saidOnTop = f
           {m.rooms.length > 0 && (
             <>
               <h2 className={`${h} [&:not(:first-child)]:mt-6`}>{first}'s rooms</h2>
-              <NamePile names={m.rooms} faces={faces} boxes />
+              <NamePile names={m.rooms} faces={faces} />
             </>
           )}
           {m.also && m.also.names.length > 0 && (

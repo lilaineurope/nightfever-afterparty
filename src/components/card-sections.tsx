@@ -72,7 +72,7 @@ export function ConnectionsBox({ v, inside = false }: { v: Pick<CardView, "conne
       {v.connections.map((g) => (
         <div key={g.heading}>
           <h3 className="mt-4 text-[11px] font-semibold uppercase tracking-[0.18em] text-muted-foreground">{g.heading}</h3>
-          <SlugPile items={g.items} faces={v.faces} />
+          <SlugPile items={g.items} faces={v.faces} boxes={g.heading === "People"} />
         </div>
       ))}
     </div>
