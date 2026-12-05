@@ -29,6 +29,8 @@ const SERVER_ONLY_PICTURE_DIRS = [
   // covers (src/data/event-covers.ts) - both read only by *.server.ts (Lisa 5 Dec 2026: the live boxes asked for 404s).
   "src/assets/place-pictures",
   "src/assets/events",
+  // Designer looks (src/data/designer-looks.ts and friends), also read only by *.server.ts (5 Dec 2026: 9 looks were 404).
+  "src/assets/looks",
 ];
 
 function serverOnlyPictures(): Plugin {
@@ -40,12 +42,22 @@ function serverOnlyPictures(): Plugin {
     configResolved(config) {
       root = config.root;
     },
-    generateBundle() {
+    generateBundle(_options, bundle) {
+      // Two files with the same content (e.g. two songs on one album share a sleeve) are written once, under the first
+      // name only - but the server hands out both names (5 Dec 2026: 19 sleeves were 404). So every other name gets its own
+      // copy, with the same content hash.
       for (const dir of SERVER_ONLY_PICTURE_DIRS) {
         const abs = path.join(root, dir);
         for (const file of fs.readdirSync(abs).sort()) {
           if (!/\.(webp|jpe?g|png|avif|gif)$/i.test(file)) continue;
-          this.emitFile({ type: "asset", name: file, originalFileName: `${dir}/${file}`, source: fs.readFileSync(path.join(abs, file)) });
+          const source = fs.readFileSync(path.join(abs, file));
+          const ref = this.emitFile({ type: "asset", name: file, originalFileName: `${dir}/${file}`, source });
+          const written = this.getFileName(ref);
+          const ext = path.extname(file);
+          // "<name>-<hash>": the hash is the last 8 characters (it can contain "-" itself).
+          const hash = path.basename(written, ext).slice(-8);
+          const wanted = `${path.dirname(written)}/${path.basename(file, ext)}-${hash}${ext}`;
+          if (wanted !== written && !bundle[wanted]) this.emitFile({ type: "asset", fileName: wanted, source });
         }
       }
     },
