@@ -33,6 +33,8 @@ export const MADE_BY: Record<string, Maker[]> = {
   "Area": [m("Eric Goode", "Opened it", 1983), m("Shawn Hausman", "Opened it", 1983)],
   "Standard Hotels": [m("Shawn Hausman", "Designed them")],
   "Celebrity Club": [m("Larry Tee", "Hosted it"), m("Lahoma van Zandt (John Witherspoon)", "Hosted it")],
+  // Lahoma hostessed the Mars bingo night (Nelson Sullivan's tape "A Night at Mars in 1989", her last bingo game).
+  "Mars": [m("Lahoma van Zandt (John Witherspoon)", "Hosted the bingo", 1989)],
   "Taboo": [m("Leigh Bowery", "Ran it", 1985)],
   "The Cars – 'Hello Again' video": [m("John Sex", "In it", 1984)],
 
@@ -350,7 +352,10 @@ export const MADE_BY: Record<string, Maker[]> = {
   "The B-Sides": [m("Bebe Buell", "In the band")],
   "The Gargoyles": [m("Bebe Buell", "In the band")],
   "Dose": [m("Larry Tee", "In the band")],
-  "Now Explosion": [m("Larry Tee", "In the band")],
+  // Lahoma's work box (Lisa, 5 Dec 2026, living people baseline: "check if there is more work of that person to add"):
+  // Now Explosion's original line-up and La Palace de Beauté's backup singers, per Nelson Sullivan's tapes on YouTube.
+  "Now Explosion": [m("Larry Tee", "In the band"), m("Lahoma van Zandt (John Witherspoon)", "In the band")],
+  "La Palace de Beauté": [m("Lahoma van Zandt (John Witherspoon)", "Sang backup")],
   "The Tea Set": [m("Nick Egan", "In the band")],
   "Back in Time for Tea": [m("Nick Egan", "In the band")],
   "Man 2 Man": [m("Man Parrish", "In the band")],
@@ -502,6 +507,8 @@ export type OtherWork = {
 };
 
 export const OTHER_WORKS: Record<string, OtherWork[]> = {
+  // Wayne Hollowell's camp cop film: Lahoma in the title role, RuPaul as Gypsy Sanchez (Lisa, 5 Dec 2026, living people baseline).
+  "Lahoma van Zandt (John Witherspoon)": [{ title: "Police Lady", kind: "Film", role: "Starred in it" }],
   "Cynthia Heimel": [
     { title: "A Girl's Guide to Chaos", kind: "Play", role: "Wrote it", year: 1986 },
   ],

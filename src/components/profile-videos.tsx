@@ -1,7 +1,11 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { VideoScreen } from "@/components/video-screen";
 
 const h = "text-xs font-semibold uppercase tracking-[0.2em] text-pink";
+
+/** The event a work tile's pink ▶ sends with a video id (Lisa, 5 Dec 2026, living people baseline on Lahoma's work box);
+ *  the "<first> on film" box next to the work plays it. */
+export const WORK_PLAY = "afterparty:work-play";
 
 /** "On film" on person pages (Lisa, 27 Nov 2026, Clara the Carefree Chicken: "make a playlist on youtube and put a video
  *  box on the page"): the same jukebox cabinet as the Library's trailer box - screen on the left, the videos on the right,
@@ -9,6 +13,17 @@ const h = "text-xs font-semibold uppercase tracking-[0.2em] text-pink";
 export function ProfileVideos({ videos, playlist, first }: { videos: { id: string; title: string }[]; playlist?: string | undefined; first: string }) {
   const [now, setNow] = useState<{ id: string; title: string } | null>(null);
   const [failed, setFailed] = useState<string[]>([]);
+  const box = useRef<HTMLElement>(null);
+  useEffect(() => {
+    const on = (ev: Event) => {
+      const v = videos.find((x) => x.id === (ev as CustomEvent<string>).detail);
+      if (!v) return;
+      setNow(v);
+      box.current?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    };
+    window.addEventListener(WORK_PLAY, on);
+    return () => window.removeEventListener(WORK_PLAY, on);
+  }, [videos]);
   const list = videos.filter((v) => !failed.includes(v.id));
   if (list.length === 0) return null;
   const pick = list[0]!;
@@ -17,7 +32,7 @@ export function ProfileVideos({ videos, playlist, first }: { videos: { id: strin
     setNow(list[i + 1] ?? null);
   };
   return (
-    <section aria-labelledby="on-film">
+    <section ref={box} aria-labelledby="on-film" className="on-film">
       <h2 id="on-film" className={`${h} text-center`}>{first} on film</h2>
       <div className="lit-jbx mt-6">
         <div className="lit-jbx-l">

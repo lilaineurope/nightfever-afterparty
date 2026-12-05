@@ -22,6 +22,10 @@ export type PersonProfile = {
    *  played in the page's video jukebox; `playlist` is our AFTERPARTY YouTube playlist of the same videos, once it exists. */
   videos?: { id: string; title: string }[];
   playlist?: string;
+  /** Work tile -> video (Lisa, 5 Dec 2026, living people baseline on Lahoma: "add a youtube video box next to it with that
+   *  video and add that little pink play button to the work box item"): the work's name as its tile shows it -> a video id
+   *  from `videos`. The tile gets the pink ▶, which plays that video in the "<first> on film" box next to the work. */
+  workVideos?: Record<string, string>;
   /** A Jukebox box (Lisa, 28 Nov 2026, petting zoo party: "add to petting zoo page, the jukebox"): no film of the night
    *  exists, so the page turns on the AFTERPARTY Jukebox of the episode it comes from (/jukebox?afterparty=<id>). */
   jukebox?: string;
@@ -2745,8 +2749,10 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
       "Atlanta drag queen, Larry Tee's partner in crime, who moved to New York with RuPaul and lived with Nelson Sullivan. With Larry, Lahoma co-hosted Celebrity Club in the Tunnel basement - 'the king and queen of Manhattan', he says - and later hung up the wig for publishing.",
     timeline: [
       ["Atlanta", "Larry Tee's partner in crime"],
+      ["80s", "Sings in Now Explosion and in Larry Tee's La Palace de Beauté, and plays the title role in Wayne Hollowell's film Police Lady, with RuPaul"],
       ["1987", "Moves in with Nelson Sullivan at 5 Ninth Avenue, up from Atlanta with RuPaul and Larry Tee"],
       ["Late 80s", "Co-hosts Celebrity Club in the Tunnel basement with Larry Tee"],
+      ["1989", "Hosts her last bingo night at Mars"],
       ["90s", "Busy at Disco 2000 at the Limelight; out at the Roxy with Larry Tee"],
       ["Later", "Hangs up the wig for publishing, and saves the box of archive photos"],
     ],
@@ -2754,6 +2760,32 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
     rooms: ["Celebrity Club", "Tunnel", "Disco 2000", "Limelight", "Roxy"],
     said: [{ episode: "s01e02", who: "Michael Musto", time: "00:38:35", quote: "Lahoma and RuPaul all moved to New York and lived with Nelson. And Lady Bunny was part of that." }],
     also: { heading: "The crowd", names: ["Nelson Sullivan", "Larry Tee", "RuPaul", "Lady Bunny", "Alexis DiBiasio", "Linda Simpson"] },
+    // Living people baseline, rule 4 (Lisa, 5 Dec 2026): videos of Lahoma on YouTube, mostly Nelson Sullivan's tapes
+    // (5ninthavenueproject) and Funtone's. Left out under the living-people rule: the drug and police-stop tapes.
+    videos: [
+      { id: "fG-XvXrLrIo", title: "Lahoma van Zandt sings \"Angel of the Morning\" at the Pyramid Club (1985)" },
+      { id: "dlssfzFyWdI", title: "RuPaul and Lahoma walk from Times Square to the East Village (1986)" },
+      { id: "QX03FQk3PMk", title: "Lahoma and RuPaul in \"Police Lady\" - the whole film" },
+      { id: "ZP0BiVj1bU4", title: "Lahoma and Now Explosion, \"Nappy\" at the Pyramid Club" },
+      { id: "cr9zNp_-ttg", title: "Larry Tee's La Palace de Beauté, \"Big Daddy\" featuring Lahoma" },
+      { id: "dsAACtC1850", title: "Larry Tee, RuPaul and Lahoma at Stringfellow's" },
+      { id: "dusFhgTTWAc", title: "Larry Tee and Lahoma arrive at 5 Ninth Avenue" },
+      { id: "CFCUL9HyJZI", title: "Nelson Sullivan explains his camcorder trick to Lahoma" },
+      { id: "RalGPEfg-w8", title: "RuPaul and Lahoma talk about drag with Fenton Bailey" },
+      { id: "jo8Nd6tWrLo", title: "Lahoma and Lurleen Wallis at the Celebrity Club, 7 September 1988" },
+      { id: "UgPbEWJHrLs", title: "Flloyd's 70s Show at the Tunnel (1988)" },
+      { id: "7IcODsQD9hM", title: "RuPaul, Lahoma and Lady Bunny model Body Map at the Love Ball" },
+      { id: "rpezj4Ck5JE", title: "Lahoma's Limelight Christmas" },
+      { id: "U2DOn0j5l64", title: "A night at Mars in 1989: Lahoma's last bingo game" },
+      { id: "bYgcqSC3Dmk", title: "Larry Tee's Love Machine, \"Stomp & Twist\" with RuPaul and Lahoma" },
+    ],
+    workVideos: {
+      "Celebrity Club": "jo8Nd6tWrLo",
+      "Now Explosion": "ZP0BiVj1bU4",
+      "La Palace de Beauté": "cr9zNp_-ttg",
+      "Police Lady": "QX03FQk3PMk",
+      "Mars": "U2DOn0j5l64",
+    },
   },
   // Search pages, 4 Dec 2026: Google's first click on /explore/erich-conrad. One page for "Eric" (S02E05) and "Erich" (SAME_AS in
   // entities.ts). Quotes from the Mac transcripts (read 4 Dec 2026; "Eric", "Bee Bar", "Dora" are how they heard it). Facts: New

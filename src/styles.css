@@ -1237,6 +1237,16 @@ a.jbx-srckey:hover { background: var(--pink); color: #fff; }
   .lit-jbx-r { align-self: stretch; display: flex; flex-direction: column; justify-content: center; }
 }
 @media (max-width: 859px) { .lit-jbx { padding: 22px 18px 0; } .lit-jbx .lit-jbx-grille { margin: 18px -18px 0; } .lit-jbx-r { margin-top: 16px; } }
+/* Living people baseline, rule 4 (Lisa, 5 Dec 2026, Lahoma): "<first> on film" stands next to the work box - work left,
+   the jukebox right (screen on top, the list under it, scrolling when long); stacked on phones. */
+.work-film { display: grid; gap: 56px 40px; }
+@media (min-width: 1024px) {
+  .work-film { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; }
+  .work-film .lit-jbx { grid-template-columns: minmax(0, 1fr); }
+  .work-film .lit-jbx-r { margin-top: 16px; }
+  .work-film .lit-jbx-sel { max-height: 340px; overflow-y: auto; padding-right: 6px; }
+}
+.work-film .on-film { scroll-margin-top: 24px; }
 /* The small boxes side by side in one row, all the same height, a rule between them. */
 .lit-row { display: grid; align-items: stretch; border-top: 2px solid #111; border-bottom: 2px solid #111; }
 @media (min-width: 760px) { .lit-row-2, .lit-row-3, .lit-row-4 { grid-template-columns: 1fr 1fr; } }

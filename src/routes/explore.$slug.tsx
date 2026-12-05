@@ -215,6 +215,9 @@ function EntityPage() {
   // LIVING PEOPLE BASELINE (Lisa, 5 Dec 2026, Lahoma van Zandt: "put the description text underneath the name on the top
   // left"): on a living person's page the story sits on the name card under the name, not as a paragraph under the header.
   const storyInHead = profile && !profileOnTop && !mem && !club && e.category === "Person" ? profile.story : undefined;
+  // LIVING PEOPLE BASELINE, rule 4 (Lisa, 5 Dec 2026, Lahoma: "add a youtube video box next to it [the work box] ... and add
+  // that little pink play button to the work box item"): "<first> on film" stands beside the work box, the tiles' ▶ play in it.
+  const filmByWork = !!storyInHead && !!profile?.videos?.length && e.works.length > 0;
   const clubHead = club ? CLUB_HEADS[e.slug] : undefined;
   // A night at a club with its own header wears that club's look (Lisa, 4 Dec 2026).
   const nightHead = nightPage ? CLUB_HEADS[nightPage.club] : undefined;
@@ -439,10 +442,17 @@ function EntityPage() {
         {profile && (profileOnTop ? (
           <PersonProfileSections m={profile} name={e.name} faces={e.faces} saidOnTop part="media" />
         ) : (
-          <PersonProfileSections m={profile} name={e.name} faces={e.faces} more={e.saidMore ?? []} storyInHead={!!storyInHead} side={<ConnectionsBox v={e} inside />} />
+          <PersonProfileSections m={profile} name={e.name} faces={e.faces} more={e.saidMore ?? []} storyInHead={!!storyInHead} filmByWork={filmByWork} side={<ConnectionsBox v={e} inside />} />
         ))}
         {/* "<first>'s work" (Lisa, 22 Nov 2026): their books, papers, films, TV, podcasts and music, under their story. */}
-        <TheirWork works={e.works} first={mem || profile ? ((mem ?? profile)!.first ?? e.name.split(" ")[0]!) : e.name.replace(/\s*\(.*\)$/, "")} />
+        {filmByWork ? (
+          <div className="work-film">
+            <TheirWork works={e.works} first={profile!.first ?? e.name.split(" ")[0]!} play={profile!.workVideos} />
+            <ProfileVideos videos={profile!.videos!} playlist={profile!.playlist} first={profile!.first ?? e.name.split(" ")[0]!} />
+          </div>
+        ) : (
+          <TheirWork works={e.works} first={mem || profile ? ((mem ?? profile)!.first ?? e.name.split(" ")[0]!) : e.name.replace(/\s*\(.*\)$/, "")} />
+        )}
         {/* A maker's own tapes (Lisa, 27 Nov 2026, Nelson Sullivan): each one's Moving Images page, not on the Library shelves. */}
         <TheirTapes tapes={e.tapes ?? []} first={mem || profile ? ((mem ?? profile)!.first ?? e.name.split(" ")[0]!) : e.name.split(" ")[0]!} />
         {diary && <DiarySections d={diary} name={e.name} />}
