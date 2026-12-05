@@ -2162,6 +2162,9 @@ a:hover > .nf-35 .nf-35-nm, a:focus-visible > .nf-35 .nf-35-nm { color: #ff4fae;
 }
 .club-lps { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px; list-style: none; padding: 0; margin: 20px 0 0; }
 @media (max-width: 767px) { .club-lps { grid-template-columns: repeat(2, minmax(0, 1fr)); } .club-lps li:nth-child(5) { display: none; } }
+/* Beside a club's stage (Palladium baseline, 5 Dec 2026): three sleeves a row, all six on phones too. */
+.club-lps.club-lps-side { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (max-width: 767px) { .club-lps.club-lps-side li:nth-child(5) { display: list-item; } }
 .nf-35-strip { position: relative; background: #121110; padding: 22px 8px 22px; box-shadow: 0 8px 18px rgba(0,0,0,.35); }
 .nf-35-strip::before, .nf-35-strip::after { content: ""; position: absolute; left: 6px; right: 6px; height: 8px; border-radius: 1px;
   background: repeating-linear-gradient(90deg, transparent 0 6px, #e9e4d8 6px 13px, transparent 13px 19px); }

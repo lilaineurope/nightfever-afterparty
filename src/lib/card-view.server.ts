@@ -351,7 +351,9 @@ function cardView(e: Entity): CardView {
       for (const p of nightPage.lib.posters) [...p.madeBy.map((m) => m.name), ...p.onIt].forEach(L.name);
     }
   }
-  const crowd = club ? clubCrowdOf(e, club.stage) : null;
+  // A club page without a club profile (Celebrity Club, Taboo) gets "On the list" too, so its people are on it (Lisa,
+  // 5 Dec 2026: such pages showed no people at all; fixed with the Palladium club baseline).
+  const crowd = club ? clubCrowdOf(e, club.stage) : !g && !nightPage && e.category === "Club" ? clubCrowdOf(e, []) : null;
   // Club header rank (Lisa, 4 Dec 2026, club headers round 2): "#3 most talked about of 304", from the same counts as the Clubs page.
   const clubRank = club ? clubRankOf(e.slug) : null;
   if (crowd) {
