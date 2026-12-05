@@ -51,6 +51,8 @@ import soundFactory from "@/assets/club-tickets/sound-factory.webp";
 import xenon from "@/assets/club-tickets/xenon.webp";
 import lesBainsDouches from "@/assets/club-tickets/les-bains-douches.webp";
 import stringfellows from "@/assets/club-tickets/stringfellows.webp";
+import boweryBar from "@/assets/club-tickets/bowery-bar.webp";
+import leBain from "@/assets/club-tickets/le-bain.webp";
 import regines from "@/assets/club-tickets/re-gine-s.webp";
 
 /** Real period club tickets (Lisa, 30 Oct 2026 - like the Library covers): a photo of an original drink ticket, admission ticket or
@@ -106,6 +108,27 @@ export const CLUB_TICKETS: Record<string, ClubTicket> = {
     alt: "35 East 21st Street in Manhattan, the building that housed Stringfellows New York, seen from the street in 2025",
     credit: "Photo: Jeff Hitchcock, CC BY 2.0 (Flickr) - the building at 35 East 21st Street today",
     href: "https://www.flickr.com/photos/arbron/54306085218/",
+  },
+  // Bowery Bar (B Bar, 40 East 4th Street; Erich Conrad's Tuesday "Beige" ran here - work tiles, 5 Dec 2026): its neon sign.
+  "bowery-bar": {
+    src: boweryBar,
+    w: 800,
+    h: 480,
+    pos: "center 40%",
+    alt: "The tall neon sign of B Bar Grill Cafe at 40 East 4th Street at night, a tree in fairy lights beside it",
+    credit: "Photo: Eden, Janine and Jim, CC BY 2.0 (Wikimedia Commons / Flickr)",
+    href: "https://commons.wikimedia.org/wiki/File:Bowery_Bar_(13499507854).jpg",
+  },
+  // Le Bain (the rooftop of The Standard, High Line - work tiles, 5 Dec 2026): no free photo of its sign, so the building at
+  // night with the top floors lit, seen from the High Line.
+  "le-bain": {
+    src: leBain,
+    w: 800,
+    h: 531,
+    pos: "center 30%",
+    alt: "The Standard, High Line at night seen from the High Line, its top floors where Le Bain is lit up",
+    credit: "Photo: tom.arthur, CC BY-SA 2.0 (Wikimedia Commons / Flickr)",
+    href: "https://commons.wikimedia.org/wiki/File:The_Standard_NYC_4255367163_fffef9e487.jpg",
   },
   // Régine's (Lisa, 28 Nov 2026, picked "New card drawn with Gemini"): the only real card found is LeRoy Neiman's own member
   // card (LeRoy Neiman Foundation, ask their archivist), so this one is drawn - not a copy of it.

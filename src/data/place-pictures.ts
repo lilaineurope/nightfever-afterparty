@@ -195,6 +195,8 @@ import rockyHorrorMidnightScreenings from "@/assets/place-pictures/rocky-horror-
 import clubKidsSkatingAtRockefellerCenter from "@/assets/place-pictures/club-kids-skating-at-rockefeller-center.webp";
 import blondieAtGlastonbury from "@/assets/place-pictures/blondie-at-glastonbury.webp";
 // Nights out at a club reuse that club's own pictures (club-heads.ts).
+import cafeLuxembourg from "@/assets/place-pictures/cafe-luxembourg.webp";
+import standardHotels from "@/assets/place-pictures/standard-hotels.webp";
 import areaInvite from "@/assets/club-heads/area-ticket.webp";
 import s54Pass from "@/assets/club-heads/studio-54-pass.webp";
 
@@ -1350,6 +1352,20 @@ export const PLACE_PICTURES: Record<string, PlacePicture> = {
     pos: "center 50%",
     credit: "Photo: Guy Hurst, CC BY 2.0 (Wikimedia Commons)",
     href: "https://commons.wikimedia.org/wiki/File:Pyramid_Stage_at_Glastonbury_2016.jpg",
+  },
+  // Work tiles on the living-people pages (5 Dec 2026). Cafe Luxembourg: no free photo of the outside exists, so its own
+  // matchbook (cropped to it alone). Standard Hotels: the Hollywood one, so it differs from Le Bain's High Line building.
+  "cafe-luxembourg": {
+    src: cafeLuxembourg,
+    pos: "center 50%",
+    credit: "Photo: Chinkerfly, CC BY-NC-SA 2.0 (Flickr), cropped - the cafe's matchbook",
+    href: "https://www.flickr.com/photos/chinkerfly/16851361476/",
+  },
+  "standard-hotels": {
+    src: standardHotels,
+    pos: "center 50%",
+    credit: "Photo: Minnaert, public domain (Wikimedia Commons) - The Standard, Hollywood",
+    href: "https://commons.wikimedia.org/wiki/File:StandardHotel04.jpg",
   },
   area: {
     src: areaInvite,
