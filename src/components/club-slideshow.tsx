@@ -15,6 +15,11 @@ export function ClubSlideshow({ slides, name }: { slides: ClubSlide[]; name: str
     const t = setInterval(() => setI((x) => (x + 1) % n), 5000);
     return () => clearInterval(t);
   }, [auto, hover, n]);
+  useEffect(() => {
+    if (n < 2) return;
+    const next = new Image();
+    next.src = slides[(i + 1) % n]!.src;
+  }, [i, n, slides]);
   if (!n) return null;
   const go = (d: number) => {
     setAuto(false);
@@ -38,17 +43,14 @@ export function ClubSlideshow({ slides, name }: { slides: ClubSlide[]; name: str
       </h2>
       <figure className="mt-4" aria-roledescription="slide" aria-label={`${i + 1} of ${n}`}>
         <div className="relative flex aspect-[16/10] items-center justify-center overflow-hidden bg-black">
-          {slides.map((x, k) => (
-            <img
-              key={x.src}
-              src={x.src}
-              alt={k === i ? x.alt : ""}
-              aria-hidden={k !== i}
-              loading={k === 0 ? "eager" : "lazy"}
-              decoding="async"
-              className={`absolute inset-0 m-auto max-h-full max-w-full object-contain transition-opacity duration-700 ${k === i ? "opacity-100" : "opacity-0"}`}
-            />
-          ))}
+          {/* Only the picture on show loads; the next one is fetched in the background (light on phones). */}
+          <img
+            key={s.src}
+            src={s.src}
+            alt={s.alt}
+            decoding="async"
+            className="club-slide-in absolute inset-0 m-auto max-h-full max-w-full object-contain"
+          />
           <button
             type="button"
             onClick={() => go(-1)}

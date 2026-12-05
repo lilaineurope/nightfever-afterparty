@@ -22,6 +22,10 @@ import palladiumGaultier from "@/assets/club-tickets/palladium-gaultier-mask-198
 import palladiumDragAid from "@/assets/club-tickets/palladium-drag-aid-1986.webp";
 import palladiumMothersDay from "@/assets/club-tickets/palladium-mothers-day-1986.webp";
 import palladiumHaringBackdrop from "@/assets/club-tickets/palladium-haring-backdrop-1985.webp";
+import s54PartyFiorucci from "@/assets/club-tickets/studio-54-party-fiorucci-1974.webp";
+import s54PartyKathy from "@/assets/club-tickets/studio-54-party-kathy-hilton-2008.webp";
+import s54PartyKarl from "@/assets/club-tickets/studio-54-party-karl-lagerfeld.webp";
+import s54PartyDoor from "@/assets/club-tickets/studio-54-party-door-at-night-2014.webp";
 import s54NightParty from "@/assets/club-tickets/studio-54-night-premiere-party-1978.webp";
 import s54NightMagazine from "@/assets/club-tickets/studio-54-night-magazine-1978.webp";
 import s54Europa from "@/assets/club-tickets/studio-54-europa-fashion-show-1979.webp";
@@ -561,5 +565,31 @@ export const NIGHT_PHOTOS: Record<string, { src: string; alt: string; credit: st
     alt: "Keith Haring kneeling on his painted backdrop for the Palladium, May 1985",
     credit: "Keith Haring painting the Palladium backdrop, May 1985 - Bernard Gotfryd, Library of Congress (public domain)",
     href: "https://www.loc.gov/pictures/item/2020731197/",
+  },
+  // Studio 54's party tiles (Lisa, 6 Dec 2026: "background pictures for the item boxes. check for pictures available
+  // online"): no free photo of the nights themselves exists, so each tile shows a free photo of who or what it was for.
+  "studio-54:Fiorucci anniversary party": {
+    src: s54PartyFiorucci,
+    alt: "Elio Fiorucci in his Milan shop under the neon Fiorucci safety jeans sign, 1974",
+    credit: "Elio Fiorucci in his shop, Milan, 1974 - Giorgio Lotti, public domain (Wikimedia Commons)",
+    href: "https://commons.wikimedia.org/wiki/File:Fiorucci_Milano_1974.jpg",
+  },
+  "studio-54:Kathy Hilton's 21st birthday": {
+    src: s54PartyKathy,
+    alt: "Kathy Hilton smiling, 2008",
+    credit: "Kathy Hilton, 2008 - Glenn Francis, CC BY-SA 3.0 (Wikimedia Commons)",
+    href: "https://commons.wikimedia.org/wiki/File:Kathy_Hilton.jpg",
+  },
+  "studio-54:Lagerfeld party": {
+    src: s54PartyKarl,
+    alt: "Karl Lagerfeld in dark glasses and a white high collar",
+    credit: "Karl Lagerfeld at Cannes, 2007 - Georges Biard, CC BY-SA 3.0 (Wikimedia Commons)",
+    href: "https://commons.wikimedia.org/wiki/File:Karl_Lagerfeld_Cannes.jpg",
+  },
+  "studio-54:Nora's first night": {
+    src: s54PartyDoor,
+    alt: "A crowd going in under the lit Studio 54 canopy at night",
+    credit: "The Studio 54 door at night, 2014 - Alan Light, CC BY 2.0 (Wikimedia Commons)",
+    href: "https://commons.wikimedia.org/wiki/File:Studio_54_New_York_Entrance_3.jpg",
   },
 };
