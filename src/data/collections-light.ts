@@ -31,9 +31,6 @@ export type ArtPiece = {
   designers: string[];
   /** Its own page: /library/art/<page> (Lisa, 24 Nov 2026). */
   page: string;
-  /** What the work is, for the type tag on its LP or 35mm cover: Song, Album, Artist, Film, TV... (Lisa, 5 Dec 2026: the
-   *  guest talks about the song, not the sleeve). */
-  type?: string | undefined;
   alt?: string | undefined;
   w?: number | undefined;
   h?: number | undefined;

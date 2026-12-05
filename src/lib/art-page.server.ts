@@ -32,8 +32,6 @@ export type ArtPageView = {
   href: string;
   /** "Record sleeve", "Film poster", "TV title card", "Club flyer & ticket". */
   kind: string;
-  /** What the work is (Song, Album, Film, TV...), for the type tag on its LP or 35mm cover elsewhere. */
-  type?: string | undefined;
   /** The shelf it hangs on ("Club flyers & tickets"). */
   group: string;
   piece: string;
@@ -251,7 +249,6 @@ export function artPageData(page: string): ArtPageView | null {
     name: it.name,
     href: cardPath(slug),
     kind: club ? clubKind(it.art.piece) : (KIND[it.shelf] ?? "Cover art"),
-    type: it.art.type,
     group: ART_SHELVES.find((s) => s.key === it.shelf)?.label ?? "Cover art & posters",
     piece: it.art.piece,
     src: it.art.src,
