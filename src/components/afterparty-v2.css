@@ -1381,8 +1381,9 @@ html:has(.ap2) nav[aria-label="Breadcrumb"] {
 .ap2-inv .ts {
   display: inline-block;
   margin-top: 5px;
-  font-size: 13px;
-  line-height: 1.3;
+  /* Same size as the time codes in the rest of the page, no chip (Lisa 5 Dec 2026). */
+  font-size: 12px;
+  line-height: 1.5;
 }
 .ap2-also {
   font-family: var(--font-type);
@@ -1480,4 +1481,8 @@ button.ap2-lt.is-open .ap2-ltc,
 button.ap2-lt:hover .ap2-ltc {
   outline: 3px solid var(--ap2-pink);
   outline-offset: 2px;
+}
+.ap2-sign.has-pic .ts,
+.ap2-inv.has-pic .ts {
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.85);
 }
