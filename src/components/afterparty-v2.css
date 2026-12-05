@@ -1482,7 +1482,6 @@ button.ap2-lt:hover .ap2-ltc {
   outline: 3px solid var(--ap2-pink);
   outline-offset: 2px;
 }
-.ap2-sign.has-pic .ts,
-.ap2-inv.has-pic .ts {
+.ap2-sign.has-pic .ts {
   text-shadow: 0 1px 2px rgba(0, 0, 0, 0.85);
 }
