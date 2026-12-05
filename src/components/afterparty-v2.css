@@ -1542,3 +1542,41 @@ button.ap2-lt:hover .ap2-ltc {
 .ap2-sign.has-pic .ts {
   text-shadow: 0 1px 2px rgba(0, 0, 0, 0.85);
 }
+
+/* Click and expand on EVERY box of the guest page (baseline, Lisa 5 Dec 2026, 22:44: "the click and expand principle
+   hasn't applied to all items within all guest pages"): club tickets, place signs, nights out, Who to interview next and
+   To be published cards. A see-through button covers the box; the links and ▶ time codes inside sit above it. */
+.ap2-ce,
+.ap2-tk {
+  position: relative;
+}
+.ap2-hit {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+.ap2-ce a,
+.ap2-ce .ts,
+.ap2-ce button:not(.ap2-hit),
+.ap2-tk a,
+.ap2-tk .ap2-tkm {
+  position: relative;
+  z-index: 2;
+}
+.ap2-ce.is-open,
+.ap2-tk.is-open,
+.ap2-ce:has(> .ap2-hit:hover),
+.ap2-tk:has(> .ap2-hit:hover) {
+  box-shadow: 0 0 0 3px var(--ap2-card, #fff), 0 0 0 6px var(--ap2-pink);
+}
+.ap2-hit:focus-visible {
+  outline: 3px solid var(--ap2-pink);
+  outline-offset: 2px;
+}
