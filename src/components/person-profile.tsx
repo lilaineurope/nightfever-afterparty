@@ -146,22 +146,24 @@ export function PersonProfileSections({ m, name, faces, more = [], saidOnTop = f
           </ol>
         </div>
         <div>
+          {/* LIVING PEOPLE BASELINE (Lisa, 5 Dec 2026, Lahoma's crowd): a name without a polaroid is never a grey chip - it gets the
+              usual placeholder box (initials in the white frame, `boxes`), and the missing polaroid is reported to the coordinator. */}
           {m.liftedUp.length > 0 && (
             <>
               <h2 className={h}>Who {first} lifted up</h2>
-              <NamePile names={m.liftedUp} faces={faces} />
+              <NamePile names={m.liftedUp} faces={faces} boxes />
             </>
           )}
           {m.rooms.length > 0 && (
             <>
               <h2 className={`${h} [&:not(:first-child)]:mt-6`}>{first}'s rooms</h2>
-              <NamePile names={m.rooms} faces={faces} />
+              <NamePile names={m.rooms} faces={faces} boxes />
             </>
           )}
           {m.also && m.also.names.length > 0 && (
             <>
               <h2 className={`${h} [&:not(:first-child)]:mt-6`}>{m.also.heading}</h2>
-              <NamePile names={m.also.names} faces={faces} />
+              <NamePile names={m.also.names} faces={faces} boxes />
             </>
           )}
           {/* The page's Connections, next to the story (Lisa, 29 Nov 2026: Grandmaster Flash, Linda Evangelista). */}
