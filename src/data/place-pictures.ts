@@ -37,6 +37,9 @@ import crosbyStreet from "@/assets/place-pictures/crosby-street.webp";
 import empireStateBuilding from "@/assets/place-pictures/empire-state-building.webp";
 import fashionWeek from "@/assets/place-pictures/fashion-week.webp";
 import fifthAvenue from "@/assets/place-pictures/fifth-avenue.webp";
+// Nights out at a club reuse that club's own pictures (club-heads.ts).
+import areaInvite from "@/assets/club-heads/area-ticket.webp";
+import s54Pass from "@/assets/club-heads/studio-54-pass.webp";
 
 export type PlacePicture = {
   src: string;
@@ -248,5 +251,15 @@ export const PLACE_PICTURES: Record<string, PlacePicture> = {
     pos: "center 55%",
     credit: "Photo: Dough4872, CC BY-SA 4.0 (Wikimedia Commons)",
     href: "https://commons.wikimedia.org/wiki/File:Fifth_Avenue_looking_north_from_51st_Street_Manhattan.jpeg",
+  },
+  area: {
+    src: areaInvite,
+    pos: "center 40%",
+    credit: "Area's opening invitation, On the Horizon at Night, 1983 - Gallery 98",
+  },
+  "studio-54-opening-night": {
+    src: s54Pass,
+    pos: "center",
+    credit: "Studio 54 admission pass - Gallery 98",
   },
 };
