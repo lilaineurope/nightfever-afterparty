@@ -736,6 +736,7 @@ function WorkRow({ v }: { v: Ap2View }) {
                 year={w.year}
                 src={w.cover}
                 tag={w.type === "TV" ? "TV" : "Film"}
+                bare
               />
             ) : null;
           if (media)
