@@ -50,6 +50,7 @@ import maxs from "@/assets/club-tickets/max-s-kansas-city.webp";
 import soundFactory from "@/assets/club-tickets/sound-factory.webp";
 import xenon from "@/assets/club-tickets/xenon.webp";
 import lesBainsDouches from "@/assets/club-tickets/les-bains-douches.webp";
+import stringfellows from "@/assets/club-tickets/stringfellows.webp";
 import regines from "@/assets/club-tickets/re-gine-s.webp";
 
 /** Real period club tickets (Lisa, 30 Oct 2026 - like the Library covers): a photo of an original drink ticket, admission ticket or
@@ -94,6 +95,17 @@ export const CLUB_TICKETS: Record<string, ClubTicket> = {
     alt: "Entry ticket for Joy Division at the Bains-Douches, 18 December 1979, 20h30, 40 francs, no. 00194, with the bathhouse facade logo",
     credit: "Ticket: Joy Division at the Bains-Douches, 18 December 1979 - auction photo, Aguttes",
     href: "https://www.aguttes.com/en/lot/2ef1b234-2d74-4617-ae8c-920797b2d827/5612442a-712d-4118-89f5-92c26aa5c206",
+  },
+  // Stringfellows New York (35 East 21st Street, 1986-; Lahoma's work tile, living people baseline, 5 Dec 2026): no free photo
+  // or card of the club itself exists, so the ticket is its building today (Jeff Hitchcock, Jan 2025, CC BY 2.0).
+  stringfellows: {
+    src: stringfellows,
+    w: 800,
+    h: 534,
+    pos: "center 50%",
+    alt: "35 East 21st Street in Manhattan, the building that housed Stringfellows New York, seen from the street in 2025",
+    credit: "Photo: Jeff Hitchcock, CC BY 2.0 (Flickr) - the building at 35 East 21st Street today",
+    href: "https://www.flickr.com/photos/arbron/54306085218/",
   },
   // Régine's (Lisa, 28 Nov 2026, picked "New card drawn with Gemini"): the only real card found is LeRoy Neiman's own member
   // card (LeRoy Neiman Foundation, ask their archivist), so this one is drawn - not a copy of it.
