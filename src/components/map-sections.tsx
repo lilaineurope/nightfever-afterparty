@@ -42,7 +42,7 @@ export function AroundTheBlock({ b, slug }: { b: MapBand; slug: string }) {
           {b.pin.slug ? (
             <Link
               {...linkToSlug(links, b.pin.slug)}
-              className="font-semibold text-[#111] transition-colors hover:text-pink"
+              className="nf-name text-[#111] transition-colors hover:text-pink"
             >
               {b.pin.name}
             </Link>
@@ -73,7 +73,7 @@ export function AroundTheBlock({ b, slug }: { b: MapBand; slug: string }) {
                     />
                     <Link
                       {...linkToSlug(links, n.slug)}
-                      className="font-semibold text-[#111] transition-colors hover:text-pink"
+                      className="nf-name text-[#111] transition-colors hover:text-pink"
                     >
                       {n.name}
                     </Link>
@@ -102,7 +102,7 @@ export function AroundTheBlock({ b, slug }: { b: MapBand; slug: string }) {
                 </Link>
                 <Link
                   {...linkToSlug(links, x.slug)}
-                  className="mt-3 block font-semibold leading-snug text-[#111] transition-colors hover:text-pink"
+                  className="nf-name mt-3 block leading-snug text-[#111] transition-colors hover:text-pink"
                 >
                   {x.name}
                 </Link>
@@ -136,14 +136,14 @@ export function BringUsHome({ m }: { m: MapHome }) {
         <Link
           to="/contact"
           search={{ about: `${BRING_HOME}: ${m.name}` }}
-          className="font-semibold text-[#111] transition-colors hover:text-pink"
+          className="nf-name text-[#111] transition-colors hover:text-pink"
         >
           I know where it was &rarr;
         </Link>
         <Link
           to="/map"
           search={{ layer: "home" }}
-          className="font-semibold text-[#111] transition-colors hover:text-pink"
+          className="nf-name text-[#111] transition-colors hover:text-pink"
         >
           Everything still to bring home &rarr;
         </Link>
@@ -337,7 +337,7 @@ export function RoomsMapSection({
                 <span className="rooms-name">
                   <Link
                     {...linkToSlug(links, s.slug)}
-                    className="font-semibold text-[#111] transition-colors hover:text-pink"
+                    className="nf-name text-[#111] transition-colors hover:text-pink"
                   >
                     {s.name}
                   </Link>
@@ -359,7 +359,7 @@ export function RoomsMapSection({
                 <span className="rooms-name">
                   <Link
                     {...linkToSlug(links, x.slug)}
-                    className="font-semibold text-[#111] transition-colors hover:text-pink"
+                    className="nf-name text-[#111] transition-colors hover:text-pink"
                   >
                     {x.name}
                   </Link>
@@ -388,7 +388,7 @@ export function RoomsMapSection({
                   {i > 0 && ", "}
                   <Link
                     {...linkToSlug(links, x.slug)}
-                    className="font-semibold text-[#111] transition-colors hover:text-pink"
+                    className="nf-name text-[#111] transition-colors hover:text-pink"
                   >
                     {x.name}
                   </Link>

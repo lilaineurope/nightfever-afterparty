@@ -17,7 +17,7 @@ export function QuoteName({
   return (
     <Link
       to={quoteNamePath(who, episodeId)}
-      className={`transition-colors hover:text-pink focus-visible:text-pink ${className}`}
+      className={`nf-name transition-colors hover:text-pink focus-visible:text-pink ${className}`}
     >
       {who}
     </Link>

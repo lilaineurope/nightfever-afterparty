@@ -59,7 +59,7 @@ export function MomentsBox({
     <div className="moments-box border-2 border-gold bg-card p-5 text-left shadow-[6px_6px_0_var(--color-gold)] sm:p-6">
       <div className="flex flex-wrap items-baseline justify-between gap-3">
         <h3 className="text-2xl font-bold uppercase text-cream">
-          <Link {...card} className="hover:text-pink">{name}</Link>
+          <Link {...card} className="nf-name hover:text-pink">{name}</Link>
         </h3>
         <button type="button" onClick={onClose} className="text-xs uppercase tracking-widest text-muted-foreground hover:text-pink">Close ✕</button>
       </div>

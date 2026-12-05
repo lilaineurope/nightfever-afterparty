@@ -53,7 +53,7 @@ export function ClubPartsSections({ p, name }: { p: ClubPartsView; name: string 
                   <Link {...linkToSlug(links, x.slug)} className="lib-hit block" aria-label={x.title}>
                     <CoverFace d={x.design} />
                   </Link>
-                  <Link {...linkToSlug(links, x.slug)} className="mt-3 block font-semibold leading-snug text-[#111] transition-colors hover:text-pink">
+                  <Link {...linkToSlug(links, x.slug)} className="nf-name mt-3 block leading-snug text-[#111] transition-colors hover:text-pink">
                     {x.title}
                   </Link>
                   {ep && (
