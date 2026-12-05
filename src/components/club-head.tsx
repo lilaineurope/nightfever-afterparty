@@ -1,4 +1,4 @@
-import type { CSSProperties } from "react";
+import { Fragment, type CSSProperties } from "react";
 import { Link } from "@tanstack/react-router";
 import { Timestamp } from "@/components/episode-player";
 import { QuoteName } from "@/components/quote-name";
@@ -7,6 +7,22 @@ import { EntityText } from "@/components/entity-text";
 import { episodePath } from "@/data/episodes";
 import type { ClubHead } from "@/data/club-heads";
 import type { ClubCrowdView } from "@/lib/card-view";
+
+/** One <span> per word for the flyer look, with a real space between them: without it Google and screen readers read the
+ *  heading as "TheTunnel" / "Max'sKansasCity" (search pages, 5 Dec 2026). Every title look is a flex row (or block
+ *  spans), where a bare space takes no room, so nothing moves on screen. */
+function TitleWords({ name }: { name: string }) {
+  return (
+    <>
+      {name.split(" ").map((w, i) => (
+        <Fragment key={i}>
+          {i > 0 && " "}
+          <span>{w}</span>
+        </Fragment>
+      ))}
+    </>
+  );
+}
 
 type Props = {
   h: ClubHead;
@@ -94,9 +110,7 @@ export function ClubHeadSection({
             </h1>
           ) : (
             <h1 className="ch-title">
-              {name.split(" ").map((w, i) => (
-                <span key={i}>{w}</span>
-              ))}
+              <TitleWords name={name} />
             </h1>
           )}
           {h.stamp && <p className="ch-stamp">{h.stamp}</p>}
@@ -275,9 +289,7 @@ export function NightHeadSection({
             ★ {kind} at {clubName}
           </p>
           <h1 className="ch-title">
-            {name.split(" ").map((w, i) => (
-              <span key={i}>{w}</span>
-            ))}
+            <TitleWords name={name} />
           </h1>
           <p className="ch-facts">
             At{" "}
