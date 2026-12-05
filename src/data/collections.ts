@@ -6,6 +6,7 @@ import { WRITTEN_BY } from "./written-by";
 
 export type { Shelf, CollectionItem, ArtPiece } from "./collections-light";
 import type { CollectionItem } from "./collections-light";
+import { musicShelfOf } from "./music-kind";
 export { BOOK_SHELVES, SPOTIFY_PLAYLIST_URL } from "./collections-light";
 
 const hasCat = (e: Entity, cats: string[]) => cats.includes(e.category) || e.refs.some((r) => cats.includes(r.category));
@@ -435,16 +436,11 @@ const SPOTIFY: Record<string, string> = {
   "Scissor Sisters": "spotify:track:1q9l6c8bAzqWcvO3DM6FsR",
 };
 
-const SOUNDS = /^(electroclash|goth|industrial music|glitter rock|london punk|nyc dance music|hip-hop|disco|jazz|house music|punk|new romantic|samba|the charleston|theremin|new wave|reggae|grunge|square dance|world music|merengue|rockabilly|john peel sessions|no wave|motown|riot grrrl|acid house|latin freestyle|show tunes)$/i;
-const STAGE = /^(jesus christ superstar|hedwig and the angry inch|flora the red menace|victor\/victoria.*|positive me|cats: the jellicle ball|hairspray|the music man|lady, be good)$/i;
-const SONG = /['‘’"“”]|–|^(fade to grey|the lady in red|too funky|warm leatherette|bedtime stories|presence.*|elements of vogue|deep in vogue|vogue \(madonna song\)|silent night \(stevie nicks\)|fans \(malcolm mclaren\)|duck rock|buffalo gals|the wedding album|ordinary world|sugar kane|your cassette pet|back in time for tea|see jungle!.*|blah-blah-blah|divine thing.*|i want candy|kick|need you tonight|rapture|real wild child|searching \(inxs\)|searching for the young soul rebels|video killed the radio star|white lines \(duran duran\)|white man in hammersmith palais|you oughta know|ghost cat|my hair looks fierce|champagne \(amanda lepore\)|starbooty \(rupaul\))$/i;
-
-const BAND_WITH_APOSTROPHE = /^(Guns N' Roses)$/;
 
 export const jukebox: CollectionItem[] = entities
   .filter((e) => hasCat(e, ["Music"]))
   .map((e) => {
-    const shelf = SOUNDS.test(e.name) ? "sounds" : STAGE.test(e.name) ? "stage" : SONG.test(e.name) && !BAND_WITH_APOSTROPHE.test(e.name) ? "songs" : "artists";
+    const shelf = musicShelfOf(e.name);
     return { ...toItem(e, shelf, ["Music"]), spotify: SPOTIFY[e.name] };
   })
   .sort(byMentions);

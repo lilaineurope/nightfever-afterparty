@@ -6,6 +6,7 @@ import { Timestamp, openEpisodePlayer, pauseEpisode } from "@/components/episode
 import { VideoScreen } from "@/components/video-screen";
 import { loadApi } from "@/components/jukebox-player";
 import { FilmFrame, LpCover } from "@/components/media-covers";
+import { musicTag } from "@/data/music-kind";
 import { clipSong } from "@/lib/clip-song";
 import { ShareButton } from "@/components/share-button";
 import { BOOK_SHELVES, SPOTIFY_PLAYLIST_URL, type CollectionItem } from "@/data/collections-light";
@@ -533,7 +534,7 @@ export function JukeboxMachine({
       hot = !clip && now?.item.slug === it.slug;
       onPlay = kind ? () => play(it, kind) : undefined;
       year = YEARS[it.name];
-      tag = "Song";
+      tag = musicTag(it.name);
     } else {
       const c = e.c;
       // A musician's video: the song on the sleeve ("Divine - I'm So Beautiful" -> I'm So Beautiful, by Divine).

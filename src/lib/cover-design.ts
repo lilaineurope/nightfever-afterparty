@@ -68,7 +68,7 @@ export type CoverDesign = { name: string; foot: CoverFoot } & (
 
 /** A record on the Library's sleeve shelf, as the guest talks about it: a song (Artist – 'Title', a single, sheet music),
  *  a music video, or else the record itself. */
-function musicKind(name: string, credit: string, piece: string): string {
+export function musicKind(name: string, credit: string, piece: string): string {
   if (/\bvideo\b/i.test(name)) return "Video";
   if (
     /[–-]\s*'.+'|^'.+'\s*[–-]/.test(name) ||

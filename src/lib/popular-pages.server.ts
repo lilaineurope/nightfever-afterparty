@@ -51,7 +51,8 @@ async function libraryPick(
     return v
       ? {
           ...base,
-          tag: `Library · ${v.kind}`,
+          // The LP or 35mm cover says what it is (Song, Film...), not "Record sleeve" (Lisa, 5 Dec 2026).
+          tag: `Library · ${v.kind === "Record sleeve" ? (await import("@/lib/cover-design")).musicKind(v.name, v.credit, v.piece) : v.kind === "Film poster" ? "Film" : v.kind === "TV title card" ? "TV" : v.kind}`,
           name: v.name,
           pic: { src: v.src },
           line: v.forWhat,
