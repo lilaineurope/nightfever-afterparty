@@ -136,7 +136,6 @@ import mondrianLosAngeles from "@/assets/place-pictures/mondrian-los-angeles.web
 import mottStreet from "@/assets/place-pictures/mott-street.webp";
 import mrWu from "@/assets/place-pictures/mr-wu.webp";
 import murrayStreet from "@/assets/place-pictures/murray-street.webp";
-import musicBuilding from "@/assets/place-pictures/music-building.webp";
 import nationalPortraitGalleryLondon from "@/assets/place-pictures/national-portrait-gallery-london.webp";
 import newDorpHighSchool from "@/assets/place-pictures/new-dorp-high-school.webp";
 import newYorkFilmAcademy from "@/assets/place-pictures/new-york-film-academy.webp";
@@ -191,7 +190,6 @@ import artBaselMiamiBeach from "@/assets/place-pictures/art-basel-miami-beach.we
 import cannesFilmFestival from "@/assets/place-pictures/cannes-film-festival.webp";
 import emmyAwards from "@/assets/place-pictures/emmy-awards.webp";
 import olympics from "@/assets/place-pictures/olympics.webp";
-import tribecaFilmFestival from "@/assets/place-pictures/tribeca-film-festival.webp";
 import summerOfLove from "@/assets/place-pictures/summer-of-love.webp";
 import rockyHorrorMidnightScreenings from "@/assets/place-pictures/rocky-horror-midnight-screenings.webp";
 import clubKidsSkatingAtRockefellerCenter from "@/assets/place-pictures/club-kids-skating-at-rockefeller-center.webp";
@@ -1005,12 +1003,6 @@ export const PLACE_PICTURES: Record<string, PlacePicture> = {
     credit: "Photo: Beyond My Ken, CC BY-SA 4.0 (Wikimedia Commons)",
     href: "https://commons.wikimedia.org/wiki/File:Hopkins_Store_75_Murray_Street.jpg",
   },
-  "music-building": {
-    src: musicBuilding,
-    pos: "center 35%",
-    credit: "Photo: Subway Rat, CC BY-SA 4.0 (Wikimedia Commons)",
-    href: "https://commons.wikimedia.org/wiki/File:Suite_1001_of_The_Music_Building_in_Manhattan,_NYC.jpg",
-  },
   "national-portrait-gallery-london": {
     src: nationalPortraitGalleryLondon,
     pos: "center 50%",
@@ -1334,12 +1326,6 @@ export const PLACE_PICTURES: Record<string, PlacePicture> = {
     pos: "center 50%",
     credit: "Photo: Christine Matthews, CC BY-SA 2.0 (Wikimedia Commons)",
     href: "https://commons.wikimedia.org/wiki/File:Olympic_Rings,_Olympic_Park,_Stratford_-_geograph.org.uk_-_5401948.jpg",
-  },
-  "tribeca-film-festival": {
-    src: tribecaFilmFestival,
-    pos: "center 35%",
-    credit: "Photo: Demeter2525, CC BY-SA 4.0 (Wikimedia Commons)",
-    href: "https://commons.wikimedia.org/wiki/File:LGBTQ_VR_MU_SIGN.jpg",
   },
   "summer-of-love": {
     src: summerOfLove,
