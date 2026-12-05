@@ -223,7 +223,7 @@ export type Ap2View = {
     said: { time: string; text: string }[];
   }[];
   andNames: Ap2Quote[];
-  story: { when: string; text: string; time: string }[];
+  story: { when: string; text: string; time: string; slug?: string | undefined }[];
   under: Ap2Line[];
   took: Ap2Line[];
   mentorScore?:

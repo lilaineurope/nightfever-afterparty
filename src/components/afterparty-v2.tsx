@@ -40,9 +40,10 @@ function T({ ep, t }: { ep: string; t?: string | undefined }) {
   return <Timestamp episodeId={ep} time={t} />;
 }
 
-/** A name: its page when it has one (black, pink on hover), else plain. */
+/** A name: its page when it has one (bold sans like the story names, black, pink on hover - baseline, Lisa 5 Dec 2026),
+ *  else the same type unlinked, marked .ap2-nolink so pages still missing can be listed. */
 function Nm({ n, className = "" }: { n: Ap2Name; className?: string }) {
-  if (!n.slug) return <span className={className}>{n.name}</span>;
+  if (!n.slug) return <span className={`ap2-nolink ${className}`}>{n.name}</span>;
   return (
     <Link {...cardTo(n.slug)} className={`ap2-nm ${className}`}>
       {n.name}
@@ -440,7 +441,14 @@ function Who({
           <ol className="ap2-story">
             {v.story.map((m, i) => (
               <li key={i}>
-                <b>{m.when}</b> · {m.text} <T ep={v.id} t={m.time} />
+                {m.slug ? (
+                  <Link {...cardTo(m.slug)} className="ap2-nm">
+                    {m.when}
+                  </Link>
+                ) : (
+                  <b>{m.when}</b>
+                )}{" "}
+                · {m.text} <T ep={v.id} t={m.time} />
               </li>
             ))}
           </ol>
@@ -522,45 +530,7 @@ function Who({
           {v.clubs.length > 0 && (
             <div>
               <H>Clubs</H>
-              <div className="ap2-tix">
-                {v.clubs.map((c, i) => (
-                  <div
-                    key={c.name}
-                    className={`ap2-tk ${c.bg ? "bg" : i % 2 ? "pk" : "bk"}`}
-                    style={
-                      c.bg
-                        ? ({
-                            backgroundImage: `url(${c.bg})`,
-                            backgroundPosition: c.pos ?? "center",
-                          } as CSSProperties)
-                        : undefined
-                    }
-                  >
-                    <div className="ap2-tkin">
-                      {c.slug ? (
-                        <Link {...cardTo(c.slug)} className="ap2-tkn">
-                          {c.name}
-                        </Link>
-                      ) : (
-                        <span className="ap2-tkn">{c.name}</span>
-                      )}
-                      <span className="ap2-tkl">{c.line}</span>
-                      <button type="button" className="ap2-tkm" onClick={() => openClub(c.name)}>
-                        ▶ {P.their.toUpperCase()} MOMENTS → TIMESTAMP
-                      </button>
-                    </div>
-                    {c.slug && (
-                      <Link
-                        {...cardTo(c.slug)}
-                        className="ap2-tkside"
-                        aria-label={`${c.name}: club page`}
-                      >
-                        CLUB PAGE →
-                      </Link>
-                    )}
-                  </div>
-                ))}
-              </div>
+              <ClubTickets v={v} />
               {v.clubsRest.length > 0 && (
                 <p className="ap2-clubrest">
                   Also in {P.their} episode:{" "}
@@ -575,7 +545,8 @@ function Who({
               <p className="ap2-small">
                 {v.clubsTotal} club{v.clubsTotal === 1 ? "" : "s"} in {P.their} episode
                 {v.clubsTotal > v.clubs.length ? `, ${v.clubs.length} shown` : ""}. Click a ticket:
-                the club's page. Click ▶ {P.their} moments: the Timestamp tab, only that club.
+                the club's page. Click ▶ {P.their} moments: what was said, with the time codes,
+                right under it.
               </p>
             </div>
           )}
@@ -723,91 +694,98 @@ function WorkRow({ v }: { v: Ap2View }) {
   return (
     <>
       <div className="ap2-work" ref={ref}>
-        {list.map((w, i) => {
-          const isOpen = open === w.name;
-          const toggle = () => setOpen(isOpen ? null : w.name);
-          // Music is an LP sleeve, films and TV a 35mm frame (Lisa, 4 Dec 2026); the rest keep the stamp tile.
-          const media =
-            w.type === "MUSIC" ? (
-              <LpCover name={w.name} year={w.year} src={w.cover} tint={i} />
-            ) : w.type === "FILM" || w.type === "TV" ? (
-              <FilmFrame
-                name={w.name}
-                year={w.year}
-                src={w.cover}
-                tag={w.type === "TV" ? "TV" : "Film"}
-                bare
-              />
-            ) : null;
-          if (media)
+        {withBoxUnderRow(
+          list.map((w, i) => {
+            const isOpen = open === w.name;
+            const toggle = () => setOpen(isOpen ? null : w.name);
+            // Music is an LP sleeve, films and TV a 35mm frame (Lisa, 4 Dec 2026); the rest keep the stamp tile.
+            const media =
+              w.type === "MUSIC" ? (
+                <LpCover name={w.name} year={w.year} src={w.cover} tint={i} />
+              ) : w.type === "FILM" || w.type === "TV" ? (
+                <FilmFrame
+                  name={w.name}
+                  year={w.year}
+                  src={w.cover}
+                  tag={w.type === "TV" ? "TV" : "Film"}
+                  bare
+                />
+              ) : null;
+            if (media)
+              return (
+                <div
+                  key={w.name}
+                  className={`ap2-wm ${w.type === "MUSIC" ? "lp" : "f35"} ${isOpen ? "is-open" : ""}`}
+                >
+                  <button
+                    type="button"
+                    className="ap2-wbtn"
+                    onClick={toggle}
+                    aria-expanded={isOpen}
+                  >
+                    {media}
+                  </button>
+                  {/* The 35mm frame is bare, so its episode and time stay under it (Lisa 5 Dec 2026, #338). */}
+                  {w.time && (
+                    <span className="ap2-wmt">
+                      {w.type !== "MUSIC" && (
+                        <span className="ap2-wmep">{v.code.replace(" · ", " ")} </span>
+                      )}
+                      <T ep={v.id} t={w.time} />
+                    </span>
+                  )}
+                </div>
+              );
             return (
               <div
                 key={w.name}
-                className={`ap2-wm ${w.type === "MUSIC" ? "lp" : "f35"} ${isOpen ? "is-open" : ""}`}
+                className={`ap2-wk ${w.cover ? "cv" : ""} ${isOpen ? "is-open" : ""}`}
               >
-                <button type="button" className="ap2-wbtn" onClick={toggle} aria-expanded={isOpen}>
-                  {media}
-                </button>
-                {w.time && (
-                  <span className="ap2-wmt">
-                    {w.type !== "MUSIC" && (
-                      <span className="ap2-wmep">{v.code.replace(" · ", " ")} </span>
-                    )}
-                    <T ep={v.id} t={w.time} />
+                <button
+                  type="button"
+                  className="ap2-wkl ap2-wbtn"
+                  onClick={toggle}
+                  aria-expanded={isOpen}
+                >
+                  {w.cover && <img src={w.cover} alt="" loading="lazy" />}
+                  <span
+                    className={`ap2-stamp ${i % 2 ? "k" : "p"} ${w.name.length > 40 ? "xl" : w.name.length > 22 ? "l" : ""}`}
+                  >
+                    <b>{w.name}</b>
+                    {w.year && <small>{w.year}</small>}
                   </span>
-                )}
+                  <span className="ap2-wt">{w.type}</span>
+                </button>
               </div>
             );
-          return (
-            <div
-              key={w.name}
-              className={`ap2-wk ${w.cover ? "cv" : ""} ${isOpen ? "is-open" : ""}`}
-            >
-              <button
-                type="button"
-                className="ap2-wkl ap2-wbtn"
-                onClick={toggle}
-                aria-expanded={isOpen}
-              >
-                {w.cover && <img src={w.cover} alt="" loading="lazy" />}
-                <span
-                  className={`ap2-stamp ${i % 2 ? "k" : "p"} ${w.name.length > 40 ? "xl" : w.name.length > 22 ? "l" : ""}`}
-                >
-                  <b>{w.name}</b>
-                  {w.year && <small>{w.year}</small>}
-                </span>
-                <span className="ap2-wt">{w.type}</span>
-              </button>
-              <span className="ap2-wtime">
-                <T ep={v.id} t={w.time} />
-              </span>
-            </div>
-          );
-        })}
+          }),
+          shown ? list.findIndex((w) => w.name === shown.name) : -1,
+          cols,
+          shown && (
+            <SaidBox
+              head={
+                <>
+                  {shown.slug ? (
+                    <Link {...cardTo(shown.slug)} className="ap2-nm">
+                      {shown.name}
+                    </Link>
+                  ) : (
+                    <b>{shown.name}</b>
+                  )}{" "}
+                  · {shown.type}
+                  {shown.year ? ` · ${shown.year}` : ""}
+                </>
+              }
+              ep={v.id}
+              said={[{ time: shown.time, text: shown.said ?? `${v.first} on ${shown.name}` }]}
+            />
+          ),
+        )}
       </div>
       {n > cap && (
         <button type="button" className="ap2-more ap2-link" onClick={() => setAll(!all)}>
           {all ? "less" : `+ ${n - cap} more`}
         </button>
-      )}
-      {shown && (
-        <SaidBox
-          head={
-            <>
-              {shown.slug ? (
-                <Link {...cardTo(shown.slug)} className="ap2-nm">
-                  {shown.name}
-                </Link>
-              ) : (
-                <b>{shown.name}</b>
-              )}{" "}
-              · {shown.type}
-              {shown.year ? ` · ${shown.year}` : ""}
-            </>
-          }
-          ep={v.id}
-          said={[{ time: shown.time, text: shown.said ?? `${v.first} on ${shown.name}` }]}
-        />
       )}
     </>
   );
@@ -830,6 +808,180 @@ function useCols(fallback: number) {
     return () => ro.disconnect();
   }, []);
   return [ref, cols] as const;
+}
+
+/** The club tickets. "▶ <their> moments" opens what was said about the club, with the time codes, right under the
+ *  ticket's row (baseline, Lisa 5 Dec 2026, 01:00: "turn these into a click and expand principle underneath with list of
+ *  quotes and timestamps as usual"), instead of jumping to the Timestamp tab. */
+function ClubTickets({ v }: { v: Ap2View }) {
+  const P = v.pronoun;
+  const [ref, cols] = useCols(2);
+  const [open, setOpen] = useState<string | null>(null);
+  const shown = v.clubs.find((c) => c.name === open);
+  // Every moment in this episode: its reference line, then the story and timeline lines that name the club.
+  const said: { time: string; text: string }[] = [];
+  if (shown) {
+    const key = shown.name.replace(/^the\s+/i, "").toLowerCase();
+    const names = (t?: string) => !!t && t.toLowerCase().includes(key);
+    const add = (time: string | undefined, text: string) => {
+      if (time && !said.some((m) => m.time === time)) said.push({ time, text });
+    };
+    for (const r of v.refs) if (r.name === shown.name) add(r.time, r.context);
+    for (const st of v.story) if (names(st.text)) add(st.time, st.text);
+    for (const t of v.timeline)
+      if ((!t.episode || t.episode === v.id) && (names(t.text) || names(t.quote)))
+        add(t.time, t.quote ? `“${t.quote}”` : t.text);
+    if (!said.length) add(shown.time, shown.line);
+    said.sort((a, b) => toSeconds(a.time) - toSeconds(b.time));
+  }
+  return (
+    <div className="ap2-tix" ref={ref}>
+      {withBoxUnderRow(
+        v.clubs.map((c, i) => {
+          const isOpen = open === c.name;
+          return (
+            <div
+              key={c.name}
+              className={`ap2-tk ${c.bg ? "bg" : i % 2 ? "pk" : "bk"} ${isOpen ? "is-open" : ""}`}
+              style={
+                c.bg
+                  ? ({
+                      backgroundImage: `url(${c.bg})`,
+                      backgroundPosition: c.pos ?? "center",
+                    } as CSSProperties)
+                  : undefined
+              }
+            >
+              <div className="ap2-tkin">
+                {c.slug ? (
+                  <Link {...cardTo(c.slug)} className="ap2-tkn">
+                    {c.name}
+                  </Link>
+                ) : (
+                  <span className="ap2-tkn">{c.name}</span>
+                )}
+                <span className="ap2-tkl">{c.line}</span>
+                <button
+                  type="button"
+                  className="ap2-tkm"
+                  aria-expanded={isOpen}
+                  onClick={() => setOpen(isOpen ? null : c.name)}
+                >
+                  ▶ {P.their.toUpperCase()} MOMENTS {isOpen ? "▴" : "▾"}
+                </button>
+              </div>
+              {c.slug && (
+                <Link
+                  {...cardTo(c.slug)}
+                  className="ap2-tkside"
+                  aria-label={`${c.name}: club page`}
+                >
+                  CLUB PAGE →
+                </Link>
+              )}
+            </div>
+          );
+        }),
+        shown ? v.clubs.indexOf(shown) : -1,
+        cols,
+        shown && (
+          <SaidBox
+            head={
+              <>
+                {shown.slug ? (
+                  <Link {...cardTo(shown.slug)} className="ap2-nm">
+                    {shown.name}
+                  </Link>
+                ) : (
+                  <b>{shown.name}</b>
+                )}{" "}
+                · {said.length} moment{said.length === 1 ? "" : "s"} in {P.their} episode
+              </>
+            }
+            ep={v.id}
+            said={said}
+          />
+        ),
+      )}
+    </div>
+  );
+}
+
+/** Library tiles (baseline, Lisa 5 Dec 2026, 01:05: "drop these as they are in the box already - apply a click and
+ *  expand principle right under the box which shows the quotes and timestamps"): only the cover; a click opens what was
+ *  said about it, with the time codes, under its row, and its name there opens its Library page. */
+function LibTiles({ v, tiles }: { v: Ap2View; tiles: Ap2View["library"] }) {
+  const [ref, cols] = useCols(6);
+  const [open, setOpen] = useState<string | null>(null);
+  const shown = tiles.find((t) => t.key === open);
+  const said: { time?: string | undefined; text: string }[] = [];
+  if (shown) {
+    for (const r of v.refs)
+      if (r.name === shown.name && !said.some((m) => m.time === r.time))
+        said.push({ time: r.time, text: r.context });
+    said.sort((a, b) => toSeconds(a.time ?? "0") - toSeconds(b.time ?? "0"));
+    if (shown.why) said.unshift({ text: shown.why });
+    if (!said.length) said.push({ time: shown.time, text: `${v.first} on ${shown.name}` });
+  }
+  return (
+    <div className="ap2-tiles" ref={ref}>
+      {withBoxUnderRow(
+        tiles.map((t) => {
+          const isOpen = open === t.key;
+          return (
+            <button
+              key={t.key}
+              type="button"
+              className={`ap2-lt ${isOpen ? "is-open" : ""}`}
+              aria-expanded={isOpen}
+              aria-label={t.name}
+              title={t.name}
+              onClick={() => setOpen(isOpen ? null : t.key)}
+            >
+              <span className="ap2-ltc">
+                <CoverFace d={t.design} />
+              </span>
+            </button>
+          );
+        }),
+        shown ? tiles.indexOf(shown) : -1,
+        cols,
+        shown && (
+          <SaidBox
+            head={
+              <>
+                <Link to={shown.to as never} className="ap2-nm">
+                  {shown.name}
+                </Link>{" "}
+                · {v.code.replace(" · ", " ")}
+              </>
+            }
+            ep={v.id}
+            said={said}
+          />
+        ),
+      )}
+    </div>
+  );
+}
+
+/** Click and expand (baseline, Lisa 5 Dec 2026, 00:54: "the click and expand box should show directly underneath the
+ *  clicked box"): put the box into the grid right after the last cell of the clicked cell's row, full width. */
+function withBoxUnderRow(
+  cells: ReactNode[],
+  openIdx: number,
+  cols: number,
+  box: ReactNode,
+): ReactNode[] {
+  if (openIdx < 0 || !box) return cells;
+  const at = Math.min(cells.length, (Math.floor(openIdx / cols) + 1) * cols);
+  return [
+    ...cells.slice(0, at),
+    <div key="__said" className="ap2-said-row">
+      {box}
+    </div>,
+    ...cells.slice(at),
+  ];
 }
 
 /** What was said, opened under a row by a click on a picture (click and expand). */
@@ -882,68 +1034,75 @@ function PolaroidGrid({ items }: { items: GridItem[] }) {
   return (
     <>
       <div className="ap2-pgrid" ref={ref}>
-        {rows.map((x) => {
-          const isOpen = open === x.key;
-          const toggle = x.said.length ? () => setOpen(isOpen ? null : x.key) : undefined;
-          if (x.guestEp)
-            return (
-              <Polaroid
-                key={x.key}
-                ep={episodeById(x.guestEp)}
-                compact
-                open={isOpen}
-                onPhoto={toggle}
-                className={isOpen ? "is-open" : ""}
-                foot={x.foot}
-              />
-            );
-          const pic = x.pic ? (
-            <img src={x.pic} alt="" loading="lazy" />
-          ) : (
-            <Face src={undefined} label={x.name} />
-          );
-          return (
-            <div key={x.key} className={`polaroid polaroid-sm ${isOpen ? "is-open" : ""}`}>
-              {toggle ? (
-                <button
-                  type="button"
-                  className="polaroid-photo"
-                  onClick={toggle}
-                  aria-expanded={isOpen}
-                  aria-label={`What was said about ${x.name}`}
-                >
-                  {pic}
-                </button>
+        {withBoxUnderRow(
+          [
+            ...rows.map((x) => {
+              const isOpen = open === x.key;
+              const toggle = x.said.length ? () => setOpen(isOpen ? null : x.key) : undefined;
+              if (x.guestEp)
+                return (
+                  <Polaroid
+                    key={x.key}
+                    ep={episodeById(x.guestEp)}
+                    compact
+                    open={isOpen}
+                    onPhoto={toggle}
+                    className={isOpen ? "is-open" : ""}
+                    foot={x.foot}
+                  />
+                );
+              const pic = x.pic ? (
+                <img src={x.pic} alt="" loading="lazy" />
               ) : (
-                <span className="polaroid-photo">{pic}</span>
-              )}
-              {x.top && (
-                <span className="polaroid-sm-se">
-                  <span>{x.top}</span>
-                </span>
-              )}
-              {x.slug ? (
-                <Link {...cardTo(x.slug)} className="polaroid-sm-name">
-                  {x.name}
-                </Link>
-              ) : (
-                <span className="polaroid-sm-name">{x.name}</span>
-              )}
-              {x.foot && <span className="polaroid-sm-foot">{x.foot}</span>}
-            </div>
-          );
-        })}
-        {items.length > cap && (
-          <button
-            type="button"
-            className="polaroid polaroid-sm ap2-pmore"
-            onClick={() => setAll(!all)}
-          >
-            {all ? "less" : `+ ${items.length - (cap - 1)} more`}
-          </button>
+                <Face src={undefined} label={x.name} />
+              );
+              return (
+                <div key={x.key} className={`polaroid polaroid-sm ${isOpen ? "is-open" : ""}`}>
+                  {toggle ? (
+                    <button
+                      type="button"
+                      className="polaroid-photo"
+                      onClick={toggle}
+                      aria-expanded={isOpen}
+                      aria-label={`What was said about ${x.name}`}
+                    >
+                      {pic}
+                    </button>
+                  ) : (
+                    <span className="polaroid-photo">{pic}</span>
+                  )}
+                  {x.top && (
+                    <span className="polaroid-sm-se">
+                      <span>{x.top}</span>
+                    </span>
+                  )}
+                  {x.slug ? (
+                    <Link {...cardTo(x.slug)} className="polaroid-sm-name">
+                      {x.name}
+                    </Link>
+                  ) : (
+                    <span className="polaroid-sm-name">{x.name}</span>
+                  )}
+                  {x.foot && <span className="polaroid-sm-foot">{x.foot}</span>}
+                </div>
+              );
+            }),
+            items.length > cap && (
+              <button
+                key="__more"
+                type="button"
+                className="polaroid polaroid-sm ap2-pmore"
+                onClick={() => setAll(!all)}
+              >
+                {all ? "less" : `+ ${items.length - (cap - 1)} more`}
+              </button>
+            ),
+          ].filter(Boolean),
+          shown ? rows.findIndex((x) => x.key === shown.key) : -1,
+          cols,
+          shown && <SaidBox head={shown.saidHead} ep={shown.saidEp} said={shown.said} />,
         )}
       </div>
-      {shown && <SaidBox head={shown.saidHead} ep={shown.saidEp} said={shown.said} />}
     </>
   );
 }
@@ -1088,15 +1247,6 @@ function LibraryJukebox({ v }: { v: Ap2View }) {
     };
   }, [v.cutout]);
 
-  const tile = (t: Ap2View["library"][number], foot: ReactNode) => (
-    <Link key={t.key} to={t.to as never} className="ap2-lt">
-      <span className="ap2-ltc">
-        <CoverFace d={t.design} />
-      </span>
-      <span className="ap2-ltn">{t.name}</span>
-      {foot}
-    </Link>
-  );
   const ws = v.name.split(/\s+/);
   return (
     <section className={`ap2-sec ${hasLib ? "ap2-lj" : ""}`}>
@@ -1108,19 +1258,13 @@ function LibraryJukebox({ v }: { v: Ap2View }) {
               <h3 className="ap2-h3">
                 {F} inside · {v.inside.length}
               </h3>
-              <div className="ap2-tiles">
-                {v.inside.map((t) => tile(t, t.why && <span className="ap2-small">{t.why}</span>))}
-              </div>
+              <LibTiles v={v} tiles={v.inside} />
             </>
           )}
           {v.library.length > 0 && (
             <>
               {/* No subtitle line over the Library (Lisa 5 Dec 2026, 00:06). */}
-              <div className="ap2-tiles">
-                {v.library.map((t) =>
-                  tile(t, t.time && <TimestampLabel time={t.time} className="ap2-tstat" />),
-                )}
-              </div>
+              <LibTiles v={v} tiles={v.library} />
             </>
           )}
           {v.hasLibraryPage && (
