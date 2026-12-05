@@ -20,6 +20,9 @@ export function splitSong(name: string): { title: string; artist?: string | unde
   return { title: name };
 }
 
+/** "Shampoo Horns (1998)", "Orlando (1992 film)" -> the title alone, for the one-line name under a 35mm frame. */
+const shortName = (s: string) => s.replace(/\s*\((?:\d{4}(?:\s+\w+)?|film|TV series|TV)\)\s*$/i, "") || s;
+
 const size = (s: string) => (s.length > 40 ? " xl" : s.length > 22 ? " l" : "");
 
 export function LpCover({
@@ -69,7 +72,6 @@ export function LpCover({
 export function FilmFrame({
   name,
   line,
-  year,
   src,
   tag = "Film",
   edge = "NIGHT FEVER 400",
@@ -79,6 +81,7 @@ export function FilmFrame({
   name: string;
   /** Not shown any more (Lisa, 4 Dec 2026); kept so callers can pass it without effect. */
   line?: string | undefined;
+  /** Not shown any more (Lisa, 5 Dec 2026: same-height frames); kept so callers can pass it without effect. */
   year?: string | number | undefined;
   src?: string | undefined;
   tag?: string | undefined;
@@ -93,8 +96,8 @@ export function FilmFrame({
         {src ? (
           <img src={src} alt={`${tag === "TV" ? "Title card" : "Poster"} - ${name}`} loading="lazy" decoding="async" />
         ) : (
-          <span className={`nf-35-tt${size(name)}`} aria-hidden="true">
-            {name}
+          <span className={`nf-35-tt${size(shortName(name))}`} aria-hidden="true">
+            {shortName(name)}
           </span>
         )}
         {tag && <span className="nf-35-tag">{tag}</span>}
@@ -104,10 +107,14 @@ export function FilmFrame({
         <span>{edge}</span>
         <span>▸ 13</span>
       </span>
-      {!bare && <span className="nf-35-nm">{name}</span>}
-      {/* No description line under the name (Lisa, 4 Dec 2026: "take this away and just add the episode and timestamp"):
-          the year at most; the episode and its ▶ timestamp sit under the frame, outside the link. */}
-      {!bare && year && <span className="nf-35-ln">{year}</span>}
+      {/* Short and all the same height (Lisa, 5 Dec 2026, styleguide baseline: "we need to make the conform shorter"): the
+          name on ONE line (cut with … when long, the "(1998)" / "(film)" tag left off), no year line, the edge strip on one
+          line. The episode and its ▶ timestamp sit under the frame (Lisa, 4 Dec 2026: "just add the episode and timestamp"). */}
+      {!bare && (
+        <span className={`nf-35-nm${shortName(name).length > 16 ? " s" : ""}`} title={name}>
+          {shortName(name)}
+        </span>
+      )}
       {corner && <span className="nf-35-cn">{corner}</span>}
     </span>
   );

@@ -2552,3 +2552,20 @@ a:hover > .nf-35 .nf-35-nm, a:focus-visible > .nf-35 .nf-35-nm { color: #ff4fae;
   .rn-frame .nf-35 { padding: 6px 13px 8px; } .rn-frame .nf-35::before { left: 3px; } .rn-frame .nf-35::after { right: 3px; }
   .rn-frame .nf-35-nm { font-size: 12px; overflow-wrap: normal; }
 }
+
+/* 35mm frames short and all the same height, site-wide (Lisa, 5 Dec 2026: "we need to make the conform shorter"; styleguide
+   35mm): the edge strip on one line, the name on one line cut with …, no year line. */
+.nf-35-edge { gap: 4px; white-space: nowrap; letter-spacing: .06em; }
+.nf-35-edge > span:nth-child(2) { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.nf-35-nm { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; overflow-wrap: normal; line-height: 29px; margin-top: 5px; }
+.nf-35-nm.s { font-size: 19px; }
+.nf-35-ln { display: none; }
+@media (max-width: 639px) { .nf-35-nm { line-height: 23px; } .nf-35-nm.s { font-size: 15px; } }
+.rn-frame .nf-35-nm, .rn-frame .nf-35-nm.s { font-size: 17px; line-height: 1.15; }
+@media (max-width: 639px) { .rn-frame .nf-35-nm, .rn-frame .nf-35-nm.s { font-size: 12px; } }
+/* Guest page work rows: the 35mm frame is exactly as tall as the 150px work tiles next to it, just the frame and its edge
+   (the title is on the poster or typed in the frame), episode + ▶ time under it (Lisa, 5 Dec 2026, S6 E1: "make the conform shorter"). */
+.ap2-wm.f35 .ap2-wbtn { display: flex; justify-content: center; }
+.ap2-wm.f35 .nf-35 { width: 141px; }
+.ap2-wm.f35 .ap2-wmt { text-align: center; }
+.ap2-wm.f35 .nf-35-tt { font-size: 13px; padding: 6px; } .ap2-wm.f35 .nf-35-tt.l, .ap2-wm.f35 .nf-35-tt.xl { font-size: 11px; }
