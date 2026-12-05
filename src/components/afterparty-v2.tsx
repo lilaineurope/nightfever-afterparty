@@ -1296,6 +1296,13 @@ function LibraryJukebox({ v }: { v: Ap2View }) {
               </span>
               <b>THE AFTERPARTY JUKEBOX</b>
             </div>
+            {/* Baseline (Lisa 5 Dec 2026): the whole box opens the guest's own Jukebox page. */}
+            <Link
+              to="/jukebox"
+              search={{ afterparty: v.id } as never}
+              className="ap2-jbgo"
+              aria-label={`${v.name}'s AFTERPARTY Jukebox`}
+            />
           </div>
           <div className="ap2-back">
             <p className="ap2-sm">TRACK 1 · starts here</p>
