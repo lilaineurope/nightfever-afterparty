@@ -127,7 +127,7 @@ export type ClubHead = {
 
 export const CLUB_HEADS: Record<string, ClubHead> = {
   // Studio 54 (Lisa, 4 Dec 2026: "studio 54 yes new", polaroid "p3"): the door at night - the admission pass as the name sign,
-  // the room and its mirror ball as the polaroid, the marquee at night behind, the guests "on the list" behind the velvet rope.
+  // the room and its mirror ball as the polaroid, the marquee at night behind, the guests "on the list" (velvet rope drawing removed, Lisa 5 Dec 2026: "take those ropes away").
   "studio-54": {
     look: "studio-54",
     bg: { photo: s54Bg, phone: s54BgPhone },
