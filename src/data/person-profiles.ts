@@ -66,7 +66,18 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
     ],
     also: { heading: "The Tunnel kids", names: ["Really Denise", "Michael Tronn", "Magenta", "Julie Jewels", "Oliver Twisted", "Harley Quinn (Tunnel kid)", "Fuchsia Dahl", "Zaldy", "Stephan Lupino"] },
     // Already in the S05E07b AFTERPARTY playlist.
-    videos: [{ id: "j164z_j1U-U", title: "Jennifer Banash on the feminist stories in her books and her life (You, Me, and The Girls Podcast)" }],
+    // Living people baseline, run 1 (Lisa 5 Dec 2026: "apply baseline to all people pages"): videos found on YouTube 6 Dec 2026,
+    // each description read; `at` = the A–Z places the description names (the video shows on those pages too).
+    // Same order as Lisa's YouTube playlist (UNLISTED, 6 Dec 2026): add playlist: "https://www.youtube.com/playlist?list=PLI346pL_fi-U" once she says "playlists public".
+    videos: [
+      { id: "j164z_j1U-U", title: "Jennifer Banash on the feminist stories in her books and her life (You, Me, and The Girls Podcast)" },
+      { id: "Ezn9QafwkzE", title: "Caroline Leavitt talks with Jennifer Banash about her new novel (A Mighty Blaze)" },
+      { id: "XxWwXkNghlM", title: "Caroline Leavitt talks with Jennifer Banash (A Mighty Blaze)" },
+      { id: "bBR6odYzELM", title: "Jennifer Banash on The Elite and In Too Deep" },
+      { id: "IfbdBHySwVI", title: "In Too Deep - the book trailer (2009)" },
+      { id: "W_V9im-cwdM", title: "Simply Irresistible - the book trailer (2009)" },
+    ],
+    workVideos: { "In Too Deep (Jennifer Banash)": "IfbdBHySwVI", "Simply Irresistible (Jennifer Banash)": "W_V9im-cwdM", "The Elite (Jennifer Banash)": "bBR6odYzELM" },
   },
 
   // Lisa, 28 Nov 2026 on the House of Xtravaganza page: "love ball and voguing needs a picture and a page", and "Haoui Montaug
@@ -459,6 +470,17 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
     ],
     liftedUp: [],
     rooms: ["Area", "The World", "The Tunnel"],
+    // Living people baseline, run 1 (Lisa 5 Dec 2026: "apply baseline to all people pages"): videos found on YouTube 6 Dec 2026,
+    // each description read; `at` = the A–Z places the description names (the video shows on those pages too).
+    // Same order as Lisa's YouTube playlist (UNLISTED, 6 Dec 2026): add playlist: "https://www.youtube.com/playlist?list=PLXwmoIHOnfM4" once she says "playlists public".
+    videos: [
+      { id: "70y0V4ghLr0", title: "Stephan on Nedjeljom u 2, Croatian TV - the whole episode" },
+      { id: "Ev6bAUrW00s", title: "Stephan remembers Studio 54: Elton John, Versace and a white horse (Podcast Inkubator, in Croatian)", at: ["Studio 54"] },
+      { id: "St8fZy786bc", title: "Stephan's vernissage in Düsseldorf, Künstler sehen Europa (9 October 2019)" },
+      { id: "JN175fnRtfA", title: "Katehon, Stephan's exhibition in Zagreb" },
+      { id: "OsNRfa-Rx0Q", title: "Stephan before his Lupinizam show in Sisak (in Croatian)" },
+      { id: "m1YV0hFYOF4", title: "Stephan on Kulturni klub (OTV, in Croatian)" },
+    ],
     said: [
       { episode: "s05e07b", who: "Really Denise", time: "00:45:12", context: "He shot Denise and Jenny Go-Getter's petting zoo invitation", quote: "I literally made a bikini out of this fur... back then I had a fur bikini and Stephan Lupino took the picture for the invite." },
       { episode: "s05e09", who: "Screamin' Rachael Cain", time: "00:23:22", context: "James mentions his photo book of The World; Rachael remembers being photographed by him", quote: "(James: Stephan Lupino has a book out about the World.) He did photograph me. I have some photos that he did. He was really very talented. He was a wonderful guy." },
@@ -502,9 +524,25 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
       ["1984", "Starts Paper with David Hershkovits; Trey Speegle is employee number one"],
       ["2014", "Paper's Kim Kardashian cover breaks the internet"],
       ["2017", "Sells Paper with David Hershkovits; starts Kim Hastreiter OG"],
+      ["2025", "STUFF: A New York Life of Cultural Chaos, her visual memoir of 50 years of collecting (Damiani)"],
     ],
     liftedUp: ["Mickey Boardman", "Lauren Ezersky", "Trey Speegle", "Drew Elliott"],
     rooms: ["Paper", "SoHo Weekly News", "CalArts"],
+    // Living people baseline, run 1 (Lisa 5 Dec 2026: "apply baseline to all people pages"): videos found on YouTube 6 Dec 2026,
+    // each description read; `at` = the A–Z places the description names (the video shows on those pages too).
+    // Same order as Lisa's YouTube playlist (UNLISTED, 6 Dec 2026): add playlist: "https://www.youtube.com/playlist?list=PLBuc1a73VaSA" once she says "playlists public".
+    videos: [
+      { id: "FNPmdSPmdCE", title: "STUFF: A New York Life of Cultural Chaos - Kim's book (Artbook | D.A.P.)" },
+      { id: "RtpoiowG5C8", title: "Kim on Design Matters with Debbie Millman: Paper, downtown and STUFF" },
+      { id: "0hLWzbkdI9Q", title: "Kim on the Messy Parts podcast: the world she built" },
+      { id: "uk8JoJHWfbk", title: "Kim's closet (StyleLikeU)" },
+      { id: "WEmpzgoHUcg", title: "A studio visit at Kim's home (Dizzy TV)" },
+      { id: "QyschfoPThA", title: "Kim on STUFF at the Rancho Mirage Writers Festival" },
+      { id: "sR2vRnrcgDg", title: "Kim Hastreiter and Jeffrey Deitch in conversation (The Broad)" },
+      { id: "zsK_p90VIHk", title: "Kim's Office at Dover Street Market, with Joey Arias and friends" },
+      { id: "mugP62DQny4", title: "Kim on REMORANDOM, with Remo, a friend of 40 years" },
+    ],
+    workVideos: { "STUFF (Kim Hastreiter)": "FNPmdSPmdCE", "Paper": "RtpoiowG5C8" },
     said: [
       { episode: "s04e02", who: "Mickey Boardman", time: "00:44:50", quote: "I always think if Kim was the mom, I was the son, and Drew is the grandson." },
       { episode: "s01e10", who: "Joey Arias", time: "01:01:25", quote: "Kim had an intervention, about 35 people, and took me to a rehab for three months." },
@@ -1213,6 +1251,18 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
     ],
     liftedUp: [],
     rooms: ["The Village Voice", "Vogue"],
+    // Living people baseline, run 1 (Lisa 5 Dec 2026: "apply baseline to all people pages"): videos found on YouTube 6 Dec 2026,
+    // each description read; `at` = the A–Z places the description names (the video shows on those pages too).
+    // Same order as Lisa's YouTube playlist (UNLISTED, 6 Dec 2026): add playlist: "https://www.youtube.com/playlist?list=PLcyPvYb8GGlQ" once she says "playlists public".
+    videos: [
+      { id: "OV82t-5A5cY", title: "Inside Lynn's wardrobe and archive (Closet Bazaar, ReSee)" },
+      { id: "kNcuzvM58QQ", title: "Lynn receives the CFDA Media Award from Harold Koda (2019)" },
+      { id: "tPzqAj47_5Y", title: "Julia Allison and the Village Voice's Lynn Yaeger (Time Out New York)" },
+      { id: "lwhBfKP53Xc", title: "'On Creativity' with Lynn Yaeger (SCAD)" },
+      { id: "f1MmuXb9pq0", title: "Lynn on the jewellery she collects (The Couture Show)" },
+      { id: "am3FbkFi884", title: "Lynn and Mickey Boardman talk fashion (NP magazine)" },
+    ],
+    workVideos: { "Village Voice": "tPzqAj47_5Y" },
     said: [
       { episode: "s04e02", who: "Mickey Boardman", time: "00:36:40", quote: "First she started in the classified ads department at The Voice, and she's still always dressed like a freak because she loved fashion. But she ended up segueing into being an editor and writing about fashion." },
       { episode: "s04e02", who: "Mickey Boardman", time: "00:35:15", quote: "I would see him with Lynn, but I always knew, oh, that's Michael's sidekick, I didn't know her. Back in the day in Fashion Week, they used to have a very glamorous bus, and Lynn was sitting with Lauren Ezersky." },
@@ -2716,11 +2766,12 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
   "peppo-vanini": {
     // On film (Lisa, 27 Nov 2026: "all"): his YouTube playlist PLd67fLFlUa14 is private for now - add playlist once it's public.
     videos: [
-      { id: "RNQjstPreJ4", title: "Xenon's opening night, June 1978 - the club Peppo opened with Howard Stein" },
-      { id: "nYEaDPuNOIo", title: "Xenon in 1979" },
-      { id: "6dYWe1c3OyU", title: "Gloria Gaynor - I Will Survive (the 1979 video, filmed on Xenon's dance floor)" },
-      { id: "fcZMEuytALY", title: "Régine's discotheque, New York" },
+      { id: "RNQjstPreJ4", title: "Xenon's opening night, June 1978 - the club Peppo opened with Howard Stein", at: ["Xenon"] },
+      { id: "nYEaDPuNOIo", title: "Xenon in 1979", at: ["Xenon"] },
+      { id: "6dYWe1c3OyU", title: "Gloria Gaynor - I Will Survive (the 1979 video, filmed on Xenon's dance floor)", at: ["Xenon"] },
+      { id: "fcZMEuytALY", title: "Régine's discotheque, New York", at: ["Régine's"] },
     ],
+    workVideos: { Xenon: "RNQjstPreJ4" },
     story:
       "Co-owner of Xenon, the one disco that could keep up with Studio 54. Peppo had run some of Europe's best clubs, Régine's among them, and met Howard Stein at Studio 54. In June 1978 they opened Xenon in the old Henry Miller's Theatre on West 43rd Street - xenon is element 54, a wink at Studio. Silver walls, rays of light from a giant X over the dance floor, the first go-go boxes for anyone who wanted to dance on one, and the fashion crowd where Studio had Hollywood. On Night Fever, Christina Visca remembers FIT students let in free on Thursdays, Nikki Haskell her Christmas party there, and Nora Burns reads her 1980 diary - night after night at Xenon, and a P.S. that ends at Peppo's window.",
     timeline: [
@@ -2813,6 +2864,14 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
     ],
     liftedUp: ["Connie Fleming"],
     rooms: ["Beige", "Club USA", "Le Bain"], // B Bar is the Bowery Bar card, same pin as Beige: one pin
+    // Living people baseline, run 1 (Lisa 5 Dec 2026: "apply baseline to all people pages"): videos found on YouTube 6 Dec 2026,
+    // each description read; `at` = the A–Z places the description names (the video shows on those pages too).
+    // Same order as Lisa's YouTube playlist (UNLISTED, 6 Dec 2026): add playlist: "https://www.youtube.com/playlist?list=PLLqaEwCmUhuU" once she says "playlists public".
+    videos: [
+      { id: "d933RAIG-vc", title: "Walking to The World with Erich in 1985, to see Dean Johnson perform (Nelson Sullivan)", at: ["The World"] },
+      { id: "hHdjkX1Z5vE", title: "An evening at Nirvana in Times Square with Randy & Fenton, Christina and Erich (Nelson Sullivan)", at: ["Times Square"] },
+      { id: "_n-JIgT5eDw", title: "Sticky Vicky and Erich's birthday party at Graham's apartment in the Felt Building (Nelson Sullivan)" },
+    ],
     said: [
       { episode: "s06e06", who: "Lincoln Palsgrove IV", time: "01:08:04", context: "Lincoln on his night off in the 90s", quote: "The main night that I was not working that I loved going out was Tuesday nights at Beige, Erich Conrad's Beige at B Bar... It would always be a mix of people. I remember meeting Karl Lagerfeld there and thinking, what's he doing here? And it just was a really fun night." },
       { episode: "s06e06", who: "Lincoln Palsgrove IV", time: "01:09:12", context: "Fenton: \"Erich, he did give out a lot of free dinners, didn't he?\"", quote: "He did. Bless his heart. He was a very good host." },
@@ -2847,12 +2906,13 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
     // 27 Nov 2026) - add playlist: "https://www.youtube.com/playlist?list=PLJqISi2pr5Qo" once she makes it public.
     videos: [
       { id: "aAYRvJGmsDQ", title: "Peeew! #90: Searching for Clara the Carefree Chicken" },
-      { id: "Ir0Y0QQQnsw", title: "The Disco 2000 commercial" },
+      { id: "Ir0Y0QQQnsw", title: "The Disco 2000 commercial", at: ["Disco 2000", "Limelight"] },
       { id: "Cd4kmrC_PPo", title: "Ernie Glam + Clara the Carefree Chicken in Montréal" },
       { id: "dfd6iABsJAI", title: "Peeew! #97: One step closer to finding Clara" },
       { id: "Yrln7HwA2ck", title: "Peeew! #134: Clara the Carefree Chicken sightings" },
       { id: "tLfNUMsmv-o", title: "Night Fever S1E5 - Ernie Glam (Clara comes up at 28:00)" },
     ],
+    workVideos: { "Disco 2000": "Ir0Y0QQQnsw" },
     also: { heading: "Clara's flock", names: ["Ernie Glam", "James St. James", "Michael Musto", "Moby", "Amanda Lepore", "Hans Ulrich", "Clara the Chicken suit", "Peeew!", "Fabulousity"] },
   },
   // The next five top-searched pages (Search Console 31 Oct - 27 Nov 2026; Lisa, 27 Nov 2026: "yes"). Quotes follow from
@@ -2897,11 +2957,25 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
     story:
       "Downtown's hostess with a microphone: she hosted Manhattan Cable, the cable show about New York nights, and at the first Love Ball in 1989 she was the MC for the cameras, as Randy and Fenton remember it.",
     timeline: [
-      ["Late 80s", "Hosts Manhattan Cable"],
       ["1989", "MC for the cameras at the first Love Ball"],
+      ["1991", "Hosts Manhattan Cable, World of Wonder's show about New York's public-access channels, for Channel 4"],
+      ["Later", "Style director of Los Angeles Magazine"],
     ],
     liftedUp: [],
     rooms: ["Manhattan Cable", "Love Ball"],
+    // Living people baseline, run 1 (Lisa 5 Dec 2026: "apply baseline to all people pages"): videos found on YouTube 6 Dec 2026,
+    // each description read; `at` = the A–Z places the description names (the video shows on those pages too).
+    // Same order as Lisa's YouTube playlist (UNLISTED, 6 Dec 2026): add playlist: "https://www.youtube.com/playlist?list=PLbgplhQOdo_I" once she says "playlists public".
+    videos: [
+      { id: "1naVgSsr_dA", title: "Manhattan Cable, season 1, episode 1 (1991), hosted by Laurie" },
+      { id: "WWdv4vf03GQ", title: "Manhattan Cable: Laurie meets Queerdonna, the ultimate Madonna fan (1991)" },
+      { id: "3K2QTWGB_tU", title: "Manhattan Cable: Laurie asks New Yorkers about plastic surgery (1991)" },
+      { id: "EZgXMIZoyeM", title: "Laurie's report on the Funtone USA family, with Larry Tee and DeAundra Peek" },
+      { id: "RZhhrvIOiOU", title: "Made in the USA: Laurie visits Funtone in Atlanta (1992)" },
+      { id: "HTgdApnYBc8", title: "Behind the scenes at Los Angeles Magazine with Laurie, its style director" },
+      { id: "yOLcG6vhhBo", title: "Laurie on Ring My Bell, WOW's internet show" },
+    ],
+    workVideos: { "Manhattan Cable": "1naVgSsr_dA" },
     also: { heading: "On the show with her", names: ["Fenton Bailey", "Randy Barbato", "Willi Ninja", "House of Xtravaganza"] },
     said: [
       { episode: "s02e03", who: "Susanne Bartsch", time: "00:45:33", context: "Susanne remembers the MC of the first Love Ball at Roseland, which Fenton and Randy filmed for Channel 4", quote: "What was with that girl? She was great. The girl was emceeing for... She was great, Laurie Pike." },
