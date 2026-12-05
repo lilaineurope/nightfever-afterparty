@@ -112,9 +112,9 @@ export const CLUB_TICKETS: Record<string, ClubTicket> = {
   // Bowery Bar (B Bar, 40 East 4th Street; Erich Conrad's Tuesday "Beige" ran here - work tiles, 5 Dec 2026): its neon sign (cropped to the sign side so the tile shows it).
   "bowery-bar": {
     src: boweryBar,
-    w: 520,
+    w: 380,
     h: 480,
-    pos: "75% 40%",
+    pos: "center 40%",
     alt: "The tall neon sign of B Bar Grill Cafe at 40 East 4th Street at night, a tree in fairy lights beside it",
     credit: "Photo: Eden, Janine and Jim, CC BY 2.0 (Wikimedia Commons / Flickr)",
     href: "https://commons.wikimedia.org/wiki/File:Bowery_Bar_(13499507854).jpg",
