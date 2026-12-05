@@ -1369,6 +1369,9 @@ html:has(.ap2) nav[aria-label="Breadcrumb"] {
 .ap2-sign .ts {
   display: inline-block;
   margin-top: 5px;
+  /* Same size as the time codes in the rest of the page (Lisa 5 Dec 2026: "the side standard"). */
+  font-size: 12px;
+  line-height: 1.5;
   background: var(--ap2-ink);
   padding: 0 4px;
 }
@@ -1414,6 +1417,8 @@ html:has(.ap2) nav[aria-label="Breadcrumb"] {
 .ap2-inv .ts {
   display: inline-block;
   margin-top: 4px;
+  font-size: 12px;
+  line-height: 1.5;
 }
 
 /* A picture or logo behind a place or night out (baseline, Lisa 5 Dec 2026): the photo fills the box under a tint so the
