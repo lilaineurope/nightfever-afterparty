@@ -785,6 +785,57 @@ html:has(.ap2) nav[aria-label="Breadcrumb"] {
   color: var(--ap2-ink);
   margin-top: 6px;
 }
+/* The whole Jukebox box links to the guest's Jukebox page (Lisa 5 Dec 2026). Hover: black sweeps across the pink
+   band from the left, the title turns pink and an arrow slides in; the cut-out lifts a little. */
+.ap2-jbgo {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+}
+.ap2-jbt {
+  background:
+    linear-gradient(var(--ap2-ink), var(--ap2-ink)) left / 0% 100% no-repeat,
+    var(--ap2-pink);
+  transition: background-size 0.45s cubic-bezier(0.6, 0, 0.2, 1);
+}
+.ap2-jbt b {
+  transition: color 0.3s ease 0.1s;
+}
+.ap2-jbt b::after {
+  content: " →";
+  display: inline-block;
+  opacity: 0;
+  transform: translateX(-12px);
+  transition: opacity 0.3s ease 0.15s, transform 0.3s ease 0.15s;
+}
+.ap2-xp {
+  transition: transform 0.4s ease;
+  transform-origin: bottom center;
+}
+.ap2-sleeve:has(.ap2-jbgo:hover) .ap2-jbt,
+.ap2-sleeve:has(.ap2-jbgo:focus-visible) .ap2-jbt {
+  background-size: 100% 100%, auto;
+}
+.ap2-sleeve:has(.ap2-jbgo:hover) .ap2-jbt b,
+.ap2-sleeve:has(.ap2-jbgo:focus-visible) .ap2-jbt b {
+  color: var(--ap2-pink);
+}
+.ap2-sleeve:has(.ap2-jbgo:hover) .ap2-jbt b::after,
+.ap2-sleeve:has(.ap2-jbgo:focus-visible) .ap2-jbt b::after {
+  opacity: 1;
+  transform: none;
+}
+.ap2-sleeve:has(.ap2-jbgo:hover) .ap2-xp {
+  transform: translateY(-4px) scale(1.03);
+}
+@media (prefers-reduced-motion: reduce) {
+  .ap2-jbt,
+  .ap2-jbt b,
+  .ap2-jbt b::after,
+  .ap2-xp {
+    transition: none;
+  }
+}
 .ap2-back {
   padding: 10px 12px 14px;
 }
