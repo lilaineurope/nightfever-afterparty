@@ -12,6 +12,8 @@ import { MemoriamSections } from "@/components/memoriam";
 import { ClubProfileSections } from "@/components/club-profile";
 import { ClubHeadSection, NightHeadSection } from "@/components/club-head";
 import { CLUB_HEADS } from "@/data/club-heads";
+import { CLUB_SLIDESHOWS } from "@/data/club-slideshows";
+import { ClubSlideshow } from "@/components/club-slideshow";
 import { ClubPartsSections } from "@/components/club-parts";
 import { NightPageOthers, NightPageSections } from "@/components/night-page";
 import { ClubNightPlaylist } from "@/components/club-night";
@@ -403,7 +405,15 @@ function EntityPage() {
             // Palladium baseline (Lisa, 5 Dec 2026): On film under the quotes; the club night's "sounded like this" sits beside
             // the club's stage - inside the stage clips box where there are clips, as its own box where there are none.
             // + the videos person pages tag as filmed at the club (living people baseline rule 5, Lisa 5 Dec 2026).
-            sound={clubFilms.length > 0 ? <ProfileVideos videos={clubFilms} playlist={e.night?.youtubePlaylist} first={e.night?.club ?? e.name} /> : null}
+            // "<Club> in pictures" right under the On film box (Lisa, 6 Dec 2026, src/data/club-slideshows.ts).
+            sound={
+              clubFilms.length > 0 || CLUB_SLIDESHOWS[e.slug] ? (
+                <>
+                  {clubFilms.length > 0 && <ProfileVideos videos={clubFilms} playlist={e.night?.youtubePlaylist} first={e.night?.club ?? e.name} />}
+                  {CLUB_SLIDESHOWS[e.slug] && <ClubSlideshow slides={CLUB_SLIDESHOWS[e.slug]!} name={e.night?.club ?? e.name} />}
+                </>
+              ) : null
+            }
             parts={e.parts ? <ClubPartsSections p={e.parts} name={e.name} /> : null}
             crowd={e.crowd}
             // "Read about it" moves into the story box when it fits (Lisa, 28 Nov 2026, all pages): the short reads go there,
