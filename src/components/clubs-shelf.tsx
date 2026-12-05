@@ -1,6 +1,7 @@
 import { cardTo } from "@/lib/card-link";
 import { Link } from "@tanstack/react-router";
-import { Fragment, useState } from "react";
+import { Fragment, useRef, useState } from "react";
+import { useRowEnd } from "@/lib/use-row-end";
 import { RemoteEntityBox } from "@/components/remote-entity-box";
 import { plainClick } from "@/components/moments-box";
 import { CLUB_NIGHTS, playlistUrl } from "@/data/club-nights";
@@ -42,17 +43,47 @@ export function ClubWall({ clubs }: { clubs: Club[] }) {
 
 export function ClubsShelf({ clubs, blocks }: { clubs: Club[]; blocks: ClubBlock[] }) {
   const [open, setOpen] = useState<string | null>(null);
+  // The box opens right under the line of the tapped sticker (Lisa, 5 Dec 2026: "the click and expand box should show
+  // directly underneath the clicked box"): the last sticker on that line gets the box after it.
+  const rootRef = useRef<HTMLDivElement>(null);
+  const rowEnd = useRowEnd(rootRef, open, "a.az-st");
+  const detail = (sel: Club, home: boolean) => (
+    <div className="az-detail">
+      <RemoteEntityBox slug={sel.slug} onClose={() => setOpen(null)} />
+      {home && (
+        <>
+          {HOME_HINTS[sel.name] && (
+            <p className="cc-home-hint">What we know: {HOME_HINTS[sel.name]}</p>
+          )}
+          <Link to="/contact" search={{ about: `${HOME}: ${sel.name}` }} className="cc-home-ask">
+            I know where {sel.name} was &rarr;
+          </Link>
+        </>
+      )}
+    </div>
+  );
   let lastCity = "";
   return (
-    <div className="cc-body">
+    <div className="cc-body" ref={rootRef}>
       <h2 className="cc-h2">Hear a whole night</h2>
-      <p className="cc-sub">{CLUB_NIGHTS.length} clubs so far with a night you can play from start to finish - what was really played there, from DJ lists, recorded sets and live shows, every song with its source.</p>
+      <p className="cc-sub">
+        {CLUB_NIGHTS.length} clubs so far with a night you can play from start to finish - what was
+        really played there, from DJ lists, recorded sets and live shows, every song with its
+        source.
+      </p>
       <ul className="cc-tickets">
         {CLUB_NIGHTS.map((c, i) => (
           <li
             key={c.slug}
             className={`cc-ticket cc-t${i % 3}${CLUB_TICKETS[c.slug] ? " cc-photo" : ""}`}
-            style={CLUB_TICKETS[c.slug] ? ({ "--ticket": `url(${CLUB_TICKETS[c.slug]!.src})`, "--ticket-pos": CLUB_TICKETS[c.slug]!.pos ?? "center" } as CSSProperties) : undefined}
+            style={
+              CLUB_TICKETS[c.slug]
+                ? ({
+                    "--ticket": `url(${CLUB_TICKETS[c.slug]!.src})`,
+                    "--ticket-pos": CLUB_TICKETS[c.slug]!.pos ?? "center",
+                  } as CSSProperties)
+                : undefined
+            }
           >
             <Link to="/jukebox" search={{ club: c.slug }} className="cc-ticket-main">
               {/* Long names get a smaller title so every ticket keeps the same height (Lisa, 14 Nov 2026) */}
@@ -68,11 +99,24 @@ export function ClubsShelf({ clubs, blocks }: { clubs: Club[]; blocks: ClubBlock
               <span className="cc-play">▶ {c.songs.length} songs on the Jukebox</span>
             </Link>
             <span className="cc-stub">
-              {c.playlistId && <a href={playlistUrl(c.playlistId)} target="_blank" rel="noopener noreferrer">Spotify ↗</a>}
-              {c.youtubePlaylist && <a href={c.youtubePlaylist} target="_blank" rel="noopener noreferrer">YouTube ↗</a>}
+              {c.playlistId && (
+                <a href={playlistUrl(c.playlistId)} target="_blank" rel="noopener noreferrer">
+                  Spotify ↗
+                </a>
+              )}
+              {c.youtubePlaylist && (
+                <a href={c.youtubePlaylist} target="_blank" rel="noopener noreferrer">
+                  YouTube ↗
+                </a>
+              )}
             </span>
             {CLUB_TICKETS[c.slug] && (
-              <a className="cc-credit" href={CLUB_TICKETS[c.slug]!.href} target="_blank" rel="noopener noreferrer">
+              <a
+                className="cc-credit"
+                href={CLUB_TICKETS[c.slug]!.href}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
                 {CLUB_TICKETS[c.slug]!.credit} ↗
               </a>
             )}
@@ -80,12 +124,16 @@ export function ClubsShelf({ clubs, blocks }: { clubs: Club[]; blocks: ClubBlock
         ))}
       </ul>
 
-      <h2 className="cc-h2">Every club, street by street <small>{clubs.length} clubs</small></h2>
+      <h2 className="cc-h2">
+        Every club, street by street <small>{clubs.length} clubs</small>
+      </h2>
       <p className="cc-sub">
-        Every club ever mentioned in the Afterparties, where it stood. The bigger the sticker, the more it&rsquo;s dropped. Tap a club to
-        step inside: every moment it comes up on the show, timestamped, with its own card. ♫ means you can hear a whole night there on the
-        Jukebox.{" "}
-        <Link to="/jukebox" search={{ show: "clubs" }} className="text-gold">Watch the clubs on video &rarr;</Link>
+        Every club ever mentioned in the Afterparties, where it stood. The bigger the sticker, the
+        more it&rsquo;s dropped. Tap a club to step inside: every moment it comes up on the show,
+        timestamped, with its own card. ♫ means you can hear a whole night there on the Jukebox.{" "}
+        <Link to="/jukebox" search={{ show: "clubs" }} className="text-gold">
+          Watch the clubs on video &rarr;
+        </Link>
       </p>
       {blocks.map((b) => {
         const head = b.city !== lastCity && b.city !== b.area ? b.city : null;
@@ -99,52 +147,46 @@ export function ClubsShelf({ clubs, blocks }: { clubs: Club[]; blocks: ClubBlock
               {home && (
                 <p className="cc-home-note">
                   We haven&rsquo;t found where these clubs stood, so they&rsquo;re not on the{" "}
-                  <Link to="/map" search={{ layer: "home" }}>map</Link> yet. Were you there? Tap a club and tell us where it was.
+                  <Link to="/map" search={{ layer: "home" }}>
+                    map
+                  </Link>{" "}
+                  yet. Were you there? Tap a club and tell us where it was.
                 </p>
               )}
               <h4 className="cc-sign">
                 <span>{b.area}</span>
-                <small>{b.clubs.length} {b.clubs.length === 1 ? "club" : "clubs"}</small>
+                <small>
+                  {b.clubs.length} {b.clubs.length === 1 ? "club" : "clubs"}
+                </small>
               </h4>
               <div>
                 {b.clubs.map((c) => (
-                  <Link
-                    key={c.slug}
-                    {...cardTo(c.slug)}
-                    className={`az-st az-s${size(c.mentions)} ${NIGHTS.has(c.slug) ? "az-ink" : c.episodes > 1 ? "az-pink" : "az-paper"}`}
-                    title={`${c.episodes} ${c.episodes === 1 ? "episode" : "episodes"} · ${c.mentions} ${c.mentions === 1 ? "mention" : "mentions"}`}
-                    aria-expanded={open === c.slug}
-                    onClick={(ev) => {
-                      if (!plainClick(ev)) return;
-                      ev.preventDefault();
-                      setOpen((o) => (o === c.slug ? null : c.slug));
-                    }}
-                  >
-                    {NIGHTS.has(c.slug) && <i>♫ club night</i>}
-                    {home && <span className="home-tag">{HOME}</span>}
-                    {c.name}
-                    <small>{c.mentions}</small>
-                  </Link>
+                  <Fragment key={c.slug}>
+                    <Link
+                      data-key={c.slug}
+                      {...cardTo(c.slug)}
+                      className={`az-st az-s${size(c.mentions)} ${NIGHTS.has(c.slug) ? "az-ink" : c.episodes > 1 ? "az-pink" : "az-paper"}`}
+                      title={`${c.episodes} ${c.episodes === 1 ? "episode" : "episodes"} · ${c.mentions} ${c.mentions === 1 ? "mention" : "mentions"}`}
+                      aria-expanded={open === c.slug}
+                      onClick={(ev) => {
+                        if (!plainClick(ev)) return;
+                        ev.preventDefault();
+                        setOpen((o) => (o === c.slug ? null : c.slug));
+                      }}
+                    >
+                      {NIGHTS.has(c.slug) && <i>♫ club night</i>}
+                      {home && <span className="home-tag">{HOME}</span>}
+                      {c.name}
+                      <small>{c.mentions}</small>
+                    </Link>
+                    {sel && c.slug === rowEnd && detail(sel, home)}
+                  </Fragment>
                 ))}
-                {sel && (
-                  <div className="az-detail">
-                    <RemoteEntityBox slug={sel.slug} onClose={() => setOpen(null)} />
-                    {home && (
-                      <>
-                        {HOME_HINTS[sel.name] && <p className="cc-home-hint">What we know: {HOME_HINTS[sel.name]}</p>}
-                        <Link to="/contact" search={{ about: `${HOME}: ${sel.name}` }} className="cc-home-ask">
-                          I know where {sel.name} was &rarr;
-                        </Link>
-                      </>
-                    )}
-                  </div>
-                )}
               </div>
             </section>
           </Fragment>
         );
       })}
-
     </div>
   );
 }

@@ -723,90 +723,99 @@ function WorkRow({ v }: { v: Ap2View }) {
   return (
     <>
       <div className="ap2-work" ref={ref}>
-        {list.map((w, i) => {
-          const isOpen = open === w.name;
-          const toggle = () => setOpen(isOpen ? null : w.name);
-          // Music is an LP sleeve, films and TV a 35mm frame (Lisa, 4 Dec 2026); the rest keep the stamp tile.
-          const media =
-            w.type === "MUSIC" ? (
-              <LpCover name={w.name} year={w.year} src={w.cover} tint={i} />
-            ) : w.type === "FILM" || w.type === "TV" ? (
-              <FilmFrame
-                name={w.name}
-                year={w.year}
-                src={w.cover}
-                tag={w.type === "TV" ? "TV" : "Film"}
-              />
-            ) : null;
-          if (media)
+        {withBoxUnderRow(
+          list.map((w, i) => {
+            const isOpen = open === w.name;
+            const toggle = () => setOpen(isOpen ? null : w.name);
+            // Music is an LP sleeve, films and TV a 35mm frame (Lisa, 4 Dec 2026); the rest keep the stamp tile.
+            const media =
+              w.type === "MUSIC" ? (
+                <LpCover name={w.name} year={w.year} src={w.cover} tint={i} />
+              ) : w.type === "FILM" || w.type === "TV" ? (
+                <FilmFrame
+                  name={w.name}
+                  year={w.year}
+                  src={w.cover}
+                  tag={w.type === "TV" ? "TV" : "Film"}
+                />
+              ) : null;
+            if (media)
+              return (
+                <div
+                  key={w.name}
+                  className={`ap2-wm ${w.type === "MUSIC" ? "lp" : "f35"} ${isOpen ? "is-open" : ""}`}
+                >
+                  <button
+                    type="button"
+                    className="ap2-wbtn"
+                    onClick={toggle}
+                    aria-expanded={isOpen}
+                  >
+                    {media}
+                  </button>
+                  {w.time && (
+                    <span className="ap2-wmt">
+                      {w.type !== "MUSIC" && (
+                        <span className="ap2-wmep">{v.code.replace(" · ", " ")} </span>
+                      )}
+                      <T ep={v.id} t={w.time} />
+                    </span>
+                  )}
+                </div>
+              );
             return (
               <div
                 key={w.name}
-                className={`ap2-wm ${w.type === "MUSIC" ? "lp" : "f35"} ${isOpen ? "is-open" : ""}`}
+                className={`ap2-wk ${w.cover ? "cv" : ""} ${isOpen ? "is-open" : ""}`}
               >
-                <button type="button" className="ap2-wbtn" onClick={toggle} aria-expanded={isOpen}>
-                  {media}
-                </button>
-                {w.time && (
-                  <span className="ap2-wmt">
-                    {w.type !== "MUSIC" && (
-                      <span className="ap2-wmep">{v.code.replace(" · ", " ")} </span>
-                    )}
-                    <T ep={v.id} t={w.time} />
+                <button
+                  type="button"
+                  className="ap2-wkl ap2-wbtn"
+                  onClick={toggle}
+                  aria-expanded={isOpen}
+                >
+                  {w.cover && <img src={w.cover} alt="" loading="lazy" />}
+                  <span
+                    className={`ap2-stamp ${i % 2 ? "k" : "p"} ${w.name.length > 40 ? "xl" : w.name.length > 22 ? "l" : ""}`}
+                  >
+                    <b>{w.name}</b>
+                    {w.year && <small>{w.year}</small>}
                   </span>
-                )}
+                  <span className="ap2-wt">{w.type}</span>
+                </button>
+                <span className="ap2-wtime">
+                  <T ep={v.id} t={w.time} />
+                </span>
               </div>
             );
-          return (
-            <div
-              key={w.name}
-              className={`ap2-wk ${w.cover ? "cv" : ""} ${isOpen ? "is-open" : ""}`}
-            >
-              <button
-                type="button"
-                className="ap2-wkl ap2-wbtn"
-                onClick={toggle}
-                aria-expanded={isOpen}
-              >
-                {w.cover && <img src={w.cover} alt="" loading="lazy" />}
-                <span
-                  className={`ap2-stamp ${i % 2 ? "k" : "p"} ${w.name.length > 40 ? "xl" : w.name.length > 22 ? "l" : ""}`}
-                >
-                  <b>{w.name}</b>
-                  {w.year && <small>{w.year}</small>}
-                </span>
-                <span className="ap2-wt">{w.type}</span>
-              </button>
-              <span className="ap2-wtime">
-                <T ep={v.id} t={w.time} />
-              </span>
-            </div>
-          );
-        })}
+          }),
+          shown ? list.findIndex((w) => w.name === shown.name) : -1,
+          cols,
+          shown && (
+            <SaidBox
+              head={
+                <>
+                  {shown.slug ? (
+                    <Link {...cardTo(shown.slug)} className="ap2-nm">
+                      {shown.name}
+                    </Link>
+                  ) : (
+                    <b>{shown.name}</b>
+                  )}{" "}
+                  · {shown.type}
+                  {shown.year ? ` · ${shown.year}` : ""}
+                </>
+              }
+              ep={v.id}
+              said={[{ time: shown.time, text: shown.said ?? `${v.first} on ${shown.name}` }]}
+            />
+          ),
+        )}
       </div>
       {n > cap && (
         <button type="button" className="ap2-more ap2-link" onClick={() => setAll(!all)}>
           {all ? "less" : `+ ${n - cap} more`}
         </button>
-      )}
-      {shown && (
-        <SaidBox
-          head={
-            <>
-              {shown.slug ? (
-                <Link {...cardTo(shown.slug)} className="ap2-nm">
-                  {shown.name}
-                </Link>
-              ) : (
-                <b>{shown.name}</b>
-              )}{" "}
-              · {shown.type}
-              {shown.year ? ` · ${shown.year}` : ""}
-            </>
-          }
-          ep={v.id}
-          said={[{ time: shown.time, text: shown.said ?? `${v.first} on ${shown.name}` }]}
-        />
       )}
     </>
   );
@@ -829,6 +838,25 @@ function useCols(fallback: number) {
     return () => ro.disconnect();
   }, []);
   return [ref, cols] as const;
+}
+
+/** Click and expand (baseline, Lisa 5 Dec 2026, 00:54: "the click and expand box should show directly underneath the
+ *  clicked box"): put the box into the grid right after the last cell of the clicked cell's row, full width. */
+function withBoxUnderRow(
+  cells: ReactNode[],
+  openIdx: number,
+  cols: number,
+  box: ReactNode,
+): ReactNode[] {
+  if (openIdx < 0 || !box) return cells;
+  const at = Math.min(cells.length, (Math.floor(openIdx / cols) + 1) * cols);
+  return [
+    ...cells.slice(0, at),
+    <div key="__said" className="ap2-said-row">
+      {box}
+    </div>,
+    ...cells.slice(at),
+  ];
 }
 
 /** What was said, opened under a row by a click on a picture (click and expand). */
@@ -881,68 +909,75 @@ function PolaroidGrid({ items }: { items: GridItem[] }) {
   return (
     <>
       <div className="ap2-pgrid" ref={ref}>
-        {rows.map((x) => {
-          const isOpen = open === x.key;
-          const toggle = x.said.length ? () => setOpen(isOpen ? null : x.key) : undefined;
-          if (x.guestEp)
-            return (
-              <Polaroid
-                key={x.key}
-                ep={episodeById(x.guestEp)}
-                compact
-                open={isOpen}
-                onPhoto={toggle}
-                className={isOpen ? "is-open" : ""}
-                foot={x.foot}
-              />
-            );
-          const pic = x.pic ? (
-            <img src={x.pic} alt="" loading="lazy" />
-          ) : (
-            <Face src={undefined} label={x.name} />
-          );
-          return (
-            <div key={x.key} className={`polaroid polaroid-sm ${isOpen ? "is-open" : ""}`}>
-              {toggle ? (
-                <button
-                  type="button"
-                  className="polaroid-photo"
-                  onClick={toggle}
-                  aria-expanded={isOpen}
-                  aria-label={`What was said about ${x.name}`}
-                >
-                  {pic}
-                </button>
+        {withBoxUnderRow(
+          [
+            ...rows.map((x) => {
+              const isOpen = open === x.key;
+              const toggle = x.said.length ? () => setOpen(isOpen ? null : x.key) : undefined;
+              if (x.guestEp)
+                return (
+                  <Polaroid
+                    key={x.key}
+                    ep={episodeById(x.guestEp)}
+                    compact
+                    open={isOpen}
+                    onPhoto={toggle}
+                    className={isOpen ? "is-open" : ""}
+                    foot={x.foot}
+                  />
+                );
+              const pic = x.pic ? (
+                <img src={x.pic} alt="" loading="lazy" />
               ) : (
-                <span className="polaroid-photo">{pic}</span>
-              )}
-              {x.top && (
-                <span className="polaroid-sm-se">
-                  <span>{x.top}</span>
-                </span>
-              )}
-              {x.slug ? (
-                <Link {...cardTo(x.slug)} className="polaroid-sm-name">
-                  {x.name}
-                </Link>
-              ) : (
-                <span className="polaroid-sm-name">{x.name}</span>
-              )}
-              {x.foot && <span className="polaroid-sm-foot">{x.foot}</span>}
-            </div>
-          );
-        })}
-        {items.length > cap && (
-          <button
-            type="button"
-            className="polaroid polaroid-sm ap2-pmore"
-            onClick={() => setAll(!all)}
-          >
-            {all ? "less" : `+ ${items.length - (cap - 1)} more`}
-          </button>
+                <Face src={undefined} label={x.name} />
+              );
+              return (
+                <div key={x.key} className={`polaroid polaroid-sm ${isOpen ? "is-open" : ""}`}>
+                  {toggle ? (
+                    <button
+                      type="button"
+                      className="polaroid-photo"
+                      onClick={toggle}
+                      aria-expanded={isOpen}
+                      aria-label={`What was said about ${x.name}`}
+                    >
+                      {pic}
+                    </button>
+                  ) : (
+                    <span className="polaroid-photo">{pic}</span>
+                  )}
+                  {x.top && (
+                    <span className="polaroid-sm-se">
+                      <span>{x.top}</span>
+                    </span>
+                  )}
+                  {x.slug ? (
+                    <Link {...cardTo(x.slug)} className="polaroid-sm-name">
+                      {x.name}
+                    </Link>
+                  ) : (
+                    <span className="polaroid-sm-name">{x.name}</span>
+                  )}
+                  {x.foot && <span className="polaroid-sm-foot">{x.foot}</span>}
+                </div>
+              );
+            }),
+            items.length > cap && (
+              <button
+                key="__more"
+                type="button"
+                className="polaroid polaroid-sm ap2-pmore"
+                onClick={() => setAll(!all)}
+              >
+                {all ? "less" : `+ ${items.length - (cap - 1)} more`}
+              </button>
+            ),
+          ].filter(Boolean),
+          shown ? rows.findIndex((x) => x.key === shown.key) : -1,
+          cols,
+          shown && <SaidBox head={shown.saidHead} ep={shown.saidEp} said={shown.said} />,
         )}
       </div>
-      {shown && <SaidBox head={shown.saidHead} ep={shown.saidEp} said={shown.said} />}
     </>
   );
 }

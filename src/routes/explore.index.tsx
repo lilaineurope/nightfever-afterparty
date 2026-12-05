@@ -1,7 +1,8 @@
 import { cardTo } from "@/lib/card-link";
 import { pageHead } from "@/lib/seo";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { Fragment, useMemo, useState, type CSSProperties } from "react";
+import { Fragment, useMemo, useRef, useState, type CSSProperties } from "react";
+import { useRowEnd } from "@/lib/use-row-end";
 import { getExploreIndex } from "@/lib/explore-index.functions";
 import { CATEGORIES } from "@/data/categories";
 import type { AzCard } from "@/lib/explore-index.server";
@@ -15,7 +16,14 @@ export const Route = createFileRoute("/explore/")({
   staticData: { sitemap: true },
   // The stickers come from the server (src/lib/explore-index.server.ts, page weight 28 Nov 2026).
   loader: () => getExploreIndex(),
-  head: () => pageHead({ path: "/explore", title: "Everything A–Z – every name, club & look from Night Fever", description: "Every person, club, song, book, film and look mentioned around Night Fever - each with its very own card. Dive in!", image: "/og/explore.jpg" }),
+  head: () =>
+    pageHead({
+      path: "/explore",
+      title: "Everything A–Z – every name, club & look from Night Fever",
+      description:
+        "Every person, club, song, book, film and look mentioned around Night Fever - each with its very own card. Dive in!",
+      image: "/og/explore.jpg",
+    }),
   component: ExplorePage,
 });
 
@@ -25,16 +33,26 @@ export const Route = createFileRoute("/explore/")({
 // "just show all items when you have enough space", on all A–Z lists and categories). Michael Alig never gets the big sizes (Lisa, 28 Oct 2026).
 const LETTERS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ#".split("");
 const letterOf = (name: string) => {
-  const c = name.replace(/^['‘’"“(]+/, "").replace(/^the\s+/i, "").charAt(0).toUpperCase();
+  const c = name
+    .replace(/^['‘’"“(]+/, "")
+    .replace(/^the\s+/i, "")
+    .charAt(0)
+    .toUpperCase();
   return /[A-Z]/.test(c) ? c : "#";
 };
 const NO_BIG = new Set(["Michael Alig"]);
 type Entity = AzCard;
-const sizeOf = (e: Entity, m: number) => (NO_BIG.has(e.name) ? 1 : m >= 60 ? 4 : m >= 20 ? 3 : m >= 6 ? 2 : 1);
+const sizeOf = (e: Entity, m: number) =>
+  NO_BIG.has(e.name) ? 1 : m >= 60 ? 4 : m >= 20 ? 3 : m >= 6 ? 2 : 1;
 const KIND: Record<string, string> = {
-  Person: "az-ink", Organisation: "az-ink", Podcast: "az-ink",
-  Club: "az-pink", Event: "az-pink",
-  Music: "az-yellow", Film: "az-yellow", TV: "az-yellow",
+  Person: "az-ink",
+  Organisation: "az-ink",
+  Podcast: "az-ink",
+  Club: "az-pink",
+  Event: "az-pink",
+  Music: "az-yellow",
+  Film: "az-yellow",
+  TV: "az-yellow",
 };
 // Publications (Lisa, 22 Nov 2026: "everything should be called publications - books, diaries merged to publications on
 // a-z"): on the A–Z every Library item - book, diary, magazine, newspaper, column - and every book still to be written is
@@ -42,15 +60,26 @@ const KIND: Record<string, string> = {
 const PUBLICATION = new Set(["Book", "Diary", "Publication"]);
 const azCategory = (e: Entity) => (PUBLICATION.has(e.category) ? "Publication" : e.category);
 // The Publication chip sits where Book was.
-const AZ_CATEGORIES = CATEGORIES.filter((c) => c !== "Diary" && c !== "Publication").map((c) => (c === "Book" ? "Publication" : c));
+const AZ_CATEGORIES = CATEGORIES.filter((c) => c !== "Diary" && c !== "Publication").map((c) =>
+  c === "Book" ? "Publication" : c,
+);
 const azMentions = (categoryMentions: Record<string, number>, c: string) =>
-  c === "Publication" ? [...PUBLICATION].reduce((n, x) => n + (categoryMentions[x] ?? 0), 0) : (categoryMentions[c] ?? 0);
+  c === "Publication"
+    ? [...PUBLICATION].reduce((n, x) => n + (categoryMentions[x] ?? 0), 0)
+    : (categoryMentions[c] ?? 0);
 const kindOf = (e: Entity) => KIND[azCategory(e)] ?? "az-paper";
 // The chips say the plural (Lisa, 22 Nov 2026: "update every category into plural eg locations"); each sticker keeps
 // the singular for its own name. Music, TV and Fashion stay as they are.
 const PLURAL: Record<string, string> = {
-  Person: "People", Organisation: "Organisations", Mood: "Moods", Club: "Clubs", Location: "Locations",
-  Publication: "Publications", Event: "Events", Podcast: "Podcasts", Film: "Films",
+  Person: "People",
+  Organisation: "Organisations",
+  Mood: "Moods",
+  Club: "Clubs",
+  Location: "Locations",
+  Publication: "Publications",
+  Event: "Events",
+  Podcast: "Podcasts",
+  Film: "Films",
 };
 
 function ExplorePage() {
@@ -59,6 +88,10 @@ function ExplorePage() {
   // Tap a sticker and its moments open in a box right under it, like the Library covers (Lisa, 29 Oct 2026);
   // cmd/ctrl-click still opens the card itself.
   const [sel, setSel] = useState<string | null>(null);
+  // ...under the LINE of the tapped sticker, after its last sticker (Lisa, 5 Dec 2026).
+  const rootRef = useRef<HTMLDivElement>(null);
+  const rowEnd = useRowEnd(rootRef, sel, "a.az-st");
+  const selE = sel ? entities.find((x) => x.slug === sel) : undefined;
   const byLetter = useMemo(() => {
     const shown = entities.filter((e) =>
       cat === "All" ? true : cat === "Fashion" ? !!e.fashion : azCategory(e) === cat,
@@ -75,7 +108,12 @@ function ExplorePage() {
   return (
     <main
       className="page-sky min-h-screen bg-background text-foreground"
-      style={{ "--sky": `url(${letterpress})`, "--sky-phone": `url(${letterpressPhone})` } as CSSProperties}
+      style={
+        {
+          "--sky": `url(${letterpress})`,
+          "--sky-phone": `url(${letterpressPhone})`,
+        } as CSSProperties
+      }
     >
       {/* Letterpress header (Lisa, 29 Oct 2026): a Gemini type-case picture in the photocopy halftone, fading after the tagline.
           Made with scripts/page-headers/fade.py. */}
@@ -85,7 +123,10 @@ function ExplorePage() {
           <br />
           <span className="timeline-strip timeline-strip-pink">A–Z</span>
         </h1>
-        <p className="timeline-tag">Every name dropped on Night Fever - the bigger, the more it&rsquo;s dropped. Tap a name for every moment.</p>
+        <p className="timeline-tag">
+          Every name dropped on Night Fever - the bigger, the more it&rsquo;s dropped. Tap a name
+          for every moment.
+        </p>
       </section>
 
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
@@ -108,14 +149,18 @@ function ExplorePage() {
       <nav className="az-bar" aria-label="Jump to a letter">
         {LETTERS.map((l) =>
           byLetter.has(l) ? (
-            <a key={l} href={`#az-${l === "#" ? "num" : l}`}>{l}</a>
+            <a key={l} href={`#az-${l === "#" ? "num" : l}`}>
+              {l}
+            </a>
           ) : (
-            <span key={l} aria-hidden="true">{l}</span>
+            <span key={l} aria-hidden="true">
+              {l}
+            </span>
           ),
         )}
       </nav>
 
-      <div className="mx-auto max-w-6xl px-4 pb-16 sm:px-6">
+      <div className="mx-auto max-w-6xl px-4 pb-16 sm:px-6" ref={rootRef}>
         {LETTERS.filter((l) => byLetter.has(l)).map((l) => {
           const show = byLetter.get(l)!;
           return (
@@ -125,6 +170,7 @@ function ExplorePage() {
                 {show.map(({ e, m }) => (
                   <Fragment key={e.slug}>
                     <Link
+                      data-key={e.slug}
                       {...cardTo(e.slug)}
                       className={`az-st az-s${sizeOf(e, m)} ${kindOf(e)}`}
                       title={`${e.guest ? "Night Fever guest" : azCategory(e)} · ${m} ${m === 1 ? "mention" : "mentions"}`}
@@ -139,9 +185,13 @@ function ExplorePage() {
                       {e.name}
                       <small>{m}</small>
                     </Link>
-                    {sel === e.slug && (
+                    {selE && rowEnd === e.slug && (
                       <div className="az-detail">
-                        <RemoteEntityBox slug={e.slug} note={azCategory(e)} onClose={() => setSel(null)} />
+                        <RemoteEntityBox
+                          slug={selE.slug}
+                          note={azCategory(selE)}
+                          onClose={() => setSel(null)}
+                        />
                       </div>
                     )}
                   </Fragment>

@@ -1452,3 +1452,13 @@ html:has(.ap2) nav[aria-label="Breadcrumb"] {
   background: var(--ap2-ink);
   padding: 0 4px;
 }
+
+/* Click and expand opens right under the clicked box's row, full width (baseline, Lisa 5 Dec 2026). */
+.ap2-said-row {
+  grid-column: 1 / -1;
+  min-width: 0;
+}
+.ap2-said-row > .ap2-dropsaid {
+  margin-top: 0;
+  margin-bottom: 0;
+}
