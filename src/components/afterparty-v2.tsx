@@ -51,7 +51,7 @@ function Nm({ n, className = "" }: { n: Ap2Name; className?: string }) {
   );
 }
 
-function Face({ src, label }: { src?: string | undefined; label: string }) {
+function Face({ src, src2, label }: { src?: string | undefined; src2?: string | undefined; label: string }) {
   const ini = label
     .replace(/\(.*?\)/g, "")
     .split(/\s+/)
@@ -61,8 +61,9 @@ function Face({ src, label }: { src?: string | undefined; label: string }) {
     .slice(0, 2)
     .toUpperCase();
   return (
-    <span className="ap2-face">
+    <span className={src2 ? "ap2-face two" : "ap2-face"}>
       {src ? <img src={src} alt="" loading="lazy" decoding="async" /> : <i>{ini}</i>}
+      {src && src2 ? <img src={src2} alt="" loading="lazy" decoding="async" /> : null}
     </span>
   );
 }
@@ -99,7 +100,7 @@ function List({ items, max, more }: { items: Ap2Name[]; max?: number; more?: num
 function QuoteCard({ q, ep, i }: { q: Ap2Quote; ep: string; i?: number }) {
   return (
     <figure className="ap2-gq" data-i={i}>
-      <Face src={q.face} label={q.who} />
+      <Face src={q.face} src2={q.face2} label={q.who} />
       <div>
         <blockquote className="ap2-hw">“{q.quote}”</blockquote>
         <figcaption className="ap2-meta">
