@@ -315,7 +315,8 @@ export async function afterpartyV2(id: string): Promise<Ap2View | null> {
         mentions: b.mentions,
         count: b.count,
         // What they said, for the click-and-expand under their polaroid (Lisa, 4 Dec 2026).
-        said: b.moments.slice(0, 4).map((m) => ({ time: m.time, text: m.context })),
+        // Every moment, never cut (click and expand lists them all, baseline 5 Dec 2026).
+        said: b.moments.map((m) => ({ time: m.time, text: m.context })),
       };
     })
     .sort((a, b) => b.mentions - a.mentions || b.count - a.count);
@@ -390,13 +391,11 @@ export async function afterpartyV2(id: string): Promise<Ap2View | null> {
   const clubRefs = timed
     .filter((r) => r.category === "Club")
     .sort((a, b) => b.mentions - a.mentions || toSeconds(a.time) - toSeconds(b.time));
-  // Four more club tickets than before (Lisa 4 Dec 2026: +2 with Places option B, +2 more at 23:41): 10,
-  // or a page's own count + 4.
-  const clubsShown = (content.clubsShown ?? 6) + 4;
-  const clubsRest = content.clubsShown
-    ? clubRefs.slice(clubsShown).map((r) => ({ name: r.name, slug: slugOf(r.name) }))
-    : [];
-  const clubs = clubRefs.slice(0, clubsShown).map((r) => {
+  // EVERY club of the episode is a ticket (baseline, Lisa 6 Dec 2026: "always show all clubs, when list has to adjust
+  // to list on the other side, just apply a 'more' button with a click and expand principle"). clubsFit tickets line up
+  // with Places and nights out (Lisa 4 Dec 2026: 10, or a page's own count + 4); the rest open in place with "more".
+  const clubsFit = (content.clubsShown ?? 6) + 4;
+  const clubs = clubRefs.map((r) => {
     const slug = slugOf(r.name);
     const t = slug ? CLUB_TICKETS[slug] : undefined;
     return {
@@ -416,7 +415,8 @@ export async function afterpartyV2(id: string): Promise<Ap2View | null> {
     .filter((r) => r.category === "Location")
     .sort((a, b) => b.mentions - a.mentions || toSeconds(a.time) - toSeconds(b.time));
   const spotRefs = placeRefs.filter((r) => !isBroadPlace(r.name));
-  const places = spotRefs.slice(0, 6).map((r) => ({
+  // Every spot is sent; 6 show and the rest open in place with "more" (baseline, Lisa 6 Dec 2026).
+  const places = spotRefs.map((r) => ({
     name: r.name,
     slug: slugOf(r.name),
     line: short(r.context, 70),
@@ -431,7 +431,7 @@ export async function afterpartyV2(id: string): Promise<Ap2View | null> {
   const events = timed
     .filter((r) => r.category === "Event" && isNightOut(r.name))
     .sort((a, b) => b.mentions - a.mentions || toSeconds(a.time) - toSeconds(b.time))
-    .slice(0, 4)
+    // Every night out is sent; 4 show and the rest open in place with "more" (baseline, Lisa 6 Dec 2026).
     .map((r) => ({
       name: r.name,
       slug: slugOf(r.name),
@@ -481,7 +481,9 @@ export async function afterpartyV2(id: string): Promise<Ap2View | null> {
   library.sort((a, b) => (a.time ? toSeconds(a.time) : 1e9) - (b.time ? toSeconds(b.time) : 1e9));
   // A club already has its ticket under Clubs, so its "From the club" piece is not shown again in the Library
   // (baseline, Lisa 5 Dec 2026, 00:10: "the clubs are already mentioned in clubs, they don't need to show up in libraries again").
-  const clubKeys = new Set(clubRefs.flatMap((r) => [slugOf(r.name), r.name.toLowerCase().replace(/^the\s+/, "")]));
+  const clubKeys = new Set(
+    clubRefs.flatMap((r) => [slugOf(r.name), r.name.toLowerCase().replace(/^the\s+/, "")]),
+  );
   const isClubPiece = (t: Ap2Tile) =>
     t.design.look === "art" &&
     t.design.tag === "From the club" &&
@@ -631,10 +633,10 @@ export async function afterpartyV2(id: string): Promise<Ap2View | null> {
     andPeople,
     work,
     clubs,
-    clubsTotal: clubRefs.length,
-    clubsRest,
+    clubsFit,
     places,
-    placesMore: Math.max(0, spotRefs.length - places.length),
+    placesFit: 6,
+    eventsFit: 4,
     placesAlso,
     events,
     inside,
