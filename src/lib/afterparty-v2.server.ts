@@ -74,6 +74,9 @@ const PRONOUNS = {
   their: { they: "they", their: "their", them: "them" },
 } as const;
 
+/** A book that is not out yet ("(unpublished)", "(in the works)"): it shows only in "To be published". */
+const UNMADE = /\((unpublished|in the works)\)$/i;
+
 /** The work stamp's type (Lisa 30 Nov: Night Fever and The WOW Report are PODCAST). */
 const TYPE: Record<WorkKind, string> = {
   Book: "BOOK",
@@ -235,6 +238,11 @@ export async function afterpartyV2(id: string): Promise<Ap2View | null> {
     .filter((c) => (content.wear ? content.wear.includes(c.name) : !NOT_WORN.test(c.name)));
 
   // What the Night Fever guests say: written from the transcripts (content), polaroid + links filled in here.
+  const HOST_FULL: Record<string, string> = { Fenton: "Fenton Bailey", Randy: "Randy Barbato", James: "James St. James" };
+  const hostFace = (who: string) => {
+    const n = HOST_FULL[who.trim()] ?? who.trim();
+    return PERSON_PORTRAITS[slugOf(n) ?? ""]?.polaroid ?? (n === "James St. James" ? polaroidThumb("s06e01", 240) : undefined);
+  };
   const quoteOf = (x: (typeof content.guestQuotes)[number], host = false): Ap2Quote => {
     // The speaker is that episode's guest: their own page when the name alone doesn't find it ("Jenny Talia", "Kenneth Hash").
     // Hosts link to their own page too (baseline v3, 4 Dec 2026: every name and every polaroid opens its page).
@@ -245,12 +253,13 @@ export async function afterpartyV2(id: string): Promise<Ap2View | null> {
     return {
       who: x.who,
       slug,
+      // "Fenton Bailey or Randy Barbato" (merged transcript label): both hosts' polaroids, never initials (Lisa 6 Dec 2026).
       face: host
-        ? (PERSON_PORTRAITS[slugOf(x.who) ?? ""]?.polaroid ??
-          (x.who === "James St. James" ? polaroidThumb("s06e01", 240) : undefined))
+        ? (hostFace(x.who.split(/\s+or\s+/)[0] ?? x.who) ?? hostFace(x.who))
         : own
           ? polaroidThumb(own, 240)
           : faceOf(slug),
+      face2: host && / or /.test(x.who) ? hostFace(x.who.split(/\s+or\s+/)[1] ?? "") : undefined,
       episode: x.episode ?? id,
       code: episodeCode(x.episode ?? id).replace(" ", " "),
       time: x.time,
@@ -363,6 +372,8 @@ export async function afterpartyV2(id: string): Promise<Ap2View | null> {
   const work: Ap2Work[] = worksOf(guest.slug, (n) => coverFor(n)?.src ?? sleeveFor(n)?.src)
     .filter((w) => !w.offShow || content.work?.includes(w.name))
     .filter((w) => !content.workOut?.includes(w.name))
+    // Books still being written live only in "To be published" (baseline, Lisa 30 Nov; Nick's Duck Rock book was in both, 6 Dec 2026).
+    .filter((w) => !UNMADE.test(w.name) && !w.roles.some((r) => /^(making|writing) it$/i.test(r)))
     // No cap: full rows show, the rest opens with "more" (baseline, Lisa 4 Dec 2026).
     .map((w) => ({
       name: w.name.replace(/\s*\((column|film|TV series|book|album)\)$/i, ""),

@@ -295,6 +295,14 @@ html:has(.ap2) nav[aria-label="Breadcrumb"] {
   object-fit: cover;
   display: block;
 }
+/* Two hosts the transcript can't tell apart: both polaroids side by side in one frame. */
+.ap2-face.two {
+  display: flex;
+  gap: 2px;
+}
+.ap2-face.two img {
+  width: 50%;
+}
 .ap2-face i {
   display: flex;
   width: 100%;

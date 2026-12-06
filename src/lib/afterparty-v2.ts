@@ -82,6 +82,8 @@ export type Ap2Quote = {
   slug?: string | undefined;
   /** The speaker's polaroid (240px). */
   face?: string | undefined;
+  /** The second host's polaroid when the transcript can't tell Fenton and Randy apart ("Fenton Bailey or Randy Barbato"). */
+  face2?: string | undefined;
   episode: string;
   code: string;
   time: string;
