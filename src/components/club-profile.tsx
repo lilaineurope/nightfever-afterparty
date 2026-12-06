@@ -113,7 +113,7 @@ export function ClubProfileSections({ c, name, slug, night, storyInHead, wall, s
       {(c.stage.length > 0 || stageSide) && (
         <div className={`mx-auto grid w-full max-w-5xl items-start gap-8 ${c.stage.length > 0 && stageSide ? "md:grid-cols-2" : ""}`}>
           {c.stage.length > 0 && (
-            <section className="rounded-2xl border-2 border-[#111] bg-card p-6 shadow-[6px_7px_0_#111]">
+            <section data-box="stage" className="rounded-2xl border-2 border-[#111] bg-card p-6 shadow-[6px_7px_0_#111]">
               <h2 className={h}>On {name}'s stage</h2>
               <NamePile names={c.stage} faces={faces} boxes play={stagePlay} />
             </section>
