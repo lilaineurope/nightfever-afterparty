@@ -21,6 +21,7 @@ import { plainClick } from "@/components/moments-box";
 import { seededRandom } from "@/lib/random";
 import { toSeconds } from "@/lib/time";
 import { CLUB_NIGHTS, KIND_LABEL as CLUB_KIND, playlistUrl, type ClubNight, type ClubSong } from "@/data/club-nights";
+import { songKey } from "@/data/club-night-labels";
 
 /** The rest of an Afterparty's YouTube playlist (Lisa, 28 Oct 2026): the people, clubs, nights, films and TV from the
  * episode, each tied to its reference (A–Z card + timestamp). One JSON per episode, loaded only when it is picked. */
@@ -162,6 +163,7 @@ export function JukeboxMachine({
   onPickEpisode,
   initialFilter,
   initialClub,
+  initialSong,
   onPickClub,
 }: {
   items: CollectionItem[];
@@ -181,6 +183,9 @@ export function JukeboxMachine({
   initialFilter?: "clubs" | undefined;
   /** /jukebox?club=paradise-garage: "A night at <club> sounded like this" (Lisa, 30 Oct 2026). */
   initialClub?: string | undefined;
+  /** /jukebox?club=palladium&song=margin-walker: a song box on a club page, a night page or Random night out (Lisa,
+   *  6 Dec 2026) - that song waits on the screen with its ▶ and is marked in the club night's list. */
+  initialSong?: string | undefined;
   onPickClub?: (slug: string | undefined) => void;
 }) {
   const pool = useMemo(() => items.filter(embeddable), [items]);
@@ -191,11 +196,18 @@ export function JukeboxMachine({
   // A club night (Lisa, 30 Oct 2026): the club's documented songs as jukebox strips, each with why it is here and its sources.
   const [clubSlug, setClubSlug] = useState<string>(() => initialClub || CLUB_NIGHTS[0]!.slug);
   const club = filter === "club" ? CLUB_NIGHTS.find((c) => c.slug === clubSlug) : undefined;
+  // The song a song box picked: cued on the screen until something plays, and marked in the list.
+  const [picked, setPicked] = useState<number | null>(() => {
+    if (!initialClub || !initialSong) return null;
+    const i = CLUB_NIGHTS.find((c) => c.slug === initialClub)?.songs.findIndex((s) => songKey(s.title) === initialSong) ?? -1;
+    return i >= 0 ? i : null;
+  });
   const setFilter = (f: Filter) => {
     setFilterRaw(f);
     onPickClub?.(f === "club" ? clubSlug : undefined);
   };
   const pickClub = (slug: string) => {
+    if (slug !== clubSlug) setPicked(null);
     setClubSlug(slug);
     setFilterRaw("club");
     onPickClub?.(slug);
@@ -419,6 +431,11 @@ export function JukeboxMachine({
     const top = screenRef.current?.getBoundingClientRect().top ?? 0;
     if (top < 0 || top > window.innerHeight * 0.6) screenRef.current?.scrollIntoView({ behavior: "smooth", block: "center" });
   };
+  // Arriving from a song box: the screen with that song's ▶ is in view.
+  useEffect(() => {
+    if (picked !== null) requestAnimationFrame(toScreen);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
   const play = (item: CollectionItem, kind: Kind) => {
     setClip(null);
     setNow({ item, kind });
@@ -705,12 +722,29 @@ export function JukeboxMachine({
               ) : now?.kind === "sound" ? (
                 <SoundScreen item={now.item} onEnd={(it) => next(it, "sound")} />
               ) : club ? (
-                <button type="button" className="jbx-idle" onClick={() => playClubSong(0)} aria-label={`Play a night at ${club.club}`}>
-                  <span className="jbx-np">A NIGHT AT {club.club.toUpperCase()} SOUNDED LIKE THIS</span>
-                  <span className="jbx-play" aria-hidden="true">▶</span>
-                  <span className="jbx-st">{club.songs[0]?.title}</span>
-                  <span className="jbx-sa">{club.songs[0]?.artist}</span>
-                </button>
+                (() => {
+                  // The song a song box picked waits here with its ▶ (Lisa, 6 Dec 2026); otherwise the night's first song.
+                  const at = picked ?? 0;
+                  const cs = club.songs[at];
+                  const np = picked !== null ? <>YOU PICKED · A NIGHT AT {club.club.toUpperCase()}</> : <>A NIGHT AT {club.club.toUpperCase()} SOUNDED LIKE THIS</>;
+                  const playable = !!cs && (!!cs.spotify || (!!clubClips.songs[at] && !failed.has(`clip:${clubClips.songs[at]!.id}`)));
+                  return playable || !cs ? (
+                    <button type="button" className="jbx-idle" onClick={() => playClubSong(at)} aria-label={cs ? `Play ${cs.title} by ${cs.artist}` : `Play a night at ${club.club}`}>
+                      <span className="jbx-np">{np}</span>
+                      <span className="jbx-play" aria-hidden="true">▶</span>
+                      <span className="jbx-st">{cs?.title}</span>
+                      <span className="jbx-sa">{cs?.artist}</span>
+                    </button>
+                  ) : (
+                    // No video and no Spotify for this one: it opens on YouTube, like its strip.
+                    <a className="jbx-idle" href={cs.youtube ? `https://www.youtube.com/watch?v=${cs.youtube}` : `https://www.youtube.com/results?search_query=${encodeURIComponent(`${cs.artist} ${cs.title}`)}`} target="_blank" rel="noopener noreferrer" aria-label={`Find ${cs.title} on YouTube`}>
+                      <span className="jbx-np">{np}</span>
+                      <span className="jbx-play" aria-hidden="true">↗</span>
+                      <span className="jbx-st">{cs.title}</span>
+                      <span className="jbx-sa">{cs.artist} · on YouTube</span>
+                    </a>
+                  );
+                })()
               ) : (
                 <button type="button" className="jbx-idle" onClick={() => play(idleItem, (mode === "sound" || !embeddable(idleItem)) && idleItem.spotify ? "sound" : "video")} aria-label={`Play ${label.title}`}>
                   <span className="jbx-np">{cued && ep ? `${stageName(ep.guest)}’s AFTERPARTY PLAYLIST` : <>TODAY&rsquo;S VIDEO · A NEW ONE EVERY DAY</>}</span>
@@ -811,7 +845,7 @@ export function JukeboxMachine({
                   const canVideo = !!v && !failed.has(`clip:${v.id}`);
                   const byKey = Object.fromEntries(club.sources.map((x) => [x.key, x]));
                   return (
-                    <li key={`${s.title}-${i}`} className={`jbx-strip jbx-lpstrip${hot ? " hot" : ""}`}>
+                    <li key={`${s.title}-${i}`} id={`song-${songKey(s.title)}`} className={`jbx-strip jbx-lpstrip${hot ? " hot" : picked === i ? " picked" : ""}`}>
                       {canVideo || s.spotify ? (
                         // The song's sleeve is the play button (Lisa, 4 Dec 2026: music as LP covers); no sleeve: a
                         // plain company sleeve with the record showing through the hole.
@@ -827,6 +861,11 @@ export function JukeboxMachine({
                       )}
                       <div className="jbx-tt">
                         <span className="jbx-name jbx-clubtitle">{s.title}</span>
+                        {picked === i && !hot && (
+                          <button type="button" className="jbx-pickedtag" onClick={toScreen}>
+                            You picked it · on the screen ↑
+                          </button>
+                        )}
                         <i>
                           {s.artist} · {s.year} · <span className={`jbx-kind k-${s.kind}`}>{CLUB_KIND[s.kind]}</span>
                         </i>
