@@ -2602,6 +2602,10 @@ a.nf-name:focus-visible {
   color: var(--color-pink) !important;
 }
 
+/* "<Club> in pictures" slideshow (Lisa, 6 Dec 2026): each picture fades in. */
+@keyframes club-slide-in { from { opacity: 0; } to { opacity: 1; } }
+.club-slide-in { animation: club-slide-in 0.7s ease-out; }
+
 /* A real photo behind every box of a club page (Lisa, 6 Dec 2026, Studio 54 first; src/data/club-box-bgs.ts). The photo is
    black and white under a cream veil so the text stays readable; a box without a picture keeps its plain look. */
 .club-bgs { --veil: rgba(251, 248, 241, 0.8); }
