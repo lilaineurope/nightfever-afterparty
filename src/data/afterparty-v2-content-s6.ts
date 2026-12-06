@@ -24,6 +24,13 @@ export const AP2_CONTENT_S6: Record<string, Ap2Content> = {
           "I mean, we were there before Junior even opened it up. I got to see the Sound Factory, and it was just, you know, an idea. And Christina Visca, shout out to her.",
         on: "the Sound Factory, home of the houses",
       },
+      {
+        who: "Lincoln Palsgrove IV",
+        episode: "s06e06",
+        time: "00:08:20",
+        quote: "I have Christina Visca.",
+        on: "the greatest door people",
+      },
     ],
     hostQuotes: [
       {
@@ -169,9 +176,17 @@ export const AP2_CONTENT_S6: Record<string, Ap2Content> = {
       {
         who: "Nick Egan",
         time: "00:29:49",
-        quote: "Johnny Dynell deserves a lot of credit for really bringing that to the populace of New York.",
+        quote:
+          "Johnny Dynell deserves a lot of credit for really bringing that to the populace of New York.",
         on: "Johnny's credit",
         episode: "s05e04",
+      },
+      {
+        who: "Moby",
+        episode: "s01e09",
+        time: "00:57:57",
+        quote: "I also sort of forgot to mention my celebrity DJ hero, Johnny Dynell.",
+        on: "his DJ hero",
       },
     ],
     hostQuotes: [
@@ -565,6 +580,21 @@ export const AP2_CONTENT_S6: Record<string, Ap2Content> = {
           "I talked a lot to Sally Randall at the time just because I was trying to see how somebody else had managed it",
         on: "being an It girl",
       },
+      {
+        who: "Lisa Edelstein",
+        episode: "s01e03",
+        time: "00:48:49",
+        quote:
+          "I knew because of Sally Randall, because she had a big article written about her and after that sort of.",
+        on: "the big magazine article",
+      },
+      {
+        who: "Christina Visca",
+        episode: "s06e02",
+        time: "00:50:04",
+        quote: "And I saw Sally and Diane.",
+        on: "running into her at an art opening",
+      },
     ],
     hostQuotes: [
       {
@@ -766,6 +796,21 @@ export const AP2_CONTENT_S6: Record<string, Ap2Content> = {
           "You, Desi, I mean, you know, I mean, I could name them, but you know, the ones that actually went on to do something.",
         on: "the ones who went on",
         episode: "s06e03",
+      },
+      {
+        who: "Zaldy",
+        episode: "s04e04",
+        time: "00:20:51",
+        quote: "Waltpaper and Desi and Kabuki and Sushi.",
+        on: "the club kids he ran with",
+      },
+      {
+        who: "Waltpaper",
+        episode: "s01e06",
+        time: "00:41:58",
+        quote:
+          "like me and Desi and Earl, we liked to be right in the middle of the crowd of all the testosterone and the sweaty boys from Staten Island, you know, and we were ritualizing, you know.",
+        on: "the Limelight dance floor",
       },
     ],
     hostQuotes: [

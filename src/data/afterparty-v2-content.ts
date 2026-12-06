@@ -185,7 +185,6 @@ export const AP2_CONTENT: Record<string, Ap2Content> = {
     ],
     quoteOn: "on his drink waiting at the Limelight library",
     wear: ["lavender white", "tortoiseshell"],
-    quotesMax: 7,
     guestQuotes: [
       {
         who: "Michelangelo Signorile",
@@ -450,14 +449,6 @@ export const AP2_CONTENT: Record<string, Ap2Content> = {
         episode: "s04e08",
       },
       {
-        who: "Susanne Bartsch",
-        time: "00:36:39",
-        quote:
-          "Part of the payback to Peter Gatien, he wanted me to do events over at the Limelight.",
-        on: "working for him at the Limelight",
-        episode: "s02e03",
-      },
-      {
         who: "Rudolf Piper",
         time: "00:44:34",
         quote: "Peter, on the other hand, never went to any other club.",
@@ -478,6 +469,27 @@ export const AP2_CONTENT: Record<string, Ap2Content> = {
         quote: "You want characters in a way in your nightclub and Peter was genius for that.",
         on: "casting characters",
         episode: "s06e02",
+      },
+      {
+        who: "Susanne Bartsch",
+        episode: "s02e03",
+        time: "00:37:52",
+        quote: "I still talk to Peter. He was a really good friend to me.",
+        on: "still friends",
+      },
+      {
+        who: "Eric Goode",
+        episode: "s03e06",
+        time: "00:37:24",
+        quote: "And I liked Peter, even though I always felt that we had set it better.",
+        on: "the rival club owner",
+      },
+      {
+        who: "Christina Visca",
+        episode: "s06e02",
+        time: "00:17:56",
+        quote: "I remember Peter and his wife sent lovely flowers.",
+        on: "the year her dad died",
       },
     ],
     hostQuotes: [
@@ -704,14 +716,6 @@ export const AP2_CONTENT: Record<string, Ap2Content> = {
         episode: "s04e08",
       },
       {
-        who: "Christopher Comp",
-        time: "00:34:38",
-        quote:
-          "Walt tells me come to this thing, unless I'm at work or have a family thing, I'm going to be there, because this is my family.",
-        on: "the Club Kid family",
-        episode: "s05e07a",
-      },
-      {
         who: "Kenneth Hash",
         time: "00:04:26",
         quote:
@@ -745,9 +749,18 @@ export const AP2_CONTENT: Record<string, Ap2Content> = {
       {
         who: "Kenneth Hash",
         time: "00:25:24",
-        quote: "My favorite club aesthetically was when me and Walt hosted in the bathroom at Tunnel.",
+        quote:
+          "My favorite club aesthetically was when me and Walt hosted in the bathroom at Tunnel.",
         on: "hosting the Tunnel bathroom",
         episode: "s06e10",
+      },
+      {
+        who: "Jenny Talia",
+        episode: "s02e07",
+        time: "00:09:19",
+        quote:
+          "And then when I met Carlin and I met Desi and Walt, and they kind of took us under their wing, were like our mothers, our fathers, our brothers, our sisters, and helped us.",
+        on: "taking her under their wing",
       },
     ],
     story: [
@@ -822,14 +835,6 @@ export const AP2_CONTENT: Record<string, Ap2Content> = {
         episode: "s01e01",
       },
       {
-        who: "Michael Musto",
-        time: "00:52:01",
-        quote:
-          "Rudolf, who was Danceteria majordomo, and Dianne Brill were the couple. They were like the ruling couple. And they were straight out of a comic book.",
-        on: "the ruling couple",
-        episode: "s01e02",
-      },
-      {
         who: "Nell Campbell",
         time: "00:42:12",
         quote:
@@ -852,14 +857,6 @@ export const AP2_CONTENT: Record<string, Ap2Content> = {
           "Rudolf said one time, you know, you can always judge a person by their shoes, especially the guys.",
         on: "his advice",
         episode: "s06e06",
-      },
-      {
-        who: "Chi Chi Valenti",
-        time: "00:11:01",
-        quote:
-          "I remember famously when Rudolf, who I know you've interviewed, came to New York to visit Bruno Schmidt, and Bruno brought him to our loft.",
-        on: "his first trip to New York",
-        episode: "s06e03",
       },
       {
         who: "Dianne Brill",
@@ -893,11 +890,11 @@ export const AP2_CONTENT: Record<string, Ap2Content> = {
         episode: "s05e07b",
       },
       {
-        who: "Dianne Brill",
-        time: "00:41:43",
-        quote: "I know Rudolf felt he was kind of the godfather of you guys, and he was the godfather.",
-        on: "the godfather",
-        episode: "s01e01",
+        who: "Larry Tee",
+        episode: "s03e08",
+        time: "00:17:41",
+        quote: "And Michael had a party at the Tunnel and the connection with Rudolf.",
+        on: "getting a night at the Tunnel",
       },
     ],
     story: [
@@ -1462,14 +1459,16 @@ export const AP2_CONTENT: Record<string, Ap2Content> = {
       {
         who: "Cherry Vanilla",
         time: "00:29:59",
-        quote: "And the first play I did was The Birth of a Nation by Wayne County back then, now Jayne County.",
+        quote:
+          "And the first play I did was The Birth of a Nation by Wayne County back then, now Jayne County.",
         on: "Cherry's first play",
         episode: "s03e05",
       },
       {
         who: "Dustin Pittman",
         time: "00:04:32",
-        quote: "You know, Jayne County, Wayne County, you know, everybody. You just didn't get into that back room.",
+        quote:
+          "You know, Jayne County, Wayne County, you know, everybody. You just didn't get into that back room.",
         on: "the back room",
         episode: "s04e05",
       },
@@ -1700,7 +1699,8 @@ export const AP2_CONTENT: Record<string, Ap2Content> = {
       {
         who: "Michael Schmidt",
         time: "00:13:11",
-        quote: "You know, I never really understood prior to being with Nikki that art was a way of life.",
+        quote:
+          "You know, I never really understood prior to being with Nikki that art was a way of life.",
         on: "art as a way of life",
         episode: "s02e06",
       },
@@ -1842,6 +1842,13 @@ export const AP2_CONTENT: Record<string, Ap2Content> = {
         quote:
           "It turned out to be George Michael's Too Funky video with all the supermodels and Connie Girl and Tyra and everybody.",
         on: "Too Funky",
+      },
+      {
+        who: "Lincoln Palsgrove IV",
+        episode: "s06e06",
+        time: "00:03:42",
+        quote: "Oh my God, yes, I have Connie right there.",
+        on: "the greatest door people",
       },
     ],
     hostQuotes: [
@@ -2071,6 +2078,14 @@ export const AP2_CONTENT: Record<string, Ap2Content> = {
         time: "00:26:17",
         quote: "And Jenny's in the Lower East Side Girls Club right now, still with her mom.",
         on: "the Girls Club",
+      },
+      {
+        who: "Kenneth Hash",
+        episode: "s06e10",
+        time: "00:21:20",
+        quote:
+          "Like I just got a text from Jenny this morning and and I was like, hey, just giving my undying love to her as we do all the time.",
+        on: "still in touch",
       },
     ],
     hostQuotes: [
@@ -2608,28 +2623,6 @@ export const AP2_CONTENT: Record<string, Ap2Content> = {
         on: "selling her vintage",
       },
       {
-        who: "Richie Rich",
-        episode: "s04e08",
-        time: "00:47:44",
-        quote:
-          "Paris I met at Pat Field's when she was fifteen, sixteen and she was like crying in the store because she couldn't buy everything she wanted",
-        on: "meeting Paris in the store",
-      },
-      {
-        who: "Kenneth Hash",
-        episode: "s06e10",
-        time: "00:08:50",
-        quote: "I was a buyer there. I was not the buyer. I was a buyer, you know?",
-        on: "buying for the store, 1992-97",
-      },
-      {
-        who: "Miss Guy",
-        episode: "s03e10",
-        time: "00:10:44",
-        quote: "She ran the makeup counter at Pat Field's for like second half of the 80s.",
-        on: "Lauren Pine at the store",
-      },
-      {
         who: "Larry Tee",
         time: "00:24:18",
         quote: "She was the stylist with Pat for Sex in the City.",
@@ -2658,6 +2651,20 @@ export const AP2_CONTENT: Record<string, Ap2Content> = {
           "One day, Farrah Fawcett came into Pat's store and I had bootleg T-shirts like little tiny T-shirts from Charlie's Angels, and she told me that I own the rights to that and I'm not getting paid.",
         on: "a bootleg T-shirt",
         episode: "s06e10",
+      },
+      {
+        who: "Connie Fleming",
+        episode: "s02e05",
+        time: "00:28:40",
+        quote: "Um the Patricia Field ball.",
+        on: "where she was discovered",
+      },
+      {
+        who: "Zaldy",
+        episode: "s04e04",
+        time: "00:23:03",
+        quote: "Named Perfidia, who worked at Pat Field's doing a wig and makeup bar.",
+        on: "the wig and make-up bar",
       },
     ],
     story: [
@@ -3113,9 +3120,17 @@ export const AP2_CONTENT: Record<string, Ap2Content> = {
       {
         who: "Michael Musto",
         time: "00:56:28",
-        quote: "It was a club co-owned by Eric Goode who went on to direct Tiger King. He made it big too.",
+        quote:
+          "It was a club co-owned by Eric Goode who went on to direct Tiger King. He made it big too.",
         on: "Area and Tiger King",
         episode: "s01e02",
+      },
+      {
+        who: "Christina Visca",
+        episode: "s06e02",
+        time: "00:37:58",
+        quote: "It was Steve Lewis and Eric Goode helped.",
+        on: "Club USA",
       },
     ],
     story: [
@@ -5533,6 +5548,13 @@ export const AP2_CONTENT: Record<string, Ap2Content> = {
         quote:
           "The club kid scene, yeah. And it starred me and Michael and Richie Rich and Junkie Jonathan and the twins. We were all sort of in it.",
         on: "Shampoo Horns",
+      },
+      {
+        who: "Kenneth Hash",
+        episode: "s06e10",
+        time: "00:03:41",
+        quote: "I believe I came and then Richie came.",
+        on: "coming from San Francisco",
       },
     ],
     hostQuotes: [
