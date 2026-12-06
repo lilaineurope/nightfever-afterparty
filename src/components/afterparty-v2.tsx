@@ -173,11 +173,6 @@ export function AfterpartyV2Page({ v }: { v: Ap2View }) {
   const [tab, setTab] = useState<Tab>("who");
   const [club, setClub] = useState<string | null>(null);
   const F = v.first;
-  const openClub = (name: string) => {
-    setClub(name);
-    setTab("timestamp");
-    document.getElementById("ap2-tabs")?.scrollIntoView({ behavior: "smooth", block: "start" });
-  };
   const toTimeline = () => {
     setTab("timeline");
     document.getElementById("ap2-tabs")?.scrollIntoView({ behavior: "smooth", block: "start" });
@@ -315,7 +310,7 @@ export function AfterpartyV2Page({ v }: { v: Ap2View }) {
           ))}
         </div>
         <div className="ap2-body">
-          {tab === "who" && <Who v={v} openClub={openClub} toTimeline={toTimeline} />}
+          {tab === "who" && <Who v={v} toTimeline={toTimeline} />}
           {tab === "timeline" && <TimelineTab v={v} />}
           {tab === "timestamp" && <TimestampTab v={v} club={club} setClub={setClub} />}
           {v.map && (
@@ -413,15 +408,7 @@ function QuoteStack({ all, ep }: { all: Ap2Quote[]; ep: string }) {
   );
 }
 
-function Who({
-  v,
-  openClub,
-  toTimeline,
-}: {
-  v: Ap2View;
-  openClub: (c: string) => void;
-  toTimeline: () => void;
-}) {
+function Who({ v, toTimeline }: { v: Ap2View; toTimeline: () => void }) {
   const F = v.first;
   const P = v.pronoun;
   const quotes = v.guestQuotes;
@@ -504,7 +491,10 @@ function Who({
               pic: p.pic,
               top: `${p.mentions}×`,
               foot: "",
-              said: momentsOf(v, p, { time: p.time, text: p.said || p.line || `${F} on ${p.name}` }),
+              said: momentsOf(v, p, {
+                time: p.time,
+                text: p.said || p.line || `${F} on ${p.name}`,
+              }),
               saidEp: v.id,
               saidHead: (
                 <>
@@ -531,22 +521,10 @@ function Who({
             <div>
               <H>Clubs</H>
               <ClubTickets v={v} />
-              {v.clubsRest.length > 0 && (
-                <p className="ap2-clubrest">
-                  Also in {P.their} episode:{" "}
-                  {v.clubsRest.map((c, i) => (
-                    <span key={c.name}>
-                      {i > 0 && (i === v.clubsRest.length - 1 ? " and " : ", ")}
-                      <Nm n={c} />
-                    </span>
-                  ))}
-                </p>
-              )}
               <p className="ap2-small">
-                {v.clubsTotal} club{v.clubsTotal === 1 ? "" : "s"} in {P.their} episode
-                {v.clubsTotal > v.clubs.length ? `, ${v.clubs.length} shown` : ""}. Click a ticket:
-                what was said, with the time codes, right under it. Click the club's name: its
-                page.
+                {v.clubs.length} club{v.clubs.length === 1 ? "" : "s"} in {P.their} episode. Click a
+                ticket: what was said, with the time codes, right under it. Click the club's name:
+                its page.
               </p>
             </div>
           )}
@@ -561,6 +539,7 @@ function Who({
                   <ExpandGrid
                     className="ap2-signs"
                     items={v.places}
+                    fit={v.placesFit}
                     keyOf={(p) => p.name}
                     fallbackCols={2}
                     cell={(p, i, isOpen, toggle) => (
@@ -593,15 +572,6 @@ function Who({
                       />
                     )}
                   />
-                  {v.placesMore > 0 && (
-                    <button
-                      type="button"
-                      className="ap2-more ap2-link"
-                      onClick={() => openClub("")}
-                    >
-                      + {v.placesMore} more places
-                    </button>
-                  )}
                 </>
               )}
               {v.placesAlso.length > 0 && (
@@ -621,6 +591,7 @@ function Who({
                   <ExpandGrid
                     className="ap2-invs"
                     items={v.events}
+                    fit={v.eventsFit}
                     keyOf={(p) => p.name}
                     fallbackCols={2}
                     cell={(p, _i, isOpen, toggle) => (
@@ -934,6 +905,7 @@ function ExpandHit({
 function ExpandGrid<X>({
   className,
   items,
+  fit,
   keyOf,
   fallbackCols,
   cell,
@@ -941,6 +913,8 @@ function ExpandGrid<X>({
 }: {
   className: string;
   items: X[];
+  /** Show this many, the rest open in place with "more" (baseline, Lisa 6 Dec 2026). */
+  fit?: number;
   keyOf: (x: X) => string;
   fallbackCols: number;
   cell: (x: X, i: number, open: boolean, toggle: () => void) => ReactNode;
@@ -948,20 +922,53 @@ function ExpandGrid<X>({
 }) {
   const [ref, cols] = useCols(fallbackCols);
   const [open, setOpen] = useState<string | null>(null);
-  const idx = items.findIndex((x) => keyOf(x) === open);
+  const [list, more] = useMore(items, fit);
+  const idx = list.findIndex((x) => keyOf(x) === open);
   return (
-    <div className={className} ref={ref}>
-      {withBoxUnderRow(
-        items.map((x, i) => {
-          const k = keyOf(x);
-          const isOpen = open === k;
-          return cell(x, i, isOpen, () => setOpen(isOpen ? null : k));
-        }),
-        idx,
-        cols,
-        idx >= 0 ? box(items[idx]!) : null,
-      )}
-    </div>
+    <>
+      <div className={className} ref={ref}>
+        {withBoxUnderRow(
+          list.map((x, i) => {
+            const k = keyOf(x);
+            const isOpen = open === k;
+            return cell(x, i, isOpen, () => setOpen(isOpen ? null : k));
+          }),
+          idx,
+          cols,
+          idx >= 0 ? box(list[idx]!) : null,
+        )}
+      </div>
+      {more}
+    </>
+  );
+}
+
+/** A list cut to line up with the box on the other side shows ALL its items anyway: the first `fit`, then a
+ *  "+ N more" button that opens the rest in place, and "less" folds them back (baseline, Lisa 6 Dec 2026: "always show
+ *  all clubs, when list has to adjust to list on the other side, just apply a 'more' button with a click and expand
+ *  principle"). Nothing is ever dropped silently. */
+function useMore<X>(items: X[], fit?: number): [X[], ReactNode] {
+  const [all, setAll] = useState(false);
+  if (fit == null || items.length <= fit) return [items, null];
+  return [
+    all ? items : items.slice(0, fit),
+    <MoreButton key="more" all={all} hidden={items.length - fit} onClick={() => setAll(!all)} />,
+  ];
+}
+
+function MoreButton({
+  all,
+  hidden,
+  onClick,
+}: {
+  all: boolean;
+  hidden: number;
+  onClick: () => void;
+}) {
+  return (
+    <button type="button" className="ap2-more ap2-link" aria-expanded={all} onClick={onClick}>
+      {all ? "less" : `+ ${hidden} more`}
+    </button>
   );
 }
 
@@ -972,84 +979,89 @@ function ClubTickets({ v }: { v: Ap2View }) {
   const P = v.pronoun;
   const [ref, cols] = useCols(2);
   const [open, setOpen] = useState<string | null>(null);
-  const shown = v.clubs.find((c) => c.name === open);
+  // Every club of the episode: the first clubsFit line up with Places and nights out, "more" opens the rest in place.
+  const [list, more] = useMore(v.clubs, v.clubsFit);
+  const shown = list.find((c) => c.name === open);
   // Every moment in this episode: its reference line, then the story and timeline lines that name the club.
   const said = shown ? momentsOf(v, shown, { time: shown.time, text: shown.line }) : [];
   return (
-    <div className="ap2-tix" ref={ref}>
-      {withBoxUnderRow(
-        v.clubs.map((c, i) => {
-          const isOpen = open === c.name;
-          return (
-            <div
-              key={c.name}
-              className={`ap2-tk ${c.bg ? "bg" : i % 2 ? "pk" : "bk"} ${isOpen ? "is-open" : ""}`}
-              style={
-                c.bg
-                  ? ({
-                      backgroundImage: `url(${c.bg})`,
-                      backgroundPosition: c.pos ?? "center",
-                    } as CSSProperties)
-                  : undefined
-              }
-            >
-              <ExpandHit
-                open={isOpen}
-                label={c.name}
-                onClick={() => setOpen(isOpen ? null : c.name)}
-              />
-              <div className="ap2-tkin">
-                {c.slug ? (
-                  <Link {...cardTo(c.slug)} className="ap2-tkn">
-                    {c.name}
-                  </Link>
-                ) : (
-                  <span className="ap2-tkn">{c.name}</span>
-                )}
-                <span className="ap2-tkl">{c.line}</span>
-                <button
-                  type="button"
-                  className="ap2-tkm"
-                  aria-expanded={isOpen}
+    <>
+      <div className="ap2-tix" ref={ref}>
+        {withBoxUnderRow(
+          list.map((c, i) => {
+            const isOpen = open === c.name;
+            return (
+              <div
+                key={c.name}
+                className={`ap2-tk ${c.bg ? "bg" : i % 2 ? "pk" : "bk"} ${isOpen ? "is-open" : ""}`}
+                style={
+                  c.bg
+                    ? ({
+                        backgroundImage: `url(${c.bg})`,
+                        backgroundPosition: c.pos ?? "center",
+                      } as CSSProperties)
+                    : undefined
+                }
+              >
+                <ExpandHit
+                  open={isOpen}
+                  label={c.name}
                   onClick={() => setOpen(isOpen ? null : c.name)}
-                >
-                  ▶ {P.their.toUpperCase()} MOMENTS {isOpen ? "▴" : "▾"}
-                </button>
-              </div>
-              {c.slug && (
-                <Link
-                  {...cardTo(c.slug)}
-                  className="ap2-tkside"
-                  aria-label={`${c.name}: club page`}
-                >
-                  CLUB PAGE →
-                </Link>
-              )}
-            </div>
-          );
-        }),
-        shown ? v.clubs.indexOf(shown) : -1,
-        cols,
-        shown && (
-          <SaidBox
-            head={
-              <>
-                {shown.slug ? (
-                  <Link {...cardTo(shown.slug)} className="ap2-nm">
-                    {shown.name}
+                />
+                <div className="ap2-tkin">
+                  {c.slug ? (
+                    <Link {...cardTo(c.slug)} className="ap2-tkn">
+                      {c.name}
+                    </Link>
+                  ) : (
+                    <span className="ap2-tkn">{c.name}</span>
+                  )}
+                  <span className="ap2-tkl">{c.line}</span>
+                  <button
+                    type="button"
+                    className="ap2-tkm"
+                    aria-expanded={isOpen}
+                    onClick={() => setOpen(isOpen ? null : c.name)}
+                  >
+                    ▶ {P.their.toUpperCase()} MOMENTS {isOpen ? "▴" : "▾"}
+                  </button>
+                </div>
+                {c.slug && (
+                  <Link
+                    {...cardTo(c.slug)}
+                    className="ap2-tkside"
+                    aria-label={`${c.name}: club page`}
+                  >
+                    CLUB PAGE →
                   </Link>
-                ) : (
-                  <b>{shown.name}</b>
-                )}{" "}
-                · {said.length} moment{said.length === 1 ? "" : "s"} in {P.their} episode
-              </>
-            }
-            ep={v.id}
-            said={said}
-          />
-        ),
-      )}
-    </div>
+                )}
+              </div>
+            );
+          }),
+          shown ? list.indexOf(shown) : -1,
+          cols,
+          shown && (
+            <SaidBox
+              head={
+                <>
+                  {shown.slug ? (
+                    <Link {...cardTo(shown.slug)} className="ap2-nm">
+                      {shown.name}
+                    </Link>
+                  ) : (
+                    <b>{shown.name}</b>
+                  )}{" "}
+                  · {said.length} moment{said.length === 1 ? "" : "s"} in {P.their} episode
+                </>
+              }
+              ep={v.id}
+              said={said}
+            />
+          ),
+        )}
+      </div>
+      {more}
+    </>
   );
 }
 
@@ -1289,6 +1301,8 @@ function LibraryJukebox({ v }: { v: Ap2View }) {
   const jbRef = useRef<HTMLDivElement>(null);
   const sleeveRef = useRef<HTMLDivElement>(null);
   const [n, setN] = useState(Math.min(7, v.clips.length));
+  // "more" opens the clips past the fit in place (baseline, Lisa 6 Dec 2026).
+  const [all, setAll] = useState(false);
   const hasLib = v.inside.length + v.library.length > 0;
   useIso(() => {
     const fit = () => {
@@ -1296,6 +1310,10 @@ function LibraryJukebox({ v }: { v: Ap2View }) {
       const J = jbRef.current;
       if (!J) return;
       const rows = [...J.querySelectorAll<HTMLElement>(".ap2-jr")];
+      if (all) {
+        rows.forEach((r) => (r.hidden = false));
+        return;
+      }
       const base = Math.min(7, rows.length);
       if (!L || window.innerWidth <= 860) {
         rows.forEach((r, i) => (r.hidden = i >= base));
@@ -1319,7 +1337,7 @@ function LibraryJukebox({ v }: { v: Ap2View }) {
     window.addEventListener("resize", fit);
     document.fonts?.ready.then(fit);
     return () => window.removeEventListener("resize", fit);
-  }, [v.clips.length, v.inside.length, v.library.length]);
+  }, [v.clips.length, v.inside.length, v.library.length, all]);
   // Baseline v3 (Lisa 4 Dec 2026): the xerox cut-out stands on the pink band, right-aligned, as big as
   // the sleeve allows: whole head and both shoulders, never cropped. Its see-through corners may pass
   // behind the name and the clip line, but no visible pixel touches them (checked row by row on the
@@ -1479,16 +1497,19 @@ function LibraryJukebox({ v }: { v: Ap2View }) {
             {v.clips.length > 0 && (
               <>
                 <p className="ap2-sm">
-                  SIDE A · in episode order · {n} of {v.clips.length}
+                  SIDE A · in episode order · {all ? v.clips.length : n} of {v.clips.length}
                 </p>
                 {v.clips.map((c, i) => (
-                  <div key={i} className="ap2-jr" hidden={i >= n}>
+                  <div key={i} className="ap2-jr" hidden={!all && i >= n}>
                     <T ep={v.id} t={c.time} />
                     <span>
                       <b>{c.name}</b> · {c.title}
                     </span>
                   </div>
                 ))}
+                {n < v.clips.length && (
+                  <MoreButton all={all} hidden={v.clips.length - n} onClick={() => setAll(!all)} />
+                )}
                 <Link
                   to="/jukebox"
                   search={{ afterparty: v.id } as never}
@@ -1529,7 +1550,12 @@ const whoOf = (r: Ap2TimeRow): Who =>
   r.who === "h" ? (HOSTS.find(([, , re]) => re.test(r.speaker ?? ""))?.[0] ?? "james") : r.who;
 /** A host's first name(s): "Fenton Bailey or Randy Barbato" -> "Fenton or Randy". */
 const hostName = (s?: string) =>
-  s ? s.split(/\s+or\s+/).map((n) => n.split(" ")[0]).join(" or ") : "James";
+  s
+    ? s
+        .split(/\s+or\s+/)
+        .map((n) => n.split(" ")[0])
+        .join(" or ")
+    : "James";
 
 function TimelineTab({ v }: { v: Ap2View }) {
   const F = v.first;
@@ -1556,7 +1582,13 @@ function TimelineTab({ v }: { v: Ap2View }) {
         <div className="ap2-filters">
           {(["all", ...order] as const).map((k) => (
             <button key={k} type="button" className={f === k ? "on" : ""} onClick={() => setF(k)}>
-              {k === "all" ? "Everything" : k === "o" ? "Other guests" : k === "d" ? "With a date we know" : label(k)}{" "}
+              {k === "all"
+                ? "Everything"
+                : k === "o"
+                  ? "Other guests"
+                  : k === "d"
+                    ? "With a date we know"
+                    : label(k)}{" "}
               <small>{k === "all" ? v.timeline.length : count(k)}</small>
             </button>
           ))}

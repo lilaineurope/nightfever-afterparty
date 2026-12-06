@@ -40,7 +40,7 @@ export type Ap2Content = {
   story: { when: string; text: string; time: string }[];
   /** Ticket lines under a club's name ("SHE DANCED ON THE BAR"). */
   clubLines?: Record<string, string>;
-  /** Guest-only: this many club tickets (default 6); the clubs left over are listed by name under the tickets. */
+  /** Guest-only: this many club tickets + 4 show before "more" (default 6 + 4 = 10); the rest open in place. */
   clubsShown?: number;
   /** Guest-only: more than 6 guest quotes, to fill a gap in the quote stack. */
   quotesMax?: number;

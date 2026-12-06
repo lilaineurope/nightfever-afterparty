@@ -128,7 +128,14 @@ export type Ap2Line = Ap2Name & {
   mentions?: number | undefined;
   area?: string | undefined;
   /** A picture or logo behind the box (Lisa 5 Dec 2026). */
-  pic?: { src: string; pos?: string | undefined; credit?: string | undefined; logo?: boolean | undefined } | undefined;
+  pic?:
+    | {
+        src: string;
+        pos?: string | undefined;
+        credit?: string | undefined;
+        logo?: boolean | undefined;
+      }
+    | undefined;
 };
 
 export type Ap2Tile = {
@@ -234,13 +241,17 @@ export type Ap2View = {
   peopleTotal: number;
   andPeople: Ap2Name[];
   work: Ap2Work[];
+  /** Every club of the episode (baseline, Lisa 6 Dec 2026: "always show all clubs"). */
   clubs: Ap2Ticket[];
-  clubsTotal: number;
-  clubsRest: Ap2Name[];
+  /** How many tickets show before "more" (they line up with Places and nights out). */
+  clubsFit: number;
+  /** Every spot of the episode; placesFit show before "more". */
   places: Ap2Line[];
-  placesMore: number;
+  placesFit: number;
   placesAlso: Ap2Name[];
+  /** Every night out of the episode; eventsFit show before "more". */
   events: Ap2Line[];
+  eventsFit: number;
   inside: Ap2Tile[];
   library: Ap2Tile[];
   hasLibraryPage: boolean;
