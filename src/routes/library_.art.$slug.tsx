@@ -103,7 +103,7 @@ function ArtPage() {
             >
               {v.piece !== v.name && v.kind.startsWith("Club") ? (
                 <>
-                  {v.piece}
+                  {v.piece}{" "}
                   <span className="art-title-sub">
                     at{" "}
                     <a href={v.href} className="art-name">

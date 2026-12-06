@@ -24,6 +24,9 @@ export const ROLE_LINES: Record<string, string> = {
   "tish-gervais": "Brian Belovitch's name in the 70s and 80s",
   // Search Console 24-30 Nov 2026: two clicks on the Library page of Musto's piece.
   "the-death-of-downtown": "Village Voice, 1987",
+  // Search pages, 6 Dec 2026 (first Google click, Search Console 28 Nov-4 Dec): the title read "Bad Boy nights at
+  // Danceteria - Event" and the description only "Trey's", so nothing said whose night it was (S04E07 Trey Speegle, S01E05).
+  "bad-boy-nights-at-danceteria": "Trey Speegle's men-only show",
 
   // Living-person pages
   "kim-hastreiter": "co-founder of Paper magazine",

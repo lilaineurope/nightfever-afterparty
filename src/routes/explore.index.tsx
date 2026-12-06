@@ -120,6 +120,7 @@ function ExplorePage() {
       <section className="page-head px-4 text-center">
         <h1 className="timeline-title">
           <span className="timeline-strip timeline-strip-ink">Everything</span>
+          {" "}
           <br />
           <span className="timeline-strip timeline-strip-pink">A–Z</span>
         </h1>

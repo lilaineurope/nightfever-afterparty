@@ -46,6 +46,7 @@ function HallOfFamePage() {
       <section className="page-head px-4 text-center">
         <h1 className="timeline-title">
           <span className="timeline-strip timeline-strip-ink">The AFTERPARTY</span>
+          {" "}
           <br />
           <span className="timeline-strip timeline-strip-pink">Hall of Fame</span>
         </h1>

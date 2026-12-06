@@ -136,14 +136,16 @@ const EPISODE_TOPICS: Record<string, string> = {
 };
 
 /** A page title Google shows whole (SEO check, 29 Nov 2026: 521 titles were cut off): the first of `mains` that fits in
- *  about 65 characters with " | Night Fever AFTERPARTY", else with " | Night Fever", else on its own; the last one cut at
- *  a word when nothing fits. Put the fullest wording first ("Peppo Vanini – co-owner of Xenon") and shorter ones after. */
+ *  about 65 characters with " | Night Fever AFTERPARTY", else with " | Night Fever", else on its own. Put the fullest
+ *  wording first ("Peppo Vanini – co-owner of Xenon") and shorter ones after. When even the last one is too long, it stays
+ *  whole (search pages, 6 Dec 2026): Google trims what it shows by itself, but a title we cut ourselves lost the words
+ *  people search for - "Gabriel Rotello's Downtown Dukes & Divas Show at Limelight in…" dropped the year and the "…"
+ *  replaced nothing a searcher types. 22 pages, mostly Nelson Sullivan's tapes and Studio 54 / Palladium cards. */
 export function siteTitle(mains: string | string[], max = 65): string {
   const list = typeof mains === "string" ? [mains] : mains;
   for (const main of list)
     for (const end of [" | Night Fever AFTERPARTY", " | Night Fever", ""]) if (main.length + end.length <= max) return main + end;
-  const last = list[list.length - 1]!;
-  return last.slice(0, max - 1).replace(/[\s,;:–-]+\S*$/, "") + "…";
+  return list[list.length - 1]!;
 }
 
 /** A search description within about 158 characters (SEO check, 29 Nov 2026: Library pages ran to 175): `lead` with the

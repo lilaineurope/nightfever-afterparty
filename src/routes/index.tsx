@@ -33,8 +33,10 @@ function Index() {
           <p className="font-type text-lg">Clubkid Culture Archive</p>
           <h1 className="mt-3 text-[clamp(2.4rem,13cqw,8.5rem)] leading-[0.86] tracking-[-0.02em]">
             Night
+            {" "}
             <br />
             Fever
+            {" "}
             <br />
             {/* "Afterparty" box (Lisa, 21 Oct): solid pink letters on a black box, straight since 4 Dec 2026 (Lisa: no tilted boxes), whose offset shadow is cut
                 out of a halftone photocopy of the jukebox collage */}

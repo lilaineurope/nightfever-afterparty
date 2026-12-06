@@ -318,6 +318,7 @@ function MapPage() {
         <MapHeader pins={headerPins} />
         <h1 className="timeline-title map-hdr-title">
           <span className="timeline-strip timeline-strip-ink">The scene,</span>
+          {" "}
           <br />
           <span className="timeline-strip timeline-strip-pink">pinned</span>
         </h1>

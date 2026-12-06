@@ -40,6 +40,7 @@ function GuestbookPage() {
       <section className="page-head gb-head px-4 text-center">
         <h1 className="timeline-title">
           <span className="timeline-strip timeline-strip-ink">Sign the</span>
+          {" "}
           <br />
           <span className="timeline-strip timeline-strip-pink">guestbook</span>
         </h1>
