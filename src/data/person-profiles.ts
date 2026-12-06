@@ -68,7 +68,8 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
     // Already in the S05E07b AFTERPARTY playlist.
     // Living people baseline, run 1 (Lisa 5 Dec 2026: "apply baseline to all people pages"): videos found on YouTube 6 Dec 2026,
     // each description read; `at` = the A–Z places the description names (the video shows on those pages too).
-    // Same order as Lisa's YouTube playlist (UNLISTED, 6 Dec 2026): add playlist: "https://www.youtube.com/playlist?list=PLI346pL_fi-U" once she says "playlists public".
+    // Lisa's YouTube playlist, same order, PUBLIC since 6 Dec 2026 (decision card: "Make all 7 public").
+    playlist: "https://www.youtube.com/playlist?list=PLI346pL_fi-U",
     videos: [
       { id: "j164z_j1U-U", title: "Jennifer Banash on the feminist stories in her books and her life (You, Me, and The Girls Podcast)" },
       { id: "Ezn9QafwkzE", title: "Caroline Leavitt talks with Jennifer Banash about her new novel (A Mighty Blaze)" },
@@ -472,7 +473,8 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
     rooms: ["Area", "The World", "The Tunnel"],
     // Living people baseline, run 1 (Lisa 5 Dec 2026: "apply baseline to all people pages"): videos found on YouTube 6 Dec 2026,
     // each description read; `at` = the A–Z places the description names (the video shows on those pages too).
-    // Same order as Lisa's YouTube playlist (UNLISTED, 6 Dec 2026): add playlist: "https://www.youtube.com/playlist?list=PLXwmoIHOnfM4" once she says "playlists public".
+    // Lisa's YouTube playlist, same order, PUBLIC since 6 Dec 2026 (decision card: "Make all 7 public").
+    playlist: "https://www.youtube.com/playlist?list=PLXwmoIHOnfM4",
     videos: [
       { id: "70y0V4ghLr0", title: "Stephan on Nedjeljom u 2, Croatian TV - the whole episode" },
       { id: "Ev6bAUrW00s", title: "Stephan remembers Studio 54: Elton John, Versace and a white horse (Podcast Inkubator, in Croatian)", at: ["Studio 54"] },
@@ -530,7 +532,8 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
     rooms: ["Paper", "SoHo Weekly News", "CalArts"],
     // Living people baseline, run 1 (Lisa 5 Dec 2026: "apply baseline to all people pages"): videos found on YouTube 6 Dec 2026,
     // each description read; `at` = the A–Z places the description names (the video shows on those pages too).
-    // Same order as Lisa's YouTube playlist (UNLISTED, 6 Dec 2026): add playlist: "https://www.youtube.com/playlist?list=PLBuc1a73VaSA" once she says "playlists public".
+    // Lisa's YouTube playlist, same order, PUBLIC since 6 Dec 2026 (decision card: "Make all 7 public").
+    playlist: "https://www.youtube.com/playlist?list=PLBuc1a73VaSA",
     videos: [
       { id: "FNPmdSPmdCE", title: "STUFF: A New York Life of Cultural Chaos - Kim's book (Artbook | D.A.P.)" },
       { id: "RtpoiowG5C8", title: "Kim on Design Matters with Debbie Millman: Paper, downtown and STUFF" },
@@ -1253,7 +1256,8 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
     rooms: ["The Village Voice", "Vogue"],
     // Living people baseline, run 1 (Lisa 5 Dec 2026: "apply baseline to all people pages"): videos found on YouTube 6 Dec 2026,
     // each description read; `at` = the A–Z places the description names (the video shows on those pages too).
-    // Same order as Lisa's YouTube playlist (UNLISTED, 6 Dec 2026): add playlist: "https://www.youtube.com/playlist?list=PLcyPvYb8GGlQ" once she says "playlists public".
+    // Lisa's YouTube playlist, same order, PUBLIC since 6 Dec 2026 (decision card: "Make all 7 public").
+    playlist: "https://www.youtube.com/playlist?list=PLcyPvYb8GGlQ",
     videos: [
       { id: "OV82t-5A5cY", title: "Inside Lynn's wardrobe and archive (Closet Bazaar, ReSee)" },
       { id: "kNcuzvM58QQ", title: "Lynn receives the CFDA Media Award from Harold Koda (2019)" },
@@ -2815,6 +2819,8 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
     also: { heading: "The crowd", names: ["Nelson Sullivan", "Larry Tee", "RuPaul", "Lady Bunny", "Alexis DiBiasio", "Linda Simpson"] },
     // Living people baseline, rule 4 (Lisa, 5 Dec 2026): videos of Lahoma on YouTube, mostly Nelson Sullivan's tapes
     // (5ninthavenueproject) and Funtone's. Left out under the living-people rule: the drug and police-stop tapes.
+    // Lisa's YouTube playlist, same order, PUBLIC since 6 Dec 2026 (decision card: "Make all 7 public").
+    playlist: "https://www.youtube.com/playlist?list=PLHEaeVklJJTs",
     videos: [
       { id: "fG-XvXrLrIo", title: "Lahoma van Zandt sings \"Angel of the Morning\" at the Pyramid Club (1985)", at: ["Pyramid Club"] },
       { id: "dlssfzFyWdI", title: "RuPaul and Lahoma walk from Times Square to the East Village (1986)", at: ["Times Square", "East Village"] },
@@ -2866,7 +2872,8 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
     rooms: ["Beige", "Club USA", "Le Bain"], // B Bar is the Bowery Bar card, same pin as Beige: one pin
     // Living people baseline, run 1 (Lisa 5 Dec 2026: "apply baseline to all people pages"): videos found on YouTube 6 Dec 2026,
     // each description read; `at` = the A–Z places the description names (the video shows on those pages too).
-    // Same order as Lisa's YouTube playlist (UNLISTED, 6 Dec 2026): add playlist: "https://www.youtube.com/playlist?list=PLLqaEwCmUhuU" once she says "playlists public".
+    // Lisa's YouTube playlist, same order, PUBLIC since 6 Dec 2026 (decision card: "Make all 7 public").
+    playlist: "https://www.youtube.com/playlist?list=PLLqaEwCmUhuU",
     videos: [
       { id: "d933RAIG-vc", title: "Walking to The World with Erich in 1985, to see Dean Johnson perform (Nelson Sullivan)", at: ["The World"] },
       { id: "hHdjkX1Z5vE", title: "An evening at Nirvana in Times Square with Randy & Fenton, Christina and Erich (Nelson Sullivan)", at: ["Times Square"] },
@@ -2965,7 +2972,8 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
     rooms: ["Manhattan Cable", "Love Ball"],
     // Living people baseline, run 1 (Lisa 5 Dec 2026: "apply baseline to all people pages"): videos found on YouTube 6 Dec 2026,
     // each description read; `at` = the A–Z places the description names (the video shows on those pages too).
-    // Same order as Lisa's YouTube playlist (UNLISTED, 6 Dec 2026): add playlist: "https://www.youtube.com/playlist?list=PLbgplhQOdo_I" once she says "playlists public".
+    // Lisa's YouTube playlist, same order, PUBLIC since 6 Dec 2026 (decision card: "Make all 7 public").
+    playlist: "https://www.youtube.com/playlist?list=PLbgplhQOdo_I",
     videos: [
       { id: "1naVgSsr_dA", title: "Manhattan Cable, season 1, episode 1 (1991), hosted by Laurie" },
       { id: "WWdv4vf03GQ", title: "Manhattan Cable: Laurie meets Queerdonna, the ultimate Madonna fan (1991)" },
