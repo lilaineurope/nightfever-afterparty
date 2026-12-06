@@ -18,7 +18,16 @@ export const AP2_CONTENT_S5: Record<string, Ap2Content> = {
     ],
     quoteOn: "on saying yes",
     wear: ["turquoise frames", "lipstick red", "polka black", "stripe white"],
-    guestQuotes: [],
+    guestQuotes: [
+      {
+        who: "Chi Chi Valenti",
+        episode: "s06e03",
+        time: "00:50:58",
+        quote:
+          "And when it began, it was just a few tables at Nell's on a Tuesday night when absolutely no one was there. And Nell gave us this little budget and microphones.",
+        on: "Jackie 60's first Tuesdays at Nell's",
+      },
+    ],
     hostQuotes: [
       {
         who: "Randy Barbato",

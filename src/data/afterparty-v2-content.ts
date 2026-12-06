@@ -1081,6 +1081,13 @@ export const AP2_CONTENT: Record<string, Ap2Content> = {
         on: "DJs becoming the stars",
         episode: "s06e06",
       },
+      {
+        who: "Desi Santiago",
+        episode: "s06e09",
+        time: "00:42:28",
+        quote: "But you had to like Moby performed and like, I think Perry Farrell.",
+        on: "Woodstock 99",
+      },
     ],
     hostQuotes: [
       {
@@ -1233,6 +1240,13 @@ export const AP2_CONTENT: Record<string, Ap2Content> = {
           "I brought my friends down to perform like Joey and Varla and Coco Prue and, you know, Dina Martina, so, and they would always stay with us.",
         on: "bringing friends to perform",
         episode: "s06e05",
+      },
+      {
+        who: "Sally Randall",
+        episode: "s06e07",
+        time: "00:28:46",
+        quote: "Yeah, and uh Joey Arias was the executioner.",
+        on: "her Jesus Christ Superstar lip-sync opera",
       },
     ],
     story: [
@@ -2086,6 +2100,21 @@ export const AP2_CONTENT: Record<string, Ap2Content> = {
         quote:
           "Like I just got a text from Jenny this morning and and I was like, hey, just giving my undying love to her as we do all the time.",
         on: "still in touch",
+      },
+      {
+        who: "Christina Visca",
+        episode: "s06e02",
+        time: "00:50:12",
+        quote: "I see Jenny a lot. Jenny lives right here in Stuy Town.",
+        on: "neighbours in Stuy Town",
+      },
+      {
+        who: "Christopher Comp",
+        episode: "s05e07a",
+        time: "00:31:52",
+        quote:
+          "look at Jenny Talia, you know in her contributions to Society, you know, those are amazing amazing things",
+        on: "what the Club Kids did next",
       },
     ],
     hostQuotes: [
@@ -3132,6 +3161,14 @@ export const AP2_CONTENT: Record<string, Ap2Content> = {
         quote: "It was Steve Lewis and Eric Goode helped.",
         on: "Club USA",
       },
+      {
+        who: "Desi Santiago",
+        episode: "s06e09",
+        time: "00:22:29",
+        quote:
+          "And Eric, I think Eric Goode had gone in and like designed it at that point. And he really played into like the industrialness of it.",
+        on: "designing The Building",
+      },
     ],
     story: [
       { when: "California", text: "Grows up there; a short stint at Parsons", time: "00:01:15" },
@@ -3284,6 +3321,14 @@ export const AP2_CONTENT: Record<string, Ap2Content> = {
         time: "00:10:22",
         quote: "And so I started going there and I saw Larry Tee",
         on: "La Palace de Beauté",
+      },
+      {
+        who: "Kenneth Hash",
+        episode: "s06e10",
+        time: "00:06:04",
+        quote:
+          "I talked to Larry yesterday and I told him about it because he's, um, I texted him or he texted me and we were talking about it",
+        on: "still in touch",
       },
     ],
     hostQuotes: [
@@ -5180,6 +5225,36 @@ export const AP2_CONTENT: Record<string, Ap2Content> = {
           "So, actually, I remember Zaldy dressed up as a zebra and Zaldy was dancing in a cage in this outfit.",
         on: "Zaldy in a cage",
       },
+      {
+        who: "Susanne Bartsch",
+        episode: "s02e03",
+        time: "00:54:53",
+        quote:
+          "I mean, one thing I really loved about the club life was club life and my work was working with Mathu and Zaldy.",
+        on: "her party invitations",
+      },
+      {
+        who: "Raja",
+        episode: "s06e04",
+        time: "00:41:32",
+        quote:
+          "I had a binder that I held a picture of Mathu and Zaldy that I had found in a magazine. In high school, I'm talking like I'm 15.",
+        on: "the picture in her school binder",
+      },
+      {
+        who: "Waltpaper",
+        episode: "s01e06",
+        time: "00:49:36",
+        quote: "And then Mathu and Zaldy were walking by because they were rehearsing for a",
+        on: "rehearsing at Club USA",
+      },
+      {
+        who: "Connie Fleming",
+        episode: "s02e05",
+        time: "00:16:12",
+        quote: "Third Miss Boybar, Perfidia found Zaldy.",
+        on: "the third Miss Boy Bar",
+      },
     ],
     hostQuotes: [
       {
@@ -5449,6 +5524,13 @@ export const AP2_CONTENT: Record<string, Ap2Content> = {
           "So, you know who gave me the idea, actually, to approach Tabboo! was Trey Speegle. Because I was doing freelance work with Trey.",
         on: "the idea for the Pride float",
       },
+      {
+        who: "April Palmieri",
+        episode: "s05e08",
+        time: "00:27:58",
+        quote: "And then he's on the back cover of the Polaroids book by Trey Speegle.",
+        on: "the Polaroids book",
+      },
     ],
     hostQuotes: [
       {
@@ -5555,6 +5637,14 @@ export const AP2_CONTENT: Record<string, Ap2Content> = {
         time: "00:03:41",
         quote: "I believe I came and then Richie came.",
         on: "coming from San Francisco",
+      },
+      {
+        who: "Joey Arias",
+        episode: "s01e10",
+        time: "00:52:20",
+        quote:
+          "And I started, you know, Richie Rich and so and so. And I started becoming friends with some of them.",
+        on: "befriending the Club Kids",
       },
     ],
     hostQuotes: [
@@ -5747,6 +5837,22 @@ export const AP2_CONTENT: Record<string, Ap2Content> = {
           "he made quite a famous documentary-style TV show called Made for TV with Ann Magnuson, where she performs as all of these different characters.",
         on: "Made for TV",
         episode: "s04e07",
+      },
+      {
+        who: "April Palmieri",
+        episode: "s05e08",
+        time: "00:16:13",
+        quote:
+          'And from Club 57, we had, Ann Magnuson started "The Ladies Auxiliary of the Lower East Side."',
+        on: "the Ladies Auxiliary",
+      },
+      {
+        who: "Rudolf Piper",
+        episode: "s01e07",
+        time: "01:02:24",
+        quote:
+          "I remember, for instance, uh, Ann Magnuson, you know, she is she was unbelievable, she did great. Shows with Joey Arias. Then one day she came and said, I want to make an accordion show inside the elevator of the Danceteria. I said, Great.",
+        on: "the accordion in the Danceteria elevator",
       },
     ],
     hostQuotes: [

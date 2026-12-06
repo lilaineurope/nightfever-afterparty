@@ -368,6 +368,14 @@ export const AP2_CONTENT_S6: Record<string, Ap2Content> = {
         on: "Nora's show",
         episode: "s04e07",
       },
+      {
+        who: "Lincoln Palsgrove IV",
+        episode: "s06e06",
+        time: "01:04:55",
+        quote:
+          "So I'm glad to hear you've got Nora Burns coming on because she's still out there doing her thing, which is just amazing and magical.",
+        on: "keeping the stories alive",
+      },
     ],
     hostQuotes: [
       {
@@ -811,6 +819,14 @@ export const AP2_CONTENT_S6: Record<string, Ap2Content> = {
         quote:
           "like me and Desi and Earl, we liked to be right in the middle of the crowd of all the testosterone and the sweaty boys from Staten Island, you know, and we were ritualizing, you know.",
         on: "the Limelight dance floor",
+      },
+      {
+        who: "Mickey Boardman",
+        episode: "s04e02",
+        time: "01:01:39",
+        quote:
+          "James and Michael and Walt and Desi. I mean, those, you know, those are icons of, you know, of nightlife",
+        on: "icons of nightlife",
       },
     ],
     hostQuotes: [
