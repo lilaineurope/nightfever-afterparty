@@ -5,6 +5,7 @@ import { CoverFace } from "@/components/cover-face";
 import { ClubLibrary } from "@/components/club-library";
 import { linkToSlug, useLinks } from "@/lib/link-index";
 import type { NightPageView } from "@/lib/card-view";
+import { songKey } from "@/data/club-night-labels";
 
 const h = "text-xs font-semibold uppercase tracking-[0.2em] text-pink";
 
@@ -28,7 +29,7 @@ export function NightPageSections({ v, name }: { v: NightPageView; name: string 
               <li key={s.title} className="jbx-strip">
                 <Link
                   to="/jukebox"
-                  search={{ club: v.club }}
+                  search={{ club: v.club, song: songKey(s.title) }}
                   className="jbx-big"
                   aria-label={`Play ${s.title} in the Jukebox`}
                   title="Play it in the Jukebox"

@@ -1,7 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import type { ClubNight } from "@/data/club-nights";
 import { LpCover } from "@/components/media-covers";
-import { KIND_LABEL, playlistUrl } from "@/data/club-night-labels";
+import { KIND_LABEL, playlistUrl, songKey } from "@/data/club-night-labels";
 
 /** "A night at <club> sounded like this" on the club's A–Z card (Lisa, 30 Oct 2026): a taster - the club night itself lives in the
  *  Jukebox (/jukebox?club=<slug>), where every song plays with why it is here and its sources. */
@@ -18,11 +18,11 @@ export function ClubNightPlaylist({ night, side = false }: { night: ClubNight; s
         A night at {night.club} sounded like this
       </h2>
       <p className="mt-3 max-w-3xl text-sm leading-relaxed text-muted-foreground">{night.note}</p>
-      {/* Music as LP sleeves (Lisa, 4 Dec 2026): each one opens the club night in the Jukebox. */}
+      {/* Music as LP sleeves (Lisa, 4 Dec 2026): each one opens the club night in the Jukebox with that song cued (6 Dec 2026). */}
       <ol className={side ? "club-lps club-lps-side" : "club-lps"}>
         {first.map((s, i) => (
           <li key={`${s.title}-${s.artist}`}>
-            <Link to="/jukebox" search={{ club: night.slug }} className="block" aria-label={`${s.title} by ${s.artist} - play it in the Jukebox`}>
+            <Link to="/jukebox" search={{ club: night.slug, song: songKey(s.title) }} className="block" aria-label={`${s.title} by ${s.artist} - play it in the Jukebox`}>
               <LpCover name={s.title} artist={s.artist} year={s.year} src={s.cover} tag={KIND_LABEL[s.kind]} tint={i} />
             </Link>
           </li>

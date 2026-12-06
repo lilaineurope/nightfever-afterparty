@@ -25,7 +25,7 @@ const loadPage = () =>
 
 // Shareable links (Lisa, 28 Oct 2026): tapping a polaroid puts the Afterparty in the address, /jukebox?afterparty=s05e04,
 // so the link opens the Jukebox on that Afterparty's playlist (and a shared link shows the guest's share picture).
-type Search = { afterparty?: string; show?: "clubs"; club?: string };
+type Search = { afterparty?: string; show?: "clubs"; club?: string; song?: string };
 
 export const Route = createFileRoute("/jukebox")({
   staticData: { sitemap: true },
@@ -37,6 +37,8 @@ export const Route = createFileRoute("/jukebox")({
     // A playlist description's spelling (?club=regines) opens the same night as the card slug.
     ...(typeof s["club"] === "string" ? { club: CLUB_NIGHT_ALIASES[s["club"]] ?? s["club"] } : {}),
     ...(s["show"] === "clubs" ? { show: "clubs" as const } : {}),
+    // A song box on a club page, a night page or Random night out cues that song (songKey in club-night-labels.ts).
+    ...(typeof s["club"] === "string" && typeof s["song"] === "string" ? { song: s["song"] } : {}),
   }),
   loaderDeps: ({ search }) => ({ afterparty: search.afterparty, club: search.club }),
   loader: async ({ deps }) => {
@@ -104,7 +106,7 @@ export const Route = createFileRoute("/jukebox")({
 });
 
 function JukeboxPage() {
-  const { afterparty, show, club } = Route.useSearch();
+  const { afterparty, show, club, song } = Route.useSearch();
   const { page } = Route.useLoaderData();
   const navigate = useNavigate({ from: "/jukebox" });
   // A picked club swaps the disco ball for a picture from inside that club (Lisa, 2 Nov 2026).
@@ -117,7 +119,7 @@ function JukeboxPage() {
       {/* Disco-ball close-up header (Lisa, 29 Oct 2026): the mirror tiles fill the header as the pattern, photocopied like the
           Timeline and the polaroids, fading out in pixels behind the list. Made by scripts/jukebox-disco from a Gemini picture. */}
       <section className="px-4 pb-16 sm:px-6">
-        <JukeboxMachine items={page.items} books={page.books} stats={page.stats} clipSlugs={page.clipSlugs} covers={page.covers} initialEpisode={afterparty} initialFilter={show} initialClub={club} onPickEpisode={(id) => void navigate({ search: id ? { afterparty: id } : {}, replace: true, resetScroll: false })} onPickClub={(slug) => void navigate({ search: slug ? { club: slug } : {}, replace: true, resetScroll: false })} />
+        <JukeboxMachine items={page.items} books={page.books} stats={page.stats} clipSlugs={page.clipSlugs} covers={page.covers} initialEpisode={afterparty} initialFilter={show} initialClub={club} initialSong={song} onPickEpisode={(id) => void navigate({ search: id ? { afterparty: id } : {}, replace: true, resetScroll: false })} onPickClub={(slug) => void navigate({ search: slug ? { club: slug } : {}, replace: true, resetScroll: false })} />
         <p className="mx-auto mt-8 max-w-2xl text-center text-sm leading-relaxed text-muted-foreground">
           Every song, record, band and sound that comes up in the interviews - the playlist of the night, Afterparty by Afterparty. The screen shows a
           different video every day. The jukebox fills itself from my episode indexes, so every new Afterparty adds its songs. Nothing is hosted

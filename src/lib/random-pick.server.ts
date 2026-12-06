@@ -13,6 +13,7 @@ import { MEMORIAM } from "@/data/memoriam";
 import { CLUB_PROFILES } from "@/data/club-profiles";
 import { CLUB_TICKETS } from "@/data/club-tickets";
 import { CLUB_NIGHTS } from "@/data/club-nights";
+import { songKey } from "@/data/club-night-labels";
 import { BOOK_SHELVES, bookClub, type CollectionItem } from "@/data/collections";
 import { epCode, postKind, ticketPrint } from "@/lib/object-print";
 import { movingImages, SCREEN_SHELVES } from "@/data/moving-images";
@@ -148,7 +149,8 @@ function buildPools(): Pools {
         tag: `Song · ${night.club}`,
         name: title,
         ...(sleeve ? { pic: { src: sleeve.src } } : {}),
-        href: `/jukebox?club=${night.slug}`,
+        // The song itself, cued on the Jukebox screen (Lisa, 6 Dec 2026).
+        href: `/jukebox?club=${night.slug}&song=${songKey(s.title)}`,
         line: `${s.artist}, ${s.year}`,
         go: "Play it in the Jukebox",
         };
