@@ -33,6 +33,7 @@ function InsideTheClubsPage() {
         <div className="cc-head-in">
           <h1 className="timeline-title">
             <span className="timeline-strip timeline-strip-ink">Inside</span>
+            {" "}
             <br />
             <span className="timeline-strip timeline-strip-pink">the clubs</span>
           </h1>

@@ -95,6 +95,7 @@ function TimelinePage() {
         <div className="timeline-head-in">
           <h1 className="timeline-title">
             <span className="timeline-strip timeline-strip-ink">{spanWord(sorted[0]?.year ?? 1970)} years of</span>
+            {" "}
             <br />
             <span className="timeline-strip timeline-strip-pink">one long night</span>
           </h1>

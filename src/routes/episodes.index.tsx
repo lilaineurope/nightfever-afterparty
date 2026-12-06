@@ -52,6 +52,7 @@ function EpisodesPage() {
       <section className="px-4 pb-8 pt-12 text-center sm:pt-16">
         <h1 className="timeline-title">
           <span className="timeline-strip timeline-strip-ink">Every episode</span>
+          {" "}
           <br />
           <span className="timeline-strip timeline-strip-pink">unpacked &amp; timestamped</span>
         </h1>

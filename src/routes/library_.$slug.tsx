@@ -176,6 +176,7 @@ function GuestLibrary() {
       <section className="page-head px-4 text-center">
         <h1 className="timeline-title">
           <span className="timeline-strip timeline-strip-ink">{name}'s</span>
+          {" "}
           <br />
           <span className="timeline-strip timeline-strip-pink">Library</span>
         </h1>
