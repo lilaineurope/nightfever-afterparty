@@ -31,90 +31,97 @@ const mins = (m: number) =>
 export function AroundTheBlock({ b, slug }: { b: MapBand; slug: string }) {
   const links = useLinks();
   const at = b.kind === "club" ? slug : (b.pin.slug ?? slug);
-  return (
-    <section aria-labelledby="where-it-was">
-      <h2 id="where-it-was" className={`${h} text-center`}>
-        {b.kind === "club" ? "Where it was" : "Where it happened"}
-      </h2>
-      {b.kind === "event" && (
-        <p className="mt-2 text-center text-sm text-muted-foreground">
-          At{" "}
-          {b.pin.slug ? (
-            <Link
-              {...linkToSlug(links, b.pin.slug)}
-              className="nf-name text-[#111] transition-colors hover:text-pink"
-            >
-              {b.pin.name}
+  // Its own box, in the Library's cover style (Lisa, 28 Nov 2026). On club pages it sits ABOVE "Where it was", so the map box
+  // is the last box (Lisa, 6 Dec 2026, club baseline: "events next door box above where it was box").
+  const nextDoor = b.nextDoor.length > 0 && (
+    <div className={b.kind === "club" ? "map-next" : "map-next mt-10"}>
+      <h3 className={`${h} text-center`}>Events next door</h3>
+      <ul className="map-next-grid mt-6">
+        {b.nextDoor.map((x) => (
+          <li key={x.slug}>
+            <Link {...linkToSlug(links, x.slug)} className="lib-hit block" aria-label={x.name}>
+              {x.design && <CoverFace d={x.design} />}
             </Link>
-          ) : (
-            <span className="font-semibold text-[#111]">{b.pin.name}</span>
-          )}
-          {b.pin.tip ? ` · ${b.pin.tip}` : b.pin.area !== b.pin.name ? ` · ${b.pin.area}` : ""}
-        </p>
-      )}
-      <div className="map-band mt-6">
-        {/* The big-map button sits in the map's bottom-right corner (Lisa, 28 Nov 2026). */}
-        <div className="relative">
-          <PlaceMapDrawing m={b.map} name={b.pin.name} band />
-          <Link to="/map" search={{ at }} className="map-btn map-btn-corner">
-            Open the big map &rarr;
-          </Link>
-        </div>
-        {b.near.length > 0 && (
-          <div className="map-band-foot map-band-foot-one">
-            <h3 className={h}>Around the corner</h3>
-            <ul className="map-near map-near-wide mt-3">
-              {b.near.slice(0, 12).map((n) => (
-                <li key={n.slug} className="place-near">
-                  <span>
-                    <span
-                      aria-hidden="true"
-                      className={n.club ? "place-key place-key-club" : "place-key"}
-                    />
-                    <Link
-                      {...linkToSlug(links, n.slug)}
-                      className="nf-name text-[#111] transition-colors hover:text-pink"
-                    >
-                      {n.name}
-                    </Link>
-                  </span>
-                  <span className="whitespace-nowrap text-muted-foreground">{mins(n.metres)}</span>
-                </li>
-              ))}
-            </ul>
-            <p className="mt-4 text-xs text-muted-foreground">
-              <span aria-hidden="true" className="place-key place-key-club" /> club &nbsp;
-              <span aria-hidden="true" className="place-key" /> place &nbsp; · Pins are approximate,
-              from the public address. The street grid is drawn, not traced.
-            </p>
-          </div>
+            <Link
+              {...linkToSlug(links, x.slug)}
+              className="nf-name mt-3 block leading-snug text-[#111] transition-colors hover:text-pink"
+            >
+              {x.name}
+            </Link>
+            <span className="mt-0.5 block text-xs text-muted-foreground">
+              {[x.at, x.metres !== undefined ? mins(x.metres) : ""].filter(Boolean).join(" · ")}
+            </span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+  return (
+    <>
+      {b.kind === "club" && nextDoor}
+      <section aria-labelledby="where-it-was">
+        <h2 id="where-it-was" className={`${h} text-center`}>
+          {b.kind === "club" ? "Where it was" : "Where it happened"}
+        </h2>
+        {b.kind === "event" && (
+          <p className="mt-2 text-center text-sm text-muted-foreground">
+            At{" "}
+            {b.pin.slug ? (
+              <Link
+                {...linkToSlug(links, b.pin.slug)}
+                className="nf-name text-[#111] transition-colors hover:text-pink"
+              >
+                {b.pin.name}
+              </Link>
+            ) : (
+              <span className="font-semibold text-[#111]">{b.pin.name}</span>
+            )}
+            {b.pin.tip ? ` · ${b.pin.tip}` : b.pin.area !== b.pin.name ? ` · ${b.pin.area}` : ""}
+          </p>
         )}
-      </div>
-      {b.nextDoor.length > 0 && (
-        // Its own box, in the Library's cover style (Lisa, 28 Nov 2026).
-        <div className="map-next mt-10">
-          <h3 className={`${h} text-center`}>Events next door</h3>
-          <ul className="map-next-grid mt-6">
-            {b.nextDoor.map((x) => (
-              <li key={x.slug}>
-                <Link {...linkToSlug(links, x.slug)} className="lib-hit block" aria-label={x.name}>
-                  {x.design && <CoverFace d={x.design} />}
-                </Link>
-                <Link
-                  {...linkToSlug(links, x.slug)}
-                  className="nf-name mt-3 block leading-snug text-[#111] transition-colors hover:text-pink"
-                >
-                  {x.name}
-                </Link>
-                <span className="mt-0.5 block text-xs text-muted-foreground">
-                  {[x.at, x.metres !== undefined ? mins(x.metres) : ""].filter(Boolean).join(" · ")}
-                </span>
-              </li>
-            ))}
-          </ul>
+        <div className="map-band mt-6">
+          {/* The big-map button sits in the map's bottom-right corner (Lisa, 28 Nov 2026). */}
+          <div className="relative">
+            <PlaceMapDrawing m={b.map} name={b.pin.name} band />
+            <Link to="/map" search={{ at }} className="map-btn map-btn-corner">
+              Open the big map &rarr;
+            </Link>
+          </div>
+          {b.near.length > 0 && (
+            <div className="map-band-foot map-band-foot-one">
+              <h3 className={h}>Around the corner</h3>
+              <ul className="map-near map-near-wide mt-3">
+                {b.near.slice(0, 12).map((n) => (
+                  <li key={n.slug} className="place-near">
+                    <span>
+                      <span
+                        aria-hidden="true"
+                        className={n.club ? "place-key place-key-club" : "place-key"}
+                      />
+                      <Link
+                        {...linkToSlug(links, n.slug)}
+                        className="nf-name text-[#111] transition-colors hover:text-pink"
+                      >
+                        {n.name}
+                      </Link>
+                    </span>
+                    <span className="whitespace-nowrap text-muted-foreground">
+                      {mins(n.metres)}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+              <p className="mt-4 text-xs text-muted-foreground">
+                <span aria-hidden="true" className="place-key place-key-club" /> club &nbsp;
+                <span aria-hidden="true" className="place-key" /> place &nbsp; · Pins are
+                approximate, from the public address. The street grid is drawn, not traced.
+              </p>
+            </div>
+          )}
         </div>
-      )}
-    </section>
+        {b.kind !== "club" && nextDoor}
+      </section>
+    </>
   );
 }
 

@@ -56,6 +56,8 @@ export const WRITTEN_BY: WrittenBy[] = [
   { name: "Scary Kisses", title: "Scary Kisses", by: "Brad Gooch", role: "Wrote it", year: 1988, publisher: "G. P. Putnam's Sons", isbn: "9780330307512" },
   { name: "City Poet", title: "City Poet: The Life and Times of Frank O'Hara", by: "Brad Gooch", role: "Wrote it", year: 1993, publisher: "Knopf", isbn: "9780060976132" },
   { name: "The Golden Age of Promiscuity", title: "The Golden Age of Promiscuity", by: "Brad Gooch", role: "Wrote it", year: 1996, publisher: "Knopf" },
+  // Kim Hastreiter's visual memoir (living people baseline run 1, 6 Dec 2026): Artbook | D.A.P. listing, pub date 1 Apr 2025.
+  { name: "STUFF (Kim Hastreiter)", title: "STUFF: A New York Life of Cultural Chaos", by: "Kim Hastreiter", role: "Wrote it", year: 2025, publisher: "Damiani", inPrint: true, isbn: "9788862088312" },
   { name: "Smash Cut", title: "Smash Cut: A Memoir of Howard & Art & the '70s & the '80s", by: "Brad Gooch", role: "Wrote it", year: 2015, publisher: "Harper", inPrint: true, isbn: "9780062354969" },
   { name: "Flannery", title: "Flannery: A Life of Flannery O'Connor", by: "Brad Gooch", role: "Wrote it", year: 2009, publisher: "Little, Brown and Company", inPrint: true, isbn: "9780316000666" },
   { name: "Rumi's Secret", title: "Rumi's Secret: The Life of the Sufi Poet of Love", by: "Brad Gooch", role: "Wrote it", year: 2017, publisher: "Harper", inPrint: true, isbn: "9780061999147" },

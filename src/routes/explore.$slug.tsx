@@ -14,6 +14,7 @@ import { ClubHeadSection, NightHeadSection } from "@/components/club-head";
 import { CLUB_HEADS } from "@/data/club-heads";
 import { CLUB_SLIDESHOWS } from "@/data/club-slideshows";
 import { ClubSlideshow } from "@/components/club-slideshow";
+import { CLUB_BOX_CREDITS, clubBoxStyle } from "@/data/club-box-bgs";
 import { ClubPartsSections } from "@/components/club-parts";
 import { NightPageOthers, NightPageSections } from "@/components/night-page";
 import { ClubNightPlaylist } from "@/components/club-night";
@@ -222,6 +223,7 @@ function EntityPage() {
   const clubFilms = withFilmedHere(e.night?.footage ?? [], e.filmedHere);
   const filmByWork = !!storyInHead && !!profile?.videos?.length && e.works.length > 0;
   const clubHead = club ? CLUB_HEADS[e.slug] : undefined;
+  const boxBgs = club ? (clubBoxStyle(e.slug) as CSSProperties | undefined) : undefined;
   // A night at a club with its own header wears that club's look (Lisa, 4 Dec 2026).
   const nightHead = nightPage ? CLUB_HEADS[nightPage.club] : undefined;
   const clubReads = { fit: (e.clubLib?.reads ?? []).filter((r) => !r.entry), stay: (e.clubLib?.reads ?? []).filter((r) => !!r.entry) };
@@ -392,7 +394,11 @@ function EntityPage() {
         </div>
       </section>}
 
-      <div className={`mx-auto ${item ? "max-w-6xl space-y-14 pt-12" : mem || club || nightPage || profile || place || e.mapBand ? "max-w-5xl space-y-14" : diary ? "max-w-4xl space-y-14" : "max-w-4xl space-y-12"} px-6 pb-20`}>
+      {/* A real photo behind every box of a club page (Lisa, 6 Dec 2026, Studio 54 first: src/data/club-box-bgs.ts). */}
+      <div
+        className={`mx-auto ${item ? "max-w-6xl space-y-14 pt-12" : mem || club || nightPage || profile || place || e.mapBand ? "max-w-5xl space-y-14" : diary ? "max-w-4xl space-y-14" : "max-w-4xl space-y-12"} px-6 pb-20 ${boxBgs ? "club-bgs" : ""}`}
+        style={boxBgs}
+      >
         {mem && <MemoriamSections m={mem} name={e.name} faces={e.faces} side={<ConnectionsBox v={e} inside />} />}
         {club && (
           <ClubProfileSections
@@ -488,6 +494,7 @@ function EntityPage() {
             "Around the block" for clubs, events and places, the yellow tape block where there is no pin, a person's rooms.
             One map per page (Lisa, 28 Nov 2026): "<name>'s New York" only where the page has no short map already. */}
         {e.mapBand && <AroundTheBlock b={e.mapBand} slug={e.slug} />}
+        {boxBgs && CLUB_BOX_CREDITS[e.slug] && <p className="club-bgs-credit">{CLUB_BOX_CREDITS[e.slug]}</p>}
         {e.mapHome && <BringUsHome m={e.mapHome} />}
         {profile && e.rooms && !e.mapBand && !e.mapHome && <RoomsMapSection r={e.rooms} first={profile.first ?? e.name.split(" ")[0]!} />}
         {mem && !profile && e.rooms && !e.mapBand && !e.mapHome && <RoomsMapSection r={e.rooms} first={mem.first ?? e.name.split(" ")[0]!} />}

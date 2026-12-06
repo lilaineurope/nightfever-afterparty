@@ -2,6 +2,7 @@
 // every name -> card answer its links need, and sends just that (CardView, src/lib/card-view.ts). Only the server and
 // the server function in card-view.functions.ts load this file.
 import { clubPhoto, clubPicture } from "@/lib/club-picture";
+import { PLACE_PICTURES } from "@/data/place-pictures";
 import { LOOKS_SHOWN } from "@/data/collections-light";
 import { SHARE_PICTURES } from "@/data/share-pictures";
 import { notFound, redirect } from "@tanstack/react-router";
@@ -53,10 +54,11 @@ const workCover = (n: string): string | undefined => {
   // pictures to the boxes"): the club's photo, its drawn header (Mars), the photo of the club it ran inside (Celebrity Club
   // in the Tunnel's basement), an event's own picture (the Love Ball's invitation). Nothing found: typed, and reported.
   return clubPhoto(s) ?? CLUB_PROFILES[s]?.portrait?.photo ?? (INSIDE[s] ? clubPhoto(INSIDE[s]!) : undefined) ??
-    (entityBySlug[s]?.category === "Event" ? PERSON_PORTRAITS[s]?.photo : undefined);
+    (entityBySlug[s]?.category === "Event" ? PERSON_PORTRAITS[s]?.photo : undefined) ??
+    (PLACE_PICTURES[s] && !PLACE_PICTURES[s]!.logo ? PLACE_PICTURES[s]!.src : undefined); // a restaurant, a hotel
 };
 /** A club night that ran inside another club wears that club's photo. */
-const INSIDE: Record<string, string> = { "celebrity-club": "tunnel" };
+const INSIDE: Record<string, string> = { "celebrity-club": "tunnel", "disco-2000": "limelight", beige: "bowery-bar" };
 /** A club night's songs with their real sleeves, for the LP covers on the club page (Lisa, 4 Dec 2026). */
 const withSleeves = <N extends { songs: { artist: string; title: string }[] }>(n: N | undefined) =>
   n && { ...n, songs: n.songs.map((s) => ({ ...s, cover: songCover(s.artist, s.title) })) };

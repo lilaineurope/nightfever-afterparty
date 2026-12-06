@@ -1,0 +1,40 @@
+// A real photo behind every box of a club page (Lisa, 6 Dec 2026: "baseline all club pages - run a search to find pictures
+// for background picture on all boxes. do a test with studio 54"). Black and white, under a cream veil so the box stays
+// readable. Real photos and the club's own pieces only, free licences, credited in CLUB_BOX_CREDITS.
+import s54Said from "@/assets/club-boxes/studio-54-said.webp";
+import s54Film from "@/assets/club-boxes/studio-54-film.webp";
+import s54Nights from "@/assets/club-boxes/studio-54-nights.webp";
+import s54List from "@/assets/club-boxes/studio-54-list.webp";
+import s54Stage from "@/assets/club-boxes/studio-54-stage.webp";
+import s54Sound from "@/assets/club-boxes/studio-54-sound.webp";
+import s54Library from "@/assets/club-boxes/studio-54-library.webp";
+import s54Map from "@/assets/club-boxes/studio-54-map.webp";
+
+/** The boxes of a club page, in the Palladium baseline order. */
+export type ClubBox = "said" | "film" | "nights" | "list" | "stage" | "sound" | "library" | "map";
+
+export const CLUB_BOX_BGS: Record<string, Partial<Record<ClubBox, string>>> = {
+  "studio-54": {
+    said: s54Said,
+    film: s54Film,
+    nights: s54Nights,
+    list: s54List,
+    stage: s54Stage,
+    sound: s54Sound,
+    library: s54Library,
+    map: s54Map,
+  },
+};
+
+/** Who took each background photo, shown in small type under the boxes. */
+export const CLUB_BOX_CREDITS: Record<string, string> = {
+  "studio-54":
+    "Box pictures: the door at night, Alan Light (CC BY 2.0); the chandeliers and the room today, Epicgenius (CC BY-SA 4.0); the 54 in the front doors, Marian Baston (CC BY-SA 3.0); the entrance, David Goehring (CC BY 2.0); the Statue of Liberty head made for Studio 54, William Armstrong (public domain); NIGHT magazine No. 1, Gallery 98; the building, Americasroof (CC BY-SA 3.0) - all via Wikimedia Commons.",
+};
+
+/** The CSS variables a club page sets so each box shows its picture (see .club-bgs in styles.css). */
+export function clubBoxStyle(slug: string): Record<string, string> | undefined {
+  const bgs = CLUB_BOX_BGS[slug];
+  if (!bgs) return undefined;
+  return Object.fromEntries(Object.entries(bgs).map(([k, src]) => [`--bg-${k}`, `url("${src}")`]));
+}

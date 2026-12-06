@@ -22,6 +22,7 @@ const COVERS: Record<string, Cover> = {
   "The Elite (Jennifer Banash)": { kind: "book", file: "book-the-elite-banash.webp", credit: "Cover via Open Library (Berkley JAM, 2008, eBook edition)" },
   "In Too Deep (Jennifer Banash)": { kind: "book", file: "book-in-too-deep-banash.webp", credit: "Cover: Berkley JAM (Penguin), 2009" },
   "Simply Irresistible (Jennifer Banash)": { kind: "book", file: "book-simply-irresistible-banash.webp", credit: "Cover: Berkley JAM (Penguin), 2009" },
+  "STUFF (Kim Hastreiter)": { kind: "book", file: "book-stuff-kim-hastreiter.webp", credit: "Cover via Artbook | D.A.P. (Damiani, 2025)" },
   "White Lines – Jennifer Banash": { kind: "book", file: "book-white-lines-banash.webp", credit: "Cover via Open Library (G. P. Putnam's Sons, 2013)" },
   "Silent Alarm (Jennifer Banash)": { kind: "book", file: "book-silent-alarm-banash.webp", credit: "Cover via Open Library (G. P. Putnam's Sons, 2015)" },
   "The Rise and Fall of Ava Arcana": { kind: "book", file: "book-rise-and-fall-of-ava-arcana.webp", credit: "Cover via Open Library (Lake Union Publishing, 2023)" },
