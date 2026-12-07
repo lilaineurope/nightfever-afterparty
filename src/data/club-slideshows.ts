@@ -2,6 +2,23 @@
 // "can we do a club picture slide show? with free and ip okay fotos we find online?" ... "put it underneath movie box").
 // Only public domain, CC0, CC BY and CC BY-SA pictures, each slide with its own credit and a link to its source page.
 // Studio 54 is the test; the daily club build-out adds the other clubs.
+import areaHaringWarholTide from "@/assets/club-slides/area-haring-warhol-tide.webp";
+import areaHouse from "@/assets/club-slides/area-house.webp";
+import areaLion from "@/assets/club-slides/area-lion.webp";
+import areaRhino from "@/assets/club-slides/area-rhino.webp";
+import areaQueen from "@/assets/club-slides/area-queen.webp";
+import areaBedroom from "@/assets/club-slides/area-bedroom.webp";
+import areaDinnerTable from "@/assets/club-slides/area-dinner-table.webp";
+import areaCaveCrowd from "@/assets/club-slides/area-cave-crowd.webp";
+import areaSilverCatsuit from "@/assets/club-slides/area-silver-catsuit.webp";
+import areaCheckerboard from "@/assets/club-slides/area-checkerboard.webp";
+import areaHorizon from "@/assets/club-slides/area-horizon.webp";
+import areaBHubertFront from "@/assets/club-slides/area-hubert-front.webp";
+import areaBCorner from "@/assets/club-slides/area-corner.webp";
+import areaBCornerBelow from "@/assets/club-slides/area-corner-below.webp";
+import areaBCollister from "@/assets/club-slides/area-collister.webp";
+import areaBArches from "@/assets/club-slides/area-arches.webp";
+import areaBBulldog from "@/assets/club-slides/area-bulldog.webp";
 import s54Liberty from "@/assets/club-slides/studio-54-liberty-head.webp";
 import s54MoonMan from "@/assets/club-slides/studio-54-moon-man.webp";
 import s54MarqueeNight from "@/assets/club-slides/studio-54-marquee-night.webp";
@@ -36,6 +53,129 @@ export type ClubSlide = {
 };
 
 export const CLUB_SLIDESHOWS: Record<string, ClubSlide[]> = {
+  // Area (7 Dec 2026): no free photo from inside the club exists, so the nights are cut from Gallery 98's AREA Retrospective
+  // card (its own photos of past themes), then the building at 157 Hudson Street as it is now.
+  area: [
+    {
+      src: areaHaringWarholTide,
+      alt: "Keith Haring and Andy Warhol in front of a giant Tide box at Area",
+      caption: "Keith Haring and Andy Warhol in front of a giant Tide box, Area, 1983-85",
+      credit: "From the AREA Retrospective card, 30 Jan 1985 - Gallery 98",
+      href: "https://gallery98.org/2018/area-retrospective-3-fold-card-1985/",
+    },
+    {
+      src: areaHouse,
+      alt: "A clapboard house front built inside Area for the Suburbia theme",
+      caption: "The house front built for Suburbia, Area, 1983-85",
+      credit: "From the AREA Retrospective card, 30 Jan 1985 - Gallery 98",
+      href: "https://gallery98.org/2018/area-retrospective-3-fold-card-1985/",
+    },
+    {
+      src: areaLion,
+      alt: "Painted performers with a stuffed lion at Area",
+      caption: "Painted performers with a stuffed lion, Area, 1983-85",
+      credit: "From the AREA Retrospective card, 30 Jan 1985 - Gallery 98",
+      href: "https://gallery98.org/2018/area-retrospective-3-fold-card-1985/",
+    },
+    {
+      src: areaRhino,
+      alt: "A rhinoceros hung in slings over the floor at Area",
+      caption: "A rhinoceros hung in slings over the floor, Area, 1983-85",
+      credit: "From the AREA Retrospective card, 30 Jan 1985 - Gallery 98",
+      href: "https://gallery98.org/2018/area-retrospective-3-fold-card-1985/",
+    },
+    {
+      src: areaQueen,
+      alt: "A living Queen Elizabeth I on a throne at Area",
+      caption: "A living Queen Elizabeth I, Area, 1983-85",
+      credit: "From the AREA Retrospective card, 30 Jan 1985 - Gallery 98",
+      href: "https://gallery98.org/2018/area-retrospective-3-fold-card-1985/",
+    },
+    {
+      src: areaBedroom,
+      alt: "A live person asleep in a bedroom set at Area",
+      caption: "A live sleeper in a bedroom set, Area, 1983-85",
+      credit: "From the AREA Retrospective card, 30 Jan 1985 - Gallery 98",
+      href: "https://gallery98.org/2018/area-retrospective-3-fold-card-1985/",
+    },
+    {
+      src: areaDinnerTable,
+      alt: "A set dinner table with a waiter in a dining-room set at Area",
+      caption: "A dining-room set with its waiter, Area, 1983-85",
+      credit: "From the AREA Retrospective card, 30 Jan 1985 - Gallery 98",
+      href: "https://gallery98.org/2018/area-retrospective-3-fold-card-1985/",
+    },
+    {
+      src: areaCaveCrowd,
+      alt: "The crowd in a cave-like set at Area",
+      caption: "The crowd in a cave set, Area, 1983-85",
+      credit: "From the AREA Retrospective card, 30 Jan 1985 - Gallery 98",
+      href: "https://gallery98.org/2018/area-retrospective-3-fold-card-1985/",
+    },
+    {
+      src: areaSilverCatsuit,
+      alt: "A performer in a silver catsuit at Area",
+      caption: "A performer in a silver catsuit, Area, 1983-85",
+      credit: "From the AREA Retrospective card, 30 Jan 1985 - Gallery 98",
+      href: "https://gallery98.org/2018/area-retrospective-3-fold-card-1985/",
+    },
+    {
+      src: areaCheckerboard,
+      alt: "A man photographed on a checkerboard set at Area",
+      caption: "A shoot on a checkerboard set, Area, 1983-85",
+      credit: "From the AREA Retrospective card, 30 Jan 1985 - Gallery 98",
+      href: "https://gallery98.org/2018/area-retrospective-3-fold-card-1985/",
+    },
+    {
+      src: areaHorizon,
+      alt: "A painted horizon with a small car, one of Area's themes",
+      caption: "A painted horizon built for one of the themes, Area, 1983-85",
+      credit: "From the AREA Retrospective card, 30 Jan 1985 - Gallery 98",
+      href: "https://gallery98.org/2018/area-retrospective-3-fold-card-1985/",
+    },
+    {
+      src: areaBHubertFront,
+      alt: "157 Hudson Street from Hubert Street",
+      caption: "157 Hudson Street, the old American Express stable, from Hubert Street, 2022",
+      credit: "Kidfly182, CC BY-SA 4.0",
+      href: "https://commons.wikimedia.org/wiki/File:Tribeca_Manhattan_July_2022_123.jpg",
+    },
+    {
+      src: areaBCorner,
+      alt: "The corner of Hudson and Hubert Streets",
+      caption: "The corner of Hudson and Hubert, 2022",
+      credit: "Kidfly182, CC BY-SA 4.0",
+      href: "https://commons.wikimedia.org/wiki/File:Tribeca_Manhattan_April_2022_189.jpg",
+    },
+    {
+      src: areaBCornerBelow,
+      alt: "157 Hudson Street with the taller Tribeca warehouses behind",
+      caption: "The stable among the Tribeca warehouses, 2022",
+      credit: "Kidfly182, CC BY-SA 4.0",
+      href: "https://commons.wikimedia.org/wiki/File:Tribeca_Manhattan_July_2022_131.jpg",
+    },
+    {
+      src: areaBCollister,
+      alt: "The long brick side of the building on cobbled Collister Street",
+      caption: "The Collister Street side, 2022",
+      credit: "Kidfly182, CC BY-SA 4.0",
+      href: "https://commons.wikimedia.org/wiki/File:Tribeca_Manhattan_July_2022_128.jpg",
+    },
+    {
+      src: areaBArches,
+      alt: "The arched windows of 157 Hudson Street from below",
+      caption: "The arched windows, 2022",
+      credit: "Kidfly182, CC BY-SA 4.0",
+      href: "https://commons.wikimedia.org/wiki/File:Tribeca_Manhattan_July_2022_130.jpg",
+    },
+    {
+      src: areaBBulldog,
+      alt: "The American Express bulldog medallion on the parapet of 157 Hudson Street",
+      caption: "The American Express bulldog still on the parapet, 2008",
+      credit: "H.L.I.T., CC BY 2.0",
+      href: "https://www.flickr.com/photos/29311691@N05/3119907924/",
+    },
+  ],
   // The club years first (only two free pictures exist: William Armstrong's props), then the door, then the room.
   "studio-54": [
     {

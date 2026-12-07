@@ -1,6 +1,14 @@
 // A real photo behind every box of a club page (Lisa, 6 Dec 2026: "baseline all club pages - run a search to find pictures
 // for background picture on all boxes. do a test with studio 54"). Black and white, under a cream veil so the box stays
 // readable. Real photos and the club's own pieces only, free licences, credited in CLUB_BOX_CREDITS.
+import areaSaid from "@/assets/club-boxes/area-said.webp";
+import areaFilm from "@/assets/club-boxes/area-film.webp";
+import areaNights from "@/assets/club-boxes/area-nights.webp";
+import areaList from "@/assets/club-boxes/area-list.webp";
+import areaStage from "@/assets/club-boxes/area-stage.webp";
+import areaSound from "@/assets/club-boxes/area-sound.webp";
+import areaLibrary from "@/assets/club-boxes/area-library.webp";
+import areaMap from "@/assets/club-boxes/area-map.webp";
 import s54Said from "@/assets/club-boxes/studio-54-said.webp";
 import s54Film from "@/assets/club-boxes/studio-54-film.webp";
 import s54Nights from "@/assets/club-boxes/studio-54-nights.webp";
@@ -14,6 +22,16 @@ import s54Map from "@/assets/club-boxes/studio-54-map.webp";
 export type ClubBox = "said" | "film" | "nights" | "list" | "stage" | "sound" | "library" | "map";
 
 export const CLUB_BOX_BGS: Record<string, Partial<Record<ClubBox, string>>> = {
+  area: {
+    said: areaSaid,
+    film: areaFilm,
+    nights: areaNights,
+    list: areaList,
+    stage: areaStage,
+    sound: areaSound,
+    library: areaLibrary,
+    map: areaMap,
+  },
   "studio-54": {
     said: s54Said,
     film: s54Film,
@@ -28,6 +46,8 @@ export const CLUB_BOX_BGS: Record<string, Partial<Record<ClubBox, string>>> = {
 
 /** Who took each background photo, shown in small type under the boxes. */
 export const CLUB_BOX_CREDITS: Record<string, string> = {
+  area:
+    "Box pictures: 157 Hudson Street, the old American Express stable, Kidfly182, 2022 (CC BY-SA 4.0, Wikimedia Commons); the bulldog medallion, H.L.I.T., 2008 (CC BY 2.0, Flickr); the crowd and Keith Haring with Andy Warhol, from the AREA Retrospective card, 1985 - Gallery 98.",
   "studio-54":
     "Box pictures: the door at night, Alan Light (CC BY 2.0); the chandeliers and the room today, Epicgenius (CC BY-SA 4.0); the 54 in the front doors, Marian Baston (CC BY-SA 3.0); the entrance, David Goehring (CC BY 2.0); the Statue of Liberty head made for Studio 54, William Armstrong (public domain); NIGHT magazine No. 1, Gallery 98; the building, Americasroof (CC BY-SA 3.0) - all via Wikimedia Commons.",
 };

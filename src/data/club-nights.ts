@@ -278,6 +278,12 @@ const ar: ClubNight = {
     "Area (1983–1987) changed its whole interior every six weeks around a theme, and the music changed with it. Only one record is tied to the club by name - Gwen Guthrie's Padlock, which DJ Johnny Dynell says got people dancing there. The rest stand in for artists Dynell and Justin Strauss name in interviews, from Vivaldi for the garden theme to the jazz Basquiat insisted on playing. Not one exact night.",
   footage: [
     { id: "KDaWCFW3298", title: "1980s NYC Club \"Area\"" },
+    { id: "ayQgdQ4Cjq4", title: "Eric Goode on Area, the art night club of 80s New York (Armchair Expert)" },
+  ],
+  // Filmed at Area by Nelson Sullivan (6 Dec 2026 hunt; nothing filmed at Area found for the rest of the stage).
+  stageClips: [
+    { id: "rIINk-DDeNA", title: "Lady Miss Kier as a living mannequin in one of Area's display windows, 1986 - Nelson Sullivan", who: ["Lady Miss Kier"] },
+    { id: "YQMufgKqeoE", title: "Ande Whyland's photo show at Area, 22 May 1986 - Nelson Sullivan" },
   ],
   sources: [
     { key: "A", label: "WNYC Soundcheck: Vanished Venues - Area Was A Club Like No Other (2013, with DJ Johnny Dynell)", href: "https://wnyc.org/story/vanished-venues-area/" },

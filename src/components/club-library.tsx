@@ -58,9 +58,15 @@ function PosterFacts({ poster, compact = false }: { poster: Poster; compact?: bo
 const shortName = (p: Poster) =>
   p.piece.split(/, (?=[A-Z][a-z]+(?: [A-Z][a-z]+)*(?:,|$))/)[0]!.replace(/,\s*$/, "");
 
+/** How many posters a wall shows before "Show all". */
+const WALL_FIRST = 24;
+
 /** All of a club's posters in straight boxes; a click opens the info box under its row (Lisa, 4 Dec 2026). */
 export function PosterWall({ posters, name, narrow = false, more = false }: { posters: Poster[]; name: string; narrow?: boolean; more?: boolean }) {
   const [open, setOpen] = useState<number | null>(null);
+  // A long wall (Area has 100) shows its first rows, then "Show all" (7 Dec 2026).
+  const [all, setAll] = useState(false);
+  const shown = all || posters.length <= WALL_FIRST ? posters : posters.slice(0, WALL_FIRST);
   const cur = open === null ? undefined : posters[open];
   return (
     <div>
@@ -70,7 +76,7 @@ export function PosterWall({ posters, name, narrow = false, more = false }: { po
         {/^the /i.test(name) ? name : `the ${name}`} · click one to see it big
       </p>
       <div className={`poster-wall mt-6 grid grid-cols-2 gap-5 [grid-auto-flow:dense] sm:grid-cols-3 ${narrow ? "" : "md:grid-cols-4 lg:grid-cols-6"}`}>
-        {posters.map((p, i) => (
+        {shown.map((p, i) => (
           <div key={p.page} className="contents">
             <button
               type="button"
@@ -137,6 +143,17 @@ export function PosterWall({ posters, name, narrow = false, more = false }: { po
           </div>
         ))}
       </div>
+      {shown.length < posters.length && (
+        <div className="mt-6 text-center">
+          <button
+            type="button"
+            onClick={() => setAll(true)}
+            className="rounded-full border-2 border-[#111] bg-white px-5 py-2 font-sans text-sm font-bold text-[#111] shadow-[3px_4px_0_#111] hover:bg-pink hover:text-white"
+          >
+            Show all {posters.length}
+          </button>
+        </div>
+      )}
     </div>
   );
 }
