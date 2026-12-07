@@ -17,6 +17,14 @@ import s54Stage from "@/assets/club-boxes/studio-54-stage.webp";
 import s54Sound from "@/assets/club-boxes/studio-54-sound.webp";
 import s54Library from "@/assets/club-boxes/studio-54-library.webp";
 import s54Map from "@/assets/club-boxes/studio-54-map.webp";
+import llBoxSaid from "@/assets/club-boxes/limelight-said.webp";
+import llBoxFilm from "@/assets/club-boxes/limelight-film.webp";
+import llBoxNights from "@/assets/club-boxes/limelight-nights.webp";
+import llBoxList from "@/assets/club-boxes/limelight-list.webp";
+import llBoxStage from "@/assets/club-boxes/limelight-stage.webp";
+import llBoxSound from "@/assets/club-boxes/limelight-sound.webp";
+import llBoxLibrary from "@/assets/club-boxes/limelight-library.webp";
+import llBoxMap from "@/assets/club-boxes/limelight-map.webp";
 
 /** The boxes of a club page, in the Palladium baseline order. */
 export type ClubBox = "said" | "film" | "nights" | "list" | "stage" | "sound" | "library" | "map";
@@ -42,12 +50,24 @@ export const CLUB_BOX_BGS: Record<string, Partial<Record<ClubBox, string>>> = {
     library: s54Library,
     map: s54Map,
   },
+  limelight: {
+    said: llBoxSaid,
+    film: llBoxFilm,
+    nights: llBoxNights,
+    list: llBoxList,
+    stage: llBoxStage,
+    sound: llBoxSound,
+    library: llBoxLibrary,
+    map: llBoxMap,
+  },
 };
 
 /** Who took each background photo, shown in small type under the boxes. */
 export const CLUB_BOX_CREDITS: Record<string, string> = {
   area:
     "Box pictures: 157 Hudson Street, the old American Express stable, Kidfly182, 2022 (CC BY-SA 4.0, Wikimedia Commons); the bulldog medallion, H.L.I.T., 2008 (CC BY 2.0, Flickr); the crowd and Keith Haring with Andy Warhol, from the AREA Retrospective card, 1985 - Gallery 98.",
+  limelight:
+    "Box pictures: inside the old church in its Limelight Marketplace days - the stained glass, the nave, the chandeliers under the rose window and the window tracery, Shinya Suzuki, 2010 (CC BY 2.0); the chandeliers under the roof, Matthew Hurst, 2011 (CC BY-SA 2.0) - via Flickr; the church and tower from Sixth Avenue, AquaLungBX, 2008 (CC BY-SA 2.0, Flickr); the 1903 Sanborn insurance map of the block (public domain, Wikimedia Commons).",
   "studio-54":
     "Box pictures: the door at night, Alan Light (CC BY 2.0); the chandeliers and the room today, Epicgenius (CC BY-SA 4.0); the 54 in the front doors, Marian Baston (CC BY-SA 3.0); the entrance, David Goehring (CC BY 2.0); the Statue of Liberty head made for Studio 54, William Armstrong (public domain); NIGHT magazine No. 1, Gallery 98; the building, Americasroof (CC BY-SA 3.0) - all via Wikimedia Commons.",
 };

@@ -798,6 +798,59 @@ const HAND: Record<string, ItemStory> = {
     since: [],
     sources: ["The Dean Johnson Papers, NYU Fales Library", "The Velvet Mafia's own press list", "Our Library publications (no reviews or mentions yet)"],
   },
+  // Living people baseline, run 7 Dec 2026: work on DJ Keoki's and Jean Paul Gaultier's pages that had no page of its own
+  // (rule 6). Facts from Wikipedia (Keoki's discography; Gaultier's film costumes) - labels and track lists once the sleeves
+  // are checked.
+  "dj-keoki-all-mixed-up": {
+    intro: "DJ Keoki's 1995 mix album: the Club Kids' superstar DJ, out of the Limelight booth and onto a CD.",
+    reviews: [],
+    facts: [
+      { label: "Out", value: "1995" },
+      { label: "Format", value: "Mix album" },
+    ],
+    inItLabel: "Mixed by",
+    inIt: [{ name: "DJ Keoki" }],
+    since: [],
+    sources: ["Wikipedia: DJ Keoki (discography)", "Our Library publications (no reviews or mentions yet)"],
+  },
+  "dj-keoki-ego-trip": {
+    intro: "DJ Keoki's 1997 album of his own tracks, two years after his first mix CD. A remix album, Altered Ego Trip, followed in 1998.",
+    reviews: [],
+    facts: [
+      { label: "Out", value: "1997" },
+      { label: "Format", value: "Album" },
+      { label: "Remixed", value: "Altered Ego Trip (1998)" },
+    ],
+    inItLabel: "By",
+    inIt: [{ name: "DJ Keoki" }],
+    since: [],
+    sources: ["Wikipedia: DJ Keoki (discography)", "Our Library publications (no reviews or mentions yet)"],
+  },
+  "dj-keoki-jealousy": {
+    intro: "DJ Keoki's 2001 album. A remix album, Misdirected Jealousy, followed in 2002.",
+    reviews: [],
+    facts: [
+      { label: "Out", value: "2001" },
+      { label: "Format", value: "Album" },
+      { label: "Remixed", value: "Misdirected Jealousy: The Remix Album (2002)" },
+    ],
+    inItLabel: "By",
+    inIt: [{ name: "DJ Keoki" }],
+    since: [],
+    sources: ["Wikipedia: DJ Keoki (discography)", "Our Library publications (no reviews or mentions yet)"],
+  },
+  "fifth-element": {
+    intro: "Luc Besson's 1997 science-fiction film, set in 23rd-century New York, with Bruce Willis and Milla Jovovich - and every costume designed by Jean Paul Gaultier.",
+    reviews: [],
+    facts: [
+      { label: "Out", value: "1997" },
+      { label: "Directed by", value: "Luc Besson" },
+      { label: "Costumes", value: "Jean Paul Gaultier" },
+    ],
+    inIt: [{ name: "Bruce Willis" }, { name: "Milla Jovovich" }, { name: "Gary Oldman" }, { name: "Chris Tucker" }],
+    since: [],
+    sources: ["Wikipedia: The Fifth Element", "Wikipedia: Jean Paul Gaultier (film costumes)", "Our Library publications (no reviews or mentions yet)"],
+  },
 };
 
 /** One clip for a story that has no film of its own, shown as "Watch the clip" (Lisa, 24 Nov 2026: Blondie with Tish & Snooky -

@@ -161,6 +161,58 @@ import areaComplimentaryAdmissionCardNd100 from "@/assets/club-tickets/area-comp
 import areaTheHoleJeanMichelBasquiatKeithHaringJuli101 from "@/assets/club-tickets/area-the-hole-jean-michel-basquiat-keith-haring-julia.webp";
 import areaRetroHouse from "@/assets/club-slides/area-house.webp";
 import areaRetroRhino from "@/assets/club-slides/area-rhino.webp";
+import llTeriToyeMeiselEngagement1983 from "@/assets/club-tickets/limelight-teri-toye-meisel-engagement-1983.webp";
+import llBurroughsPremiere1983 from "@/assets/club-tickets/limelight-burroughs-premiere-1983.webp";
+import llDrinkTicket1980s from "@/assets/club-tickets/limelight-drink-ticket-1980s.webp";
+import llStreetStyleVips1984 from "@/assets/club-tickets/limelight-street-style-vips-1984.webp";
+import llDivine1984 from "@/assets/club-tickets/limelight-divine-1984.webp";
+import llAnnMagnusonVulcanDeathGrip1984 from "@/assets/club-tickets/limelight-ann-magnuson-vulcan-death-grip-1984.webp";
+import llDuchampYvesArman1984 from "@/assets/club-tickets/limelight-duchamp-yves-arman-1984.webp";
+import llCarnavalInRio1984 from "@/assets/club-tickets/limelight-carnaval-in-rio-1984.webp";
+import llMarisolBirthday1984 from "@/assets/club-tickets/limelight-marisol-birthday-1984.webp";
+import llBurroughs70thBirthday1984 from "@/assets/club-tickets/limelight-burroughs-70th-birthday-1984.webp";
+import llVideoScreenings1984 from "@/assets/club-tickets/limelight-video-screenings-1984.webp";
+import llGigerDune1984 from "@/assets/club-tickets/limelight-giger-dune-1984.webp";
+import llTreySpeegleBirthday1984 from "@/assets/club-tickets/limelight-trey-speegle-birthday-1984.webp";
+import llGraceJonesConan1984 from "@/assets/club-tickets/limelight-grace-jones-conan-1984.webp";
+import llFastFoodUniforms1984 from "@/assets/club-tickets/limelight-fast-food-uniforms-1984.webp";
+import llBartschNewLondon1984 from "@/assets/club-tickets/limelight-bartsch-new-london-1984.webp";
+import llMaripolitan1980s from "@/assets/club-tickets/limelight-maripolitan-1980s.webp";
+import llWhiteTrashMarilyn1985 from "@/assets/club-tickets/limelight-white-trash-marilyn-1985.webp";
+import llMissAnimalX1985 from "@/assets/club-tickets/limelight-miss-animal-x-1985.webp";
+import llBartschCard1985 from "@/assets/club-tickets/limelight-bartsch-card-1985.webp";
+import llDancesSacredProfane1985 from "@/assets/club-tickets/limelight-dances-sacred-profane-1985.webp";
+import llDaughterParkinsonBartsch1985 from "@/assets/club-tickets/limelight-daughter-parkinson-bartsch-1985.webp";
+import llJohnSex1985 from "@/assets/club-tickets/limelight-john-sex-1985.webp";
+import llSummerSunglasses1985 from "@/assets/club-tickets/limelight-summer-sunglasses-1985.webp";
+import llCorrectSadist1985 from "@/assets/club-tickets/limelight-correct-sadist-1985.webp";
+import llHairdoHeaven1985 from "@/assets/club-tickets/limelight-hairdo-heaven-1985.webp";
+import llStGeorgeDragon1985 from "@/assets/club-tickets/limelight-st-george-dragon-1985.webp";
+import llMorrisKatz1985 from "@/assets/club-tickets/limelight-morris-katz-1985.webp";
+import llLePapier1985 from "@/assets/club-tickets/limelight-le-papier-1985.webp";
+import llDowntownDivas1985 from "@/assets/club-tickets/limelight-downtown-divas-1985.webp";
+import llMadTeaParty1985 from "@/assets/club-tickets/limelight-mad-tea-party-1985.webp";
+import llCompleteHavoc1986 from "@/assets/club-tickets/limelight-complete-havoc-1986.webp";
+import llBaciItaliani1986 from "@/assets/club-tickets/limelight-baci-italiani-1986.webp";
+import llArchiveContemporaryMusic1986 from "@/assets/club-tickets/limelight-archive-contemporary-music-1986.webp";
+import llTellus131986 from "@/assets/club-tickets/limelight-tellus-13-1986.webp";
+import llWillyDevilleBirthday1986 from "@/assets/club-tickets/limelight-willy-deville-birthday-1986.webp";
+import llArtAgainstApartheid1986 from "@/assets/club-tickets/limelight-art-against-apartheid-1986.webp";
+import llDasFurlines1986 from "@/assets/club-tickets/limelight-das-furlines-1986.webp";
+import llGuidingLight1986 from "@/assets/club-tickets/limelight-guiding-light-1986.webp";
+import llKeithHaringEmanon1986 from "@/assets/club-tickets/limelight-keith-haring-emanon-1986.webp";
+import llDinahPrinceTribute1986 from "@/assets/club-tickets/limelight-dinah-prince-tribute-1986.webp";
+import llClaytonPatterson1987 from "@/assets/club-tickets/limelight-clayton-patterson-1987.webp";
+import llMermaidParadeBenefit1987 from "@/assets/club-tickets/limelight-mermaid-parade-benefit-1987.webp";
+import ll007Party1988 from "@/assets/club-tickets/limelight-007-party-1988.webp";
+import llTimothyLeary1990 from "@/assets/club-tickets/limelight-timothy-leary-1990.webp";
+import llKembraPfahlerKarenBlack1990 from "@/assets/club-tickets/limelight-kembra-pfahler-karen-black-1990.webp";
+import llQueerNationParisIsBurning1991 from "@/assets/club-tickets/limelight-queer-nation-paris-is-burning-1991.webp";
+import llLupinoPhotoShow1991 from "@/assets/club-tickets/limelight-lupino-photo-show-1991.webp";
+import llOneNationUnderGod1991 from "@/assets/club-tickets/limelight-one-nation-under-god-1991.webp";
+import llJayneCounty1992 from "@/assets/club-tickets/limelight-jayne-county-1992.webp";
+import llTomJonesCommunion1993 from "@/assets/club-tickets/limelight-tom-jones-communion-1993.webp";
+import llHouseOfOlympia1999 from "@/assets/club-tickets/limelight-house-of-olympia-1999.webp";
 
 /** Real period club tickets (Lisa, 30 Oct 2026 - like the Library covers): a photo of an original drink ticket, admission ticket or
  *  membership card, captured once at card size and hosted here (never hotlinked), with the source named on the page.
@@ -434,6 +486,428 @@ export const JUKEBOX_PICTURES: Record<string, ClubTicket> = {
  *  "any more posters from palladium which we can add?" - she picked 1, 10 and 6 first, then "keep all the posters"). Keyed
  *  "<slug>:extra<n>" in CLUB_PIECES (src/data/cover-art.ts). Not used on the Clubs page or the Jukebox. */
 export const MORE_PIECES: Record<string, ClubTicket[]> = {
+  // Limelight (daily club build-out, Lisa 7 Dec 2026: "no to 49, 40, 70", the rest yes): Gallery 98 invitations, cards and posters
+  // from 1983 to 1999, in date order. Left out: Gary Glitter card, Gabrielle Bryers card (club not named), Tim Miller card.
+  limelight: [
+    {
+      src: llTeriToyeMeiselEngagement1983,
+      w: 800,
+      h: 570,
+      alt: "Typed card: Alan Rish invites you to celebrate the engagement of Ms. Teri Toye to Mr. Steven Meisel, Limelight, Monday 14 November 1983",
+      credit: "Alan Rish's engagement party for Teri Toye and Steven Meisel, in the club's first month, card, Limelight, 14 Nov 1983 - Gallery 98",
+      href: "https://gallery98.org/2018/limelight-alan-rish-ms-teri-toye-mr-steven-meisel-engagement-party-card-1983/",
+    },
+    {
+      src: llBurroughsPremiere1983,
+      w: 516,
+      h: 800,
+      alt: "Folded card for Giorno Video Pak 2: BURROUGHS - The Movie, directed by Howard Brookner, with William Burroughs in a hat on the cover",
+      credit: "The premiere party of Howard Brookner's film Burroughs at the Limelight, folded card, Limelight, 1983 - Gallery 98",
+      href: "https://gallery98.org/2020/limelight-william-burroughs-burroughs-premiere-folded-card-1983/",
+    },
+    {
+      src: llDrinkTicket1980s,
+      w: 800,
+      h: 478,
+      alt: "Black Limelight drink ticket: the Limelight logo with its cross, New York, London, Chicago, Complimentary Drink",
+      credit: "A complimentary drink at the Limelight - New York, London, Chicago, card, Limelight, early 1980s - Gallery 98",
+      href: "https://gallery98.org/2019/limelight-drink-ticket-card-early-1980s/",
+    },
+    {
+      src: llStreetStyleVips1984,
+      w: 542,
+      h: 800,
+      alt: "Photocopied Fashion Moda poster: Street Style VIPS with Walter Steading, Limelight, 1984",
+      credit: "Street Style VIPS, a Fashion Moda night with Walter Steading, poster, Limelight, 1984 - Gallery 98",
+      href: "https://gallery98.org/2010/fashion-moda-poster-street-style-vips-1984/",
+    },
+    {
+      src: llDivine1984,
+      w: 554,
+      h: 800,
+      alt: "Card with Divine reclining on white satin pillows: Come spend the night with me, Limelight, 1984",
+      credit: "Divine live at the Limelight, card, Limelight, 1984 - Gallery 98",
+      href: "https://gallery98.org/2018/limelight-divine-card-1984/",
+    },
+    {
+      src: llAnnMagnusonVulcanDeathGrip1984,
+      w: 548,
+      h: 800,
+      alt: "Black card: heavy metal mania - Ann Magnuson's band Vulcan Death Grip under a pentagram",
+      credit: "Ann Magnuson's heavy-metal spoof band Vulcan Death Grip, card, Limelight, 1984 - Gallery 98",
+      href: "https://gallery98.org/2018/limelight-vulcan-death-grip-card-1984/",
+    },
+    {
+      src: llDuchampYvesArman1984,
+      w: 563,
+      h: 800,
+      alt: "Green line drawing after Marcel Duchamp: Gallery Yves Arman card, Limelight, 1984",
+      credit: "Gallery Yves Arman's Marcel Duchamp night at the Limelight, card, Limelight, 1984 - Gallery 98",
+      href: "https://gallery98.org/2018/limelight-gallery-yves-arman-marcel-duchamp-card-1984/",
+    },
+    {
+      src: llCarnavalInRio1984,
+      w: 544,
+      h: 800,
+      alt: "Three-fold card for George Caroll Whipple's Carnaval in Rio '84, with a carnival dancer in costume",
+      credit: "George Caroll Whipple's Carnaval in Rio party, 3-fold card, Limelight, 1984 - Gallery 98",
+      href: "https://gallery98.org/2018/limelight-george-caroll-whipple-carnalval-in-rio-84-3-fold-card-1984/",
+    },
+    {
+      src: llMarisolBirthday1984,
+      w: 564,
+      h: 800,
+      alt: "Orange invitation card with a painted head, for Marisol's birthday at the Limelight, 1984",
+      credit: "Marisol's birthday party, invitation card, Limelight, 1984 - Gallery 98",
+      href: "https://gallery98.org/2019/limelight-marisols-birthday-invitation-card-1984/",
+    },
+    {
+      src: llBurroughs70thBirthday1984,
+      w: 521,
+      h: 800,
+      alt: "Black card by Carl Apfelschnitt, Feb 6 NYC 1984, for William S. Burroughs' 70th birthday at the Limelight",
+      credit: "William S. Burroughs' 70th birthday party, card, Limelight, 6 Feb 1984 - Gallery 98",
+      href: "https://gallery98.org/2019/limelight-carl-apfelschnitt-70th-birthday-of-william-s-burroughs-card-1984/",
+    },
+    {
+      src: llVideoScreenings1984,
+      w: 800,
+      h: 618,
+      alt: "Folded poster flyer for Limelight video screenings, 12 June 1984, with a blurred film still",
+      credit: "Video screenings at the Limelight, folded poster flyer, Limelight, 12 Jun 1984 - Gallery 98",
+      href: "https://gallery98.org/2019/limelight-video-screenings-folded-poster-flyer-1984/",
+    },
+    {
+      src: llGigerDune1984,
+      w: 800,
+      h: 509,
+      alt: "Card with H.R. Giger's painting for Ridley Scott's Dune, Limelight, 1984",
+      credit: "H.R. Giger and Ridley Scott's Dune night, folded card, Limelight, 1984 - Gallery 98",
+      href: "https://gallery98.org/2020/limelight-h-r-giger-ridley-scott-dune-folded-card-1984/",
+    },
+    {
+      src: llTreySpeegleBirthday1984,
+      w: 584,
+      h: 800,
+      alt: "Black and white portrait of Trey Speegle in a tuxedo by Josef Astor: Alan Rish invites you to his birthday at the Limelight",
+      credit: "Trey Speegle's birthday celebration, given by Alan Rish, card, Limelight, 1984 - Gallery 98",
+      href: "https://gallery98.org/2023/alan-rish-invites-you-to-the-birthday-celebration-of-trey-speegle-portrait-by-josef-astor-card-limelight-1984/",
+    },
+    {
+      src: llGraceJonesConan1984,
+      w: 545,
+      h: 800,
+      alt: "Card with Grace Jones' face in a crown, for Conan the Destroyer at the Limelight, 1984",
+      credit: "Grace Jones' party for Conan the Destroyer, card, Limelight, 1984 - Gallery 98",
+      href: "https://gallery98.org/2023/limelight-grace-jones-conan-the-destroyer-card-1984/",
+    },
+    {
+      src: llFastFoodUniforms1984,
+      w: 575,
+      h: 800,
+      alt: "Willi Smith poster: Fashionable Fast-Food Uniforms, designer drive-in dressing, Wednesday August 29, Limelight",
+      credit: "Willi Smith's Fashionable Fast-Food Uniforms show, poster, Limelight, 29 Aug 1984 - Gallery 98",
+      href: "https://gallery98.org/2025/limelight-fashionable-fast-food-uniforms-poster-1984/",
+    },
+    {
+      src: llBartschNewLondon1984,
+      w: 800,
+      h: 523,
+      alt: "Card with Susanne Bartsch's signature on a pale blue brushstroke: New London in New York, Limelight, 1984",
+      party: "Vivienne Westwood show",
+      credit: "Susanne Bartsch's New London in New York fashion show, with Vivienne Westwood, card, Limelight, 1984 - Gallery 98",
+      href: "https://gallery98.org/2018/limelight-susanne-bartsch-new-london-in-new-york-card-1984/",
+    },
+    {
+      src: llMaripolitan1980s,
+      w: 800,
+      h: 570,
+      alt: "White card: MARIPOLITAN with Maripol's black circles",
+      credit: "Maripol's Maripolitan night, card, Limelight, mid-1980s - Gallery 98",
+      href: "https://gallery98.org/2018/limelight-maripol-maripolitan-card-c-mid-1980s/",
+    },
+    {
+      src: llWhiteTrashMarilyn1985,
+      w: 506,
+      h: 793,
+      alt: "Folded card with a young man in a hat, WHITE TRASH in red: White Trash leaves London, with a performance by Marilyn",
+      credit: "White Trash leaves London, with Marilyn, folded card, Limelight, 1985 - Gallery 98",
+      href: "https://gallery98.org/2010/white-trash-inivitation-1985/",
+    },
+    {
+      src: llMissAnimalX1985,
+      w: 596,
+      h: 800,
+      alt: "Airbrushed card of a pink-haired woman: Miss Animal X's marriage to Mark Hartley, Limelight, 1985",
+      credit: "Miss Animal X's wedding to Mark Hartley, folded card and insert, Limelight, 1985 - Gallery 98",
+      href: "https://gallery98.org/2018/limelight-miss-animal-x-marriage-to-mark-hartley-folded-card-and-insert-1985/",
+    },
+    {
+      src: llBartschCard1985,
+      w: 519,
+      h: 800,
+      alt: "Lilac card with Susanne Bartsch's signature, Limelight, 1985",
+      credit: "A Susanne Bartsch party, folded card, Limelight, 1985 - Gallery 98",
+      href: "https://gallery98.org/2018/limelight-susanne-bartsch-folded-card-1985/",
+    },
+    {
+      src: llDancesSacredProfane1985,
+      w: 493,
+      h: 800,
+      alt: "Card for Mark and Dan Jury's film Dances Sacred and Profane, with Fakir Musafar arms raised: This physical body is not the real me",
+      credit: "Dances Sacred and Profane, Mark and Dan Jury's film, with Fakir Musafar, card, Limelight, 1985 - Gallery 98",
+      href: "https://gallery98.org/2018/limelight-mark-and-dan-jury-dances-sacred-and-profane-card-1985/",
+    },
+    {
+      src: llDaughterParkinsonBartsch1985,
+      w: 800,
+      h: 398,
+      alt: "Typed folded card: Norman Parkinson invites you to celebrate the publication of Would You Let Your Daughter?, a fashion presentation coordinated by Susanne Bartsch, Wednesday November 27, Limelight",
+      credit: "The publication party of Norman Parkinson's book Would You Let Your Daughter?, with a Susanne Bartsch fashion show, folded card, Limelight, 27 Nov 1985 - Gallery 98",
+      href: "https://gallery98.org/2019/limelight-norman-parkinson-susanne-bartsch-would-you-let-your-daughter-folded-card-1985/",
+    },
+    {
+      src: llJohnSex1985,
+      w: 403,
+      h: 800,
+      alt: "Three-fold card: an invitation to a hair-raising show with John Sex as Master of Ceremonies, Limelight, 1985",
+      credit: "John Sex's hair show, 3-fold card, Limelight, 1985 - Gallery 98",
+      href: "https://gallery98.org/2019/limelight-john-sex-3-fold-card-1985/",
+    },
+    {
+      src: llSummerSunglasses1985,
+      w: 800,
+      h: 570,
+      alt: "Folded poster of a crowd all in sunglasses: Summer Sunglasses with Issey Miyake, Fiorucci, Dianne B. and Trash and Vaudeville",
+      credit: "Summer Sunglasses, a fashion night, folded poster, Limelight, 1985 - Gallery 98",
+      href: "https://gallery98.org/2021/limelight-summer-sunglasses-issey-miyake-fiorucci-dianne-b-trash-and-vaudeville-folded-poster-1985/",
+    },
+    {
+      src: llCorrectSadist1985,
+      w: 549,
+      h: 800,
+      alt: "Poster: Pay attention! A party for Terence Sellers' novel The Correct Sadist, illustration by Carl Apfelschnitt, 21 November 1985",
+      credit: "The publication party of Terence Sellers' The Correct Sadist, poster, Limelight, 21 Nov 1985 - Gallery 98",
+      href: "https://gallery98.org/2021/limelight-terrence-sellers-the-correct-sadist-illustration-by-carl-apfelschnitt-poster-1985/",
+    },
+    {
+      src: llHairdoHeaven1985,
+      w: 766,
+      h: 800,
+      alt: "Hot pink card with drawn hairdos: Hairdo Heaven, starring Joey Arias, concept by Kathy K",
+      credit: "Hairdo Heaven: Highlights in Hairdo History, folded card, Limelight, 1985 - Gallery 98",
+      href: "https://gallery98.org/2023/hairdo-heaven-highlights-in-hairdo-history-concept-by-kathy-k-presented-by-malcolm-kelso-folded-card-limelight-1985/",
+    },
+    {
+      src: llStGeorgeDragon1985,
+      w: 517,
+      h: 800,
+      alt: "Black folded card with red lettering: And St George Killed the Dragon",
+      credit: "St George and the Dragon, with John Kelly, folded card, Limelight, 1985 - Gallery 98",
+      href: "https://gallery98.org/2024/st-george-and-the-dragon-with-pierre-lamarche-john-kelly-marlene-menard-george-m-limelight-folded-card-1985/",
+    },
+    {
+      src: llMorrisKatz1985,
+      w: 511,
+      h: 800,
+      alt: "Card with Morris Katz at his easel: the world's fastest painter commits ten paintings an hour to canvas, Limelight",
+      credit: "Morris Katz, the world's fastest painter, two fold card, Limelight, 1985 - Gallery 98",
+      href: "https://gallery98.org/2025/limelight-morris-katz-the-worlds-fastest-painter-commit-to-canvas-10-paintings-per-hour-two-fold-card-1985/",
+    },
+    {
+      src: llLePapier1985,
+      w: 532,
+      h: 800,
+      alt: "Pink folded card: Andy Anderson and Missing Vauze present Le Papier, two models in paper clothes",
+      credit: "Le Papier, Andy Anderson's paper fashion show, folded card, Limelight, 1985 - Gallery 98",
+      href: "https://gallery98.org/2018/limelight-le-papier-folded-card-1985/",
+    },
+    {
+      src: llDowntownDivas1985,
+      w: 800,
+      h: 532,
+      alt: "Blue small poster: Downtown Divas on a billboard over the city, with the list of divas, Thursday May 16, 1985, Limelight",
+      party: "Downtown Dukes and Divas",
+      credit: "Gabriel Rotello's Downtown Divas, small poster, Limelight, 16 May 1985 - Gallery 98",
+      href: "https://gallery98.org/2019/limelight-downtown-divas-small-poster-1985/",
+    },
+    {
+      src: llMadTeaParty1985,
+      w: 800,
+      h: 568,
+      alt: "Two-fold card, black and white: Ann Magnuson and Joey Arias invite you to an evening of surrealism, Dali and Gala's Mad Tea Party",
+      credit: "Dali and Gala's Mad Tea Party, two-fold card, Limelight, c. 1985 - Gallery 98",
+      href: "https://gallery98.org/2026/ann-magnuson-joey-arias-dali-and-galas-mad-tea-party-limelight-two-fold-card-c-1985/",
+    },
+    {
+      src: llCompleteHavoc1986,
+      w: 800,
+      h: 529,
+      alt: "Poster: Complete Havoc! at the Limelight, red and black with gravestones",
+      credit: "Complete Havoc!, poster, Limelight, 1986 - Gallery 98",
+      href: "https://gallery98.org/2010/poster-announcement-complete-havoc-1986/",
+    },
+    {
+      src: llBaciItaliani1986,
+      w: 530,
+      h: 800,
+      alt: "Pink poster: Deb Parker and Jean Caffeine present Baci Italiani, featuring Joey Arias, Sunday March 9, 1986",
+      credit: "Baci Italiani, an evening of Italian songs, poster, Limelight, 9 Mar 1986 - Gallery 98",
+      href: "https://gallery98.org/2010/deb-parker-and-jean-caffeine-present-baci-italiani/",
+    },
+    {
+      src: llArchiveContemporaryMusic1986,
+      w: 800,
+      h: 518,
+      alt: "Poster by Mark Kostabi for a party for the Archive of Contemporary Music, with Laurie Anderson",
+      credit: "A party for the Archive of Contemporary Music, poster, Limelight, 1986 - Gallery 98",
+      href: "https://gallery98.org/2010/poster-archive-contemporary-music-benefit-party-featuring-laurie-anderson-others-1986/",
+    },
+    {
+      src: llTellus131986,
+      w: 800,
+      h: 528,
+      alt: "Signed poster for the launch party of TELLUS #13, the audio cassette magazine, presented by Joseph Nechvatal",
+      credit: "The launch of TELLUS #13, the audio cassette magazine, signed poster, Limelight, 1986 - Gallery 98",
+      href: "https://gallery98.org/2016/tellus-13-the-audio-cassette-magazine-launch-party-1986/",
+    },
+    {
+      src: llWillyDevilleBirthday1986,
+      w: 531,
+      h: 800,
+      alt: "Folded card with Willy DeVille singing: It's a birthday party, Limelight",
+      credit: "Willy DeVille's birthday, folded card, Limelight, 1986 - Gallery 98",
+      href: "https://gallery98.org/2018/limelight-willy-devilles-birthday-folded-card-1986/",
+    },
+    {
+      src: llArtAgainstApartheid1986,
+      w: 309,
+      h: 800,
+      alt: "Yellow three-fold flyer: Art Against Apartheid benefit with Basquiat, Dondi and Afrika Bambaataa, February 1986",
+      credit: "Art Against Apartheid, a benefit, three fold flyer, Limelight, Feb 1986 - Gallery 98",
+      href: "https://gallery98.org/2018/limelight-basquiat-afrika-bambaataa-dondi-art-against-apartheid-benefit-poster-1986/",
+    },
+    {
+      src: llDasFurlines1986,
+      w: 700,
+      h: 534,
+      alt: "Red and black folded card: Wendy Wild's Das Furlines - It's Springtime, a performance, Monday April 14",
+      credit: "It's Springtime for Das Furlines, with Wendy Wild, folded card, Limelight, 14 Apr 1986 - Gallery 98",
+      href: "https://gallery98.org/2018/limelight-wendy-wild-its-springtime-for-das-furlines-folded-card-1986/",
+    },
+    {
+      src: llGuidingLight1986,
+      w: 524,
+      h: 800,
+      alt: "Green card with a pink TV set: Carlo McCormick and Karen Finley want you in the picture tube at the taping of The Guiding Lite",
+      credit: "The Guiding Lite, bad music videos with Carlo McCormick and Karen Finley, card, Limelight, 1986 - Gallery 98",
+      href: "https://gallery98.org/2018/limelight-carlo-mccormick-karen-finley-the-guiding-light-card-1986/",
+    },
+    {
+      src: llKeithHaringEmanon1986,
+      w: 800,
+      h: 797,
+      alt: "Folded card drawn by Keith Haring: EMANON - The Baby Beat Box, a yellow figure carrying a red boom box",
+      credit: "Emanon - The Baby Beat Box, folded card, Limelight, 1986 - Gallery 98",
+      href: "https://gallery98.org/2021/limelight-keith-haring-emanon-the-baby-beat-box-folded-card-1986/",
+    },
+    {
+      src: llDinahPrinceTribute1986,
+      w: 420,
+      h: 800,
+      alt: "Three-fold card: Downtown will never be the same - a tribute to Dinah Prince, with a long list of guests, Monday June 2",
+      credit: "A tribute to Dinah Prince, 3-fold card, Limelight, 2 Jun 1986 - Gallery 98",
+      href: "https://gallery98.org/2021/limelight-tribute-to-dinah-prince-holly-woodlawn-john-sex-patrick-mcmullan-among-others-3-fold-card-1986/",
+    },
+    {
+      src: llClaytonPatterson1987,
+      w: 800,
+      h: 594,
+      alt: "Orange card with two drawn skull faces by Clayton Patterson, 1987",
+      credit: "Clayton Patterson at the Limelight, card, Limelight, 1987 - Gallery 98",
+      href: "https://gallery98.org/2018/limelight-clayton-patterson-card-1987/",
+    },
+    {
+      src: llMermaidParadeBenefit1987,
+      w: 531,
+      h: 800,
+      alt: "Turquoise folded poster: benefit for the 4th Annual Coney Island Mermaid Parade, Tuesday May 27, with Lady Bunny, Holly Woodlawn and more",
+      credit: "A benefit for the 4th Coney Island Mermaid Parade, folded poster, Limelight, 1987 - Gallery 98",
+      href: "https://gallery98.org/2023/the-4th-annual-coney-island-mermaid-parade-limelight-folded-poster-1987/",
+    },
+    {
+      src: ll007Party1988,
+      w: 520,
+      h: 800,
+      alt: "Three-fold card: Malcolm Kelso presents 007 - a party, starring John Sex, Limelight, 1988",
+      credit: "007, a party, three-fold card, Limelight, 1988 - Gallery 98",
+      href: "https://gallery98.org/2023/007-party-with-john-sex-and-others-presented-by-malcolm-kelso-three-fold-card-limelight-1988/",
+    },
+    {
+      src: llTimothyLeary1990,
+      w: 800,
+      h: 769,
+      alt: "Red and turquoise card with Timothy Leary's face: Psychedelic Solution and the Limelight, 1990",
+      credit: "Timothy Leary at the Limelight, card, Limelight, 1990 - Gallery 98",
+      href: "https://gallery98.org/2023/timothy-leary-card-psychedelic-solution-limelight-1990/",
+    },
+    {
+      src: llKembraPfahlerKarenBlack1990,
+      w: 599,
+      h: 800,
+      alt: "Pink poster: The Voluptuous Horror of Karen Black, Sunday Oct 13, Limelight",
+      credit: "The Voluptuous Horror of Karen Black, poster, Limelight, 1990 - Gallery 98",
+      href: "https://gallery98.org/2025/kembra-pfahler-the-voluptuous-horror-of-karen-black-limelight-poster-1990/",
+    },
+    {
+      src: llQueerNationParisIsBurning1991,
+      w: 403,
+      h: 800,
+      alt: "Black and pink card: Queer Nation presents the voguing superstars of Paris Is Burning",
+      credit: "Queer Nation presents the voguing superstars of Paris Is Burning, card, Limelight, 1991 - Gallery 98",
+      href: "https://gallery98.org/2010/queer-nation-presents-voguing-superstars-invitation/",
+    },
+    {
+      src: llLupinoPhotoShow1991,
+      w: 548,
+      h: 800,
+      alt: "Black and white photo card of legs in high heels and a leather skirt: Stephan Lupino, Eric Kroll, Garry Gross, Jane Thorvaldson and Leslie Barany at the Limelight",
+      credit: "A photography night with Stephan Lupino, Eric Kroll and Garry Gross, card, Limelight, 1991 - Gallery 98",
+      href: "https://gallery98.org/2021/the-limelight-stephan-lupino-eric-kroll-garry-gross-jane-thorvaldson-leslie-barany-card-1991/",
+    },
+    {
+      src: llOneNationUnderGod1991,
+      w: 800,
+      h: 530,
+      alt: "Card with an old photo of a women's group: Dancing into Pride Weekend and the One Nation Under God documentary screening",
+      credit: "Dancing into Pride Weekend, with the One Nation Under God screening, card, Limelight, 1991 - Gallery 98",
+      href: "https://gallery98.org/2023/limelight-gala-extravaganza-and-one-nation-under-god-documentary-screening-card-1991/",
+    },
+    {
+      src: llJayneCounty1992,
+      w: 577,
+      h: 800,
+      alt: "Pink card with Jayne County: back from London with a rare New York City performance, Saturday 21 November 1992, in Shampoo",
+      credit: "Jayne County live, with DJs Larry Tee and Tennessee, card, Limelight, 21 Nov 1992 - Gallery 98",
+      href: "https://gallery98.org/2010/jayne-county-performance-invitation-1992/",
+    },
+    {
+      src: llTomJonesCommunion1993,
+      w: 523,
+      h: 800,
+      alt: "Black and white card for Communion: Tom Jones, his first club show in we don't know how long, and the Legendary Pink Dots, Limelight, May 1993",
+      credit: "Tom Jones and the Legendary Pink Dots at Communion, card, Limelight, May 1993 - Gallery 98",
+      href: "https://gallery98.org/2023/tom-jones-the-legendary-pink-dots-card-limelight-1993/",
+    },
+    {
+      src: llHouseOfOlympia1999,
+      w: 700,
+      h: 696,
+      alt: "Card with a woman in red: Colette's House of Olympia, a multimedia exhibition at the Limelight Gallery",
+      credit: "Colette's House of Olympia, card, Limelight, 1999 - Gallery 98",
+      href: "https://gallery98.org/2026/colette-house-of-olympia-a-multimedia-exhibition-the-limelight-gallery-card-1999/",
+    },
+  ],
   // Studio 54 (Lisa, 5 Dec 2026: "can't you find more artwork, posters, etc from studio 54?"): its Gallery 98 cards, posters
   // and pieces from 1978 to 1985, in date order. Left out: the Bow Wow Wow poster (nude picnic photo), the Helmut Newton card
   // (nude), the La Rocka centerfold, the networking card (too small), magazines and books about the club.
