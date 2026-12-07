@@ -238,4 +238,15 @@ export const ROLE_LINES: Record<string, string> = {
   "christopher-street": "The West Village street of Stonewall and the piers",
   "david-ian-xtravaganza": "House of Xtravaganza, Elements of Vogue",
   "venus-xtravaganza": "House of Xtravaganza, Paris Is Burning",
+  // Search pages, 7 Dec 2026: Italian visitors on the Palladium pages landed here; the title read "Jennifer Rubell - Person".
+  "jennifer-rubell": "food artist, Steve Rubell's niece",
+};
+
+// The search snippet in our own words, where the page's first story line makes a poor one (search pages, 7 Dec 2026).
+// Only what the page itself says; "<Name>: " goes in front and the episode codes after it when they still fit.
+export const SEARCH_DESCRIPTIONS: Record<string, string> = {
+  // 204 impressions in a week, no click yet (Search Console 29 Nov-5 Dec): say when, where and with whom.
+  "peppo-vanini": "with Howard Stein he opened Xenon in June 1978, the disco in Henry Miller's Theatre that could keep up with Studio 54.",
+  // Her line was cut mid-sentence with "…".
+  "jennifer-rubell": "Steve Rubell's niece and Lincoln Palsgrove IV's high-school best friend - with her he went straight in at the Palladium in 1985.",
 };
