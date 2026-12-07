@@ -42,17 +42,32 @@ export const MADE_BY: Record<string, Maker[]> = {
   "Pyramid Club": [m("Lahoma van Zandt (John Witherspoon)", "Sang there", 1985)],
   "Stringfellows": [m("Lahoma van Zandt (John Witherspoon)", "Sang backup there")],
   "Tunnel": [m("Lahoma van Zandt (John Witherspoon)", "On stage at Flloyd's 70s Show", 1988)],
-  "Love Ball": [m("Lahoma van Zandt (John Witherspoon)", "Modelled Body Map"), m("Laurie Pike", "MC for the cameras", 1989)],
+  "Love Ball": [m("Lahoma van Zandt (John Witherspoon)", "Modelled Body Map"), m("Laurie Pike", "MC for the cameras", 1989), m("Jean Paul Gaultier", "A judge", 1989)],
   // Living people baseline, run 1 (Lisa 5 Dec 2026: "apply baseline to all people pages ... top 10 first"): the work their
   // pages already tell (the story, the timeline and the guests' quotes), as tiles in their work box.
   "Beige": [m("Erich Conrad", "Hosted it, Tuesdays at B Bar", 1994)],
-  "Club USA": [m("Erich Conrad", "Did the door of the Mugler room")],
+  "Club USA": [m("Erich Conrad", "Did the door of the Mugler room"), m("Jean Paul Gaultier", "Designed a room", 1992)],
   "Le Bain": [m("Erich Conrad", "Hosted Zig Zag, Thursdays")],
   "Odeon": [place("Lynn Wagenknecht", "Opened it, with Keith McNally", 1980)],
   "Cafe Luxembourg": [place("Lynn Wagenknecht", "Opened it, with Keith McNally", 1983)],
   "Nell's": [m("Lynn Wagenknecht", "Opened it, with Nell Campbell and Keith McNally", 1986)],
-  "Mudd Club": [m("Shawn Hausman", "Made the basement room, with Eric Goode")],
-  "Disco 2000": [m("Clara the Carefree Chicken", "Go-go danced in the cage")],
+  "Mudd Club": [m("Steve Mass", "Opened it, with Diego Cortez and Anya Phillips", 1978), m("Shawn Hausman", "Made the basement room, with Eric Goode")],
+  "Disco 2000": [m("DJ Keoki", "DJ"), m("Clara the Carefree Chicken", "Go-go danced in the cage")],
+  // Living people baseline, run 7 Dec 2026 (daily patch): the work these pages already tell, sourced from the episode rows
+  // (Eric Goode S03E06, Walt S01E06, Moby S01E09, Connie S02E05, Luis S02E01, Peter Gatien S01E04 ...) and Wikipedia.
+  "Bowlmor Lanes": [m("Steve Mass", "Opened a club there, with Eric Goode"), m("Eric Goode", "Opened a club there, with Steve Mass")],
+  "Groove Thing (The Building)": [m("DJ Keoki", "His night")],
+  "ENIT Festival": [m("DJ Keoki", "DJed on the bill", 1995)],
+  "Boy Bar shows": [m("David Glamamore", "On stage, and sewed the looks in the basement")],
+  "Blond Ambition World Tour": [
+    m("Jean Paul Gaultier", "Designed the costumes", 1990),
+    m("José Xtravaganza", "Danced on it", 1990),
+    m("Luis Camacho", "Danced on it", 1990),
+  ],
+  "Gaultier lookalike contest at the Palladium": [m("Jean Paul Gaultier", "His lookalike contest")],
+  "Gaultier show in Paris": [m("Jean Paul Gaultier", "His show")],
+  "Gaultier party at Régine's": [m("Jean Paul Gaultier", "His party")],
+  "Jean Paul Gaultier amfAR show (Los Angeles)": [m("Jean Paul Gaultier", "His show, for amfAR")],
   "The World, Captured by Stephan Lupino": [m("Stephan Lupino", "Photographed it", 1988)],
   "Taboo": [m("Leigh Bowery", "Ran it", 1985)],
   "The Cars – 'Hello Again' video": [m("John Sex", "In it", 1984)],
@@ -325,7 +340,7 @@ export const MADE_BY: Record<string, Maker[]> = {
   "The Grind (MTV)": [m("Michelle Visage", "Danced on it")],
   "The Joan Rivers Show": [m("Joan Rivers", "Hosted it"), m("Richie Rich", "On it")],
   "The Muppet Show": [m("Jim Henson", "Made it", 1976), m("Frank Oz", "In it", 1976)],
-  "The Nikki Haskell Show": [m("Nikki Haskell", "Hosted it")],
+  "The Nikki Haskell Show": [m("Nikki Haskell", "Hosted it"), m("Cornelia Guest", "Interned on it")],
   "The Oprah Winfrey Show": [m("Oprah Winfrey", "Hosted it")],
   "The Partridge Family": [m("Shirley Jones", "Starred in it", 1970)],
   "The Phil Donahue Show": [m("Phil Donahue", "Hosted it"), m("Richie Rich", "On it")],
@@ -526,6 +541,19 @@ export type OtherWork = {
 };
 
 export const OTHER_WORKS: Record<string, OtherWork[]> = {
+  // Living people baseline, run 7 Dec 2026 (daily patch): work their pages now name, sourced from Wikipedia (Keoki's
+  // discography, Gaultier's film costumes, Cornelia Guest's books, the Mudd Club in Berlin).
+  "DJ Keoki": [
+    { title: "DJ Keoki – All Mixed Up", kind: "Music", role: "Mixed it", year: 1995, card: "Music" },
+    { title: "DJ Keoki – Ego Trip", kind: "Music", role: "Made it", year: 1997, card: "Music" },
+    { title: "DJ Keoki – Jealousy", kind: "Music", role: "Made it", year: 2001, card: "Music" },
+  ],
+  "Jean Paul Gaultier": [{ title: "The Fifth Element", kind: "Film", role: "Designed the costumes", year: 1997, card: "Film" }],
+  "Cornelia Guest": [
+    { title: "The Debutante's Guide to Life", kind: "Book", role: "Wrote it", year: 1986 },
+    { title: "Cornelia Guest's Simple Pleasures", kind: "Book", role: "Wrote it", year: 2012 },
+  ],
+  "Steve Mass": [{ title: "Mudd Club Berlin", kind: "Club", role: "Opened it", year: 2001 }],
   // Wayne Hollowell's camp cop film: Lahoma in the title role, RuPaul as Gypsy Sanchez (Lisa, 5 Dec 2026, living people baseline).
   // Its own page (rule 6, Lisa 5 Dec 2026: "if page doesn't exist for the item, create one and use the item's baseline"):
   // a film card with its designed poster (work-covers.json) and story + the whole film (item-stories.ts "police-lady").
