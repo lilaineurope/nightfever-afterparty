@@ -217,9 +217,6 @@ function DiaryEntry({ entry, episode, short }: { entry: Entry; episode: string; 
   );
 }
 
-/** Club pages whose posters all sit in one wall box instead of a big lead poster above a "More posters" box. */
-const ONE_POSTER_BOX = new Set(["studio-54"]);
-
 /** "The poster + read about it" (Lisa, 27 Nov 2026, option L2): the club's own flyer or ticket from the Library's Cover art &
  *  posters, taped up big with what it was for and who made it, and beside it the books, diaries and papers a guest ties to
  *  the club, each with its ▶ moment. Either half shows on its own when the other is empty. */
@@ -242,9 +239,11 @@ export function ClubLibrary({
   const leads = !wall ? [] : flagged.length ? flagged : v.posters.slice(0, 1);
   const rest = wall ? v.posters.filter((p) => !leads.includes(p)) : [];
   const side = wall && v.reads.length > 0;
-  // Studio 54 only (Lisa, 6 Dec 2026: "studio 54 only - merge the poster boxes"): the admission pass and the 14 more posters
-  // share one box, the pass first.
-  if (wall && slug && ONE_POSTER_BOX.has(slug) && !side)
+  // Club page BASELINE (Lisa, 7 Dec 2026: "merge poster and poster box except when there is an exception like palladium where
+  // we have posters next to a diary ... apply to all club pages"; first done for Studio 54 on 6 Dec): with no reading beside
+  // them, the club's own poster and all its other posters share ONE wall box, the own poster first. Only a club with a diary
+  // or book to read (Palladium) keeps its poster big beside the reading and the "More posters" box below.
+  if (wall && !side)
     return (
       <section aria-labelledby="club-library" className="rounded-2xl border-2 border-[#111] bg-card p-6 shadow-[6px_7px_0_#111]">
         <h2 id="club-library" className="sr-only">

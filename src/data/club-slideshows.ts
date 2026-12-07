@@ -22,6 +22,31 @@ import s54FromBack from "@/assets/club-slides/studio-54-room-from-back.webp";
 import s54CabaretClub from "@/assets/club-slides/studio-54-cabaret-club-2014.webp";
 import s54CabaretLamps from "@/assets/club-slides/studio-54-cabaret-lamps-2014.webp";
 import s54CabaretBalcony from "@/assets/club-slides/studio-54-cabaret-balcony-2014.webp";
+import llSlideShannonAndRachelAtTheLimelightC1990 from "@/assets/club-slides/limelight-shannon-and-rachel-at-the-limelight-c-1990.webp";
+import llSlideChurchOfTheHolyCommunionEngraving1876 from "@/assets/club-slides/limelight-church-of-the-holy-communion-engraving-1876.webp";
+import llSlideSanbornInsuranceMapPlate421903 from "@/assets/club-slides/limelight-sanborn-insurance-map-plate-42-1903.webp";
+import llSlideAvalonChurchAndTowerBwMar2008 from "@/assets/club-slides/limelight-avalon-church-and-tower-bw-mar-2008.webp";
+import llSlideAvalonRoseWindowGableBwMar2008 from "@/assets/club-slides/limelight-avalon-rose-window-gable-bw-mar-2008.webp";
+import llSlideAvalonParishHouseBwMar2008 from "@/assets/club-slides/limelight-avalon-parish-house-bw-mar-2008.webp";
+import llSlideRectoryOct2009 from "@/assets/club-slides/limelight-rectory-oct-2009.webp";
+import llSlideLimelight20thStreetSideAug2010 from "@/assets/club-slides/limelight-limelight-20th-street-side-aug-2010.webp";
+import llSlideLimelight20thStreetSide2Aug2010 from "@/assets/club-slides/limelight-limelight-20th-street-side-2-aug-2010.webp";
+import llSlideLimelightParishBuildingsAug2010 from "@/assets/club-slides/limelight-limelight-parish-buildings-aug-2010.webp";
+import llSlideMarketplaceFrontDoorSep2010 from "@/assets/club-slides/limelight-marketplace-front-door-sep-2010.webp";
+import llSlideLimelightMarketplaceSignSep2010 from "@/assets/club-slides/limelight-limelight-marketplace-sign-sep-2010.webp";
+import llSlideMarketplaceStainedGlassWindowSep2010 from "@/assets/club-slides/limelight-marketplace-stained-glass-window-sep-2010.webp";
+import llSlideMarketplaceNaveSep2010 from "@/assets/club-slides/limelight-marketplace-nave-sep-2010.webp";
+import llSlideMarketplaceNaveFromAboveSep2010 from "@/assets/club-slides/limelight-marketplace-nave-from-above-sep-2010.webp";
+import llSlideMarketplaceChandelierRoseWindowSep2010 from "@/assets/club-slides/limelight-marketplace-chandelier-rose-window-sep-2010.webp";
+import llSlideMarketplaceRoseWindowGallerySep2010 from "@/assets/club-slides/limelight-marketplace-rose-window-gallery-sep-2010.webp";
+import llSlideMarketplaceGothicWindowSep2010 from "@/assets/club-slides/limelight-marketplace-gothic-window-sep-2010.webp";
+import llSlideMarketplaceChandeliersApr2011 from "@/assets/club-slides/limelight-marketplace-chandeliers-apr-2011.webp";
+import llSlideMarketplaceChandeliersWideApr2011 from "@/assets/club-slides/limelight-marketplace-chandeliers-wide-apr-2011.webp";
+import llSlideChurchWindowAndRedbudMar2012 from "@/assets/club-slides/limelight-church-window-and-redbud-mar-2012.webp";
+import llSlideCornerFromSixthAvenueSep2016 from "@/assets/club-slides/limelight-corner-from-sixth-avenue-sep-2016.webp";
+import llSlideProfileSep2016 from "@/assets/club-slides/limelight-profile-sep-2016.webp";
+import llSlideChurchDoorSep2016 from "@/assets/club-slides/limelight-church-door-sep-2016.webp";
+import llSlideCourtyardLightsSep2022 from "@/assets/club-slides/limelight-courtyard-lights-sep-2022.webp";
 
 export type ClubSlide = {
   src: string;
@@ -177,6 +202,185 @@ export const CLUB_SLIDESHOWS: Record<string, ClubSlide[]> = {
       caption: "The balcony and stage lit red, 2014",
       credit: "Alan Light, CC BY 2.0",
       href: "https://commons.wikimedia.org/wiki/File:Studio_54_New_York_Cabaret_6.jpg",
+    },
+  ],
+  // Limelight (daily club build-out, 7 Dec 2026): the one free photo from the club years first, then the church through time -
+  // the 1876 engraving, the 1903 map, the Avalon years, the Limelight Marketplace inside (2010-11) and the building today.
+  limelight: [
+    {
+      src: llSlideShannonAndRachelAtTheLimelightC1990,
+      alt: "Two young women in black with purple and dark hair, smiling, at the Limelight",
+      caption: "Shannon and Rachel at the Limelight, c. 1990-91 - the club years",
+      credit: "firepile, CC BY 2.0",
+      href: "https://www.flickr.com/photos/firepile/1019211751/",
+    },
+    {
+      src: llSlideChurchOfTheHolyCommunionEngraving1876,
+      alt: "Engraving of a small Gothic stone church with a horse and carriage in front",
+      caption: "The Church of the Holy Communion in an 1876 guidebook, a century before the club",
+      credit: "Internet Archive Book Images, no known restrictions",
+      href: "https://commons.wikimedia.org/wiki/File:Miller's_New_York_as_it_is,_or,_Stranger's_guide-book_to_the_cities_of_New_York,_Brooklyn_and_adjacent_places_-_comprising_notices_of_every_object_of_interest_to_strangers;_including_public_buildings,_(14782765285).jpg",
+    },
+    {
+      src: llSlideSanbornInsuranceMapPlate421903,
+      alt: "Coloured insurance map plate of the blocks around Sixth Avenue and 20th Street",
+      caption: "The church block on the Sanborn insurance map, 1903",
+      credit: "Sanborn Map Company, public domain",
+      href: "https://commons.wikimedia.org/wiki/File:Sanborn_Manhattan_V._2_Plate_42_publ._1903.jpg",
+    },
+    {
+      src: llSlideAvalonChurchAndTowerBwMar2008,
+      alt: "The church and its tower from Sixth Avenue, 2008 (the Avalon years)",
+      caption: "The church and its tower from Sixth Avenue, 2008 (the Avalon years)",
+      credit: "AquaLungBX, CC BY-SA 2.0",
+      href: "https://www.flickr.com/photos/aqualungbx/2326962584/",
+    },
+    {
+      src: llSlideAvalonRoseWindowGableBwMar2008,
+      alt: "The gable and rose window",
+      caption: "The gable and rose window, 2008",
+      credit: "AquaLungBX, CC BY-SA 2.0",
+      href: "https://www.flickr.com/photos/aqualungbx/2326149929/",
+    },
+    {
+      src: llSlideAvalonParishHouseBwMar2008,
+      alt: "The parish buildings behind the church",
+      caption: "The parish buildings behind the church, 2008",
+      credit: "AquaLungBX, CC BY-SA 2.0",
+      href: "https://www.flickr.com/photos/aqualungbx/2326967716/",
+    },
+    {
+      src: llSlideRectoryOct2009,
+      alt: "The rectory next to the church",
+      caption: "The rectory next to the church, 2009",
+      credit: "TEAM 21 (Wikis Take Manhattan 2009 participant), CC BY-SA 3.0",
+      href: "https://commons.wikimedia.org/wiki/File:WTM3_TEAM_21_0005.jpg",
+    },
+    {
+      src: llSlideLimelight20thStreetSideAug2010,
+      alt: "The 20th Street side",
+      caption: "The 20th Street side, 2010",
+      credit: "Beyond My Ken, CC BY-SA 4.0",
+      href: "https://commons.wikimedia.org/wiki/File:Limelight_20th_St_1.jpg",
+    },
+    {
+      src: llSlideLimelight20thStreetSide2Aug2010,
+      alt: "Along 20th Street",
+      caption: "Along 20th Street, 2010",
+      credit: "Beyond My Ken, CC BY-SA 4.0",
+      href: "https://commons.wikimedia.org/wiki/File:Limelight_20th_St_2.jpg",
+    },
+    {
+      src: llSlideLimelightParishBuildingsAug2010,
+      alt: "The parish buildings",
+      caption: "The parish buildings, 2010",
+      credit: "Beyond My Ken, CC BY-SA 4.0",
+      href: "https://commons.wikimedia.org/wiki/File:Limelight_outbuildings.jpg",
+    },
+    {
+      src: llSlideMarketplaceFrontDoorSep2010,
+      alt: "The front on 20th Street",
+      caption: "The front on 20th Street, 2010",
+      credit: "Shinya Suzuki, CC BY 2.0",
+      href: "https://www.flickr.com/photos/shinyasuzuki/4964174806/",
+    },
+    {
+      src: llSlideLimelightMarketplaceSignSep2010,
+      alt: "The Limelight Marketplace sign",
+      caption: "The Limelight Marketplace sign, 2010",
+      credit: "Shinya Suzuki, CC BY 2.0",
+      href: "https://www.flickr.com/photos/shinyasuzuki/4963571623/",
+    },
+    {
+      src: llSlideMarketplaceStainedGlassWindowSep2010,
+      alt: "A stained-glass window inside",
+      caption: "A stained-glass window inside, 2010",
+      credit: "Shinya Suzuki, CC BY 2.0",
+      href: "https://www.flickr.com/photos/shinyasuzuki/4963587809/",
+    },
+    {
+      src: llSlideMarketplaceNaveSep2010,
+      alt: "The nave, where the dance floor was",
+      caption: "The nave, where the dance floor was, 2010",
+      credit: "Shinya Suzuki, CC BY 2.0",
+      href: "https://www.flickr.com/photos/shinyasuzuki/4963593595/",
+    },
+    {
+      src: llSlideMarketplaceNaveFromAboveSep2010,
+      alt: "The nave from the gallery",
+      caption: "The nave from the gallery, 2010",
+      credit: "Shinya Suzuki, CC BY 2.0",
+      href: "https://www.flickr.com/photos/shinyasuzuki/4964198436/",
+    },
+    {
+      src: llSlideMarketplaceChandelierRoseWindowSep2010,
+      alt: "A chandelier under the rose window",
+      caption: "A chandelier under the rose window, 2010",
+      credit: "Shinya Suzuki, CC BY 2.0",
+      href: "https://www.flickr.com/photos/shinyasuzuki/4964190232/",
+    },
+    {
+      src: llSlideMarketplaceRoseWindowGallerySep2010,
+      alt: "The rose window over the gallery",
+      caption: "The rose window over the gallery, 2010",
+      credit: "Shinya Suzuki, CC BY 2.0",
+      href: "https://www.flickr.com/photos/shinyasuzuki/4963605033/",
+    },
+    {
+      src: llSlideMarketplaceGothicWindowSep2010,
+      alt: "Gothic window tracery",
+      caption: "Gothic window tracery, 2010",
+      credit: "Shinya Suzuki, CC BY 2.0",
+      href: "https://www.flickr.com/photos/shinyasuzuki/4963595485/",
+    },
+    {
+      src: llSlideMarketplaceChandeliersApr2011,
+      alt: "Chandeliers under the church roof",
+      caption: "Chandeliers under the church roof, 2011",
+      credit: "Matthew Hurst, CC BY-SA 2.0",
+      href: "https://www.flickr.com/photos/skewgee/7282019282/",
+    },
+    {
+      src: llSlideMarketplaceChandeliersWideApr2011,
+      alt: "Chandeliers and vaults",
+      caption: "Chandeliers and vaults, 2011",
+      credit: "Matthew Hurst, CC BY-SA 2.0",
+      href: "https://www.flickr.com/photos/skewgee/7282005708/",
+    },
+    {
+      src: llSlideChurchWindowAndRedbudMar2012,
+      alt: "A church window with a flowering tree on 20th Street",
+      caption: "A church window with a flowering tree on 20th Street, 2012",
+      credit: "apasciuto, CC BY 2.0",
+      href: "https://www.flickr.com/photos/apasciuto/6865505876/",
+    },
+    {
+      src: llSlideCornerFromSixthAvenueSep2016,
+      alt: "The corner from Sixth Avenue",
+      caption: "The corner from Sixth Avenue, 2016",
+      credit: "Paranoid123, CC BY-SA 4.0",
+      href: "https://commons.wikimedia.org/wiki/File:Corner_1.jpg",
+    },
+    {
+      src: llSlideProfileSep2016,
+      alt: "The church in profile",
+      caption: "The church in profile, 2016",
+      credit: "Paranoid123, CC BY-SA 4.0",
+      href: "https://commons.wikimedia.org/wiki/File:Profile_1.jpg",
+    },
+    {
+      src: llSlideChurchDoorSep2016,
+      alt: "The red door on 20th Street",
+      caption: "The red door on 20th Street, 2016",
+      credit: "Paranoid123, CC BY-SA 4.0",
+      href: "https://commons.wikimedia.org/wiki/File:Door_1.jpg",
+    },
+    {
+      src: llSlideCourtyardLightsSep2022,
+      alt: "The courtyard at night",
+      caption: "The courtyard at night, 2022",
+      credit: "Eden, Janine and Jim, CC BY 2.0",
+      href: "https://www.flickr.com/photos/edenpictures/52342716461/",
     },
   ],
 };
