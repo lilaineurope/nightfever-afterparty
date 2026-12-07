@@ -26,6 +26,8 @@ import palClash from "@/assets/club-slides/palladium-clash-simonon-1979.webp";
 import palHaring from "@/assets/club-slides/palladium-haring-backdrop-1985.webp";
 import palClemente from "@/assets/club-slides/palladium-clemente-fresco-1985.webp";
 import pal1987 from "@/assets/club-slides/palladium-14th-street-1987.webp";
+import palClementeRoom from "@/assets/club-slides/palladium-clemente-room-1985.webp";
+import palClementeCeiling from "@/assets/club-slides/palladium-clemente-ceiling-1985.webp";
 import palHall2008 from "@/assets/club-slides/palladium-hall-2008.webp";
 import palHall2015 from "@/assets/club-slides/palladium-hall-2015.webp";
 import palHall2018 from "@/assets/club-slides/palladium-hall-2018.webp";
@@ -188,7 +190,7 @@ export const CLUB_SLIDESHOWS: Record<string, ClubSlide[]> = {
     },
   ],
   // Palladium (Lisa, 7 Dec 2026: "why is there not a picture box at the palladium page"). Every free picture that exists:
-  // Bernard Gotfryd's two 1985 club photos (Library of Congress), the block in 1987, the concert-hall years before it, then the
+  // Bernard Gotfryd's 1985 photos inside the club (Library of Congress, 31 in all, only Haring and Clemente's room), the block in 1987, the concert-hall years before it, then the
   // NYU dorm that replaced it after the 1997 demolition. No free photo of the club's rooms full of people exists.
   palladium: [
     {
@@ -204,6 +206,20 @@ export const CLUB_SLIDESHOWS: Record<string, ClubSlide[]> = {
       caption: "Francesco Clemente with his fresco, May 1985",
       credit: "Bernard Gotfryd, Library of Congress, public domain",
       href: "https://commons.wikimedia.org/wiki/File:Francesco_Clemente,_artist_fresco_at_Palladium_night_club,_New_York_City.jpg",
+    },
+    {
+      src: palClementeRoom,
+      alt: "A room inside the Palladium with a painted yellow vaulted ceiling over an arched wall painted by Francesco Clemente",
+      caption: "Inside the club: Francesco Clemente's painted room, May 1985",
+      credit: "Bernard Gotfryd, Library of Congress, public domain",
+      href: "https://www.loc.gov/pictures/collection/gtfy/item/2020730353/",
+    },
+    {
+      src: palClementeCeiling,
+      alt: "Looking up at the painted ceiling: yellow vault with scissors, a ribbon, birds and small red figures",
+      caption: "Looking up at Clemente's ceiling, May 1985",
+      credit: "Bernard Gotfryd, Library of Congress, public domain",
+      href: "https://www.loc.gov/pictures/collection/gtfy/item/2020730354/",
     },
     {
       src: pal1987,
