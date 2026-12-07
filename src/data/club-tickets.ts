@@ -59,6 +59,7 @@ import boweryBar from "@/assets/club-tickets/bowery-bar.webp";
 import leBain from "@/assets/club-tickets/le-bain.webp";
 import bowlmorLanes from "@/assets/club-tickets/bowlmor-lanes.webp";
 import muddClubBerlin from "@/assets/club-tickets/mudd-club-berlin.webp";
+import stud from "@/assets/club-tickets/stud.webp";
 import regines from "@/assets/club-tickets/re-gine-s.webp";
 
 /** Real period club tickets (Lisa, 30 Oct 2026 - like the Library covers): a photo of an original drink ticket, admission ticket or
@@ -157,6 +158,16 @@ export const CLUB_TICKETS: Record<string, ClubTicket> = {
     alt: "The 1828 house at Grosse Hamburger Strasse 17 in Berlin-Mitte with the Hamburger Hof gateway, where the Berlin Mudd Club was",
     credit: "Photo: Jörg Zägel, CC BY-SA 3.0 (Wikimedia Commons), cropped - the house at Grosse Hamburger Strasse 17",
     href: "https://commons.wikimedia.org/wiki/File:Berlin,_Mitte,_Grosse_Hamburger_Strasse_17,_Buergerhaus.jpg",
+  },
+  // The Stud (San Francisco, 9th and Harrison - David Glamamore's work tile, 7 Dec 2026): its STUD sign between two tiki poles, 2016.
+  stud: {
+    src: stud,
+    w: 640,
+    h: 800,
+    pos: "center 35%",
+    alt: "The white-on-black STUD sign on the blue clapboard wall of The Stud at 9th and Harrison, San Francisco, with a carved tiki pole on each side",
+    credit: "Photo: David Seibold, CC BY-NC 2.0 (Flickr), cropped",
+    href: "https://www.flickr.com/photos/stillugly/52755240527/",
   },
   // Régine's (Lisa, 28 Nov 2026, picked "New card drawn with Gemini"): the only real card found is LeRoy Neiman's own member
   // card (LeRoy Neiman Foundation, ask their archivist), so this one is drawn - not a copy of it.
