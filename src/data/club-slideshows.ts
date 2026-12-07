@@ -1,7 +1,7 @@
 // "<Club> in pictures": a slideshow of free, licence-checked photos of the club, under the On film box (Lisa, 6 Dec 2026:
 // "can we do a club picture slide show? with free and ip okay fotos we find online?" ... "put it underneath movie box").
 // Only public domain, CC0, CC BY and CC BY-SA pictures, each slide with its own credit and a link to its source page.
-// Studio 54 is the test; the daily club build-out adds the other clubs.
+// Studio 54 was the test, Palladium second (7 Dec 2026); the daily club build-out adds the other clubs.
 import s54Liberty from "@/assets/club-slides/studio-54-liberty-head.webp";
 import s54MoonMan from "@/assets/club-slides/studio-54-moon-man.webp";
 import s54MarqueeNight from "@/assets/club-slides/studio-54-marquee-night.webp";
@@ -22,6 +22,14 @@ import s54FromBack from "@/assets/club-slides/studio-54-room-from-back.webp";
 import s54CabaretClub from "@/assets/club-slides/studio-54-cabaret-club-2014.webp";
 import s54CabaretLamps from "@/assets/club-slides/studio-54-cabaret-lamps-2014.webp";
 import s54CabaretBalcony from "@/assets/club-slides/studio-54-cabaret-balcony-2014.webp";
+import palClash from "@/assets/club-slides/palladium-clash-simonon-1979.webp";
+import palHaring from "@/assets/club-slides/palladium-haring-backdrop-1985.webp";
+import palClemente from "@/assets/club-slides/palladium-clemente-fresco-1985.webp";
+import pal1987 from "@/assets/club-slides/palladium-14th-street-1987.webp";
+import palHall2008 from "@/assets/club-slides/palladium-hall-2008.webp";
+import palHall2015 from "@/assets/club-slides/palladium-hall-2015.webp";
+import palHall2018 from "@/assets/club-slides/palladium-hall-2018.webp";
+import palDorm2022 from "@/assets/club-slides/palladium-dorm-2022.webp";
 
 export type ClubSlide = {
   src: string;
@@ -177,6 +185,67 @@ export const CLUB_SLIDESHOWS: Record<string, ClubSlide[]> = {
       caption: "The balcony and stage lit red, 2014",
       credit: "Alan Light, CC BY 2.0",
       href: "https://commons.wikimedia.org/wiki/File:Studio_54_New_York_Cabaret_6.jpg",
+    },
+  ],
+  // Palladium (Lisa, 7 Dec 2026: "why is there not a picture box at the palladium page"). Every free picture that exists:
+  // Bernard Gotfryd's two 1985 club photos (Library of Congress), the block in 1987, the concert-hall years before it, then the
+  // NYU dorm that replaced it after the 1997 demolition. No free photo of the club's rooms full of people exists.
+  palladium: [
+    {
+      src: palHaring,
+      alt: "Keith Haring kneeling on the huge backdrop he is painting for the Palladium, a bucket of paint beside him",
+      caption: "Keith Haring painting the backdrop, May 1985, the month the club opened",
+      credit: "Bernard Gotfryd, Library of Congress, public domain",
+      href: "https://commons.wikimedia.org/wiki/File:Haringpalladium.jpg",
+    },
+    {
+      src: palClemente,
+      alt: "Francesco Clemente standing in front of the fresco he painted at the Palladium",
+      caption: "Francesco Clemente with his fresco, May 1985",
+      credit: "Bernard Gotfryd, Library of Congress, public domain",
+      href: "https://commons.wikimedia.org/wiki/File:Francesco_Clemente,_artist_fresco_at_Palladium_night_club,_New_York_City.jpg",
+    },
+    {
+      src: pal1987,
+      alt: "East 14th Street in 1987 with shops, cars and a giant painted billboard, the Palladium on the block",
+      caption: "The Palladium block on 14th Street near Third Avenue, 1987",
+      credit: "Louise Egan, public domain",
+      href: "https://commons.wikimedia.org/wiki/File:The_Palladium_at_14th_Street_and_Third_Avenue,_New_York_City_in_1987.jpg",
+    },
+    {
+      src: palClash,
+      alt: "Paul Simonon of the Clash playing bass on the Palladium stage",
+      caption: "Before the club: Paul Simonon of the Clash on the Palladium stage, 20 September 1979, when it was a concert hall",
+      credit: "Sands7, CC BY-SA 4.0",
+      href: "https://commons.wikimedia.org/wiki/File:Paul_Simonon_The_Clash_September_20_1979_Palladium_NYC.jpg",
+    },
+    {
+      src: palHall2008,
+      alt: "Two NYU dorms on 14th Street, Palladium Hall on the left",
+      caption: "Where it stood: NYU's Palladium Hall (left), built after the club was torn down in 1997, seen in 2008",
+      credit: "Eden, Janine and Jim, CC BY 2.0",
+      href: "https://commons.wikimedia.org/wiki/File:Palladium_Hall_and_University_Hall.jpg",
+    },
+    {
+      src: palHall2015,
+      alt: "The NYU Palladium building from the street",
+      caption: "The block today: NYU Palladium, 2015",
+      credit: "Bekamancer, CC BY-SA 4.0",
+      href: "https://commons.wikimedia.org/wiki/File:Nyu_palladium.JPG",
+    },
+    {
+      src: palHall2018,
+      alt: "Palladium Hall on 14th Street between Third Avenue and Irving Place",
+      caption: "Palladium Hall on 14th Street, 2018",
+      credit: "Tdorante10, CC BY-SA 4.0",
+      href: "https://commons.wikimedia.org/wiki/File:14th_St_3rd_Av_td_(2018-03-22)_21_-_NYU_Palladium_Hall.jpg",
+    },
+    {
+      src: palDorm2022,
+      alt: "The Palladium dorm seen from the street",
+      caption: "The name lives on: Palladium dorm, 2022",
+      credit: "Eden, Janine and Jim, CC BY 2.0",
+      href: "https://commons.wikimedia.org/wiki/File:Palladium_Dorm_(52201283012).jpg",
     },
   ],
 };
