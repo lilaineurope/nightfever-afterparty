@@ -197,6 +197,7 @@ import blondieAtGlastonbury from "@/assets/place-pictures/blondie-at-glastonbury
 // Nights out at a club reuse that club's own pictures (club-heads.ts).
 import cafeLuxembourg from "@/assets/place-pictures/cafe-luxembourg.webp";
 import standardHotels from "@/assets/place-pictures/standard-hotels.webp";
+import blondAmbition from "@/assets/place-pictures/blond-ambition-world-tour.webp";
 import areaInvite from "@/assets/club-heads/area-ticket.webp";
 import s54Pass from "@/assets/club-heads/studio-54-pass.webp";
 
@@ -1366,6 +1367,13 @@ export const PLACE_PICTURES: Record<string, PlacePicture> = {
     pos: "center 50%",
     credit: "Photo: Minnaert, public domain (Wikimedia Commons) - The Standard, Hollywood",
     href: "https://commons.wikimedia.org/wiki/File:StandardHotel04.jpg",
+  },
+  // Work tile on Jose Xtravaganza's and Jean Paul Gaultier's pages (7 Dec 2026): Madonna in the Gaultier cone corset, 1990.
+  "blond-ambition-world-tour": {
+    src: blondAmbition,
+    pos: "center 30%",
+    credit: "Photo: Hans Schaft, CC BY-SA 3.0 (Wikimedia Commons), cropped",
+    href: "https://commons.wikimedia.org/wiki/File:ExpressYourselfUnderGround.jpg",
   },
   area: {
     src: areaInvite,
