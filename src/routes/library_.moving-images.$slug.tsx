@@ -7,7 +7,7 @@ import { episodePath } from "@/data/episodes";
 import { getScreenPage } from "@/lib/screen-page.functions";
 import type { Person, ScreenPageView, WatchRow } from "@/lib/screen-page.server";
 import type { Trailer } from "@/lib/library-item";
-import { pageHead, siteTitle, fitDescription } from "@/lib/seo";
+import { pageHead, siteTitle, fitDescription, screenTitles } from "@/lib/seo";
 import "@fontsource/covered-by-your-grace/400.css";
 import { QuoteName } from "@/components/quote-name";
 
@@ -29,7 +29,9 @@ export const Route = createFileRoute("/library_/moving-images/$slug")({
     const v = loaderData;
     return pageHead({
       path: `/library/moving-images/${v.slug}`,
-      title: siteTitle([`${v.name} – ${v.kind.toLowerCase()}`, v.name]),
+      // The year in the title (search pages, 7 Dec 2026: "when did rhony start" showed the RHONY page 23 times in a week
+      // without a click - the title never said 2008). "TV show" keeps its capitals; a name with its year keeps it once.
+      title: siteTitle(screenTitles(v.name, v.kind, v.line)),
       // Within what Google shows (SEO check, 29 Nov 2026); a name that already carries its year doesn't repeat it.
       description: fitDescription(`${v.name} (${/\(\d{4}\)$/.test(v.name) ? v.line.replace(/ · \d{4}$/, "") : v.line})`, [
         ": everyone who was involved, cast and team, what the Night Fever guests said about it and its clip.",

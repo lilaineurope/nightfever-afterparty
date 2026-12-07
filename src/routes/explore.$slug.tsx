@@ -5,7 +5,7 @@ import { linkPlace, showsReadMore } from "@/lib/link-label";
 import { GuestEpisodeLinks } from "@/components/guest-episode-links";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { CardSections, ConnectionsBox } from "@/components/card-sections";
-import { abs, cardDescription, jsonLd, pageDescription, pageHead, siteTitle, SITE, SITE_NAME } from "@/lib/seo";
+import { abs, cardDescription, fitDescription, jsonLd, pageDescription, pageHead, siteTitle, SITE, SITE_NAME } from "@/lib/seo";
 import { EntityText } from "../components/entity-text";
 import { SiteFooter } from "@/components/site-footer";
 import { MemoriamSections } from "@/components/memoriam";
@@ -37,7 +37,7 @@ import { ConnectorBadge, HallOfFameBadge } from "@/components/badges";
 import { guestBySlug } from "@/data/guests";
 import { episodePath } from "@/data/episodes";
 import { getCardPage } from "@/lib/card-view.functions";
-import { ROLE_LINES } from "@/data/role-lines";
+import { ROLE_LINES, SEARCH_DESCRIPTIONS } from "@/data/role-lines";
 import { ALTERNATE_NAMES } from "@/data/alternate-names";
 import { LinkDataProvider } from "@/lib/link-index";
 import "@fontsource/covered-by-your-grace/400.css";
@@ -78,7 +78,12 @@ export const Route = createFileRoute("/explore/$slug")({
             siteTitle([`${d.name} – ${role}`, `${d.name.replace(/\s*\([^)]*\)\s*$/, "")} – ${role}`, d.name])
           : siteTitle([`${d.name} - ${d.category}`, d.name]);
     // Clean story line + "Mentioned in N Night Fever episodes" (SEO check, 4 Nov 2026): no research notes, no long code lists.
-    const description = mem || club ? pageDescription(d.name, mem?.story ?? d.story, d.episodes) : cardDescription(d.name, d.story, d.episodes);
+    const own = SEARCH_DESCRIPTIONS[d.slug];
+    const description = own
+      ? fitDescription(`${d.name}: ${own}`, [d.episodes.length > 3 ? ` Mentioned in ${d.episodes.length} Night Fever episodes.` : ` Mentioned in Night Fever ${d.episodes.join(", ")}.`, ""])
+      : mem || club
+        ? pageDescription(d.name, mem?.story ?? d.story, d.episodes)
+        : cardDescription(d.name, d.story, d.episodes);
     const path = `/explore/${d.slug}`;
     // Same rule as scripts/og-cards-data.ts: a share picture wherever the page has its header photo.
     // Library items with a real cover (Lisa, 21 Nov 2026) share their cover picture too.

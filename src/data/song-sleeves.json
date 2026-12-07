@@ -2899,5 +2899,35 @@
   "file": "sleeve-moby-go.webp",
   "credit": "Sleeve via Deezer (Moby)",
   "release": "Go (Remixes)"
+ },
+ "DJ Keoki – All Mixed Up": {
+  "file": "sleeve-dj-keoki-all-mixed-up.webp",
+  "credit": "Sleeve: Moonshine Music, 1995 (scan from a YouTube upload of the album)",
+  "release": "All Mixed Up",
+  "year": "1995"
+ },
+ "DJ Keoki – Ego Trip": {
+  "file": "sleeve-dj-keoki-ego-trip.webp",
+  "credit": "Sleeve via Deezer (Keoki, Ego-Trip, 1997)",
+  "release": "Ego-Trip",
+  "year": "1997"
+ },
+ "DJ Keoki – Jealousy": {
+  "file": "sleeve-dj-keoki-jealousy.webp",
+  "credit": "Sleeve via Deezer (Keoki, Jealousy, 2001)",
+  "release": "Jealousy",
+  "year": "2001"
+ },
+ "DJ Keoki – 'Kaleidoscope'": {
+  "file": "sleeve-dj-keoki-kaleidoscope.webp",
+  "credit": "Label via Deezer (Keoki, Kaleidoscope, Trax Records, 2025)",
+  "release": "Kaleidoscope",
+  "year": "2025"
+ },
+ "Elements of Vogue": {
+  "file": "sleeve-elements-of-vogue.webp",
+  "credit": "Sleeve via Deezer (Johnny Dynell featuring David Ian Xtravaganza, Elements of Vogue, 2012 reissue of the 1989 record)",
+  "release": "Elements of Vogue",
+  "year": "1989"
  }
 }
