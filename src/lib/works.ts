@@ -199,7 +199,10 @@ let INDEX: Index | undefined;
 export function worksOf(personSlugOrName: string, coverOf?: (name: string) => string | undefined): PersonWork[] {
   INDEX ??= build();
   const slug = INDEX.has(personSlugOrName) ? personSlugOrName : personSlug(personSlugOrName);
-  const list = [...(INDEX.get(slug)?.values() ?? [])].map((w) => ({ ...w, roles: [...w.roles], cover: w.slug && coverOf ? coverOf(w.coverName ?? w.name) : undefined }));
+  // A work no guest has dropped yet gets a picture too (living people baseline rule 6: a book's real cover, a club's photo),
+  // but only when no other A–Z card has its name - Sylvia Miles's film Wall Street must not wear the street's photo.
+  const pictured = (w: PersonWork) => !!w.slug || (!!w.offShow && !entityFor(w.coverName ?? w.name));
+  const list = [...(INDEX.get(slug)?.values() ?? [])].map((w) => ({ ...w, roles: [...w.roles], cover: pictured(w) && coverOf ? coverOf(w.coverName ?? w.name) : undefined }));
   const yr = (w: PersonWork) => Number(w.year?.match(/\d{4}/)?.[0] ?? 9999);
   return list.sort((a, b) => Number(!!a.offShow) - Number(!!b.offShow) || KIND_ORDER.indexOf(a.kind) - KIND_ORDER.indexOf(b.kind) || yr(a) - yr(b) || a.name.localeCompare(b.name));
 }
