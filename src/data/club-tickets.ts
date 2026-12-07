@@ -57,6 +57,8 @@ import lesBainsDouches from "@/assets/club-tickets/les-bains-douches.webp";
 import stringfellows from "@/assets/club-tickets/stringfellows.webp";
 import boweryBar from "@/assets/club-tickets/bowery-bar.webp";
 import leBain from "@/assets/club-tickets/le-bain.webp";
+import bowlmorLanes from "@/assets/club-tickets/bowlmor-lanes.webp";
+import muddClubBerlin from "@/assets/club-tickets/mudd-club-berlin.webp";
 import regines from "@/assets/club-tickets/re-gine-s.webp";
 
 /** Real period club tickets (Lisa, 30 Oct 2026 - like the Library covers): a photo of an original drink ticket, admission ticket or
@@ -133,6 +135,28 @@ export const CLUB_TICKETS: Record<string, ClubTicket> = {
     alt: "The Standard, High Line at night seen from the High Line, its top floors where Le Bain is lit up",
     credit: "Photo: tom.arthur, CC BY-SA 2.0 (Wikimedia Commons / Flickr)",
     href: "https://commons.wikimedia.org/wiki/File:The_Standard_NYC_4255367163_fffef9e487.jpg",
+  },
+  // Bowlmor Lanes (110 University Place; Steve Mass and Eric Goode's bowling-alley club - work tiles, 7 Dec 2026): its
+  // hanging "since 1938" sign on the University Place building, 2008 (the building is gone now).
+  "bowlmor-lanes": {
+    src: bowlmorLanes,
+    w: 800,
+    h: 800,
+    pos: "center 50%",
+    alt: "The hanging Bowlmor Lanes since 1938 sign on the University Place building, 2008",
+    credit: "Photo: Jeffrey Putman, CC BY-NC-SA 2.0 (Flickr), cropped",
+    href: "https://www.flickr.com/photos/jeffreyputman/2461785175/",
+  },
+  // Mudd Club Berlin (Steve Mass, 2001, Grosse Hamburger Strasse 17 - work tiles, 7 Dec 2026): no free photo of the club or its
+  // sign, so the house at the address, with the Hamburger Hof gateway, 2011.
+  "mudd-club-berlin": {
+    src: muddClubBerlin,
+    w: 640,
+    h: 800,
+    pos: "center 50%",
+    alt: "The 1828 house at Grosse Hamburger Strasse 17 in Berlin-Mitte with the Hamburger Hof gateway, where the Berlin Mudd Club was",
+    credit: "Photo: Jörg Zägel, CC BY-SA 3.0 (Wikimedia Commons), cropped - the house at Grosse Hamburger Strasse 17",
+    href: "https://commons.wikimedia.org/wiki/File:Berlin,_Mitte,_Grosse_Hamburger_Strasse_17,_Buergerhaus.jpg",
   },
   // Régine's (Lisa, 28 Nov 2026, picked "New card drawn with Gemini"): the only real card found is LeRoy Neiman's own member
   // card (LeRoy Neiman Foundation, ask their archivist), so this one is drawn - not a copy of it.
