@@ -343,6 +343,7 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
     videos: [
       { id: "LfMtJo4Ag5E", title: "The Club Kids Go To Boston, starring Julie Jewels and Mikel Tron (Nelson Sullivan)" },
       { id: "E0R2pZreMBA", title: "Club Kid, Julie Jewels (Retro Room)" },
+      { id: "UN-Z7MLBV7o", title: "Julie Jewels, Problem Princess - her Project X feature, holiday edition (Retro Room)" },
     ],
   },
 
@@ -716,6 +717,14 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
       { episode: "s01e05", who: "Ernie Glam", time: "00:12:10", quote: "I moved in with Michael and Keoki in the summer of 1990. That's when we really started having conversations and got to know each other." },
       { episode: "s03e01", who: "James St. James", time: "00:38:59", quote: "There was the House of Field ball at the Roxy one time, and I won the category of master and servant, where Keoki was dressed as a dog." },
     ],
+    videos: [
+      { id: "TdCdMJBPFQ8", title: "Keoki with DJ Gonzo and DJ Corbett, the Limelight's first DJs - Disco 2000 Wednesdays (The Funktion House)", at: ["Limelight", "Disco 2000"] },
+      { id: "iRYqvVIPC48", title: "Keoki - Pass It On (official video, 2001, from Jealousy)" },
+      { id: "b1nfGowN4fw", title: "DJ Keoki live at the Limelight, July 1994 (a fan's tape)", at: ["Limelight"] },
+      { id: "NnLD9dlSLGc", title: "Keoki spins on MuchMusic's Electric Circus, 2001" },
+      { id: "kvo17Nn3Rhw", title: "Superstar DJ Keoki at Zen, 1997" },
+    ],
+    workVideos: { "Disco 2000": "TdCdMJBPFQ8", "DJ Keoki – Jealousy": "iRYqvVIPC48", Limelight: "b1nfGowN4fw" },
   },
   "lady-bunny": {
     first: "Bunny",
@@ -758,6 +767,12 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
       { episode: "s03e05", who: "Cherry Vanilla", time: "01:03:55", quote: "We took that one little shot in the dressing room. I had so much makeup on, I was on stage doing cabaret. This is the only picture I have with Mick and David next to me." },
       { episode: "s04e05", who: "Dustin Pittman", time: "00:05:07", quote: "Have a beer with Hendrix, have a beer with Al Kooper, have a beer with Jagger. That's how easy it was." },
     ],
+    videos: [
+      { id: "hic-dnps6MU", title: "The Rolling Stones - Miss You (official promo, 1978)" },
+      { id: "KDY7QpOUUss", title: "Rose Hartman on her photo of Mick at Bianca's birthday at Studio 54, 1977", at: ["Studio 54"] },
+      { id: "vEb1boevBt4", title: "Mick Jagger, 82, talks to David Marchese (The Interview, New York Times, 2026)" },
+    ],
+    workVideos: { "The Rolling Stones": "hic-dnps6MU" },
   },
   "patrick-mcmullan": {
     first: "Patrick",
@@ -801,6 +816,15 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
       { episode: "s02e01", who: "Michelle Visage", time: "00:17:30", quote: "Angie, Danny, Jose, Luis, I knew all of them and none of them were ever shady or mean or awful. It was just like a house thing." },
       { episode: "s06e03", who: "Johnny Dynell", time: "00:41:40", quote: "Jose and Luis were there, and Jose was in the booth with me. And he's like, Daddy, do you believe this? And I'm like, I know, right? Because we were just kind of looking at this whole thing." },
     ],
+    videos: [
+      { id: "GuJQSAiODqI", title: "Madonna - Vogue (official video, 1990), which José and Luis choreographed" },
+      { id: "lTaXtWWR16A", title: "Madonna - Vogue live at the 1990 MTV Video Music Awards, with the Blond Ambition dancers" },
+      { id: "nrX_UyDwDOE", title: "Strike a Pose - official trailer (2016)" },
+      { id: "ib-RfmDhrBY", title: "José Xtravaganza voguing (Wolfgang Busch, Preserving Ballroom History)" },
+      { id: "3Y5MoBV05vA", title: "Andre Mizrahi vs José Xtravaganza at the New Way / Milan Alphabet Ball, 1993" },
+      { id: "mcRi7kf6UTg", title: "José Gutierez Xtravaganza teaches the art of voguing (Creatively)" },
+    ],
+    workVideos: { "Vogue music video": "GuJQSAiODqI", "Strike a Pose": "nrX_UyDwDOE" },
   },
   "marc-jacobs": {
     story:
@@ -846,6 +870,14 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
       { episode: "s04e04", who: "Zaldy", time: "00:39:20", quote: "I did these amazing shows, you know, like incredible Mugler and Gaultier and Westwood." },
       { episode: "s06e07", who: "Sally Randall", time: "01:01:54", quote: "What did survive was my Jean-Paul Gaultier. And a lot of it I've sold." },
     ],
+    videos: [
+      { id: "0jZXBmBL5Cw", title: "Jean Paul Gaultier talks clubbing in London, Madonna and teddy bears (i-D)" },
+      { id: "T8yETDcK-zo", title: "MTV News on his Blond Ambition World Tour costumes, 1990" },
+      { id: "6GJsIQ1IQmo", title: "Jean Paul Gaultier tells the story of his 1986 show (Loïc Prigent, in French with English subtitles)" },
+      { id: "xdqa96j9KSs", title: "His first time on TV, February 1982 (INA, in French)" },
+      { id: "NEsKhEeukaE", title: "Jean Paul Gaultier on Madonna and his Fashion Freak Show (BBC Newsnight)" },
+    ],
+    workVideos: { "Blond Ambition World Tour": "T8yETDcK-zo" },
   },
   marilyn: {
     story:
@@ -972,6 +1004,13 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
       { episode: "s03e07", who: "Domonique Echeverria", time: "00:02:12", quote: "I was a child of Juanita MORE! and David Glamamore, who helped birth the legend." },
       { episode: "s03e07", who: "James St. James", time: "00:02:29", quote: "Old friends, old, old, old friends. Glamamore is iconic." },
     ],
+    videos: [
+      { id: "onTHBduvfPs", title: "Glamamore - Half Man Half Woman, on stage in San Francisco, 2006" },
+      { id: "sModEF2NqnE", title: "David Glamamore at The Stud, San Francisco, July 2016", at: ["The Stud"] },
+      { id: "kIh3fbdHxvM", title: "David Glamamore - If You Don't Know Me by Now, at the Rickshaw Stop, San Francisco" },
+      { id: "2MZ6Th3p9Ks", title: "Mr. David Glamamore at the last Princess night at Oasis, San Francisco, 2025" },
+    ],
+    workVideos: { "The Stud": "sModEF2NqnE" },
   },
   "naomi-campbell": {
     story:
@@ -1216,6 +1255,13 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
       { episode: "s04e05", who: "Dustin Pittman", time: "00:07:48", quote: "There was a separate area for celebrities, whether it's Halston or Calvin or Bianca, and then there would be a curtain. Every once in a while they would raise the curtain and people could dance with the celebrities." },
       { episode: "s01e03", who: "James St. James", time: "00:07:48", quote: "I've always maintained that I never met Bianca Jagger, and looking through there, you and I sat next to Bianca at a dinner party for three hours talking about her garden in Nicaragua." },
       { episode: "s03e06", who: "James St. James", time: "00:16:07", quote: "I had never seen a crowd like that. It was Andy and Liza and Bianca and Halston. It was Grace Jones." },
+    ],
+    videos: [
+      { id: "kcMo0oAqreM", title: "Bianca Jagger on The Toni Tennille Show, 1980 (part 1)" },
+      { id: "DPuSaPQbB0U", title: "Boy George and Bianca Jagger on TV-am, 1987" },
+      { id: "6crMlDJFF34", title: "Bianca Jagger on her native Nicaragua (After Dark, 1988)" },
+      { id: "rzQ8PTJkKxI", title: "Ángel Casas interviews Bianca Jagger, 1990 (in Spanish)" },
+      { id: "-XxJH3_YGUE", title: "Bianca Jagger at the Oxford Union, full address and Q&A" },
     ],
   },
   "rudy-giuliani": {
@@ -1614,6 +1660,11 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
       { episode: "s01e02", who: "James St. James", time: "00:19:22", quote: "Angela Janklow and Cornelia Guest. They were some of those uptown girls who came downtown." },
       { episode: "s01e04", who: "Peter Gatien", time: "00:26:43", quote: "I remember him and Cornelia Guest, and they sort of had that entourage that, you know, they were all over the place." },
       { episode: "s02e04", who: "James St. James", time: "00:18:30", quote: "There was a Cornelia Guest interview that I loved." },
+    ],
+    videos: [
+      { id: "zbJL-E6-xA0", title: "Fashion Affair, the 1984 AIDS fundraiser with Cornelia Guest and Couri Hay (Nelson Sullivan)" },
+      { id: "6q_ikmDAtSQ", title: "Cornelia Guest on her favourite photo ever (Ron Galella, Stories Behind the Pictures)" },
+      { id: "1BTvk0AmjgA", title: "Cornelia Guest on compassionate fashion, at her birthday with PETA in New York (BigCityVegan)" },
     ],
   },
   "calvin-klein": {

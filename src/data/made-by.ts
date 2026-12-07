@@ -53,6 +53,10 @@ export const MADE_BY: Record<string, Maker[]> = {
   "Nell's": [m("Lynn Wagenknecht", "Opened it, with Nell Campbell and Keith McNally", 1986)],
   "Mudd Club": [m("Steve Mass", "Opened it, with Diego Cortez and Anya Phillips", 1978), m("Shawn Hausman", "Made the basement room, with Eric Goode")],
   "Disco 2000": [m("DJ Keoki", "DJ"), m("Clara the Carefree Chicken", "Go-go danced in the cage")],
+  // Places a person performs at in their videos (living people baseline rule 5, run 7 Dec 2026): Keoki's Limelight tape (July
+  // 1994) and the Limelight DJs' talk; Glamamore on stage at The Stud, San Francisco (2016).
+  "Limelight": [m("DJ Keoki", "DJ")],
+  "The Stud": [m("David Glamamore", "On stage there", 2016)],
   // Living people baseline, run 7 Dec 2026 (daily patch): the work these pages already tell, sourced from the episode rows
   // (Eric Goode S03E06, Walt S01E06, Moby S01E09, Connie S02E05, Luis S02E01, Peter Gatien S01E04 ...) and Wikipedia.
   "Bowlmor Lanes": [m("Steve Mass", "Opened a club there, with Eric Goode"), m("Eric Goode", "Opened a club there, with Steve Mass")],
