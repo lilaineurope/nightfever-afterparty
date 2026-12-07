@@ -148,6 +148,15 @@ export function siteTitle(mains: string | string[], max = 65): string {
   return list[list.length - 1]!;
 }
 
+/** "Sweet Charity (1969) – film", "The Real Housewives of New York City (2008) – TV show": longest first, for siteTitle. */
+export function screenTitles(name: string, kind: string, line: string): string[] {
+  const label = kind.startsWith("TV") ? kind : kind.toLowerCase();
+  const found = /(?:^|· )(\d{4})(?:[–-]\d{0,4})?$/.exec(line)?.[1] ?? "";
+  const year = found && !name.includes(found) ? found : "";
+  const named = year ? `${name} (${year})` : name;
+  return [`${named} – ${label}`, named, `${name} – ${label}`, name];
+}
+
 /** A search description within about 158 characters (SEO check, 29 Nov 2026: Library pages ran to 175): `lead` with the
  *  first of `tails` that still fits, else `lead` alone (cut at a sentence or word when even that is too long). */
 export function fitDescription(lead: string, tails: string[], max = 158): string {
