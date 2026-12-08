@@ -81,8 +81,12 @@ export const Route = createFileRoute("/explore/$slug")({
     const own = SEARCH_DESCRIPTIONS[d.slug];
     const description = own
       ? fitDescription(`${d.name}: ${own}`, [d.episodes.length > 3 ? ` Mentioned in ${d.episodes.length} Night Fever episodes.` : ` Mentioned in Night Fever ${d.episodes.join(", ")}.`, ""])
-      : mem || club
-        ? pageDescription(d.name, mem?.story ?? d.story, d.episodes)
+      : club
+        ? // The words people search with (SEO check, 8 Dec 2026: "the tunnel new york club", "cbgb club nyc", "studio 54 new
+          // york"): the city, "club" and the years lead the line, then the club's own story.
+          pageDescription(`${clubName}, the ${club.city ?? "New York"} club (${years})`, d.story, d.episodes)
+        : mem
+        ? pageDescription(d.name, mem.story, d.episodes)
         : cardDescription(d.name, d.story, d.episodes);
     const path = `/explore/${d.slug}`;
     // Same rule as scripts/og-cards-data.ts: a share picture wherever the page has its header photo.

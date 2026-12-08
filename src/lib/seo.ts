@@ -58,6 +58,42 @@ export function publishedDay(date: string): string | undefined {
 
 export const jsonLd = (data: unknown) => ({ type: "application/ld+json", children: JSON.stringify(data) });
 
+/** Page data for a Library item page (SEO check, 8 Dec 2026: the 945 film/TV, poster, designer and shop pages had none,
+ *  while every A–Z card has it): a WebPage about the thing, as on the cards. */
+export function libraryPageLd(path: string, title: string, description: string, about: Record<string, unknown>) {
+  return jsonLd({
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    name: title,
+    url: abs(path),
+    description,
+    isPartOf: { "@type": "WebSite", name: SITE_NAME, url: SITE },
+    about,
+  });
+}
+
+/** "Film" -> Movie, "TV show" -> TVSeries, the rest of the Moving Images shelf (music videos, Nelson Sullivan's tapes) a
+ *  CreativeWork - no VideoObject, which Google checks for upload dates the site doesn't have. */
+export const screenType = (kind: string) => (/^TV/.test(kind) ? "TVSeries" : /^(Film|Documentary)$/.test(kind) ? "Movie" : "CreativeWork");
+
+/** A long Library poster/invite name ("WilliWear · Artventure · Artist T-Shirts · … · Folded Card + RSVP card, Area,
+ *  16 May 1984") as shorter titles for siteTitle, longest first (SEO check, 8 Dec 2026: 158 poster titles ran past 65
+ *  characters): drop the " · " parts from the end, keeping the club and date, then the first part cut at a word. */
+export function pieceTitles(piece: string, max = 65): string[] {
+  const m = /^(.*?)((?:, [^,·]+){1,2})$/.exec(piece);
+  const [desc, tail] = m && m[1] ? [m[1], m[2]!] : [piece, ""];
+  const parts = desc.split(" · ");
+  const out = [piece];
+  for (let n = parts.length - 1; n >= 1; n--) out.push(parts.slice(0, n).join(" · ") + tail);
+  const room = max - tail.length - 1;
+  if (room > 20 && parts[0]!.length > room) out.push(wordCut(parts[0]!, room) + tail);
+  return out;
+}
+
+/** Cut at a word with "…" when longer than `max`. */
+export const wordCut = (text: string, max: number) =>
+  text.length <= max ? text : text.slice(0, max - 1).replace(/[\s,;:–·&-]+\S*$/, "") + "…";
+
 /** "1:10:35" / "57:09" / "54 min" -> ISO 8601 duration */
 export function isoDuration(runtime: string): string | undefined {
   const min = runtime.match(/^(\d+)\s*min/);
@@ -202,6 +238,9 @@ export function screenDescription(name: string, line: string, said: { who: strin
 
 /** A search description within about 158 characters (SEO check, 29 Nov 2026: Library pages ran to 175): `lead` with the
  *  first of `tails` that still fits, else `lead` alone (cut at a sentence or word when even that is too long). */
+/** The line plus `tail` when both fit in `max`, else the line alone. */
+export const withTail = (line: string, tail: string, max = 158) => (!line.endsWith("…") && line.length + tail.length <= max ? line + tail : line);
+
 export function fitDescription(lead: string, tails: string[], max = 158): string {
   for (const tail of tails) if (lead.length + tail.length <= max) return lead + tail;
   return clip(lead, max);
@@ -246,7 +285,7 @@ export function episodeHead(id: string, references: number) {
   const description = EPISODE_SEARCH_DESCRIPTIONS[id]
     ? EPISODE_SEARCH_DESCRIPTIONS[id]
     : blurb
-    ? clip(`${blurb}. All ${references} names, clubs and looks from Night Fever ${code}, timestamped.`, 160)
+    ? withTail(clip(`${blurb}.`, 158), ` All ${references} names, clubs and looks from Night Fever ${code}, timestamped.`)
     : `All ${references} names, clubs, places and looks from ${ep.guest}'s Night Fever interview (${code}), each timestamped to play from that moment. Dive in!`;
   const path = `/episodes/${id}`;
   const head = pageHead({ path, title, description, image: `/og/${id}.jpg`, type: "article" });
@@ -307,15 +346,31 @@ export function cleanStory(story: string): string {
   return /[.!?…]$/.test(sentence) ? sentence : `${sentence}.`;
 }
 
-/** Cut to at most `max` characters, at the end of a sentence when one fits, else at a word with "…". */
+// Small words a cut must not end on ("…the Club Kids - and.").
+const DANGLING = /(?:[\s,;:–-]+(?:and|or|but|nor|the|a|an|to|from|with|of|in|on|at|as|by|for|into|that|who|which|his|her|their|its))+$/i;
+
+/** Cut to at most `max` characters, at the end of a sentence when one fits, then at a clause or a list item ("Studio 54,
+ *  outlaw parties, ACT UP, the Club Kids."), and only when neither works at a word with "…" (SEO check, 8 Dec 2026: 51 of
+ *  the 64 AFTERPARTY pages showed a description cut mid-list, "…and, as he tells it, the vodka…"). */
 export function clip(text: string, max: number): string {
   if (text.length <= max) return text;
   const cut = text.slice(0, max);
   const ends = [...cut.matchAll(new RegExp(String.raw`(?<!${SHORT})[.!?] `, "g"))].map((m) => m.index!);
   const end = ends.length ? ends[ends.length - 1]! : -1;
-  if (end >= max * 0.5) return cut.slice(0, end + 1);
+  if (end >= max * 0.45) return cut.slice(0, end + 1);
   const clause = cut.lastIndexOf("; ");
   if (clause >= max * 0.5) return `${cut.slice(0, clause)}.`;
+  // A list item, a clause or an aside ends at ", ", ": " or " - " / " – ": end the line there with a full stop.
+  const cuts = [...cut.matchAll(/, |: | - | – /g)].map((m) => m.index!).sort((a, b) => b - a);
+  for (const at of cuts) {
+    if (at < max * 0.5) break;
+    const head = cut.slice(0, at).replace(DANGLING, "").replace(/[\s,;:–-]+$/, "");
+    // Not inside an open bracket or quote, not inside an aside that opened with " - and," ("the Club Kids - and, as he
+    // tells it."), and long enough to say something.
+    const open = (head.match(/\(/g) ?? []).length > (head.match(/\)/g) ?? []).length || (head.match(/"/g) ?? []).length % 2 === 1;
+    const aside = /(?:^| [-–] )(?:and|or|but|as|so|then)\b[^-–]*$/i.test(head.slice(head.search(/ [-–] [^-–]*$/)));
+    if (!open && !aside && head.length >= max * 0.45) return /[.!?]$/.test(head) ? head : `${head}.`;
+  }
   return cut.slice(0, max - 1).replace(/[\s,;:–-]+\S*$/, "") + "…";
 }
 
@@ -359,7 +414,13 @@ export function pageDescription(name: string, story: string, episodeCodes: strin
       first = comma > first.length ? `${both.slice(0, comma)}…` : both;
     }
   }
-  const lead = `${name}: ${first}`;
+  let lead = `${name}: ${first}`;
+  // A long first sentence is cut at a clause or list item when that reads whole (SEO check, 8 Dec 2026: 42 In memoriam
+  // and club descriptions ran past 160 characters, Aileen Mehle's to 226); otherwise the whole sentence stays.
+  if (lead.length > 158) {
+    const cut = clip(lead, 158);
+    if (!cut.endsWith("…")) lead = cut;
+  }
   if (lead.length > 230) return cardDescription(name, story, episodeCodes);
   const n = episodeCodes.length;
   const where = n === 0 ? "" : n <= 3 ? ` Mentioned in Night Fever ${inShowOrder(episodeCodes).join(", ")}.` : ` Mentioned in ${n} Night Fever episodes.`;

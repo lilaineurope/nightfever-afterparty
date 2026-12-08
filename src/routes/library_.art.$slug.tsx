@@ -5,7 +5,7 @@ import { TrailerJukebox } from "@/components/library-item";
 import { episodePath } from "@/data/episodes";
 import { getArtPage } from "@/lib/art-page.functions";
 import type { ArtPageView, Named } from "@/lib/art-page.server";
-import { pageHead, siteTitle, fitDescription } from "@/lib/seo";
+import { pageHead, siteTitle, fitDescription, libraryPageLd, pieceTitles } from "@/lib/seo";
 import "@fontsource/covered-by-your-grace/400.css";
 import { QuoteName } from "@/components/quote-name";
 
@@ -24,21 +24,21 @@ export const Route = createFileRoute("/library_/art/$slug")({
     if (!loaderData)
       return { meta: [{ title: "Not found" }, { name: "robots", content: "noindex" }] };
     const v = loaderData;
-    return pageHead({
-      path: `/library/art/${v.page}`,
-      // A club piece leads with the piece itself, like its page does - two Palladium posters had the same title (clean-up, 28 Nov 2026).
-      title:
-        v.piece !== v.name && v.kind.startsWith("Club")
-          ? siteTitle(v.piece)
-          : siteTitle([`${v.name} – ${v.kind.toLowerCase()}`, v.name]),
-      description: fitDescription(v.forWhat, [
-        " Who made it, everyone credited on it and what the Night Fever guests said about it.",
-        " Who made it and what the Night Fever guests said about it.",
-        " What the Night Fever guests said about it.",
-        "",
-      ]),
-      image: "/og/library.jpg",
-    });
+    const path = `/library/art/${v.page}`;
+    // A club piece leads with the piece itself, like its page does - two Palladium posters had the same title (clean-up, 28 Nov 2026).
+    // A long piece name loses its " · " parts from the end (SEO check, 8 Dec 2026), see pieceTitles.
+    const title =
+      v.piece !== v.name && v.kind.startsWith("Club")
+        ? siteTitle(pieceTitles(v.piece))
+        : siteTitle([`${v.name} – ${v.kind.toLowerCase()}`, ...pieceTitles(v.name)]);
+    const description = fitDescription(v.forWhat, [
+      " Who made it, everyone credited on it and what the Night Fever guests said about it.",
+      " Who made it and what the Night Fever guests said about it.",
+      " What the Night Fever guests said about it.",
+      "",
+    ]);
+    const head = pageHead({ path, title, description, image: "/og/library.jpg" });
+    return { ...head, scripts: [libraryPageLd(path, title, description, { "@type": "VisualArtwork", name: v.piece, artform: v.kind })] };
   },
   component: ArtPage,
 });
