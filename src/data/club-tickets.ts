@@ -60,6 +60,7 @@ import leBain from "@/assets/club-tickets/le-bain.webp";
 import bowlmorLanes from "@/assets/club-tickets/bowlmor-lanes.webp";
 import muddClubBerlin from "@/assets/club-tickets/mudd-club-berlin.webp";
 import stud from "@/assets/club-tickets/stud.webp";
+import bonSoir from "@/assets/club-tickets/bon-soir.webp";
 import regines from "@/assets/club-tickets/re-gine-s.webp";
 import areaJoeDolceCardAreaNightclubMid1980s1 from "@/assets/club-tickets/area-joe-dolce-card-area-nightclub-mid-1980s.webp";
 import areaHalloweenPoster1980s2 from "@/assets/club-tickets/area-halloween-poster-1980s.webp";
@@ -352,6 +353,17 @@ export const CLUB_TICKETS: Record<string, ClubTicket> = {
     alt: "The white-on-black STUD sign on the blue clapboard wall of The Stud at 9th and Harrison, San Francisco, with a carved tiki pole on each side",
     credit: "Photo: David Seibold, CC BY-NC 2.0 (Flickr), cropped",
     href: "https://www.flickr.com/photos/stillugly/52755240527/",
+  },
+  // Bon Soir (40 West 8th Street, Greenwich Village; Barbra Streisand sang here from 1960 - work tile, 8 Dec 2026): the club's
+  // own scalloped canopy, September 1960 (Library of Congress, no known restrictions).
+  "bon-soir": {
+    src: bonSoir,
+    w: 640,
+    h: 800,
+    pos: "center 45%",
+    alt: "The scalloped Bon Soir canopy on West 8th Street in September 1960, its glass doors below and two nuns walking past",
+    credit: "Photo: Angelo Rizzuto, September 1960. Library of Congress, Anthony Angel Collection, cropped",
+    href: "https://hdl.loc.gov/loc.pnp/ppmsca.75129",
   },
   // Régine's (Lisa, 28 Nov 2026, picked "New card drawn with Gemini"): the only real card found is LeRoy Neiman's own member
   // card (LeRoy Neiman Foundation, ask their archivist), so this one is drawn - not a copy of it.
