@@ -1523,6 +1523,124 @@ html:has(.ap2) nav[aria-label="Breadcrumb"] {
   padding-bottom: 46px;
 }
 
+/* Nights out as typed flyers (Lisa, 8 Dec 2026, option E: "merge a and d - keep colors of d use design of a"; "just keep
+   the number"). Black and pink paper by turns, white type, a picture on top when place-pictures.ts has one, two straight
+   tape strips, and a tear-off strip with the number of mentions and the ▶ time code. Mock-ups: project files
+   Redesign/Nights out options (8 Dec 2026)/. */
+.ap2-invs:has(> .ap2-fl) {
+  gap: 16px 14px;
+  padding-top: 10px;
+}
+.ap2 .ap2-inv.ap2-fl {
+  --fl-paper: var(--ap2-ink);
+  --fl-accent: var(--ap2-pink);
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  border: 0;
+  text-align: left;
+  background: var(--fl-paper);
+  color: #fff;
+  box-shadow: 3px 3px 0 rgba(0, 0, 0, 0.35);
+}
+.ap2 .ap2-inv.ap2-fl-pk {
+  --fl-paper: var(--ap2-pink);
+  --fl-accent: #ffd84d;
+}
+.ap2 .ap2-inv.ap2-fl.is-open,
+.ap2 .ap2-inv.ap2-fl:has(> .ap2-hit:hover) {
+  box-shadow: 0 0 0 3px var(--ap2-card), 0 0 0 6px var(--ap2-pink);
+}
+.ap2-fl-tape {
+  position: absolute;
+  top: -11px;
+  width: 34px;
+  height: 15px;
+  background: rgba(240, 232, 200, 0.88);
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  z-index: 3;
+  pointer-events: none;
+}
+.ap2-fl-tape.l {
+  left: 4px;
+}
+.ap2-fl-tape.r {
+  right: 4px;
+}
+.ap2-fl-pic {
+  height: 96px;
+  background: var(--pic) var(--pic-pos, center) / cover no-repeat;
+  border-bottom: 3px solid var(--fl-accent);
+}
+.ap2-fl-pic.is-logo {
+  background: var(--pic) center / auto 64px no-repeat, var(--ap2-card);
+}
+.ap2-fl-top {
+  border-bottom: 2px dashed rgba(255, 255, 255, 0.35);
+  color: var(--fl-accent);
+  text-align: center;
+  padding: 8px 0 5px;
+  font-family: var(--font-type);
+  font-size: 11px;
+  letter-spacing: 0.18em;
+}
+.ap2-fl-body {
+  flex: 1;
+  padding: 10px 12px 0;
+}
+.ap2 .ap2-inv.ap2-fl b {
+  font-size: 19px;
+  line-height: 1;
+  margin: 0 0 6px;
+  color: inherit;
+}
+.ap2 .ap2-inv.ap2-fl b a {
+  color: inherit;
+}
+.ap2 .ap2-inv.ap2-fl b a:hover {
+  color: var(--fl-accent);
+}
+.ap2 .ap2-inv.ap2-fl small {
+  color: inherit;
+  opacity: 0.92;
+}
+.ap2-fl-tabs {
+  display: flex;
+  margin-top: 10px;
+  border-top: 2px dashed rgba(255, 255, 255, 0.6);
+  background: var(--ap2-ink);
+}
+.ap2-fl-tabs > span {
+  flex: 1;
+  text-align: center;
+  padding: 7px 0 6px;
+  border-right: 2px dashed rgba(255, 255, 255, 0.6);
+  font-family: var(--font-type);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  color: #fff;
+}
+.ap2-fl-tabs > span:last-child {
+  border-right: 0;
+}
+.ap2 .ap2-fl-tabs .ts {
+  margin-top: 0;
+}
+@media (max-width: 640px) {
+  /* Two flyers side by side on a phone: smaller headline, words break with a hyphen, never mid-word without one. */
+  .ap2 .ap2-inv.ap2-fl b {
+    font-size: 15px;
+    overflow-wrap: normal;
+    hyphens: auto;
+  }
+  .ap2-fl-body {
+    padding: 9px 10px 0;
+  }
+  .ap2-fl-pic {
+    height: 80px;
+  }
+}
+
 
 /* Click and expand opens right under the clicked box's row, full width (baseline, Lisa 5 Dec 2026). */
 .ap2-said-row {

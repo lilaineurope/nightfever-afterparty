@@ -595,22 +595,38 @@ function Who({ v, toTimeline }: { v: Ap2View; toTimeline: () => void }) {
                     fit={v.eventsFit}
                     keyOf={(p) => p.name}
                     fallbackCols={2}
-                    cell={(p, _i, isOpen, toggle) => (
+                    cell={(p, i, isOpen, toggle) => (
+                      // Nights out = typed flyers (Lisa, 8 Dec 2026, option E): the pink-flyer design in the matchbook
+                      // colours - black and pink paper by turns, the picture on top when there is one, a tear-off
+                      // strip with just the number of mentions and the ▶ time code.
                       <div
                         key={p.name}
-                        className={`ap2-inv ap2-ce${p.pic ? (p.pic.logo ? " has-logo" : " has-pic") : ""}${isOpen ? " is-open" : ""}`}
+                        className={`ap2-inv ap2-fl ${i % 4 === 1 || i % 4 === 2 ? "ap2-fl-pk" : "ap2-fl-bk"} ap2-ce${isOpen ? " is-open" : ""}`}
                         title={p.pic?.credit}
                         style={picStyle(p.pic)}
                       >
                         <ExpandHit open={isOpen} label={p.name} onClick={toggle} />
-                        <b>
-                          <Nm n={p} />
-                        </b>
-                        <small>
-                          {p.mentions && p.mentions > 1 ? `${p.mentions}× · ` : ""}
-                          {p.line}
-                        </small>
-                        <T ep={v.id} t={p.time} />
+                        <i className="ap2-fl-tape l" aria-hidden="true" />
+                        <i className="ap2-fl-tape r" aria-hidden="true" />
+                        {p.pic ? (
+                          <div className={`ap2-fl-pic${p.pic.logo ? " is-logo" : ""}`} aria-hidden="true" />
+                        ) : (
+                          <div className="ap2-fl-top" aria-hidden="true">
+                            ★ NIGHT OUT ★
+                          </div>
+                        )}
+                        <div className="ap2-fl-body">
+                          <b>
+                            <Nm n={p} />
+                          </b>
+                          <small>{p.line}</small>
+                        </div>
+                        <div className="ap2-fl-tabs">
+                          <span>{p.mentions ?? 1}×</span>
+                          <span>
+                            <T ep={v.id} t={p.time} />
+                          </span>
+                        </div>
                       </div>
                     )}
                     box={(p) => (
