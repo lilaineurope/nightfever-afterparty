@@ -229,7 +229,7 @@ export const ROLE_LINES: Record<string, string> = {
   "oliver-twisted": "Tunnel kid in the basement",
   "harley-quinn": "Tunnel kid in the basement",
   "fuchsia-dahl": "Tunnel kid in the basement",
-  "stephan-lupino": "Photographer of Area and The World",
+  "stephan-lupino": "photographer of Area and The World",
   "balade-de-l-amour": "Susanne Bartsch's Paris Love Ball, 1992",
   "mario-testino": "Fashion photographer, in drag at the Love Ball",
   "love-ball": "Susanne Bartsch's AIDS benefit ball, Roseland 1989",
@@ -257,4 +257,8 @@ export const SEARCH_DESCRIPTIONS: Record<string, string> = {
   "haoui-montaug": "the doorman everyone wanted to know at Hurrah, the Mudd Club, Danceteria and Studio 54, whose cabaret No Entiendes gave Madonna an early stage.",
   // Greer Lankton, 26 impressions: the dolls plus the Area invitation photo with Warhol.
   "greer-lankton": "East Village artist of life-size, hand-sewn dolls, who dressed Einstein's windows and posed for Area's invitation with Warhol and Mapplethorpe.",
+  // Search pages, 8 Dec 2026 (second list, 30 Nov-6 Dec): Stephan Lupino's first click - say what he shot.
+  "stephan-lupino": "Croatian photographer of 1980s New York nights, who set up a studio in Area's bathroom and made a 1988 book of The World.",
+  // "transfigured brian belovich", 16 impressions: the memoir's card says whose it is and what it tells.
+  "trans-figured-my-journey-from-boy-to-woman-to-man": "Brian Belovitch's 2018 memoir of life as Natalia and Tish Gervais.",
 };

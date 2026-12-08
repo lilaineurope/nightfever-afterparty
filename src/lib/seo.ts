@@ -130,9 +130,9 @@ const EPISODE_TOPICS: Record<string, string> = {
   s03e09: "Condé Nast, xoJane & post-9/11 New York nightlife",
   s04e01: "Couture, Isabella Blow, McQueen, Dalí & records with Tony Visconti",
   s03e07: "San Francisco drag, New York nightlife & healing",
-  // "Gilded Grape" without "the": the guest's two names leave room for one topic only (search pages, 8 Dec 2026 - the
-  // title had no topic at all since "the Gilded Grape" ran 3 characters over).
-  s02e10: "Gilded Grape, Studio 54 & Trans Figured",
+  // The guest's two names leave room for one topic only (search pages, 8 Dec 2026): his memoir, which people search
+  // for ("transfigured brian belovich", 16 impressions 30 Nov-6 Dec).
+  s02e10: "Trans Figured, the Gilded Grape & Studio 54",
   s04e05: "Max's Kansas City, the Factory & Studio 54",
   s04e06: "Behind the Velvet Ropes, Studio 54 & Le Jardin",
 };
@@ -142,6 +142,8 @@ const EPISODE_TOPICS: Record<string, string> = {
 export const EPISODE_SEARCH_DESCRIPTIONS: Record<string, string> = {
   s05e10:
     "Tish & Snooky, the Bronx sisters behind Manic Panic: backing vocals in the first Blondie, the Sic F*cks and their St. Marks Place shop, opened in 1977.",
+  s02e10:
+    "Brian Belovitch, author of the memoir Trans Figured, on life as Tish Gervais, the Gilded Grape, Fellini's pink carpet, Antonio Lopez and army-wife days.",
   s04e06:
     "Lauren Ezersky, host of the fashion TV show Behind the Velvet Ropes, on interviewing McQueen in bed, opening night at Studio 54 and Le Jardin.",
 };
