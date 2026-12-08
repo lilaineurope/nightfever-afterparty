@@ -82,6 +82,8 @@ export const MADE_BY: Record<string, Maker[]> = {
   "Bon Soir": [m("Barbra Streisand", "Sang there", 1960)],
   "Vogue magazine": [m("Mario Testino", "Photographer", 1983)],
   "Vanity Fair": [m("Mario Testino", "Photographed Princess Diana for it", 1997)],
+  // Rule 5 (a place in a video where the person performs): Rosie speaks first at Michael Musto's roast (Boy Culture's tape, 2017).
+  "Michael Musto roast": [m("Rosie O'Donnell", "First speaker", 2017)],
   "The World, Captured by Stephan Lupino": [m("Stephan Lupino", "Photographed it", 1988)],
   "Taboo": [m("Leigh Bowery", "Ran it", 1985)],
   "The Cars – 'Hello Again' video": [m("John Sex", "In it", 1984)],
@@ -560,10 +562,10 @@ export const OTHER_WORKS: Record<string, OtherWork[]> = {
   "Rosie O'Donnell": [
     { title: "The Rosie O'Donnell Show", kind: "TV", role: "Hosted it", year: 1996, card: "TV" },
     { title: "The View", kind: "TV", role: "Moderator", year: 2006, card: "TV" },
-    { title: "Taboo the Musical (Broadway)", kind: "Play", role: "Brought it to Broadway", year: 2003, card: "Event" },
+    { title: "Taboo the Musical", kind: "Play", role: "Brought it to Broadway", year: 2003, card: "Event" },
   ],
   "Barbra Streisand": [
-    { title: "Funny Girl (1968 film)", kind: "Film", role: "Starred in it", year: 1968, card: "Film" },
+    { title: "Funny Girl", kind: "Film", role: "Starred in it", year: 1968, card: "Film" },
     { title: "Barbra Streisand – Live at the Bon Soir", kind: "Music", role: "Sang it (recorded 1962)", year: 2022, card: "Music" },
     { title: "My Name Is Barbra", kind: "Book", role: "Wrote it", year: 2023 },
   ],

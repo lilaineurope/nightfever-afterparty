@@ -896,6 +896,7 @@ const HAND: Record<string, ItemStory> = {
   },
   "funny-girl": {
     intro: "William Wyler's 1968 film of the Broadway musical about Fanny Brice. Barbra Streisand, in her first film, won the Oscar for best actress.",
+    film: { id: "qzOFC4XiqL0", title: "Funny Girl (1968) - the trailer", channel: "Rotten Tomatoes Classic Trailers" },
     reviews: [],
     facts: [
       { label: "Out", value: "1968" },

@@ -138,6 +138,8 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
       { id: "MTTW14M1D0M", title: "David Ian Xtravaganza - Elements of Vogue (Johnny Dynell Mix)" },
       { id: "kvwOYRQ29Ys", title: "Marie Montana feat. David Ian Xtravaganza (Sveta & Tokoloshe Remix) - Johnny Dynell" },
     ],
+    playlist: "https://www.youtube.com/playlist?list=PLHpZTdbrmAKY",
+    workVideos: { "Elements of Vogue": "987WYNZZX4k" },
   },
   // Lisa, 28 Nov 2026 ("doesn't the polaroid show a different event? try to find out more online"; card "Warhol's show, Denise noted").
   // Facts: Andy Warhol's diary for Tuesday 17 Feb 1987 (warholstars.org: Benjamin coordinated it, Miles Davis's $5,000 outfit with gold
@@ -454,6 +456,14 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
       { episode: "s02e03", who: "Susanne Bartsch", time: "00:46:40", context: "Susanne on her Love Ball in Paris, at the Folies Bergère", quote: "Well, everything was... Mario Testino came as like in drag. Mario Testino was in drag with five supermodels just strutting around." },
     ],
     also: { heading: "At the Love Ball", names: ["Susanne Bartsch", "Willi Ninja", "Marc Jacobs", "André Leon Talley", "Leigh Bowery", "Zaldy"] },
+    playlist: "https://www.youtube.com/playlist?list=PLE-RCPlPvyUo",
+    videos: [
+      { id: "M4MsWKJS_WE", title: "Mario Testino Revealed - CNN documentary, 1997" },
+      { id: "T9kUljPTpss", title: "BBC Omnibus on Mario Testino, for his Portraits show at the National Portrait Gallery, 2002" },
+      { id: "UvnCiw-_VjM", title: "BBC Breakfast on his pictures of Diana, Princess of Wales" },
+      { id: "zmfQvSKTifk", title: "Mario Testino and Jessica Diehl on the Vanity Fair Hollywood Issue cover, 2012 (Vanity Fair)" },
+    ],
+    workVideos: { "Vanity Fair": "UvnCiw-_VjM" },
   },
 
   // Facts: Galerija Fotografija (Ljubljana, "80's in NY", 2016-17), L'Oeil de la Photographie, Zoe Lund's 1988 statement on
@@ -1087,6 +1097,12 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
       { episode: "s04e07", who: "Trey Speegle", time: "00:08:25", quote: "No one was there, and Benjamin Liu was performing in drag as Ming Vauze. And Ming Vauze's catchphrase was 'just off the boat'." },
       { episode: "s04e07", who: "Trey Speegle", time: "00:09:16", quote: "He would meet Andy uptown at the townhouse, and then they would walk down Madison Avenue, Benjamin carrying Interview magazines, Andy with a Sharpie, so that whoever they would run into, he could sign the latest Interview and hand it out." },
     ],
+    playlist: "https://www.youtube.com/playlist?list=PLThsT8MSXnnw",
+    videos: [
+      { id: "TSb5JEMzYrI", title: "Andy Warhol meets James St. James at Michael Musto's birthday party, 18 Dec 1985: Benjamin brings Andy (Nelson Sullivan)" },
+      { id: "rmXJRrtsC90", title: "Benjamin Liu and James St. James at Michael Musto's party, 1985 (Nelson Sullivan)" },
+      { id: "UZA-OXAI8To", title: "Benjamin Liu as Ming at Lady Bunny's Wigstock (Nelson Sullivan)", at: ["Wigstock"] },
+    ],
   },
   "kenny-scharf": {
     story:
@@ -1240,6 +1256,10 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
       { episode: "s06e08", who: "James St. James", time: "00:44:23", quote: "Marc Jacobs took her to a party at Disco 2000. She said, how do you see with all those eyelashes? And I said, well, I'm on so much acid right now that I can't really see anything." },
       { episode: "s06e08", who: "James St. James", time: "00:30:26", quote: "Blaine was very old money WASP, who was beloved by society." },
     ],
+    videos: [
+      { id: "xcE0lm9XdTU", title: "Blaine Trump on God's Love We Deliver's ten millionth meal, NBC Nightly News with Chuck Scarborough, 2009 (God's Love We Deliver)" },
+    ],
+    workVideos: { "God's Love We Deliver": "xcE0lm9XdTU" },
   },
   "bianca-jagger": {
     story:
@@ -1807,6 +1827,15 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
       { episode: "s02e08", who: "Michelangelo Signorile", time: "00:57:31", quote: "I remember Rosie, she was infuriated. She went on Larry King, she called me a moron. And eventually Rosie is writing me, and we're friends, and she's out." },
       { episode: "s02e08", who: "James St. James", time: "00:56:02", quote: "Of those people that you and Musto were wanting to come out, Rosie and Ellen and even Liz Smith, they all eventually came to even befriend you." },
     ],
+    playlist: "https://www.youtube.com/playlist?list=PLGE_7mYp-ucA",
+    videos: [
+      { id: "mVcePWbedIM", title: "Rosie O'Donnell and Boy George talk Taboo on The Tonight Show with Jay Leno, 2003" },
+      { id: "f4n3Rm_2B2M", title: "Rosie O'Donnell talks Taboo on The View, 2003" },
+      { id: "rorpHB5_lE8", title: "Boy George and Rosie O'Donnell on Taboo (Access Hollywood, 2003)" },
+      { id: "OBz2Om69Irk", title: "The Broadway medley from the last Rosie O'Donnell Show, 22 May 2002" },
+      { id: "2gJh4v1vcYc", title: "Rosie O'Donnell and Bianca Del Rio at Michael Musto's birthday roast, 22 May 2017 (Boy Culture)", at: ["Michael Musto roast"] },
+    ],
+    workVideos: { "Taboo the Musical": "mVcePWbedIM", "The View": "f4n3Rm_2B2M", "The Rosie O'Donnell Show": "OBz2Om69Irk", "Michael Musto roast": "2gJh4v1vcYc" },
   },
   "david-letterman": {
     story:
@@ -2717,6 +2746,14 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
       { episode: "s03e02", who: "Martha Wash", time: "00:17:35", quote: "He said that Barbra Streisand turned it down. Donna Summer turned it down, Diana Ross turned it down, Cher turned it down. Thinking about it 40 years later, stop and think about Barbra Streisand singing It's Raining Men. Just use your imagination." },
       { episode: "s06e03", who: "Johnny Dynell", time: "00:56:39", context: "Johnny on where Night of a Thousand Stevies got its name", quote: "The name was kind of a takeoff on the Pyramid's Night of a Thousand Barbras. In our world, that night was as big as the White Party or the Black Party." },
     ],
+    playlist: "https://www.youtube.com/playlist?list=PLfpDQJj-RrH0",
+    videos: [
+      { id: "LppNu9vkQfA", title: "Cry Me a River, live at the Bon Soir, 5 Nov 1962 (Columbia)", at: ["Bon Soir"] },
+      { id: "6G_YDOof7Ls", title: "I Stayed Too Long at the Fair, live at the Bon Soir, 7 Nov 1962 (Columbia)", at: ["Bon Soir"] },
+      { id: "qzOFC4XiqL0", title: "Funny Girl (1968) - the trailer" },
+      { id: "51Kzvo7UFuo", title: "Funny Girl (1968) - I'm the Greatest Star (Movieclips)" },
+    ],
+    workVideos: { "Barbra Streisand – Live at the Bon Soir": "LppNu9vkQfA", "Bon Soir": "6G_YDOof7Ls", "Funny Girl": "qzOFC4XiqL0" },
   },
   // The four short ones from the top 100 (Lisa, 29 Nov 2026: "yes" to full pages for them anyway). Every usable mention
   // from the Mac transcripts. Left out under the living-people rule: Sharon Osbourne's thong question (S04E08 00:50:21),
