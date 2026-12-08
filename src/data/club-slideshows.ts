@@ -74,6 +74,21 @@ import llSlideCornerFromSixthAvenueSep2016 from "@/assets/club-slides/limelight-
 import llSlideProfileSep2016 from "@/assets/club-slides/limelight-profile-sep-2016.webp";
 import llSlideChurchDoorSep2016 from "@/assets/club-slides/limelight-church-door-sep-2016.webp";
 import llSlideCourtyardLightsSep2022 from "@/assets/club-slides/limelight-courtyard-lights-sep-2022.webp";
+import tnSlideRailroadTunnelLobbyMay2020 from "@/assets/club-slides/tunnel-railroad-tunnel-lobby-may-2020.webp";
+import tnSlideRailroadTunnelLobbyDarkMay2020 from "@/assets/club-slides/tunnel-railroad-tunnel-lobby-dark-may-2020.webp";
+import tnSlideRailroadTunnelLobbyWestMay2020 from "@/assets/club-slides/tunnel-railroad-tunnel-lobby-west-may-2020.webp";
+import tnSlideMainDancefloorWithDancerCageAug2007 from "@/assets/club-slides/tunnel-main-dancefloor-with-dancer-cage-aug-2007.webp";
+import tnSlideTheTunnelLightAtTheEndAug2007 from "@/assets/club-slides/tunnel-the-tunnel-light-at-the-end-aug-2007.webp";
+import tnSlideStairsToBasementHipHopRoomAug2007 from "@/assets/club-slides/tunnel-stairs-to-basement-hip-hop-room-aug-2007.webp";
+import tnSlideTheTunnelFromTwelfthAvenueAug2007 from "@/assets/club-slides/tunnel-the-tunnel-from-twelfth-avenue-aug-2007.webp";
+import tnSlideTerminalStoresCloseupMar2011 from "@/assets/club-slides/tunnel-terminal-stores-closeup-mar-2011.webp";
+import tnSlideTerminalStoresAug2024 from "@/assets/club-slides/tunnel-terminal-stores-aug-2024.webp";
+import tnSlideTerminalStoresEleventhAvenueMar2011 from "@/assets/club-slides/tunnel-terminal-stores-eleventh-avenue-mar-2011.webp";
+import tnSlideTerminalStoresLookingNorthJul2018 from "@/assets/club-slides/tunnel-terminal-stores-looking-north-jul-2018.webp";
+import tnSlideNorthSide29thStreetMay2020 from "@/assets/club-slides/tunnel-north-side-29th-street-may-2020.webp";
+import tnSlideTerminalStoresAndStarrettLehighMar2011 from "@/assets/club-slides/tunnel-terminal-stores-and-starrett-lehigh-mar-2011.webp";
+import tnSlideChelseaTerminalWarehouseJun2026 from "@/assets/club-slides/tunnel-chelsea-terminal-warehouse-jun-2026.webp";
+import tnSlideCentralStoresTerminalWarehouse1893 from "@/assets/club-slides/tunnel-central-stores-terminal-warehouse-1893.webp";
 
 export type ClubSlide = {
   src: string;
@@ -606,6 +621,115 @@ export const CLUB_SLIDESHOWS: Record<string, ClubSlide[]> = {
       caption: "The courtyard at night, 2022",
       credit: "Eden, Janine and Jim, CC BY 2.0",
       href: "https://www.flickr.com/photos/edenpictures/52342716461/",
+    },
+  ],
+  // The Tunnel (8 Dec 2026): no free photo of a night at the club exists. The railroad tunnel it was named after, the closed
+  // club in 2007 (Lian Chang, Flickr), then the Terminal Stores building it was in.
+  tunnel: [
+    {
+      src: tnSlideRailroadTunnelLobbyMay2020,
+      alt: "Inside the old railroad tunnel through Terminal Stores (now the lobby)",
+      caption: "The old railroad tunnel through the building - the long room the club was named after, 2020",
+      credit: "Jim.henderson, CC BY-SA 4.0",
+      href: "https://commons.wikimedia.org/wiki/File:Lobby_of_Terminal_Stores_jeh.jpg",
+    },
+    {
+      src: tnSlideRailroadTunnelLobbyDarkMay2020,
+      alt: "The old railroad tunnel through Terminal Stores, looking east from the west door",
+      caption: "The railroad tunnel from the west door, 2020",
+      credit: "Jim.henderson, CC BY-SA 4.0",
+      href: "https://commons.wikimedia.org/wiki/File:Terminal_Warehouse_lobby_west_dark_2020_jeh.jpg",
+    },
+    {
+      src: tnSlideRailroadTunnelLobbyWestMay2020,
+      alt: "The old railroad tunnel through Terminal Stores, looking east from near the west door",
+      caption: "The railroad tunnel, looking east, 2020",
+      credit: "Jim.henderson, CC BY-SA 4.0",
+      href: "https://commons.wikimedia.org/wiki/File:Terminal_Warehouse_lobby_west_2020_HDR_jeh.jpg",
+    },
+    {
+      src: tnSlideMainDancefloorWithDancerCageAug2007,
+      alt: "The long, narrow main dancefloor, lighting rigs and dancer cage still in place",
+      caption: "Inside the closed club: the long, narrow main dance floor, lighting rigs and dancer cage still in place, 2007",
+      credit: "Lian Chang, CC BY 2.0",
+      href: "https://www.flickr.com/photos/diametrik/1152085329/",
+    },
+    {
+      src: tnSlideTheTunnelLightAtTheEndAug2007,
+      alt: "The Tunnel's main room, light at the end",
+      caption: "The Tunnel's main room, light at the end, 2007",
+      credit: "Lian Chang, CC BY 2.0",
+      href: "https://www.flickr.com/photos/diametrik/1153010482/",
+    },
+    {
+      src: tnSlideStairsToBasementHipHopRoomAug2007,
+      alt: "The stairs that led down to the basement hip-hop room",
+      caption: "The stairs that led down to the basement hip-hop room, 2007",
+      credit: "Lian Chang, CC BY 2.0",
+      href: "https://www.flickr.com/photos/diametrik/1152171845/",
+    },
+    {
+      src: tnSlideTheTunnelFromTwelfthAvenueAug2007,
+      alt: "This used to be The Tunnel: the 27th Street block by Terminal Stores",
+      caption: "This used to be the Tunnel: the 27th Street block, 2007",
+      credit: "Lian Chang, CC BY 2.0",
+      href: "https://www.flickr.com/photos/diametrik/1151813503/",
+    },
+    {
+      src: tnSlideTerminalStoresCloseupMar2011,
+      alt: "Terminal Stores (Terminal Warehouse Central Stores), the arch and painted sign on Eleventh Avenue",
+      caption: "The arch and the painted sign on Eleventh Avenue, 2011",
+      credit: "Beyond My Ken, CC BY-SA 4.0",
+      href: "https://commons.wikimedia.org/wiki/File:Terminal_Warehouse_Central_Stores_Building_closeup.jpg",
+    },
+    {
+      src: tnSlideTerminalStoresAug2024,
+      alt: "Terminal Warehouse in Chelsea, Manhattan: the painted sign and arch",
+      caption: "Terminal Warehouse: Free, Bonded, Cold Storage, 2024",
+      credit: "Kidfly182, CC BY 4.0",
+      href: "https://commons.wikimedia.org/wiki/File:Terminal_Stores.jpg",
+    },
+    {
+      src: tnSlideTerminalStoresEleventhAvenueMar2011,
+      alt: "Terminal Stores on Eleventh Avenue between 27th and 28th Street",
+      caption: "Terminal Stores on Eleventh Avenue, 2011",
+      credit: "Beyond My Ken, CC BY-SA 4.0",
+      href: "https://commons.wikimedia.org/wiki/File:Terminal_Warehouse_Central_Stores_Bldg.jpg",
+    },
+    {
+      src: tnSlideTerminalStoresLookingNorthJul2018,
+      alt: "Terminal Stores, looking north on a sunny morning",
+      caption: "Terminal Stores looking north, 2018",
+      credit: "Jim.henderson, CC BY-SA 4.0",
+      href: "https://commons.wikimedia.org/wiki/File:Terminal_Stores_2018-07_jeh.jpg",
+    },
+    {
+      src: tnSlideNorthSide29thStreetMay2020,
+      alt: "Terminal Stores, north side, looking southwest across 29th Street",
+      caption: "The north side across 29th Street, 2020",
+      credit: "Jim.henderson, CC BY-SA 4.0",
+      href: "https://commons.wikimedia.org/wiki/File:North_side_Terminal_Warehouse_HDR_jeh.jpg",
+    },
+    {
+      src: tnSlideTerminalStoresAndStarrettLehighMar2011,
+      alt: "Terminal Stores in front of the Starrett-Lehigh Building, from Eleventh Avenue",
+      caption: "Terminal Stores beside the Starrett-Lehigh Building, 2011",
+      credit: "Beyond My Ken, CC BY-SA 4.0",
+      href: "https://commons.wikimedia.org/wiki/File:Starrett-Lehigh_Building_from_Eleventh_Avenue.jpg",
+    },
+    {
+      src: tnSlideChelseaTerminalWarehouseJun2026,
+      alt: "Chelsea Terminal Warehouse, the corner and Eleventh Avenue front",
+      caption: "The corner and the Eleventh Avenue front, 2026",
+      credit: "Ajay Suresh, CC BY 4.0",
+      href: "https://commons.wikimedia.org/wiki/File:Chelsea_Terminal_Warehouse_(55380816516).jpg",
+    },
+    {
+      src: tnSlideCentralStoresTerminalWarehouse1893,
+      alt: "Central Stores, Terminal Warehouse Company, Eleventh Avenue, 27th and 28th Streets (King's Handbook of New York City)",
+      caption: "The Central Stores of the Terminal Warehouse Company in 1893, with the rail arch",
+      credit: "King's Handbook of New York City, 1893, public domain",
+      href: "https://commons.wikimedia.org/wiki/File:(King1893NYC)_pg821_CENTRAL_STORES,_TERMINAL_WAREHOUSE_COMPANY,_ELEVENTH_AVENUE,_NORTH_RIVER_,_27TH_AND_28TH_STREETS.jpg",
     },
   ],
 };
