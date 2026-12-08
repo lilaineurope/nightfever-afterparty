@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import { pageHead } from "@/lib/seo";
 import { InterviewNext } from "@/components/interview-next";
 import { createFileRoute, Link } from "@tanstack/react-router";
@@ -12,6 +13,7 @@ import { EntityText } from "../components/entity-text";
 import { SiteFooter } from "@/components/site-footer";
 import { QuoteOfTheDay } from "@/components/quote-of-the-day";
 import afterpartyFill from "@/assets/home-afterparty-fill.webp";
+import afterpartyFillPhone from "@/assets/home-afterparty-fill-phone.webp";
 
 export const Route = createFileRoute("/")({
   staticData: { sitemap: true },
@@ -43,8 +45,9 @@ function Index() {
             <span className="relative mt-[0.12em] inline-block text-[11.6cqw] leading-[0.95]">
               <span
                 aria-hidden="true"
-                className="absolute inset-0 translate-x-[0.1em] translate-y-[0.11em] bg-cover bg-center"
-                style={{ backgroundImage: `url(${afterpartyFill})` }}
+                className="absolute inset-0 translate-x-[0.1em] translate-y-[0.11em] bg-cover bg-center [background-image:var(--fill-phone)] sm:[background-image:var(--fill)]"
+                // Phones get a 720 px copy (phone speed, Lisa 8 Dec 2026): the box is ~240 px wide there.
+                style={{ "--fill": `url(${afterpartyFill})`, "--fill-phone": `url(${afterpartyFillPhone})` } as CSSProperties}
               />
               <span className="relative block whitespace-nowrap bg-cream px-[0.14em] pb-[0.02em] pt-[0.07em] text-pink">
                 Afterparty

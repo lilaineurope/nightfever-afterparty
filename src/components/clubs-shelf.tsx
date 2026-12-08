@@ -110,16 +110,19 @@ export function ClubsShelf({ clubs, blocks }: { clubs: Club[]; blocks: ClubBlock
                 </a>
               )}
             </span>
-            {CLUB_TICKETS[c.slug] && (
-              <a
-                className="cc-credit"
-                href={CLUB_TICKETS[c.slug]!.href}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                {CLUB_TICKETS[c.slug]!.credit} ↗
-              </a>
-            )}
+            {CLUB_TICKETS[c.slug] &&
+              (CLUB_TICKETS[c.slug]!.href ? (
+                <a
+                  className="cc-credit"
+                  href={CLUB_TICKETS[c.slug]!.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  {CLUB_TICKETS[c.slug]!.credit} ↗
+                </a>
+              ) : (
+                <span className="cc-credit">{CLUB_TICKETS[c.slug]!.credit}</span>
+              ))}
           </li>
         ))}
       </ul>

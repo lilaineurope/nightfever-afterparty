@@ -11,12 +11,24 @@ const h = "text-xs font-semibold uppercase tracking-[0.2em] text-pink";
 /** At most nine boxes on the wall (Lisa's quote-wall rule); the rest open one by one. */
 const SHOW = 9;
 
-/** "What the guests say" on club, event and night pages (Lisa, 28 Nov 2026: "show all quotes"): every time a guest talks
- *  about it is a taped box with their polaroid. A quote shows their own words; any other mention shows what was said,
- *  labelled "On the show". It replaces the old "In the episodes" list on these pages. */
-export function SaidWall({ items, name, id }: { items: SaidBox[]; name: string; id: string }) {
+/** "What the guests say" on club, event and night pages (Lisa, 28 Nov 2026: "show all quotes"): every quote is a taped
+ *  box with the guest's polaroid. ONLY REAL QUOTES go on the wall (Lisa, 8 Dec 2026, "agreed": our own one-line notes
+ *  looked like quotes): every other mention is a line in "Also on the show" under it (OnTheShowList), so no episode is lost.
+ *  It replaces the old "In the episodes" list on these pages. */
+export function SaidWall({ items: all0, name, id }: { items: SaidBox[]; name: string; id: string }) {
   const [all, setAll] = useState(false);
-  if (items.length === 0) return null;
+  const items = all0.filter((q) => q.quote);
+  const notes = all0.filter((q) => !q.quote);
+  if (items.length === 0 && notes.length === 0) return null;
+  if (items.length === 0)
+    return (
+      <section aria-labelledby={id}>
+        <h2 id={id} className={`${h} text-center`}>
+          On the show
+        </h2>
+        <OnTheShowList items={notes} name={name} bare />
+      </section>
+    );
   const grid =
     items.length === 1
       ? "mx-auto max-w-xl"
@@ -46,7 +58,43 @@ export function SaidWall({ items, name, id }: { items: SaidBox[]; name: string; 
           </button>
         </p>
       )}
+      <OnTheShowList items={notes} name={name} />
     </section>
+  );
+}
+
+/** "Also on the show" (Lisa, 8 Dec 2026): the episodes that mention a page without a quote we can show, one line each -
+ *  the episode in pink (to that AFTERPARTY), what was said, and the yellow ▶ time code - in place of a quote box. */
+export function OnTheShowList({ items, name, bare = false }: { items: SaidBox[]; name: string; bare?: boolean }) {
+  if (items.length === 0) return null;
+  return (
+    <div className={bare ? "mx-auto mt-8 max-w-5xl" : "mx-auto mt-14 max-w-5xl"}>
+      {!bare && <h3 className={`${h} text-center`}>Also on the show</h3>}
+      <ul className="mt-6 grid gap-x-10 gap-y-4 md:grid-cols-2">
+        {items.map((q, i) => {
+          const ep = episodeById(q.episode);
+          return (
+            <li key={`${q.episode}-${q.time}-${i}`} className="border-l-2 border-pink pl-3 text-sm leading-relaxed text-[#111]">
+              <Link to={episodePath(ep.id)} className="font-semibold text-pink hover:underline">
+                {q.code} · {ep.guest}
+              </Link>
+              {q.mentions && q.mentions > 1 ? <span className="text-[#6b6460]"> · {q.mentions} mentions</span> : null}
+              {q.time && q.time !== "On camera" && (
+                <>
+                  {" "}
+                  <Timestamp episodeId={q.episode} time={q.time} />
+                </>
+              )}
+              {q.context && (
+                <span className="mt-1 block">
+                  <EntityText text={q.context} self={name} episodeId={q.episode} />
+                </span>
+              )}
+            </li>
+          );
+        })}
+      </ul>
+    </div>
   );
 }
 
@@ -88,7 +136,7 @@ function SaidFigure({ q, i, name }: { q: SaidBox; i: number; name: string }) {
               On the show
               {q.mentions && q.mentions > 1 ? ` · ${q.mentions} mentions` : ""}
             </span>
-            <EntityText text={q.context ?? ""} self={name} />
+            <EntityText text={q.context ?? ""} self={name} episodeId={q.episode} />
           </>
         )}
       </blockquote>

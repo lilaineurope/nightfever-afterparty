@@ -128,7 +128,7 @@ export function CardSections({ v, skipRefs = false, skipEvents = false, skipConn
                       {" · "}{r.mentions === 0 ? "—" : `${r.mentions} mention${r.mentions === 1 ? "" : "s"} in this episode`}
                     </span>
                   </div>
-                  <p className="mt-2 text-sm text-muted-foreground"><EntityText text={r.context} self={v.name} /></p>
+                  <p className="mt-2 text-sm text-muted-foreground"><EntityText text={r.context} self={v.name} episodeId={ep.id} /></p>
                   {r.fashion && (
                     <p className="mt-2 text-sm text-muted-foreground"><span className="mr-2 text-xs font-medium uppercase text-gold">Fashion</span><EntityText text={r.fashion} self={v.name} /></p>
                   )}

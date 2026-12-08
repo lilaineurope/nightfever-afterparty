@@ -2,6 +2,7 @@
 // every name -> card answer its links need, and sends just that (CardView, src/lib/card-view.ts). Only the server and
 // the server function in card-view.functions.ts load this file.
 import { clubPhoto, clubPicture } from "@/lib/club-picture";
+import { smallPic } from "@/lib/small-pic";
 import { PLACE_PICTURES } from "@/data/place-pictures";
 import { LOOKS_SHOWN } from "@/data/collections-light";
 import { SHARE_PICTURES } from "@/data/share-pictures";
@@ -65,7 +66,7 @@ const workCover = (n: string): string | undefined => {
     // contest, living people baseline run 7 Dec 2026), else the night-out pictures the guest pages use.
     (event && EVENT_PIECE[s] ? MORE_PIECES[EVENT_PIECE[s]![0]]?.find((t) => t.party === EVENT_PIECE[s]![1])?.src : undefined) ??
     (event ? EVENT_COVERS[s]?.src ?? CLUB_NIGHT_PICTURES[s]?.src : undefined) ??
-    (PLACE_PICTURES[s] && !PLACE_PICTURES[s]!.logo ? PLACE_PICTURES[s]!.src : undefined); // a restaurant, a hotel
+    (PLACE_PICTURES[s] && !PLACE_PICTURES[s]!.logo ? smallPic(PLACE_PICTURES[s]!.src) : undefined); // a restaurant, a hotel
 };
 /** A club night that ran inside another club wears that club's photo; so does a party held at a club. */
 const INSIDE: Record<string, string> = {
@@ -102,11 +103,11 @@ const faceOf = (n: string): Face | undefined => {
   const ep = afterpartyOf(e);
   const diary = DIARY_PAGES[s];
   // Person and club polaroids are whole polaroid cards (photo at 40-680 px of a 720 x 892 card): the pile shows the photo part.
-  const framed = PERSON_PORTRAITS[s]?.polaroid ?? CLUB_PROFILES[s]?.portrait?.polaroid;
+  const framed = smallPic(PERSON_PORTRAITS[s]?.polaroid ?? CLUB_PROFILES[s]?.portrait?.polaroid);
   if (framed && PERSON_PORTRAITS[s]) return { src: framed, framed: true };
   // A club is a photo ticket, never a polaroid (Lisa, 4 Dec 2026, "3").
   const club = clubPicture(s);
-  if (club) return club;
+  if (club) return { ...club, src: smallPic(club.src) };
   const flat =
     (ep ? polaroidThumb(ep, 240) : undefined) ??
     (framed ? undefined : CLUB_TICKETS[s]?.src) ??

@@ -1167,7 +1167,7 @@ export const CLUB_PROFILES: Record<string, ClubProfile> = {
       ["1987", "Area closes at 157 Hudson Street"],
       ["c. 1990", "After Mars, Rudolf Piper opens Quick in the old Area space"],
       ["c. 1990", "Moby plays there among his other clubs"],
-      ["c. 1990", "Quick closes; Rudolf moves on to Tatu, Aspen and LA"],
+      ["c. 1991", "Quick closes; Rudolf moves on to Tatu, Aspen and LA"],
     ],
     stage: ["Rudolf Piper", "Moby", "Lincoln Palsgrove IV", "RuPaul"],
     rooms: ["Area", "Mars", "Danceteria", "Palladium"],

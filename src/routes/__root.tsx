@@ -17,6 +17,7 @@ import { PageSuggestionBox } from "../components/page-suggestion-box";
 import { Breadcrumbs } from "../components/breadcrumbs";
 import appCss from "../styles.css?url";
 import archivoBlack from "@fontsource/archivo-black/files/archivo-black-latin-400-normal.woff2?url";
+import specialElite from "@fontsource/special-elite/files/special-elite-latin-400-normal.woff2?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { isStaleBuildError, reloadForNewBuild, watchForNewBuild } from "../lib/stale-build";
 
@@ -146,6 +147,9 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       // The headline font, fetched with the page (daily check 28 Nov 2026: a CLS of 0.53 on an A–Z page whose title strip
       // reflowed when Archivo Black arrived late).
       { rel: "preload", as: "font", type: "font/woff2", href: archivoBlack, crossOrigin: "anonymous" },
+      // The typewriter font every text uses, fetched with the page too (phone speed, Lisa 8 Dec 2026): text set in the
+      // Courier fallback reflowed when Special Elite arrived (home page layout shift 0.14 on a slow phone).
+      { rel: "preload", as: "font", type: "font/woff2", href: specialElite, crossOrigin: "anonymous" },
       { rel: "icon", href: "/favicon.ico", sizes: "any" },
       { rel: "icon", href: "/favicon.png", type: "image/png" },
       { rel: "apple-touch-icon", href: "/apple-touch-icon.png" },

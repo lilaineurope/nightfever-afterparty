@@ -1,4 +1,5 @@
 import { NIGHT_FEVER_URL, WOW_URL } from "@/data/guests";
+import { TimeText } from "@/components/time-text";
 
 export const LINK_CLASS =
   "text-gold underline decoration-gold/50 underline-offset-2 transition hover:text-pink";
@@ -9,7 +10,7 @@ export const LINK_CLASS =
 /** The text cut around the show's names - EntityText links names inside each plain part (the server cuts it the same way). */
 export const showParts = (text: string) => text.split(/(Night Fever|World of Wonder)/g);
 
-export function ShowText({ text, className = LINK_CLASS }: { text: string; className?: string }) {
+export function ShowText({ text, className = LINK_CLASS, episodeId }: { text: string; className?: string; episodeId?: string | undefined }) {
   const parts = showParts(text);
   return (
     <>
@@ -29,7 +30,7 @@ export function ShowText({ text, className = LINK_CLASS }: { text: string; class
             World of Wonder
           </a>
         ) : (
-          part
+          <TimeText key={i} text={part} episodeId={episodeId} />
         ),
       )}
     </>

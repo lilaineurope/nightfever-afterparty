@@ -359,7 +359,7 @@ export function ClubLibrary({
                   </span>
                   {!r.entry && (
                     <span className="mt-1 block text-sm text-muted-foreground">
-                      <EntityText text={r.context} self={name} />
+                      <EntityText text={r.context} self={name} episodeId={r.episode} />
                     </span>
                   )}
                 </span>

@@ -255,7 +255,9 @@ export type ClubTicket = {
   src: string;
   alt: string;
   credit: string;
-  href: string;
+  /** Where the original came from. Left out for pictures drawn for the AFTERPARTY: their credit is plain text (Lisa, 8 Dec
+   *  2026: "credit be plain text" - a drawn card has no source to send visitors to). */
+  href?: string;
   /** Pixel size of the hosted file, so the Jukebox picture keeps its shape while it loads. */
   w?: number;
   h?: number;
@@ -374,7 +376,6 @@ export const CLUB_TICKETS: Record<string, ClubTicket> = {
     pos: "center 50%",
     alt: "A black lacquer Régine's New York membership card with gold Art Deco lines and a red neon heart, 502 Park Avenue, drawn for the AFTERPARTY",
     credit: "Régine's member card, drawn for the AFTERPARTY",
-    href: "https://en.wikipedia.org/wiki/R%C3%A9gine_Zylberberg",
   },
   cbgb: {
     src: cbgb,
@@ -491,7 +492,6 @@ export const CLUB_TICKETS: Record<string, ClubTicket> = {
     h: 310,
     alt: "A black key with a pink Nell's tag, drawn for the AFTERPARTY - Nell's mailed its regulars a key before it opened",
     credit: "Nell's key, drawn for the AFTERPARTY",
-    href: "https://daily.redbullmusicacademy.com/2019/04/nightclubbing-nells-nyc",
   },
   // Picked 4 Nov 2026 (thread "Find Paradise Garage and Studio 54 backgrounds"): the last two clubs without a ticket picture.
   "paradise-garage": {
@@ -522,7 +522,6 @@ export const JUKEBOX_PICTURES: Record<string, ClubTicket> = {
     h: 310,
     alt: "Three Area drink tickets - silver, blue and purple - redrawn for the AFTERPARTY",
     credit: "Area drink tickets, c. 1984, redrawn for the AFTERPARTY",
-    href: "https://www.1stdibs.com/furniture/wall-decorations/decorative-art/area-nightclub-new-york-set-of-6-original-drink-tickets-circa-1984/id-f_40562762",
   },
   "mudd-club": {
     src: muddClubJukebox,

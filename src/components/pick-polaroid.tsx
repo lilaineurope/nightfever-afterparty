@@ -3,7 +3,7 @@
 // name and no third line; anyone else the name and one short line. No picture yet: initials on paper in the same frame.
 // Styles: .polaroid (styles.css) + .pk-cap.
 
-type Pic = { src: string; framed?: boolean | undefined } | undefined;
+type Pic = { src: string; framed?: boolean | undefined; phone?: string | undefined } | undefined;
 
 const initials = (name: string) =>
   name
@@ -31,14 +31,18 @@ export function PickPolaroid({
         <span className="polaroid-photo">
           {pic.framed ? (
             // A whole polaroid card (person pages): only its photo part (40-680 px of the 720 px wide card).
-            <img
-              src={pic.src}
-              alt={name}
-              loading="lazy"
-              decoding="async"
-              className="!h-auto max-w-none"
-              style={{ margin: "-6.25% 0 0 -6.25%", width: "112.5%" }}
-            />
+            // Phones take its small copy (phone speed, Lisa 8 Dec 2026).
+            <picture>
+              {pic.phone && pic.phone !== pic.src && <source media="(max-width: 640px)" srcSet={pic.phone} />}
+              <img
+                src={pic.src}
+                alt={name}
+                loading="lazy"
+                decoding="async"
+                className="!h-auto max-w-none"
+                style={{ margin: "-6.25% 0 0 -6.25%", width: "112.5%" }}
+              />
+            </picture>
           ) : (
             <img src={pic.src} alt={name} loading="lazy" decoding="async" />
           )}

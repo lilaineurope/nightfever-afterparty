@@ -10,7 +10,7 @@ export type RandomPick = {
   /** Always a page on this site (no outside links). */
   href: string;
   /** framed: the picture is already a whole polaroid card (person and club pages), so it isn't framed again. */
-  pic?: { src: string; framed?: boolean; ticket?: boolean } | undefined;
+  pic?: { src: string; framed?: boolean; ticket?: boolean; phone?: string | undefined } | undefined;
   line: string;
   /** A club's door ticket print (styleguide, 4 Dec 2026). */
   ticket?: TicketPrint | undefined;
