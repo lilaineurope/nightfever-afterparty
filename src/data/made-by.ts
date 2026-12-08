@@ -30,7 +30,7 @@ export const MADE_BY: Record<string, Maker[]> = {
   // Jim Fouratt's work box (Lisa, 28 Nov 2026: "libary"): Wikipedia "Jim Fouratt" and Rudolf Piper on S01E07.
   "Danceteria": [m("Jim Fouratt", "Opened it, with Rudolf Piper", 1980)],
   "Hurrah": [m("Jim Fouratt", "Made it the first rock disco")],
-  "Peppermint Lounge": [m("Jim Fouratt", "Ran the new one, with Rudolf Piper", 1980)],
+  "Peppermint Lounge": [m("Jim Fouratt", "Ran the new one, with Rudolf Piper", 1980), m("Benjamin Liu (Ming Vauze)", "On stage in drag as Ming Vauze")],
   "Pravda": [m("Jim Fouratt", "Worked there, hired by Rudolf Piper", 1980)],
   "Area": [m("Eric Goode", "Opened it", 1983), m("Shawn Hausman", "Opened it", 1983), m("Stephan Lupino", "Photographed the nights")],
   "Standard Hotels": [place("Shawn Hausman", "Designed them")],
@@ -72,6 +72,18 @@ export const MADE_BY: Record<string, Maker[]> = {
   "Gaultier show in Paris": [m("Jean Paul Gaultier", "His show")],
   "Gaultier party at Régine's": [m("Jean Paul Gaultier", "His party")],
   "Jean Paul Gaultier amfAR show (Los Angeles)": [m("Jean Paul Gaultier", "His show, for amfAR")],
+  // Living people baseline, run 8 Dec 2026 (daily patch): the work these pages already tell, sourced from the episode rows
+  // (Trey Speegle S04E07, William Norwich S06E08, Brian Belovitch S02E10, Susanne Bartsch S02E03) and the Warhol Museum
+  // (Benjamin Liu, Warhol's studio assistant), God's Love We Deliver's own interview with Blaine Trump (volunteer from 1986),
+  // Wikipedia (Mario Testino: Vogue from 1983, Diana for Vanity Fair 1997; Barbra Streisand's Bon Soir album).
+  "The Factory": [m("Benjamin Liu (Ming Vauze)", "Andy Warhol's assistant", 1982)],
+  "God's Love We Deliver": [place("Blaine Trump", "Delivered meals, then raised money for it", 1986)],
+  "Lacroix benefit for Memorial Sloan Kettering": [m("Blaine Trump", "Organised it")],
+  "Bon Soir": [m("Barbra Streisand", "Sang there", 1960)],
+  "Vogue magazine": [m("Mario Testino", "Photographer", 1983)],
+  "Vanity Fair": [m("Mario Testino", "Photographed Princess Diana for it", 1997)],
+  // Rule 5 (a place in a video where the person performs): Rosie speaks first at Michael Musto's roast (Boy Culture's tape, 2017).
+  "Michael Musto roast": [m("Rosie O'Donnell", "First speaker", 2017)],
   "The World, Captured by Stephan Lupino": [m("Stephan Lupino", "Photographed it", 1988)],
   "Taboo": [m("Leigh Bowery", "Ran it", 1985)],
   "The Cars – 'Hello Again' video": [m("John Sex", "In it", 1984)],
@@ -423,7 +435,7 @@ export const MADE_BY: Record<string, Maker[]> = {
   "Material Girl": [m("Madonna", "Sang it", 1985)],
   "Vogue (Madonna song)": [m("Madonna", "Sang it", 1990), m("Luis Camacho", "In the video", 1990), m("José Xtravaganza", "In the video", 1990)],
   "Bedtime Stories": [m("Madonna", "Made it", 1994)],
-  "Elements of Vogue": [m("Johnny Dynell", "Made it", 1989), m("José Xtravaganza", "Danced on it", 1989), m("Luis Camacho", "Danced on it", 1989)],
+  "Elements of Vogue": [m("Johnny Dynell", "Made it", 1989), m("David Ian Xtravaganza", "Featured on it", 1989), m("José Xtravaganza", "Danced on it", 1989), m("Luis Camacho", "Danced on it", 1989)],
   "José & Luis – 'Queen's English'": [m("José Xtravaganza", "Made it"), m("Luis Camacho", "Made it")],
   "Deep in Vogue": [m("Malcolm McLaren", "Made it", 1989), m("Chi Chi Valenti", "Credited for her words", 1989)],
   "Fans (Malcolm McLaren)": [m("Malcolm McLaren", "Made it", 1984)],
@@ -545,6 +557,18 @@ export type OtherWork = {
 };
 
 export const OTHER_WORKS: Record<string, OtherWork[]> = {
+  // Living people baseline, run 8 Dec 2026 (daily patch): work their pages now name, sourced from Wikipedia (Rosie
+  // O'Donnell: her talk show, The View, Taboo on Broadway; Barbra Streisand: Funny Girl, Live at the Bon Soir, her memoir).
+  "Rosie O'Donnell": [
+    { title: "The Rosie O'Donnell Show", kind: "TV", role: "Hosted it", year: 1996, card: "TV" },
+    { title: "The View", kind: "TV", role: "Moderator", year: 2006, card: "TV" },
+    { title: "Taboo the Musical", kind: "Play", role: "Brought it to Broadway", year: 2003, card: "Event" },
+  ],
+  "Barbra Streisand": [
+    { title: "Funny Girl", kind: "Film", role: "Starred in it", year: 1968, card: "Film" },
+    { title: "Barbra Streisand – Live at the Bon Soir", kind: "Music", role: "Sang it (recorded 1962)", year: 2022, card: "Music" },
+    { title: "My Name Is Barbra", kind: "Book", role: "Wrote it", year: 2023 },
+  ],
   // Living people baseline, run 7 Dec 2026 (daily patch): work their pages now name, sourced from Wikipedia (Keoki's
   // discography, Gaultier's film costumes, Cornelia Guest's books, the Mudd Club in Berlin).
   "DJ Keoki": [
