@@ -286,7 +286,9 @@ export const entityBySlug: Record<string, Entity> = Object.fromEntries(
   entities.map((e) => [e.slug, e]),
 );
 export const entityFor = (name: string): Entity | undefined =>
-  byKey.get(slugify(name)) ?? entityBySlug[name];
+  // A card whose page address differs from its merge key (a guest's stage name: "Jenny Talia" -> /jenny-talia, card
+  // "Jenny Dembrow aka Jenny Talia") is found by its address too, so its polaroid and link show (clean-up, 8 Dec 2026).
+  byKey.get(slugify(name)) ?? entityBySlug[name] ?? entityBySlug[slugify(name)];
 
 /** Other entities that share a night, a story or a guest with this one. */
 export function relatedTo(e: Entity): Entity[] {

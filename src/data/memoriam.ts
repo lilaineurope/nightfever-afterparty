@@ -815,7 +815,7 @@ export const MEMORIAM: Record<string, Memoriam> = {
       ["1994", "Junior Vasquez dedicates his single X to her"],
     ],
     liftedUp: ["Luis Xtravaganza Camacho", "Jose Xtravaganza"],
-    rooms: ["House of Xtravaganza", "Sound Factory", "the balls", "Voguing"],
+    rooms: ["House of Xtravaganza", "Sound Factory", "Vogue balls / ballroom scene", "Voguing"],
     also: { heading: "Her house and her look", names: ["Hector Xtravaganza", "Paris Is Burning", "Angie Xtravaganza's laddered black stockings", "Patricia Field", "Michelle Visage"] },
     said: [
       { episode: "s01e08", who: "Luis Xtravaganza Camacho", time: "00:10:06", context: "Mother Angie leading the House of Xtravaganza", quote: "She was honestly like a mother, literally. She was like, come, children. And we would follow her around, like mama duck and her baby ducks. She led with her chestbone. It was up and proud and unabashed. And so we all followed suit." },
@@ -966,7 +966,7 @@ export const MEMORIAM: Record<string, Memoriam> = {
       ["2003", "PBS shows Lance Loud! A Death in an American Family"],
     ],
     liftedUp: ["Man Parrish"],
-    rooms: ["Max's Kansas City", "CBGB", "New Wave Vaudeville", "Chelsea Hotel"],
+    rooms: ["Max's Kansas City", "CBGB", "New Wave Vaudeville", "Hotel Chelsea"],
     said: [
       { episode: "s04e10", who: "Ann Magnuson", time: "00:12:44", quote: "You couldn't help but love the guy. He was so charismatic, so much fun." },
       { episode: "s04e10", who: "Ann Magnuson", time: "00:13:10", quote: "Lance seemed like a kindred spirit, as well as his friend Kristian Hoffman." },

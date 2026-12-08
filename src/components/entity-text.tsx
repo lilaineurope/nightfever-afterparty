@@ -2,6 +2,7 @@ import { Link } from "@tanstack/react-router";
 import { NIGHT_FEVER_URL, WOW_URL } from "@/data/guests";
 import { linkToSlug, useLinks } from "@/lib/link-index";
 import { LINK_CLASS, ShowText, showParts } from "@/components/show-text";
+import { TimeText } from "@/components/time-text";
 
 const NAME_CLASS =
   "nf-name text-cream/90 transition hover:text-pink";
@@ -12,13 +13,16 @@ export function EntityText({
   text,
   className = LINK_CLASS,
   self,
+  episodeId,
 }: {
   text: string;
   className?: string;
   self?: string;
+  /** The episode the text is about: "(00:33:16)" in it becomes a ▶ time code. */
+  episodeId?: string | undefined;
 }) {
   const links = useLinks();
-  if (self === undefined) return <ShowText text={text} className={className} />;
+  if (self === undefined) return <ShowText text={text} className={className} episodeId={episodeId} />;
   const parts = showParts(text);
   const selfSlug = links.cardForName(self)?.slug ?? "";
   return (
@@ -39,7 +43,7 @@ export function EntityText({
                 {seg.text}
               </Link>
             ) : (
-              <span key={`${i}-${j}`}>{seg.text}</span>
+              <span key={`${i}-${j}`}><TimeText text={seg.text} episodeId={episodeId} /></span>
             ),
           )
         ),

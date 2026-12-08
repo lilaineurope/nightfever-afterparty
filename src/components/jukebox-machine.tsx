@@ -1088,7 +1088,7 @@ function ClubNightPanel({ night }: { night: ClubNight }) {
         <figure className="jbx-ep-photo">
           <img src={ticket.src} alt={ticket.alt} width={ticket.w ?? 800} height={ticket.h ?? 310} loading="lazy" />
           <figcaption>
-            <a href={ticket.href} target="_blank" rel="noopener noreferrer">{ticket.credit} ↗</a>
+            {ticket.href ? <a href={ticket.href} target="_blank" rel="noopener noreferrer">{ticket.credit} ↗</a> : ticket.credit}
           </figcaption>
         </figure>
       ) : (

@@ -9,6 +9,7 @@ import type { PersonProfile } from "@/data/person-profiles";
 import type { SaidBox } from "@/lib/card-view";
 import { QuoteName } from "@/components/quote-name";
 import { ProfileVideos } from "@/components/profile-videos";
+import { OnTheShowList } from "@/components/said-wall";
 
 const h = "text-xs font-semibold uppercase tracking-[0.2em] text-pink";
 /** At most nine boxes on the wall (Lisa's quote-wall rule); a More button opens the rest. */
@@ -46,10 +47,9 @@ export function PersonProfileSections({ m, name, faces, more = [], saidOnTop = f
   // Every episode that talks about them is a box (Lisa, 28 Nov 2026): their quotes first, then each other mention with
   // what was said, labelled "On the show" like the club and event walls.
   // An event or night page shows its quotes on the one wall at the top instead (saidOnTop, Lisa 28 Nov 2026, petting zoo party).
-  const said: { episode: string; who: string; time: string; quote?: string | undefined; context?: string | undefined; mentions?: number | undefined; onShow?: boolean }[] = saidOnTop ? [] : [
-    ...m.said,
-    ...more.map((b) => ({ episode: b.episode, who: b.who, time: b.time, context: b.context, mentions: b.mentions, onShow: true })),
-  ];
+  // Only real quotes go on the wall (Lisa, 8 Dec 2026): the other mentions are lines in "Also on the show" under it.
+  const said: { episode: string; who: string; time: string; quote?: string | undefined; context?: string | undefined; mentions?: number | undefined; onShow?: boolean }[] = saidOnTop ? [] : [...m.said];
+  const notes = saidOnTop ? [] : more.filter((b) => !b.quote);
   const [all, setAll] = useState(false);
   const shown = all ? said : said.slice(0, SHOW);
   return (
@@ -88,7 +88,7 @@ export function PersonProfileSections({ m, name, faces, more = [], saidOnTop = f
                         <span className="mb-2 block font-[family-name:var(--font-mono-body)] text-[11px] uppercase leading-snug tracking-wide text-[#6b6460]">
                           On the show{s.mentions && s.mentions > 1 ? ` · ${s.mentions} mentions` : ""}
                         </span>
-                        <EntityText text={s.context ?? ""} self={name} />
+                        <EntityText text={s.context ?? ""} self={name} episodeId={s.episode} />
                       </>
                     ) : (
                       <>
@@ -121,6 +121,13 @@ export function PersonProfileSections({ m, name, faces, more = [], saidOnTop = f
               </button>
             </p>
           )}
+          <OnTheShowList items={notes} name={name} />
+        </section>
+      )}
+      {said.length === 0 && notes.length > 0 && (
+        <section>
+          <h2 className={`${h} text-center`}>On the show</h2>
+          <OnTheShowList items={notes} name={name} bare />
         </section>
       )}
 

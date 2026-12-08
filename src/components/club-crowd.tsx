@@ -63,7 +63,7 @@ export function ClubCrowd({
           <Timestamp episodeId={t.episode} time={t.time} className="text-xs" />
         </span>
         <span className="mt-0.5 block text-[13px] leading-snug text-[#333]">
-          <EntityText text={t.context} self={name} />
+          <EntityText text={t.context} self={name} episodeId={t.episode} />
         </span>
       </span>
     </li>

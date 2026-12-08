@@ -5,6 +5,7 @@
 // pages (/, /jukebox, /map...) don't count: every page about one person, club, AFTERPARTY or Library item does. On a quiet
 // day the empty boxes are filled with the week's most visited pages, then with the snapshot in src/data/popular-pages.ts, so
 // the row is never empty. Only home-view.server.ts loads this file.
+import { smallPic } from "@/lib/small-pic";
 import { afterpartyOf, entityBySlug, totalMentions } from "@/data/entities";
 import { episodeById, episodePath, episodes } from "@/data/episodes";
 import { guestLine } from "@/data/guest-lines";
@@ -82,7 +83,7 @@ async function libraryPick(
       ...base,
       tag: `Library · ${v.tag}`,
       name: v.name,
-      pic: { src, framed: isPersonPolaroid(src) },
+      pic: { src, framed: isPersonPolaroid(src), phone: smallPic(src) },
       line: v.note,
     };
   }

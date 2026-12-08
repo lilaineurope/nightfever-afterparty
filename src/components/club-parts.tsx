@@ -17,7 +17,7 @@ function Said({ r, name }: { r: Ref; name: string }) {
   return (
     <div className="text-sm">
       <p className="text-card-foreground/85">
-        <EntityText text={r.context} self={name} />
+        <EntityText text={r.context} self={name} episodeId={ep.id} />
       </p>
       <p className="mt-1 flex flex-wrap items-baseline gap-x-3 text-xs">
         <Link to={episodePath(ep.id)} className="font-semibold text-gold hover:text-pink">

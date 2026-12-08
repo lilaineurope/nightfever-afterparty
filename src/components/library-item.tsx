@@ -139,7 +139,7 @@ function WriterOnShow({ v }: { v: LibraryItemView }) {
                 </Link>
                 {m.time && m.time !== "On camera" && <Timestamp episodeId={m.episodeId} time={m.time} className="text-xs" />}
               </div>
-              {m.context && <p className="mt-0.5"><EntityText text={m.context} /></p>}
+              {m.context && <p className="mt-0.5"><EntityText text={m.context} episodeId={m.episodeId} /></p>}
             </li>
           ))}
         </ul>

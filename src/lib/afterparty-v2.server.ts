@@ -3,6 +3,7 @@
 // Top of the drop, map, Timestamp); what has to be written from the transcripts (intro, short story, guest quotes,
 // Timeline rows) comes from src/data/afterparty-v2-content.ts. Behind the hidden switch in src/lib/afterparty-v2.ts.
 import { isBroadPlace } from "@/lib/place-kind";
+import { smallPic } from "@/lib/small-pic";
 import { LOCATIONS } from "@/data/locations";
 import { entityFor, guestOfEpisode } from "@/data/entities";
 import { refsOf } from "@/data/episode-refs";
@@ -51,7 +52,7 @@ const isNightOut = (name: string) => !!slugOf(name) && !NOT_A_NIGHT.test(name);
 const placePic = (slug: string | undefined) => {
   if (!slug) return undefined;
   const p = PLACE_PICTURES[slug];
-  if (p) return { src: p.src, pos: p.pos, credit: p.credit, logo: p.logo };
+  if (p) return { src: smallPic(p.src), pos: p.pos, credit: p.credit, logo: p.logo };
   const e = EVENT_COVERS[slug];
   if (e) return { src: e.src, credit: "Drawn for the AFTERPARTY" };
   const c = CLUB_NIGHT_PICTURES[slug];
@@ -140,7 +141,7 @@ function faceOf(slug: string | undefined): string | undefined {
   if (!slug) return undefined;
   const ep = afterpartyForSlug(slug);
   if (ep) return polaroidThumb(ep, 240);
-  return PERSON_PORTRAITS[slug]?.polaroid;
+  return smallPic(PERSON_PORTRAITS[slug]?.polaroid);
 }
 // 240px copies of the person photos (scripts/people-photo-thumbs.py) for the polaroid rows - the 1024px photos stay the masters.
 const PEOPLE_PHOTOS = import.meta.glob("../assets/people/*-photo.webp", {
@@ -241,7 +242,7 @@ export async function afterpartyV2(id: string): Promise<Ap2View | null> {
   const HOST_FULL: Record<string, string> = { Fenton: "Fenton Bailey", Randy: "Randy Barbato", James: "James St. James" };
   const hostFace = (who: string) => {
     const n = HOST_FULL[who.trim()] ?? who.trim();
-    return PERSON_PORTRAITS[slugOf(n) ?? ""]?.polaroid ?? (n === "James St. James" ? polaroidThumb("s06e01", 240) : undefined);
+    return smallPic(PERSON_PORTRAITS[slugOf(n) ?? ""]?.polaroid) ?? (n === "James St. James" ? polaroidThumb("s06e01", 240) : undefined);
   };
   const quoteOf = (x: (typeof content.guestQuotes)[number], host = false): Ap2Quote => {
     // The speaker is that episode's guest: their own page when the name alone doesn't find it ("Jenny Talia", "Kenneth Hash").

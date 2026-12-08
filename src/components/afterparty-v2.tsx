@@ -2,6 +2,7 @@
 // a stripes band in the guest's on-camera colours, then three tabs "Who is <first>" | "Timeline" | "Timestamp". Shown only
 // for every episode in REDESIGN_EPISODES (src/lib/afterparty-v2.ts), rendered by src/components/episode-page.tsx.
 import { Link } from "@tanstack/react-router";
+import { TimeText } from "@/components/time-text";
 import {
   useEffect,
   useLayoutEffect,
@@ -1210,7 +1211,7 @@ function SaidBox({
       <ul>
         {said.map((m, i) => (
           <li key={i}>
-            {m.time && <T ep={ep} t={m.time} />} {m.text}
+            {m.time && <T ep={ep} t={m.time} />} <TimeText text={m.text} episodeId={ep} />
           </li>
         ))}
       </ul>
@@ -1818,7 +1819,7 @@ function TimestampTab({
               <p>
                 <span className="ap2-cat">{r.chip}</span> <Nm n={r} className="ap2-tsn" />
               </p>
-              <p className="ap2-small">{r.context}</p>
+              <p className="ap2-small"><TimeText text={r.context} episodeId={v.id} /></p>
               {r.heard && <p className="ap2-small">heard as “{r.heard}”</p>}
             </div>
             <span className="ap2-x2">{r.mentions}× here</span>

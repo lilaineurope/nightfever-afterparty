@@ -77,7 +77,7 @@ export function MomentsBox({
             <li key={m.episodeId + m.time + m.context.slice(0, 12)} className="text-sm text-muted-foreground">
               <Link to={episodePath(m.episodeId as never)} className="font-medium text-gold hover:text-pink">{m.code} · {m.guest}</Link>
               {m.time && m.time !== "On camera" && <>{" · "}<Timestamp episodeId={m.episodeId} time={m.time} className="text-xs" /></>}
-              {m.context && <>{" - "}<EntityText text={m.context} /></>}
+              {m.context && <>{" - "}<EntityText text={m.context} episodeId={m.episodeId} /></>}
             </li>
           ))}
         </ul>

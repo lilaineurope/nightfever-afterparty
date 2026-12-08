@@ -823,7 +823,7 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
       ["2021", "In Johnny Dynell's booth at the Pose closing party"],
     ],
     liftedUp: [],
-    rooms: ["House of Xtravaganza", "The balls", "Blond Ambition Tour"],
+    rooms: ["House of Xtravaganza", "Vogue balls / ballroom scene", "Blond Ambition World Tour"],
     said: [
       { episode: "s01e08", who: "Luis Xtravaganza Camacho", time: "00:04:21", quote: "Jose was a ballet prodigy when he walked into that school. He was one of the most beautiful male ballet dancers I've ever seen in my whole entire life. Whatever he had was palpable. You saw it right away." },
       { episode: "s01e08", who: "Luis Xtravaganza Camacho", time: "00:08:04", quote: "Jose always did it first. God bless him. He always did it first. And I'm like, wait, what's going on? Oh, I'm coming, I'm coming." },
@@ -925,7 +925,7 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
       ["2010", "Shoots Lady Gaga for Rolling Stone, in Michael Schmidt's bubble look"],
     ],
     liftedUp: ["Amanda Lepore"],
-    rooms: ["Interview", "Love Ball", "Heatherette"],
+    rooms: ["Interview magazine", "Love Ball", "Heatherette"],
     said: [
       { episode: "s05e03", who: "Amanda Lepore", time: "00:37:49", quote: "I thought that it was just like staying, so I stayed there. And when he came back, I was in that pose. And he was like, oh my God, this is like the model for me." },
       { episode: "s05e03", who: "Amanda Lepore", time: "01:05:23", quote: "It would definitely make a good movie, too. David LaChapelle was going to do it at one time." },
@@ -1090,7 +1090,7 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
       ["1998", "Helps with Quentin Crisp's 90th birthday party"],
     ],
     liftedUp: [],
-    rooms: ["The Factory", "Interview", "Peppermint Lounge", "Danceteria"],
+    rooms: ["The Factory", "Interview magazine", "Peppermint Lounge", "Danceteria"],
     said: [
       { episode: "s01e02", who: "Michael Musto", time: "00:30:23", quote: "I was thrilled that through Benjamin Liu, his assistant, he came up with that blurb on the cover of my book, Downtown. Andy never said it. Andy'd tell Benjamin, tell Michael to write whatever he wants and I'll put my name on it." },
       { episode: "s06e01", who: "James St. James", time: "00:22:04", quote: "Andy arrived with Benjamin Liu. And everyone was like, James, James, James, over here. And Andy said, who's that? And Benjamin said, that's James St. James, you don't know? And Benjamin told me that story later." },
@@ -1745,7 +1745,7 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
       ["1991", "Grand Jury Prize at Sundance"],
     ],
     liftedUp: ["Luis Xtravaganza Camacho"],
-    rooms: ["The balls"],
+    rooms: ["Vogue balls / ballroom scene"],
     said: [
       { episode: "s06e03", who: "Chi Chi Valenti", time: "00:34:08", quote: "Going to balls and researching that for the piece, of course, I was running into the whole Paris Is Burning shoot. I was running into Jennie Livingston." },
       { episode: "s01e08", who: "Luis Xtravaganza Camacho", time: "00:14:34", quote: "Every time that a Jennie Livingston came in, or a Julie Jewels, or anybody like that came in, it was like, what are you doing here, and why are you here? This is our thing." },
@@ -1783,7 +1783,7 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
       ["2010", "Golden Globe for Big Love"],
     ],
     liftedUp: [],
-    rooms: ["Sugar Kane video", "Peaches at the Jewish Center"],
+    rooms: ["Sugar Kane", "Peaches at the Jewish Center"],
     said: [
       { episode: "s05e04", who: "Nick Egan", time: "00:40:48", quote: "That's where Chloë Sevigny's first ever appearance in film was. First time on camera." },
       { episode: "s03e08", who: "Larry Tee", time: "00:48:26", quote: "I knew something was happening, because if you see Chloë Sevigny somewhere, you know you're on the right track." },
@@ -1821,7 +1821,7 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
       ["2006", "Joins The View as its moderator"],
     ],
     liftedUp: [],
-    rooms: ["The Village Voice columns", "OutWeek"],
+    rooms: ["Village Voice", "OutWeek"],
     said: [
       { episode: "s01e02", who: "Michael Musto", time: "00:25:10", quote: "After that, Rosie came out to me. She goes, that was for you. And she was the first speaker at my roast." },
       { episode: "s02e08", who: "Michelangelo Signorile", time: "00:57:31", quote: "I remember Rosie, she was infuriated. She went on Larry King, she called me a moron. And eventually Rosie is writing me, and we're friends, and she's out." },
@@ -1847,7 +1847,7 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
       ["1993", "The Late Show on CBS, until 2015"],
     ],
     liftedUp: [],
-    rooms: ["Late Night"],
+    rooms: ["Late Night with David Letterman"],
     said: [
       { episode: "s01e01", who: "Dianne Brill", time: "00:40:19", quote: "I was on the cover of the New York Post the day, the night that I was doing the David Letterman show." },
       { episode: "s06e07", who: "Sally Randall", time: "00:34:48", quote: "What I did notice was at what point I realized that this was not what I had planned to do in New York. And that was when David Letterman called me." },
@@ -1999,7 +1999,7 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
       ["Later", "Writes for Vanity Fair"],
     ],
     liftedUp: [],
-    rooms: ["The Factory", "Interview", "Gilded Grape"],
+    rooms: ["The Factory", "Interview magazine", "Gilded Grape"],
     said: [
       { episode: "s01e02", who: "Michael Musto", time: "00:09:07", quote: "Nobody worked a room like Sylvia, and she knew everyone, and she introduced me to Bob Colacello." },
       { episode: "s05e06", who: "Christopher Makos", time: "00:14:56", quote: "I'm not questioning Bob's story, but there's a lot of stories that we all have. And that was his story." },
@@ -2019,7 +2019,7 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
       ["90s", "Calvin Klein campaign with Jenny Talia"],
     ],
     liftedUp: ["Zaldy", "Jenny Talia", "Connie Fleming"],
-    rooms: ["Limelight", "Interview", "Italian Vogue", "Details"],
+    rooms: ["Limelight", "Interview magazine", "Italian Vogue", "Details"],
     said: [
       { episode: "s01e02", who: "Michael Musto", time: "01:01:39", quote: "One of the first big kind of cool parties they had was something for Teri Toye and Steven Meisel." },
       { episode: "s04e04", who: "Zaldy", time: "00:37:47", quote: "They pushed me towards my first modeling job, which was with Steven Meisel for Interview Magazine. Not a bad way to start." },
@@ -2039,7 +2039,7 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
       ["80s", "A regular in the Limelight library"],
     ],
     liftedUp: [],
-    rooms: ["Limelight library"],
+    rooms: ["Limelight"],
     said: [
       { episode: "s01e02", who: "James St. James", time: "01:01:51", quote: "You could always find a Billy Idol and Perri Lister or somebody in that library." },
       { episode: "s06e02", who: "Christina Visca", time: "00:13:31", quote: "Up in the library, it was just VIP galore. Actors and singers. Billy Idol was there, Michael Douglas was there, everybody was there." },
@@ -2253,7 +2253,7 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
       ["80s", "Keeps calling Nick Egan until he gives in and DJs"],
     ],
     liftedUp: ["Nick Egan"],
-    rooms: ["Mud Club", "Blitz"],
+    rooms: ["Mud Club", "Blitz Club"],
     said: [
       { episode: "s05e04", who: "Nick Egan", time: "00:26:15", quote: "They used to call me the King of the Queens, because all my friends were Philip Sallon, Marilyn, Boy George, Denzil." },
       { episode: "s05e04", who: "Nick Egan", time: "00:28:03", quote: "Philip, I love Philip. He used to drive me crazy because he wanted me to DJ, do all these things in there, and he would call me endlessly, over and over and over again. And in the end, I'd give in." },
@@ -2326,7 +2326,7 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
       ["1992", "Brings Peter Gatien to the theatre that becomes Club USA"],
     ],
     liftedUp: ["Peter Gatien"],
-    rooms: ["Studio 54", "Palladium", "Morgans", "Royalton", "Paramount", "Club USA"],
+    rooms: ["Studio 54", "Palladium", "Morgans", "Royalton Hotel", "Paramount", "Club USA"],
     said: [
       { episode: "s04e05", who: "Dustin Pittman", time: "00:07:48", quote: "I was lucky enough to have all access to Studio. I knew Ian and Steve very well." },
       { episode: "s06e07", who: "James St. James", time: "00:08:29", quote: "When Steve Rubell and Ian Schrager got out of prison, I think they saw what was happening in culture in general, but also at Area. And they said, we're going to do the biggest club you've ever seen, and it is going to be art." },

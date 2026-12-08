@@ -5,6 +5,7 @@
 // real cover (what you take home). Only the server function in random-pick.functions.ts loads this file, so the footer
 // never downloads the A–Z.
 import { clubPicture } from "@/lib/club-picture";
+import { smallPic } from "@/lib/small-pic";
 import { afterpartyOf, entityBySlug, type Entity } from "@/data/entities";
 import { episodes, episodePath } from "@/data/episodes";
 import { PERSON_PROFILES } from "@/data/person-profiles";
@@ -46,7 +47,8 @@ export const pictureOf = (e: Entity): RandomPick["pic"] => {
   const club = clubPicture(e.slug);
   if (club) return club;
   const framed = PERSON_PORTRAITS[e.slug]?.polaroid ?? CLUB_PROFILES[e.slug]?.portrait?.polaroid;
-  if (framed) return { src: framed, framed: true };
+  // Phones load the 360 px copy of the card (phone speed, Lisa 8 Dec 2026).
+  if (framed) return { src: framed, framed: true, phone: smallPic(framed) };
   const ticket = CLUB_TICKETS[e.slug]?.src;
   if (ticket) return { src: ticket };
   const cover = coverFor(e.name);

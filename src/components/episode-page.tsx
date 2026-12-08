@@ -275,7 +275,7 @@ function EpisodePageLive({ id, view, title, subtitle, released, blurb }: {
                       <span className="rounded-full border border-gold/40 px-2.5 py-0.5 text-xs text-gold">{r.status}</span>
                     )}
                   </div>
-                  <p className="mt-1 text-sm text-muted-foreground"><EntityText text={r.context} self={r.name} /></p>
+                  <p className="mt-1 text-sm text-muted-foreground"><EntityText text={r.context} self={r.name} episodeId={id} /></p>
                   {r.fashion && (
                     <p className="mt-2 text-sm text-muted-foreground">
                       <span className="mr-2 text-xs font-medium uppercase text-gold">Fashion</span><EntityText text={r.fashion} self={r.name} />

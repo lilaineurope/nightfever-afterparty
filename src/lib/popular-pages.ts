@@ -12,7 +12,7 @@ export type PopularPick = {
   /** Always a page on this site. */
   href: string;
   /** framed: the picture is already a whole polaroid card (person and club pages), so only its photo is shown. */
-  pic?: { src: string; framed?: boolean; ticket?: boolean } | undefined;
+  pic?: { src: string; framed?: boolean; ticket?: boolean; phone?: string | undefined } | undefined;
   /** Music shows as an LP sleeve, films and TV as a 35mm frame (Lisa, 4 Dec 2026). */
   media?: "lp" | "35" | "post" | undefined;
   /** A club's door ticket print: "address · years" and the stub's ticket number (styleguide, 4 Dec 2026). */

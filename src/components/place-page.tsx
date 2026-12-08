@@ -110,7 +110,7 @@ export function PlaceSections({ p, name, events }: { p: PlaceView; name: string;
                 <p className="font-[family-name:var(--font-type)] text-[15px] leading-relaxed">
                   {/* Pictures never sit on text (Lisa, 5 Nov 2026): the first lines wrap around the guest polaroid */}
                   {w.polaroid && <span aria-hidden="true" className="float-right -mr-2 ml-2 h-11 w-14" />}
-                  <EntityText text={w.context} self={name} />
+                  <EntityText text={w.context} self={name} episodeId={w.episode} />
                 </p>
                 <figcaption className="mt-4 flex items-end justify-between gap-2 text-xs">
                   <span className="font-semibold">
