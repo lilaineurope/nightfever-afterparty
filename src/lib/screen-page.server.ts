@@ -10,7 +10,7 @@ import CREDITS from "@/data/screen-credits.json";
 import PROVIDERS from "@/data/screen-providers.json";
 import { FULL_WATCH, type FullWatch } from "@/data/screen-full";
 import { SCREEN_SHELVES, screenBySlug } from "@/data/moving-images";
-import { afterpartyOf, entityFor } from "@/data/entities";
+import { afterpartyOf, entityFor, isThinCard } from "@/data/entities";
 import { episodeById, stageName } from "@/data/episodes";
 import { episodeShort } from "@/data/entities";
 import { ITEM_QUOTES } from "@/data/item-quotes";
@@ -299,7 +299,8 @@ export function screenPageData(slug: string): ScreenPageView | null {
   return {
     slug,
     name: it.name,
-    href: e ? cardPath(e.slug) : cardPath(slug),
+    // No link when the card is a one-episode card: it forwards back here (search pages, 8 Dec 2026).
+    href: e && isThinCard(e) ? "" : e ? cardPath(e.slug) : cardPath(slug),
     kind,
     shelf: it.shelf,
     group: SCREEN_SHELVES.find((s) => s.key === it.shelf)?.label ?? "Moving Images",

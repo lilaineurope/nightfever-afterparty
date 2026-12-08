@@ -326,9 +326,13 @@ function Head({ v, wide }: { v: ScreenPageView; wide?: boolean }) {
         <p className="art-tag">{v.kind}</p>
         {v.full && <p className="art-tag scr-full-tag">▶ Watch it in full</p>}
         <h1 className={`art-title${v.name.length > 28 ? " art-title-long" : ""}`}>
-          <a href={v.href} className="art-name">
-            {v.name}
-          </a>
+          {v.href ? (
+            <a href={v.href} className="art-name">
+              {v.name}
+            </a>
+          ) : (
+            v.name
+          )}
         </h1>
         <p className="art-for">{v.line}</p>
         {v.intro && <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{v.intro}</p>}
