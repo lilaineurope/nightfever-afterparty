@@ -7,7 +7,7 @@ import { episodePath } from "@/data/episodes";
 import { getScreenPage } from "@/lib/screen-page.functions";
 import type { Person, ScreenPageView, WatchRow } from "@/lib/screen-page.server";
 import type { Trailer } from "@/lib/library-item";
-import { pageHead, siteTitle, screenDescription, screenTitles } from "@/lib/seo";
+import { pageHead, siteTitle, screenDescription, screenTitles, libraryPageLd, screenType, wordCut } from "@/lib/seo";
 import "@fontsource/covered-by-your-grace/400.css";
 import { QuoteName } from "@/components/quote-name";
 
@@ -27,19 +27,18 @@ export const Route = createFileRoute("/library_/moving-images/$slug")({
   head: ({ loaderData }) => {
     if (!loaderData) return { meta: [{ title: "Not found" }, { name: "robots", content: "noindex" }] };
     const v = loaderData;
-    return pageHead({
-      path: `/library/moving-images/${v.slug}`,
-      // The year in the title (search pages, 7 Dec 2026: "when did rhony start" showed the RHONY page 23 times in a week
-      // without a click - the title never said 2008). "TV show" keeps its capitals; a name with its year keeps it once.
-      title: siteTitle(screenTitles(v.name, v.kind, v.line)),
-      // Within what Google shows (SEO check, 29 Nov 2026); a name that already carries its year doesn't repeat it.
-      // Who brings it up and where (search pages, 8 Dec 2026), else the old wording; within what Google shows.
-      description: screenDescription(v.name, v.line, [
-        ...v.quotes.map((q) => ({ who: q.who, code: q.short })),
-        ...v.moments.map((m) => ({ who: m.guest, code: m.short })),
-      ]),
-      image: "/og/library.jpg",
-    });
+    const path = `/library/moving-images/${v.slug}`;
+    // The year in the title (search pages, 7 Dec 2026: "when did rhony start" showed the RHONY page 23 times in a week
+    // without a click - the title never said 2008). "TV show" keeps its capitals; a name with its year keeps it once.
+    // A long tape title loses its end at a word (SEO check, 8 Dec 2026), see wordCut.
+    const title = siteTitle([...screenTitles(v.name, v.kind, v.line), wordCut(v.name, 65)]);
+    // Who brings it up and where (search pages, 8 Dec 2026), else the old wording; within what Google shows.
+    const description = screenDescription(v.name, v.line, [
+      ...v.quotes.map((q) => ({ who: q.who, code: q.short })),
+      ...v.moments.map((m) => ({ who: m.guest, code: m.short })),
+    ]);
+    const head = pageHead({ path, title, description, image: "/og/library.jpg" });
+    return { ...head, scripts: [libraryPageLd(path, title, description, { "@type": screenType(v.kind), name: v.name })] };
   },
   component: ScreenPage,
 });

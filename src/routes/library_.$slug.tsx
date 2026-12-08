@@ -6,7 +6,7 @@ import { Cover } from "@/components/their-work";
 import stacks from "@/assets/library-stacks.webp";
 import stacksPhone from "@/assets/library-stacks-phone.webp";
 import { episodePath } from "@/data/episodes";
-import { pageHead } from "@/lib/seo";
+import { fitDescription, pageHead, siteTitle } from "@/lib/seo";
 import { Item as IdeaItem } from "@/components/still-to-make";
 import { Timestamp } from "@/components/episode-player";
 import { getGuestLibrary } from "@/lib/guest-library.functions";
@@ -41,11 +41,15 @@ export const Route = createFileRoute("/library_/$slug")({
     const counts = d.categories
       .map((c) => ({ label: c.label, n: c.own.length + c.dropped.length }))
       .filter((c) => c.n > 0)
-      .map((c) => `${c.n} ${c.label.toLowerCase()}`);
+      .map((c) => `${c.n} ${(c.n === 1 ? c.label.replace(/s$/, "") : c.label).toLowerCase()}`);
     return pageHead({
       path: `/library/${d.slug}`,
-      title: `${d.name}'s Library | Night Fever AFTERPARTY`,
-      description: `Everything in ${d.name}'s Library${d.made.length ? `: what they made` : ""}${counts.length ? `${d.made.length ? ", " : ": "}${counts.join(", ")}` : ""} - pinned up like a downtown newsstand.`,
+      title: siteTitle(`${d.name}'s Library`),
+      // Within what Google shows (SEO check, 8 Dec 2026: 7 guest Libraries ran to 161-174 characters).
+      description: fitDescription(
+        `Everything in ${d.name}'s Library${d.made.length ? `: what they made` : ""}${counts.length ? `${d.made.length ? ", " : ": "}${counts.join(", ")}` : ""}`,
+        [" - pinned up like a downtown newsstand.", "."],
+      ),
       image: "/og/library.jpg",
     });
   },

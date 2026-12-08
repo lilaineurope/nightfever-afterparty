@@ -40,7 +40,7 @@ export const Route = createFileRoute("/sitemap.xml")({
           import("@/lib/tapes.server"),
         ]);
         // lastmod (SEO check, 4 Nov 2026): an episode page changes when its AFTERPARTY goes up; Home and the
-        // Afterparty list change with the newest one. Other pages have no reliable date, so they go without.
+        // Afterparty list change with the newest one. Every other page takes its kind's date (src/lib/sitemap-dates.ts).
         const dated = episodes.flatMap((e) => {
           const day = publishedDay(e.afterpartyLive); // the real day, not the ordering date (clean-up, 28 Nov 2026)
           return day ? [[episodePath(e.id), day] as [string, string]] : [];
@@ -91,6 +91,9 @@ export const Route = createFileRoute("/sitemap.xml")({
         for (const t of allTapes()) entries.push({ path: `/library/moving-images/${t.slug}` });
         // Dynamic overview cards (/explore/$slug) are included via the route's
         // staticData.sitemap decision; all slugs come from the router inventory.
+        // Every page gets a last-changed date (SEO check, 8 Dec 2026): its kind's date or its own, whichever is newer.
+        const { sitemapLastmod } = await import("@/lib/sitemap-dates");
+        for (const e of entries) e.lastmod = sitemapLastmod(e.path, e.lastmod);
         if (entries.length === 0) {
           return new Response(
             'No pages are included in this sitemap. Check route decisions and ancestor exclusions. Setting "exclude-subtree" on the root excludes the entire site.',

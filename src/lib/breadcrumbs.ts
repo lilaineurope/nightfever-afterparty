@@ -13,12 +13,14 @@ const SECTIONS: Record<string, string> = Object.fromEntries(
 );
 const section = (to: string): Crumb => ({ name: SECTIONS[to] ?? to, to });
 const LIBRARY = section("/library");
-const libraryCategory = (cat: "art" | "moving-images" | "publications"): Crumb =>
+const libraryCategory = (cat: "art" | "moving-images" | "publications" | "fashion"): Crumb =>
   cat === "art"
     ? { name: "Cover art & posters", to: "/library?cat=art" }
     : cat === "moving-images"
       ? { name: "Moving Images", to: "/library?cat=moving-images" }
-      : { name: "Publications", to: "/library" };
+      : cat === "fashion"
+        ? { name: "Fashion", to: "/library?cat=fashion" }
+        : { name: "Publications", to: "/library" };
 
 const str = (v: unknown): string | undefined => (typeof v === "string" && v ? v : undefined);
 const obj = (v: unknown): Record<string, unknown> | undefined => (v && typeof v === "object" ? (v as Record<string, unknown>) : undefined);
@@ -60,6 +62,11 @@ export function breadcrumbsFor(pathname: string, data?: Record<string, unknown>)
   if (/^\/library\/moving-images\/[^/]+$/.test(path)) {
     const name = str(data?.["name"]);
     return name ? [HOME, LIBRARY, libraryCategory("moving-images"), here(name)] : [];
+  }
+  // Designer, label and shop pages had no trail (SEO check, 8 Dec 2026: 92 pages without breadcrumbs).
+  if (/^\/library\/(designer|shop)\/[^/]+$/.test(path)) {
+    const name = str(data?.["name"]);
+    return name ? [HOME, LIBRARY, libraryCategory("fashion"), here(name)] : [];
   }
   if (/^\/library\/[^/]+$/.test(path)) {
     const name = str(data?.["name"]);
