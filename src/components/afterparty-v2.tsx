@@ -10,6 +10,7 @@ import {
   useState,
   type CSSProperties,
   type ReactNode,
+  type RefObject,
 } from "react";
 import {
   playEpisodeAt,
@@ -592,7 +593,6 @@ function Who({ v, toTimeline }: { v: Ap2View; toTimeline: () => void }) {
                   <ExpandGrid
                     className="ap2-invs"
                     items={v.events}
-                    fit={v.eventsFit}
                     keyOf={(p) => p.name}
                     fallbackCols={2}
                     cell={(p, i, isOpen, toggle) => (
@@ -845,6 +845,43 @@ function WorkRow({ v }: { v: Ap2View }) {
 }
 
 /** How many columns a grid shows right now (desktop and phone differ), so rows can be counted. */
+/** How many club tickets fit beside the Places and nights out column, so both columns end level (Lisa, 8 Dec 2026).
+ *  Measured once the page has laid out and again when the window changes size; opening a box does not change it. */
+function useClubsFit(ref: RefObject<HTMLDivElement | null>, fallback: number) {
+  const [fit, setFit] = useState(fallback);
+  useEffect(() => {
+    const grid = ref.current;
+    const col = grid?.parentElement;
+    const other = col?.nextElementSibling as HTMLElement | null | undefined;
+    if (!grid || !col || !other) return;
+    const measure = () => {
+      const first = grid.querySelector<HTMLElement>(".ap2-tk");
+      const otherEnd = other.lastElementChild?.getBoundingClientRect().bottom;
+      const colEnd = col.lastElementChild?.getBoundingClientRect().bottom;
+      if (!first || otherEnd == null || colEnd == null) return;
+      // Stacked columns (phones): keep the page's own count.
+      if (Math.abs(col.getBoundingClientRect().top - other.getBoundingClientRect().top) > 4) {
+        setFit(fallback);
+        return;
+      }
+      const cs = getComputedStyle(grid);
+      const cols = Math.max(1, cs.gridTemplateColumns.split(" ").filter(Boolean).length);
+      const gap = parseFloat(cs.rowGap) || 0;
+      const rowH = first.offsetHeight + gap;
+      const below = colEnd - grid.getBoundingClientRect().bottom; // "more" button and the small note
+      const room = otherEnd - grid.getBoundingClientRect().top - Math.max(0, below);
+      const rows = Math.max(1, Math.floor((room + gap) / rowH));
+      setFit(rows * cols);
+    };
+    measure();
+    void document.fonts?.ready.then(measure);
+    window.addEventListener("resize", measure);
+    return () => window.removeEventListener("resize", measure);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [fallback]);
+  return fit;
+}
+
 function useCols(fallback: number) {
   const ref = useRef<HTMLDivElement>(null);
   const [cols, setCols] = useState(fallback);
@@ -996,8 +1033,11 @@ function ClubTickets({ v }: { v: Ap2View }) {
   const P = v.pronoun;
   const [ref, cols] = useCols(2);
   const [open, setOpen] = useState<string | null>(null);
-  // Every club of the episode: the first clubsFit line up with Places and nights out, "more" opens the rest in place.
-  const [list, more] = useMore(v.clubs, v.clubsFit);
+  // Every club of the episode. On a wide screen the tickets run down as far as Places and nights out on the right
+  // (Lisa, 8 Dec 2026: "show full list of nights out and match length with clubs on the left"); "more" opens the rest
+  // in place. Stacked on a phone, clubsFit show.
+  const fit = useClubsFit(ref, v.clubsFit);
+  const [list, more] = useMore(v.clubs, fit);
   const shown = list.find((c) => c.name === open);
   // Every moment in this episode: its reference line, then the story and timeline lines that name the club.
   const said = shown ? momentsOf(v, shown, { time: shown.time, text: shown.line }) : [];
