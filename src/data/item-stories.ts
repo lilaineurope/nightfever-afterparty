@@ -851,6 +851,75 @@ const HAND: Record<string, ItemStory> = {
     since: [],
     sources: ["Wikipedia: The Fifth Element", "Wikipedia: Jean Paul Gaultier (film costumes)", "Our Library publications (no reviews or mentions yet)"],
   },
+  // Living people baseline, run 8 Dec 2026: work on Rosie O'Donnell's and Barbra Streisand's pages that had no page of its
+  // own (rule 6). Facts from Wikipedia (The Rosie O'Donnell Show, The View, Taboo (musical), Funny Girl, Live at the Bon Soir).
+  "rosie-o-donnell-show": {
+    intro: "Rosie O'Donnell's daytime talk show, taped in New York and sold to stations across the country: songs, Broadway casts and celebrity chat, six seasons from 1996 to 2002.",
+    reviews: [],
+    facts: [
+      { label: "On air", value: "1996-2002" },
+      { label: "Hosted by", value: "Rosie O'Donnell" },
+    ],
+    inIt: [{ name: "Rosie O'Donnell", note: "Hosts it" }],
+    since: [],
+    sources: ["Wikipedia: Rosie O'Donnell", "Wikipedia: The Rosie O'Donnell Show", "Our Library publications (no reviews or mentions yet)"],
+  },
+  "view": {
+    intro: "ABC's daytime talk show of women around one table, started by Barbara Walters in 1997. Rosie O'Donnell moderated it in 2006-07 and came back as a co-host in 2014-15.",
+    reviews: [],
+    facts: [
+      { label: "Since", value: "1997" },
+      { label: "Made for", value: "ABC" },
+      { label: "Rosie O'Donnell", value: "Moderator 2006-07, co-host 2014-15" },
+    ],
+    inIt: [{ name: "Barbara Walters", note: "Started it" }, { name: "Rosie O'Donnell", note: "Moderator, then co-host" }],
+    since: [],
+    sources: ["Wikipedia: Rosie O'Donnell", "Wikipedia: The View (talk show)", "Our Library publications (no reviews or mentions yet)"],
+  },
+  "taboo-the-musical": {
+    intro: "Boy George's musical about Leigh Bowery and the London club Taboo. It opened in London in 2002; Rosie O'Donnell paid for it to come to Broadway, where Boy George played Leigh Bowery himself.",
+    reviews: [],
+    facts: [
+      { label: "London", value: "The Venue, 2002" },
+      { label: "Broadway", value: "Plymouth Theatre, 13 Nov 2003 - 8 Feb 2004, 100 shows" },
+      { label: "Songs", value: "Boy George, with John Themis, Richie Stevens and Kevan Frost" },
+      { label: "Book (Broadway)", value: "Charles Busch" },
+      { label: "Produced by", value: "Rosie O'Donnell" },
+    ],
+    inIt: [
+      { name: "Boy George", note: "Wrote the songs; Leigh Bowery on Broadway" },
+      { name: "Euan Morton", note: "Boy George" },
+      { name: "Rosie O'Donnell", note: "Brought it to Broadway" },
+    ],
+    since: [],
+    sources: ["Wikipedia: Taboo (musical)", "Playbill: Taboo ends Broadway run Feb. 8 after 100 performances", "Our Library publications (no reviews or mentions yet)"],
+  },
+  "funny-girl": {
+    intro: "William Wyler's 1968 film of the Broadway musical about Fanny Brice. Barbra Streisand, in her first film, won the Oscar for best actress.",
+    reviews: [],
+    facts: [
+      { label: "Out", value: "1968" },
+      { label: "Directed by", value: "William Wyler" },
+      { label: "Oscar", value: "Best actress, 1969 (shared with Katharine Hepburn)" },
+    ],
+    inIt: [{ name: "Barbra Streisand", note: "Fanny Brice" }, { name: "Omar Sharif", note: "Nick Arnstein" }],
+    since: [],
+    sources: ["Wikipedia: Funny Girl (film)", "Wikipedia: Barbra Streisand", "Our Library publications (no reviews or mentions yet)"],
+  },
+  "barbra-streisand-live-at-the-bon-soir": {
+    intro: "Barbra Streisand at 20, taped over three nights at the Bon Soir on West 8th Street in November 1962 for what should have been her first album. Columbia shelved it; it came out 60 years later.",
+    reviews: [],
+    facts: [
+      { label: "Recorded", value: "5-7 Nov 1962, the Bon Soir, New York" },
+      { label: "Out", value: "4 Nov 2022, Columbia" },
+      { label: "Tracks", value: "24" },
+      { label: "Produced by", value: "Barbra Streisand, Jay Landers, Martin Erlichman" },
+    ],
+    inItLabel: "Sung by",
+    inIt: [{ name: "Barbra Streisand" }],
+    since: [],
+    sources: ["Wikipedia: Live at the Bon Soir", "Our Library publications (no reviews or mentions yet)"],
+  },
 };
 
 /** One clip for a story that has no film of its own, shown as "Watch the clip" (Lisa, 24 Nov 2026: Blondie with Tish & Snooky -
