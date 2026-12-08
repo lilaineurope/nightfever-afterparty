@@ -211,6 +211,8 @@ export const ROLE_LINES: Record<string, string> = {
   "luciano-anselmino": "art dealer",
   "octavia-st-laurent": "ballroom star",
   "pat-ast": "Halstonette and actor",
+  // Search pages, 8 Dec 2026: its title read "Evening Magazine (KING 5) - TV", which says nothing to a searcher.
+  "evening-magazine": "Seattle arts and culture TV show",
   "patti-astor": "Fun Gallery founder",
   "terence-sellers": "writer",
   "tina-chow": "model and jewellery designer",
@@ -249,4 +251,10 @@ export const SEARCH_DESCRIPTIONS: Record<string, string> = {
   "peppo-vanini": "with Howard Stein he opened Xenon in June 1978, the disco in Henry Miller's Theatre that could keep up with Studio 54.",
   // Her line was cut mid-sentence with "…".
   "jennifer-rubell": "Steve Rubell's niece and Lincoln Palsgrove IV's high-school best friend - with her he went straight in at the Palladium in 1985.",
+  // Search pages, 8 Dec 2026 (no click yet in a week): Pat Ast's line ran to 176 characters and Google cut it.
+  "pat-ast": "Halston's larger-than-life saleswoman and Halstonette, who popped out of a cake at his 1972 show and played the landlady in Warhol's Heat.",
+  // Haoui Montaug, 22 impressions: the clubs plus the cabaret people search him for.
+  "haoui-montaug": "the doorman everyone wanted to know at Hurrah, the Mudd Club, Danceteria and Studio 54, whose cabaret No Entiendes gave Madonna an early stage.",
+  // Greer Lankton, 26 impressions: the dolls plus the Area invitation photo with Warhol.
+  "greer-lankton": "East Village artist of life-size, hand-sewn dolls, who dressed Einstein's windows and posed for Area's invitation with Warhol and Mapplethorpe.",
 };

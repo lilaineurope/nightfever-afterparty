@@ -130,9 +130,20 @@ const EPISODE_TOPICS: Record<string, string> = {
   s03e09: "Condé Nast, xoJane & post-9/11 New York nightlife",
   s04e01: "Couture, Isabella Blow, McQueen, Dalí & records with Tony Visconti",
   s03e07: "San Francisco drag, New York nightlife & healing",
-  s02e10: "the Gilded Grape, Studio 54 & Trans Figured",
+  // "Gilded Grape" without "the": the guest's two names leave room for one topic only (search pages, 8 Dec 2026 - the
+  // title had no topic at all since "the Gilded Grape" ran 3 characters over).
+  s02e10: "Gilded Grape, Studio 54 & Trans Figured",
   s04e05: "Max's Kansas City, the Factory & Studio 54",
   s04e06: "Behind the Velvet Ropes, Studio 54 & Le Jardin",
+};
+
+/** Hand-written search descriptions for episode pages people find on Google without clicking (search pages, 8 Dec 2026),
+ *  where the blurb was cut mid-sentence ("…on St.…") or never said who the guest is. Whole sentences, under 158. */
+export const EPISODE_SEARCH_DESCRIPTIONS: Record<string, string> = {
+  s05e10:
+    "Tish & Snooky, the Bronx sisters behind Manic Panic: backing vocals in the first Blondie, the Sic F*cks and their St. Marks Place shop, opened in 1977.",
+  s04e06:
+    "Lauren Ezersky, host of the fashion TV show Behind the Velvet Ropes, on interviewing McQueen in bed, opening night at Studio 54 and Le Jardin.",
 };
 
 /** A page title Google shows whole (SEO check, 29 Nov 2026: 521 titles were cut off): the first of `mains` that fits in
@@ -155,6 +166,36 @@ export function screenTitles(name: string, kind: string, line: string): string[]
   const year = found && !name.includes(found) ? found : "";
   const named = year ? `${name} (${year})` : name;
   return [`${named} – ${label}`, named, `${name} – ${label}`, name];
+}
+
+/** Library film/TV page description (search pages, 8 Dec 2026: "sweet charity" showed its page 21 times in a week without
+ *  a click - every one of the 330 pages said the same "what the Night Fever guests said about it"). Names who brings it
+ *  up and where, then the old wording as fallbacks, all within fitDescription's length. `said` = quote speakers and
+ *  moment guests in page order, each with its episode code ("S4E9"). */
+export function screenDescription(name: string, line: string, said: { who: string; code: string }[]): string {
+  const lead = `${name} (${/\(\d{4}\)$/.test(name) ? line.replace(/ · \d{4}$/, "") : line})`;
+  const who = [...new Set(said.map((s) => s.who))];
+  const codes = [...new Set(said.map((s) => s.code))];
+  const rest = ": everyone who was involved, cast and team, what the Night Fever guests said about it and its clip.";
+  const named =
+    who.length === 0
+      ? []
+      : who.length === 1
+        ? [
+            `: ${who[0]} brings it up in Night Fever ${codes.length <= 2 ? codes.join(" and ") : `(${codes.length} episodes)`} - with its cast, team and clip.`,
+            `: ${who[0]} brings it up in Night Fever ${codes.length <= 2 ? codes.join(" and ") : `(${codes.length} episodes)`}.`,
+          ]
+        : who.length <= 3
+          ? [
+              `: ${who.slice(0, -1).join(", ")} and ${who[who.length - 1]} bring it up on Night Fever - with its cast, team and clip.`,
+              `: ${who.slice(0, -1).join(", ")} and ${who[who.length - 1]} bring it up on Night Fever.`,
+              ...(who.length === 3 ? [`: ${who[0]}, ${who[1]} and one more bring it up on Night Fever.`] : []),
+            ]
+          : [
+              `: ${who[0]}, ${who[1]} and ${who.length - 2} more bring it up on Night Fever - with its cast, team and clip.`,
+              `: ${who[0]}, ${who[1]} and ${who.length - 2} more bring it up on Night Fever.`,
+            ];
+  return fitDescription(lead, [...named, rest, ": cast, team and what the Night Fever guests said about it.", " - and what the Night Fever guests said about it.", "."]);
 }
 
 /** A search description within about 158 characters (SEO check, 29 Nov 2026: Library pages ran to 175): `lead` with the
@@ -200,7 +241,9 @@ export function episodeHead(id: string, references: number) {
   // Each episode its own description (Lisa, 27 Nov 2026, "A2"): who the guest is and what they talk about, from the blurb,
   // then the AFTERPARTY line. Before, every episode said the same "All N names, clubs, places and looks…".
   const blurb = ep.blurb?.trim().replace(/[.!]$/, "");
-  const description = blurb
+  const description = EPISODE_SEARCH_DESCRIPTIONS[id]
+    ? EPISODE_SEARCH_DESCRIPTIONS[id]
+    : blurb
     ? clip(`${blurb}. All ${references} names, clubs and looks from Night Fever ${code}, timestamped.`, 160)
     : `All ${references} names, clubs, places and looks from ${ep.guest}'s Night Fever interview (${code}), each timestamped to play from that moment. Dive in!`;
   const path = `/episodes/${id}`;

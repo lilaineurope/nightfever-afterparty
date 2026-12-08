@@ -1,0 +1,44 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { EPISODE_SEARCH_DESCRIPTIONS, screenDescription } from "../lib/seo";
+import { SEARCH_DESCRIPTIONS } from "./role-lines";
+import { episodes } from "./episodes";
+
+// Hand-written Google snippets (search pages, 7-8 Dec 2026): whole sentences Google shows without cutting.
+test("hand-written search descriptions are whole sentences within 158 characters", () => {
+  const ids = new Set(episodes.map((e) => e.id));
+  for (const [id, d] of Object.entries(EPISODE_SEARCH_DESCRIPTIONS)) {
+    assert.ok(ids.has(id), `${id} is not an episode`);
+    assert.ok(d.length <= 158, `${id}: ${d.length} characters`);
+    assert.match(d, /[.!?]$/, `${id} ends mid-sentence`);
+  }
+  // Card pages put "<Name>: " in front of their own line (the slug is about as long as the name).
+  for (const [slug, d] of Object.entries(SEARCH_DESCRIPTIONS)) {
+    assert.ok(slug.length + 2 + d.length <= 158, `${slug}: ${slug.length + 2 + d.length} characters with the name`);
+    assert.match(d, /[.!?]$/, `${slug} ends mid-sentence`);
+  }
+});
+
+// Library film/TV pages say who brings the work up (search pages, 8 Dec 2026).
+test("screenDescription names who brings it up, and falls back to the old wording", () => {
+  assert.equal(
+    screenDescription("Sweet Charity", "Directed by Bob Fosse · 1969", [{ who: "Susan Seidelman", code: "S4E9" }]),
+    "Sweet Charity (Directed by Bob Fosse · 1969): Susan Seidelman brings it up in Night Fever S4E9 - with its cast, team and clip.",
+  );
+  const three = screenDescription("Star Trek", "Created by Gene Roddenberry · 1966–1969", [
+    { who: "Eric Goode", code: "S3E6" },
+    { who: "Amanda Lepore", code: "S1E3" },
+    { who: "Eric Goode", code: "S3E6" },
+    { who: "Nell Campbell", code: "S5E1" },
+  ]);
+  assert.match(three, /Eric Goode, Amanda Lepore and Nell Campbell bring it up on Night Fever/);
+  assert.equal(
+    screenDescription("Moby Doc", "Directed by Rob Gordon Bralver · 2021", []),
+    "Moby Doc (Directed by Rob Gordon Bralver · 2021): everyone who was involved, cast and team, what the Night Fever guests said about it and its clip.",
+  );
+  for (const n of [1, 2, 3, 4, 9]) {
+    const said = Array.from({ length: n }, (_, i) => ({ who: `A very long guest name number ${i}`, code: `S${i}E1` }));
+    const d = screenDescription("A film with a rather long title indeed", "Directed by Somebody Else and Another Person · 1999", said);
+    assert.ok(d.length <= 158, `${n} speakers: ${d.length}`);
+  }
+});

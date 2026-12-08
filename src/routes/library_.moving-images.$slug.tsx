@@ -7,7 +7,7 @@ import { episodePath } from "@/data/episodes";
 import { getScreenPage } from "@/lib/screen-page.functions";
 import type { Person, ScreenPageView, WatchRow } from "@/lib/screen-page.server";
 import type { Trailer } from "@/lib/library-item";
-import { pageHead, siteTitle, fitDescription, screenTitles } from "@/lib/seo";
+import { pageHead, siteTitle, screenDescription, screenTitles } from "@/lib/seo";
 import "@fontsource/covered-by-your-grace/400.css";
 import { QuoteName } from "@/components/quote-name";
 
@@ -33,11 +33,10 @@ export const Route = createFileRoute("/library_/moving-images/$slug")({
       // without a click - the title never said 2008). "TV show" keeps its capitals; a name with its year keeps it once.
       title: siteTitle(screenTitles(v.name, v.kind, v.line)),
       // Within what Google shows (SEO check, 29 Nov 2026); a name that already carries its year doesn't repeat it.
-      description: fitDescription(`${v.name} (${/\(\d{4}\)$/.test(v.name) ? v.line.replace(/ · \d{4}$/, "") : v.line})`, [
-        ": everyone who was involved, cast and team, what the Night Fever guests said about it and its clip.",
-        ": cast, team and what the Night Fever guests said about it.",
-        " - and what the Night Fever guests said about it.",
-        ".",
+      // Who brings it up and where (search pages, 8 Dec 2026), else the old wording; within what Google shows.
+      description: screenDescription(v.name, v.line, [
+        ...v.quotes.map((q) => ({ who: q.who, code: q.short })),
+        ...v.moments.map((m) => ({ who: m.guest, code: m.short })),
       ]),
       image: "/og/library.jpg",
     });
