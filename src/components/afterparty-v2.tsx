@@ -536,7 +536,7 @@ function Who({ v, toTimeline }: { v: Ap2View; toTimeline: () => void }) {
                   neighbourhoods on one "Also" line, nights out as invitation cards. Nothing tilted. */}
               {v.places.length > 0 && (
                 <>
-                  <h3 className="ap2-h3">Most mentioned</h3>
+                  {/* No "Most mentioned" label above the places (baseline, Lisa 8 Dec 2026: "take away. apply to all"). */}
                   <ExpandGrid
                     className="ap2-signs"
                     items={v.places}
