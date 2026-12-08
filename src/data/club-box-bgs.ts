@@ -25,6 +25,14 @@ import llBoxStage from "@/assets/club-boxes/limelight-stage.webp";
 import llBoxSound from "@/assets/club-boxes/limelight-sound.webp";
 import llBoxLibrary from "@/assets/club-boxes/limelight-library.webp";
 import llBoxMap from "@/assets/club-boxes/limelight-map.webp";
+import tnBoxSaid from "@/assets/club-boxes/tunnel-said.webp";
+import tnBoxFilm from "@/assets/club-boxes/tunnel-film.webp";
+import tnBoxNights from "@/assets/club-boxes/tunnel-nights.webp";
+import tnBoxList from "@/assets/club-boxes/tunnel-list.webp";
+import tnBoxStage from "@/assets/club-boxes/tunnel-stage.webp";
+import tnBoxSound from "@/assets/club-boxes/tunnel-sound.webp";
+import tnBoxLibrary from "@/assets/club-boxes/tunnel-library.webp";
+import tnBoxMap from "@/assets/club-boxes/tunnel-map.webp";
 
 /** The boxes of a club page, in the Palladium baseline order. */
 export type ClubBox = "said" | "film" | "nights" | "list" | "stage" | "sound" | "library" | "map";
@@ -60,6 +68,16 @@ export const CLUB_BOX_BGS: Record<string, Partial<Record<ClubBox, string>>> = {
     library: llBoxLibrary,
     map: llBoxMap,
   },
+  tunnel: {
+    said: tnBoxSaid,
+    film: tnBoxFilm,
+    nights: tnBoxNights,
+    list: tnBoxList,
+    stage: tnBoxStage,
+    sound: tnBoxSound,
+    library: tnBoxLibrary,
+    map: tnBoxMap,
+  },
 };
 
 /** Who took each background photo, shown in small type under the boxes. */
@@ -70,6 +88,8 @@ export const CLUB_BOX_CREDITS: Record<string, string> = {
     "Box pictures: inside the old church in its Limelight Marketplace days - the stained glass, the nave, the chandeliers under the rose window and the window tracery, Shinya Suzuki, 2010 (CC BY 2.0); the chandeliers under the roof, Matthew Hurst, 2011 (CC BY-SA 2.0) - via Flickr; the church and tower from Sixth Avenue, AquaLungBX, 2008 (CC BY-SA 2.0, Flickr); the 1903 Sanborn insurance map of the block (public domain, Wikimedia Commons).",
   "studio-54":
     "Box pictures: the door at night, Alan Light (CC BY 2.0); the chandeliers and the room today, Epicgenius (CC BY-SA 4.0); the 54 in the front doors, Marian Baston (CC BY-SA 3.0); the entrance, David Goehring (CC BY 2.0); the Statue of Liberty head made for Studio 54, William Armstrong (public domain); NIGHT magazine No. 1, Gallery 98; the building, Americasroof (CC BY-SA 3.0) - all via Wikimedia Commons.",
+  tunnel:
+    "Box pictures: the arch and painted sign of the Terminal Stores, Beyond My Ken, 2011 (CC BY-SA 4.0); its painted sign, Kidfly182, 2024 (CC BY 4.0); the old railroad tunnel through the building, Jim.henderson, 2020 (CC BY-SA 4.0); the corner on Eleventh Avenue, Ajay Suresh, 2026 (CC BY 4.0); the building in 1893, King's Handbook of New York City (public domain) - via Wikimedia Commons; inside the closed club - the main room, the dance floor and the stairs to the basement, Lian Chang, 2007 (CC BY 2.0, Flickr).",
 };
 
 /** The CSS variables a club page sets so each box shows its picture (see .club-bgs in styles.css). */

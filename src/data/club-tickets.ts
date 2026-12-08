@@ -216,6 +216,35 @@ import llOneNationUnderGod1991 from "@/assets/club-tickets/limelight-one-nation-
 import llJayneCounty1992 from "@/assets/club-tickets/limelight-jayne-county-1992.webp";
 import llTomJonesCommunion1993 from "@/assets/club-tickets/limelight-tom-jones-communion-1993.webp";
 import llHouseOfOlympia1999 from "@/assets/club-tickets/limelight-house-of-olympia-1999.webp";
+import tnPrivateOpeningBasement1986 from "@/assets/club-tickets/tunnel-private-opening-basement-1986.webp";
+import tnMustoBirthday1986 from "@/assets/club-tickets/tunnel-musto-birthday-1986.webp";
+import tnSmackMyCrack1987 from "@/assets/club-tickets/tunnel-smack-my-crack-1987.webp";
+import tnPoliceState1987 from "@/assets/club-tickets/tunnel-police-state-1987.webp";
+import tnCityOfDreams1987 from "@/assets/club-tickets/tunnel-city-of-dreams-1987.webp";
+import tnInWithTheOut1987 from "@/assets/club-tickets/tunnel-in-with-the-out-1987.webp";
+import tnRudolfThankYouAmerica1987 from "@/assets/club-tickets/tunnel-rudolf-thank-you-america-1987.webp";
+import tnHarmonicConvergence1987 from "@/assets/club-tickets/tunnel-harmonic-convergence-1987.webp";
+import tnSleepwalk1987 from "@/assets/club-tickets/tunnel-sleepwalk-1987.webp";
+import tnRustyHolzerGraduation1987 from "@/assets/club-tickets/tunnel-rusty-holzer-graduation-1987.webp";
+import tnBoringTrophys1987 from "@/assets/club-tickets/tunnel-boring-trophys-1987.webp";
+import tnClubShe1987 from "@/assets/club-tickets/tunnel-club-she-1987.webp";
+import tnGreyOrganisationFlyer1987 from "@/assets/club-tickets/tunnel-grey-organisation-flyer-1987.webp";
+import tnJamesStJamesBirthday1987 from "@/assets/club-tickets/tunnel-james-st-james-birthday-1987.webp";
+import tnObjetsVendart1987 from "@/assets/club-tickets/tunnel-objets-vendart-1987.webp";
+import tnWallMuralSeries1987 from "@/assets/club-tickets/tunnel-wall-mural-series-1987.webp";
+import tnDaliForgeries1988 from "@/assets/club-tickets/tunnel-dali-forgeries-1988.webp";
+import tnRudolf42ndBirthday1988 from "@/assets/club-tickets/tunnel-rudolf-42nd-birthday-1988.webp";
+import tnBobGruenRockers1988 from "@/assets/club-tickets/tunnel-bob-gruen-rockers-1988.webp";
+import tnSexualHumorCartoonImagery1988 from "@/assets/club-tickets/tunnel-sexual-humor-cartoon-imagery-1988.webp";
+import tnArtOfFabric1988 from "@/assets/club-tickets/tunnel-art-of-fabric-1988.webp";
+import tnHomageMargoHowardHoward1988 from "@/assets/club-tickets/tunnel-homage-margo-howard-howard-1988.webp";
+import tnJohnSexDiscoSuperFly1988 from "@/assets/club-tickets/tunnel-john-sex-disco-super-fly-1988.webp";
+import tnFilthyMouthContest1988 from "@/assets/club-tickets/tunnel-filthy-mouth-contest-1988.webp";
+import tnLifeIsFreshCrackIsWack1988 from "@/assets/club-tickets/tunnel-life-is-fresh-crack-is-wack-1988.webp";
+import tnProlongLust from "@/assets/club-tickets/tunnel-prolong-lust.webp";
+import tnSecretMondaysBasement from "@/assets/club-tickets/tunnel-secret-mondays-basement.webp";
+import tnFigurativeWorks1992 from "@/assets/club-tickets/tunnel-figurative-works-1992.webp";
+import tnCosmicCavern1995 from "@/assets/club-tickets/tunnel-cosmic-cavern-1995.webp";
 
 /** Real period club tickets (Lisa, 30 Oct 2026 - like the Library covers): a photo of an original drink ticket, admission ticket or
  *  membership card, captured once at card size and hosted here (never hotlinked), with the source named on the page.
@@ -2009,6 +2038,243 @@ export const MORE_PIECES: Record<string, ClubTicket[]> = {
       alt: "Palladium card: Steven Cohn presents the Mother's Day Party with The Weather Girls, Sunday evening, May 11",
       credit: "Steven Cohn's Mother's Day Party card with The Weather Girls, Palladium, 1986 - Gallery 98",
       href: "https://gallery98.org/2023/the-weather-girls-steven-cohn-presents-the-mothers-day-party-invitation-card-palladium-1986/",
+    },
+  ],
+  // The Tunnel (daily club build-out, 8 Dec 2026; Lisa "yes publish" to the whole sheet): Gallery 98 cards, flyers and
+  // posters from Rudolf's years (1986-88) to Kenny Scharf's Cosmic Cavern (1995), in date order. Left out: Rudolf's 1986
+  // New Year card (its Gallery 98 text names Patrick McMullan).
+  tunnel: [
+    {
+      src: tnPrivateOpeningBasement1986,
+      w: 612,
+      h: 800,
+      alt: "Typed letter on Tunnel paper, Christmas 1986: the private opening of the Basement, signed Rudolf",
+      credit: "The private opening of the Basement - Rudolf's Christmas letter to his friends, flyer, Tunnel, Dec 1986 - Gallery 98",
+      href: "https://gallery98.org/2010/private-opening-for-basement-1986/",
+    },
+    {
+      src: tnMustoBirthday1986,
+      w: 525,
+      h: 800,
+      alt: "Newsprint invitation made up as the front page of an EXTRA Tunnel Tattler: Michael Musto's birthday, with a photo",
+      credit: "Michael Musto's birthday party, as a front page of the Tunnel Tattler, card, Tunnel, 1986 - Gallery 98",
+      href: "https://gallery98.org/2025/michael-musto-birthday-party-photo-by-wolfgang-wesener-tunnel-newsprint-invitation-1986/",
+    },
+    {
+      src: tnSmackMyCrack1987,
+      w: 797,
+      h: 800,
+      alt: "Smack My Crack record cover: a screaming cartoon face and cowboys, names of the artists across the top",
+      credit: "Giorno Poetry Systems' record release party for Smack My Crack, card, Tunnel, 1987 - Gallery 98",
+      href: "https://gallery98.org/2010/smack-my-crack-and-party/",
+    },
+    {
+      src: tnPoliceState1987,
+      w: 510,
+      h: 800,
+      alt: "Card: Police State, the world premiere of a new film by Nick Zedd, in the Basement",
+      credit: "The world premiere of Nick Zedd's film Police State, card, Tunnel, 28 Nov 1987 - Gallery 98",
+      href: "https://gallery98.org/2010/police-state-the-world-premier-of-a-new-film-by-nick-zed/",
+    },
+    {
+      src: tnCityOfDreams1987,
+      w: 517,
+      h: 800,
+      alt: "Black and white card drawn by Daze: City of Dreams",
+      credit: "Daze's City of Dreams art exhibition, card, Tunnel, 1987 - Gallery 98",
+      href: "https://gallery98.org/2010/city-of-dreams-art-exhibit-invitation-1987/",
+    },
+    {
+      src: tnInWithTheOut1987,
+      w: 533,
+      h: 800,
+      alt: "Card with photos of the railroad tunnel: In With the Out, Out With the In, one month inside Tunnel",
+      credit: "In With the Out, Out With the In - one month inside Tunnel, a celebration inside the Basement, card, Tunnel, 15 Jan 1987 - Gallery 98",
+      href: "https://gallery98.org/2018/tunnel-in-with-the-out-out-with-the-in-card-1987/",
+    },
+    {
+      src: tnRudolfThankYouAmerica1987,
+      w: 800,
+      h: 533,
+      alt: "Photo card: Rudolf in sunglasses at the wheel of his car, Thank You, America!",
+      credit: "Rudolf's Thank You, America! party, card, Tunnel, 1987 - Gallery 98",
+      href: "https://gallery98.org/2018/tunnel-rudolf-thank-you-america-card-1987/",
+    },
+    {
+      src: tnHarmonicConvergence1987,
+      w: 590,
+      h: 800,
+      alt: "Folded card: a painted Aztec warrior and princess in front of volcanoes",
+      credit: "The Harmonic Convergence Aztec and Mayan calendar party, card, Tunnel, Aug 1987 - Gallery 98",
+      href: "https://gallery98.org/2018/tunnel-harmonic-convergence-aztec-and-mayan-calendar-party-folded-card-1987/",
+    },
+    {
+      src: tnSleepwalk1987,
+      w: 525,
+      h: 800,
+      alt: "Black card for Sleepwalk, a film by Sara Driver, with a woman's face in shadow",
+      credit: "A party for Sara Driver's film Sleepwalk, card, Tunnel, 1987 - Gallery 98",
+      href: "https://gallery98.org/2018/tunnel-sara-driver-sleepwalk-card-1987/",
+    },
+    {
+      src: tnRustyHolzerGraduation1987,
+      w: 524,
+      h: 800,
+      alt: "Photo card: Jane Holzer holding young Rusty and a heart balloon",
+      credit: "Jane Holzer's party for Rusty Holzer's graduation, card, Tunnel, 1987 - Gallery 98",
+      href: "https://gallery98.org/2018/tunnel-jane-holzer-rusty-holzers-graduation-card-1987/",
+    },
+    {
+      src: tnBoringTrophys1987,
+      w: 528,
+      h: 800,
+      alt: "Typed card: Tunnel proudly presents The Boring Trophys, a yearly award granted by the Boring Foundation",
+      credit: "The Boring Trophys, a yearly award from the Boring Foundation, in the Chandelier Room, card, Tunnel, 2 Jul 1987 - Gallery 98",
+      href: "https://gallery98.org/2019/tunnel-the-boring-trophys-card-1987/",
+    },
+    {
+      src: tnClubShe1987,
+      w: 562,
+      h: 800,
+      alt: "Folded card: Club She in curly letters, with drawn showgirls and dancers",
+      credit: "Club She, with John Sex, Haoui Montaug and David Burns, card, Tunnel, 1987 - Gallery 98",
+      href: "https://gallery98.org/2020/tunnel-john-sex-haoui-montaug-david-burns-club-she-folded-card-1987/",
+    },
+    {
+      src: tnGreyOrganisationFlyer1987,
+      w: 800,
+      h: 517,
+      alt: "Flyer: Rudolf in sunglasses at the wheel of his car, Thank You, America!",
+      credit: "Grey Organisation, Marcus Leatherdale and Maripol for Rudolf, flyer, Tunnel, 1987 - Gallery 98",
+      href: "https://gallery98.org/2021/the-tunnel-grey-organisation-marcus-leatherdale-maripol-rudolf-flyer-1987/",
+    },
+    {
+      src: tnJamesStJamesBirthday1987,
+      w: 800,
+      h: 515,
+      alt: "Card: A Surprise Birthday Celebration, with a cake and a bottle",
+      credit: "A surprise birthday party for James St. James and Michael Schmidt, card, Tunnel, 1987 - Gallery 98",
+      href: "https://gallery98.org/2024/surprise-birthday-party-for-james-st-james-and-michael-schmidt-with-michael-musto-patrick-mcmullan-michael-alig-tunnel-card-1987-misdated-1985/",
+    },
+    {
+      src: tnObjetsVendart1987,
+      w: 523,
+      h: 800,
+      alt: "Card: a photo of the Objets Vend'art art vending machine",
+      credit: "Objets Vend'art, a coin-operated art vending machine designed by Ona Lindquist, card, Tunnel, 1987 - Gallery 98",
+      href: "https://gallery98.org/2025/objets-vendart-coin-operated-art-vending-machine-designed-and-curated-by-ona-lindquist-tunnel-card-1987/",
+    },
+    {
+      src: tnWallMuralSeries1987,
+      w: 800,
+      h: 508,
+      alt: "Folded card: drawn portraits in teal over pink shapes, the Tunnel Wall Mural Series",
+      credit: "The Tunnel Wall Mural Series, with Luis Frangella, Gregg Smith, Franc Palaia and Conrad Vogel, card, Tunnel, 1987 - Gallery 98",
+      href: "https://gallery98.org/2025/the-tunnel-wall-mural-series-with-luis-frangella-gregg-smith-franc-palaia-conrad-vogel-folded-card-1987/",
+    },
+    {
+      src: tnDaliForgeries1988,
+      w: 521,
+      h: 800,
+      alt: "Turquoise card: Salvador Dalí at Tunnel? An historic exhibition of Dalí prints, plus a performance by Joey Arias, Thursday 24 March 1988",
+      credit: "Salvador Dalí at Tunnel? An exhibition of Dalí prints, real or forged, and a performance by Joey Arias, card, Tunnel, 24 Mar 1988 - Gallery 98",
+      href: "https://gallery98.org/2010/salvador-dali-at-tunnel/",
+    },
+    {
+      src: tnRudolf42ndBirthday1988,
+      w: 544,
+      h: 800,
+      alt: "Card with a painted face: The Picture of Dorian Gray, for Rudolf's 42nd birthday",
+      credit: "Rudolf's 42nd birthday: The Picture of Dorian Gray, card, Tunnel, 1988 - Gallery 98",
+      href: "https://gallery98.org/2018/tunnel-the-picture-of-dorian-gray-card-1988/",
+    },
+    {
+      src: tnBobGruenRockers1988,
+      w: 512,
+      h: 800,
+      alt: "Folded card: a grid of Bob Gruen's concert photos, The Photographs of Bob Gruen",
+      credit: "Rockers - Bob Gruen's rock and roll photographs, card, Tunnel, 1988 - Gallery 98",
+      href: "https://gallery98.org/2018/tunnel-bob-gruen-rockers-card-1988/",
+    },
+    {
+      src: tnSexualHumorCartoonImagery1988,
+      w: 578,
+      h: 800,
+      alt: "Black card: Joey Arias, Rockets Redglare, James Warhola, Jamie deRoy and Penny Arcade invite you to celebrate Sexual Humor by Baird Jones, Chandelier Room, 14 September 1988",
+      credit: "Sexual Humor: Cartoon Imagery, an art show curated by Baird Jones with Basquiat, Haring, Kostabi, Scharf and others, card, Tunnel, 14 Sep 1988 - Gallery 98",
+      href: "https://gallery98.org/2020/tunnel-sexual-humor-by-baird-jones-cartoon-imagery-with-basquiat-haring-kostabi-scharf-etc-card-1988/",
+    },
+    {
+      src: tnArtOfFabric1988,
+      w: 576,
+      h: 800,
+      alt: "Green and blue card: Marisol, Rockets Redglare and Cherry Vanilla invite you to Art on Fabric at Tunnel, Thursday 20 October 1988",
+      credit: "Art of Fabric, with Jenny Holzer, Keith Haring, Stephen Sprouse, Christo and others, card, Tunnel, 20 Oct 1988 - Gallery 98",
+      href: "https://gallery98.org/2020/tunnel-jenny-holzer-keith-haring-steven-sprouse-christo-and-others-art-of-fabric-card-1988/",
+    },
+    {
+      src: tnHomageMargoHowardHoward1988,
+      w: 567,
+      h: 800,
+      alt: "Olive card: Homage to Margo Howard-Howard, curated by Baird Jones, Chandelier Room, Wednesday 5 October 1988",
+      credit: "Taylor Mead's homage to Margo Howard-Howard, curated by Baird Jones, card, Tunnel, 5 Oct 1988 - Gallery 98",
+      href: "https://gallery98.org/2021/tunnel-taylor-mead-homage-to-margo-howard-howard-curated-by-baird-jones-card-1988/",
+    },
+    {
+      src: tnJohnSexDiscoSuperFly1988,
+      w: 528,
+      h: 800,
+      alt: "Orange card: Yeah, brother, it's... the first big bash of 1988! John Sex's Disco Superfly, with photos",
+      credit: "John Sex's Disco Superfly, the first big bash of 1988, card, Tunnel, 1988 - Gallery 98",
+      href: "https://gallery98.org/2021/tunnel-john-sex-disco-super-fly-card-1988/",
+    },
+    {
+      src: tnFilthyMouthContest1988,
+      w: 526,
+      h: 800,
+      alt: "Purple card with a photo of four club kids: Tunnel, the third annual Filthy Mouth Contest",
+      credit: "The third annual Filthy Mouth Contest, judged by Michael Musto, card, Tunnel, 1988 - Gallery 98",
+      href: "https://gallery98.org/2023/the-third-annual-filthy-mouth-contest-at-tunnel-invitation-1988/",
+    },
+    {
+      src: tnLifeIsFreshCrackIsWack1988,
+      w: 800,
+      h: 790,
+      alt: "Yellow card in Keith Haring's drawing: Life Is Fresh! Crack Is Wack!!",
+      credit: "Life Is Fresh! Crack Is Wack!! - Adam Sands and the Pop Shop host a performance by BIPO, card, Tunnel, 1988 - Gallery 98",
+      href: "https://gallery98.org/2023/keith-haring-life-is-fresh-crack-is-wack-adam-sands-production-and-the-pop-shop-host-a-performance-by-bipo-at-tunnel-card-1988/",
+    },
+    {
+      src: tnProlongLust,
+      w: 505,
+      h: 800,
+      alt: "Red card: a burlesque dancer in costume, Prolong Lust! in green letters",
+      credit: "Prolong Lust! A party to premiere the 1950s films of Irving Klaw, card, Tunnel, late 1980s - Gallery 98",
+      href: "https://gallery98.org/2018/tunnel-prolong-lust-a-party-to-premier-the-lascivious-luscious-50s-vintage-porn-films-of-irving-klaw-card/",
+    },
+    {
+      src: tnSecretMondaysBasement,
+      w: 800,
+      h: 526,
+      alt: "Dark blue business card: Secret Mondays in a Basement",
+      credit: "Secret Mondays in a Basement, business card, Tunnel, late 1980s - Gallery 98",
+      href: "https://gallery98.org/2019/tunnel-secret-mondays-in-a-basement-business-card/",
+    },
+    {
+      src: tnFigurativeWorks1992,
+      w: 540,
+      h: 800,
+      alt: "Folded poster with a graffiti painting: Figurative Works, The Tunnel, 8 July 1992",
+      credit: "Figurative Works, an exhibition of figurative paintings curated by Marie Hines, poster, Tunnel, 8 Jul 1992 - Gallery 98",
+      href: "https://gallery98.org/2025/figurative-works-an-exhibition-of-figurative-paintings-curated-by-marie-hines-the-tunnel-presented-by-new-renaissance-studio-metope-magazine-folded-poster-1992/",
+    },
+    {
+      src: tnCosmicCavern1995,
+      w: 800,
+      h: 564,
+      alt: "Card with Kenny Scharf's colourful space painting: Cosmic Cavern",
+      credit: "Kenny Scharf's Cosmic Cavern, with Susanne Bartsch, Maripol and Cindy Sherman, card, Tunnel, 1995 - Gallery 98",
+      href: "https://gallery98.org/2025/kenny-scharf-cosmic-cavern-with-susanne-bartsch-maripol-cindy-sherman-tunnel-card-1995/",
     },
   ],
 };
