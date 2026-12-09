@@ -37,7 +37,9 @@ export const Route = createFileRoute("/library_/art/$slug")({
       " What the Night Fever guests said about it.",
       "",
     ]);
-    const head = pageHead({ path, title, description, image: "/og/library.jpg" });
+    // Its own share picture: the piece on the pink halftone (scripts/og-library.py, SEO check 8 Dec 2026).
+    const image = v.share ? `/og/library/art/${v.page}.jpg` : "/og/library.jpg";
+    const head = pageHead({ path, title, description, image });
     return { ...head, scripts: [libraryPageLd(path, title, description, { "@type": "VisualArtwork", name: v.piece, artform: v.kind })] };
   },
   component: ArtPage,
