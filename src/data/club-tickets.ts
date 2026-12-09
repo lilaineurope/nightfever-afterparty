@@ -61,6 +61,8 @@ import bowlmorLanes from "@/assets/club-tickets/bowlmor-lanes.webp";
 import muddClubBerlin from "@/assets/club-tickets/mudd-club-berlin.webp";
 import stud from "@/assets/club-tickets/stud.webp";
 import bonSoir from "@/assets/club-tickets/bon-soir.webp";
+import twilo from "@/assets/club-tickets/twilo.webp";
+import milkBar from "@/assets/club-tickets/milk-bar.webp";
 import regines from "@/assets/club-tickets/re-gine-s.webp";
 import areaJoeDolceCardAreaNightclubMid1980s1 from "@/assets/club-tickets/area-joe-dolce-card-area-nightclub-mid-1980s.webp";
 import areaHalloweenPoster1980s2 from "@/assets/club-tickets/area-halloween-poster-1980s.webp";
@@ -366,6 +368,27 @@ export const CLUB_TICKETS: Record<string, ClubTicket> = {
     alt: "The scalloped Bon Soir canopy on West 8th Street in September 1960, its glass doors below and two nuns walking past",
     credit: "Photo: Angelo Rizzuto, September 1960. Library of Congress, Anthony Angel Collection, cropped",
     href: "https://hdl.loc.gov/loc.pnp/ppmsca.75129",
+  },
+  // Twilo (530 West 27th Street, 1995-2001 - work tiles, 9 Dec 2026): the lit TWILO sign over the door, spring 2001.
+  twilo: {
+    src: twilo,
+    w: 640,
+    h: 800,
+    pos: "center 40%",
+    alt: "The lit TWILO sign over the club's door on West 27th Street at night in 2001, a fire engine outside",
+    credit: "Photo: Leest3, 2001, public domain (Wikimedia Commons), cropped",
+    href: "https://commons.wikimedia.org/wiki/File:Twilo3.jpg",
+  },
+  // Milk Bar (22 Seventh Avenue South, late 1980s-c. 1993 - work tiles, 9 Dec 2026): the club's own Pop Art invitation card,
+  // curated by Baird Jones, 4 November 1988.
+  "milk-bar": {
+    src: milkBar,
+    w: 446,
+    h: 446,
+    pos: "center 50%",
+    alt: "Milk Bar's peach invitation card for Pop Art, curated by Baird Jones, Friday 4 November 1988, at 22 7th Ave. South",
+    credit: "Card: Milk Bar, 1988. Courtesy Gallery 98",
+    href: "https://gallery98.org/2018/milk-bar-baird-jones-pop-art-card-1988/",
   },
   // Régine's (Lisa, 28 Nov 2026, picked "New card drawn with Gemini"): the only real card found is LeRoy Neiman's own member
   // card (LeRoy Neiman Foundation, ask their archivist), so this one is drawn - not a copy of it.

@@ -198,6 +198,7 @@ import blondieAtGlastonbury from "@/assets/place-pictures/blondie-at-glastonbury
 import cafeLuxembourg from "@/assets/place-pictures/cafe-luxembourg.webp";
 import standardHotels from "@/assets/place-pictures/standard-hotels.webp";
 import blondAmbition from "@/assets/place-pictures/blond-ambition-world-tour.webp";
+import wigstock from "@/assets/place-pictures/wigstock.webp";
 import areaInvite from "@/assets/club-heads/area-ticket.webp";
 import s54Pass from "@/assets/club-heads/studio-54-pass.webp";
 
@@ -1374,6 +1375,13 @@ export const PLACE_PICTURES: Record<string, PlacePicture> = {
     pos: "center 30%",
     credit: "Photo: Hans Schaft, CC BY-SA 3.0 (Wikimedia Commons), cropped",
     href: "https://commons.wikimedia.org/wiki/File:ExpressYourselfUnderGround.jpg",
+  },
+  // Wigstock in New York (work tiles, 9 Dec 2026): Lady Bunny on her throne on the piers stage, Labor Day weekend 2000.
+  wigstock: {
+    src: wigstock,
+    pos: "center 40%",
+    credit: "Photo: Slifshutz, CC BY-SA 4.0 (Wikimedia Commons), cropped",
+    href: "https://commons.wikimedia.org/wiki/File:Wigstock2000.jpg",
   },
   area: {
     src: areaInvite,
