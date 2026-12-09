@@ -575,6 +575,19 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
   // Batch 1 of the top 100 living people (Lisa, 21 Nov 2026: "top 100 most mentioned people still alive also have quotes,
   // polaroids", strictly by mentions). Facts: Wikipedia and the episodes; quotes cleaned up lightly from the transcripts.
   rupaul: {
+    // Living people baseline, run 9 Dec 2026 (daily patch): videos found on YouTube 9 Dec 2026, each description read and
+    // embedding checked; `at` = the A–Z places the description (or the record's Wikipedia page) names.
+    videos: [
+      { id: "4nTl4Rmf6AI", title: "RuPaul - Supermodel (You Better Work), the official video (Tommy Boy, 1993)" },
+      { id: "gExG_LoHms8", title: "RuPaul with his entourage at the Pyramid Club, 1987 (Nelson Sullivan)", at: ["Pyramid Club"] },
+      { id: "YbN0shp_lS8", title: "Nelson Sullivan's birthday party at the Pyramid, with RuPaul and Lahoma", at: ["Pyramid Club"] },
+      { id: "PI7YscOMlPg", title: "Outside the Pyramid Club with RuPaul (Nelson Sullivan)", at: ["Pyramid Club"] },
+      { id: "VNI0q-WqSfw", title: "RuPaul works the New Music Seminar at the Marriott on Times Square, 1986, with Starbooty (Nelson Sullivan)", at: ["Times Square"] },
+      { id: "dlssfzFyWdI", title: "RuPaul and Lahoma walk from Times Square to the East Village, 1986 (Nelson Sullivan)", at: ["Times Square", "East Village"] },
+      { id: "N6kd7OJD3bM", title: "RuPaul - Call Me Starrbooty (music video)" },
+      { id: "CkoHVDkrG-g", title: "RuPaul on stage at Wigstock 2004 (a fan's tape)", at: ["Wigstock"] },
+    ],
+    workVideos: { "RuPaul – 'Supermodel (You Better Work)'": "4nTl4Rmf6AI", "Pyramid Club": "gExG_LoHms8", "Starbooty (RuPaul)": "VNI0q-WqSfw", "Wigstock": "CkoHVDkrG-g" },
     first: "RuPaul",
     story:
       "Came up from Atlanta with Lady Bunny, go-go danced downtown and became a star with Supermodel in 1992. With World of Wonder he made RuPaul's Drag Race.",
@@ -599,6 +612,15 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
     ],
   },
   madonna: {
+    // Living people baseline, run 9 Dec 2026 (daily patch): videos found on YouTube 9 Dec 2026, each description read and
+    // embedding checked; `at` = the A–Z places the description (or the record's Wikipedia page) names.
+    videos: [
+      { id: "ttJBJTcnroc", title: "Madonna sings Everybody live at Danceteria, 1982 (Madonna's channel)", at: ["Danceteria"] },
+      { id: "cOqr_x_9fMc", title: "Madonna - Everybody, the official video, shot at the Paradise Garage (1982)", at: ["Paradise Garage"] },
+      { id: "ngAdpRVhHzY", title: "Desperately Seeking Susan (1985) - the official trailer" },
+      { id: "GuJQSAiODqI", title: "Madonna - Vogue, the official video (1990)" },
+    ],
+    workVideos: { "Danceteria": "ttJBJTcnroc", "Madonna – 'Everybody'": "cOqr_x_9fMc", "Paradise Garage": "cOqr_x_9fMc", "Desperately Seeking Susan": "ngAdpRVhHzY", "Vogue music video": "GuJQSAiODqI" },
     story:
       "Lived in the Music Building opposite Danceteria before anyone knew her name. Desperately Seeking Susan and Vogue took downtown to the whole world.",
     timeline: [
@@ -621,6 +643,18 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
     ],
   },
   "junior-vasquez": {
+    // Living people baseline, run 9 Dec 2026 (daily patch): videos found on YouTube 9 Dec 2026, each description read and
+    // embedding checked; `at` = the A–Z places the description (or the record's Wikipedia page) names.
+    videos: [
+      { id: "Lbpn2MizfQY", title: "The Sound Factory on 27th Street, 17 January 1993: House of Runway for MTV News, Junior in the booth", at: ["Sound Factory"] },
+      { id: "t-mmmLC4WO0", title: "For the Record: a short film on Junior Vasquez (1998)" },
+      { id: "NAECKA-QwFk", title: "A profile of Junior Vasquez, mid-90s" },
+      { id: "jLFp20aw0h0", title: "Junior Vasquez - Get Your Hands Off My Man (Junior's Sound Factory Mix), 1994" },
+      { id: "WhuEptAgm5I", title: "Junior Vasquez - X (Sound Factory Mix), 1994" },
+      { id: "AaaEPh6Ag9U", title: "Junior Vasquez - If Madonna Calls (X Beat Mix), 1996" },
+      { id: "J5OiP7pTjyU", title: "Junior Vasquez at the Palladium, 1996 (a fan's tape)", at: ["Palladium"] },
+    ],
+    workVideos: { "Sound Factory": "Lbpn2MizfQY", "Palladium": "J5OiP7pTjyU", "Junior Vasquez – 'Get Your Hands Off My Man'": "jLFp20aw0h0", "Junior Vasquez – 'X'": "WhuEptAgm5I", "Junior Vasquez – 'If Madonna Calls'": "AaaEPh6Ag9U" },
     first: "Junior",
     story:
       "The Sound Factory DJ whose records you'd hear all week. With Christina Visca he built Bassline, the Space and the Sound Factory, the after-hours home of house music and the ballroom kids.",
@@ -641,6 +675,15 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
     ],
   },
   "boy-george": {
+    // Living people baseline, run 9 Dec 2026 (daily patch): videos found on YouTube 9 Dec 2026, each description read and
+    // embedding checked; `at` = the A–Z places the description (or the record's Wikipedia page) names.
+    videos: [
+      { id: "JmcA9LIIXWw", title: "Culture Club - Karma Chameleon, the official video (1983)" },
+      { id: "2nXGPZaTKik", title: "Culture Club - Do You Really Want to Hurt Me, the official video (1982)" },
+      { id: "pvvAg-tFibs", title: "Taboo on Broadway: the first five minutes (Associated Press promo, 2003)", at: ["Taboo the Musical"] },
+      { id: "IimzsLYj0TM", title: "Boy George as Leigh Bowery at the Taboo 20th anniversary show, London Palladium", at: ["Taboo the Musical"] },
+    ],
+    workVideos: { "Culture Club – 'Karma Chameleon'": "JmcA9LIIXWw", "Culture Club – 'Do You Really Want to Hurt Me'": "2nXGPZaTKik", "Taboo the Musical": "pvvAg-tFibs" },
     first: "George",
     story:
       "Culture Club's singer and a London club kid, friends with Marilyn and Philip Sallon. His Breakfast in Bed birthday ran from Palladium to Area until he fainted.",
@@ -663,6 +706,17 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
     ],
   },
   "liza-minnelli": {
+    // Living people baseline, run 9 Dec 2026 (daily patch): videos found on YouTube 9 Dec 2026, each description read and
+    // embedding checked; `at` = the A–Z places the description (or the record's Wikipedia page) names.
+    videos: [
+      { id: "ruaZarDQfXE", title: "Liza Minnelli - Losing My Mind, the official video (1989)" },
+      { id: "EfL1J4QVhSM", title: "Cabaret (1972) - the trailer" },
+      { id: "DFstpIKW7A4", title: "Liza wins the best actress Oscar for Cabaret, 1973 (the Oscars)" },
+      { id: "I3n_Wnl_Mvo", title: "The Sterile Cuckoo (1969) - the trailer" },
+      { id: "C9vMJLL0nQg", title: "Flora the Red Menace on The Ed Sullivan Show, 1965" },
+      { id: "6TA7US3bSxI", title: "Liza on Cabaret and fame, London 1973 (BBC Nationwide)" },
+    ],
+    workVideos: { "Liza Minnelli – 'Losing My Mind'": "ruaZarDQfXE", "Cabaret (1972)": "EfL1J4QVhSM", "The Sterile Cuckoo": "I3n_Wnl_Mvo", "Flora the Red Menace": "C9vMJLL0nQg" },
     story:
       "Cabaret star and Studio 54 royalty, Halston's best friend. Downtown loved her back: she danced in Larry Tee's DJ booth at Love Machine.",
     timeline: [
@@ -685,6 +739,16 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
     ],
   },
   "debbie-harry": {
+    // Living people baseline, run 9 Dec 2026 (daily patch): videos found on YouTube 9 Dec 2026, each description read and
+    // embedding checked; `at` = the A–Z places the description (or the record's Wikipedia page) names.
+    videos: [
+      { id: "WGU_4-5RaxU", title: "Blondie - Heart of Glass, the official video (1979)" },
+      { id: "pHCdS7O248g", title: "Blondie - Rapture, the official video (1981)" },
+      { id: "qNSLPLkGQF0", title: "Blondie - Rip Her to Shreds, live at CBGB, 1977", at: ["CBGB"] },
+      { id: "v8BUXKcp8zE", title: "Videodrome (1983) - the original trailer (Arrow Video)" },
+      { id: "cszwuP3TU14", title: "Debbie on her friendship with Andy Warhol, with Dan Rather (AXS TV)" },
+    ],
+    workVideos: { "'Heart of Glass' – Blondie": "WGU_4-5RaxU", "Rapture": "pHCdS7O248g", "CBGB": "qNSLPLkGQF0", "Videodrome": "v8BUXKcp8zE" },
     first: "Debbie",
     story:
       "Max's Kansas City waitress turned Blondie singer, at CBGB before the band was signed and at the Mudd Club from the start. The guests say she always let them do what they wanted.",
@@ -740,6 +804,19 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
     workVideos: { "Disco 2000": "TdCdMJBPFQ8", "DJ Keoki – Jealousy": "iRYqvVIPC48", Limelight: "b1nfGowN4fw" },
   },
   "lady-bunny": {
+    // Living people baseline, run 9 Dec 2026 (daily patch): videos found on YouTube 9 Dec 2026, each description read and
+    // embedding checked; `at` = the A–Z places the description (or the record's Wikipedia page) names.
+    videos: [
+      { id: "jGeRe1Gr5so", title: "Lady Bunny at Wigstock 1989, Tompkins Square Park", at: ["Wigstock", "Tompkins Square Park"] },
+      { id: "X-iw0LLGMsM", title: "Fifteen minutes at Wigstock 1988, Tompkins Square Park (Nelson Sullivan)", at: ["Wigstock", "Tompkins Square Park"] },
+      { id: "xa2Io7KBTxM", title: "Lady Bunny sings Over the Rainbow at the Pyramid Club (Nelson Sullivan)", at: ["Pyramid Club"] },
+      { id: "vWXIQ-FbKWU", title: "Lady Bunny's disco set at the Pyramid Club, 1986, with Hapi Phace hosting (Nelson Sullivan)", at: ["Pyramid Club"] },
+      { id: "1sLXV8fj8UA", title: "The history of the Pyramid Club, part 5: Lady Bunny, at the club's fifth birthday, 1986 (Nelson Sullivan)", at: ["Pyramid Club"] },
+      { id: "YvLcGq1JpPA", title: "Taking Lady Bunny to the Pyramid Club, 1987 (Nelson Sullivan)", at: ["Pyramid Club"] },
+      { id: "Ra8o4TJ4vvI", title: "Going with Lady Bunny to her show at The World, 1988 (Nelson Sullivan)", at: ["The World"] },
+      { id: "QCRKfmGvnbE", title: "Lady Bunny on stage with The Pop Tarts at Danceteria, 1985 (Nelson Sullivan)", at: ["Danceteria"] },
+    ],
+    workVideos: { "Wigstock": "jGeRe1Gr5so", "Pyramid Club": "xa2Io7KBTxM", "The World": "Ra8o4TJ4vvI", "Danceteria": "QCRKfmGvnbE" },
     first: "Bunny",
     story:
       "Came up from Atlanta with RuPaul, landed at the Pyramid and started Wigstock, hosting it for hours every year. Crude, bombastic and fully formed from day one.",
@@ -789,6 +866,12 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
     workVideos: { "The Rolling Stones": "hic-dnps6MU" },
   },
   "patrick-mcmullan": {
+    // Living people baseline, run 9 Dec 2026 (daily patch): videos found on YouTube 9 Dec 2026, each description read and
+    // embedding checked; `at` = the A–Z places the description (or the record's Wikipedia page) names.
+    videos: [
+      { id: "Mn17b20QqfY", title: "On the job with Patrick McMullan (The New York Times)" },
+      { id: "TGJX2yRNE8A", title: "Patrick on his collection and his first camera, from Andy Warhol (artnet)" },
+    ],
     first: "Patrick",
     story:
       "The party photographer who brings every crowd together, from the Ninth Circle days to his own empire. He was there before he ever had a camera.",
@@ -842,6 +925,15 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
     workVideos: { "Vogue music video": "GuJQSAiODqI", "Strike a Pose": "nrX_UyDwDOE" },
   },
   "marc-jacobs": {
+    // Living people baseline, run 9 Dec 2026 (daily patch): videos found on YouTube 9 Dec 2026, each description read and
+    // embedding checked; `at` = the A–Z places the description (or the record's Wikipedia page) names.
+    videos: [
+      { id: "c8tJCprErC8", title: "Linda Evangelista and Marc Jacobs on the 90s (Vogue's Forces of Fashion)" },
+      { id: "wwxveW3MymU", title: "The 1992 CFDA Awards and Marc's Perry Ellis autumn 1992 show (FashionTV)" },
+      { id: "FZNrVYsw4Oc", title: "Marc Jacobs - Vogue Voices" },
+      { id: "8Fdk41ve0dc", title: "Marc Jacobs in conversation with Stefano Tonchi (TimesTalks)" },
+    ],
+    workVideos: { "CFDA Designer of the Year (Marc Jacobs)": "wwxveW3MymU" },
     story:
       "The designer Nick Egan met as a hard-working Parsons kid, who later brought socialites downtown, judged the Love Ball and told James to go home and write.",
     timeline: [

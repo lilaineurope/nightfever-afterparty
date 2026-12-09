@@ -119,7 +119,10 @@ type Index = Map<string, Map<string, PersonWork>>; // person slug -> work key ->
 
 function build(): Index {
   const idx: Index = new Map();
-  const add = (person: string, work: { slug?: string; name: string; category?: string; kind?: WorkKind; offShow?: boolean }, role: string, year?: string | number) => {
+  // A song's artist match ("Sang it") is a guess: a role written down for that person and record replaces it
+  // (Junior Vasquez produced his records, living people baseline run 9 Dec 2026).
+  const guessed = new WeakSet<PersonWork>();
+  const add = (person: string, work: { slug?: string; name: string; category?: string; kind?: WorkKind; offShow?: boolean }, role: string, year?: string | number, guess = false) => {
     const p = personSlug(person);
     if (!p) return;
     const e: Entity | undefined = work.slug ? undefined : entityFor(work.name);
@@ -131,7 +134,10 @@ function build(): Index {
     idx.set(p, list);
     const have = list.get(key);
     if (have) {
-      if (!have.roles.includes(role)) have.roles.push(role);
+      if (guessed.has(have) && !guess) {
+        guessed.delete(have);
+        have.roles = [role];
+      } else if (!have.roles.includes(role)) have.roles.push(role);
       if (!have.year && year) have.year = String(year);
       return;
     }
@@ -139,7 +145,7 @@ function build(): Index {
     const name = lib?.name ?? (slug ? (entityFor(work.name)?.name ?? work.name) : work.name);
     // The index's research notes stay off the cover: "The Eyes of Tammy Faye (implied)" -> "The Eyes of Tammy Faye".
     const shown = name.replace(/\s*\((?:implied|probably|unpublished)\)$/i, "");
-    list.set(key, {
+    const made: PersonWork = {
       slug,
       name: shown,
       coverName: name,
@@ -147,7 +153,9 @@ function build(): Index {
       roles: [role],
       year: year ? String(year) : undefined,
       offShow: work.offShow || undefined,
-    });
+    };
+    list.set(key, made);
+    if (guess) guessed.add(made);
   };
 
   // Books: the stocktake's author line, and the publishing team.
@@ -183,7 +191,7 @@ function build(): Index {
   for (const e of entities) {
     if (e.category !== "Music") continue;
     const a = artistsOf(e.name);
-    if (a) for (const n of a.names) add(n, { slug: e.slug, name: e.name, category: "Music" }, a.song ? "Sang it" : "Made it");
+    if (a) for (const n of a.names) add(n, { slug: e.slug, name: e.name, category: "Music" }, a.song ? "Sang it" : "Made it", undefined, true);
   }
   // Everything else.
   for (const [work, makers] of Object.entries(MADE_BY)) for (const m of makers) add(m.name, m.kind ? { name: work, kind: m.kind } : { name: work }, m.role, m.year);

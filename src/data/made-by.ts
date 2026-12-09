@@ -578,6 +578,9 @@ const RUN_9DEC: [string, string, MadeRole, number?][] = [
   ["Lady Bunny", "Wigstock", "Started it and hosted it", 1984],
   ["Lady Bunny", "Pyramid Club", "On stage there"],
   ["Lady Bunny", "Tunnel", "Hosted a game show in the back"],
+  // Rule 5: the places her Nelson Sullivan tapes show her on stage (descriptions on the 5ninthavenueproject channel).
+  ["Lady Bunny", "The World", "On stage there, in International Chrysis's show", 1988],
+  ["Lady Bunny", "Danceteria", "On stage there with The Pop Tarts", 1985],
   ["Patrick McMullan", "New York magazine", "Wrote the Party Lines column"],
   ["Patrick McMullan", "Vanity Fair", "Contributing editor"],
   ["Patrick McMullan", "Interview magazine", "Photographer"],
@@ -724,9 +727,9 @@ export const OTHER_WORKS: Record<string, OtherWork[]> = {
   // Living people baseline, run 9 Dec 2026 (rule 6: "if page doesn't exist for the item, create one"): his three singles get
   // record pages (card "Music", sleeve + story); Wikipedia "Junior Vasquez" and "If Madonna Calls".
   "Junior Vasquez": [
-    { title: "Junior Vasquez – 'Get Your Hands Off My Man'", kind: "Music", role: "Made it", year: 1994, card: "Music" },
-    { title: "Junior Vasquez – 'X'", kind: "Music", role: "Made it", year: 1994, card: "Music" },
-    { title: "Junior Vasquez – 'If Madonna Calls'", kind: "Music", role: "Made it", year: 1996, card: "Music" },
+    { title: "Junior Vasquez – 'Get Your Hands Off My Man'", kind: "Music", role: "Produced it", year: 1994, card: "Music" },
+    { title: "Junior Vasquez – 'X'", kind: "Music", role: "Produced it", year: 1994, card: "Music" },
+    { title: "Junior Vasquez – 'If Madonna Calls'", kind: "Music", role: "Produced it", year: 1996, card: "Music" },
   ],
   // Living people baseline, run 9 Dec 2026: work their timelines name, with pages of their own (Wikipedia: Karma Chameleon,
   // Culture Club's 1983 number one; Videodrome, David Cronenberg's 1983 film with Debbie Harry as Nicki Brand).

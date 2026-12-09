@@ -913,6 +913,7 @@ const HAND: Record<string, ItemStory> = {
   },
   videodrome: {
     intro: "David Cronenberg's 1983 film about a cable-TV boss in Toronto who finds a strange broadcast. Debbie Harry plays Nicki Brand, a radio host.",
+    film: { id: "v8BUXKcp8zE", title: "Videodrome (1983) - the original trailer", channel: "Arrow Video" },
     reviews: [],
     facts: [
       { label: "Out", value: "4 February 1983" },
@@ -922,6 +923,33 @@ const HAND: Record<string, ItemStory> = {
     inIt: [{ name: "James Woods", note: "Max Renn" }, { name: "Debbie Harry", note: "Nicki Brand" }, { name: "Sonja Smits", note: "Bianca O'Blivion" }],
     since: [],
     sources: ["Wikipedia: Videodrome", "Our Library publications (no reviews or mentions yet)"],
+  },
+  "junior-vasquez-get-your-hands-off-my-man": {
+    intro: "Junior Vasquez's 1994 club record, with X on the B-side; both came out in Sound Factory mixes.",
+    reviews: [],
+    facts: [
+      { label: "Out", value: "7 May 1994" },
+      { label: "Label", value: "Tribal America / I.R.S. Records" },
+      { label: "B-side", value: "'X' (Sound Factory Mix)" },
+      { label: "Produced and written by", value: "Junior Vasquez" },
+    ],
+    inItLabel: "By",
+    inIt: [{ name: "Junior Vasquez" }],
+    since: [],
+    sources: ["Wikipedia: Junior Vasquez", "The release on YouTube (Universal Music Group) and its sleeve on Deezer", "Our Library publications (no reviews or mentions yet)"],
+  },
+  "junior-vasquez-x": {
+    intro: "The B-side of Junior Vasquez's Get Your Hands Off My Man (1994), in its Sound Factory Mix.",
+    reviews: [],
+    facts: [
+      { label: "Out", value: "7 May 1994, on Get Your Hands Off My Man" },
+      { label: "Label", value: "Tribal America / I.R.S. Records" },
+      { label: "Produced and written by", value: "Junior Vasquez" },
+    ],
+    inItLabel: "By",
+    inIt: [{ name: "Junior Vasquez" }],
+    since: [],
+    sources: ["Wikipedia: Junior Vasquez", "The release on YouTube (Universal Music Group) and its sleeve on Deezer", "Our Library publications (no reviews or mentions yet)"],
   },
   "junior-vasquez-if-madonna-calls": {
     intro: "Junior Vasquez's 1996 club record, made after his falling-out with Madonna. Number 2 on Billboard's dance club chart and number 24 in the UK.",
