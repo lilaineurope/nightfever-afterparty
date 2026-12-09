@@ -31,6 +31,10 @@ const SERVER_ONLY_PICTURE_DIRS = [
   "src/assets/events",
   // Designer looks (src/data/designer-looks.ts and friends), also read only by *.server.ts (5 Dec 2026: 9 looks were 404).
   "src/assets/looks",
+  // The small copies of polaroid cards and place pictures (src/lib/small-pic.ts, scripts/small-pictures.py), handed out only
+  // by *.server.ts: missing here from 8 Dec 2026 (PR #392) until 9 Dec, so every person polaroid and club ticket in the name
+  // piles, place signs and nights out on the live site was an empty box (Lisa 9 Dec: Andy Warhol blank on Xenon's stage).
+  "src/assets/small",
 ];
 
 function serverOnlyPictures(): Plugin {

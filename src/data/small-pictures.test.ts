@@ -28,3 +28,12 @@ test("every polaroid card and place picture has its small copy", () => {
   ];
   assert.deepEqual(missing, [], "Run: python3 scripts/small-pictures.py");
 });
+
+// Only server code hands out the small copies, so the browser build has to be told to write them (vite.config.ts,
+// SERVER_ONLY_PICTURE_DIRS) - without it the live site asked for 1,050 pictures that were never uploaded (9 Dec 2026).
+test("the browser build writes the small copies", async () => {
+  const { readFileSync } = await import("node:fs");
+  const config = readFileSync(join(import.meta.dirname, "..", "..", "vite.config.ts"), "utf8");
+  for (const dir of ["small", "people", "clubs", "place-pictures"])
+    assert.ok(config.includes(`"src/assets/${dir}"`), `vite.config.ts SERVER_ONLY_PICTURE_DIRS needs src/assets/${dir}`);
+});
