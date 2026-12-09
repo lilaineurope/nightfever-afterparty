@@ -31,10 +31,11 @@ def card(row):
     for i in range(H):  # dark at the bottom-left, where the words go
         a = int(245 * min(1, max(0, (i - H * 0.25) / (H * 0.5))) ** 1.2); d.line([(0, i), (W, i)], fill=(6, 9, 23, a))
     im.alpha_composite(shade)
-    # The polaroid, slightly tilted, on the right; the words stay left of it (pictures never cover text).
+    # The polaroid on the right; the words stay left of it (pictures never cover text).
     pol = Image.open(R / row["polaroid"].lstrip("/")).convert("RGB")
     pol = ImageOps.expand(pol.resize((round(470 * pol.width / pol.height), 470), Image.LANCZOS), border=6, fill=CREAM).convert("RGBA")
-    pol = pol.rotate(-3, resample=Image.BICUBIC, expand=True)
+    # Straight, no tilt (Lisa, 4 Dec 2026: nothing rotated anywhere); pictures made before then keep their old tilt.
+    #  (was: pol = pol.rotate(-3, resample=Image.BICUBIC, expand=True))
     px = W - pol.width - 44
     im.alpha_composite(pol, (px, (H - pol.height) // 2))
     d = ImageDraw.Draw(im); room = px - 56 - 32
