@@ -248,7 +248,9 @@ export const ROLE_LINES: Record<string, string> = {
 // Only what the page itself says; "<Name>: " goes in front and the episode codes after it when they still fit.
 export const SEARCH_DESCRIPTIONS: Record<string, string> = {
   // 204 impressions in a week, no click yet (Search Console 29 Nov-5 Dec): say when, where and with whom.
-  "peppo-vanini": "with Howard Stein he opened Xenon in June 1978, the disco in Henry Miller's Theatre that could keep up with Studio 54.",
+  // Search pages, 9 Dec 2026 (270 impressions, 1 click, 1-7 Dec): his marriage to Victoria Tennant too, the other thing
+  // people know his name from (Wikipedia "Victoria Tennant", citing Contemporary Theatre, Film and Television, 2008).
+  "peppo-vanini": "Xenon's co-owner, who opened it with Howard Stein in June 1978 in Henry Miller's Theatre; married to Victoria Tennant, 1969–1976.",
   // Her line was cut mid-sentence with "…".
   "jennifer-rubell": "Steve Rubell's niece and Lincoln Palsgrove IV's high-school best friend - with her he went straight in at the Palladium in 1985.",
   // Search pages, 8 Dec 2026 (no click yet in a week): Pat Ast's line ran to 176 characters and Google cut it.
@@ -261,4 +263,9 @@ export const SEARCH_DESCRIPTIONS: Record<string, string> = {
   "stephan-lupino": "Croatian photographer of 1980s New York nights, who set up a studio in Area's bathroom and made a 1988 book of The World.",
   // "transfigured brian belovich", 16 impressions: the memoir's card says whose it is and what it tells.
   "trans-figured-my-journey-from-boy-to-woman-to-man": "Brian Belovitch's 2018 memoir of life as Natalia and Tish Gervais.",
+  // Search pages, 9 Dec 2026: "klaus nomi" new (12 impressions); his own story line was cut after "sang Saint-Saëns."
+  "klaus-nomi": "German countertenor who stopped the show at New Wave Vaudeville in 1978 and sang behind David Bowie on SNL in 1979.",
+  // /explore/tunnel, 68 impressions without a click (1-7 Dec): the line was cut at "named for its main room". Where it
+  // was, the train tracks and the two eras people search it for (club page story, src/data/club-profiles.ts).
+  tunnel: "New York club (1986–2001) on Twelfth Avenue, train tracks in its floor; the Club Kids began in its basement, Peter Gatien ran it from 1992.",
 };

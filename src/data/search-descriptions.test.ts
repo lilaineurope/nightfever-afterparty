@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { EPISODE_SEARCH_DESCRIPTIONS, screenDescription } from "../lib/seo";
+import { EPISODE_SEARCH_DESCRIPTIONS, SCREEN_SEARCH, screenDescription } from "../lib/seo";
 import { SEARCH_DESCRIPTIONS } from "./role-lines";
 import { episodes } from "./episodes";
 
@@ -16,6 +16,11 @@ test("hand-written search descriptions are whole sentences within 158 characters
   for (const [slug, d] of Object.entries(SEARCH_DESCRIPTIONS)) {
     assert.ok(slug.length + 2 + d.length <= 158, `${slug}: ${slug.length + 2 + d.length} characters with the name`);
     assert.match(d, /[.!?]$/, `${slug} ends mid-sentence`);
+  }
+  // Library film/TV pages that answer a question first (search pages, 9 Dec 2026).
+  for (const [slug, { lead }] of Object.entries(SCREEN_SEARCH)) {
+    assert.ok(lead.length <= 158, `${slug}: ${lead.length} characters`);
+    assert.match(lead, /[.!?]$/, `${slug} ends mid-sentence`);
   }
 });
 

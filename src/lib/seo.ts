@@ -184,6 +184,17 @@ export const EPISODE_SEARCH_DESCRIPTIONS: Record<string, string> = {
     "Lauren Ezersky, host of the fashion TV show Behind the Velvet Ropes, on interviewing McQueen in bed, opening night at Studio 54 and Le Jardin.",
 };
 
+/** Library film/TV pages whose searchers ask a question the page answers (search pages, 9 Dec 2026: "when did rhony
+ *  start" 16 and "when did real housewives of new york start" 10 impressions in a week, no click - the snippet never said
+ *  when). The answer first, from the page itself; who brings it up after it when it fits. `alternateName` goes in the page
+ *  data. Whole sentences, under 158. */
+export const SCREEN_SEARCH: Record<string, { lead: string; alternateName?: string }> = {
+  "real-housewives-of-new-york-city": {
+    lead: "The Real Housewives of New York City (RHONY) started on Bravo on 4 March 2008, with Bethenny Frankel, Luann de Lesseps, Ramona Singer and Jill Zarin.",
+    alternateName: "RHONY",
+  },
+};
+
 /** A page title Google shows whole (SEO check, 29 Nov 2026: 521 titles were cut off): the first of `mains` that fits in
  *  about 65 characters with " | Night Fever AFTERPARTY", else with " | Night Fever", else on its own. Put the fullest
  *  wording first ("Peppo Vanini – co-owner of Xenon") and shorter ones after. When even the last one is too long, it stays

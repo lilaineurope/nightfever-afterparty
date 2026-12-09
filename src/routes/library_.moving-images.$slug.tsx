@@ -7,7 +7,7 @@ import { episodePath } from "@/data/episodes";
 import { getScreenPage } from "@/lib/screen-page.functions";
 import type { Person, ScreenPageView, WatchRow } from "@/lib/screen-page.server";
 import type { Trailer } from "@/lib/library-item";
-import { pageHead, siteTitle, screenDescription, screenTitles, libraryPageLd, screenType, wordCut } from "@/lib/seo";
+import { pageHead, siteTitle, screenDescription, screenTitles, libraryPageLd, screenType, wordCut, SCREEN_SEARCH, fitDescription } from "@/lib/seo";
 import "@fontsource/covered-by-your-grace/400.css";
 import { QuoteName } from "@/components/quote-name";
 
@@ -32,13 +32,15 @@ export const Route = createFileRoute("/library_/moving-images/$slug")({
     // without a click - the title never said 2008). "TV show" keeps its capitals; a name with its year keeps it once.
     // A long tape title loses its end at a word (SEO check, 8 Dec 2026), see wordCut.
     const title = siteTitle([...screenTitles(v.name, v.kind, v.line), wordCut(v.name, 65)]);
-    // Who brings it up and where (search pages, 8 Dec 2026), else the old wording; within what Google shows.
-    const description = screenDescription(v.name, v.line, [
+    // Who brings it up and where (search pages, 8 Dec 2026), else the old wording; within what Google shows. A page
+    // people reach with a question gets the answer first (SCREEN_SEARCH, search pages 9 Dec 2026).
+    const own = SCREEN_SEARCH[v.slug];
+    const description = own ? fitDescription(own.lead, [""]) : screenDescription(v.name, v.line, [
       ...v.quotes.map((q) => ({ who: q.who, code: q.short })),
       ...v.moments.map((m) => ({ who: m.guest, code: m.short })),
     ]);
     const head = pageHead({ path, title, description, image: "/og/library.jpg" });
-    return { ...head, scripts: [libraryPageLd(path, title, description, { "@type": screenType(v.kind), name: v.name })] };
+    return { ...head, scripts: [libraryPageLd(path, title, description, { "@type": screenType(v.kind), name: v.name, ...(own?.alternateName ? { alternateName: own.alternateName } : {}) })] };
   },
   component: ScreenPage,
 });
