@@ -544,6 +544,53 @@ const WROTE_FOR: [string, string, MadeRole, number?][] = [
 ];
 for (const [who, paper, role, year] of WROTE_FOR) (MADE_BY[paper] ??= []).push(m(who, role, year));
 
+// Living people baseline, run 9 Dec 2026 (daily patch; Lisa 5 Dec 2026: "apply baseline to all people pages"): the work
+// these pages tell, as tiles in their work box. Sources: Colleen Weinstein's own account in PIN-UP 27 (the rooms she
+// designed for Arthur Weinstein's clubs); Wikipedia (Madonna's "Everybody": first sung live at Haoui Montaug's No Entiendes
+// at Danceteria, 18 Dec 1982, video shot at the Paradise Garage; Patrick McMullan: New York magazine's "Party Lines" column,
+// Vanity Fair contributing editor, Interview; Boy George's Taboo; Blondie's Rapture; Lady Bunny's Wigstock); Resident
+// Advisor and Wikipedia (Junior Vasquez: the Tunnel 1995-96, Arena at the Palladium 1996-97, Twilo 1997-2001); and the
+// episodes (Liza on stage at Love Machine S03E08, Bunny's game show at the Tunnel S02E07, Marc Jacobs at the Love Ball and
+// in Candied Camera S06E05, his grunge show S05E04).
+const RUN_9DEC: [string, string, MadeRole, number?][] = [
+  ["Colleen Weinstein", "The Jefferson", "Designed it, with Arthur Weinstein", 1980],
+  ["Colleen Weinstein", "The Continental", "Designed it"],
+  ["Colleen Weinstein", "The World", "Designed the Crystal Room"],
+  ["Colleen Weinstein", "Palladium", "Designed the Michael Todd Room", 1985],
+  ["Colleen Weinstein", "Milk Bar", "Designed it"],
+  ["Colleen Weinstein", "Limelight", "Designed the new entrance"],
+  ["RuPaul", "Pyramid Club", "On stage there"],
+  ["RuPaul", "Wigstock", "On stage there"],
+  ["RuPaul", "Police Lady", "In it, as Gypsy Sanchez"],
+  ["Madonna", "Danceteria", "First sang Everybody live there", 1982],
+  ["Madonna", "No Entiendes", "First sang Everybody live there", 1982],
+  ["Madonna", "Paradise Garage", "Shot the Everybody video there", 1982],
+  ["Junior Vasquez", "Christina and Junior Take Over the World", "His night, with Christina Visca"],
+  ["Junior Vasquez", "Tunnel", "Resident DJ", 1995],
+  ["Junior Vasquez", "Palladium", "Resident DJ (Arena at the Palladium)", 1996],
+  ["Junior Vasquez", "Twilo", "Resident DJ, until the city closed it in 2001", 1997],
+  ["Boy George", "Taboo the Musical", "Wrote the songs; played Leigh Bowery on Broadway", 2002],
+  ["Boy George", "Breakfast in Bed with Boy George", "His birthday party"],
+  ["Liza Minnelli", "Love Machine (Union Square)", "On stage there"],
+  ["Debbie Harry", "Max's Kansas City", "Waitress there; on stage with Blondie"],
+  ["Debbie Harry", "CBGB", "On stage there with Blondie", 1974],
+  ["Debbie Harry", "Rapture", "Sang it", 1981],
+  ["Lady Bunny", "Wigstock", "Started it and hosted it", 1984],
+  ["Lady Bunny", "Pyramid Club", "On stage there"],
+  ["Lady Bunny", "Tunnel", "Hosted a game show in the back"],
+  // Rule 5: the places her Nelson Sullivan tapes show her on stage (descriptions on the 5ninthavenueproject channel).
+  ["Lady Bunny", "The World", "On stage there, in International Chrysis's show", 1988],
+  ["Lady Bunny", "Danceteria", "On stage there with The Pop Tarts", 1985],
+  ["Patrick McMullan", "New York magazine", "Wrote the Party Lines column"],
+  ["Patrick McMullan", "Vanity Fair", "Contributing editor"],
+  ["Patrick McMullan", "Interview magazine", "Photographer"],
+  ["Marc Jacobs", "Marc Jacobs' grunge show for Perry Ellis", "Designed it", 1992],
+  ["Marc Jacobs", "CFDA Designer of the Year (Marc Jacobs)", "Won it, for the grunge collection", 1992],
+  ["Marc Jacobs", "Love Ball", "A judge", 1989],
+  ["Marc Jacobs", "Candied Camera", "In it"],
+];
+for (const [who, work, role, year] of RUN_9DEC) (MADE_BY[work] ??= []).push(m(who, role, year));
+
 /** Works by people on the site that no guest drops on the show, so they have no Library or A–Z card yet. Shown in the
  *  same box without a link, marked "not on the show yet". Only works the person's own page already names. */
 export type OtherWork = {
@@ -677,11 +724,17 @@ export const OTHER_WORKS: Record<string, OtherWork[]> = {
     { title: "Screamin' Rachael – 'The Real Thing'", kind: "Music", role: "Sang it" }, // S05E09: video shot at the World
     { title: "Trax Records", kind: "Music", role: "Runs it" },
   ],
+  // Living people baseline, run 9 Dec 2026 (rule 6: "if page doesn't exist for the item, create one"): his three singles get
+  // record pages (card "Music", sleeve + story); Wikipedia "Junior Vasquez" and "If Madonna Calls".
   "Junior Vasquez": [
-    { title: "Junior Vasquez – 'Get Your Hands Off My Man'", kind: "Music", role: "Made it", year: 1994 },
-    { title: "Junior Vasquez – 'X'", kind: "Music", role: "Made it", year: 1994 },
-    { title: "Junior Vasquez – 'If Madonna Calls'", kind: "Music", role: "Made it", year: 1996 },
+    { title: "Junior Vasquez – 'Get Your Hands Off My Man'", kind: "Music", role: "Produced it", year: 1994, card: "Music" },
+    { title: "Junior Vasquez – 'X'", kind: "Music", role: "Produced it", year: 1994, card: "Music" },
+    { title: "Junior Vasquez – 'If Madonna Calls'", kind: "Music", role: "Produced it", year: 1996, card: "Music" },
   ],
+  // Living people baseline, run 9 Dec 2026: work their timelines name, with pages of their own (Wikipedia: Karma Chameleon,
+  // Culture Club's 1983 number one; Videodrome, David Cronenberg's 1983 film with Debbie Harry as Nicki Brand).
+  "Boy George": [{ title: "Culture Club – 'Karma Chameleon'", kind: "Music", role: "Sang it, co-wrote it", year: 1983, card: "Music" }],
+  "Debbie Harry": [{ title: "Videodrome", kind: "Film", role: "Starred in it", year: 1983, card: "Film" }],
   "Frankie Knuckles": [
     { title: "The Warehouse, Chicago", kind: "Club", role: "Resident DJ", year: 1977 },
     { title: "Frankie Knuckles – 'Your Love'", kind: "Music", role: "Made it", year: 1987 },
