@@ -39,7 +39,9 @@ export const Route = createFileRoute("/library_/moving-images/$slug")({
       ...v.quotes.map((q) => ({ who: q.who, code: q.short })),
       ...v.moments.map((m) => ({ who: m.guest, code: m.short })),
     ]);
-    const head = pageHead({ path, title, description, image: "/og/library.jpg" });
+    // Its own share picture: the poster on the pink halftone (scripts/og-library.py, SEO check 8 Dec 2026).
+    const image = v.share ? `/og/library/film/${v.slug}.jpg` : "/og/library.jpg";
+    const head = pageHead({ path, title, description, image });
     return { ...head, scripts: [libraryPageLd(path, title, description, { "@type": screenType(v.kind), name: v.name, ...(own?.alternateName ? { alternateName: own.alternateName } : {}) })] };
   },
   component: ScreenPage,

@@ -50,7 +50,8 @@ export const Route = createFileRoute("/library_/$slug")({
         `Everything in ${d.name}'s Library${d.made.length ? `: what they made` : ""}${counts.length ? `${d.made.length ? ", " : ": "}${counts.join(", ")}` : ""}`,
         [" - pinned up like a downtown newsstand.", "."],
       ),
-      image: "/og/library.jpg",
+      // The guest's own AFTERPARTY share picture (SEO check, 8 Dec 2026: every guest Library shared the one Library picture).
+      image: d.episode ? `/og/${d.episode}.jpg` : "/og/library.jpg",
     });
   },
   component: GuestLibrary,
