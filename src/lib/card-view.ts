@@ -90,7 +90,7 @@ export type CardView = {
   refs: Ref[];
   events: SceneEvent[];
   /** Pictures for the names in the story box (rooms, lifted up, stage, also): name -> polaroid or cover. */
-  faces: Record<string, { src: string; framed?: boolean; mast?: "light" | "dark" }>;
+  faces: Record<string, { src: string; framed?: boolean; ticket?: boolean; mast?: "light" | "dark"; kind?: import("@/components/name-pile").BlankKind }>;
   /** The one Connections box (28 Nov 2026): also named on these cards, story pages that name it (two-way story links),
    *  guests' stories and "in the same rooms", merged, each name once, grouped (card-view.server.ts connectionsOf). */
   connections: { heading: string; items: { slug: string; name: string; sub?: string }[] }[];

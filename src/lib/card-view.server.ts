@@ -45,6 +45,7 @@ import { CLUB_PIECES, coverArt, clubPieceFacts } from "@/data/cover-art";
 import { CLUB_READING } from "@/data/club-reading";
 import { bookClub } from "@/data/collections";
 import { coverDesign, KIND as COVER_KIND, type CoverDesign } from "@/lib/cover-design";
+import type { BlankKind } from "@/components/name-pile";
 
 /** The picture on a work in "<first>'s work": the Library cover of a book, else - for a club they opened or ran (Lisa,
  *  27 Nov 2026: "cover for xenon") - the club's period ticket or poster, else its polaroid from the club page. */
@@ -100,7 +101,10 @@ const workLogo = (n: string): string | undefined => {
 /** The picture for a name in a story box (Lisa, 27 Nov 2026: make the pages "sticky"): the person's polaroid, their
  *  AFTERPARTY polaroid, the club's polaroid or ticket, the diary keeper's polaroid, else a Library cover. Names without
  *  one stay plain chips. */
-type Face = { src: string; framed?: boolean; ticket?: boolean; mast?: "light" | "dark" };
+type Face = { src: string; framed?: boolean; ticket?: boolean; mast?: "light" | "dark"; kind?: BlankKind };
+/** What a name without a picture is, so its placeholder box looks like its kind (name-pile.tsx, Lisa 9 Dec 2026). */
+const blankKind = (category: string | undefined): BlankKind =>
+  category === "Person" ? "person" : category === "Club" ? "club" : category === "Location" ? "place" : category === "Event" ? "event" : "work";
 const faceOf = (n: string): Face | undefined => {
   const e = entityFor(n);
   const s = e?.slug ?? slugify(n);
@@ -122,8 +126,15 @@ const faceOf = (n: string): Face | undefined => {
   // displayed on the box"), not cropped to a square. A cover with a slugified name ("Nations (Chi Chi Valenti, Details)" is the
   // Nations card) is found by its slug.
   const cover = coverFor(n) ?? coverBySlug(s);
-  if (!cover) return undefined;
-  return cover.kind === "mast" ? { src: cover.src, mast: cover.light ? "dark" : "light" } : { src: cover.src };
+  if (cover) return cover.kind === "mast" ? { src: cover.src, mast: cover.light ? "dark" : "light" } : { src: cover.src };
+  // The same picture its work tile wears (living people baseline rule 6): a club's photo, the club a night ran inside, an
+  // event's own picture, a restaurant's photo. A club stays a ticket.
+  if (e?.category !== "Person") {
+    const w = workCover(n);
+    if (w) return e?.category === "Club" ? { src: w, ticket: true } : { src: w };
+  }
+  // No picture: an empty face that says what it is, for the placeholder box (src "" = no picture).
+  return { src: "", kind: blankKind(e?.category) };
 };
 let slugCovers: Map<string, ReturnType<typeof coverFor>> | undefined;
 const coverBySlug = (s: string) => {
