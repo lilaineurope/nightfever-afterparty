@@ -1,4 +1,4 @@
-import { useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Link } from "@tanstack/react-router";
 import { Timestamp } from "@/components/episode-player";
 import { NamePile } from "@/components/name-pile";
@@ -42,7 +42,7 @@ function columnsOf<T extends { quote?: string | undefined; context?: string | un
 
 /** Person pages (Lisa, 20 Nov 2026, Kim Hastreiter first): story, "What the guests say" wall, and their story box -
  *  the In memoriam layout for people who are still with us. Sits above the usual A–Z card sections. */
-export function PersonProfileSections({ m, name, faces, more = [], saidOnTop = false, part = "all", read, side, storyInHead = false, filmByWork = false }: { m: PersonProfile; name: string; faces?: Record<string, { src: string; framed?: boolean; mast?: "light" | "dark" }>; more?: SaidBox[]; saidOnTop?: boolean; part?: "all" | "story" | "media"; read?: ReactNode; side?: ReactNode; storyInHead?: boolean; filmByWork?: boolean }) {
+export function PersonProfileSections({ m, name, faces, more = [], saidOnTop = false, part = "all", read, side, storyInHead = false, filmByWork = false }: { m: PersonProfile; name: string; faces?: Record<string, { src: string; framed?: boolean; mast?: "light" | "dark" }>; more?: SaidBox[]; saidOnTop?: boolean; part?: "all" | "story" | "media"; read?: ReactNode; side?: ReactNode | ReactNode[]; storyInHead?: boolean; filmByWork?: boolean }) {
   const first = m.first ?? name.split(" ")[0];
   // Every episode that talks about them is a box (Lisa, 28 Nov 2026): their quotes first, then each other mention with
   // what was said, labelled "On the show" like the club and event walls.
@@ -135,47 +135,51 @@ export function PersonProfileSections({ m, name, faces, more = [], saidOnTop = f
           story box and its films, part "media" the Jukebox under the map. */}
       {part !== "media" && (
       <section className="grid gap-8 rounded-2xl border-2 border-[#111] bg-card p-6 shadow-[6px_7px_0_#111] md:grid-cols-2">
-        <div>
-          <h2 className={h}>{first}'s story</h2>
-          <ol className="mt-4 space-y-3 border-l border-gold/40 pl-5">
-            {m.timeline.map(([y, t, url], i) => (
-              <li key={i} className="text-sm">
-                <span className="font-semibold text-foreground">{y}</span> ·{" "}
-                {url ? (
-                  <a href={url} target="_blank" rel="noopener noreferrer" className="text-card-foreground/80 transition-colors hover:text-pink">
-                    {t} ↗
-                  </a>
-                ) : (
-                  <span className="text-card-foreground/80"><EntityText text={t} self={name} /></span>
-                )}
-              </li>
-            ))}
-          </ol>
-        </div>
-        <div>
-          {/* LIVING PEOPLE BASELINE (Lisa, 5 Dec 2026, Lahoma's crowd): a person without a polaroid is never a grey chip - it gets the
-              usual placeholder box (initials in the white frame, `boxes`), and the missing polaroid is reported to the coordinator. */}
-          {m.liftedUp.length > 0 && (
-            <>
-              <h2 className={h}>Who {first} lifted up</h2>
-              <NamePile names={m.liftedUp} faces={faces} boxes />
-            </>
-          )}
-          {m.rooms.length > 0 && (
-            <>
-              <h2 className={`${h} [&:not(:first-child)]:mt-6`}>{first}'s rooms</h2>
-              <NamePile names={m.rooms} faces={faces} />
-            </>
-          )}
-          {m.also && m.also.names.length > 0 && (
-            <>
-              <h2 className={`${h} [&:not(:first-child)]:mt-6`}>{m.also.heading}</h2>
-              <NamePile names={m.also.names} faces={faces} boxes />
-            </>
-          )}
-          {/* The page's Connections, next to the story (Lisa, 29 Nov 2026: Grandmaster Flash, Linda Evangelista). */}
-          {side}
-        </div>
+        {/* LIVING PEOPLE BASELINE (Lisa, 5 Dec 2026, Lahoma's crowd): a person without a polaroid is never a grey chip - it gets the
+            usual placeholder box (initials in the white frame, `boxes`), and the missing polaroid is reported to the coordinator.
+            Lisa, 9 Dec 2026 (RuPaul): every round chip is a standard box, and the two columns stay level - whole sections move
+            to the shorter side (BalancedColumns). */}
+        <BalancedColumns
+          blocks={[
+            <div key="story">
+              <h2 className={h}>{first}'s story</h2>
+              <ol className="mt-4 space-y-3 border-l border-gold/40 pl-5">
+                {m.timeline.map(([y, t, url], i) => (
+                  <li key={i} className="text-sm">
+                    <span className="font-semibold text-foreground">{y}</span> ·{" "}
+                    {url ? (
+                      <a href={url} target="_blank" rel="noopener noreferrer" className="text-card-foreground/80 transition-colors hover:text-pink">
+                        {t} ↗
+                      </a>
+                    ) : (
+                      <span className="text-card-foreground/80"><EntityText text={t} self={name} /></span>
+                    )}
+                  </li>
+                ))}
+              </ol>
+            </div>,
+            m.liftedUp.length > 0 && (
+              <div key="lifted">
+                <h2 className={h}>Who {first} lifted up</h2>
+                <NamePile names={m.liftedUp} faces={faces} boxes uniform />
+              </div>
+            ),
+            m.rooms.length > 0 && (
+              <div key="rooms">
+                <h2 className={h}>{first}'s rooms</h2>
+                <NamePile names={m.rooms} faces={faces} boxes uniform kind="place" />
+              </div>
+            ),
+            m.also && m.also.names.length > 0 && (
+              <div key="also">
+                <h2 className={h}>{m.also.heading}</h2>
+                <NamePile names={m.also.names} faces={faces} boxes uniform />
+              </div>
+            ),
+            // The page's Connections, next to the story (Lisa, 29 Nov 2026: Grandmaster Flash, Linda Evangelista), one block per group.
+            ...(Array.isArray(side) ? side : side ? [<div key="side">{side}</div>] : []),
+          ].filter(Boolean) as ReactNode[]}
+        />
         {/* "Read about it" inside the story box (Lisa, 28 Nov 2026, Love Ball: "move 'read about' into the 'love ball story'
             box"): the books and papers a guest ties to it, across the box under the story. */}
         {read && <div className="border-t border-[#111]/20 pt-6 md:col-span-2">{read}</div>}
@@ -205,5 +209,41 @@ function ProfileJukebox({ episode, first }: { episode: string; first: string }) 
         Turn on {ep.guest}'s AFTERPARTY JUKEBOX
       </Link>
     </section>
+  );
+}
+
+/** The story box's two columns, level (living people baseline, Lisa 9 Dec 2026: "make sure the two columns are balanced, if
+ *  one is longer than the other, then move a section to the other side"). The sections stay in reading order - the story
+ *  first, top to bottom, left column then right - and the cut between the columns goes where they come out most even.
+ *  The server guesses the cut from the section sizes; the browser measures the real heights and moves it if needed. Below md
+ *  the columns are display: contents, so a phone reads one column in order. */
+function BalancedColumns({ blocks }: { blocks: ReactNode[] }) {
+  const refs = useRef<(HTMLDivElement | null)[]>([]);
+  const [cut, setCut] = useState(() => Math.max(1, Math.min(blocks.length - 1, Math.ceil(blocks.length / 2))));
+  useEffect(() => {
+    const measure = () => {
+      if (window.innerWidth < 768 || blocks.length < 2) return;
+      const hs = refs.current.slice(0, blocks.length).map((el) => el?.offsetHeight ?? 0);
+      const gap = 24;
+      const sum = (a: number[]) => a.reduce((x, y) => x + y, 0) + gap * Math.max(0, a.length - 1);
+      let best = cut, bestMax = Infinity;
+      for (let k = 1; k < blocks.length; k++) {
+        const max = Math.max(sum(hs.slice(0, k)), sum(hs.slice(k)));
+        if (max < bestMax - 1) { bestMax = max; best = k; }
+      }
+      if (best !== cut) setCut(best);
+    };
+    measure();
+    window.addEventListener("resize", measure);
+    return () => window.removeEventListener("resize", measure);
+  }, [blocks.length, cut]);
+  const col = (from: number, to: number) => blocks.slice(from, to).map((b, j) => (
+    <div key={from + j} ref={(el) => { refs.current[from + j] = el; }}>{b}</div>
+  ));
+  return (
+    <>
+      <div className="flex flex-col gap-6 max-md:contents">{col(0, cut)}</div>
+      {cut < blocks.length && <div className="flex flex-col gap-6 max-md:contents">{col(cut, blocks.length)}</div>}
+    </>
   );
 }

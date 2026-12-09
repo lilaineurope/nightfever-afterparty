@@ -14,32 +14,36 @@ export function NamePile({
   names,
   faces,
   boxes = false,
+  kind = "person",
+  uniform = false,
   play,
 }: {
   names: string[];
   faces:
-    | Record<string, { src: string; framed?: boolean; ticket?: boolean; mast?: "light" | "dark" }>
+    | Record<string, { src: string; framed?: boolean; ticket?: boolean; mast?: "light" | "dark"; kind?: BlankKind }>
     | undefined;
   /** Names without a picture get a box too, with their initials (Lisa, 4 Dec 2026, Palladium's stage). */ boxes?: boolean;
+  /** The placeholder look for a name without a picture, when the server didn't say what it is. */ kind?: BlankKind;
+  /** Every box the same shape and row height (living person story box, Lisa 9 Dec 2026). */ uniform?: boolean;
   /** Name -> a clip of them on the club's stage: a small pink ▶ on their polaroid plays it in the stage clips box (Lisa,
    *  4 Dec 2026: "can i click an item eg. liberace and it plays in the youtube box next to it"). */
   play?: Record<string, string> | undefined;
 }) {
-  const pics = names.filter((n) => faces?.[n] || boxes);
-  const rest = names.filter((n) => !faces?.[n] && !boxes);
+  const pics = names.filter((n) => faces?.[n]?.src || boxes);
+  const rest = names.filter((n) => !faces?.[n]?.src && !boxes);
   return (
     <>
       {pics.length > 0 && (
         <div className="mt-4 flex flex-wrap gap-x-3 gap-y-4">
           {pics.map((n, i) => (
             <div key={n} className="relative">
-              <EntityLink name={n} className="group block w-[84px] text-center">
-                {faces?.[n] ? (
-                  <Face face={faces[n]!} i={i}>
+              <EntityLink name={n} className={`group block w-[84px] text-center ${uniform ? "h-full" : ""}`}>
+                {faces?.[n]?.src ? (
+                  <Face face={faces[n]!} i={i} uniform={uniform}>
                     <span className={NAME}>{n}</span>
                   </Face>
                 ) : (
-                  <Blank name={n} i={i} />
+                  <Blank name={n} i={i} kind={faces?.[n]?.kind ?? kind} uniform={uniform} />
                 )}
               </EntityLink>
               {play?.[n] && (
@@ -78,17 +82,23 @@ export function SlugPile({
   items,
   faces,
   boxes = false,
+  kind = "person",
+  uniform = false,
 }: {
   items: { slug: string; name: string; sub?: string | undefined }[];
   faces:
-    | Record<string, { src: string; framed?: boolean; ticket?: boolean; mast?: "light" | "dark" }>
+    | Record<string, { src: string; framed?: boolean; ticket?: boolean; mast?: "light" | "dark"; kind?: BlankKind }>
     | undefined;
   /** People without a polaroid get the placeholder box with their initials, never a grey chip (Lisa, 5 Dec 2026). */
   boxes?: boolean;
+  /** The placeholder look for an item without a picture, when the server didn't say what it is. */
+  kind?: BlankKind;
+  /** Every box the same shape and row height (living person story box, Lisa 9 Dec 2026). */
+  uniform?: boolean;
 }) {
   const links = useLinks();
-  const pics = items.filter((x) => faces?.[x.name] || boxes);
-  const rest = items.filter((x) => !faces?.[x.name] && !boxes);
+  const pics = items.filter((x) => faces?.[x.name]?.src || boxes);
+  const rest = items.filter((x) => !faces?.[x.name]?.src && !boxes);
   return (
     <>
       {pics.length > 0 && (
@@ -97,10 +107,10 @@ export function SlugPile({
             <Link
               key={x.slug}
               {...linkToSlug(links, x.slug)}
-              className="group block w-[84px] text-center"
+              className={`group w-[84px] text-center ${uniform ? "flex flex-col" : "block"}`}
             >
-              {faces?.[x.name] ? (
-                <Face face={faces![x.name]!} i={i}>
+              {faces?.[x.name]?.src ? (
+                <Face face={faces![x.name]!} i={i} uniform={uniform}>
                   <span className={NAME}>{x.name}</span>
                   {x.sub && (
                     <span className="mt-0.5 block text-[10px] leading-tight text-[#555]">
@@ -109,7 +119,7 @@ export function SlugPile({
                   )}
                 </Face>
               ) : (
-                <Blank name={x.name} i={i} sub={x.sub} />
+                <Blank name={x.name} i={i} sub={x.sub} kind={faces?.[x.name]?.kind ?? kind} uniform={uniform} />
               )}
             </Link>
           ))}
@@ -129,6 +139,10 @@ export function SlugPile({
   );
 }
 
+const FRAME = "block border border-[#111]/15 bg-white p-1 pb-1.5 shadow-[2px_3px_0_#111] transition-transform group-hover:rotate-0 group-hover:shadow-[3px_4px_0_var(--pink,#e0007a)]";
+/** The same frame, as tall as the tallest box in its row (uniform piles). */
+const FRAME_U = `${FRAME} h-full flex-1`;
+
 // Lisa, 4 Dec 2026 ("like the main polaroid"): the name and its line are written INSIDE the white frame, under the photo.
 const NAME =
   "mt-1.5 block break-words font-[family-name:var(--font-type)] text-[11px] leading-tight text-[#111] transition-colors group-hover:text-pink";
@@ -137,11 +151,24 @@ function Face({
   face,
   i,
   children,
+  uniform = false,
 }: {
-  face: { src: string; framed?: boolean; ticket?: boolean; mast?: "light" | "dark" };
+  face: { src: string; framed?: boolean; ticket?: boolean; mast?: "light" | "dark"; kind?: BlankKind };
   i: number;
   children?: ReactNode;
+  uniform?: boolean;
 }) {
+  // One shape for every box in a living person's story box (Lisa, 9 Dec 2026, "we need to make these more conform"): the
+  // same paper frame, square picture and name underneath; a club keeps its ticket notches on the photo.
+  if (uniform && face.ticket)
+    return (
+      <span className={FRAME_U}>
+        <span className="nf-tix nf-tix-s block" style={{ boxShadow: "none" }}>
+          <TicketPhoto src={face.src} framed={face.framed} />
+        </span>
+        {children}
+      </span>
+    );
   // A club: a photo ticket, ADMIT ONE and its name printed over the photo (Lisa, 4 Dec 2026, "3": polaroids are for people).
   if (face.ticket)
     return (
@@ -153,9 +180,7 @@ function Face({
       </span>
     );
   return (
-    <span
-      className="block border border-[#111]/15 bg-white p-1 pb-1.5 shadow-[2px_3px_0_#111] transition-transform group-hover:rotate-0 group-hover:shadow-[3px_4px_0_var(--pink,#e0007a)]"
-    >
+    <span className={uniform ? FRAME_U : FRAME}>
       <span className="block aspect-square w-full overflow-hidden">
         {face.mast ? (
           // A magazine masthead: the whole logo on paper (or on black for a white logo).
@@ -195,23 +220,59 @@ function Face({
   );
 }
 
-/** A name with no picture yet, in the same white frame: its initials on paper (Lisa, 4 Dec 2026). */
-function Blank({ name, i, sub }: { name: string; i: number; sub?: string | undefined }) {
-  const initials = name
+/** What a name without a picture is, for its placeholder box (living people baseline, Lisa 9 Dec 2026: the round chips
+ *  "get turned into the standard box"): a person = initials on paper (Lisa, 4 Dec 2026); a club = a photo ticket with no
+ *  photo yet; a place = the map tag with its pink pin; a night or event = a typed pink flyer; a work = a typed cover. */
+export type BlankKind = "person" | "club" | "place" | "event" | "work";
+
+const initialsOf = (name: string) =>
+  name
     .split(/\s+/)
-    .filter((w) => /^[A-Z]/.test(w))
+    .filter((w) => /^[A-Z0-9]/.test(w))
     .slice(0, 2)
     .map((w) => w[0])
     .join("");
-  return (
-    <span
-      className="block border border-[#111]/15 bg-white p-1 pb-1.5 shadow-[2px_3px_0_#111] transition-transform group-hover:rotate-0 group-hover:shadow-[3px_4px_0_var(--pink,#e0007a)]"
-    >
-      <span className="flex aspect-square w-full items-center justify-center bg-[#ece6dc] font-[family-name:var(--font-flyer)] text-2xl text-[#111]/45 transition-colors group-hover:text-pink">
-        {initials}
+
+/** A name with no picture yet, in the same box as the pictured ones. */
+function Blank({ name, i, sub, kind = "person", uniform = false }: { name: string; i: number; sub?: string | undefined; kind?: BlankKind; uniform?: boolean }) {
+  const subLine = sub && <span className="mt-0.5 block text-[10px] leading-tight text-[#555]">{sub}</span>;
+  const face =
+    kind === "club" ? (
+      // A club with no photo yet: the dark ticket, notched, its initials where the photo goes.
+      <span className="nf-tix nf-tix-s block" style={{ boxShadow: "none" }}>
+        <span className="nf-tix-ph flex items-center justify-center bg-[#1a1a1a] font-[family-name:var(--font-flyer)] text-2xl text-white/30">
+          {initialsOf(name)}
+        </span>
       </span>
+    ) : kind === "place" ? (
+      // The map tag: paper with the pink pin.
+      <span className="flex aspect-square w-full items-center justify-center bg-[#ece6dc] [background-image:repeating-linear-gradient(0deg,transparent_0_13px,rgba(17,17,17,.07)_13px_14px),repeating-linear-gradient(90deg,transparent_0_13px,rgba(17,17,17,.07)_13px_14px)]">
+        <svg viewBox="0 0 24 32" className="h-9 w-7 drop-shadow-[1px_2px_0_#111]" aria-hidden>
+          <path d="M12 0C5.4 0 0 5.2 0 11.7 0 20.5 12 32 12 32s12-11.5 12-20.3C24 5.2 18.6 0 12 0z" fill="var(--color-pink,#e0007a)" stroke="#111" strokeWidth="1.2" />
+          <circle cx="12" cy="11.5" r="4.2" fill="#fff" stroke="#111" strokeWidth="1" />
+        </svg>
+      </span>
+    ) : kind === "event" ? (
+      // The typed pink flyer.
+      <span className="flex aspect-square w-full flex-col justify-between bg-pink p-1.5 text-left">
+        <span className="font-[family-name:var(--font-type)] text-[7px] uppercase tracking-[0.2em] text-white/80">Night out</span>
+        <span className="line-clamp-3 font-[family-name:var(--font-flyer)] text-[13px] uppercase leading-none text-white">{name}</span>
+      </span>
+    ) : kind === "work" ? (
+      // A typed cover: black title band on paper.
+      <span className="flex aspect-square w-full flex-col justify-center bg-[#f4efe6] p-1.5 [background-image:radial-gradient(#111_0.9px,transparent_1.1px)] [background-size:6px_6px] [background-position:right_bottom]">
+        <span className="line-clamp-3 bg-[#111] px-1 py-0.5 text-left font-[family-name:var(--font-flyer)] text-[11px] uppercase leading-[1.05] text-white">{name}</span>
+      </span>
+    ) : (
+      <span className="flex aspect-square w-full items-center justify-center bg-[#ece6dc] font-[family-name:var(--font-flyer)] text-2xl text-[#111]/45 transition-colors group-hover:text-pink">
+        {initialsOf(name)}
+      </span>
+    );
+  return (
+    <span className={uniform ? FRAME_U : FRAME}>
+      {face}
       <span className={NAME}>{name}</span>
-      {sub && <span className="mt-0.5 block text-[10px] leading-tight text-[#555]">{sub}</span>}
+      {subLine}
     </span>
   );
 }

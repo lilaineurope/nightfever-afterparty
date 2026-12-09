@@ -9,7 +9,8 @@ import { useLinks } from "@/lib/link-index";
 import type { CardView } from "@/lib/card-view";
 import { EntityText } from "@/components/entity-text";
 import { EntityLink } from "@/components/entity-link";
-import { SlugPile } from "@/components/name-pile";
+import { SlugPile, type BlankKind } from "@/components/name-pile";
+import type { ReactNode } from "react";
 
 // The A–Z card's sections, drawn from the CardView the server sends with the page (src/lib/card-view.server.ts) - the card
 // page never loads the whole A–Z (page weight, 16 Nov 2026). The episode header's About box lives in guest-about.tsx.
@@ -85,6 +86,20 @@ export function ConnectionsBox({ v, inside = false }: { v: Pick<CardView, "conne
     </section>
   );
 }
+
+/** The Connections groups as separate blocks for a living person's story box, so the box can move whole groups to the
+ *  shorter column (living people baseline, Lisa 9 Dec 2026: "make sure the two columns are balanced, if one is longer than
+ *  the other, then move a section to the other side"). The first block carries the "Connections (aka the gang)" heading. */
+export function connectionBlocks(v: Pick<CardView, "connections" | "faces">): ReactNode[] {
+  return v.connections.map((g, i) => (
+    <div key={g.heading}>
+      {i === 0 && <h2 className={`${h} mb-2`}>Connections (aka the gang)</h2>}
+      <h3 className="text-[11px] font-semibold uppercase tracking-[0.18em] text-muted-foreground">{g.heading}</h3>
+      <SlugPile items={g.items} faces={v.faces} boxes uniform kind={PILE_KIND[g.heading] ?? "work"} />
+    </div>
+  ));
+}
+const PILE_KIND: Record<string, BlankKind> = { People: "person", "Clubs & places": "place", "Nights & events": "event", "Works & more": "work" };
 
 /** Everything an A–Z card shows under its header (/explore/<slug>). A guest with an AFTERPARTY gets GuestAboutBox on the
  *  episode page instead. */
