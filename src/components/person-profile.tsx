@@ -161,19 +161,19 @@ export function PersonProfileSections({ m, name, faces, more = [], saidOnTop = f
             m.liftedUp.length > 0 && (
               <div key="lifted">
                 <h2 className={h}>Who {first} lifted up</h2>
-                <NamePile names={m.liftedUp} faces={faces} boxes />
+                <NamePile names={m.liftedUp} faces={faces} boxes uniform />
               </div>
             ),
             m.rooms.length > 0 && (
               <div key="rooms">
                 <h2 className={h}>{first}'s rooms</h2>
-                <NamePile names={m.rooms} faces={faces} boxes kind="place" />
+                <NamePile names={m.rooms} faces={faces} boxes uniform kind="place" />
               </div>
             ),
             m.also && m.also.names.length > 0 && (
               <div key="also">
                 <h2 className={h}>{m.also.heading}</h2>
-                <NamePile names={m.also.names} faces={faces} boxes />
+                <NamePile names={m.also.names} faces={faces} boxes uniform />
               </div>
             ),
             // The page's Connections, next to the story (Lisa, 29 Nov 2026: Grandmaster Flash, Linda Evangelista), one block per group.

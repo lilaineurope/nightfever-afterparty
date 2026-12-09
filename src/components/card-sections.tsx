@@ -95,7 +95,7 @@ export function connectionBlocks(v: Pick<CardView, "connections" | "faces">): Re
     <div key={g.heading}>
       {i === 0 && <h2 className={`${h} mb-2`}>Connections (aka the gang)</h2>}
       <h3 className="text-[11px] font-semibold uppercase tracking-[0.18em] text-muted-foreground">{g.heading}</h3>
-      <SlugPile items={g.items} faces={v.faces} boxes kind={PILE_KIND[g.heading] ?? "work"} />
+      <SlugPile items={g.items} faces={v.faces} boxes uniform kind={PILE_KIND[g.heading] ?? "work"} />
     </div>
   ));
 }
