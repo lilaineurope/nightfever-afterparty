@@ -894,6 +894,48 @@ const HAND: Record<string, ItemStory> = {
     since: [],
     sources: ["Wikipedia: Taboo (musical)", "Playbill: Taboo ends Broadway run Feb. 8 after 100 performances", "Our Library publications (no reviews or mentions yet)"],
   },
+  // Living people baseline, run 9 Dec 2026 (rule 6: a work without a page gets one on its kind's baseline).
+  "culture-club-karma-chameleon": {
+    intro: "Culture Club's 1983 single from Colour by Numbers, sung by Boy George. Number one in the UK and on the US Billboard Hot 100.",
+    reviews: [],
+    facts: [
+      { label: "Out", value: "5 September 1983 (UK)" },
+      { label: "Album", value: "Colour by Numbers (1983)" },
+      { label: "Label", value: "Virgin" },
+      { label: "Written by", value: "Boy George, Jon Moss, Mikey Craig, Roy Hay, Phil Pickett" },
+      { label: "Produced by", value: "Steve Levine" },
+      { label: "Charts", value: "Number 1 in the UK and the US" },
+    ],
+    inItLabel: "By",
+    inIt: [{ name: "Culture Club" }, { name: "Boy George", note: "Sang it" }],
+    since: [],
+    sources: ["Wikipedia: Karma Chameleon", "Our Library publications (no reviews or mentions yet)"],
+  },
+  videodrome: {
+    intro: "David Cronenberg's 1983 film about a cable-TV boss in Toronto who finds a strange broadcast. Debbie Harry plays Nicki Brand, a radio host.",
+    reviews: [],
+    facts: [
+      { label: "Out", value: "4 February 1983" },
+      { label: "Written and directed by", value: "David Cronenberg" },
+      { label: "Released by", value: "Universal Pictures" },
+    ],
+    inIt: [{ name: "James Woods", note: "Max Renn" }, { name: "Debbie Harry", note: "Nicki Brand" }, { name: "Sonja Smits", note: "Bianca O'Blivion" }],
+    since: [],
+    sources: ["Wikipedia: Videodrome", "Our Library publications (no reviews or mentions yet)"],
+  },
+  "junior-vasquez-if-madonna-calls": {
+    intro: "Junior Vasquez's 1996 club record, made after his falling-out with Madonna. Number 2 on Billboard's dance club chart and number 24 in the UK.",
+    reviews: [],
+    facts: [
+      { label: "Out", value: "7 June 1996 (US)" },
+      { label: "Label", value: "Groovilicious" },
+      { label: "Charts", value: "US Dance Club Songs 2, UK Singles 24, UK Dance 5" },
+    ],
+    inItLabel: "By",
+    inIt: [{ name: "Junior Vasquez" }],
+    since: [],
+    sources: ["Wikipedia: If Madonna Calls", "Wikipedia: Junior Vasquez", "Our Library publications (no reviews or mentions yet)"],
+  },
   "funny-girl": {
     intro: "William Wyler's 1968 film of the Broadway musical about Fanny Brice. Barbra Streisand, in her first film, won the Oscar for best actress.",
     film: { id: "qzOFC4XiqL0", title: "Funny Girl (1968) - the trailer", channel: "Rotten Tomatoes Classic Trailers" },
