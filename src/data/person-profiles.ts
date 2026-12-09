@@ -587,6 +587,7 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
       { id: "N6kd7OJD3bM", title: "RuPaul - Call Me Starrbooty (music video)" },
       { id: "CkoHVDkrG-g", title: "RuPaul on stage at Wigstock 2004 (a fan's tape)", at: ["Wigstock"] },
     ],
+    playlist: "https://www.youtube.com/playlist?list=PLY7iQ-iqrJFc",
     workVideos: { "RuPaul – 'Supermodel (You Better Work)'": "4nTl4Rmf6AI", "Pyramid Club": "gExG_LoHms8", "Starbooty (RuPaul)": "VNI0q-WqSfw", "Wigstock": "CkoHVDkrG-g" },
     first: "RuPaul",
     story:
@@ -620,6 +621,7 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
       { id: "ngAdpRVhHzY", title: "Desperately Seeking Susan (1985) - the official trailer" },
       { id: "GuJQSAiODqI", title: "Madonna - Vogue, the official video (1990)" },
     ],
+    playlist: "https://www.youtube.com/playlist?list=PLA3mhSPRkJ-Y",
     workVideos: { "Danceteria": "ttJBJTcnroc", "Madonna – 'Everybody'": "cOqr_x_9fMc", "Paradise Garage": "cOqr_x_9fMc", "Desperately Seeking Susan": "ngAdpRVhHzY", "Vogue music video": "GuJQSAiODqI" },
     story:
       "Lived in the Music Building opposite Danceteria before anyone knew her name. Desperately Seeking Susan and Vogue took downtown to the whole world.",
@@ -654,6 +656,7 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
       { id: "AaaEPh6Ag9U", title: "Junior Vasquez - If Madonna Calls (X Beat Mix), 1996" },
       { id: "J5OiP7pTjyU", title: "Junior Vasquez at the Palladium, 1996 (a fan's tape)", at: ["Palladium"] },
     ],
+    playlist: "https://www.youtube.com/playlist?list=PLSVtl6uqgE6U",
     workVideos: { "Sound Factory": "Lbpn2MizfQY", "Palladium": "J5OiP7pTjyU", "Junior Vasquez – 'Get Your Hands Off My Man'": "jLFp20aw0h0", "Junior Vasquez – 'X'": "WhuEptAgm5I", "Junior Vasquez – 'If Madonna Calls'": "AaaEPh6Ag9U" },
     first: "Junior",
     story:
@@ -683,6 +686,7 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
       { id: "pvvAg-tFibs", title: "Taboo on Broadway: the first five minutes (Associated Press promo, 2003)", at: ["Taboo the Musical"] },
       { id: "IimzsLYj0TM", title: "Boy George as Leigh Bowery at the Taboo 20th anniversary show, London Palladium", at: ["Taboo the Musical"] },
     ],
+    playlist: "https://www.youtube.com/playlist?list=PLCdw72sp3NPQ",
     workVideos: { "Culture Club – 'Karma Chameleon'": "JmcA9LIIXWw", "Culture Club – 'Do You Really Want to Hurt Me'": "2nXGPZaTKik", "Taboo the Musical": "pvvAg-tFibs" },
     first: "George",
     story:
@@ -716,6 +720,7 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
       { id: "C9vMJLL0nQg", title: "Flora the Red Menace on The Ed Sullivan Show, 1965" },
       { id: "6TA7US3bSxI", title: "Liza on Cabaret and fame, London 1973 (BBC Nationwide)" },
     ],
+    playlist: "https://www.youtube.com/playlist?list=PLeILZXVqvax0",
     workVideos: { "Liza Minnelli – 'Losing My Mind'": "ruaZarDQfXE", "Cabaret (1972)": "EfL1J4QVhSM", "The Sterile Cuckoo": "I3n_Wnl_Mvo", "Flora the Red Menace": "C9vMJLL0nQg" },
     story:
       "Cabaret star and Studio 54 royalty, Halston's best friend. Downtown loved her back: she danced in Larry Tee's DJ booth at Love Machine.",
@@ -748,6 +753,7 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
       { id: "v8BUXKcp8zE", title: "Videodrome (1983) - the original trailer (Arrow Video)" },
       { id: "cszwuP3TU14", title: "Debbie on her friendship with Andy Warhol, with Dan Rather (AXS TV)" },
     ],
+    playlist: "https://www.youtube.com/playlist?list=PLP8PI-YKezAc",
     workVideos: { "'Heart of Glass' – Blondie": "WGU_4-5RaxU", "Rapture": "pHCdS7O248g", "CBGB": "qNSLPLkGQF0", "Videodrome": "v8BUXKcp8zE" },
     first: "Debbie",
     story:
@@ -816,6 +822,7 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
       { id: "Ra8o4TJ4vvI", title: "Going with Lady Bunny to her show at The World, 1988 (Nelson Sullivan)", at: ["The World"] },
       { id: "QCRKfmGvnbE", title: "Lady Bunny on stage with The Pop Tarts at Danceteria, 1985 (Nelson Sullivan)", at: ["Danceteria"] },
     ],
+    playlist: "https://www.youtube.com/playlist?list=PLYAwXFTh3ZM8",
     workVideos: { "Wigstock": "jGeRe1Gr5so", "Pyramid Club": "xa2Io7KBTxM", "The World": "Ra8o4TJ4vvI", "Danceteria": "QCRKfmGvnbE" },
     first: "Bunny",
     story:
@@ -872,6 +879,7 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
       { id: "Mn17b20QqfY", title: "On the job with Patrick McMullan (The New York Times)" },
       { id: "TGJX2yRNE8A", title: "Patrick on his collection and his first camera, from Andy Warhol (artnet)" },
     ],
+    playlist: "https://www.youtube.com/playlist?list=PLNawlhlvAHQ0",
     first: "Patrick",
     story:
       "The party photographer who brings every crowd together, from the Ninth Circle days to his own empire. He was there before he ever had a camera.",
@@ -933,6 +941,7 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
       { id: "FZNrVYsw4Oc", title: "Marc Jacobs - Vogue Voices" },
       { id: "8Fdk41ve0dc", title: "Marc Jacobs in conversation with Stefano Tonchi (TimesTalks)" },
     ],
+    playlist: "https://www.youtube.com/playlist?list=PLLtIRw1TjC18",
     workVideos: { "CFDA Designer of the Year (Marc Jacobs)": "wwxveW3MymU" },
     story:
       "The designer Nick Egan met as a hard-working Parsons kid, who later brought socialites downtown, judged the Love Ball and told James to go home and write.",
