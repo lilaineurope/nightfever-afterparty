@@ -26,8 +26,8 @@ import dancePhoto from "@/assets/club-heads/danceteria-ticket.webp";
 import danceDrinkTicket from "@/assets/club-tickets/danceteria.webp";
 import danceOpening from "@/assets/club-heads/danceteria-opening-1980.webp";
 import pyramidTicket from "@/assets/club-heads/pyramid-club-ticket.webp";
-import pyramidBg from "@/assets/club-heads/pyramid-club-bg.webp";
-import pyramidBgPhone from "@/assets/club-heads/pyramid-club-bg-phone.webp";
+import pyramidBg from "@/assets/club-heads/pyramid-club-stage-bg.webp";
+import pyramidBgPhone from "@/assets/club-heads/pyramid-club-stage-bg-phone.webp";
 import pyramidCard from "@/assets/club-tickets/pyramid-club.webp";
 import palladiumTicket from "@/assets/club-heads/palladium-ticket.webp";
 import palladiumBg from "@/assets/club-heads/palladium-bg.webp";
@@ -367,7 +367,7 @@ export const CLUB_HEADS: Record<string, ClubHead> = {
     credit:
       "Photo: Certain General at Danceteria, Parker Dulany, 1983, via Wikimedia Commons (attribution). Drink ticket and Jim Fouratt and Rudolf's opening invitation, 1980 - Gallery 98.",
   },
-  // Pyramid Club: the door on Avenue A - pink and black, the triangle over the door, the drag cabaret cards.
+  // Pyramid Club: the door on Avenue A as the ticket, a band on its stage in 1989 behind (Lisa 10 Dec 2026) - pink and black, the triangle over the door.
   "pyramid-club": {
     look: "pyramid-club",
     bg: { photo: pyramidBg, phone: pyramidBgPhone },
@@ -402,7 +402,7 @@ export const CLUB_HEADS: Record<string, ClubHead> = {
     crowdHeading: "Who made the trip to Avenue A",
     stamp: "101 AVENUE A · EAST VILLAGE",
     credit:
-      "Photos: the Pyramid's door, Americasroof, 2009 (ticket, CC BY 3.0) and 101 Avenue A, Beyond My Ken, 2011 (behind, CC BY-SA 4.0, our version too), via Wikimedia Commons. Born to Be a Wild Night card, 1995 - Gallery 98.",
+      "Photos: the Pyramid's door, Americasroof, 2009 (ticket, CC BY 3.0) and Swamp Zombies on the Pyramid stage, Maicocpa, June 1989 (behind, CC0), via Wikimedia Commons. Born to Be a Wild Night card, 1995 - Gallery 98.",
   },
   // Palladium: the movie palace on 14th Street - the marquee behind, Keith Haring painting the backdrop as the ticket.
   palladium: {

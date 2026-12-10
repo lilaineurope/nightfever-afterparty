@@ -539,7 +539,7 @@ export const CLUB_PROFILES: Record<string, ClubProfile> = {
       ["1992-95", "ANOHNI's Blacklips Performance Cult plays every Monday at midnight"],
       ["2020", "The Pyramid closes during the pandemic"],
     ],
-    stage: ["Linda Simpson", "Lady Bunny", "RuPaul", "Lypsinka", "Brian Butterick", "John Sex", "Wendy Wild", "Ann Magnuson", "Tina L'Hotsky", "Taylor Mead", "John Kelly", "Trey Speegle", "Waltpaper", "Miss Guy", "Chi Chi Valenti & Johnny Dynell", "Keith Haring", "Jean-Michel Basquiat"],
+    stage: ["Linda Simpson", "Lady Bunny", "RuPaul", "Lypsinka", "Brian Butterick", "John Sex", "Wendy Wild", "Ann Magnuson", "Tina L'Hotsky", "Taylor Mead", "John Kelly", "Trey Speegle", "Waltpaper", "Miss Guy", "Chi Chi Valenti & Johnny Dynell", "Keith Haring", "Jean-Michel Basquiat", "Ethyl Eichelberger", "Deee-Lite", "Hapi Phace"],
     rooms: ["Boy Bar", "Club 57", "Danceteria", "Mudd Club", "Limelight", "Disco 2000", "Roxy", "Wigstock"],
     said: [
       { episode: "s02e09", who: "Linda Simpson", time: "00:11:29", quote: "It had like a punkish quality in that it was taking a genre that was stale and shaking it up... There wasn't anything like that happening anywhere else in the world." },

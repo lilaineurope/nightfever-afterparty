@@ -219,6 +219,24 @@ import llOneNationUnderGod1991 from "@/assets/club-tickets/limelight-one-nation-
 import llJayneCounty1992 from "@/assets/club-tickets/limelight-jayne-county-1992.webp";
 import llTomJonesCommunion1993 from "@/assets/club-tickets/limelight-tom-jones-communion-1993.webp";
 import llHouseOfOlympia1999 from "@/assets/club-tickets/limelight-house-of-olympia-1999.webp";
+import pyrJohnLurieArtoLindsay1980 from "@/assets/club-tickets/pyramid-club-john-lurie-arto-lindsay-1980.webp";
+import pyrTaylorMeadShow1982 from "@/assets/club-tickets/pyramid-club-taylor-mead-show-1982.webp";
+import pyrCrimsonCoven1982 from "@/assets/club-tickets/pyramid-club-crimson-coven-1982.webp";
+import pyrWhiteFunkSouthernTrash1982 from "@/assets/club-tickets/pyramid-club-white-funk-southern-trash-1982.webp";
+import pyrSwellSoireeTerenceSellers1982 from "@/assets/club-tickets/pyramid-club-swell-soiree-terence-sellers-1982.webp";
+import pyrJohnSexPolaroids1983 from "@/assets/club-tickets/pyramid-club-john-sex-polaroids-1983.webp";
+import pyrJackSmithImpactedCroissants1983 from "@/assets/club-tickets/pyramid-club-jack-smith-impacted-croissants-1983.webp";
+import pyrJohnLurieArtoLindsay1983 from "@/assets/club-tickets/pyramid-club-john-lurie-arto-lindsay-1983.webp";
+import pyrBalletOfTheDolls1985 from "@/assets/club-tickets/pyramid-club-ballet-of-the-dolls-1985.webp";
+import pyrSendLawyersGunsAndMoney1986 from "@/assets/club-tickets/pyramid-club-send-lawyers-guns-and-money-1986.webp";
+import pyrShackwacky1988 from "@/assets/club-tickets/pyramid-club-shackwacky-1988.webp";
+import pyrGayPrideWeekend1991 from "@/assets/club-tickets/pyramid-club-gay-pride-weekend-1991.webp";
+import pyrGirlstown from "@/assets/club-tickets/pyramid-club-girlstown.webp";
+import pyrModTeePee from "@/assets/club-tickets/pyramid-club-mod-tee-pee.webp";
+import pyrBiteLikeAKitty from "@/assets/club-tickets/pyramid-club-bite-like-a-kitty.webp";
+import pyrArtistsTalkOnArt from "@/assets/club-tickets/pyramid-club-artists-talk-on-art.webp";
+import pyrTattooSocietyPhotoContest1990s from "@/assets/club-tickets/pyramid-club-tattoo-society-photo-contest-1990s.webp";
+import pyrBullysMudCityManglers2003 from "@/assets/club-tickets/pyramid-club-bullys-mud-city-manglers-2003.webp";
 import tnPrivateOpeningBasement1986 from "@/assets/club-tickets/tunnel-private-opening-basement-1986.webp";
 import tnMustoBirthday1986 from "@/assets/club-tickets/tunnel-musto-birthday-1986.webp";
 import tnSmackMyCrack1987 from "@/assets/club-tickets/tunnel-smack-my-crack-1987.webp";
@@ -2077,6 +2095,156 @@ export const MORE_PIECES: Record<string, ClubTicket[]> = {
   // The Tunnel (daily club build-out, 8 Dec 2026; Lisa "yes publish" to the whole sheet): Gallery 98 cards, flyers and
   // posters from Rudolf's years (1986-88) to Kenny Scharf's Cosmic Cavern (1995), in date order. Left out: Rudolf's 1986
   // New Year card (its Gallery 98 text names Patrick McMullan).
+  // Pyramid Club (daily club build-out, 10 Dec 2026; Lisa "yes to all"): the Pyramid's own Gallery 98 cards and flyers,
+  // c. 1980 to 2003, in date order. Left out under Lisa's own-posters rule: Rick Prol's gallery show card and the FIT
+  // East Village brochure. The 1991 Gay Pride weekend card sits on the Pride float tile.
+  "pyramid-club": [
+    {
+      src: pyrJohnLurieArtoLindsay1980,
+      w: 612,
+      h: 800,
+      alt: "No Wave flyer: a car radio and lightning bolts, the names John Lurie, Arto Lindsay and Tony Norguera, Pyramid 101 Avenue A",
+      credit: "John Lurie, Arto Lindsay and Tony Norguera play the Pyramid, flyer, c. 1980 - Gallery 98",
+      href: "https://gallery98.org/2021/pyramid-john-lurie-arto-lindsay-tony-norguera-flyer-c-1980/",
+    },
+    {
+      src: pyrTaylorMeadShow1982,
+      w: 418,
+      h: 518,
+      alt: "Typed card: The Taylor Mead Show, live from the Pyramid, with John Giorno and Richard Hell, every Tuesday",
+      credit: "The Taylor Mead Show with John Giorno and Richard Hell, card, Pyramid Cocktail Lounge, 1982 - Gallery 98",
+      href: "https://gallery98.org/2010/invite-for-the-taylor-mead-show-at-pyramid-club-1982/",
+    },
+    {
+      src: pyrCrimsonCoven1982,
+      w: 800,
+      h: 606,
+      alt: "Card with two masked women in ruffs: A Crimson Coven, a swell soiree, Wednesday 1 December, Pyramid Cocktail Lounge, live music by Hysterica Passio",
+      credit: "\"A Crimson Coven\", a Two Redheads soiree with Hysterica Passio, card, Pyramid Cocktail Lounge, 1982 - Gallery 98",
+      href: "https://gallery98.org/2019/pyramid-lounge-pyramid-club-a-crimson-coven-two-redheads-hysterica-passio-card-1982/",
+    },
+    {
+      src: pyrWhiteFunkSouthernTrash1982,
+      w: 612,
+      h: 800,
+      alt: "Flyer with a photo of Tina L'Hotsky in a platinum wig at a microphone: White Funk Southern Trash Night at the Pyramid",
+      credit: "Tina L'Hotsky's White Funk Southern Trash Night, flyer, Pyramid, 1982 - Gallery 98",
+      href: "https://gallery98.org/2021/the-pyramid-tina-lhotsky-white-funk-southern-trash-night-flyer-1982/",
+    },
+    {
+      src: pyrSwellSoireeTerenceSellers1982,
+      w: 504,
+      h: 800,
+      alt: "Folded flyer with a woman's face in shadow: A Swell Soiree, midnight reading with Terence Sellers, Pyramid Cocktail Lounge",
+      credit: "\"A Swell Soiree\", midnight reading with Terence Sellers, folded flyer, Pyramid, c. 1982 - Gallery 98",
+      href: "https://gallery98.org/2025/a-swell-soiree-midnight-reading-with-terence-sellers-pyramid-folded-flyer-c-1982/",
+    },
+    {
+      src: pyrJohnSexPolaroids1983,
+      w: 658,
+      h: 800,
+      alt: "Black-and-white photo card: John Sex with his snake Delilah, Halloween 1982",
+      credit: "John Sex and Delilah, Halloween 1982 - John Sex's Polaroids show, card, Pyramid, 1983 - Gallery 98",
+      href: "https://gallery98.org/2021/pyramid-john-sex-polaroids-card-1983/",
+    },
+    {
+      src: pyrJackSmithImpactedCroissants1983,
+      w: 483,
+      h: 800,
+      alt: "Hand-drawn Xerox flyer: Jack Smith's Impacted Croissants of Outer Space, Pyramid nite club, Tuesday 28 September",
+      credit: "Jack Smith, Impacted Croissants of Outer Space, Xerox flyer, Pyramid, 1983 - Gallery 98",
+      href: "https://gallery98.org/2021/pyramid-jack-smith-impacted-croissants-of-outer-space-xerox-flyer-1983/",
+    },
+    {
+      src: pyrJohnLurieArtoLindsay1983,
+      w: 620,
+      h: 800,
+      alt: "Xerox collage flyer for a week at the Pyramid Cocktail Lounge with John Lurie, Arto Lindsay and others",
+      credit: "A week of bands with John Lurie, Arto Lindsay and others, Xerox flyer, Pyramid Club, c. 1983 - Gallery 98",
+      href: "https://gallery98.org/2021/pyramid-club-john-lurie-arto-lindsay-among-others-xerox-flyer-c-1983/",
+    },
+    {
+      src: pyrBalletOfTheDolls1985,
+      w: 486,
+      h: 800,
+      alt: "Pink folded poster: Ballet of the Dolls, a musical parody, three women in sixties dresses on a sofa",
+      credit: "Ballet of the Dolls, a musical parody by John Epperson with John Kelly, folded poster, Pyramid, 1985 - Gallery 98",
+      href: "https://gallery98.org/2025/ballet-of-the-dolls-a-musical-parody-music-and-lyrics-by-john-epperson-pyramid-folded-poster-1985/",
+    },
+    {
+      src: pyrSendLawyersGunsAndMoney1986,
+      w: 614,
+      h: 800,
+      alt: "Typed flyer with a cartoon under attack: Send Lawyers, Guns and Money art auction, Nolo Contendere at Pyramid 101 Avenue A",
+      credit: "Send Lawyers Guns and Money art auction with Martin Wong, Mark Kostabi and others, flyer, Nolo Contendere and Pyramid, 1986 - Gallery 98",
+      href: "https://gallery98.org/2021/nolo-contendere-pyramid-send-lawyers-guns-and-money-art-auction-michael-roman-martin-wong-mark-kostabi-peggy-cyphers-flyer-1986/",
+    },
+    {
+      src: pyrShackwacky1988,
+      w: 482,
+      h: 800,
+      alt: "Invitation with a drawn woman's face: Shackwacky with Angel Dean, Lester P. Dray and Lianne Smith, Pyramid, Saturday 30 April",
+      credit: "Shackwacky, invitation, Pyramid, 1988 - Gallery 98",
+      href: "https://gallery98.org/2010/shackwacky-invitation/",
+    },
+    {
+      src: pyrGayPrideWeekend1991,
+      w: 422,
+      h: 800,
+      alt: "Yellow card with two dancing figures: Beats, Freaks and Cheeks, 101 Avenue A kisses ass Gay Pride weekend, Passionfruitmix with Jose Ruiz",
+      credit: "Gay Pride weekend at 101 Avenue A, card, Pyramid, 1991 - Gallery 98",
+      href: "https://gallery98.org/2010/gay-pride-weekend-1991/",
+      party: "Float at the Pride parade",
+    },
+    {
+      src: pyrGirlstown,
+      w: 800,
+      h: 654,
+      alt: "Hot pink card with two cowgirls: Girlstown, every Tuesday",
+      credit: "Girlstown every Tuesday, card, Pyramid - Gallery 98",
+      href: "https://gallery98.org/2018/pyramid-girlstown-every-tuesday-card/",
+    },
+    {
+      src: pyrModTeePee,
+      w: 582,
+      h: 800,
+      alt: "Blue card with music notes: Mod Tee Pee! Thursday 24 September, two wild bands, House of Usher and Tiny Lights, at Pyramid 101 Ave A",
+      credit: "Mod Tee Pee! with House of Usher and Tiny Lights, card, Pyramid - Gallery 98",
+      href: "https://gallery98.org/2018/pyramid-mod-tee-pee-card/",
+    },
+    {
+      src: pyrBiteLikeAKitty,
+      w: 667,
+      h: 800,
+      alt: "Tabloid-style card: Killer kitty tears widow to shreds - Bite Like a Kitty, Pyramid Saturday 28 May",
+      credit: "Bite Like a Kitty, card, Pyramid - Gallery 98",
+      href: "https://gallery98.org/2018/pyramid-bite-like-a-kitty-card/",
+    },
+    {
+      src: pyrArtistsTalkOnArt,
+      w: 617,
+      h: 800,
+      alt: "Pale blue card with a drawn pyramid, eye and devil: Pyramid and Artists Talk on Art, performance and historical overview, 22 May",
+      credit: "Pyramid and Artists Talk on Art, a performance and history evening, card - Gallery 98",
+      href: "https://gallery98.org/2019/pyramid-artists-talk-on-art-clayton-patterson-card/",
+    },
+    {
+      src: pyrTattooSocietyPhotoContest1990s,
+      w: 624,
+      h: 800,
+      alt: "Typed letter in a black tattoo frame: the Tattoo Society of New York's photo contest at the infamous Pyramid Club",
+      credit: "The Tattoo Society of New York's photo contest, invitation, Pyramid Club, c. 1990s - Gallery 98",
+      href: "https://gallery98.org/2018/tattoo-society-of-new-york-clayton-patterson-march-photo-contest-invite-c-1990s/",
+    },
+    {
+      src: pyrBullysMudCityManglers2003,
+      w: 581,
+      h: 800,
+      alt: "Cartoon card of a grinning punk with drinks: NY Decay and Punk Magazine present the Bullys and the Mud City Manglers - get ready to party!",
+      credit: "The Bullys and the Mud City Manglers, presented by NY Decay and Punk Magazine, card, Pyramid, 2003 - Gallery 98",
+      href: "https://gallery98.org/2026/the-bullys-the-mud-city-manglers-presented-by-ny-decay-punk-magazine-pyramid-card-2003/",
+    },
+  ],
   tunnel: [
     {
       src: tnPrivateOpeningBasement1986,
