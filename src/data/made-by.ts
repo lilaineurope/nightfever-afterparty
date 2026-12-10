@@ -219,7 +219,7 @@ export const MADE_BY: Record<string, Maker[]> = {
   "Party Monster": [...WOW("Directed it", 2003), m("James St. James", "Wrote the book it's based on", 2003), m("Michael Alig", "About them")],
   "Party Monster: The Shockumentary": [...WOW("Made it", 1998), m("Thairin Smothers", "Worked on it", 1998), m("Michael Alig", "About them")],
   "Pickle Surprise": [m("Tom Rubnitz", "Made it", 1989)],
-  "Strawberry Shortcut": [m("Tom Rubnitz", "Made it")],
+  "Strawberry Shortcut": [m("Tom Rubnitz", "Made it", 1989)],
   "Picnic (1955)": [m("William Holden", "Starred in it", 1955), m("Kim Novak", "Starred in it", 1955)],
   "Pink Floyd – The Wall": [m("Alan Parker", "Directed it", 1982), m("Nell Campbell", "In it", 1982)],
   "Places in the Heart": [m("John Malkovich", "In it", 1984)],
