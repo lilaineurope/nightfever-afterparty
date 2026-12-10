@@ -36,6 +36,31 @@ export type PersonProfile = {
   venueLibrary?: false;
   /** Lisa's rule is two quotes per guest; a page can go higher when she says so (Kim: Mickey x3, Lisa 21 Nov 2026). */
   maxPerGuest?: number;
+  /** MUSIC PAGES (Lisa, 11 Dec 2026, The Fabulous Pop Tarts: "we need to build poptarts properly first"): a band's own
+   *  records, oldest first, each an LP sleeve (styleguide: music = LP) in "<first>'s records"; the one marked `head` is
+   *  taped into the page header next to the name card. Release facts from a record database, named in `source` - never
+   *  guessed. The sleeve is the real one from src/data/song-sleeves.json (key "<band> – '<title>'"); without it the LP
+   *  shows its stamp on plain paper, never invented art. `video`: a YouTube id from `videos` - the sleeve gets the pink ▶. */
+  records?: MusicRecord[];
+  /** Facts on the header's name card (music pages): [label, text], names in the text link to their pages. */
+  facts?: [string, string][];
+};
+
+export type MusicRecord = {
+  title: string;
+  year: string;
+  /** "Single", "Album" - what it was; the LP tag shows it. */
+  kind: string;
+  label: string;
+  /** Catalogue number, as printed. */
+  cat?: string;
+  /** One line on the record: who is on it, how it comes up on the show. */
+  line?: string;
+  source: string;
+  video?: string;
+  head?: boolean;
+  /** Filled in on the server (card-view.server.ts): the real sleeve and its credit, when song-sleeves.json has one. */
+  sleeve?: { src: string; credit: string } | undefined;
 };
 
 export const PERSON_PROFILES: Record<string, PersonProfile> = {
@@ -3215,7 +3240,27 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
       { episode: "s06e01", who: "Fenton Bailey", time: "00:50:24", context: "Fenton on the publishing deal", quote: "World of Wonder's roster of the Pop Tarts wasn't exactly making it very much money, but we did have a publishing deal and that's how we were able to buy a fax machine." },
       { episode: "s04e07", who: "Randy Barbato", time: "00:01:38", context: "James asks Trey if he gave the Pop Tarts their first job as DJs", quote: "It was our first and last DJing gig." },
     ],
-    videos: [{ id: "QCRKfmGvnbE", title: "Lady Bunny on stage with The Pop Tarts at Danceteria, 1985 (Nelson Sullivan)" }],
+    // Built properly as the first MUSIC PAGE (Lisa, 11 Dec 2026): name-card facts, their three records as LP sleeves (facts from
+    // Discogs and elvinyl: New York City Beat 12 PER 3903, 1985; Age of the Thing WOW 23, 1988; Gagging on the Lovely
+    // Extravaganza POP23, 1992) and the band on stage and in their own videos.
+    facts: [
+      ["The band", "Fenton Bailey (synths, drum machines) and Randy Barbato (vocals, guitar)"],
+      ["Records", "1985–1992 - on Personal Records, then their own label World of Wonder, then Funtone USA"],
+      ["On stage", "Pyramid Club, Danceteria, Limelight, Hippodrome (London)"],
+    ],
+    records: [
+      { title: "New York City Beat", year: "1985", kind: "Single", label: "Personal Records", cat: "12 PER 3903", line: "Their first single - on Personal Records, George Kranz's US label too, as Fenton tells it.", source: "catalogue number: elvinyl; label: Fenton on the show (S3E3)" },
+      { title: "Age of the Thing", year: "1988", kind: "Album", label: "World of Wonder", cat: "WOW 23", line: "The first record on their own label, World of Wonder: Tish & Snooky on backing vocals, Gabriel Rotello on piano.", source: "Discogs", head: true },
+      { title: "Gagging on the Lovely Extravaganza", year: "1992", kind: "Album", label: "Funtone USA", cat: "POP23", line: "With RuPaul on \"Whore\" and \"Theme from Voyeurvision\", and Tish & Snooky on backing vocals again.", source: "Discogs", video: "S64WsWNKqOQ" },
+    ],
+    videos: [
+      { id: "QCRKfmGvnbE", title: "Lady Bunny on stage with The Pop Tarts at Danceteria, 1985 (Nelson Sullivan)" },
+      { id: "YarW6-f3Tb0", title: "The Fabulous Pop Tarts \"Hollywood Wives\" at Limelight NYC, mid-1980s" },
+      { id: "nHbhvujAhhU", title: "The Pop Tarts \"Flaunt It Club\" at Limelight, 30 November 1986" },
+      { id: "bIh1UsvYcDA", title: "Lady Bunny go-go dances with the Pop Tarts at Danceteria (Nelson Sullivan)" },
+      { id: "S64WsWNKqOQ", title: "The Fabulous Pop Tarts \"Whore\", featuring RuPaul" },
+      { id: "NvzXDXALJls", title: "The Fabulous Pop Tarts \"International Twinkie Song\"" },
+    ],
   },
   "laurie-pike": {
     story:

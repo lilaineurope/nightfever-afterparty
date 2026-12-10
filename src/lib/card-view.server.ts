@@ -17,7 +17,7 @@ import { CLUB_PROFILES } from "@/data/club-profiles";
 import { ALSO_AT, CLUB_PARTS, NIGHT_PARTS, nightKind, type NightPart } from "@/data/club-parts";
 import { NIGHT_MEDIA, NIGHT_QUOTES } from "@/data/night-media";
 import { PERSON_PORTRAITS } from "@/data/person-portraits";
-import { PERSON_PROFILES } from "@/data/person-profiles";
+import { PERSON_PROFILES, type PersonProfile } from "@/data/person-profiles";
 import { DIARY_PAGES } from "@/data/diaries";
 import { COLUMN_PAGES } from "@/data/column-articles";
 import { polaroidThumb } from "@/lib/polaroids";
@@ -376,6 +376,8 @@ function cardView(e: Entity): CardView {
   // Stories and timelines link the names in them (A6, Lisa 27 Nov 2026): record those links for the page.
   for (const t of [club?.story, mem?.story, profile?.story, diaryPage?.story, ...(club?.timeline ?? []).map((x) => x[1]), ...(mem?.timeline ?? []).map((x) => x[1]), ...(profile?.timeline ?? []).map((x) => x[1])])
     if (t) L.text(t, e.name);
+  // Music pages: the records' lines and the name-card facts link their names too (Lisa, 11 Dec 2026, Pop Tarts).
+  for (const t of [...(profile?.records ?? []).map((r) => r.line), ...(profile?.facts ?? []).map((f) => f[1])]) if (t) L.text(t, e.name);
   for (const n of [...(club?.also?.names ?? []), ...(mem?.also?.names ?? []), ...(profile?.also?.names ?? [])]) L.name(n);
   mem?.liftedUp.forEach(L.name);
   mem?.rooms.forEach(L.name);
@@ -563,10 +565,13 @@ function cardView(e: Entity): CardView {
     clubRank,
     clubLib,
     pic,
-    profile: roomsShown(
-      profile?.videos?.length && e.category !== "Person"
-        ? { ...profile, videos: [...profile.videos, ...filmedAt(e.slug).filter((v) => !profile.videos!.some((x) => x.id === v.id))] }
-        : profile,
+    profile: withRecordSleeves(
+      roomsShown(
+        profile?.videos?.length && e.category !== "Person"
+          ? { ...profile, videos: [...profile.videos, ...filmedAt(e.slug).filter((v) => !profile.videos!.some((x) => x.id === v.id))] }
+          : profile,
+      ),
+      e.name,
     ),
     diary,
     column,
@@ -594,6 +599,19 @@ function cardView(e: Entity): CardView {
     connector: connectorRank(e.slug),
     share: SHARE_PICTURES.has(e.slug),
     links: L.data,
+  };
+}
+
+/** Music pages (Lisa, 11 Dec 2026, Pop Tarts): each record gets its real sleeve when song-sleeves.json has one, keyed
+ *  "<band> – '<title>'" like the Jukebox ("The Fabulous Pop Tarts – 'Age of the Thing'"). */
+function withRecordSleeves(p: PersonProfile | null, band: string): PersonProfile | null {
+  if (!p?.records?.length) return p;
+  return {
+    ...p,
+    records: p.records.map((r) => {
+      const s = songSleeve(band, r.title);
+      return s ? { ...r, sleeve: { src: s.src, credit: s.credit } } : r;
+    }),
   };
 }
 

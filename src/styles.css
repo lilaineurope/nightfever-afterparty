@@ -2635,3 +2635,13 @@ a.nf-name:focus-visible {
   box-shadow: 6px 7px 0 #111;
 }
 .club-bgs-credit { margin-top: 1.5rem; font-size: 11px; line-height: 1.5; color: #6b6460; text-align: center; }
+/* Music pages (Lisa, 11 Dec 2026, Pop Tarts): the band's LP taped into the header like a Library cover - straight, the
+   record half out of its sleeve on the right, the credit strip under it. */
+.card-cover-lp { width: min(230px, 58vw); margin-right: 18%; }
+.card-cover-lp .nf-lp-sl { border-width: 3px; box-shadow: 7px 8px 0 #111; }
+.card-cover-lp .nf-lp-sl img { border: 0; box-shadow: none; background: none; }
+.card-cover-lp .nf-lp-disc, .card-cover-lp .nf-lp:hover .nf-lp-disc { transform: translateX(34%); }
+.card-cover-lp .nf-lp-st b { font-size: 22px; }
+.card-cover-lp .nf-lp-st small { font-size: 11px; }
+.card-cover-lp figcaption { position: relative; z-index: 2; }
+@media (min-width: 900px) { .card-cover-lp { width: 330px; margin-right: 120px; } }
