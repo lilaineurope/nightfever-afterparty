@@ -63,6 +63,9 @@ import stud from "@/assets/club-tickets/stud.webp";
 import bonSoir from "@/assets/club-tickets/bon-soir.webp";
 import twilo from "@/assets/club-tickets/twilo.webp";
 import milkBar from "@/assets/club-tickets/milk-bar.webp";
+import ritz from "@/assets/club-tickets/ritz.webp";
+import underground from "@/assets/club-tickets/underground.webp";
+import blitzClub from "@/assets/club-tickets/blitz-club.webp";
 import regines from "@/assets/club-tickets/re-gine-s.webp";
 import areaJoeDolceCardAreaNightclubMid1980s1 from "@/assets/club-tickets/area-joe-dolce-card-area-nightclub-mid-1980s.webp";
 import areaHalloweenPoster1980s2 from "@/assets/club-tickets/area-halloween-poster-1980s.webp";
@@ -477,6 +480,37 @@ export const CLUB_TICKETS: Record<string, ClubTicket> = {
     alt: "Milk Bar's peach invitation card for Pop Art, curated by Baird Jones, Friday 4 November 1988, at 22 7th Ave. South",
     credit: "Card: Milk Bar, 1988. Courtesy Gallery 98",
     href: "https://gallery98.org/2018/milk-bar-baird-jones-pop-art-card-1988/",
+  },
+  // The Ritz, the Underground and the Blitz (work tiles on the living people pages, 10 Dec 2026): no free photo of the clubs
+  // themselves, so their buildings. The Ritz ran 1980-89 in Webster Hall on East 11th Street (photo of today's facade).
+  ritz: {
+    src: ritz,
+    w: 640,
+    h: 800,
+    pos: "center 50%",
+    alt: "The red-brick Webster Hall on East 11th Street, home of the Ritz from 1980 to 1989, with its green entrance canopy",
+    credit: "Photo: Epicgenius, July 2025, CC BY-SA 4.0 (Wikimedia Commons), cropped",
+    href: "https://commons.wikimedia.org/wiki/File:East_Village_Manhattan_Jul_2025_128.jpg",
+  },
+  // The Underground, 860 Broadway at East 17th Street: the city's tax photo of the building, taken 1983-88, the club's own years.
+  underground: {
+    src: underground,
+    w: 640,
+    h: 800,
+    pos: "center 50%",
+    alt: "860 Broadway at East 17th Street, home of the Underground, in the city's tax photo from the mid-1980s",
+    credit: "Photo: New York City Department of Finance tax photo, 1983-88, public domain (Wikimedia Commons), cropped",
+    href: "https://commons.wikimedia.org/wiki/File:860-Broadway-NY-Tax-Photo.jpg",
+  },
+  // The Blitz, 4 Great Queen Street, Covent Garden (1979-80): the blue house today, with the Spandau Ballet plaque by the door.
+  "blitz-club": {
+    src: blitzClub,
+    w: 640,
+    h: 800,
+    pos: "center 50%",
+    alt: "The blue house at 4 Great Queen Street in Covent Garden, once the Blitz Club, with its plaque beside the door",
+    credit: "Photo: Spudgun67, 2019, CC BY-SA 4.0 (Wikimedia Commons), cropped",
+    href: "https://commons.wikimedia.org/wiki/File:Site_of_the_Blitz_Club_-_4_Great_Queen_Street_London_WC2B_5DJ.jpg",
   },
   // Régine's (Lisa, 28 Nov 2026, picked "New card drawn with Gemini"): the only real card found is LeRoy Neiman's own member
   // card (LeRoy Neiman Foundation, ask their archivist), so this one is drawn - not a copy of it.
