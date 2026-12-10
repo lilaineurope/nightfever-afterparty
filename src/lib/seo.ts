@@ -193,6 +193,11 @@ export const SCREEN_SEARCH: Record<string, { lead: string; alternateName?: strin
     lead: "The Real Housewives of New York City (RHONY) started on Bravo on 4 March 2008, with Bethenny Frankel, Luann de Lesseps, Ramona Singer and Jill Zarin.",
     alternateName: "RHONY",
   },
+  // Search pages, 10 Dec 2026: "sweet charity" 22 impressions a week, no click (2-8 Dec). A film query, so the snippet
+  // says what the film is first (the page's own cast and team), then how it comes up on the show (S4E9, 00:08:30).
+  "sweet-charity": {
+    lead: "Sweet Charity (1969), Bob Fosse's first film as director: Shirley MacLaine as a New York dance-hall hostess - and Smithereens ending on a Sweet Charity note.",
+  },
 };
 
 /** A page title Google shows whole (SEO check, 29 Nov 2026: 521 titles were cut off): the first of `mains` that fits in
@@ -336,7 +341,9 @@ export function episodeHead(id: string, references: number) {
 
 // Research notes in a story line ("No Wikipedia page; links to WOW", "Article not found online") explain where a
 // link goes - useful in the reference list, not in a search result. cardDescription() leaves them out.
-const NOTE = /\b(wikipedia|links? (is )?to|link goes to|not (found|confirmed) online|no page|page of (its|his|her|their) own|has no page)\b/i;
+// "covered on the WOW page" (search pages, 10 Dec 2026): the Pop Tarts' snippet read "Fenton and Randy's band. covered on
+// the WOW page." once "No page of their own;" had gone.
+const NOTE = /\b(wikipedia|links? (is )?to|link goes to|not (found|confirmed) online|no page|page of (its|his|her|their) own|has no page|covered (on|by) the [^.;]* page)\b/i;
 
 /** Drop research notes and "Likewise"-style openers from a story line; "" when nothing readable is left. */
 // A full stop after "St." (St. Marks Place), "Dr.", "Mr.", "No." or an initial ("J. Edgar") doesn't end a sentence - the

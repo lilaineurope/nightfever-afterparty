@@ -242,6 +242,10 @@ export const ROLE_LINES: Record<string, string> = {
   "venus-xtravaganza": "House of Xtravaganza, Paris Is Burning",
   // Search pages, 7 Dec 2026: Italian visitors on the Palladium pages landed here; the title read "Jennifer Rubell - Person".
   "jennifer-rubell": "food artist, Steve Rubell's niece",
+  // Search pages, 10 Dec 2026 (Search Console 2-8 Dec): "house of magnifique" 31 impressions, no click, title read
+  // "House of Magnifique - Organisation"; "the fabulous pop tarts" got its first click, title read "... - Music".
+  "house-of-magnifique": "voguing house of the New York ball scene",
+  "fabulous-pop-tarts": "Fenton Bailey & Randy Barbato's band",
 };
 
 // The search snippet in our own words, where the page's first story line makes a poor one (search pages, 7 Dec 2026).
@@ -268,4 +272,12 @@ export const SEARCH_DESCRIPTIONS: Record<string, string> = {
   // /explore/tunnel, 68 impressions without a click (1-7 Dec): the line was cut at "named for its main room". Where it
   // was, the train tracks and the two eras people search it for (club page story, src/data/club-profiles.ts).
   tunnel: "New York club (1986–2001) on Twelfth Avenue, train tracks in its floor; the Club Kids began in its basement, Peter Gatien ran it from 1992.",
+  // Search pages, 10 Dec 2026 (Search Console 2-8 Dec). "house of magnifique" 31 impressions, no click: the line was
+  // "One of the houses at the Love Ball." Now from its new story (src/data/person-profiles.ts, from the episodes).
+  "house-of-magnifique": "voguing house of New York's late-80s ball scene - Michelle Visage's house, Cesar Valentino its father, at the first Love Ball in 1989.",
+  // "the fabulous pop tarts", first click: the line read "Fenton and Randy's band. covered on the WOW page." (a research note).
+  "fabulous-pop-tarts": "Fenton Bailey and Randy Barbato's band at the Pyramid and Danceteria; no label would sign them, so they started one: World of Wonder.",
+  // /explore/cbgb, 60 impressions without a click (2-8 Dec): the line opened on country, bluegrass and blues. What people
+  // search it for first - punk, the Bowery, the bands - from the club page's own timeline and its "Told us about it" list.
+  cbgb: "the punk club at 315 Bowery (1973–2006) where Television, the Ramones, Blondie and Patti Smith started out - and Night Fever guests' own nights there.",
 };

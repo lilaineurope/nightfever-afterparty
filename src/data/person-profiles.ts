@@ -3168,6 +3168,55 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
       { id: "IfSmZcH1Opo", title: "Night Fever with Luis Xtravaganza Camacho (S1E8, WOW Presents)" },
     ],
   },
+  // Search pages, 10 Dec 2026 (Search Console 2-8 Dec): "house of magnifique" 31 impressions without a click on a page that
+  // only said "One of the houses at the Love Ball", and "the fabulous pop tarts" got its first click on a page with no
+  // story. Story and timeline from the episode rows; quotes from the transcripts (S2E3, S4E7 and S6E1 in the project
+  // files, the rest already on the site and checked before).
+  "house-of-magnifique": {
+    first: "the House",
+    story:
+      "A voguing house of New York's late-80s ball scene - the Xtravaganzas' sister house, as Luis remembers it. Michelle Visage found the Magnifiques on the Christopher Street piers, Cesar Valentino became her house father and pulled her into her first ball, and she vogued with them at the first Love Ball in 1989. James remembers Red Zone giving its floor over to the Xtravaganzas and the Magnifiques right before Vogue and Paris Is Burning, and Christina Visca names it among the houses that made the Sound Factory home.",
+    timeline: [
+      ["Late 80s", "Michelle Visage meets the Magnifiques on the Christopher Street piers; Cesar Valentino becomes her house father"],
+      ["Late 80s", "Cesar pulls Michelle onto the floor for her first ball, in Fem Queen Vogue"],
+      ["10 May 1989", "Walks the first Love Ball at Roseland, the Magnifiques in outfits they made themselves"],
+      ["Late 80s", "Red Zone gives its floor over to the Xtravaganzas and the Magnifiques, right before Vogue and Paris Is Burning"],
+      ["1989–95", "One of the houses that make the Sound Factory home"],
+    ],
+    liftedUp: ["Michelle Visage"],
+    rooms: ["Christopher Street", "Love Ball", "Red Zone", "Sound Factory", "Voguing"],
+    also: { heading: "The Magnifiques and the other houses", names: ["Cesar Valentino", "Michelle Visage", "Miguel Magnifique", "Frankie Magnifique", "Jerome Pendavis", "House of Xtravaganza", "House of Ninja", "Willi Ninja", "House of Omni", "House of Adonis", "Paris Is Burning"] },
+    said: [
+      { episode: "s02e01", who: "Michelle Visage", time: "00:13:14", context: "Michelle on the piers, when the Magnifiques saw her", quote: "And I didn't know what it was, but I knew that I wanted to be a part of the house. Everybody wanted to be an Xtravaganza. Xtravaganza paid me no mind, but the Magnifiques saw me and I was like, yeah, I want to do this." },
+      { episode: "s02e01", who: "Michelle Visage", time: "00:32:00", context: "Michelle walked the first Love Ball with the House of Magnifique", quote: "And yeah, vogued with the Magnifiques and had my knee pads on, had my blonde ponytail on... We dressed ourselves because we weren't high profile like the other houses were." },
+      { episode: "s02e03", who: "James St. James", time: "00:41:30", context: "James to Susanne Bartsch about the first Love Ball", quote: "And you had all the different houses there. You had Omni and Magnifique and Xtravaganza and Adonis and everybody." },
+      { episode: "s06e06", who: "James St. James", time: "00:32:41", context: "James to Lincoln Palsgrove IV about Red Zone", quote: "It was sort of right before Vogue and Paris Is Burning and everything. When those kids were just red hot and we sort of gave the club over to them, the Xtravaganzas, the Magnifiques." },
+    ],
+  },
+  "fabulous-pop-tarts": {
+    first: "the band",
+    story:
+      "Fenton Bailey and Randy Barbato's band, born at NYU film school: Fenton spent his tuition money on synths and drum machines, and Randy could sing and play the guitar. They played the Pyramid Club basement, Danceteria and Fat Tony's night at the London Hippodrome, with Tish & Snooky on backing vocals and Michael Musto telling everyone to go and see them. No record company would sign them, so in 1988 they started their own and signed themselves: World of Wonder.",
+    timeline: [
+      ["Film school", "Fenton and Randy meet in the hallways of the NYU film school on Seventh Street; Arnie Baskin puts them in the same class"],
+      ["Film school", "Fenton spends his tuition money on synths and drum machines - the band begins"],
+      ["c. 1984", "Their first and last DJ gig: Trey Speegle's Straight to Hell night at the Pyramid"],
+      ["1985", "On stage at Danceteria with Lady Bunny, on Nelson Sullivan's tape"],
+      ["1988", "No record company will sign them, so they start one and sign themselves: World of Wonder"],
+      ["Late 80s", "Suz signs them to Columbia Pictures Music; the publishing deal buys World of Wonder its fax machine"],
+    ],
+    liftedUp: [],
+    rooms: ["New York University", "Pyramid Club", "Danceteria", "Hippodrome (London)", "Straight to Hell night at the Pyramid", "Personal Records", "Columbia Pictures Music", "World of Wonder (WOW)", "Manhattan Cable"],
+    also: { heading: "The band and its friends", names: ["Fenton Bailey", "Randy Barbato", "Michael Musto", "Trey Speegle", "Tish & Snooky", "Lady Bunny", "John Sex", "DJ Fat Tony", "Tasty Tim", "George Kranz", "Suz (Columbia Pictures Music)", "Arnold 'Arnie' Baskin", "RuPaul"] },
+    said: [
+      { episode: "s06e01", who: "James St. James", time: "00:18:30", context: "James on who told him to watch the Pop Tarts", quote: "Musto was very into the Pop Tarts and he was always telling me, watch the Pop Tarts, we've got to go to the Pop Tarts show, they're DJing, they're performing here, they're doing that. Musto was very much a champion of you guys and he put it in my head that you guys were people to watch." },
+      { episode: "s06e01", who: "James St. James", time: "00:48:13", context: "Fenton asks James if he ever saw the Pop Tarts live", quote: "Yes, I've seen you... I used to call you the poor man's Tears for Fears." },
+      { episode: "s06e01", who: "Fenton Bailey", time: "00:49:48", context: "Fenton on how World of Wonder began", quote: "World of Wonder began actually as a record company, because as the Pop Tarts, no record company would sign us. So we started a record company and signed ourselves." },
+      { episode: "s06e01", who: "Fenton Bailey", time: "00:50:24", context: "Fenton on the publishing deal", quote: "World of Wonder's roster of the Pop Tarts wasn't exactly making it very much money, but we did have a publishing deal and that's how we were able to buy a fax machine." },
+      { episode: "s04e07", who: "Randy Barbato", time: "00:01:38", context: "James asks Trey if he gave the Pop Tarts their first job as DJs", quote: "It was our first and last DJing gig." },
+    ],
+    videos: [{ id: "QCRKfmGvnbE", title: "Lady Bunny on stage with The Pop Tarts at Danceteria, 1985 (Nelson Sullivan)" }],
+  },
   "laurie-pike": {
     story:
       "Downtown's hostess with a microphone: she hosted Manhattan Cable, the cable show about New York nights, and at the first Love Ball in 1989 she was the MC for the cameras, as Randy and Fenton remember it.",
