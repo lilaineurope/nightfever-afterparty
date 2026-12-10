@@ -214,6 +214,20 @@ const dt: ClubNight = {
     { id: "D3zkX-Am4o4", title: "Madonna - Danceteria" },
     { id: "P4kE8CNvoOw", title: "Soft Cell - Danceteria" },
     { id: "xyiG9P_Vc7A", title: "Desperately Seeking Susan (1985) - the Into the Groove scene, shot at Danceteria" },
+    { id: "MXK-FlE4dAk", title: "Follow the Sound: Nelson George on Danceteria at 30 West 21st Street" },
+  ],
+  // Filmed at Danceteria (Mac hunt 9-10 Dec 2026, every clip embeddable). Left out: "Nude Faces of 1985" (not watched through
+  // yet), a No Entiendes clip that does not say which club, a 2nd copy of Everybody, and the Pop Tarts tape (in On film).
+  stageClips: [
+    { id: "CORvtt6JTTA", title: "Madonna sings Everybody at Haoui Montaug's No Entiendes, 16 Dec 1982", who: ["Madonna", "Haoui Montaug", "Martin Burgoyne"] },
+    { id: "T4CwRRo9FYE", title: "Pulsallama live at Danceteria - Foghorn", who: ["Pulsallama", "Ann Magnuson"] },
+    { id: "O8EAdUWjXwA", title: "Klaus Nomi - After the Fall, Danceteria 1983", who: ["Klaus Nomi"] },
+    { id: "ILVyrsjequY", title: "RuPaul and Ruth Polsky at Danceteria - Nelson Sullivan", who: ["RuPaul"] },
+    { id: "fSyRjR3WMLs", title: "Danceteria in the daytime: RuPaul's soundcheck - Nelson Sullivan", who: ["RuPaul"] },
+    { id: "h-XF2S_yf7Y", title: "Tish Gervais at Danceteria, 1986 - Nelson Sullivan", who: ["Tish Gervais"] },
+    { id: "bIh1UsvYcDA", title: "Lady Bunny go-go dances with the Pop Tarts at Danceteria - Nelson Sullivan", who: ["Lady Bunny"] },
+    { id: "xiMemUGirVE", title: "Backstage with the stars of Scott Wittman's Peter Pan at Danceteria, 1983 - Nelson Sullivan", who: ["John Sex"] },
+    { id: "H-1EO680IyM", title: "Brian Damage's Danceteria Egyptian Go Go Corps de Ballet" },
   ],
   sources: [
     { key: "K", label: "Mark Kamins interview (Red Bull Music Academy, 2014)", href: "https://daily.redbullmusicacademy.com/2014/02/mark-kamins-interview" },
