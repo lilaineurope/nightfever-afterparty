@@ -79,6 +79,8 @@ const INSIDE: Record<string, string> = {
   // Breakfast in Bed birthday, held at Area (and the Palladium).
   "christina-and-junior-take-over-the-world": "world",
   "breakfast-in-bed-with-boy-george": "area",
+  // Living people baseline, run 10 Dec 2026: Grace Jones's party, one of the Palladium memories in S01E07.
+  "grace-jones-party-at-the-palladium": "palladium",
 };
 /** An event whose own invitation or poster is one of its club's pieces (MORE_PIECES): club slug + the piece's party. */
 const EVENT_PIECE: Record<string, [string, string]> = {
