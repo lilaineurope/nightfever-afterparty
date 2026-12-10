@@ -1009,6 +1009,7 @@ const HAND: Record<string, ItemStory> = {
   },
   rize: {
     intro: "David LaChapelle's 2005 documentary about clowning and krumping, two dance styles from South Central Los Angeles, and the Battlezone contest where they meet.",
+    film: { id: "xmqKlVaKvE4", title: "Rize (2005) - the trailer", channel: "David Coelho" },
     reviews: [],
     facts: [
       { label: "Out", value: "24 June 2005 (US)" },
@@ -1053,6 +1054,7 @@ const HAND: Record<string, ItemStory> = {
   },
   "a-view-to-a-kill": {
     intro: "The 1985 James Bond film, Roger Moore's last as Bond. Grace Jones plays May Day, Max Zorin's lover and henchwoman.",
+    film: { id: "_8FEJSxlzTY", title: "A View to a Kill (1985) - the trailer", channel: "Sidemor John" },
     reviews: [],
     facts: [
       { label: "Out", value: "24 May 1985 (US)" },
@@ -1065,6 +1067,7 @@ const HAND: Record<string, ItemStory> = {
   },
   "grace-jones-bloodlight-and-bami": {
     intro: "Sophie Fiennes's 2017 documentary about Grace Jones: at home with her family in Jamaica, making her album Hurricane and on stage in Paris and New York.",
+    film: { id: "_6Lq_xr8MIY", title: "Grace Jones: Bloodlight and Bami - the official trailer", channel: "Trafalgar Releasing" },
     reviews: [],
     facts: [
       { label: "First shown", value: "Toronto International Film Festival, 7 September 2017" },
@@ -1093,6 +1096,7 @@ const HAND: Record<string, ItemStory> = {
   },
   moonstruck: {
     intro: "Norman Jewison's 1987 romantic comedy set in Brooklyn. Cher plays Loretta Castorini, a widowed bookkeeper, and won the Oscar for best actress.",
+    film: { id: "cYsLiOQdBeA", title: "Moonstruck (1987) - the trailer", channel: "Trailer World" },
     reviews: [],
     facts: [
       { label: "Out", value: "18 December 1987 (US)" },
@@ -1151,6 +1155,7 @@ const HAND: Record<string, ItemStory> = {
   },
   "kenny-scharf-when-worlds-collide": {
     intro: "A 2020 documentary about Kenny Scharf, from the East Village and Club 57 with Keith Haring to his painting today, directed by Max Basch and his daughter Malia Scharf.",
+    film: { id: "nDO7vVHykkc", title: "Kenny Scharf: When Worlds Collide - the trailer", channel: "Moviefone" },
     reviews: [],
     facts: [
       { label: "Out", value: "2020" },
@@ -1162,6 +1167,7 @@ const HAND: Record<string, ItemStory> = {
   },
   "kramer-vs-kramer": {
     intro: "Robert Benton's 1979 film about a divorce and a custody fight in New York. Meryl Streep plays Joanna Kramer and won the Oscar for best supporting actress.",
+    film: { id: "OXw67SqTtNg", title: "Kramer vs. Kramer (1979) - the trailer", channel: "Umbrella Entertainment" },
     reviews: [],
     facts: [
       { label: "Out", value: "19 December 1979 (US)" },
@@ -1174,6 +1180,7 @@ const HAND: Record<string, ItemStory> = {
   },
   "iron-lady": {
     intro: "Phyllida Lloyd's 2011 film about Margaret Thatcher. Meryl Streep plays Thatcher and won her third Oscar, for best actress.",
+    film: { id: "9CR4l-OHwnI", title: "The Iron Lady (2011) - the trailer", channel: "TrailersPlaygroundHD" },
     reviews: [],
     facts: [
       { label: "Out", value: "6 January 2012 (UK), 19 January 2012 (US)" },
@@ -1186,6 +1193,7 @@ const HAND: Record<string, ItemStory> = {
   },
   "strange-history-of-don-t-ask-don-t-tell": {
     intro: "World of Wonder's 2011 documentary for HBO on the history of the US military's Don't Ask, Don't Tell policy. Directed by Fenton Bailey and Randy Barbato; Gabriel Rotello is one of the producers.",
+    film: { id: "9O9AOrFHt0U", title: "The Strange History of Don't Ask, Don't Tell - the trailer", channel: "HBODocs" },
     reviews: [],
     facts: [
       { label: "Out", value: "2011, HBO" },
@@ -1201,6 +1209,13 @@ const HAND: Record<string, ItemStory> = {
 /** One clip for a story that has no film of its own, shown as "Watch the clip" (Lisa, 24 Nov 2026: Blondie with Tish & Snooky -
  *  "use 1", the Hall of Fame thank-you; it is also in the S05E10 AFTERPARTY playlist). */
 const CLIPS: Record<string, NonNullable<ItemStory["film"]>> = {
+  // Living people baseline, run 10 Dec 2026: the records' own videos.
+  "marilyn-calling-your-name": { id: "tBbolfmVHJA", title: "Marilyn - Calling Your Name, the music video (1983)", channel: "The Marilyn Archives" },
+  "grace-jones-nightclubbing": { id: "Tc1IphRx1pk", title: "Grace Jones - Pull Up to the Bumper, from Nightclubbing (the official video)", channel: "GraceJonesVEVO" },
+  "grace-jones-slave-to-the-rhythm": { id: "Z0XLzIswI2s", title: "Grace Jones - Slave to the Rhythm (the video)", channel: "Oxygene 80" },
+  "iggy-pop-the-idiot": { id: "T14C1JXXafA", title: "Iggy Pop - Nightclubbing, from The Idiot", channel: "Halloweenjack84" },
+  "cher-believe": { id: "nZXRV4MezEw", title: "Cher - Believe (the official video)", channel: "Cher" },
+  "george-michael-freedom-90": { id: "diYAc7gB-0A", title: "George Michael - Freedom! '90 (the official video)", channel: "georgemichaelVEVO" },
   // Howie Pyro's bands (Lisa, 28 Nov 2026).
   "d-generation": { id: "5owZfoGwdAs", title: "D Generation - No Way Out (the video)", channel: "Official D Generation" },
   "d-generation-no-way-out": { id: "5owZfoGwdAs", title: "D Generation - No Way Out (the video)", channel: "Official D Generation" },

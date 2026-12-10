@@ -607,7 +607,11 @@ const RUN_10DEC: [string, string, MadeRole, number?][] = [
   ["Grace Jones", "Paradise Garage", "On stage there, body-painted by Keith Haring"],
   ["Grace Jones", "Grace Jones's Halloween concert at the Sound Factory", "Sang it, two hours", 1989],
   ["Grace Jones", "Grace Jones party at the Palladium", "Her party"],
+  // Rule 5: the places her, his and their videos show them working (YouTube descriptions, 10 Dec 2026).
+  ["Grace Jones", "Palladium", "On stage there, New Year's Eve", 1991],
   ["Iggy Pop", "Max's Kansas City", "On stage there with the Stooges"],
+  ["Iggy Pop", "The Ritz", "On stage there", 1986],
+  ["David LaChapelle", "Studio 54", "Worked there when he was starting out"],
   ["Cher", "The RuPaul Show", "A guest on it"],
   ["Kenny Scharf", "Club 57", "Showed Customized Appliances there", 1981],
   ["Kenny Scharf", "Palladium", "Made the Kenny Scharf room", 1985],
