@@ -505,8 +505,8 @@ export const CLUB_TICKETS: Record<string, ClubTicket> = {
   // Savage, Susanne Bartsch's first New York party (1986), in a small club under the Hotel Chelsea: the hotel's neon sign.
   savage: {
     src: savage,
-    w: 640,
-    h: 720,
+    w: 600,
+    h: 800,
     pos: "center 50%",
     alt: "The Hotel Chelsea's vertical neon sign at night; Savage was a small club under the hotel",
     credit: "Photo: Monteverde, May 2005, CC BY 2.5 (Wikimedia Commons), black edges added",
