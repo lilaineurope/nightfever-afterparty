@@ -244,8 +244,13 @@ export const ROLE_LINES: Record<string, string> = {
   "jennifer-rubell": "food artist, Steve Rubell's niece",
   // Search pages, 10 Dec 2026 (Search Console 2-8 Dec): "house of magnifique" 31 impressions, no click, title read
   // "House of Magnifique - Organisation"; "the fabulous pop tarts" got its first click, title read "... - Music".
-  "house-of-magnifique": "voguing house of the New York ball scene",
+  // Search pages, 11 Dec 2026: "michelle visage house of magnifique" is the query next to "house of magnifique" (84
+  // impressions 3-9 Dec, page position 6.5), so her name goes in the title too.
+  "house-of-magnifique": "Michelle Visage's voguing house",
   "fabulous-pop-tarts": "Fenton Bailey & Randy Barbato's band",
+  // Search pages, 11 Dec 2026: "drew elliott" 6 impressions, no click; the title read "Drew Elliott - Person". His Paper
+  // title from Wikipedia "Drew Elliott" (chief creative officer; left for MAC Cosmetics in 2019).
+  "drew-elliott": "Paper magazine's chief creative officer",
 };
 
 // The search snippet in our own words, where the page's first story line makes a poor one (search pages, 7 Dec 2026).
@@ -280,4 +285,7 @@ export const SEARCH_DESCRIPTIONS: Record<string, string> = {
   // /explore/cbgb, 60 impressions without a click (2-8 Dec): the line opened on country, bluegrass and blues. What people
   // search it for first - punk, the Bowery, the bands - from the club page's own timeline and its "Told us about it" list.
   cbgb: "the punk club at 315 Bowery (1973–2006) where Television, the Ramones, Blondie and Patti Smith started out - and Night Fever guests' own nights there.",
+  // Search pages, 11 Dec 2026: the line was "Started as a Paper intern - Mickey calls him the grandson to Kim's mum." (S4E2
+  // 00:44:53). Who he became, from his own page's timeline (Break the Internet, Paper, Nov 2014) and Wikipedia (MAC, 2019).
+  "drew-elliott": "Paper intern turned chief creative officer, behind Kim Kardashian's 2014 Break the Internet cover; later MAC's global creative director.",
 };
