@@ -897,6 +897,7 @@ const HAND: Record<string, ItemStory> = {
   // Living people baseline, run 11 Dec 2026 (rule 6: a work without a page gets one on its kind's baseline).
   "pink-flamingos": {
     intro: "John Waters's 1972 midnight-movie cult film, shot in and around Baltimore. Divine plays Babs Johnson, who lives in a trailer and is proud of her title; a rival couple, the Marbles, want it.",
+    film: { id: "z1DU0Vs2pq0", title: "Pink Flamingos (1972) - the original trailer", channel: "Trailer World" },
     reviews: [],
     facts: [
       { label: "Out", value: "17 March 1972 (premiere at the University of Baltimore)" },
@@ -918,6 +919,7 @@ const HAND: Record<string, ItemStory> = {
   },
   polyester: {
     intro: "John Waters's 1981 satire of the melodrama, set in a middle-class Baltimore suburb, with Divine as the housewife Francine Fishpaw. It came with Odorama: scratch-and-sniff cards the audience scratched when a number flashed on screen.",
+    film: { id: "ndt-QtXDxzc", title: "Polyester (1981) - the original trailer", channel: "Unseen Trailers" },
     reviews: [],
     facts: [
       { label: "Out", value: "29 May 1981" },
@@ -937,6 +939,7 @@ const HAND: Record<string, ItemStory> = {
   },
   "fleetwood-mac-rumours": {
     intro: "Fleetwood Mac's 1977 album, made while the band's couples were breaking up. Stevie Nicks wrote 'Dreams', the band's only US number one single, and 'Gold Dust Woman'. It won the Grammy for Album of the Year.",
+    film: { id: "Y3ywicffOj4", title: "Fleetwood Mac - Dreams, live in Paris 1980 (official video)", channel: "Fleetwood Mac" },
     reviews: [],
     facts: [
       { label: "Out", value: "4 February 1977" },
@@ -953,6 +956,7 @@ const HAND: Record<string, ItemStory> = {
   },
   "stevie-nicks-bella-donna": {
     intro: "Stevie Nicks's first solo album, 1981, made while she stayed in Fleetwood Mac. It went to number one in the US and has 'Edge of Seventeen' and her duets with Tom Petty and Don Henley.",
+    film: { id: "UmPgMc3R8zg", title: "Stevie Nicks - Edge of Seventeen (official video)", channel: "Stevie Nicks" },
     reviews: [],
     facts: [
       { label: "Out", value: "27 July 1981" },
@@ -968,6 +972,7 @@ const HAND: Record<string, ItemStory> = {
   },
   "deee-lite-world-clique": {
     intro: "Deee-Lite's first album, 1990, with 'Groove Is in the Heart'. The sleeve was art-directed and designed by Nick Egan, with hand lettering by Tabboo!.",
+    film: { id: "etviGf1uWlg", title: "Deee-Lite - Groove Is in the Heart (official video)", channel: "Deee-Lite" },
     reviews: [],
     facts: [
       { label: "Out", value: "7 August 1990" },
@@ -988,6 +993,7 @@ const HAND: Record<string, ItemStory> = {
   },
   "keeping-up-with-the-kardashians": {
     intro: "The E! reality series about the Kardashian-Jenner family, created by Ryan Seacrest: 20 seasons from 2007 to 2021.",
+    film: { id: "41C8CbMyFDo", title: "Keeping Up with the Kardashians - season 1 trailer", channel: "Universal Pictures Home Entertainment UK" },
     reviews: [],
     facts: [
       { label: "On air", value: "14 October 2007 to 20 June 2021, on E!" },

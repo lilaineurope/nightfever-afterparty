@@ -577,6 +577,12 @@ const RUN_11DEC: [string, string, MadeRole, number?][] = [
   ["Tabboo!", "Pyramid float at the Pride parade", "Made it, with Linda Simpson", 1986],
   ["Tabboo!", "Wigstock", "On stage there"],
   ["Tabboo!", "Wigstock: The Movie", "In it", 1995],
+  // Rule 5: places their videos show them working (YouTube descriptions, 11 Dec 2026): Nelson Sullivan's tapes of Kenny Kenny
+  // on Susanne Bartsch's door at the Copacabana and of Tabboo!'s puppet show in the Limelight chapel; Alice O'Malley's tape
+  // of Kenny Kenny's party at Happy Valley, 2006.
+  ["Kenny Kenny", "Copacabana", "On the door, for Susanne Bartsch"],
+  ["Kenny Kenny", "Happy Valley (New York)", "His party there", 2006],
+  ["Tabboo!", "Limelight", "Put on a puppet show in the chapel"],
 ];
 for (const [who, work, role, year] of RUN_11DEC) (MADE_BY[work] ??= []).push(m(who, role, year));
 
