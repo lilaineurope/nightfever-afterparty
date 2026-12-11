@@ -63,6 +63,9 @@ import stud from "@/assets/club-tickets/stud.webp";
 import bonSoir from "@/assets/club-tickets/bon-soir.webp";
 import twilo from "@/assets/club-tickets/twilo.webp";
 import milkBar from "@/assets/club-tickets/milk-bar.webp";
+import happyValley from "@/assets/club-tickets/happy-valley.webp";
+import savage from "@/assets/club-tickets/savage.webp";
+import quick from "@/assets/club-tickets/quick.webp";
 import regines from "@/assets/club-tickets/re-gine-s.webp";
 import areaJoeDolceCardAreaNightclubMid1980s1 from "@/assets/club-tickets/area-joe-dolce-card-area-nightclub-mid-1980s.webp";
 import areaHalloweenPoster1980s2 from "@/assets/club-tickets/area-halloween-poster-1980s.webp";
@@ -358,6 +361,16 @@ export type ClubTicket = {
   party?: string;
 };
 
+const QUICK = {
+    src: quick,
+    w: 640,
+    h: 800,
+    pos: "center 50%",
+    alt: "The red-brick stable at 157 Hudson Street, seen from Hubert Street: Area, then Rudolf Piper's Quick",
+    credit: "Photo: Kidfly182, July 2022, CC BY-SA 4.0 (Wikimedia Commons), cropped",
+    href: "https://commons.wikimedia.org/wiki/File:Tribeca_Manhattan_July_2022_123.jpg",
+  };
+
 export const CLUB_TICKETS: Record<string, ClubTicket> = {
   // Xenon (Lisa, 27 Nov 2026: "cover for xenon", "cross reference to library"): the original Everybody Hates Punk poster the
   // Xenon club polaroid was made from - Tad Shaffer's party, 29 October 1978, hand-lettered over a newspaper page.
@@ -478,6 +491,30 @@ export const CLUB_TICKETS: Record<string, ClubTicket> = {
     credit: "Card: Milk Bar, 1988. Courtesy Gallery 98",
     href: "https://gallery98.org/2018/milk-bar-baird-jones-pop-art-card-1988/",
   },
+  // Happy Valley, Savage, Quick (living people baseline run 11 Dec 2026, Kenny Kenny's page): no free photo of the clubs
+  // themselves. Happy Valley, 14 East 27th Street (address per UrbanDaddy): a carved owl on the building, the only free picture.
+  "happy-valley": {
+    src: happyValley,
+    w: 640,
+    h: 640,
+    pos: "center 50%",
+    alt: "A carved stone owl on the front of 14 East 27th Street, the building Happy Valley was in",
+    credit: "Photo: Beyond My Ken, May 2011, CC BY-SA 4.0 (Wikimedia Commons), cropped",
+    href: "https://commons.wikimedia.org/wiki/File:14_East_27th_Street_ornamentation_4.jpg",
+  },
+  // Savage, Susanne Bartsch's first New York party (1986), in a small club under the Hotel Chelsea: the hotel's neon sign.
+  savage: {
+    src: savage,
+    w: 640,
+    h: 800,
+    pos: "center 50%",
+    alt: "The Hotel Chelsea's vertical neon sign at night; Savage was a small club under the hotel",
+    credit: "Photo: Monteverde, May 2005, CC BY 2.5 (Wikimedia Commons), cropped",
+    href: "https://commons.wikimedia.org/wiki/File:Hotel_Chelsea_dark_sign.jpg",
+  },
+  // Quick (c. 1990-91) in the old Area building, 157 Hudson Street; its Panty Girdle night wears the same photo.
+  quick: QUICK,
+  "panty-girdle": QUICK,
   // Régine's (Lisa, 28 Nov 2026, picked "New card drawn with Gemini"): the only real card found is LeRoy Neiman's own member
   // card (LeRoy Neiman Foundation, ask their archivist), so this one is drawn - not a copy of it.
   "re-gine-s": {
