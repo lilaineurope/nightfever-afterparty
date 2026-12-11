@@ -506,10 +506,10 @@ export const CLUB_TICKETS: Record<string, ClubTicket> = {
   savage: {
     src: savage,
     w: 640,
-    h: 800,
+    h: 720,
     pos: "center 50%",
     alt: "The Hotel Chelsea's vertical neon sign at night; Savage was a small club under the hotel",
-    credit: "Photo: Monteverde, May 2005, CC BY 2.5 (Wikimedia Commons), cropped",
+    credit: "Photo: Monteverde, May 2005, CC BY 2.5 (Wikimedia Commons), black edges added",
     href: "https://commons.wikimedia.org/wiki/File:Hotel_Chelsea_dark_sign.jpg",
   },
   // Quick (c. 1990-91) in the old Area building, 157 Hudson Street; its Panty Girdle night wears the same photo.
