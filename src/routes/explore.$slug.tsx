@@ -153,8 +153,10 @@ export const Route = createFileRoute("/explore/$slug")({
       ? [
           ...(ownHead.bg
             ? [
-                { rel: "preload", as: "image", href: ownHead.bg.phone, media: "(max-width: 639px)", fetchPriority: "high" as const },
-                { rel: "preload", as: "image", href: ownHead.bg.photo, media: "(min-width: 640px)", fetchPriority: "high" as const },
+                // Same 760 px split as the .ch-bg phone switch in styles.css (12 Dec 2026: was 640, so 640-760 px screens
+                // preloaded the desktop photo and then fetched the phone one late).
+                { rel: "preload", as: "image", href: ownHead.bg.phone, media: "(max-width: 760px)", fetchPriority: "high" as const },
+                { rel: "preload", as: "image", href: ownHead.bg.photo, media: "(min-width: 760.02px)", fetchPriority: "high" as const },
               ]
             : []),
           { rel: "preload", as: "image", href: ownHead.polaroid.src, media: "all", fetchPriority: "high" },

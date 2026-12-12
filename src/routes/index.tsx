@@ -21,7 +21,20 @@ export const Route = createFileRoute("/")({
   // The Hall of Fame, interview tips, latest totals and counts come from the server, so the home page doesn't download
   // the whole A–Z (page weight, 17 Nov 2026).
   loader: () => getHomePage(),
-  head: () => pageHead({ path: "/", title: "Night Fever AFTERPARTY – an archive of NYC club kid culture", description: "My fan-made archive of NYC club kid culture from Night Fever, the World of Wonder podcast with James St. James, Fenton Bailey and Randy Barbato, timestamped!", image: "/og/home.jpg" }),
+  head: () => {
+    const head = pageHead({ path: "/", title: "Night Fever AFTERPARTY – an archive of NYC club kid culture", description: "My fan-made archive of NYC club kid culture from Night Fever, the World of Wonder podcast with James St. James, Fenton Bailey and Randy Barbato, timestamped!", image: "/og/home.jpg" });
+    // The AFTERPARTY fill is the home page's biggest paint (LCP), but it sits behind a CSS variable, so the browser only
+    // found it after the styles - up to 13 s late on slow phones (Cloudflare Web Vitals, 12 Dec 2026). Preload the copy
+    // each screen uses; the 640 px split matches the sm: switch in the hero below.
+    return {
+      ...head,
+      links: [
+        ...head.links,
+        { rel: "preload", as: "image", href: afterpartyFillPhone, media: "(max-width: 639.98px)", fetchPriority: "high" as const },
+        { rel: "preload", as: "image", href: afterpartyFill, media: "(min-width: 640px)", fetchPriority: "high" as const },
+      ],
+    };
+  },
 });
 
 function Index() {
@@ -46,7 +59,8 @@ function Index() {
               <span
                 aria-hidden="true"
                 className="absolute inset-0 translate-x-[0.1em] translate-y-[0.11em] bg-cover bg-center [background-image:var(--fill-phone)] sm:[background-image:var(--fill)]"
-                // Phones get a 720 px copy (phone speed, Lisa 8 Dec 2026): the box is ~240 px wide there.
+                // Phones get a 720 px copy (phone speed, Lisa 8 Dec 2026). Both copies keep only the strip that shows (the black box
+                // covers the rest): scripts/page-headers/home-fill-light.py, 12 Dec 2026.
                 style={{ "--fill": `url(${afterpartyFill})`, "--fill-phone": `url(${afterpartyFillPhone})` } as CSSProperties}
               />
               <span className="relative block whitespace-nowrap bg-cream px-[0.14em] pb-[0.02em] pt-[0.07em] text-pink">
