@@ -175,9 +175,11 @@ function connections(e: Entity, shelf: string): Connection[] {
   const facts = BOOK_FACTS[e.slug] ?? writtenByFacts(e.slug);
   const authors = (facts?.author ?? DIARY_PAGES[e.slug]?.keeper ?? "").split(/\s+(?:with|and|&)\s+|,\s*/).map((a) => a.trim()).filter(Boolean);
   if (authors.length) {
-    for (const [slug, f] of Object.entries(BOOK_FACTS)) if (slug !== e.slug && authors.some((a) => f.author?.includes(a)) && libraryBySlug[slug]) add("Also by them", libraryBySlug[slug]!.name);
-    for (const [slug, d] of Object.entries(DIARY_PAGES)) if (slug !== e.slug && authors.includes(d.keeper) && libraryBySlug[slug]) add("Also by them", libraryBySlug[slug]!.name);
-    for (const [slug, w] of Object.entries(writtenBy)) if (slug !== e.slug && !BOOK_FACTS[slug] && authors.includes(w.by) && libraryBySlug[slug]) add("Also by them", libraryBySlug[slug]!.name);
+    // Lisa, 12 Dec 2026 (City Poet: "what means 'also by them'"): the label names the writer - "Also by Brad Gooch".
+    const by = (a: string | undefined) => `Also by ${a ?? authors[0]}`;
+    for (const [slug, f] of Object.entries(BOOK_FACTS)) if (slug !== e.slug && libraryBySlug[slug]) { const a = authors.find((x) => f.author?.includes(x)); if (a) add(by(a), libraryBySlug[slug]!.name); }
+    for (const [slug, d] of Object.entries(DIARY_PAGES)) if (slug !== e.slug && authors.includes(d.keeper) && libraryBySlug[slug]) add(by(d.keeper), libraryBySlug[slug]!.name);
+    for (const [slug, w] of Object.entries(writtenBy)) if (slug !== e.slug && !BOOK_FACTS[slug] && authors.includes(w.by) && libraryBySlug[slug]) add(by(w.by), libraryBySlug[slug]!.name);
   }
   return out;
 }
@@ -264,11 +266,13 @@ function alsoOnSite(e: Entity, v: Omit<LibraryItemView, "alsoOn">): AlsoOn[] {
   see(v.facts?.author);
   if (v.writer?.slug) shown.add(v.writer.slug);
   for (const s of [...v.connections, ...v.shelfMates, ...v.credits, ...(v.press?.by ?? []), ...(v.press?.team ?? []), ...(v.story?.inIt ?? []), ...(v.story?.chapters ?? [])]) if (s.slug) shown.add(s.slug);
-  const sinceText = (v.story?.since ?? []).map((n) => n.what.toLowerCase()).join(" ");
+  // A name already told in Who dropped it or "Since it came out" - or the very same moment - is not repeated here.
+  const sinceText = [...(v.story?.since ?? []).map((n) => n.what), ...v.dropped.flatMap((d) => d.said.map((m) => m.text))].join(" ").toLowerCase();
+  const saidAt = new Set(v.dropped.flatMap((d) => d.said.map((m) => `${d.episodeId} ${m.time}`)));
   const out: AlsoOn[] = [];
   for (const { entity: x, ref } of namedOn(e)) {
     if (shown.has(x.slug) || PLATFORMS.has(x.slug) || sinceText.includes(x.name.toLowerCase())) continue;
-    if (out.some((o) => o.slug === x.slug && o.episodeId === ref.episode)) continue;
+    if (out.some((o) => o.slug === x.slug && o.episodeId === ref.episode) || (ref.episode && ref.time && saidAt.has(`${ref.episode} ${ref.time}`))) continue;
     out.push({ slug: x.slug, name: x.name, why: ref.context ?? "", episodeId: ref.episode, short: ref.episode ? episodeShort(ref.episode) : undefined, time: ref.time });
   }
   for (const g of e.inGuestStories) {
@@ -278,6 +282,41 @@ function alsoOnSite(e: Entity, v: Omit<LibraryItemView, "alsoOn">): AlsoOn[] {
     out.push({ slug: ge.slug, name: ge.name, why: "Brings it up in their own story", episodeId: ep, short: ep ? episodeShort(ep) : undefined });
   }
   return out;
+}
+
+/** Book baseline (Lisa, 12 Dec 2026): The story keeps only what the page doesn't already say - facts that sit on the name
+ *  card (year, writer, publisher, ISBN) leave its table (rule 1), and "Since it came out" leaves out the moments already in
+ *  Who dropped it (rule 5). */
+const ON_NAME_CARD = /^(out|first out|year|published|written by|writer|author|by|publisher|published by|isbn)$/i;
+// Lisa, 12 Dec 2026 (City Poet: "this feels like double-up. merge and clean up"): a "Since it came out" moment from an
+// AFTERPARTY that dropped the book moves into that guest's Who dropped it box (one box per guest, moments in time order),
+// and the "Full title" row goes when the header's mailing label already prints the full title.
+const secs = (t: string) => t.split(":").reduce((n, x) => n * 60 + (Number(x) || 0), 0);
+function bookStory(st: StoryView | null, shelf: string, dropped: DroppedBy[], fullTitle: string | null | undefined): [StoryView | null, DroppedBy[]] {
+  if (!st || shelf !== "books") return [st, dropped];
+  const said = new Set(dropped.flatMap((d) => d.said.map((m) => `${d.episodeId} ${m.time}`)));
+  const byEp = new Set(dropped.map((d) => d.episodeId));
+  const moved = st.since.filter((n) => n.episode && n.time && byEp.has(n.episode) && !said.has(`${n.episode} ${n.time}`));
+  const drops = moved.length
+    ? dropped.map((d) => {
+        const add = moved.filter((n) => n.episode === d.episodeId).map((n) => ({ time: n.time!, text: n.what }));
+        return add.length ? { ...d, said: [...d.said, ...add].sort((a, b) => secs(a.time) - secs(b.time)) } : d;
+      })
+    : dropped;
+  const story: StoryView = {
+    ...st,
+    facts: st.facts.filter((f) => !ON_NAME_CARD.test(f.label.trim()) && !(fullTitle && /^full title$/i.test(f.label.trim()) && f.value.trim() === fullTitle.trim())),
+    since: st.since.filter((n) => !(n.episode && n.time && (said.has(`${n.episode} ${n.time}`) || byEp.has(n.episode)))),
+  };
+  return [story, drops];
+}
+
+/** Book baseline (Lisa, 12 Dec 2026, rule 2): a fact we don't have is left out, never printed as "Not found", "Unknown (not
+ *  found yet)" or "Many". */
+const UNKNOWN = /not found|^unknown|^many$|^n\/a$/i;
+const known = <T,>(x: T): T | null => (typeof x === "string" && UNKNOWN.test(x.trim()) ? null : x);
+function knownFacts<F extends { author: string | null; year: number | null; publisher: string | null; isbn: string | null; status: string }>(f: F): F {
+  return { ...f, author: known(f.author), publisher: known(f.publisher), isbn: known(f.isbn), status: known(f.status) ?? "" };
 }
 
 export function libraryItemView(e: Entity): LibraryItemView | null {
@@ -304,17 +343,20 @@ export function libraryItemView(e: Entity): LibraryItemView | null {
   if (writer?.slug && trailers.length === 0) trailers.push(...writerJukebox(writer.slug, writer.name));
   trailers.unshift(...about);
   const quotes = (ITEM_QUOTES[e.slug] ?? []).map((q) => ({ ...q, episodeId: q.episode, short: episodeShort(q.episode), polaroid: guestPolaroid(q.episode) }));
+  const conns = connections(e, shelf);
+  const [story, drops] = bookStory(storyView(e), shelf, dropped, facts?.title);
   const view: Omit<LibraryItemView, "alsoOn"> = {
     shelf,
     // Diaries and columns already wear their keeper's or writer's polaroid on their own sections.
     cover: c && shelf !== "diaries" ? { src: c.src, credit: c.credit, mast: c.kind === "mast", light: !!c.light } : null,
-    facts: facts ? { ...facts, authorGuest: authorGuest(facts.author) } : null,
+    facts: facts ? { ...knownFacts(facts), authorGuest: authorGuest(facts.author) } : null,
     madeSince: made ? { episodeId: made.episodeId, short: episodeShort(made.episodeId), time: made.time, why: made.why, year: made.year } : null,
-    dropped,
+    dropped: drops,
     writer,
     quotes,
-    connections: connections(e, shelf),
-    shelfMates: item ? shelfMates(e, dropped) : [],
+    connections: conns,
+    // Book baseline rule 5 (Lisa, 12 Dec 2026): a book already in Connections is not shown again in "Also mentioned".
+    shelfMates: item ? shelfMates(e, dropped).filter((m) => !conns.some((c) => c.slug === m.slug)) : [],
     trailers,
     credits: shelf === "books"
       ? [...(BOOK_CREDITS[e.slug] ?? [])]
@@ -322,7 +364,7 @@ export function libraryItemView(e: Entity): LibraryItemView | null {
           .map((c) => ({ role: c.role, name: c.name, slug: entityFor(c.name)?.slug }))
       : [],
     press: pressView(e, shelf),
-    story: storyView(e),
+    story,
     find: shelf === "books" ? { isbn: facts?.isbn ?? null, query: [facts?.title ?? e.name.replace(/\s*\(.*\)$/, ""), facts?.author].filter(Boolean).join(" "), inPrint: facts ? facts.inPrint : null } : null,
   };
   return { ...view, alsoOn: alsoOnSite(e, view) };

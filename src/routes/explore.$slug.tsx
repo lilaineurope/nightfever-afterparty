@@ -4,10 +4,10 @@ import cardSkyPhone from "@/assets/card-pink-phone.webp";
 import { linkPlace, showsReadMore } from "@/lib/link-label";
 import { GuestEpisodeLinks } from "@/components/guest-episode-links";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { CardSections, ConnectionsBox, connectionBlocks } from "@/components/card-sections";
+import { CardSections, ConnectionsBox, connectionBlocks, SceneTimeline } from "@/components/card-sections";
 import { abs, cardDescription, fitDescription, jsonLd, pageDescription, pageHead, siteTitle, SITE, SITE_NAME } from "@/lib/seo";
 import { EntityText } from "../components/entity-text";
-import { LpCover } from "@/components/media-covers";
+import { LpCover, MailCover } from "@/components/media-covers";
 import { SiteFooter } from "@/components/site-footer";
 import { MemoriamSections } from "@/components/memoriam";
 import { ClubProfileSections } from "@/components/club-profile";
@@ -227,6 +227,10 @@ function EntityPage() {
   const item = e.item ?? undefined;
   const cover = !pic ? item?.cover ?? undefined : undefined;
   const facts = item?.facts ?? undefined;
+  // BOOK BASELINE (Lisa, 12 Dec 2026, rules 3+4): a book's header shows the styleguide book - the real cover with the typed
+  // AFTERPARTY mailing label and the pink bookmark - and a book without a cover gets the typed photocopy cover in the same spot.
+  const bookHead = !pic && item?.shelf === "books" ? item : undefined;
+  const firstDrop = bookHead?.dropped[0];
   // Place pages (Lisa, 22 Nov 2026, mockup C): the drawn map fills the header, the name card sits on it.
   const place = e.place ?? undefined;
   const placeMap = place?.map ?? undefined;
@@ -284,7 +288,7 @@ function EntityPage() {
         />
       )}
       {!clubHead && !nightHead && <section
-        className={`${pic ? "card-head card-head-photo px-4" : cover || lpHead ? "card-head card-head-cover px-4" : placeMap ? "card-head card-head-place px-4" : "card-head px-4"}`}
+        className={`${pic ? "card-head card-head-photo px-4" : cover || lpHead || bookHead ? "card-head card-head-cover px-4" : placeMap ? "card-head card-head-place px-4" : "card-head px-4"}`}
         style={
           placeMap ? undefined : (pic
             ? ({ "--photo": `url(${pic.photo})`, "--photo-phone": `url(${pic.phone ?? pic.photo})`, "--focus": pic.focus } as CSSProperties)
@@ -298,7 +302,17 @@ function EntityPage() {
             <figcaption>{pic.credit}</figcaption>
           </figure>
         )}
-        {cover && (
+        {bookHead && (
+          <figure className="card-cover card-cover-book">
+            <MailCover
+              name={facts?.title ?? e.name}
+              src={cover?.src}
+              label={{ kind: "Book", sub: [facts?.author, facts?.year].filter(Boolean).join(" · ") || undefined, code: firstDrop?.short, time: firstDrop?.time }}
+            />
+            {cover && <figcaption>{cover.credit}</figcaption>}
+          </figure>
+        )}
+        {cover && !bookHead && (
           <figure className={`card-cover${cover.mast ? (cover.light ? " card-cover-mast card-cover-mast-light" : " card-cover-mast") : ""}`}>
             <img src={cover.src} alt={cover.mast ? `${e.name} masthead` : `Cover of ${e.name}`} />
             <figcaption>{cover.credit}</figcaption>
@@ -311,7 +325,7 @@ function EntityPage() {
           </figure>
         )}
         {/* A book with facts but no picture yet keeps its facts on the paper name card, so they stay readable over the dots. */}
-        <div className={pic || cover || placeMap || facts || lpHead ? "card-namecard" : "mx-auto max-w-4xl"}>
+        <div className={pic || cover || bookHead || placeMap || facts || lpHead ? "card-namecard" : "mx-auto max-w-4xl"}>
           {nightPage ? (
             <Link to="/explore/$slug" params={{ slug: nightPage.club }} className="card-back">&larr; {nightPage.clubName}</Link>
           ) : (
@@ -397,6 +411,12 @@ function EntityPage() {
                 <>
                   <dt>Now</dt>
                   <dd>{facts.status}</dd>
+                </>
+              )}
+              {bookHead && facts.isbn && (
+                <>
+                  <dt>ISBN</dt>
+                  <dd className="font-mono text-xs">{facts.isbn}</dd>
                 </>
               )}
             </dl>
@@ -515,7 +535,7 @@ function EntityPage() {
         <TheirTapes tapes={e.tapes ?? []} first={mem || profile ? ((mem ?? profile)!.first ?? e.name.split(" ")[0]!) : e.name.split(" ")[0]!} />
         {diary && <DiarySections d={diary} name={e.name} />}
         {column && <ColumnIndex c={column} name={e.name} />}
-        {item && <LibraryItemSections v={item} name={e.name} />}
+        {item && <LibraryItemSections v={item} name={e.name} timeline={<SceneTimeline v={e} />} events={e.events} faces={e.faces} />}
         {place && <PlaceSections p={place} name={e.name} events={e.events} />}
         {/* Hall of Fame family tree (Lisa, 21 Nov 2026): top 10 mentors, for now only TREE_ON_PAGE. */}
         {e.tree && TREE_ON_PAGE.has(e.slug) && <MentorTree t={e.tree} badge={<HallOfFameBadge rank={e.tree.rank} />} foldable />}
@@ -525,7 +545,7 @@ function EntityPage() {
             <Story st={e.story} name={e.name} />
           </div>
         )}
-        <CardSections v={e} skipRefs={!!item || !!place || !!nightPage || !!e.wall || (!!profile && e.refs.every((r) => r.episode))} skipEvents={!!place} skipConnections={!!mem || (!!profile && !profileOnTop)} />
+        <CardSections v={e} skipRefs={!!item || !!place || !!nightPage || !!e.wall || (!!profile && e.refs.every((r) => r.episode))} skipEvents={!!place || !!item} skipConnections={!!mem || (!!profile && !profileOnTop)} />
         {nightPage && <NightPageOthers v={nightPage} />}
         {/* With its own story box, an event's reading list sits in that box; the foot keeps the venue's Library box. */}
         {e.eventLib && <EventLibrary v={profileOnTop ? { ...e.eventLib, own: e.eventLib.own?.posters.length ? { ...e.eventLib.own, reads: [] } : null } : e.eventLib} name={e.name} />}

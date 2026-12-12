@@ -10,7 +10,7 @@ import headSoho from "@/assets/library/col-head-soho-news.webp";
 import faceHeimel from "@/assets/library/col-face-cynthia-heimel.webp";
 
 // One Library cover worked out once (the newsstand look): the Library shelves (src/routes/library.tsx), each guest's own
-// Library (src/routes/library_.$slug.tsx) and "Also on the shelf in these Afterparties" on Library item pages (Lisa, 27 Nov
+// Library (src/routes/library_.$slug.tsx) and "Also mentioned" (was "Also on the shelf in these Afterparties" until 12 Dec 2026) on Library item pages (Lisa, 27 Nov
 // 2026: "the covers don't carry over the cover designs. update for all") all draw it with CoverFace
 // (src/components/cover-face.tsx), so a cover looks the same everywhere. Plain data, so a server function can send it.
 
