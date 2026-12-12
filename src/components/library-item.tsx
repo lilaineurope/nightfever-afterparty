@@ -1,4 +1,4 @@
-import { Fragment, useEffect, useState } from "react";
+import { Fragment, useEffect, useState, type ReactNode } from "react";
 import { Link } from "@tanstack/react-router";
 import { Timestamp } from "@/components/episode-player";
 import { EntityLink } from "@/components/entity-link";
@@ -18,6 +18,10 @@ import type { AlsoOn, StoryView, DroppedBy as DroppedByT, LibraryItemView, Trail
 import { QuoteName } from "@/components/quote-name";
 import { CoverFace } from "@/components/cover-face";
 import { RemoteEntityBox } from "@/components/remote-entity-box";
+import { NamePile } from "@/components/name-pile";
+import type { SceneEvent } from "@/data/scene";
+import type { CardView } from "@/lib/card-view";
+type Faces = CardView["faces"];
 
 // Library item pages (Lisa, 21 Nov 2026 - "yes to everything"): the extra boxes a book, magazine, newspaper, column, diary,
 // film or TV card gets under its header - who dropped it (their polaroids), what the guests said about it, the trailer
@@ -54,16 +58,66 @@ function dealColumns(list: DroppedByT[], n: number, quoteLen: (id: string) => nu
  *  this next to 'dropped it'" - Rattazzi's, where Cherry read from it). One per free column; the rest stay in the box below. */
 const besideDrops = (v: LibraryItemView): AlsoOn[] =>
   v.dropped.length > 0 && v.dropped.length < 3 ? v.alsoOn.slice(0, 3 - v.dropped.length) : [];
-function DroppedBy({ v, name, beside }: { v: LibraryItemView; name: string; beside: AlsoOn[] }) {
+function DroppedBy({ v, name, beside, events = [], faces }: { v: LibraryItemView; name: string; beside: AlsoOn[]; events?: SceneEvent[]; faces?: Faces | undefined }) {
   const [all, setAll] = useState(false);
+  const links = useLinks();
   if (v.dropped.length === 0) return null;
   const ordered = [...v.dropped].sort((a, b) => Number(quotesOf(v, b.episodeId).length > 0) - Number(quotesOf(v, a.episodeId).length > 0));
   const shown = all ? ordered : ordered.slice(0, DROPPED_SHOWN);
   const cols = dealColumns(shown, 3, (id) => quotesOf(v, id).reduce((t, q) => t + q.quote.length + 9, 0));
+  // Lisa, 12 Dec 2026 (City Poet, Pop Tart): "who dropped it and on the scene timeline should be merged" - the scene
+  // events are cards in this wall: in the free columns first, otherwise under the shortest column (the last ones).
+  // A name that already has its drop box here is not boxed again under the event.
+  const guests = new Set(v.dropped.map((d) => d.guest));
+  const eventCard = (ev: SceneEvent, at: number) => {
+    const names = [...ev.people.map((p) => links.cardForSlug(p)?.name ?? p), ...ev.figures].filter((n) => !guests.has(n));
+    return (
+      <li key={`event-${ev.id}`} className="lit-drop lit-drop-also lit-drop-event" style={{ order: at }}>
+        <div className="min-w-0">
+          <p className="lit-drop-kicker">
+            {ev.when}
+            {ev.place && <> · <EntityLink name={ev.place.split(",")[0]!}>{ev.place}</EntityLink></>}
+          </p>
+          <p className="lit-drop-who">{ev.title}</p>
+          <p className="lit-drop-said"><EntityText text={ev.text} self={name} /></p>
+          {names.length > 0 && <NamePile names={names} faces={faces} boxes uniform />}
+        </div>
+      </li>
+    );
+  };
+  const free = Math.max(0, 3 - cols.length - beside.length);
+  const extra: ReactNode[][] = beside.map((a, i) => [
+    <li key={`beside-${a.slug}`} className="lit-drop lit-drop-also" style={{ order: shown.length + i }}>
+      <div className="min-w-0">
+        <EntityLink name={a.slug} className="lit-drop-who">{a.name}</EntityLink>
+        {a.why && <p className="lit-drop-said"><EntityText text={a.why} self={name} /></p>}
+        {a.episodeId && (
+          <p className="lit-drop-line">
+            <Link to={episodePath(a.episodeId as never)} className="lit-story-link">{a.short}</Link>
+            {a.time && <> <Timestamp episodeId={a.episodeId} time={a.time} /></>}
+          </p>
+        )}
+      </div>
+    </li>,
+  ]);
+  const evCols: ReactNode[][] = Array.from({ length: Math.min(free, events.length) }, () => []);
+  const tail: ReactNode[] = [];
+  events.forEach((ev, i) => {
+    const card = eventCard(ev, shown.length + beside.length + i);
+    if (evCols.length) evCols[i % evCols.length]!.push(card);
+    else tail.push(card);
+  });
+  // No free column: the events go under the last (shortest) columns - the beside entries first, else the drop columns.
+  const dropTail: ReactNode[][] = cols.map(() => []);
+  tail.forEach((card, i) => {
+    if (extra.length) extra[extra.length - 1 - (i % extra.length)]!.push(card);
+    else dropTail[cols.length - 1 - (i % cols.length)]!.push(card);
+  });
+  const nCols = cols.length + extra.length + evCols.length;
   return (
     <section aria-labelledby="dropped-by">
       <h2 id="dropped-by" className={h}>Who dropped it</h2>
-      <div className={`lit-wall lit-wall-${cols.length + beside.length} mt-5`}>
+      <div className={`lit-wall lit-wall-${nCols} mt-5`}>
         {cols.map((col, ci) => (
           <ul key={ci} className="lit-wall-col">
             {col.map(({ d, at }) => (
@@ -91,23 +145,11 @@ function DroppedBy({ v, name, beside }: { v: LibraryItemView; name: string; besi
                 </div>
               </li>
             ))}
+            {dropTail[ci]}
           </ul>
         ))}
-        {beside.map((a, i) => (
-          <ul key={`beside-${a.slug}`} className="lit-wall-col">
-            <li className="lit-drop lit-drop-also" style={{ order: shown.length + i }}>
-              <div className="min-w-0">
-                <EntityLink name={a.slug} className="lit-drop-who">{a.name}</EntityLink>
-                {a.why && <p className="lit-drop-said"><EntityText text={a.why} self={name} /></p>}
-                {a.episodeId && (
-                  <p className="lit-drop-line">
-                    <Link to={episodePath(a.episodeId as never)} className="lit-story-link">{a.short}</Link>
-                    {a.time && <> <Timestamp episodeId={a.episodeId} time={a.time} /></>}
-                  </p>
-                )}
-              </div>
-            </li>
-          </ul>
+        {[...extra, ...evCols].map((col, i) => (
+          <ul key={`extra-${i}`} className="lit-wall-col">{col}</ul>
         ))}
       </div>
       {v.dropped.length > DROPPED_SHOWN && (
@@ -595,45 +637,69 @@ export function Story({ st, name: self }: { st: StoryView | null; name: string }
   const film = st.film;
   const name = (n: { name: string; slug?: string | undefined }) =>
     n.slug ? <Link {...linkToSlug(links, n.slug)} className="lit-story-link">{n.name}</Link> : <span>{n.name}</span>;
+  // Lisa, 12 Dec 2026 (City Poet: "put it next to each other"): without a film in between, the story and "Since it came
+  // out" stand side by side in one row instead of one under the other.
+  const pair = !film && st.since.length > 0;
+  const storyBox = (
+    <section className={pair ? "lit-box lit-story-box" : undefined} aria-labelledby="the-story">
+      <h2 id="the-story" className={h}>The story</h2>
+      <div className="lit-story mt-5">
+        <p className="lit-story-intro">{st.intro}</p>
+        <dl className="lit-story-facts">
+          {st.facts.map((f) => (
+            <div key={f.label}>
+              <dt>{f.label}</dt>
+              <dd>{f.value}</dd>
+            </div>
+          ))}
+        </dl>
+        {(st.cover || st.inIt.length > 0) && (
+          <div className="lit-story-side">
+            {st.cover && (
+              <figure className={`lit-story-cover${st.cover.square ? " is-square" : ""}`}>
+                <img src={st.cover.src} alt={`Cover of ${self}`} loading="lazy" decoding="async" />
+                <figcaption>{st.cover.credit}</figcaption>
+              </figure>
+            )}
+            {st.inIt.length > 0 && (
+              <div className="lit-story-in">
+                <p className="lit-story-k">{st.inItLabel}</p>
+                <ul>
+                  {st.inIt.map((p) => (
+                    <li key={p.name}>
+                      {name(p)}
+                      {p.note && <span className="lit-story-note"> · {p.note}</span>}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+          </div>
+        )}
+      </div>
+    </section>
+  );
+  const sinceBox = st.since.length > 0 ? (
+    <section className="lit-box" aria-labelledby="since">
+      <h2 id="since" className={h}>Since it came out</h2>
+      <ol className="lit-story-since mt-4">
+        {st.since.map((n) => (
+          <li key={`${n.source}-${n.time ?? n.what}`}>
+            <span className="lit-story-when">{n.when}</span>
+            <p><EntityText text={n.what} self={self} /></p>
+            <span className="lit-story-src">
+              {n.episode ? <Link to={episodePath(n.episode as never)} className="lit-story-link">{n.source}</Link> : n.source}
+              {n.episode && n.time && <> <Timestamp episodeId={n.episode} time={n.time} /></>}
+            </span>
+          </li>
+        ))}
+      </ol>
+    </section>
+  ) : null;
+  const below = (pair ? 0 : st.since.length > 0 ? 1 : 0) + (st.reviews.length > 0 ? 1 : 0);
   return (
     <>
-      <section aria-labelledby="the-story">
-        <h2 id="the-story" className={h}>The story</h2>
-        <div className="lit-story mt-5">
-          <p className="lit-story-intro">{st.intro}</p>
-          <dl className="lit-story-facts">
-            {st.facts.map((f) => (
-              <div key={f.label}>
-                <dt>{f.label}</dt>
-                <dd>{f.value}</dd>
-              </div>
-            ))}
-          </dl>
-          {(st.cover || st.inIt.length > 0) && (
-            <div className="lit-story-side">
-              {st.cover && (
-                <figure className={`lit-story-cover${st.cover.square ? " is-square" : ""}`}>
-                  <img src={st.cover.src} alt={`Cover of ${self}`} loading="lazy" decoding="async" />
-                  <figcaption>{st.cover.credit}</figcaption>
-                </figure>
-              )}
-              {st.inIt.length > 0 && (
-                <div className="lit-story-in">
-                  <p className="lit-story-k">{st.inItLabel}</p>
-                  <ul>
-                    {st.inIt.map((p) => (
-                      <li key={p.name}>
-                        {name(p)}
-                        {p.note && <span className="lit-story-note"> · {p.note}</span>}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              )}
-            </div>
-          )}
-        </div>
-      </section>
+      {pair ? <div className="lit-row lit-row-2 lit-story-pair">{storyBox}{sinceBox}</div> : storyBox}
       {film && st.chapters.length > 0 && (
         <section aria-labelledby="inside-the-film">
           <h2 id="inside-the-film" className={h}>Inside the film</h2>
@@ -699,25 +765,9 @@ export function Story({ st, name: self }: { st: StoryView | null; name: string }
           </div>
         </section>
       )}
-      {(st.since.length > 0 || st.reviews.length > 0) && (
-        <div className={`lit-row lit-row-${st.reviews.length ? 2 : 1}`}>
-          {st.since.length > 0 && (
-            <section className="lit-box" aria-labelledby="since">
-              <h2 id="since" className={h}>Since it came out</h2>
-              <ol className="lit-story-since mt-4">
-                {st.since.map((n) => (
-                  <li key={`${n.source}-${n.time ?? n.what}`}>
-                    <span className="lit-story-when">{n.when}</span>
-                    <p><EntityText text={n.what} self={self} /></p>
-                    <span className="lit-story-src">
-                      {n.episode ? <Link to={episodePath(n.episode as never)} className="lit-story-link">{n.source}</Link> : n.source}
-                      {n.episode && n.time && <> <Timestamp episodeId={n.episode} time={n.time} /></>}
-                    </span>
-                  </li>
-                ))}
-              </ol>
-            </section>
-          )}
+      {below > 0 && (
+        <div className={`lit-row lit-row-${below}`}>
+          {!pair && sinceBox}
           {st.reviews.length > 0 && (
             <section className="lit-box" aria-labelledby="press-said">
               <h2 id="press-said" className={h}>What the press said</h2>
@@ -798,15 +848,33 @@ function AlsoOnSite({ v, name }: { v: LibraryItemView; name: string }) {
  *  level columns (no dateline bar on top - Lisa, 12 Dec 2026: "drop this from all pages"), the wide Jukebox, the small
  *  boxes side by side in one row (all the same height), the shelves
  *  and "Got a copy?". With fewer than three small boxes "Got a copy?" joins their row; one or two issues sit next to the shelf. */
-export function LibraryItemSections({ v, name }: { v: LibraryItemView; name: string }) {
+/** `events` = the card's "On the scene timeline": with drops they are cards inside Who dropped it (Lisa, 12 Dec 2026, City
+ *  Poet: "should be merged"); `timeline` (SceneTimeline, card-sections.tsx) sits under the writer's moments for a book no
+ *  guest has dropped yet. */
+export function LibraryItemSections({ v, name, timeline, events = [], faces }: { v: LibraryItemView; name: string; timeline?: ReactNode; events?: SceneEvent[]; faces?: Faces | undefined }) {
   const [here, nearMe] = usePlace();
   // What sits next to "Who dropped it" is not repeated in "Also on the site" further down.
   const beside = besideDrops(v);
   v = beside.length ? { ...v, alsoOn: v.alsoOn.slice(beside.length) } : v;
+  const issues = v.press?.issues.length ?? 0;
+  const fewIssues = issues > 0 && issues <= 2 && v.shelfMates.length > 0;
+  // Lisa, 12 Dec 2026 (City Poet: "stack those and move also mentioned in the column in the middle"): a book's two shop
+  // boxes stack in one column, and "Also mentioned" stands in the row as the middle column, between the shops and the
+  // connections - not a band of its own under the row.
+  const book = v.shelf === "books";
+  const shops = v.find || v.press?.buy;
+  const matesInRow = book && !fewIssues && v.shelfMates.length > 0;
   const boxes = [
     hasWhoMadeMe(v) ? <WhoMadeMe key="who" v={v} name={name} /> : null,
-    v.find || v.press?.buy ? <BuyMe key="buy" v={v} here={here} onAsk={nearMe} /> : null,
-    v.find ? <FindBorrow key="borrow" v={v} here={here} onAsk={nearMe} /> : null,
+    book && v.find ? (
+      <div key="shops" className="lit-box lit-shops">
+        <BuyMe v={v} here={here} onAsk={nearMe} />
+        <FindBorrow v={v} here={here} onAsk={nearMe} />
+      </div>
+    ) : null,
+    !(book && v.find) && shops ? <BuyMe key="buy" v={v} here={here} onAsk={nearMe} /> : null,
+    !(book && v.find) && v.find ? <FindBorrow key="borrow" v={v} here={here} onAsk={nearMe} /> : null,
+    matesInRow ? <div key="mates" className="lit-box lit-mates-box"><ShelfMates v={v} /></div> : null,
     v.connections.length > 0 ? <Connections key="conn" v={v} /> : null,
     v.alsoOn.length > 0 ? <AlsoOnSite key="also" v={v} name={name} /> : null,
   ].filter(Boolean);
@@ -817,14 +885,13 @@ export function LibraryItemSections({ v, name }: { v: LibraryItemView; name: str
   const all = copyInRow ? [...boxes, <div key="copy" className="lit-box lit-copy-box">{copy}</div>] : boxes;
   const row = all.slice(0, 4);
   const extra = all.slice(4);
-  const issues = v.press?.issues.length ?? 0;
-  const fewIssues = issues > 0 && issues <= 2 && v.shelfMates.length > 0;
   return (
     <div className="lit-front">
       <MadeSince v={v} name={name} />
-      <DroppedBy v={v} name={name} beside={beside} />
+      <DroppedBy v={v} name={name} beside={beside} events={events} faces={faces} />
       <Story st={v.story} name={name} />
       <WriterOnShow v={v} />
+      {v.dropped.length === 0 && timeline}
       <GuestQuotes v={v} />
       {!fewIssues && <IssueShelf v={v} name={name} />}
       {v.trailers.length > 0 && <TrailerJukebox trailers={v.trailers} name={name} />}
@@ -836,7 +903,7 @@ export function LibraryItemSections({ v, name }: { v: LibraryItemView; name: str
           <ShelfMates v={v} />
         </div>
       ) : (
-        <ShelfMates v={v} />
+        !matesInRow && <ShelfMates v={v} />
       )}
       {copy && !copyInRow && <div className="lit-copy-band">{copy}</div>}
     </div>

@@ -2715,3 +2715,17 @@ a.nf-name:focus-visible {
 .card-cover-book .nf-ml-ty .k { font-size: 12px; }
 .card-cover-book .nf-ml-ty i { font-size: 14px; }
 .lit-front .lit-story-intro { max-width: none; }
+
+/* Book page baseline, Lisa 12 Dec 2026 (City Poet): scene events inside Who dropped it, shops stacked, "Also mentioned" as
+   the middle column of the box row, the story and "Since it came out" side by side. */
+.lit-drop-kicker { font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--color-pink); margin-bottom: 4px; }
+.lit-drop-kicker a:hover { color: #111; }
+.lit-drop-event .lit-drop-who { display: block; text-transform: none; font-size: 16px; line-height: 1.25; }
+.lit-drop-event .lit-drop-said { margin-top: 6px; }
+.lit-drop-event .name-pile, .lit-drop-event > div > div:last-child { margin-top: 10px; }
+.lit-shops > .lit-box { background: transparent; border: 0; box-shadow: none; padding: 0; }
+.lit-shops > .lit-box + .lit-box { border-top: 1px solid #111; margin-top: 18px; padding-top: 18px; }
+.lit-mates-box .lit-mates { margin-top: 18px; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 16px; }
+.lit-story-pair > .lit-box > h2 + * { margin-top: 18px; }
+.lit-story-pair .lit-story { grid-template-columns: 1fr; }
+.lit-story-pair .lit-story-intro { grid-column: auto; }
