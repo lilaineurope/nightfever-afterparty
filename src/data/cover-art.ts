@@ -293,7 +293,7 @@ export const CLUB_PIECES: Record<string, ClubPieceFacts> = {
   "tunnel:extra9": { forWhat: "A party for Sara Driver's film Sleepwalk", date: "1987", madeBy: [{ role: "Made the film", name: "Sara Driver" }], onIt: ["Sara Driver"] },
   "tunnel:extra10": { forWhat: "Jane Holzer's party for Rusty Holzer's graduation", date: "1987", madeBy: [], onIt: ["Baby Jane Holzer"] },
   "tunnel:extra11": { forWhat: "The Boring Trophys, a yearly award from the Boring Foundation, in the Chandelier Room", date: "2 Jul 1987", madeBy: [], onIt: [] },
-  "tunnel:extra12": { forWhat: "Club She, with John Sex, Haoui Montaug and David Burns", date: "1987", madeBy: [], onIt: ["John Sex", "Haoui Montaug"] },
+  "tunnel:extra12": { forWhat: "The premiere of David Burns' Club She, with John Sex and Haoui Montaug", date: "8 Feb 1987", madeBy: [], onIt: ["John Sex", "Haoui Montaug"] },
   "tunnel:extra13": { forWhat: "Grey Organisation, Marcus Leatherdale and Maripol for Rudolf", date: "1987", madeBy: [{ role: "Took the photo", name: "Marcus Leatherdale" }], onIt: ["Rudolf Piper", "Maripol"] },
   "tunnel:extra14": { forWhat: "A surprise birthday party for James St. James and Michael Schmidt", date: "1987", madeBy: [], onIt: ["James St. James", "Michael Schmidt", "Michael Musto"] },
   "tunnel:extra15": { forWhat: "Objets Vend'art, a coin-operated art vending machine designed by Ona Lindquist", date: "1987", madeBy: [], onIt: [] },

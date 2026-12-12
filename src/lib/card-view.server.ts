@@ -15,6 +15,7 @@ import { namedOn } from "@/lib/name-links";
 import { clubsMentioned, jukebox } from "@/data/collections";
 import { clubNightFor } from "@/data/club-nights";
 import { MEMORIAM } from "@/data/memoriam";
+import { CLUB_HEADS } from "@/data/club-heads";
 import { CLUB_PROFILES } from "@/data/club-profiles";
 import { ALSO_AT, CLUB_PARTS, NIGHT_PARTS, nightKind, type NightPart } from "@/data/club-parts";
 import { NIGHT_MEDIA, NIGHT_QUOTES } from "@/data/night-media";
@@ -378,8 +379,10 @@ function cardView(e: Entity): CardView {
   }
 
   // Stories and timelines link the names in them (A6, Lisa 27 Nov 2026): record those links for the page.
-  for (const t of [club?.story, mem?.story, profile?.story, diaryPage?.story, ...(club?.timeline ?? []).map((x) => x[1]), ...(mem?.timeline ?? []).map((x) => x[1]), ...(profile?.timeline ?? []).map((x) => x[1])])
-    if (t) L.text(t, e.name);
+  // Story boxes link every name that has a page, everyday words too (Lisa, 12 Dec 2026: "make the bold words in story on all
+  // pages clickable to their pages"; linkStoryNames) - the club header's story lines (club-heads.ts intro) included.
+  for (const t of [club?.story, mem?.story, profile?.story, diaryPage?.story, ...(club?.timeline ?? []).map((x) => x[1]), ...(mem?.timeline ?? []).map((x) => x[1]), ...(profile?.timeline ?? []).map((x) => x[1]), ...(club ? (CLUB_HEADS[e.slug]?.intro ?? []) : [])])
+    if (t) L.text(t, e.name, true);
   // Music pages: the records' lines and the name-card facts link their names too (Lisa, 11 Dec 2026, Pop Tarts).
   for (const t of [...(profile?.records ?? []).map((r) => r.line), ...(profile?.facts ?? []).map((f) => f[1]), ...(profile?.pictures ?? []).map((x) => x.caption)]) if (t) L.text(t, e.name);
   for (const n of [...(club?.also?.names ?? []), ...(mem?.also?.names ?? []), ...(profile?.also?.names ?? [])]) L.name(n);

@@ -4,7 +4,7 @@ import cardSkyPhone from "@/assets/card-pink-phone.webp";
 import { linkPlace, showsReadMore } from "@/lib/link-label";
 import { GuestEpisodeLinks } from "@/components/guest-episode-links";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { CardSections, ConnectionsBox, connectionBlocks, SceneTimeline } from "@/components/card-sections";
+import { CardSections, connectionBlocks, SceneTimeline } from "@/components/card-sections";
 import { abs, cardDescription, fitDescription, jsonLd, pageDescription, pageHead, siteTitle, SITE, SITE_NAME } from "@/lib/seo";
 import { EntityText } from "../components/entity-text";
 import { LpCover, MailCover } from "@/components/media-covers";
@@ -340,7 +340,7 @@ function EntityPage() {
           <h1 className="card-title">
             <span className="timeline-strip timeline-strip-ink">{e.name}</span>
           </h1>
-          {storyInHead && <p className="card-story"><EntityText text={storyInHead} self={e.name} /></p>}
+          {storyInHead && <p className="card-story"><EntityText text={storyInHead} self={e.name} story /></p>}
           {/* Badges (Lisa, 21 Nov 2026): gold for the Hall of Fame top 10, pink for places 11-100 of the top 100 (great connectors, src/lib/connector-rank.ts) - one badge per person. */}
           {/* Off on every page for now (Lisa 4 Dec 2026, 23:52: "drop the hall of fame and great connector for now for all pages"). */}
           {SHOW_HONOURS && (e.tree || e.connector) && (
@@ -459,7 +459,7 @@ function EntityPage() {
         className={`mx-auto ${item ? "max-w-6xl space-y-14 pt-12" : mem || club || nightPage || profile || place || e.mapBand ? "max-w-5xl space-y-14" : diary ? "max-w-4xl space-y-14" : "max-w-4xl space-y-12"} px-6 pb-20 ${boxBgs ? "club-bgs" : ""}`}
         style={boxBgs}
       >
-        {mem && <MemoriamSections m={mem} name={e.name} faces={e.faces} side={<ConnectionsBox v={e} inside />} />}
+        {mem && <MemoriamSections m={mem} name={e.name} faces={e.faces} side={connectionBlocks(e)} />}
         {club && (
           <ClubProfileSections
             c={club}
@@ -495,7 +495,7 @@ function EntityPage() {
             right above the wall. */}
         {profileOnTop && (
           <div className="pt-4 text-center">
-            <p className="mx-auto max-w-2xl text-card-foreground/85"><EntityText text={profileOnTop.story} self={e.name} /></p>
+            <p className="mx-auto max-w-2xl text-card-foreground/85"><EntityText text={profileOnTop.story} self={e.name} story /></p>
           </div>
         )}
         {nightPage && <NightPageSections v={nightPage} name={e.name} />}
