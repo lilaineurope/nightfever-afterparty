@@ -2750,3 +2750,4 @@ a.nf-name:focus-visible {
 .lit-wall-conn ul { margin-top: 10px !important; }
 .lit-drop-src { list-style: none; }
 .lit-drop-src .lit-story-sources { margin: 0; }
+.lit-drop-matescol .lit-drop-mates { border-top: 0; padding-top: 0; margin-top: 0; }

@@ -66,7 +66,11 @@ function DroppedBy({ v, name, beside, events = [], faces, story, mates = true, c
   const shown = all ? ordered : ordered.slice(0, DROPPED_SHOWN);
   // Each "Also mentioned" item sits in the box of the first guest whose AFTERPARTY dropped it too.
   const matesOf = new Map<string, ShelfMate[]>();
-  for (const m of mates ? v.shelfMates : []) {
+  // Lisa, 12 Dec 2026 (Pop Tart: "move Rattazzi's and connections underneath Cherry Vanilla, move 1988 and 1984 to the
+  // middle, and also mentioned to the right top column"): with one drop the wall is three lanes - the drop with what sits
+  // beside it and the connections, then the story and timeline, then "Also mentioned".
+  const lanes = shown.length === 1;
+  for (const m of mates && !lanes ? v.shelfMates : []) {
     const d = ordered.find((x) => m.eps.includes(x.short));
     if (d) matesOf.set(d.episodeId, [...(matesOf.get(d.episodeId) ?? []), m]);
   }
@@ -97,7 +101,7 @@ function DroppedBy({ v, name, beside, events = [], faces, story, mates = true, c
     );
   };
   const free = Math.max(0, 3 - cols.length - beside.length);
-  const extra: ReactNode[][] = beside.map((a, i) => [
+  let extra: ReactNode[][] = beside.map((a, i) => [
     <li key={`beside-${a.slug}`} className="lit-drop lit-drop-also" style={{ order: shown.length + i }}>
       <div className="min-w-0">
         <EntityLink name={a.slug} className="lit-drop-who">{a.name}</EntityLink>
@@ -120,18 +124,28 @@ function DroppedBy({ v, name, beside, events = [], faces, story, mates = true, c
     ...(story ? [<li key="story" className="lit-drop lit-drop-also lit-drop-story" style={{ order: shown.length + beside.length }}><div className="min-w-0">{story}</div></li>] : []),
     ...events.map((ev, i) => eventCard(ev, shown.length + beside.length + 1 + i)),
   ];
-  const evCols: ReactNode[][] = Array.from({ length: Math.min(free, cards.length) }, () => []);
+  let evCols: ReactNode[][] = Array.from({ length: Math.min(free, cards.length) }, () => []);
   const tail: ReactNode[] = [];
   cards.forEach((card, i) => {
     if (evCols.length) evCols[i % evCols.length]!.push(card);
     else tail.push(card);
   });
   // No free column: the events go under the last (shortest) columns - the beside entries first, else the drop columns.
-  const dropTail: ReactNode[][] = cols.map(() => []);
+  let dropTail: ReactNode[][] = cols.map(() => []);
   tail.forEach((card, i) => {
     if (extra.length) extra[extra.length - 1 - (i % extra.length)]!.push(card);
     else dropTail[cols.length - 1 - (i % cols.length)]!.push(card);
   });
+  if (lanes) {
+    const laneMates = mates ? v.shelfMates : [];
+    dropTail = [[...extra.flat(), ...(connCard && !extra.length ? [connCard] : [])]];
+    const middle = cards.filter((c) => c !== connCard);
+    evCols = [
+      ...(middle.length ? [middle] : []),
+      ...(laneMates.length ? [[<li key="mates" className="lit-drop lit-drop-also lit-drop-matescol" style={{ order: 900 }}><div className="min-w-0"><DropMates mates={laneMates} /></div></li>]] : []),
+    ];
+    extra = [];
+  }
   const nCols = cols.length + extra.length + evCols.length;
   return (
     <section aria-labelledby="dropped-by">
@@ -922,7 +936,7 @@ export function LibraryItemSections({ v, name, timeline, events = [], faces }: {
   // own full-width band under the row, so the row never falls back to one stacked column.
   // Lisa, 12 Dec 2026 (City Poet: "move also mentioned underneath got a copy"): when "Got a copy?" stands in the row,
   // "Also mentioned" is the list under it in that column; otherwise it stays in the Who dropped it boxes.
-  const matesUnderCopy = copyInRow && v.shelfMates.length > 0;
+  const matesUnderCopy = copyInRow && v.shelfMates.length > 0 && v.dropped.length > 1;
   const all = copyInRow ? [...boxes, <div key="copy" className="lit-box lit-copy-box">{copy}{matesUnderCopy && <DropMates mates={v.shelfMates} heading />}</div>] : boxes;
   const row = all.slice(0, 4);
   const extra = all.slice(4);
