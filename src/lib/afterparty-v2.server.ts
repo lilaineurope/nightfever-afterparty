@@ -112,9 +112,9 @@ const CHIP: Record<string, string> = {
   Mood: "Fashion",
 };
 
-/** Never a polaroid on these pages (standing rules: no polaroid for Angel Melendez or Freeze Riggs; Trump and Giuliani stay out of the Hall of Fame too). */
+/** Never a polaroid on these pages (standing rules: no polaroid for Freeze Riggs; Trump and Giuliani stay out of the Hall of Fame too).
+ *  Angel Melendez shows his polaroid again (Lisa, 12 Dec 2026: "show Angel polaroid on pages"). */
 const NO_GANG = new Set([
-  "Andre 'Angel' Melendez",
   "Robert 'Freeze' Riggs",
   "Donald Trump",
   "Rudy Giuliani",
