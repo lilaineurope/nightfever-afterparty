@@ -336,6 +336,23 @@ const mc: ClubNight = {
     { id: "bwIWZVOotvU", title: "Judas Priest - Mudd Club 1979 full live" },
     { id: "LRoQXRVJBIU", title: "Frank Zappa at the Mudd Club 1979" },
   ],
+  // Filmed at 77 White Street (Mac hunt 11 Dec 2026, Lisa "Publish"; every clip embeddable): Zappa's own vault footage of
+  // 8 May 1980, two songs of the Talking Heads show already in On film, Paul Tschinkel's Inner Tube tapes (the Cramps, the
+  // Angry Samoans, Coati Mundi's fashion show), Captain Beefheart, the Sirens, Johnny Thunders (Lech Kowalski) and the Mudd
+  // Club scene of the underground film Not Quite Love.
+  stageClips: [
+    { id: "l4sH6XircZs", title: "Frank Zappa - 1980 tour archive footage, Mudd Club, 8 May 1980" },
+    { id: "rmGcgtcIftA", title: "Talking Heads - Life During Wartime, live at the Mudd Club, 13 Aug 1979", who: ["Talking Heads"] },
+    { id: "zTUuheVHmZE", title: "Talking Heads - Psycho Killer, live at the Mudd Club, 13 Aug 1979", who: ["Talking Heads"] },
+    { id: "NWFLIbt_Dwo", title: "The Cramps live at the Mudd Club, July 1981 (Paul Tschinkel's Inner Tube)" },
+    { id: "BB7YhbM4K80", title: "The Cramps - Human Fly and Teenage Werewolf at the Mudd Club, 1981" },
+    { id: "hnMh5c6X3BQ", title: "Captain Beefheart & the Magic Band live at the Mudd Club, 10 Dec 1980", start: 13 },
+    { id: "OgJt1SCOQ8M", title: "Fashion show with Coati Mundi at the Mudd Club (Paul Tschinkel)", who: ["Kid Creole and the Coconuts"] },
+    { id: "M93DV9h7zK8", title: "Angry Samoans live at the Mudd Club, 9 June 1981 (Paul Tschinkel)" },
+    { id: "c9fESP_mXTA", title: "The Sirens at the Mudd Club, 6 Oct 1980" },
+    { id: "e0gr7Hdej64", title: "Johnny Thunders - Too Much Junkie Business, live at the Mudd Club (Lech Kowalski)", who: ["Johnny Thunders"] },
+    { id: "hNbV8i8ZL90", title: "Not Quite Love - the Mudd Club scene", who: ["Glenn O'Brien"] },
+  ],
   sources: [
     { key: "A", label: "setlist.fm: Talking Heads at the Mudd Club, 13 Aug 1979", href: "https://www.setlist.fm/setlist/talking-heads/1979/mudd-club-new-york-ny-43db9b97.html" },
     { key: "B", label: "setlist.fm: Frank Zappa at the Mudd Club, 8 May 1980", href: "https://www.setlist.fm/setlist/frank-zappa/1980/mudd-club-new-york-ny-73d0e6c5.html" },

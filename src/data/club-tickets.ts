@@ -342,6 +342,45 @@ import dtLowerEastSideEdgeOfNight from "@/assets/club-tickets/danceteria-lower-e
 import dtAreUModOrAreURock from "@/assets/club-tickets/danceteria-are-u-mod-or-are-u-rock.webp";
 import dtDondiFunGalleryCrewParty from "@/assets/club-tickets/danceteria-dondi-fun-gallery-crew-party.webp";
 import dtReelClubSuper8 from "@/assets/club-tickets/danceteria-reel-club-super-8.webp";
+import mcArtistsSpace1979 from "@/assets/club-tickets/mudd-club-artists-space-benefit-1979.webp";
+import mcScheduleMap1979 from "@/assets/club-tickets/mudd-club-schedule-and-map-1979.webp";
+import mcJoeShow1979 from "@/assets/club-tickets/mudd-club-joe-show-1979.webp";
+import mcAlteredToSuit1979 from "@/assets/club-tickets/mudd-club-altered-to-suit-1979.webp";
+import mcAprilNewsletter1979 from "@/assets/club-tickets/mudd-club-april-newsletter-1979.webp";
+import mcSummerNewsletter1979 from "@/assets/club-tickets/mudd-club-summer-newsletter-1979.webp";
+import mcPajamaParty1979 from "@/assets/club-tickets/mudd-club-pajama-party-1979.webp";
+import mcWarGames1979 from "@/assets/club-tickets/mudd-club-war-games-1979.webp";
+import mcFebruaryCalendar1980 from "@/assets/club-tickets/mudd-club-february-calendar-1980.webp";
+import mcYPantsPoofo1980 from "@/assets/club-tickets/mudd-club-y-pants-poofo-1980.webp";
+import mcLongIslandFour1980 from "@/assets/club-tickets/mudd-club-long-island-four-1980.webp";
+import mcVideoClub1980 from "@/assets/club-tickets/mudd-club-video-club-1980.webp";
+import mcJuneCalendar1980 from "@/assets/club-tickets/mudd-club-june-calendar-1980.webp";
+import mcSleeplessNights1980 from "@/assets/club-tickets/mudd-club-sleepless-nights-1980.webp";
+import mcEastVillageEye1980 from "@/assets/club-tickets/mudd-club-east-village-eye-benefit-1980.webp";
+import mcBlondNight1980 from "@/assets/club-tickets/mudd-club-blond-night-1980.webp";
+import mcColdWarZeitgeist1980 from "@/assets/club-tickets/mudd-club-cold-war-zeitgeist-1980.webp";
+import mcNinaHagen1980 from "@/assets/club-tickets/mudd-club-nina-hagen-1980.webp";
+import mcLowerManhattanDrawingShow1981 from "@/assets/club-tickets/mudd-club-lower-manhattan-drawing-show-1981.webp";
+import mcCalendarMarchApril1981 from "@/assets/club-tickets/mudd-club-calendar-march-april-1981.webp";
+import mcBeyondWordsPoster1981 from "@/assets/club-tickets/mudd-club-beyond-words-poster-1981.webp";
+import mcBeyondWordsCard1981 from "@/assets/club-tickets/mudd-club-beyond-words-card-1981.webp";
+import mcNamJunePaik1981 from "@/assets/club-tickets/mudd-club-nam-june-paik-1981.webp";
+import mcCardboardAirBand1981 from "@/assets/club-tickets/mudd-club-cardboard-air-band-1981.webp";
+import mcCarolLondon1981 from "@/assets/club-tickets/mudd-club-carol-london-1981.webp";
+import mcMaySchedule1981 from "@/assets/club-tickets/mudd-club-may-schedule-1981.webp";
+import mcThereButFor1981 from "@/assets/club-tickets/mudd-club-there-but-for-1981.webp";
+import mcDesigneredToDeath1981 from "@/assets/club-tickets/mudd-club-designered-to-death-1981.webp";
+import mcFightForLife1981 from "@/assets/club-tickets/mudd-club-fight-for-life-1981.webp";
+import mcOfficeParty1981 from "@/assets/club-tickets/mudd-club-office-party-1981.webp";
+import mcCharlesHenriFord1982 from "@/assets/club-tickets/mudd-club-charles-henri-ford-birthday-1982.webp";
+import mcGlennBranca1982 from "@/assets/club-tickets/mudd-club-glenn-branca-1982.webp";
+import mcSonicYouth1982 from "@/assets/club-tickets/mudd-club-sonic-youth-1982.webp";
+import mcBrazilNight1982 from "@/assets/club-tickets/mudd-club-brazil-night-1982.webp";
+import mcEarthsEnd from "@/assets/club-tickets/mudd-club-earths-end.webp";
+import mcFuzztonesChesterfieldKings from "@/assets/club-tickets/mudd-club-fuzztones-chesterfield-kings.webp";
+import mcParanoidsBall from "@/assets/club-tickets/mudd-club-paranoids-ball.webp";
+import mcUltrawaveFashions from "@/assets/club-tickets/mudd-club-ultrawave-fashions.webp";
+import mcBewareOfTheDog from "@/assets/club-tickets/mudd-club-beware-of-the-dog.webp";
 
 /** Real period club tickets (Lisa, 30 Oct 2026 - like the Library covers): a photo of an original drink ticket, admission ticket or
  *  membership card, captured once at card size and hosted here (never hotlinked), with the source named on the page.
@@ -3178,6 +3217,328 @@ export const MORE_PIECES: Record<string, ClubTicket[]> = {
       alt: "Card for the Reel Club: super evenings of super music and Super 8 films, Danceteria, Early 1980s",
       credit: "The Reel Club: super evenings of super music and Super 8 films, card, Danceteria, Early 1980s - Gallery 98",
       href: "https://gallery98.org/2023/the-reel-club-super-evenings-of-super-music-and-super-8-films-invitation-card-danceteria-early-1980s/",
+    },
+  ],
+  // Mudd Club (daily club build-out, 11 Dec 2026; Lisa "Publish" to the contact sheet): the club's own Gallery 98 cards,
+  // flyers, newsletters and calendars, 1979-82, in date order, undated ones last. Four sit on their night tiles (Burroughs,
+  // Marianne Faithfull, Lower Manhattan Drawing Show, Beyond Words). Left out under the own-posters rule: the Zantees band
+  // flyer (it names four venues).
+  "mudd-club": [
+    {
+      src: mcArtistsSpace1979,
+      w: 567,
+      h: 800,
+      alt: "Card with palm trees and dancers: Artists Space invites you to its sixth anniversary benefit party, dancing, Thursday October 25, The Mudd Clubb, 77 White Street, RSVP",
+      credit: "Artists Space sixth anniversary benefit party at \"The Mudd Clubb\", card, 1979 - Gallery 98",
+      href: "https://gallery98.org/2026/artists-space-sixth-anniversary-benefit-party-the-mudd-clubb-card-1978/",
+    },
+    {
+      src: mcScheduleMap1979,
+      w: 439,
+      h: 800,
+      alt: "Hand-drawn map \"How to get there\" to 77 White Street with the club's schedule, drawn by Ken Weiner of Punk Magazine",
+      credit: "Schedule and map by Ken Weiner (Punk Magazine), 1979 - Gallery 98",
+      href: "https://gallery98.org/2018/mudd-club-schedule-and-map-1979/",
+    },
+    {
+      src: mcJoeShow1979,
+      w: 523,
+      h: 800,
+      alt: "Cartoon flyer for The Joe Show, a cartoon concept by John Holmstrom, at the Mudd Club",
+      credit: "John Holmstrom's \"The Joe Show\", flyer, 1979 - Gallery 98",
+      href: "https://gallery98.org/2018/mudd-club-john-holmstrom-the-joe-show-flyer-1979/",
+    },
+    {
+      src: mcAlteredToSuit1979,
+      w: 800,
+      h: 800,
+      alt: "Red and white poster: Peter Gordon, David Van Tieghem, Love of Life Orchestra, Altered to Suit, a film by Lawrence Weiner, Mudd Club, 77 White St., April 23",
+      credit: "\"Altered to Suit\" with Peter Gordon, David Van Tieghem and Lawrence Weiner, poster, 1979 - Gallery 98",
+      href: "https://gallery98.org/2018/mudd-club-peter-gordon-david-van-teighem-lawrence-weiner-altered-to-suit-poster-1979/",
+    },
+    {
+      src: mcAprilNewsletter1979,
+      w: 611,
+      h: 800,
+      alt: "Typed Mudd Club newsletter of April 1979, with a programme that includes William Burroughs, Richard Hell and Nico",
+      credit: "Mudd Club newsletter, April 1979 - Gallery 98",
+      href: "https://gallery98.org/2018/mudd-club-april-newsletter-1979/",
+      party: "William Burroughs reading",
+    },
+    {
+      src: mcSummerNewsletter1979,
+      w: 629,
+      h: 800,
+      alt: "Typed Mudd Club summer newsletter, 1979",
+      credit: "Mudd Club summer newsletter, 1979 - Gallery 98",
+      href: "https://gallery98.org/2018/mudd-club-summer-newsletter-1979/",
+    },
+    {
+      src: mcPajamaParty1979,
+      w: 594,
+      h: 800,
+      alt: "Black card with a woman in a long white nightgown: Pajama Party at the Mudd Club",
+      credit: "Pajama Party, card, 1979 - Gallery 98",
+      href: "https://gallery98.org/2018/mudd-club-pajama-party-card-1979/",
+    },
+    {
+      src: mcWarGames1979,
+      w: 800,
+      h: 606,
+      alt: "Collage flyer of soldiers and tanks: War Games, a Combat Love party with Legs McNeil, Arturo Vega and Tina L'Hotsky",
+      credit: "\"War Games\" with Legs McNeil, Arturo Vega and Tina L'Hotsky, flyer, 1979 - Gallery 98",
+      href: "https://gallery98.org/2010/flyer-for-war-gamescombat-love-party-1984/",
+    },
+    {
+      src: mcFebruaryCalendar1980,
+      w: 800,
+      h: 485,
+      alt: "The Mudd Club February calendar: Marianne Faithfull on the 10th, Hanna Schygulla, Valentine's Day",
+      credit: "February calendar and newsletter with Marianne Faithfull and Hanna Schygulla, 1980 - Gallery 98",
+      href: "https://gallery98.org/2026/mudd-club-marianne-faithful-hanna-schyugula-valentines-day-february-calendar-and-newsletter-flyer-1980/",
+      party: "Marianne Faithfull",
+    },
+    {
+      src: mcYPantsPoofo1980,
+      w: 800,
+      h: 680,
+      alt: "Flyer: Y Pants at the Mudd, with the film Poofo (Nice Hot Bath) by Ellen Cooper, Kiki Smith and Cara Perlman",
+      credit: "Y Pants and the film \"Poofo\", flyer, 1980 - Gallery 98",
+      href: "https://gallery98.org/2024/y-pants-barbara-ess-virginia-piersol-and-gail-vachon-poofo-film-with-a-feminist-theme-by-ellen-cooper-kiki-smith-and-cara-perlman-mudd-club-flyer-1980/",
+    },
+    {
+      src: mcLongIslandFour1980,
+      w: 800,
+      h: 595,
+      alt: "Typed flyer with a portrait: benefit for The Long Island Four, a film by Anders Grafström starring Klaus Nomi, Monday 28 April 1980",
+      credit: "Benefit for \"The Long Island Four\" starring Klaus Nomi, flyer, 1980 - Gallery 98",
+      href: "https://gallery98.org/2010/the-long-island-four/",
+    },
+    {
+      src: mcVideoClub1980,
+      w: 489,
+      h: 800,
+      alt: "Black and white flyer: Video, May 14, 15, Mudd Club, Lake Placid 1980, Nam June Paik, selected tapes by Michael Robinson, Edit DeAk",
+      credit: "Video Club with Nam June Paik, Walter Steding and Edit DeAk, flyer, 1980 - Gallery 98",
+      href: "https://gallery98.org/2026/mudd-club-video-club-with-nam-june-paik-michael-walter-robinson-edit-deak-flyer-1980/",
+    },
+    {
+      src: mcJuneCalendar1980,
+      w: 800,
+      h: 620,
+      alt: "The Mudd Club June calendar with Kenneth Anger, Tom Baker and Duncan Smith",
+      credit: "June calendar and newsletter with Kenneth Anger, Tom Baker and Duncan Smith, 1980 - Gallery 98",
+      href: "https://gallery98.org/2018/mudd-club-june-calendar-and-newsletter-flyer/",
+    },
+    {
+      src: mcSleeplessNights1980,
+      w: 477,
+      h: 800,
+      alt: "Black flyer with a face in profile: Sleepless Nights, a film by Becky Johnston with Rene Ricard, John Lurie, Eric Mitchell, at the Mudd Club",
+      credit: "\"Sleepless Nights\" with Rene Ricard, John Lurie and Eric Mitchell, flyer, 1980 - Gallery 98",
+      href: "https://gallery98.org/2021/mudd-club-sleepless-nights-rene-ricard-john-lurie-eric-mitchell-becky-johnston-flyer-1980/",
+    },
+    {
+      src: mcEastVillageEye1980,
+      w: 528,
+      h: 800,
+      alt: "Xerox flyer: East Village Eye benefit at the Mudd Club, Monday Aug 4, the Revelons, Snuky Tate, Jill Kroesen, David McDermott, They Eat Scum",
+      credit: "East Village Eye benefit concert with David McDermott, Nick Zedd, Jill Kroesen and Snuky Tate, flyer, 1980 - Gallery 98",
+      href: "https://gallery98.org/2023/east-village-eye-the-mudd-club-benefit-concert-with-david-mcdermott-nick-zedd-jill-kroesen-and-snuky-tate-xerox-flyer-1980/",
+    },
+    {
+      src: mcBlondNight1980,
+      w: 682,
+      h: 800,
+      alt: "Card: Blond Night at the Mudd Club, 77 White St., special admission for blondes, with a lock of blonde hair attached on the back",
+      credit: "Tina L'Hotsky's Blond Night, card, c. 1980 - Gallery 98",
+      href: "https://gallery98.org/2024/blond-night-mudd-club-card-with-blonde-hair-attached-on-back-c-1980/",
+    },
+    {
+      src: mcColdWarZeitgeist1980,
+      w: 633,
+      h: 800,
+      alt: "Typed press release: Cold War Zeitgeist at the Mudd Club, with Judy Rifka, Jeanne Quinne and Lynne Augeri",
+      credit: "\"Cold War Zeitgeist\" with Judy Rifka, Jeanne Quinne and Lynne Augeri, press release, 1980 - Gallery 98",
+      href: "https://gallery98.org/2018/mudd-club-judy-rifka-jeanne-quinne-lynne-augeri-cold-war-zeitgeist-3-page-press-release-1980/",
+    },
+    {
+      src: mcNinaHagen1980,
+      w: 610,
+      h: 800,
+      alt: "Flyer with a photo of Nina Hagen: performance at the Mudd Club, 77 White St.",
+      credit: "Nina Hagen performance, flyer, 1980 - Gallery 98",
+      href: "https://gallery98.org/2026/nina-hagen-performance-at-the-mudd-club-flyer-1980/",
+    },
+    {
+      src: mcLowerManhattanDrawingShow1981,
+      w: 612,
+      h: 800,
+      alt: "Typed press release: Lower Manhattan Drawing Show, 77 White Street Gallery Space, organised by Keith Haring and Steve Mass, with a long list of artists incl. Jean-Michel Basquiat",
+      credit: "Lower Manhattan Drawing Show, press release, 77 White Street Gallery, February 1981 - Gallery 98",
+      href: "https://gallery98.org/2018/collective-keith-haring-steve-mass-lower-manhattan-drawing-show-press-release-1981/",
+      party: "Lower Manhattan Drawing Show",
+    },
+    {
+      src: mcCalendarMarchApril1981,
+      w: 617,
+      h: 800,
+      alt: "The Mudd Club calendar newsletter for March and April 1981, with Ann Magnuson, Wall of Voodoo and Martha and the Muffins",
+      credit: "Calendar newsletter, March/April 1981 - Gallery 98",
+      href: "https://gallery98.org/2019/mudd-club-calendar-newsletter-march-april-1981/",
+    },
+    {
+      src: mcBeyondWordsPoster1981,
+      w: 643,
+      h: 800,
+      alt: "Red poster with a spray can and names in blue: Beyond Words, graffiti-based, rooted and related work, with Samo, Haring, Fred Brathwaite, Futura and more, 9-24 April 1981, Mudd 4th floor gallery",
+      credit: "\"Beyond Words\" with Samo, Haring, Fred Brathwaite and Futura, poster, 1981 - Gallery 98",
+      href: "https://gallery98.org/2020/mudd-club-beyond-words-samo-haring-fred-brathwaite-futura-poster-1981/",
+      party: "Beyond Words show",
+    },
+    {
+      src: mcBeyondWordsCard1981,
+      w: 800,
+      h: 632,
+      alt: "Card drawn by Futura 2000 for Beyond Words: a brick wall with the show's name and a spray can, Mudd Club, April 1981",
+      credit: "\"Beyond Words\" card by Futura 2000, April 1981 - Gallery 98",
+      href: "https://gallery98.org/2018/mudd-club-futura-2000-beyond-words-card-1981/",
+    },
+    {
+      src: mcNamJunePaik1981,
+      w: 800,
+      h: 540,
+      alt: "Lime green card: Nam June Paik, Mudd Club 77 White Street, Sunday April 19, one of his rare public appearances",
+      credit: "Nam June Paik, card, 1981 - Gallery 98",
+      href: "https://gallery98.org/2018/mudd-club-nam-june-paik-card-1981/",
+    },
+    {
+      src: mcCardboardAirBand1981,
+      w: 606,
+      h: 800,
+      alt: "Flyer with dancers: No Rio's Own Cardboard Air Band, Mudd Club, Sunday 26 April",
+      credit: "No Rio's Own Cardboard Air Band, flyer, 1981 - Gallery 98",
+      href: "https://gallery98.org/2024/no-rios-own-cardboard-air-band-mudd-club-flyer-1981/",
+    },
+    {
+      src: mcCarolLondon1981,
+      w: 800,
+      h: 621,
+      alt: "Collage flyer: A lady sings, she's fit for space, Carole London, Mudd, Thurs April 2, 1981",
+      credit: "Carole London sings, flyer, 1981 - Gallery 98",
+      href: "https://gallery98.org/2010/carole-london-sings-1981/",
+    },
+    {
+      src: mcMaySchedule1981,
+      w: 800,
+      h: 615,
+      alt: "The Mudd Club May schedule: 3 Teens Kill 4, File Magazine party, The Cramps, Martha Reeves",
+      credit: "May schedule with 3 Teens Kill 4 and File Magazine, flyer, 1981 - Gallery 98",
+      href: "https://gallery98.org/2018/mudd-club-may-schedule-flyer/",
+    },
+    {
+      src: mcThereButFor1981,
+      w: 800,
+      h: 785,
+      alt: "Green poster: There But For, a structure by Lawrence Weiner, Mudd Club, Thurs night Jan 17",
+      credit: "Lawrence Weiner's \"There But For\", small poster, 1981 - Gallery 98",
+      href: "https://gallery98.org/2018/mudd-club-lawrence-weiner-there-but-for-small-poster-1981/",
+    },
+    {
+      src: mcDesigneredToDeath1981,
+      w: 800,
+      h: 485,
+      alt: "Folded card with a crowd of faces: Designered to Death at the Mudd Club",
+      credit: "\"Designered to Death\", folded card, 1981 - Gallery 98",
+      href: "https://gallery98.org/2020/mudd-club-designered-to-death-folded-card-1981/",
+    },
+    {
+      src: mcFightForLife1981,
+      w: 800,
+      h: 572,
+      alt: "Card with a photo of the Rolling Stones: Mudd Club and Mudd Films casting call for the film Fight for Life",
+      credit: "Mudd Club / Mudd Films casting call with the Rolling Stones, card, 1981 - Gallery 98",
+      href: "https://gallery98.org/2020/mudd-club-rolling-stones-concert-fight-for-life-card-1981/",
+    },
+    {
+      src: mcOfficeParty1981,
+      w: 527,
+      h: 800,
+      alt: "Typed invitation: you are cordially invited to the Mudd Club Office Party, Sunday December 20, 1981, free pass",
+      credit: "Office Party, card, 1981 - Gallery 98",
+      href: "https://gallery98.org/2018/mudd-club-office-party-card-1981/",
+    },
+    {
+      src: mcCharlesHenriFord1982,
+      w: 503,
+      h: 800,
+      alt: "Black and white card with Charles Henri Ford in a light suit: his birthday party at the Mudd Club",
+      credit: "Charles Henri Ford birthday party, card, 1982 - Gallery 98",
+      href: "https://gallery98.org/2018/mudd-club-charles-henri-ford-birthday-party-card-1982/",
+    },
+    {
+      src: mcGlennBranca1982,
+      w: 454,
+      h: 800,
+      alt: "Card: Glenn Branca, John Lurie, John Cale, Konk, Keshavan, Mudd Club, 77 White Street, $2.00 admission with this card",
+      credit: "Glenn Branca, John Lurie, John Cale and Konk, card, 1982 - Gallery 98",
+      href: "https://gallery98.org/2025/mudd-club-glen-branca-card-1982/",
+    },
+    {
+      src: mcSonicYouth1982,
+      w: 456,
+      h: 800,
+      alt: "Card with the band's faces: Sonic Youth at the Mudd Club, 77 White Street, Thurs April 1",
+      credit: "Sonic Youth, card, 1982 - Gallery 98",
+      href: "https://gallery98.org/2020/mudd-club-sonic-youth-card-1982/",
+    },
+    {
+      src: mcBrazilNight1982,
+      w: 561,
+      h: 800,
+      alt: "Card with a drawn dancer in a feathered headdress: Mudd, Brazil Night",
+      credit: "Brazil Night, card, 1982 - Gallery 98",
+      href: "https://gallery98.org/2019/mudd-club-brazil-night-card-1982/",
+    },
+    {
+      src: mcEarthsEnd,
+      w: 800,
+      h: 536,
+      alt: "Card with a photo of a long hall: Mudd Club and Steve Mass invite you to a party in honor of Catherine Robbe-Grillet, Halloween, Earth's End",
+      credit: "Party for Catherine and Alain Robbe-Grillet, \"Earth's End\", card - Gallery 98",
+      href: "https://gallery98.org/2018/mudd-club-catherine-robbe-grillet-earths-end-card/",
+    },
+    {
+      src: mcFuzztonesChesterfieldKings,
+      w: 609,
+      h: 800,
+      alt: "Psychedelic flyer: Mudd Club Mind Blast! The Fuzztones and the Chesterfield Kings, Mudd Club, 77 White St.",
+      credit: "The Fuzztones and the Chesterfield Kings, \"Mudd Club Mind Blast!\", flyer - Gallery 98",
+      href: "https://gallery98.org/2018/mudd-club-the-fuzztones-and-the-chesterfield-kings-flyer/",
+    },
+    {
+      src: mcParanoidsBall,
+      w: 800,
+      h: 611,
+      alt: "Flyer with a black mask: The Paranoids' Ball, Mudd Club, March 22, 77 White St., masked ball, publication party benefit for Paranoids Anonymous Newsletter",
+      credit: "\"The Paranoids' Ball\" with Martha Wilson and Rene Ricard, flyer - Gallery 98",
+      href: "https://gallery98.org/2018/mudd-club-martha-wilson-rene-ricard-the-paranoids-ball-flyer/",
+    },
+    {
+      src: mcUltrawaveFashions,
+      w: 800,
+      h: 618,
+      alt: "Drawn flyer: invitation to a showing of costumes and Ultrawave fashions on a theme of fantasy by Animal X, Mudd Club, 77 White St.",
+      credit: "Animal X, \"Ultrawave Fashions on a Theme of Fantasy\", flyer - Gallery 98",
+      href: "https://gallery98.org/2018/mudd-club-animal-x-ultrawave-fashions-on-a-theme-of-fantasy-flyer/",
+    },
+    {
+      src: mcBewareOfTheDog,
+      w: 800,
+      h: 612,
+      alt: "Folded card with a wolf: The Gallery Above the Mudd Club, Beware of the Dog, work by artists involved in the Cave Canem book project, Jenny Holzer and others",
+      credit: "\"Beware of the Dog\" with Jenny Holzer, the gallery above the Mudd Club, folded card, c. 1980 - Gallery 98",
+      href: "https://gallery98.org/2018/mudd-club-holzer-beware-of-the-dog-folded-card-c-1980s/",
     },
   ],
 };
