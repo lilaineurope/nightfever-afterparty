@@ -14,7 +14,7 @@ const fullTime = (t: string) => {
   return p.join(":");
 };
 import { linkToSlug, useLinks } from "@/lib/link-index";
-import type { StoryView, DroppedBy as DroppedByT, LibraryItemView, Trailer } from "@/lib/library-item";
+import type { AlsoOn, StoryView, DroppedBy as DroppedByT, LibraryItemView, Trailer } from "@/lib/library-item";
 import { QuoteName } from "@/components/quote-name";
 import { CoverFace } from "@/components/cover-face";
 
@@ -49,7 +49,11 @@ function dealColumns(list: DroppedByT[], n: number, quoteLen: (id: string) => nu
   });
   return cols;
 }
-function DroppedBy({ v, name }: { v: LibraryItemView; name: string }) {
+/** "Also on the site" entries that fill the empty columns of a short "Who dropped it" wall (Lisa, 12 Dec 2026, Pop Tart: "add
+ *  this next to 'dropped it'" - Rattazzi's, where Cherry read from it). One per free column; the rest stay in the box below. */
+const besideDrops = (v: LibraryItemView): AlsoOn[] =>
+  v.dropped.length > 0 && v.dropped.length < 3 ? v.alsoOn.slice(0, 3 - v.dropped.length) : [];
+function DroppedBy({ v, name, beside }: { v: LibraryItemView; name: string; beside: AlsoOn[] }) {
   const [all, setAll] = useState(false);
   if (v.dropped.length === 0) return null;
   const ordered = [...v.dropped].sort((a, b) => Number(quotesOf(v, b.episodeId).length > 0) - Number(quotesOf(v, a.episodeId).length > 0));
@@ -58,7 +62,7 @@ function DroppedBy({ v, name }: { v: LibraryItemView; name: string }) {
   return (
     <section aria-labelledby="dropped-by">
       <h2 id="dropped-by" className={h}>Who dropped it</h2>
-      <div className={`lit-wall lit-wall-${cols.length} mt-5`}>
+      <div className={`lit-wall lit-wall-${cols.length + beside.length} mt-5`}>
         {cols.map((col, ci) => (
           <ul key={ci} className="lit-wall-col">
             {col.map(({ d, at }) => (
@@ -86,6 +90,22 @@ function DroppedBy({ v, name }: { v: LibraryItemView; name: string }) {
                 </div>
               </li>
             ))}
+          </ul>
+        ))}
+        {beside.map((a, i) => (
+          <ul key={`beside-${a.slug}`} className="lit-wall-col">
+            <li className="lit-drop lit-drop-also" style={{ order: shown.length + i }}>
+              <div className="min-w-0">
+                <EntityLink name={a.slug} className="lit-drop-who">{a.name}</EntityLink>
+                {a.why && <p className="lit-drop-said"><EntityText text={a.why} self={name} /></p>}
+                {a.episodeId && (
+                  <p className="lit-drop-line">
+                    <Link to={episodePath(a.episodeId as never)} className="lit-story-link">{a.short}</Link>
+                    {a.time && <> <Timestamp episodeId={a.episodeId} time={a.time} /></>}
+                  </p>
+                )}
+              </div>
+            </li>
           </ul>
         ))}
       </div>
@@ -763,6 +783,9 @@ function AlsoOnSite({ v, name }: { v: LibraryItemView; name: string }) {
  *  and "Got a copy?". With fewer than three small boxes "Got a copy?" joins their row; one or two issues sit next to the shelf. */
 export function LibraryItemSections({ v, name }: { v: LibraryItemView; name: string }) {
   const [here, nearMe] = usePlace();
+  // What sits next to "Who dropped it" is not repeated in "Also on the site" further down.
+  const beside = besideDrops(v);
+  v = beside.length ? { ...v, alsoOn: v.alsoOn.slice(beside.length) } : v;
   const boxes = [
     hasWhoMadeMe(v) ? <WhoMadeMe key="who" v={v} name={name} /> : null,
     v.find || v.press?.buy ? <BuyMe key="buy" v={v} here={here} onAsk={nearMe} /> : null,
@@ -782,7 +805,7 @@ export function LibraryItemSections({ v, name }: { v: LibraryItemView; name: str
   return (
     <div className="lit-front">
       <MadeSince v={v} name={name} />
-      <DroppedBy v={v} name={name} />
+      <DroppedBy v={v} name={name} beside={beside} />
       <Story st={v.story} name={name} />
       <WriterOnShow v={v} />
       <GuestQuotes v={v} />

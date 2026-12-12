@@ -1223,6 +1223,10 @@ a.jbx-srckey:hover { background: var(--pink); color: #fff; }
 }
 .lit-drop { background: transparent; border: 0; box-shadow: none; padding: 0 0 20px; border-bottom: 1px solid rgba(17,17,17,.35); grid-template-columns: 84px 1fr; }
 .lit-wall-col .lit-drop:nth-child(even) .lit-pol { transform: none; }
+/* "Also on the site" moments filling a short Who dropped it wall (Lisa, 12 Dec 2026): no polaroid, the text takes the box. */
+.lit-drop.lit-drop-also { grid-template-columns: 1fr; }
+.lit-drop-also .lit-drop-said { margin-top: 6px; }
+.lit-drop-also .lit-drop-line { margin-top: 6px; font-size: 13px; color: #111; }
 /* The wide Jukebox: screen on the left, the track list on the right. */
 .lit-jbx { max-width: none; border-radius: 22px; padding: 26px 28px 0; display: grid; gap: 0 32px; }
 .lit-jbx::before { inset: 0 0 auto 0; height: 7px; border: 0; border-radius: 0; -webkit-mask: none; mask: none; background: linear-gradient(90deg, var(--color-pink), #f2c14e, var(--color-pink)); }
