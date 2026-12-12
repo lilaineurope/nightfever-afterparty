@@ -69,6 +69,7 @@ import quick from "@/assets/club-tickets/quick.webp";
 import ritz from "@/assets/club-tickets/ritz.webp";
 import underground from "@/assets/club-tickets/underground.webp";
 import blitzClub from "@/assets/club-tickets/blitz-club.webp";
+import elSombrero from "@/assets/club-tickets/el-sombrero.webp";
 import regines from "@/assets/club-tickets/re-gine-s.webp";
 import areaJoeDolceCardAreaNightclubMid1980s1 from "@/assets/club-tickets/area-joe-dolce-card-area-nightclub-mid-1980s.webp";
 import areaHalloweenPoster1980s2 from "@/assets/club-tickets/area-halloween-poster-1980s.webp";
@@ -605,6 +606,17 @@ export const CLUB_TICKETS: Record<string, ClubTicket> = {
     alt: "The blue house at 4 Great Queen Street in Covent Garden, once the Blitz Club, with its plaque beside the door",
     credit: "Photo: Spudgun67, 2019, CC BY-SA 4.0 (Wikimedia Commons), cropped",
     href: "https://commons.wikimedia.org/wiki/File:Site_of_the_Blitz_Club_-_4_Great_Queen_Street_London_WC2B_5DJ.jpg",
+  },
+  // El Sombrero, 142-144 Kensington High Street (NME Guide to Rock & Roll London, 1978) - Bowie's and Angie's disco
+  // (living people run 12 Dec 2026, Angie Bowie's page). No free photo of the club: the building today, a bank on the ground floor.
+  "el-sombrero": {
+    src: elSombrero,
+    w: 400,
+    h: 500,
+    pos: "center 50%",
+    alt: "The red-brick block at 142-144 Kensington High Street, where El Sombrero was, with a bank on the ground floor today",
+    credit: "Photo: JThomas, May 2022, CC BY-SA 2.0 (geograph.org.uk via Wikimedia Commons), cropped",
+    href: "https://commons.wikimedia.org/wiki/File:Kensington_High_Street_-_geograph.org.uk_-_7278321.jpg",
   },
   // Régine's (Lisa, 28 Nov 2026, picked "New card drawn with Gemini"): the only real card found is LeRoy Neiman's own member
   // card (LeRoy Neiman Foundation, ask their archivist), so this one is drawn - not a copy of it.
