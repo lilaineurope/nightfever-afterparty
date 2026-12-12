@@ -232,7 +232,7 @@ function EntityPage() {
   const bookHead = !pic && item?.shelf === "books" ? item : undefined;
   const twoLineM = /^(.+?)\s*\(([^()]+)\)$/.exec(e.name);
   // Only when the brackets hold the writer (the book's author or its keeper/writer), never a kind, a paper or a place.
-  const twoLine = twoLineM && (twoLineM[2] === facts?.author || twoLineM[2] === item?.writer?.name) ? twoLineM : null;
+  const twoLine = twoLineM && [facts?.author, item?.writer?.name].some((w) => !!w && w.includes(twoLineM[2]!)) ? twoLineM : null;
   const firstDrop = bookHead?.dropped[0];
   // Place pages (Lisa, 22 Nov 2026, mockup C): the drawn map fills the header, the name card sits on it.
   const place = e.place ?? undefined;
