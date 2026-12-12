@@ -897,6 +897,7 @@ const HAND: Record<string, ItemStory> = {
   // Living people baseline, run 12 Dec 2026 (rule 6: a work without a page gets one on its kind's baseline).
   "cyndi-lauper-she-s-so-unusual": {
     intro: "Cyndi Lauper's first solo album, 1983, made after Blue Angel broke up. It gave her four top-five singles in the US, the first woman to get that from one album, with 'Girls Just Want to Have Fun' and her number one 'Time After Time'. Annie Leibovitz shot the cover at Coney Island.",
+    film: { id: "PIb6AZdTr-A", title: "Cyndi Lauper - Girls Just Want To Have Fun (Official Video)", channel: "Cyndi Lauper" },
     reviews: [],
     facts: [
       { label: "Out", value: "13 October 1983" },
@@ -914,6 +915,7 @@ const HAND: Record<string, ItemStory> = {
   },
   "kinky-boots": {
     intro: "The Broadway musical with music and lyrics by Cyndi Lauper and a book by Harvey Fierstein, from the 2005 British film about a Northampton shoe factory saved by making boots for drag queens. Lauper was the first woman to win the Tony for Best Score on her own.",
+    film: { id: "Pb7CvMjsZ0M", title: "Tony Awards 2013: 'Kinky Boots' - In Performance", channel: "The New York Times" },
     reviews: [],
     facts: [
       { label: "Opened", value: "4 April 2013, Al Hirschfeld Theatre, Broadway" },
@@ -933,6 +935,7 @@ const HAND: Record<string, ItemStory> = {
   },
   "police-synchronicity": {
     intro: "The Police's fifth and last studio album, 1983, recorded at AIR Studios on Montserrat. Sting wrote 'Every Breath You Take', which won Song of the Year. The album was number one in the US for 17 weeks.",
+    film: { id: "OMOGaugKpzs", title: "The Police - Every Breath You Take (Official Music Video)", channel: "The Police" },
     reviews: [],
     facts: [
       { label: "Out", value: "17 June 1983" },
@@ -954,6 +957,7 @@ const HAND: Record<string, ItemStory> = {
   },
   "sting-the-dream-of-the-blue-turtles": {
     intro: "Sting's first solo album, 1985, made with jazz players: Branford Marsalis, Kenny Kirkland, Omar Hakim and Darryl Jones. It has 'If You Love Somebody Set Them Free' and 'Russians'.",
+    film: { id: "LSGl3d4KOMk", title: "Sting - If You Love Somebody Set Them Free (official video)", channel: "Sting" },
     reviews: [],
     facts: [
       { label: "Out", value: "17 June 1985" },
@@ -976,6 +980,7 @@ const HAND: Record<string, ItemStory> = {
   },
   "simple-life": {
     intro: "The reality series in which Paris Hilton and Nicole Richie take on ordinary jobs, starting on a farm in Altus, Arkansas. It ran for five seasons, first on Fox, then on E!.",
+    film: { id: "6qGQXVJ9OoU", title: "The Simple Life, season 1 promo (Fox, 2003)", channel: "VenjixPazuzu" },
     reviews: [],
     facts: [
       { label: "On air", value: "2 December 2003 to 5 August 2007" },
@@ -989,6 +994,7 @@ const HAND: Record<string, ItemStory> = {
   },
   "easy-rider": {
     intro: "Dennis Hopper's 1969 road film: two bikers ride from Los Angeles to New Orleans. Jack Nicholson plays George Hanson, the small-town lawyer who rides along, the part that got him his first Oscar nomination.",
+    film: { id: "IlfpTppsR0U", title: "Easy Rider - original trailer", channel: "Coolidge Corner Theatre" },
     reviews: [],
     facts: [
       { label: "Out", value: "14 July 1969 (New York); Cannes premiere 12 May 1969" },
@@ -1008,6 +1014,7 @@ const HAND: Record<string, ItemStory> = {
   },
   "one-flew-over-the-cuckoo-s-nest": {
     intro: "Miloš Forman's 1975 film of Ken Kesey's novel, shot at the Oregon State Hospital. Jack Nicholson plays Randle McMurphy against Louise Fletcher's Nurse Ratched. It won all five big Oscars, Best Actor for Nicholson among them.",
+    film: { id: "OXrcDonY-B8", title: "One Flew Over The Cuckoo's Nest (1975) - official trailer", channel: "Rotten Tomatoes Classic Trailers" },
     reviews: [],
     facts: [
       { label: "Out", value: "19 November 1975" },
@@ -1027,6 +1034,7 @@ const HAND: Record<string, ItemStory> = {
   },
   "terms-of-endearment": {
     intro: "James L. Brooks's 1983 film of Larry McMurtry's novel about a mother and daughter, Aurora and Emma Greenway. Jack Nicholson plays Garrett Breedlove, the retired astronaut next door, and won his second Oscar for it.",
+    film: { id: "sSY3YUrdSJI", title: "Terms of Endearment (1983) - trailer", channel: "Rotten Tomatoes Classic Trailers" },
     reviews: [],
     facts: [
       { label: "Out", value: "23 November 1983 (wide 9 December 1983)" },
@@ -1047,6 +1055,7 @@ const HAND: Record<string, ItemStory> = {
   },
   "beyonce-dangerously-in-love": {
     intro: "Beyoncé's first solo album, 2003, made while Destiny's Child took a break. It opened with 'Crazy in Love' and won five Grammys.",
+    film: { id: "ViwtNLUqkMY", title: "Beyoncé - Crazy In Love ft. JAY Z (official video)", channel: "Beyoncé" },
     reviews: [],
     facts: [
       { label: "Out", value: "20 June 2003" },
@@ -1063,6 +1072,7 @@ const HAND: Record<string, ItemStory> = {
   },
   "and-just-like-that": {
     intro: "The follow-up to Sex and the City: Carrie, Miranda and Charlotte in their fifties in New York. Sarah Jessica Parker plays Carrie Bradshaw again and is an executive producer. Patricia Field did not come back; she recommended Molly Rogers for the clothes.",
+    film: { id: "4cIJBe17L4k", title: "And Just Like That..., season 1 trailer", channel: "Warner Bros. Entertainment" },
     reviews: [],
     facts: [
       { label: "On air", value: "9 December 2021 to 14 August 2025" },

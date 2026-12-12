@@ -1887,6 +1887,13 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
     ],
     liftedUp: ["Cherry Vanilla", "Jayne County"],
     rooms: ["Max's Kansas City", "Pork"],
+    // Living people baseline, run 12 Dec 2026: videos found on YouTube, each description read; `at` = the A–Z places it names.
+    // Lisa's YouTube playlist of these videos, PUBLIC (12 Dec 2026), Voting Everyone.
+    playlist: "https://www.youtube.com/playlist?list=PLKd_Y6TLgJzU",
+    videos: [
+      { id: "Xb8ETYp-NpU", title: "Angie with Annie Nightingale on The Old Grey Whistle Test, 11 March 1982 (BBC)" },
+      { id: "U2mT8YuyivE", title: "Angie talks to Russell Harty, 17 May 1975 (ITV)" },
+    ],
     said: [
       { episode: "s04e03", who: "Bebe Buell", time: "00:23:14", quote: "That was when Angie was at her peak of beauty, and there was just nobody that looked like her. She truly did the space alien thing with authenticity and sincerity. It was beautiful to look at." },
       { episode: "s04e03", who: "Bebe Buell", time: "00:24:12", quote: "I think she championed him to the point that she ushered in all the professional aspects that started to weave into his life. She knew how to work a room. He was shy. Angie was not shy." },
@@ -1909,6 +1916,16 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
     ],
     liftedUp: [],
     rooms: ["Manic Panic", "The RuPaul Show"],
+    // Living people baseline, run 12 Dec 2026: videos found on YouTube, each description read; `at` = the A–Z places it names.
+    // Lisa's YouTube playlist of these videos, PUBLIC (12 Dec 2026), Voting Everyone.
+    playlist: "https://www.youtube.com/playlist?list=PLXaI2GlcCj6s",
+    videos: [
+      { id: "PIb6AZdTr-A", title: "Cyndi Lauper – 'Girls Just Want to Have Fun', from She's So Unusual (official video)" },
+      { id: "LPn0KFlbqX8", title: "Cyndi Lauper – 'True Colors' (official video, 1986)" },
+      { id: "Pb7CvMjsZ0M", title: "Kinky Boots, Cyndi's musical: Billy Porter and Stark Sands sing 'Not My Father's Son' (The New York Times, Tony Awards 2013)" },
+      { id: "bopMR05h634", title: "Cyndi on taking Kinky Boots around the world (TODAY)" },
+    ],
+    workVideos: { "Cyndi Lauper – She's So Unusual": "PIb6AZdTr-A", "Kinky Boots": "Pb7CvMjsZ0M" },
     said: [
       { episode: "s05e10", who: "Tish & Snooky", time: "00:36:57", quote: "At first she was blonde. She put out her first album with Blue Angel. She would shop in the store and buy vintage-y kind of stuff. And then she made the big leap into hair color." },
       { episode: "s05e10", who: "Tish & Snooky", time: "00:37:18", quote: "I think it really helped to launch her career. So, you're welcome, Cyndi. Oh, she's been so good to us. She's been so supportive." },
@@ -1930,6 +1947,13 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
     ],
     liftedUp: [],
     rooms: [],
+    // Living people baseline, run 12 Dec 2026: videos found on YouTube, each description read; `at` = the A–Z places it names.
+    // Lisa's YouTube playlist of these videos, PUBLIC (12 Dec 2026), Voting Everyone.
+    playlist: "https://www.youtube.com/playlist?list=PLb2bdePXhih8",
+    videos: [
+      { id: "n40gBc1fzXI", title: "The Manila Film Festival, 1982: Imelda Marcos gives the closing speech and hands out the awards (Huntley Film Archives)", at: ["Manila International Film Festival"] },
+      { id: "raiuZ9timf8", title: "The Manila International Film Festival with Imelda Marcos", at: ["Manila International Film Festival"] },
+    ],
     maxPerGuest: 3,
     said: [
       { episode: "s02e04", who: "Nikki Haskell", time: "00:26:04", quote: "I made up my mind I was going to interview Madame Marcos no matter what. She wasn't giving out any interviews." },
@@ -1950,6 +1974,16 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
     ],
     liftedUp: [],
     rooms: ["Limelight"],
+    // Living people baseline, run 12 Dec 2026: videos found on YouTube, each description read; `at` = the A–Z places it names.
+    // Lisa's YouTube playlist of these videos, PUBLIC (12 Dec 2026), Voting Everyone.
+    playlist: "https://www.youtube.com/playlist?list=PLZeGLQW4yT7Y",
+    videos: [
+      { id: "OMOGaugKpzs", title: "The Police – 'Every Breath You Take', from Synchronicity (official video, 1983)" },
+      { id: "LSGl3d4KOMk", title: "Sting – 'If You Love Somebody Set Them Free', his first solo single (official video, 1985)" },
+      { id: "wHylQRVN2Qs", title: "Sting – 'Russians', from The Dream of the Blue Turtles (official video)" },
+      { id: "Pd7NPi3Hjt4", title: "A New York evening with Sting at the GRAMMY Museum (2026)" },
+    ],
+    workVideos: { "The Police": "OMOGaugKpzs", "The Police – Synchronicity": "OMOGaugKpzs", "Sting – The Dream of the Blue Turtles": "LSGl3d4KOMk" },
     said: [
       { episode: "s03e05", who: "Cherry Vanilla", time: "01:11:12", quote: "Miles said, I have a band and I can't get them bookings because they don't have the publicity hooks that you have. And that was Stewart Copeland on drums and Sting on the bass." },
       { episode: "s03e05", who: "Cherry Vanilla", time: "01:12:15", quote: "He already had an ego, which you need to be a star in show business. He already knew he was good at what he did. He was a fabulous bass player and composer." },
@@ -1971,6 +2005,15 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
     ],
     liftedUp: [],
     rooms: ["Heatherette"],
+    // Living people baseline, run 12 Dec 2026: videos found on YouTube, each description read; `at` = the A–Z places it names.
+    // Lisa's YouTube playlist of these videos, PUBLIC (12 Dec 2026), Voting Everyone.
+    playlist: "https://www.youtube.com/playlist?list=PLQzgOsAakXEM",
+    videos: [
+      { id: "L394PnWl3f0", title: "Paris on the runway and backstage at Heatherette, New York Fashion Week" },
+      { id: "6qGQXVJ9OoU", title: "The Simple Life, season 1 promo (Fox, 2003)" },
+      { id: "6Mj776YiPCU", title: "Paris Hilton – 'Stars Are Blind' (official video, 2006)" },
+    ],
+    workVideos: { "Heatherette": "L394PnWl3f0", "The Simple Life": "6qGQXVJ9OoU" },
     said: [
       { episode: "s04e08", who: "Richie Rich", time: "00:47:44", quote: "Paris I met at Pat Field's when she was fifteen, sixteen, and she was crying in the store because she couldn't buy everything she wanted, because her mom didn't want her to buy boas and garter belts." },
       { episode: "s04e08", who: "Richie Rich", time: "00:48:29", quote: "When Women's Wear Daily happened, I called Paris, and they gave us a whole back page, which they never do. And we put Paris in this studded bodysuit and that began Heatherette." },
@@ -1991,6 +2034,17 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
     ],
     liftedUp: [],
     rooms: [],
+    // Living people baseline, run 12 Dec 2026: videos found on YouTube, each description read; `at` = the A–Z places it names.
+    // Lisa's YouTube playlist of these videos, PUBLIC (12 Dec 2026), Voting Everyone.
+    playlist: "https://www.youtube.com/playlist?list=PLASkUsj1JI3s",
+    videos: [
+      { id: "OXrcDonY-B8", title: "One Flew Over the Cuckoo's Nest (1975) - trailer" },
+      { id: "y7dDK-YbrNo", title: "Jack wins Best Actor for One Flew Over the Cuckoo's Nest, 1976 Oscars" },
+      { id: "IlfpTppsR0U", title: "Easy Rider (1969) - original trailer" },
+      { id: "sSY3YUrdSJI", title: "Terms of Endearment (1983) - trailer" },
+      { id: "5TxY_StSCHA", title: "Jack wins Best Supporting Actor for Terms of Endearment, 1984 Oscars" },
+    ],
+    workVideos: { "Easy Rider": "IlfpTppsR0U", "One Flew Over the Cuckoo's Nest": "OXrcDonY-B8", "Terms of Endearment": "sSY3YUrdSJI" },
     maxPerGuest: 3,
     said: [
       { episode: "s04e03", who: "Bebe Buell", time: "00:39:02", quote: "Jack was my full-fledged boyfriend. Jack Nicholson. I was what they call official and acknowledged." },
@@ -2010,6 +2064,15 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
     ],
     liftedUp: [],
     rooms: [],
+    // Living people baseline, run 12 Dec 2026: videos found on YouTube, each description read; `at` = the A–Z places it names.
+    // Lisa's YouTube playlist of these videos, PUBLIC (12 Dec 2026), Voting Everyone.
+    playlist: "https://www.youtube.com/playlist?list=PLADLP_Rw5XIs",
+    videos: [
+      { id: "mX_xDn3PTJM", title: "James St. James on his 1980s Oprah appearance (Hey Qween)", at: ["The club crowd on The Oprah Winfrey Show"] },
+      { id: "zAjOW0jrouI", title: "The Oprah Winfrey Show goes national: the 1986 launch campaign" },
+      { id: "HzGrDgu08r8", title: "The Color Purple (1985) - trailer" },
+    ],
+    workVideos: { "The club crowd on The Oprah Winfrey Show": "mX_xDn3PTJM", "The Oprah Winfrey Show": "zAjOW0jrouI", "The Color Purple": "HzGrDgu08r8" },
     said: [
       { episode: "s06e07", who: "Sally Randall", time: "00:21:57", quote: "I do know that the show ended up on The Worst of Oprah. I was very proud of that." },
       { episode: "s06e07", who: "James St. James", time: "00:24:24", quote: "Oprah had just come back after filming The Color Purple. During the commercials, she was signing her autograph in the books. She wouldn't pay any attention to us." },
@@ -2028,6 +2091,15 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
     ],
     liftedUp: ["Kevin Aviance"],
     rooms: [],
+    // Living people baseline, run 12 Dec 2026: videos found on YouTube, each description read; `at` = the A–Z places it names.
+    // Lisa's YouTube playlist of these videos, PUBLIC (12 Dec 2026), Voting Everyone.
+    playlist: "https://www.youtube.com/playlist?list=PLPMEzoNytvGs",
+    videos: [
+      { id: "ViwtNLUqkMY", title: "Beyoncé – 'Crazy in Love', from Dangerously in Love (official video, 2003)" },
+      { id: "WM133A3vqLE", title: "Beyoncé – 'PURE/HONEY', the Renaissance song with Kevin Aviance's 'Cunty' (official lyric video, 2022)" },
+      { id: "yjki-9Pthh0", title: "Beyoncé – 'BREAK MY SOUL', from Renaissance (official lyric video, 2022)" },
+    ],
+    workVideos: { "Beyoncé – Dangerously in Love": "ViwtNLUqkMY", "Renaissance (Beyoncé album)": "WM133A3vqLE" },
     said: [
       { episode: "s03e03", who: "Kevin Aviance", time: "00:41:35", quote: "I went to sleep, I woke up, I had the album in my phone, in my computer, I listened to it, I'm like really moved by it. This album's like really touching me." },
       { episode: "s03e03", who: "Kevin Aviance", time: "00:44:55", quote: "It's not just some little track somebody just uses. She was doing something and she was going to follow through with it, and she did. It's a love letter to the Black queer community." },
@@ -2075,6 +2147,14 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
     ],
     liftedUp: [],
     rooms: ["Studio 54", "Love Ball"],
+    // Living people baseline, run 12 Dec 2026: videos found on YouTube, each description read; `at` = the A–Z places it names.
+    // Lisa's YouTube playlist of these videos, PUBLIC (12 Dec 2026), Voting Everyone.
+    playlist: "https://www.youtube.com/playlist?list=PLFYH5CenDIhI",
+    videos: [
+      { id: "pHaO6YcDi50", title: "Calvin Klein's full Q&A at the Oxford Union" },
+      { id: "uuN4DzNvd3I", title: "Calvin Klein talks to Glenn Plaskin on the Today show (NBC)" },
+    ],
+    workVideos: { "Calvin Klein Inc.": "pHaO6YcDi50" },
     said: [
       { episode: "s01e10", who: "Joey Arias", time: "00:12:10", quote: "I remember Calvin Klein coming in there looking what the hip jeans were, because he was looking for jeans." },
       { episode: "s05e06", who: "Christopher Makos", time: "00:29:46", quote: "All of my sort of famous friends, whether it's Calvin Klein, who I've known for a thousand years. What we talk about is between us, always between us." },
@@ -2096,6 +2176,16 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
     ],
     liftedUp: ["Patricia Field"],
     rooms: [],
+    // Living people baseline, run 12 Dec 2026: videos found on YouTube, each description read; `at` = the A–Z places it names.
+    // Lisa's YouTube playlist of these videos, PUBLIC (12 Dec 2026), Voting Everyone.
+    playlist: "https://www.youtube.com/playlist?list=PLOPCrmtP0xX0",
+    videos: [
+      { id: "3xIw7SO5ln4", title: "Sarah Jessica Parker on 17 of her looks, from 1987 on (Vogue, Life in Looks)" },
+      { id: "wdnkc1cBoWw", title: "Patricia Field on building Carrie Bradshaw's style with Sarah Jessica Parker (Access Hollywood)" },
+      { id: "P4narQca4Oc", title: "Footloose (1984) - trailer" },
+      { id: "4cIJBe17L4k", title: "And Just Like That..., season 1 trailer (2021)" },
+    ],
+    workVideos: { "Footloose": "P4narQca4Oc", "And Just Like That": "4cIJBe17L4k" },
     maxPerGuest: 3,
     said: [
       { episode: "s03e01", who: "Patricia Field", time: "00:39:57", quote: "Working with Sarah Jessica Parker, she got it immediately. We had fun together. It was like we were playing a game together. And believe me, her input, it was very important to the look." },
