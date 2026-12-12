@@ -5,6 +5,8 @@ export const ALTERNATE_NAMES: Record<string, string[]> = {
   // Guests
   s02e10: ["Tish Gervais", "Natalia"],
   s06e09: ["Desi Monster"],
+  // Search pages, 11 Dec 2026: his full name (Wikipedia "Zaldy"), next to the "zaldy" searches.
+  s04e04: ["Zaldy Goco"],
   // A–Z pages
   "jacqueline-kennedy-onassis": ["Jackie Kennedy"],
   "rudy-giuliani": ["Rudolph Giuliani"],

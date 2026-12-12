@@ -182,6 +182,15 @@ export const EPISODE_SEARCH_DESCRIPTIONS: Record<string, string> = {
     "Brian Belovitch, author of the memoir Trans Figured, on life as Tish Gervais, the Gilded Grape, Fellini's pink carpet, Antonio Lopez and army-wife days.",
   s04e06:
     "Lauren Ezersky, host of the fashion TV show Behind the Velvet Ropes, on interviewing McQueen in bed, opening night at Studio 54 and Le Jardin.",
+  // Search pages, 11 Dec 2026 (Search Console 3-9 Dec): "zaldy" new with 8 impressions, no click - the blurb was cut after
+  // "twin looks with Mathu Andersen." and never said what he is known for. Who he is first (his guest line and the
+  // Emmy row, 00:00:28), then the episode's stories. Three Emmys: 2017, 2018, 2019 (Wikipedia "Zaldy").
+  s04e04:
+    "Zaldy, Club Kid turned RuPaul's designer, three Emmys for Drag Race: the Tunnel basement, Miss Boy Bar, the Love Ball alien and Michael Jackson's loafers.",
+  // "richie rich club kid" 6 impressions, no click: the blurb opened on "Boom!" and the Ice Capades, never "club kid".
+  // Style Summit 00:13:32, Club USA 00:21:53, Traver Rains 00:45:57.
+  s04e08:
+    "Richie Rich, the San Francisco club kid Michael Alig flew in for the Style Summit: the Ice Capades, Club USA, Hotel 17 and Heatherette with Traver Rains.",
 };
 
 /** Library film/TV pages whose searchers ask a question the page answers (search pages, 9 Dec 2026: "when did rhony
