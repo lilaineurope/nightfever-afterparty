@@ -31,6 +31,8 @@ export type PersonProfile = {
    *  video and add that little pink play button to the work box item"): the work's name as its tile shows it -> a video id
    *  from `videos`. The tile gets the pink ▶, which plays that video in the "<first> on film" box next to the work. */
   workVideos?: Record<string, string>;
+  /** Work groups shown first, in this order (e.g. ["Music"]); the rest keep their usual order (Lisa, 12 Dec 2026, Fenton). */
+  workFirst?: string[];
   /** A Jukebox box (Lisa, 28 Nov 2026, petting zoo party: "add to petting zoo page, the jukebox"): no film of the night
    *  exists, so the page turns on the AFTERPARTY Jukebox of the episode it comes from (/jukebox?afterparty=<id>). */
   jukebox?: string;
@@ -3422,6 +3424,7 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
       { id: "MyDfDobLYuw", title: "Fenton and Randy on Drag Race's Emmy win, DragCon NYC 2018 (Billboard)" },
       { id: "usCQ9maUWm4", title: "The WOW Factor: Fenton and Randy in conversation (Sheffield DocFest)" },
     ],
+    workFirst: ["Music"],
     workVideos: {
       "Graffiti magazine (Canada)": "RalGPEfg-w8",
       "Party Monster": "-KkFVTX5fhs",
@@ -3479,6 +3482,7 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
       { id: "MyDfDobLYuw", title: "Randy and Fenton on Drag Race's Emmy win, DragCon NYC 2018 (Billboard)" },
       { id: "usCQ9maUWm4", title: "The WOW Factor: Randy and Fenton in conversation (Sheffield DocFest)" },
     ],
+    workFirst: ["Music"],
     workVideos: {
       "Mapplethorpe: Look at the Pictures": "idZfwInEOZs",
       "The Eyes of Tammy Faye": "86k5VkS6PAU",

@@ -77,7 +77,7 @@ function PlayWork({ name, vid }: { name: string; vid: string | undefined }) {
   );
 }
 
-export function TheirWork({ works, first, id = "their-work", play }: { works: PersonWork[]; first: string; id?: string; play?: Record<string, string> | undefined }) {
+export function TheirWork({ works, first, id = "their-work", play, groupsFirst }: { works: PersonWork[]; first: string; id?: string; play?: Record<string, string> | undefined; groupsFirst?: string[] | undefined }) {
   if (!works.length) return null;
   const onShow = works.filter((w) => !w.offShow);
   const off = works.filter((w) => w.offShow);
@@ -87,6 +87,11 @@ export function TheirWork({ works, first, id = "their-work", play }: { works: Pe
     const have = groups.find(([k]) => k === g);
     if (have) have[1].push(w);
     else groups.push([g, [w]]);
+  }
+  // A page can pull some groups to the top (person-profiles workFirst, Lisa 12 Dec 2026: Fenton's Music above Magazines).
+  if (groupsFirst?.length) {
+    const rank = (g: string) => { const n = groupsFirst.indexOf(g); return n < 0 ? groupsFirst.length : n; };
+    groups.sort((a, b) => rank(a[0]) - rank(b[0]));
   }
   const many = onShow.length > 6 && groups.length > 1;
   return (
