@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { Fragment, useEffect, useState, type ReactNode } from "react";
 import { Link } from "@tanstack/react-router";
 import { Timestamp } from "@/components/episode-player";
 import { EntityLink } from "@/components/entity-link";
@@ -14,9 +14,14 @@ const fullTime = (t: string) => {
   return p.join(":");
 };
 import { linkToSlug, useLinks } from "@/lib/link-index";
-import type { StoryView, DroppedBy as DroppedByT, LibraryItemView, Trailer } from "@/lib/library-item";
+import type { AlsoOn, ShelfMate, StoryView, DroppedBy as DroppedByT, LibraryItemView, Trailer } from "@/lib/library-item";
 import { QuoteName } from "@/components/quote-name";
 import { CoverFace } from "@/components/cover-face";
+import { RemoteEntityBox } from "@/components/remote-entity-box";
+import { NamePile } from "@/components/name-pile";
+import type { SceneEvent } from "@/data/scene";
+import type { CardView } from "@/lib/card-view";
+type Faces = CardView["faces"];
 
 // Library item pages (Lisa, 21 Nov 2026 - "yes to everything"): the extra boxes a book, magazine, newspaper, column, diary,
 // film or TV card gets under its header - who dropped it (their polaroids), what the guests said about it, the trailer
@@ -49,16 +54,105 @@ function dealColumns(list: DroppedByT[], n: number, quoteLen: (id: string) => nu
   });
   return cols;
 }
-function DroppedBy({ v, name }: { v: LibraryItemView; name: string }) {
+/** "Also on the site" entries that fill the empty columns of a short "Who dropped it" wall (Lisa, 12 Dec 2026, Pop Tart: "add
+ *  this next to 'dropped it'" - Rattazzi's, where Cherry read from it). One per free column; the rest stay in the box below. */
+const besideDrops = (v: LibraryItemView): AlsoOn[] =>
+  v.dropped.length > 0 && v.dropped.length < 3 ? v.alsoOn.slice(0, 3 - v.dropped.length) : [];
+function DroppedBy({ v, name, beside, events = [], faces, story, mates = true, conn = false, who = false, sources }: { v: LibraryItemView; name: string; beside: AlsoOn[]; events?: SceneEvent[]; faces?: Faces | undefined; story?: ReactNode; mates?: boolean; conn?: boolean; who?: boolean; sources?: string[] | undefined }) {
   const [all, setAll] = useState(false);
+  const links = useLinks();
   if (v.dropped.length === 0) return null;
   const ordered = [...v.dropped].sort((a, b) => Number(quotesOf(v, b.episodeId).length > 0) - Number(quotesOf(v, a.episodeId).length > 0));
   const shown = all ? ordered : ordered.slice(0, DROPPED_SHOWN);
-  const cols = dealColumns(shown, 3, (id) => quotesOf(v, id).reduce((t, q) => t + q.quote.length + 9, 0));
+  // Each "Also mentioned" item sits in the box of the first guest whose AFTERPARTY dropped it too.
+  const matesOf = new Map<string, ShelfMate[]>();
+  // Lisa, 12 Dec 2026 (Pop Tart: "move Rattazzi's and connections underneath Cherry Vanilla, move 1988 and 1984 to the
+  // middle, and also mentioned to the right top column"): with one drop the wall is three lanes - the drop with what sits
+  // beside it and the connections, then the story and timeline, then "Also mentioned".
+  const lanes = shown.length === 1;
+  for (const m of mates && !lanes ? v.shelfMates : []) {
+    const d = ordered.find((x) => m.eps.includes(x.short));
+    if (d) matesOf.set(d.episodeId, [...(matesOf.get(d.episodeId) ?? []), m]);
+  }
+  const cols = dealColumns(shown, 3, (id) => quotesOf(v, id).reduce((t, q) => t + q.quote.length + 9, 0) + (matesOf.get(id)?.length ?? 0) * 120);
+  // Lisa, 12 Dec 2026 (City Poet, Pop Tart): "who dropped it and on the scene timeline should be merged" - the scene
+  // events are cards in this wall: in the free columns first, otherwise under the shortest column (the last ones).
+  // A name that already has its drop box here is not boxed again under the event.
+  const guests = new Set(v.dropped.map((d) => d.guest));
+  // Lisa, 12 Dec 2026 (City Poet: "this feels like double-up. merge and clean up"): the book's own release event ("Brad
+  // Gooch: Publishes City Poet") only repeats the name card and the story, so it goes; the story text itself is a card here.
+  const esc = name.replace(/\s*\(.*\)$/, "").replace(/[.*+?^$()|[\]\\{}]/g, "\\$&");
+  const self = new RegExp("\\b" + esc + "\\b", "i");
+  events = events.filter((ev) => !self.test(ev.title));
+  const eventCard = (ev: SceneEvent, at: number) => {
+    const names = [...ev.people.map((p) => links.cardForSlug(p)?.name ?? p), ...ev.figures].filter((n) => !guests.has(n));
+    return (
+      <li key={`event-${ev.id}`} className="lit-drop lit-drop-also lit-drop-event" style={{ order: at }}>
+        <div className="min-w-0">
+          <p className="lit-drop-kicker">
+            {ev.when}
+            {ev.place && <> · <EntityLink name={ev.place.split(",")[0]!}>{ev.place}</EntityLink></>}
+          </p>
+          <p className="lit-drop-who">{ev.title}</p>
+          <p className="lit-drop-said"><EntityText text={ev.text} self={name} /></p>
+          {names.length > 0 && <NamePile names={names} faces={faces} boxes uniform />}
+        </div>
+      </li>
+    );
+  };
+  const free = Math.max(0, 3 - cols.length - beside.length);
+  let extra: ReactNode[][] = beside.map((a, i) => [
+    <li key={`beside-${a.slug}`} className="lit-drop lit-drop-also" style={{ order: shown.length + i }}>
+      <div className="min-w-0">
+        <EntityLink name={a.slug} className="lit-drop-who">{a.name}</EntityLink>
+        {a.why && <p className="lit-drop-said"><EntityText text={a.why} self={name} /></p>}
+        {a.episodeId && (
+          <p className="lit-drop-line">
+            <Link to={episodePath(a.episodeId as never)} className="lit-story-link">{a.short}</Link>
+            {a.time && <> <Timestamp episodeId={a.episodeId} time={a.time} /></>}
+          </p>
+        )}
+      </div>
+    </li>,
+  ]);
+  // Lisa, 12 Dec 2026 (Pop Tart: "move connections underneath Rattazzi's"): a short Connections list joins the wall,
+  // under the entry beside the drops - or as the first card of a free column.
+  const connCard = conn ? <li key="conn" className="lit-drop lit-drop-also" style={{ order: shown.length + beside.length }}><div className="min-w-0"><Connections v={v} inWall /></div></li> : null;
+  if (connCard && extra.length) extra[0]!.push(connCard);
+  const cards: ReactNode[] = [
+    ...(connCard && !extra.length ? [connCard] : []),
+    ...(story ? [<li key="story" className="lit-drop lit-drop-also lit-drop-story" style={{ order: shown.length + beside.length }}><div className="min-w-0">{story}</div></li>] : []),
+    ...events.map((ev, i) => eventCard(ev, shown.length + beside.length + 1 + i)),
+  ];
+  let evCols: ReactNode[][] = Array.from({ length: Math.min(free, cards.length) }, () => []);
+  const tail: ReactNode[] = [];
+  cards.forEach((card, i) => {
+    if (evCols.length) evCols[i % evCols.length]!.push(card);
+    else tail.push(card);
+  });
+  // No free column: the events go under the last (shortest) columns - the beside entries first, else the drop columns.
+  let dropTail: ReactNode[][] = cols.map(() => []);
+  tail.forEach((card, i) => {
+    if (extra.length) extra[extra.length - 1 - (i % extra.length)]!.push(card);
+    else dropTail[cols.length - 1 - (i % cols.length)]!.push(card);
+  });
+  if (lanes) {
+    const laneMates = mates ? v.shelfMates : [];
+    // Lisa, 12 Dec 2026 (Nightbirds: "move who made me underneath who dropped it"): the credits join the left lane too.
+    const whoCard = who ? <li key="who" className="lit-drop lit-drop-also" style={{ order: shown.length + beside.length }}><div className="min-w-0"><WhoMadeMe v={v} name={name} inWall /></div></li> : null;
+    dropTail = [[...extra.flat(), ...(connCard && !extra.length ? [connCard] : []), ...(whoCard ? [whoCard] : [])]];
+    const middle = cards.filter((c) => c !== connCard);
+    evCols = [
+      ...(middle.length ? [middle] : []),
+      ...(laneMates.length ? [[<li key="mates" className="lit-drop lit-drop-also lit-drop-matescol" style={{ order: 900 }}><div className="min-w-0"><DropMates mates={laneMates} /></div></li>]] : []),
+    ];
+    extra = [];
+  }
+  const nCols = cols.length + extra.length + evCols.length;
   return (
     <section aria-labelledby="dropped-by">
       <h2 id="dropped-by" className={h}>Who dropped it</h2>
-      <div className={`lit-wall lit-wall-${cols.length} mt-5`}>
+      <div className={`lit-wall lit-wall-${nCols} mt-5`}>
         {cols.map((col, ci) => (
           <ul key={ci} className="lit-wall-col">
             {col.map(({ d, at }) => (
@@ -84,9 +178,19 @@ function DroppedBy({ v, name }: { v: LibraryItemView; name: string }) {
                     </p>
                   ))}
                 </div>
+                <DropMates mates={matesOf.get(d.episodeId) ?? []} />
               </li>
             ))}
+            {dropTail[ci]}
+            {/* Lisa, 12 Dec 2026 (City Poet: "move the little writing to the left column"): the story's sources sit
+                under the drops in the first column. */}
+            {ci === 0 && sources && sources.length > 0 && (
+              <li className="lit-drop-src" style={{ order: 999 }}><p className="lit-story-sources">Sources: {sources.join(" · ")}</p></li>
+            )}
           </ul>
+        ))}
+        {[...extra, ...evCols].map((col, i) => (
+          <ul key={`extra-${i}`} className="lit-wall-col">{col}</ul>
         ))}
       </div>
       {v.dropped.length > DROPPED_SHOWN && (
@@ -186,22 +290,20 @@ function GuestQuotes({ v }: { v: LibraryItemView }) {
  *  For a magazine or newspaper it is the masthead: who founded it, and the guests and people on the site who worked there,
  *  in their own words on the show (src/data/publication-facts.ts). */
 function hasWhoMadeMe(v: LibraryItemView): boolean {
-  if (v.shelf === "books") return !!v.facts || v.credits.length > 0;
+  // Book baseline rule 1 (Lisa, 12 Dec 2026): writer, publisher, year and ISBN sit on the name card only, so a book's box
+  // shows only when there are more names (editor, photographer, foreword...).
+  if (v.shelf === "books") return v.credits.length > 0;
   return (v.press?.team.length ?? 0) > 0;
 }
-function WhoMadeMe({ v, name }: { v: LibraryItemView; name: string }) {
+function WhoMadeMe({ v, name, inWall = false }: { v: LibraryItemView; name: string; inWall?: boolean }) {
   const links = useLinks();
   if (!hasWhoMadeMe(v)) return null;
   const chip = (n: { name: string; slug?: string | undefined }) =>
     n.slug ? <Link key={n.name} {...linkToSlug(links, n.slug)} className="diary-chip">{n.name} →</Link> : <span key={n.name}>{n.name}</span>;
   const rows: { role: string; body: React.ReactNode; key: string }[] = [];
-  const f = v.facts;
   const p = v.press;
   if (v.shelf === "books") {
-    if (f?.author) rows.push({ key: "author", role: "Written by", body: <EntityText text={f.author} self={name} /> });
-    if (f?.publisher) rows.push({ key: "publisher", role: "Published by", body: <>{f.publisher}{f.year ? <span className="text-muted-foreground"> · {f.year}</span> : null}</> });
     for (const c of v.credits) rows.push({ key: c.role + c.name, role: c.role, body: chip(c) });
-    if (f?.isbn) rows.push({ key: "isbn", role: "ISBN", body: <span className="font-mono text-xs">{f.isbn}</span> });
   } else if (p) {
     // Who founded it and when sit on the name card in the header (src/routes/explore.$slug.tsx) - here only the people.
     for (const t of p.team)
@@ -223,8 +325,8 @@ function WhoMadeMe({ v, name }: { v: LibraryItemView; name: string }) {
       });
   }
   return (
-    <section className="lit-box lit-made-by" aria-labelledby="who-made-me">
-      <h2 id="who-made-me" className={h}>Who made me</h2>
+    <section className={inWall ? "lit-wall-conn lit-made-by" : "lit-box lit-made-by"} aria-labelledby="who-made-me">
+      {inWall ? <p id="who-made-me" className="lit-drop-kicker">Who made me</p> : <h2 id="who-made-me" className={h}>Who made me</h2>}
       <dl className="lit-credits mt-4">
         {rows.map((r) => (
           <div key={r.key}>
@@ -355,18 +457,20 @@ export function TrailerJukebox({ trailers, name }: { trailers: Trailer[]; name: 
   );
 }
 
-function Connections({ v }: { v: LibraryItemView }) {
+function Connections({ v, inWall = false }: { v: LibraryItemView; inWall?: boolean }) {
   const links = useLinks();
   if (v.connections.length === 0) return null;
+  const title = v.connections.some((c) => c.label === "On screen" || c.label === "The book") ? "From page to screen" : "Connections";
   return (
-    <section className="lit-box" aria-labelledby="connections">
-      <h2 id="connections" className={h}>{v.connections.some((c) => c.label === "On screen" || c.label === "The book") ? "From page to screen" : "Connections"}</h2>
+    <section className={inWall ? "lit-wall-conn" : "lit-box"} aria-labelledby="connections">
+      {inWall ? <p id="connections" className="lit-drop-kicker">{title}</p> : <h2 id="connections" className={h}>{title}</h2>}
       <ul className="mt-4 space-y-3">
-        {v.connections.map((c) => (
+        {v.connections.map((c, i) => (
           <li key={c.slug} className="flex items-center gap-3">
             {c.cover ? <img src={c.cover} alt="" className="lit-conn-cover" loading="lazy" decoding="async" /> : null}
             <span className="text-sm">
-              <span className="mr-2 text-xs font-semibold uppercase tracking-wider text-muted-foreground">{c.label}</span>
+              {/* The label once for a run of the same kind (Lisa, 12 Dec 2026: "Also by Brad Gooch" once, not seven times). */}
+              {v.connections[i - 1]?.label !== c.label && <span className="mr-2 block text-xs font-semibold uppercase tracking-wider text-muted-foreground">{c.label}</span>}
               <Link {...linkToSlug(links, c.slug)} className="diary-chip">{c.name} →</Link>
               {c.note && <span className="mt-1 block text-xs text-muted-foreground">{c.note}</span>}
             </span>
@@ -528,75 +632,121 @@ function BuyMe({ v, here, onAsk }: { v: LibraryItemView; here: Here; onAsk: () =
   );
 }
 
-function ShelfMates({ v }: { v: LibraryItemView }) {
+/** "Also mentioned" (Lisa, 12 Dec 2026): other Library items dropped in the same AFTERPARTY, inside that guest's Who dropped
+ *  it box ("move and merge this with who dropped it box so it makes it a readable and cohesive"). The cover opens the
+ *  item's page, its "N× dropped" line opens every moment right under the covers (click and expand). */
+function DropMates({ mates, heading = false }: { mates: ShelfMate[]; heading?: boolean }) {
   const links = useLinks();
-  if (v.shelfMates.length === 0) return null;
+  const [open, setOpen] = useState<string | null>(null);
+  if (mates.length === 0) return null;
+  const foot = (m: ShelfMate) =>
+    "by" in m.design.foot ? `by ${m.design.foot.by}` : `${m.design.foot.mentions}× dropped in ${m.design.foot.afterparties} ${m.design.foot.afterparties === 1 ? "AFTERPARTY" : "AFTERPARTIES"}`;
   return (
-    <section aria-labelledby="shelf-mates">
-      <h2 id="shelf-mates" className={h}>Also on the shelf in these Afterparties</h2>
-      <ul className="lib-grid their-work-grid lit-mates">
-        {v.shelfMates.map((m) => (
-          <li key={m.slug} className="lib-item">
-            <Link {...linkToSlug(links, m.slug)} className="lib-hit">
-              <CoverFace d={m.design} />
+    <div className={heading ? "lit-copy-mates" : "lit-drop-mates"}>
+      {heading ? <h2 className={h}>Also mentioned</h2> : <p className="lit-drop-kicker">Also mentioned</p>}
+      <ul>
+        {mates.map((m) => (
+          <li key={m.slug} className="lit-dm">
+            <Link {...linkToSlug(links, m.slug)} className="lit-dm-cv" aria-hidden tabIndex={-1}>
+              <span className="lit-dm-zoom"><CoverFace d={m.design} /></span>
             </Link>
-            <span className="lit-shelf-eps">{m.eps.join(", ")}</span>
+            <div className="min-w-0">
+              <Link {...linkToSlug(links, m.slug)} className="lit-dm-nm">{m.name}</Link>
+              <button type="button" className="lit-dm-drop" aria-expanded={open === m.slug} onClick={() => setOpen((o) => (o === m.slug ? null : m.slug))}>
+                {foot(m)} {open === m.slug ? "▴" : "▾"}
+              </button>
+            </div>
+            {open === m.slug && (
+              <div className="lit-dm-open">
+                <RemoteEntityBox slug={m.slug} onClose={() => setOpen(null)} />
+              </div>
+            )}
           </li>
         ))}
       </ul>
-    </section>
+    </div>
   );
 }
 
-/** "The story" (Lisa, 23 Nov 2026, tested on Creative Vandal): what it is and who made it, then the film itself with its
- *  chapters (each chapter plays the film from that moment; a chapter about a work on the site links to it, with its cover),
- *  then what happened since and what the press on our Library shelves said. From src/data/item-stories.ts. */
-export function Story({ st, name: self }: { st: StoryView | null; name: string }) {
+/** The story's own text - intro, facts table, cover / who is in it. On a page with drops it is a card inside Who dropped it
+ *  (Lisa, 12 Dec 2026, City Poet: "merge and clean up"); otherwise it heads "The story". */
+function StoryBody({ st, self, className = "lit-story mt-5" }: { st: StoryView; self: string; className?: string }) {
+  const links = useLinks();
+  const name = (n: { name: string; slug?: string | undefined }) =>
+    n.slug ? <Link {...linkToSlug(links, n.slug)} className="lit-story-link">{n.name}</Link> : <span>{n.name}</span>;
+  return (
+    <div className={className}>
+      <p className="lit-story-intro">{st.intro}</p>
+      {st.facts.length > 0 && <dl className="lit-story-facts">
+        {st.facts.map((f) => (
+          <div key={f.label}>
+            <dt>{f.label}</dt>
+            <dd>{f.value}</dd>
+          </div>
+        ))}
+      </dl>}
+      {(st.cover || st.inIt.length > 0) && (
+        <div className="lit-story-side">
+          {st.cover && (
+            <figure className={`lit-story-cover${st.cover.square ? " is-square" : ""}`}>
+              <img src={st.cover.src} alt={`Cover of ${self}`} loading="lazy" decoding="async" />
+              <figcaption>{st.cover.credit}</figcaption>
+            </figure>
+          )}
+          {st.inIt.length > 0 && (
+            <div className="lit-story-in">
+              <p className="lit-story-k">{st.inItLabel}</p>
+              <ul>
+                {st.inIt.map((p) => (
+                  <li key={p.name}>
+                    {name(p)}
+                    {p.note && <span className="lit-story-note"> · {p.note}</span>}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+        </div>
+      )}
+    </div>
+  );
+}
+
+export function Story({ st, name: self, inWall = false }: { st: StoryView | null; name: string; inWall?: boolean }) {
   const links = useLinks();
   const [at, setAt] = useState<number | null>(null);
   if (!st) return null;
   const film = st.film;
-  const name = (n: { name: string; slug?: string | undefined }) =>
-    n.slug ? <Link {...linkToSlug(links, n.slug)} className="lit-story-link">{n.name}</Link> : <span>{n.name}</span>;
+  // Lisa, 12 Dec 2026 (City Poet: "put it next to each other"): without a film in between, the story and "Since it came
+  // out" stand side by side in one row instead of one under the other.
+  const pair = !inWall && !film && st.since.length > 0;
+  const storyBox = (
+    <section className={pair ? "lit-box lit-story-box" : undefined} aria-labelledby="the-story">
+      <h2 id="the-story" className={h}>The story</h2>
+      <StoryBody st={st} self={self} />
+    </section>
+  );
+  const sinceBox = st.since.length > 0 ? (
+    <section className="lit-box" aria-labelledby="since">
+      <h2 id="since" className={h}>Since it came out</h2>
+      <ol className="lit-story-since mt-4">
+        {st.since.map((n) => (
+          <li key={`${n.source}-${n.time ?? n.what}`}>
+            <span className="lit-story-when">{n.when}</span>
+            <p><EntityText text={n.what} self={self} /></p>
+            <span className="lit-story-src">
+              {n.episode ? <Link to={episodePath(n.episode as never)} className="lit-story-link">{n.source}</Link> : n.source}
+              {n.episode && n.time && <> <Timestamp episodeId={n.episode} time={n.time} /></>}
+            </span>
+          </li>
+        ))}
+      </ol>
+    </section>
+  ) : null;
+  const below = (pair ? 0 : st.since.length > 0 ? 1 : 0) + (st.reviews.length > 0 ? 1 : 0);
   return (
     <>
-      <section aria-labelledby="the-story">
-        <h2 id="the-story" className={h}>The story</h2>
-        <div className="lit-story mt-5">
-          <p className="lit-story-intro">{st.intro}</p>
-          <dl className="lit-story-facts">
-            {st.facts.map((f) => (
-              <div key={f.label}>
-                <dt>{f.label}</dt>
-                <dd>{f.value}</dd>
-              </div>
-            ))}
-          </dl>
-          {(st.cover || st.inIt.length > 0) && (
-            <div className="lit-story-side">
-              {st.cover && (
-                <figure className={`lit-story-cover${st.cover.square ? " is-square" : ""}`}>
-                  <img src={st.cover.src} alt={`Cover of ${self}`} loading="lazy" decoding="async" />
-                  <figcaption>{st.cover.credit}</figcaption>
-                </figure>
-              )}
-              {st.inIt.length > 0 && (
-                <div className="lit-story-in">
-                  <p className="lit-story-k">{st.inItLabel}</p>
-                  <ul>
-                    {st.inIt.map((p) => (
-                      <li key={p.name}>
-                        {name(p)}
-                        {p.note && <span className="lit-story-note"> · {p.note}</span>}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              )}
-            </div>
-          )}
-        </div>
-      </section>
+      {inWall ? null : pair ? <div className="lit-row lit-row-2 lit-story-pair">{storyBox}{sinceBox}</div> : storyBox}
       {film && st.chapters.length > 0 && (
         <section aria-labelledby="inside-the-film">
           <h2 id="inside-the-film" className={h}>Inside the film</h2>
@@ -662,25 +812,9 @@ export function Story({ st, name: self }: { st: StoryView | null; name: string }
           </div>
         </section>
       )}
-      {(st.since.length > 0 || st.reviews.length > 0) && (
-        <div className={`lit-row lit-row-${st.reviews.length ? 2 : 1}`}>
-          {st.since.length > 0 && (
-            <section className="lit-box" aria-labelledby="since">
-              <h2 id="since" className={h}>Since it came out</h2>
-              <ol className="lit-story-since mt-4">
-                {st.since.map((n) => (
-                  <li key={`${n.source}-${n.time ?? n.what}`}>
-                    <span className="lit-story-when">{n.when}</span>
-                    <p><EntityText text={n.what} self={self} /></p>
-                    <span className="lit-story-src">
-                      {n.episode ? <Link to={episodePath(n.episode as never)} className="lit-story-link">{n.source}</Link> : n.source}
-                      {n.episode && n.time && <> <Timestamp episodeId={n.episode} time={n.time} /></>}
-                    </span>
-                  </li>
-                ))}
-              </ol>
-            </section>
-          )}
+      {below > 0 && (
+        <div className={`lit-row lit-row-${below}`}>
+          {!pair && sinceBox}
           {st.reviews.length > 0 && (
             <section className="lit-box" aria-labelledby="press-said">
               <h2 id="press-said" className={h}>What the press said</h2>
@@ -700,7 +834,7 @@ export function Story({ st, name: self }: { st: StoryView | null; name: string }
           )}
         </div>
       )}
-      <p className="lit-story-sources">Sources: {st.sources.join(" · ")}</p>
+      {!inWall && <p className="lit-story-sources">Sources: {st.sources.join(" · ")}</p>}
     </>
   );
 }
@@ -719,30 +853,6 @@ function MadeSince({ v, name }: { v: LibraryItemView; name: string }) {
         <Link to="/library" hash="still-to-make" className="font-semibold text-gold hover:text-pink">Publish this →</Link>
       </p>
     </section>
-  );
-}
-
-/** The page under the header (Lisa, 21 Nov 2026: "too messy and empty spaces"): full-width rows for who dropped it, the quotes
- *  and the issues, then two columns that each stack their own boxes, so a short box never leaves a hole next to a tall one. */
-const SHELF_LABEL: Record<string, string> = { books: "Book", magazines: "Magazine", newspapers: "Newspaper", columns: "Column", diaries: "Diary", film: "Film", tv: "TV show" };
-
-/** The front-page dateline under the header: what it is, when it started, and how much the show talks about it. */
-function Dateline({ v }: { v: LibraryItemView }) {
-  const mentions = v.dropped.reduce((n, d) => n + d.mentions, 0);
-  const year = v.press?.founded ? `Est. ${v.press.founded}` : v.facts?.year ? `First out ${v.facts.year}` : null;
-  const bits = [
-    SHELF_LABEL[v.shelf] ?? null,
-    year,
-    mentions ? `${mentions} mention${mentions === 1 ? "" : "s"} on the show` : null,
-    v.dropped.length ? `${v.dropped.length} Afterpart${v.dropped.length === 1 ? "y" : "ies"}` : null,
-    v.writer ? "Not dropped on the show yet" : null,
-    v.trailers.length ? `${v.trailers.length} video${v.trailers.length === 1 ? "" : "s"}` : null,
-  ].filter((b): b is string => !!b);
-  if (bits.length < 2) return null;
-  return (
-    <p className="lit-dateline">
-      {bits.map((b) => <span key={b}>{b}</span>)}
-    </p>
   );
 }
 
@@ -781,48 +891,97 @@ function AlsoOnSite({ v, name }: { v: LibraryItemView; name: string }) {
 }
 
 /** The page under the header - the Front page (Lisa, 22 Nov 2026: "not organized enough and white space" - she picked mockup
- *  A, "apply it to all pages"). Full-width bands, so a short box never leaves a hole next to a tall one: the dateline, who
- *  dropped it in level columns, the wide Jukebox, the small boxes side by side in one row (all the same height), the shelves
+ *  A, "apply it to all pages"). Full-width bands, so a short box never leaves a hole next to a tall one: who dropped it in
+ *  level columns (no dateline bar on top - Lisa, 12 Dec 2026: "drop this from all pages"), the wide Jukebox, the small
+ *  boxes side by side in one row (all the same height), the shelves
  *  and "Got a copy?". With fewer than three small boxes "Got a copy?" joins their row; one or two issues sit next to the shelf. */
-export function LibraryItemSections({ v, name }: { v: LibraryItemView; name: string }) {
+/** `events` = the card's "On the scene timeline": with drops they are cards inside Who dropped it (Lisa, 12 Dec 2026, City
+ *  Poet: "should be merged"); `timeline` (SceneTimeline, card-sections.tsx) sits under the writer's moments for a book no
+ *  guest has dropped yet. */
+export function LibraryItemSections({ v, name, timeline, events = [], faces }: { v: LibraryItemView; name: string; timeline?: ReactNode; events?: SceneEvent[]; faces?: Faces | undefined }) {
   const [here, nearMe] = usePlace();
+  // The story text joins Who dropped it when someone dropped it (Lisa, 12 Dec 2026: "merge and clean up").
+  const inWall = v.dropped.length > 0 && !!v.story?.intro;
+  // Lisa, 12 Dec 2026 (City Poet: "move jukebox to the bottom"): a Jukebox that only plays the guests' or the writer's
+  // own videos - no clip of the item itself - goes to the bottom of the page.
+  const jukeboxLast = v.trailers.every((t) => t.kind === "guest" || t.kind === "writer");
+  // What sits next to "Who dropped it" is not repeated in "Also on the site" further down.
+  const beside = besideDrops(v);
+  v = beside.length ? { ...v, alsoOn: v.alsoOn.slice(beside.length) } : v;
+  // Lisa, 12 Dec 2026 (City Poet: "stack those"): a book's two shop boxes stack in one column. "Also mentioned" lives in
+  // the Who dropped it boxes now (DropMates).
+  const book = v.shelf === "books";
+  const shops = v.find || v.press?.buy;
+  // A short Connections list (up to 3) goes into the Who dropped it wall when the wall has a column beside the drops.
+  const dropCols = Math.min(3, DROPPED_SHOWN, v.dropped.length);
+  const connInWall = v.dropped.length > 0 && v.connections.length > 0 && v.connections.length <= 3 && (beside.length > 0 || dropCols < 3);
+  // The two shop boxes stack only when the row would otherwise have more than three columns (Lisa, 12 Dec 2026: City
+  // Poet "stack those", Pop Tart "move borrow me next to buy me").
+  const whoInWall = v.dropped.length === 1 && hasWhoMadeMe(v);
+  const whoInRow = hasWhoMadeMe(v) && !whoInWall;
+  // Lisa, 12 Dec 2026 (Freak Show, Edie): with two or more drops, "Also mentioned" is the column next to the shops (the
+  // shops stacked on the left), and Connections and "Also on the site" share one column.
+  const multi = v.dropped.length > 1 && v.shelfMates.length > 0;
+  const others = Number(whoInRow) + Number(!connInWall && v.connections.length > 0) + Number(v.alsoOn.length > 0);
+  const stack = book && !!v.find && (others > 0 || multi);
+  // Lisa, 12 Dec 2026 (Freak Show: "move also mentioned to middle, right next to find me buy me. move connections with
+  // also on the site"): with two or more drops and a full row, "Also mentioned" is the column next to the shops, and
+  // Connections and "Also on the site" share the last column.
+  const matesInRow = multi;
+  const connAlso = matesInRow && !connInWall && v.connections.length > 0 && v.alsoOn.length > 0;
   const boxes = [
-    hasWhoMadeMe(v) ? <WhoMadeMe key="who" v={v} name={name} /> : null,
-    v.find || v.press?.buy ? <BuyMe key="buy" v={v} here={here} onAsk={nearMe} /> : null,
-    v.find ? <FindBorrow key="borrow" v={v} here={here} onAsk={nearMe} /> : null,
-    v.connections.length > 0 ? <Connections key="conn" v={v} /> : null,
-    v.alsoOn.length > 0 ? <AlsoOnSite key="also" v={v} name={name} /> : null,
+    whoInRow ? <WhoMadeMe key="who" v={v} name={name} /> : null,
+    stack ? (
+      <div key="shops" className="lit-box lit-shops">
+        <BuyMe v={v} here={here} onAsk={nearMe} />
+        <FindBorrow v={v} here={here} onAsk={nearMe} />
+      </div>
+    ) : null,
+    !stack && shops ? <BuyMe key="buy" v={v} here={here} onAsk={nearMe} /> : null,
+    !stack && v.find ? <FindBorrow key="borrow" v={v} here={here} onAsk={nearMe} /> : null,
+    matesInRow ? <div key="mates" className="lit-box lit-mates-box"><DropMates mates={v.shelfMates} heading /></div> : null,
+    ...(connAlso
+      ? [<div key="conn-also" className="lit-box lit-shops"><Connections v={v} /><AlsoOnSite v={v} name={name} /></div>]
+      : [
+          v.connections.length > 0 && !connInWall ? <Connections key="conn" v={v} /> : null,
+          v.alsoOn.length > 0 ? <AlsoOnSite key="also" v={v} name={name} /> : null,
+        ]),
   ].filter(Boolean);
   const copy = v.shelf !== "film" && v.shelf !== "tv" ? <FanSuggestions box="copies" about={name} variant="inset" className="lit-copy" /> : null;
   const copyInRow = !!copy && boxes.length < 3;
   // Lisa, 25 Nov 2026 (Jailbait vs Golden Age): at most four boxes side by side - a fifth ("Also on the site") gets its
   // own full-width band under the row, so the row never falls back to one stacked column.
-  const all = copyInRow ? [...boxes, <div key="copy" className="lit-box lit-copy-box">{copy}</div>] : boxes;
+  // Lisa, 12 Dec 2026 (City Poet: "move also mentioned underneath got a copy"): when "Got a copy?" stands in the row,
+  // "Also mentioned" is the list under it in that column; otherwise it stays in the Who dropped it boxes.
+  const matesUnderCopy = false;
+  const all = copyInRow ? [...boxes, <div key="copy" className="lit-box lit-copy-box">{copy}{matesUnderCopy && <DropMates mates={v.shelfMates} heading />}</div>] : boxes;
   const row = all.slice(0, 4);
   const extra = all.slice(4);
-  const issues = v.press?.issues.length ?? 0;
-  const fewIssues = issues > 0 && issues <= 2 && v.shelfMates.length > 0;
   return (
     <div className="lit-front">
-      <Dateline v={v} />
       <MadeSince v={v} name={name} />
-      <DroppedBy v={v} name={name} />
-      <Story st={v.story} name={name} />
+      <DroppedBy
+        v={v}
+        name={name}
+        beside={beside}
+        events={events}
+        faces={faces}
+        mates={!matesUnderCopy && !matesInRow}
+        conn={connInWall}
+        who={whoInWall}
+        sources={inWall ? v.story?.sources : undefined}
+        story={inWall && v.story ? <><p className="lit-drop-kicker">The story</p><StoryBody st={v.story} self={name} className="lit-story lit-story-card" /></> : undefined}
+      />
+      <Story st={v.story} name={name} inWall={inWall} />
       <WriterOnShow v={v} />
+      {v.dropped.length === 0 && timeline}
       <GuestQuotes v={v} />
-      {!fewIssues && <IssueShelf v={v} name={name} />}
-      {v.trailers.length > 0 && <TrailerJukebox trailers={v.trailers} name={name} />}
+      <IssueShelf v={v} name={name} />
+      {v.trailers.length > 0 && !jukeboxLast && <TrailerJukebox trailers={v.trailers} name={name} />}
       {row.length > 0 && <div className={`lit-row lit-row-${row.length}`}>{row}</div>}
       {extra.length > 0 && <div className={`lit-row lit-row-${extra.length} lit-row-extra`}>{extra}</div>}
-      {fewIssues ? (
-        <div className="lit-shelves">
-          <IssueShelf v={v} name={name} />
-          <ShelfMates v={v} />
-        </div>
-      ) : (
-        <ShelfMates v={v} />
-      )}
       {copy && !copyInRow && <div className="lit-copy-band">{copy}</div>}
+      {v.trailers.length > 0 && jukeboxLast && <TrailerJukebox trailers={v.trailers} name={name} />}
     </div>
   );
 }

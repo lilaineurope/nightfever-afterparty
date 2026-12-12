@@ -54,7 +54,7 @@ export const WRITTEN_BY: WrittenBy[] = [
   { name: "The Correct Sadist", title: "The Correct Sadist: The Memoirs of Angel Stern", by: "Terence Sellers", role: "Wrote it", year: 1983, publisher: "V.I.T.R.I.O.L. Publications (Grove Press, 1985)", isbn: "9780394620169" },
   { name: "Jailbait and Other Stories", title: "Jailbait and Other Stories", by: "Brad Gooch", role: "Wrote it", year: 1984, publisher: "SeaHorse Press", isbn: "9780933322172" },
   { name: "Scary Kisses", title: "Scary Kisses", by: "Brad Gooch", role: "Wrote it", year: 1988, publisher: "G. P. Putnam's Sons", isbn: "9780330307512" },
-  { name: "City Poet", title: "City Poet: The Life and Times of Frank O'Hara", by: "Brad Gooch", role: "Wrote it", year: 1993, publisher: "Knopf", isbn: "9780060976132" },
+  { name: "City Poet", title: "City Poet: The Life and Times of Frank O'Hara", by: "Brad Gooch", role: "Wrote it", year: 1993, publisher: "Knopf", isbn: "9780394571188" },
   { name: "The Golden Age of Promiscuity", title: "The Golden Age of Promiscuity", by: "Brad Gooch", role: "Wrote it", year: 1996, publisher: "Knopf" },
   // Kim Hastreiter's visual memoir (living people baseline run 1, 6 Dec 2026): Artbook | D.A.P. listing, pub date 1 Apr 2025.
   { name: "STUFF (Kim Hastreiter)", title: "STUFF: A New York Life of Cultural Chaos", by: "Kim Hastreiter", role: "Wrote it", year: 2025, publisher: "Damiani", inPrint: true, isbn: "9788862088312" },
