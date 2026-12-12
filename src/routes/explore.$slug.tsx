@@ -230,6 +230,9 @@ function EntityPage() {
   // BOOK BASELINE (Lisa, 12 Dec 2026, rules 3+4): a book's header shows the styleguide book - the real cover with the typed
   // AFTERPARTY mailing label and the pink bookmark - and a book without a cover gets the typed photocopy cover in the same spot.
   const bookHead = !pic && item?.shelf === "books" ? item : undefined;
+  const twoLineM = /^(.+?)\s*\(([^()]+)\)$/.exec(e.name);
+  // Only when the brackets hold the writer (the book's author or its keeper/writer), never a kind, a paper or a place.
+  const twoLine = twoLineM && (twoLineM[2] === facts?.author || twoLineM[2] === item?.writer?.name) ? twoLineM : null;
   const firstDrop = bookHead?.dropped[0];
   // Place pages (Lisa, 22 Nov 2026, mockup C): the drawn map fills the header, the name card sits on it.
   const place = e.place ?? undefined;
@@ -338,7 +341,17 @@ function EntityPage() {
             <span className={`az-st az-s2 ${KIND[e.category] ?? "az-paper"}`}>{g ? `Night Fever guest · ${g.episode}` : nightPage ? nightPage.kind : e.category}</span>
           </p>
           <h1 className="card-title">
-            <span className="timeline-strip timeline-strip-ink">{e.name}</span>
+            {/* Lisa, 12 Dec 2026 (Pop Tart): a Library item named "Title (Who)" reads on two lines - the title, then the
+                name, without the brackets. */}
+            {item && twoLine ? (
+              <>
+                <span className="timeline-strip timeline-strip-ink">{twoLine[1]}</span>
+                <br />
+                <span className="timeline-strip timeline-strip-ink">{twoLine[2]}</span>
+              </>
+            ) : (
+              <span className="timeline-strip timeline-strip-ink">{e.name}</span>
+            )}
           </h1>
           {storyInHead && <p className="card-story"><EntityText text={storyInHead} self={e.name} story /></p>}
           {/* Badges (Lisa, 21 Nov 2026): gold for the Hall of Fame top 10, pink for places 11-100 of the top 100 (great connectors, src/lib/connector-rank.ts) - one badge per person. */}
