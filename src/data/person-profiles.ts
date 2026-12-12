@@ -22,7 +22,10 @@ export type PersonProfile = {
    *  played in the page's video jukebox; `playlist` is our AFTERPARTY YouTube playlist of the same videos, once it exists. */
   /** `at`: the A–Z places the video was filmed at, as its YouTube description names them (Lisa, 5 Dec 2026, living people
    *  baseline rule 5: "a video says 'at the pyramid club' hence ... add to pyramid club"): each of those pages shows it too. */
-  videos?: { id: string; title: string; at?: string[] }[];
+  /** Music pages (Lisa, 12 Dec 2026: "add a YouTube box ... to the music page"): `kind` groups the videos in the YouTube box
+   *  ("Music video" = their own videos and songs, "On stage" = filmed by others in the clubs), `by` is the YouTube channel
+   *  that posted it, as YouTube names it. `thumb` is filled in on the server from src/assets/yt-thumbs/<id>.webp. */
+  videos?: { id: string; title: string; at?: string[]; kind?: "Music video" | "On stage"; by?: string; thumb?: string | undefined }[];
   playlist?: string;
   /** Work tile -> video (Lisa, 5 Dec 2026, living people baseline on Lahoma: "add a youtube video box next to it with that
    *  video and add that little pink play button to the work box item"): the work's name as its tile shows it -> a video id
@@ -44,6 +47,22 @@ export type PersonProfile = {
   records?: MusicRecord[];
   /** Facts on the header's name card (music pages): [label, text], names in the text link to their pages. */
   facts?: [string, string][];
+  /** "<first> in pictures" (music pages, Lisa 12 Dec 2026: "add ... a picture gallery to the music page"): REAL pictures
+   *  only - sleeves' backs, labels, press sheets, flyers, photos - each a file in src/assets/music-pictures, a caption and
+   *  where it comes from. `src` is filled in on the server. Nothing drawn, nothing tilted. */
+  pictures?: MusicPicture[];
+};
+
+export type MusicPicture = {
+  /** File name in src/assets/music-pictures (webp, at most 800 px). */
+  file: string;
+  /** The record it belongs to, shown first in plain bold (a title like "New York City Beat" would otherwise link "New York"). */
+  record?: string;
+  /** What it is - names in it link to their pages. */
+  caption: string;
+  /** Where the picture comes from, e.g. "Discogs (release 1256462)". */
+  credit: string;
+  src?: string | undefined;
 };
 
 export type MusicRecord = {
@@ -3254,16 +3273,35 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
     ],
     records: [
       { title: "New York City Beat", year: "1985", kind: "Single", label: "Personal Records", cat: "12PER 3903", line: "Their first single - on Personal Records, George Kranz's label too, as Fenton tells it. Fenton and Randy are on the sleeve.", source: "Discogs; label: Fenton on the show (S3E3)" },
-      { title: "Age of the Thing", year: "1988", kind: "Album", label: "World of Wonder", cat: "WOW 23", line: "The first record on their own label, World of Wonder: Tish & Snooky on backing vocals, Gabriel Rotello on piano.", source: "Discogs", head: true },
+      { title: "Age of the Thing", year: "1988", kind: "Album", label: "World of Wonder", cat: "WOW 23", line: "The first record on their own label, World of Wonder: Tish & Snooky on backing vocals, Gabriel Rotello on piano.", source: "Discogs", head: true, video: "nTE6uox7CdM" },
       { title: "Gagging on the Lovely Extravaganza", year: "1992", kind: "Album", label: "Funtone USA", cat: "POP23", line: "With RuPaul on \"Whore\" and \"Theme from Voyeurvision\", and Tish & Snooky on backing vocals again.", source: "Discogs", video: "S64WsWNKqOQ" },
     ],
     videos: [
-      { id: "QCRKfmGvnbE", title: "Lady Bunny on stage with The Pop Tarts at Danceteria, 1985 (Nelson Sullivan)" },
-      { id: "YarW6-f3Tb0", title: "The Fabulous Pop Tarts \"Hollywood Wives\" at Limelight NYC, mid-1980s" },
-      { id: "nHbhvujAhhU", title: "The Pop Tarts \"Flaunt It Club\" at Limelight, 30 November 1986" },
-      { id: "bIh1UsvYcDA", title: "Lady Bunny go-go dances with the Pop Tarts at Danceteria (Nelson Sullivan)" },
-      { id: "S64WsWNKqOQ", title: "The Fabulous Pop Tarts \"Whore\", featuring RuPaul" },
-      { id: "NvzXDXALJls", title: "The Fabulous Pop Tarts \"International Twinkie Song\"" },
+      // Their own videos (titles as YouTube shows them, checked 12 Dec 2026): five from Age of the Thing (1988), two from
+      // Gagging on the Lovely Extravaganza (1992).
+      { id: "nTE6uox7CdM", title: "\"Money, Success, Fame, Glamour\" (Age of the Thing, 1988)", kind: "Music video", by: "misterrichardson" },
+      { id: "xoJcBH9ul40", title: "\"Red Rock\" (Age of the Thing, 1988)", kind: "Music video", by: "misterrichardson" },
+      { id: "SlCnEqeqZMI", title: "\"Shame\" (Age of the Thing, 1988)", kind: "Music video", by: "misterrichardson" },
+      { id: "sTIeDu83Dvw", title: "\"Electric Kool-Aid Acid\" (Age of the Thing, 1988)", kind: "Music video", by: "misterrichardson" },
+      { id: "hn6O9SJEnHY", title: "\"Elected\" (Age of the Thing, 1988)", kind: "Music video", by: "mrbriefcaseMUSIC" },
+      { id: "S64WsWNKqOQ", title: "\"Whore\", featuring RuPaul (1992)", kind: "Music video", by: "misterrichardson" },
+      { id: "NvzXDXALJls", title: "\"International Twinkie Song\" (1992)", kind: "Music video", by: "misterrichardson" },
+      // Caught on Nelson Sullivan's camera (his channel, 5ninthavenueproject) in the clubs.
+      { id: "QCRKfmGvnbE", title: "Lady Bunny on stage with The Pop Tarts at Danceteria, 1985 (Nelson Sullivan)", kind: "On stage", by: "5ninthavenueproject", at: ["Danceteria"] },
+      { id: "bIh1UsvYcDA", title: "Lady Bunny go-go dances with the Pop Tarts at Danceteria (Nelson Sullivan)", kind: "On stage", by: "5ninthavenueproject", at: ["Danceteria"] },
+      { id: "YarW6-f3Tb0", title: "\"Hollywood Wives\" at Limelight, mid-1980s (Nelson Sullivan)", kind: "On stage", by: "5ninthavenueproject", at: ["Limelight"] },
+      { id: "nHbhvujAhhU", title: "\"Flaunt It Club\" at Limelight, 30 November 1986 (Nelson Sullivan)", kind: "On stage", by: "5ninthavenueproject", at: ["Limelight"] },
+      { id: "NcTh6fWiGh8", title: "The Pop Tarts' walk of \"Shame\" (Nelson Sullivan)", kind: "On stage", by: "5ninthavenueproject" },
+    ],
+    pictures: [
+      { file: "pop-tarts-new-york-city-beat-back.webp", record: "New York City Beat", caption: "The 12-inch, back of the sleeve: \"We are all Pop Tarts, you know it in your heart\"", credit: "Discogs (release 11294331)" },
+      { file: "pop-tarts-new-york-city-beat-label.webp", record: "New York City Beat", caption: "The label of the UK 12-inch on Personal Records, 1985", credit: "Discogs (release 11294331)" },
+      { file: "pop-tarts-new-york-city-beat-baby-beck-label.webp", record: "New York City Beat", caption: "The US 12-inch on Baby Beck Records: \"Fabulous Poptarts\", all vocals and instruments by Randy Pop and Fenton Tart", credit: "Discogs (release 2614102)" },
+      { file: "pop-tarts-age-of-the-thing-back.webp", record: "Age of the Thing", caption: "Back of the sleeve: the Dis Side and the Dat Side, and the long list of ingredients", credit: "Discogs (release 1256462)" },
+      { file: "pop-tarts-age-of-the-thing-label.webp", record: "Age of the Thing", caption: "The Dis Side label: World of Wonder WOW 23, made with Funtone USA, 1988", credit: "Discogs (release 1256462)" },
+      { file: "pop-tarts-age-of-the-thing-trax-press-sheet.webp", record: "Age of the Thing", caption: "The press sheet: a Trax album pick and Bill Coleman's Dance Music Report review, December 1988", credit: "Discogs (release 1256462)" },
+      { file: "pop-tarts-gagging-back.webp", record: "Gagging on the Lovely Extravaganza", caption: "Back of the CD, cover illustration by Michael Economy", credit: "Discogs (release 2582066)" },
+      { file: "pop-tarts-gagging-thank-you-list.webp", record: "Gagging on the Lovely Extravaganza", caption: "Inside the CD: the record is dedicated to Nelson Sullivan, and the thanks run from RuPaul to Lady Bunny and Tish & Snooky", credit: "Discogs (release 2582066)" },
     ],
   },
   "laurie-pike": {

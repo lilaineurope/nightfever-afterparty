@@ -2645,3 +2645,54 @@ a.nf-name:focus-visible {
 .card-cover-lp .nf-lp-st small { font-size: 11px; }
 .card-cover-lp figcaption { position: relative; z-index: 2; }
 @media (min-width: 900px) { .card-cover-lp { width: 330px; margin-right: 120px; } }
+
+/* Music pages (Lisa, 12 Dec 2026: "add a YouTube box and a picture gallery to the music page, test with poptarts page").
+   The YouTube box: a black cabinet like On film, one big screen in a 35mm strip, then every video as a still in a little
+   35mm frame, grouped. Nothing tilted; hover lifts. */
+.yt-cab { max-width: 980px; margin-left: auto; margin-right: auto; background: #151515; color: #f4f1ea; border: 3px solid #111; border-radius: 22px; padding: 26px 26px 22px; box-shadow: 8px 9px 0 var(--color-pink); }
+.yt-cab > .nf-35-strip { max-width: 760px; margin-left: auto; margin-right: auto; }
+.yt-press { position: absolute; inset: 0; display: block; width: 100%; height: 100%; padding: 0; border: 0; background: #0b0b0b; cursor: pointer; }
+.yt-press img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .85; transition: opacity .15s; }
+.yt-press:hover img, .yt-press:focus-visible img { opacity: 1; }
+.yt-press-play { position: absolute; left: 50%; top: 50%; width: 76px; height: 76px; margin: -38px 0 0 -38px; display: grid; place-items: center; border-radius: 50%; background: var(--color-pink); color: #fff; border: 3px solid #f4f1ea; font-size: 28px; padding-left: 5px; box-shadow: 4px 4px 0 #111; transition: transform .15s; }
+.yt-press:hover .yt-press-play { transform: scale(1.08); }
+.yt-now { max-width: 760px; margin: 12px auto 0; font-size: 14px; line-height: 1.45; color: #f4f1ea; }
+.yt-now b { display: inline-block; margin-right: 6px; padding: 0 6px; background: var(--color-pink); color: #fff; font: 11px/1.7 var(--font-flyer); text-transform: uppercase; letter-spacing: .06em; }
+.yt-now span { color: #aaa; font-size: 12px; }
+.yt-group { font: 13px/1.3 var(--font-flyer); text-transform: uppercase; letter-spacing: .08em; color: #f4f1ea; border-bottom: 2px solid #333; padding-bottom: 6px; }
+.yt-group span { color: var(--color-pink); }
+.yt-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 16px 14px; margin-top: 12px; }
+.yt-tile { display: block; width: 100%; padding: 0; border: 0; background: none; color: #f4f1ea; text-align: left; cursor: pointer; transition: transform .15s; }
+.yt-tile:hover, .yt-tile:focus-visible { transform: translateY(-3px); }
+.yt-tile-fr { position: relative; display: block; background: #0b0b0b; padding: 12px 5px; border: 1px solid #333;
+  background-image: repeating-linear-gradient(90deg, transparent 0 4px, #e9e4d8 4px 8px, transparent 8px 12px), repeating-linear-gradient(90deg, transparent 0 4px, #e9e4d8 4px 8px, transparent 8px 12px);
+  background-size: 100% 5px, 100% 5px; background-position: 0 3px, 0 calc(100% - 3px); background-repeat: no-repeat; }
+.yt-tile-fr img, .yt-tile-none { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; background: #2a1020; }
+.yt-tile-none { display: grid; place-items: center; color: var(--color-pink); font-size: 26px; }
+.yt-tile-play { position: absolute; right: 9px; bottom: 16px; width: 28px; height: 28px; display: grid; place-items: center; background: var(--color-pink); color: #fff; border: 2px solid #111; font-size: 12px; }
+.yt-tile[aria-pressed="true"] .yt-tile-fr { outline: 3px solid var(--color-pink); outline-offset: 1px; }
+.yt-tile[aria-pressed="true"] .yt-tile-play { background: #111; color: #e3b300; border-color: var(--color-pink); }
+.yt-tile-nm { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; margin-top: 6px; font-size: 13px; line-height: 1.3; }
+.yt-tile:hover .yt-tile-nm { color: var(--color-pink); }
+.yt-fine { margin-top: 14px; color: #aaa; font-size: 11px; line-height: 1.4; }
+@media (max-width: 640px) { .yt-cab { padding: 18px 12px 16px; border-radius: 14px; } .yt-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 10px; } }
+
+/* "<first> in pictures": each real picture a print with a white border and an ink shadow, caption and source under it;
+   press = big view with ← → and Esc. Nothing tilted. */
+.pg-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 26px 22px; max-width: 1040px; margin-left: auto; margin-right: auto; align-items: start; }
+.pg-print { background: #fff; border: 2px solid #111; padding: 10px 10px 12px; box-shadow: 6px 7px 0 #111; transition: transform .15s; }
+.pg-print:hover { transform: translateY(-3px); }
+.pg-open { display: block; width: 100%; padding: 0; border: 0; background: #f2efe8; cursor: zoom-in; }
+.pg-open img { display: block; width: 100%; aspect-ratio: 1 / 1; object-fit: contain; }
+.pg-print figcaption { margin-top: 10px; }
+.pg-cap { display: block; font-size: 13px; line-height: 1.4; color: #111; }
+.pg-credit { display: block; margin-top: 6px; font: 10px/1.4 var(--font-mono-body); text-transform: uppercase; letter-spacing: .04em; color: #6b6460; }
+.pg-light { position: fixed; inset: 0; z-index: 80; display: grid; place-items: center; padding: 24px; background: rgba(12, 10, 10, .88); }
+.pg-light-fig { position: relative; max-width: min(860px, 100%); max-height: 100%; background: #fff; border: 3px solid #111; padding: 14px 14px 16px; box-shadow: 9px 10px 0 var(--color-pink); }
+.pg-light-fig img { display: block; max-width: 100%; max-height: calc(100vh - 210px); margin: 0 auto; object-fit: contain; }
+.pg-light-fig figcaption { margin-top: 12px; max-width: 720px; }
+.pg-nav, .pg-close { position: absolute; width: 42px; height: 42px; display: grid; place-items: center; background: var(--color-pink); color: #fff; border: 2px solid #111; font-size: 20px; cursor: pointer; box-shadow: 3px 3px 0 #111; }
+.pg-nav:hover, .pg-close:hover { background: #111; }
+.pg-prev { left: -21px; top: 45%; } .pg-next { right: -21px; top: 45%; } .pg-close { right: -16px; top: -16px; width: 36px; height: 36px; font-size: 22px; }
+@media (max-width: 640px) { .pg-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 12px; } .pg-print { padding: 6px 6px 8px; box-shadow: 4px 5px 0 #111; } .pg-cap { font-size: 12px; } .pg-prev { left: 4px; } .pg-next { right: 4px; } .pg-close { right: 4px; top: 4px; } }
+.pg-rec { display: block; margin-bottom: 2px; font: 12px/1.3 var(--font-flyer); text-transform: uppercase; letter-spacing: .03em; color: #111; }

@@ -1,6 +1,7 @@
 // Server side of the A–Z card page (page weight, 16 Nov 2026): loads the whole A–Z, works out what one card shows and
 // every name -> card answer its links need, and sends just that (CardView, src/lib/card-view.ts). Only the server and
 // the server function in card-view.functions.ts load this file.
+import { musicPicture, videoThumb } from "@/data/music-media";
 import { clubPhoto, clubPicture } from "@/lib/club-picture";
 import { smallPic } from "@/lib/small-pic";
 import { PLACE_PICTURES } from "@/data/place-pictures";
@@ -377,7 +378,7 @@ function cardView(e: Entity): CardView {
   for (const t of [club?.story, mem?.story, profile?.story, diaryPage?.story, ...(club?.timeline ?? []).map((x) => x[1]), ...(mem?.timeline ?? []).map((x) => x[1]), ...(profile?.timeline ?? []).map((x) => x[1])])
     if (t) L.text(t, e.name);
   // Music pages: the records' lines and the name-card facts link their names too (Lisa, 11 Dec 2026, Pop Tarts).
-  for (const t of [...(profile?.records ?? []).map((r) => r.line), ...(profile?.facts ?? []).map((f) => f[1])]) if (t) L.text(t, e.name);
+  for (const t of [...(profile?.records ?? []).map((r) => r.line), ...(profile?.facts ?? []).map((f) => f[1]), ...(profile?.pictures ?? []).map((x) => x.caption)]) if (t) L.text(t, e.name);
   for (const n of [...(club?.also?.names ?? []), ...(mem?.also?.names ?? []), ...(profile?.also?.names ?? [])]) L.name(n);
   mem?.liftedUp.forEach(L.name);
   mem?.rooms.forEach(L.name);
@@ -611,6 +612,14 @@ function withRecordSleeves(p: PersonProfile | null, band: string): PersonProfile
     records: p.records.map((r) => {
       const s = songSleeve(band, r.title);
       return s ? { ...r, sleeve: { src: s.src, credit: s.credit } } : r;
+    }),
+    // The YouTube box's stills and the picture gallery (Lisa, 12 Dec 2026), hosted here (src/data/music-media.ts).
+    ...(p.videos && { videos: p.videos.map((v) => ({ ...v, thumb: videoThumb(v.id) })) }),
+    ...(p.pictures && {
+      pictures: p.pictures.flatMap((x) => {
+        const src = musicPicture(x.file);
+        return src ? [{ ...x, src }] : [];
+      }),
     }),
   };
 }
