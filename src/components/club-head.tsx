@@ -34,6 +34,7 @@ type Props = {
   rank?: { rank: number; of: number; mentions: number; episodes: number } | null | undefined;
   crowd?: ClubCrowdView | null | undefined;
   songs?: number | undefined;
+  heldAt?: { text: string; slug?: string; name?: string } | undefined;
 };
 
 /** A club header made for its own club (Lisa, 4 Dec 2026, club headers round 2): real photos only, the club's own graphics,
@@ -49,6 +50,7 @@ export function ClubHeadSection({
   rank,
   crowd,
   songs,
+  heldAt,
 }: Props) {
   const guests = (crowd?.told ?? []).filter((t) => t.pol).slice(0, 6);
   const more = Math.max(0, (crowd?.told.length ?? 0) - guests.length);
@@ -80,7 +82,7 @@ export function ClubHeadSection({
         )}
       </figcaption>
       <span className="ch-tix-stub" aria-hidden="true">
-        {rank && (
+        {rank && rank.rank > 0 && (
           <span className="ch-tix-no">
             Nº<b>{rank.rank}</b>of {rank.of}
           </span>
@@ -94,9 +96,19 @@ export function ClubHeadSection({
       {h.bg && <div className="ch-bg" aria-hidden="true" />}
       <div className="ch-in">
         <div className="ch-main">
-          <Link to="/inside-the-clubs" className="ch-back">
-            &larr; All the clubs
-          </Link>
+          {heldAt?.slug ? (
+            <Link to="/explore/$slug" params={{ slug: heldAt.slug }} className="ch-back">
+              &larr; {heldAt.name ?? heldAt.slug}
+            </Link>
+          ) : heldAt ? (
+            <Link to="/explore" className="ch-back">
+              &larr; Everything A–Z
+            </Link>
+          ) : (
+            <Link to="/inside-the-clubs" className="ch-back">
+              &larr; All the clubs
+            </Link>
+          )}
           {h.titlePic ? (
             <h1 className="ch-title">
               <img
@@ -114,11 +126,14 @@ export function ClubHeadSection({
             </h1>
           )}
           {h.stamp && <p className="ch-stamp">{h.stamp}</p>}
-          {rank && (
+          {rank && heldAt ? (
+            // A party at a club is an event, not a club (Lisa, 12 Dec 2026).
+            <p className="ch-label">★ Event · {heldAt.text}</p>
+          ) : rank ? (
             <p className="ch-label">
               ★ Club · #{rank.rank} most talked about of {rank.of}
             </p>
-          )}
+          ) : null}
           <p className="ch-facts">
             {h.stamp ? `Open ${years}` : `${where} · ${years}`}
             <br />

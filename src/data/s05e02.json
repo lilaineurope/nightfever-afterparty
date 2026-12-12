@@ -46,7 +46,7 @@
  {
   "rank": 5,
   "mentions": 7,
-  "category": "Club",
+  "category": "Event",
   "name": "Nag Nag Nag",
   "heard": "nag nag nag / Nag Nag Nag / Nygmatic",
   "time": "00:12:11",
@@ -209,7 +209,7 @@
  {
   "rank": 19,
   "mentions": 3,
-  "category": "Club",
+  "category": "Event",
   "name": "G-A-Y",
   "heard": "GAY / JY",
   "time": "00:02:42",
@@ -293,7 +293,7 @@
  {
   "rank": 26,
   "mentions": 3,
-  "category": "Club",
+  "category": "Event",
   "name": "Room Service",
   "heard": "Rim Service / room service",
   "time": "00:32:47",
@@ -315,7 +315,7 @@
  {
   "rank": 28,
   "mentions": 3,
-  "category": "Club",
+  "category": "Event",
   "name": "Circus (London club night)",
   "heard": "circus",
   "time": "00:37:03",
@@ -326,7 +326,7 @@
  {
   "rank": 29,
   "mentions": 3,
-  "category": "Club",
+  "category": "Event",
   "name": "Boombox",
   "heard": "boombox / Boombox / Green Box",
   "time": "00:37:49",
@@ -371,7 +371,7 @@
  {
   "rank": 33,
   "mentions": 2,
-  "category": "Club",
+  "category": "Event",
   "name": "Trade at Turnmills",
   "heard": "trade",
   "time": "00:03:04",
@@ -748,7 +748,7 @@
  {
   "rank": 66,
   "mentions": 1,
-  "category": "Club",
+  "category": "Event",
   "name": "Blitz Club",
   "heard": "Blitz",
   "time": "00:12:17",
@@ -759,7 +759,7 @@
  {
   "rank": 67,
   "mentions": 1,
-  "category": "Club",
+  "category": "Event",
   "name": "Kinky Gerlinky",
   "heard": "Kinky",
   "time": "00:12:17",
@@ -870,7 +870,7 @@
  {
   "rank": 77,
   "mentions": 1,
-  "category": "Club",
+  "category": "Event",
   "name": "Drama",
   "heard": "canvas drama",
   "time": "00:28:16",

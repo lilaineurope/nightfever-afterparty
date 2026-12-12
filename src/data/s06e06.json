@@ -506,7 +506,7 @@
  {
   "rank": 45,
   "mentions": 3,
-  "category": "Club",
+  "category": "Event",
   "name": "Beige",
   "heard": "Beige / beige",
   "time": "00:08:17",
@@ -986,7 +986,7 @@
  {
   "rank": 86,
   "mentions": 2,
-  "category": "Club",
+  "category": "Event",
   "name": "The IT Club",
   "heard": "IT Club",
   "time": "00:24:08",
@@ -1070,7 +1070,7 @@
  {
   "rank": 93,
   "mentions": 2,
-  "category": "Club",
+  "category": "Event",
   "name": "Disco 2000",
   "heard": "Discord 2000 / Disco 2000",
   "time": "00:44:20",
@@ -1220,7 +1220,7 @@
  {
   "rank": 106,
   "mentions": 1,
-  "category": "Club",
+  "category": "Event",
   "name": "Panty Girdle (Quick)",
   "heard": "Panty Girdles",
   "time": "00:01:22",
@@ -2105,7 +2105,7 @@
  {
   "rank": 183,
   "mentions": 1,
-  "category": "Club",
+  "category": "Event",
   "name": "NASA raves (Shelter)",
   "heard": "NASA",
   "time": "00:55:19",
