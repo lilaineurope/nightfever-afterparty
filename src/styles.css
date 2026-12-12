@@ -1420,6 +1420,13 @@ a.scr-ours:hover { color: #111; }
 .scr-big figcaption { margin-top: 8px; }
 .scr-quotes { margin-top: 12px; }
 .scr-moments-one { grid-template-columns: 1fr !important; gap: 10px !important; }
+/* How it came up, on the person's own line in Who was involved (Lisa, 12 Dec 2026, The Grind: "merge this with who was involved") */
+.scr-said { list-style: none; padding: 0; margin: 6px 0 0; display: grid; gap: 6px; font-weight: 400; }
+.scr-said li, .scr-cast .scr-said li { display: block; font-size: 14px; line-height: 1.4; }
+.scr-said-ctx { display: block; color: var(--color-muted-foreground, #555); }
+.scr-cast .scr-cast-said { grid-column: 1 / -1; align-items: flex-start; }
+.scr-box .art-moments li { border-top: 1px dashed #1114; padding-top: 8px; }
+.scr-said-row { margin-top: 22px; }
 .scr-more-row { margin-top: 28px; }
 .scr-more-strip { grid-template-columns: repeat(auto-fill, minmax(112px, 1fr)); gap: 12px; }
 .scr-pair { display: grid; gap: 22px; align-items: start; }

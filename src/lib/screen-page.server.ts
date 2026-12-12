@@ -45,7 +45,14 @@ export type Person = {
   as?: string | undefined;
   /** On the site (has an A–Z card). */
   ours?: boolean | undefined;
+  /** Their own AFTERPARTY (episode id), when they are a guest. */
+  episode?: string | undefined;
+  /** How it came up in their own AFTERPARTY: shown under their name in Who was involved, not in a section of its own
+   *  (Lisa, 12 Dec 2026, The Grind: "merge this with who was involved"). */
+  said?: Said[] | undefined;
 };
+/** One moment a work came up on the show. */
+export type Said = { episodeId: string; short: string; time: string; context: string };
 export type ScreenPageView = {
   slug: string;
   name: string;
@@ -97,7 +104,21 @@ function person(name: string, as?: string): Person {
     polaroid: ep ? polaroidThumb(ep, 240) : undefined,
     as: as || undefined,
     ours: !!e,
+    episode: ep ?? undefined,
   };
+}
+
+/** Moments whose guest is on the work's credits join that person's line in Who was involved (Lisa, 12 Dec 2026: "merge
+ *  this with who was involved" - nothing shown twice); the rest stay as "How it came up on the show", inside the same box.
+ *  Returns the moments left over. */
+function sayItOnTheirLine<M extends Said>(moments: M[], rows: Person[][]): M[] {
+  const left: M[] = [];
+  for (const m of moments) {
+    const p = rows.flat().find((x) => x.episode === m.episodeId);
+    if (p) (p.said ??= []).push({ episodeId: m.episodeId, short: m.short, time: m.time, context: m.context });
+    else left.push(m);
+  }
+  return left;
 }
 
 // A made-by role ("Directed it", "In it", "Hosted it") -> the row it belongs on.
@@ -266,7 +287,7 @@ export function screenPageData(slug: string): ScreenPageView | null {
     polaroid: polaroidThumb(q.episode, 240),
   }));
   const quoted = new Set(quotes.map((q) => q.episodeId));
-  const moments = it.moments
+  const allMoments = it.moments
     .filter((m) => !quoted.has(m.episodeId) && m.context)
     .slice(0, 12)
     .map((m) => ({
@@ -277,6 +298,7 @@ export function screenPageData(slug: string): ScreenPageView | null {
       context: m.context,
       polaroid: polaroidThumb(m.episodeId, 240),
     }));
+  const moments = sayItOnTheirLine(allMoments, [...team.map((r) => r.people), cast, ...support.map((r) => r.people)]);
 
   const cover = coverFor(it.name);
   const poster = cover && cover.kind === "book" && !/^Photo:|^Logo/i.test(cover.credit) ? { src: cover.src, credit: cover.credit } : null;
@@ -376,7 +398,7 @@ function tapePage(t: Tape): ScreenPageView {
   ].filter((f) => t.maker === "Nelson Sullivan" || f.label !== "Shot on");
 
   // How it came up: every AFTERPARTY that has it in its playlist, at the moment its card comes up, in the guest's words.
-  const moments = t.places
+  const allMoments = t.places
     .map((pl) => {
       const e = entityFor(pl.name);
       const ref = e?.refs.find((r) => r.episode === pl.episodeId && (!pl.time || r.time === pl.time)) ?? e?.refs.find((r) => r.episode === pl.episodeId);
@@ -393,6 +415,7 @@ function tapePage(t: Tape): ScreenPageView {
     })
     .filter((m): m is NonNullable<typeof m> => !!m)
     .slice(0, 12);
+  const moments = sayItOnTheirLine(allMoments, [...team.map((r) => r.people), cast, ...support.map((r) => r.people)]);
   const first = t.places[0]?.episodeId ?? "";
   const first2 = t.maker.split(" ")[0]!;
 
