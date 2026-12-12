@@ -60,7 +60,7 @@ export function PersonProfileSections({ m, name, faces, more = [], saidOnTop = f
       {/* Living people: the story is on the name card in the header (storyInHead, Lisa 5 Dec 2026). */}
       {!saidOnTop && !storyInHead && (
         <div className="pt-4 text-center">
-          <p className="mx-auto max-w-2xl text-card-foreground/85"><EntityText text={m.story} self={name} /></p>
+          <p className="mx-auto max-w-2xl text-card-foreground/85"><EntityText text={m.story} self={name} story /></p>
         </div>
       )}
 
@@ -155,7 +155,7 @@ export function PersonProfileSections({ m, name, faces, more = [], saidOnTop = f
                         {t} ↗
                       </a>
                     ) : (
-                      <span className="text-card-foreground/80"><EntityText text={t} self={name} /></span>
+                      <span className="text-card-foreground/80"><EntityText text={t} self={name} story /></span>
                     )}
                   </li>
                 ))}

@@ -14,12 +14,15 @@ export function EntityText({
   className = LINK_CLASS,
   self,
   episodeId,
+  story = false,
 }: {
   text: string;
   className?: string;
   self?: string;
   /** The episode the text is about: "(00:33:16)" in it becomes a ▶ time code. */
   episodeId?: string | undefined;
+  /** A story box (Lisa, 12 Dec 2026): every name with a page links, everyday words like Palladium or Paper too. */
+  story?: boolean;
 }) {
   const links = useLinks();
   if (self === undefined) return <ShowText text={text} className={className} episodeId={episodeId} />;
@@ -37,7 +40,7 @@ export function EntityText({
             World of Wonder
           </a>
         ) : (
-          links.linkNames(part, selfSlug).map((seg, j) =>
+          links.linkNames(part, selfSlug, story).map((seg, j) =>
             seg.slug ? (
               <Link key={`${i}-${j}`} {...linkToSlug(links, seg.slug)} className={NAME_CLASS}>
                 {seg.text}

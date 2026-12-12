@@ -1647,6 +1647,8 @@ main.episode-page a.map-btn:not([class*="bg-"]):not([class~="border"]):not([clas
 .ch-label { display: inline-block; margin-top: 18px; font-family: var(--font-flyer); font-size: 12px; letter-spacing: .06em; padding: 4px 9px; text-transform: uppercase; }
 .ch-facts { font-family: var(--font-mono-body); font-size: 12.5px; line-height: 1.65; margin-top: 10px; }
 .ch-story { font-size: 16.5px; line-height: 1.6; margin-top: 12px; max-width: 560px; }
+/* Story names in the club header link to their pages (Lisa, 12 Dec 2026): the header text colour, pink on hover. */
+.ch-story a.nf-name { color: inherit; }
 .ch-btns { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
 .ch-listen, .ch-share { font-family: var(--font-mono-body); font-size: 14px; padding: 9px 16px; border: 2px solid currentColor; }
 .ch-listen { font-weight: 600; }

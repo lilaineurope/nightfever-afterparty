@@ -143,7 +143,7 @@ export function ClubHeadSection({
             {h.intro.map((s, i) => (
               <span key={i} className={i > 0 ? "ch-s2" : undefined}>
                 {i > 0 ? " " : ""}
-                <EntityText text={s} self={name} />
+                <EntityText text={s} self={name} story />
               </span>
             ))}
           </p>
