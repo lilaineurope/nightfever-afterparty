@@ -54,7 +54,7 @@ function TermsPage() {
             Terms &amp; Conditions
           </h1>
           <p className="mt-4 text-sm text-muted-foreground">
-            Last updated: 21 November 2026. The house rules for my site - written
+            Last updated: 12 December 2026. The house rules for my site - written
             for people, not for lawyers!
           </p>
         </div>
@@ -184,7 +184,7 @@ function TermsPage() {
               title, and come from the Open Library catalogue, from public archives, the magazines' own archives, galleries and booksellers that show them, or from photos in dealers' listings and collectors' posts (each source named on its card). On a title's own page the cover is shown a little bigger in the header and in the page's share picture, again with its source, to identify the title. The magazine and
               newspaper mastheads are logos from Wikimedia Commons (World of Wonder's from its own site)
               and remain the trademarks of their titles. Owners who would rather
-              not see their cover here can ask for it to come down (section 6). The same goes for the photos of original club tickets on Inside the Clubs and the Jukebox club nights: they belong to the clubs' designers and the collections that show them, are shown small for identification, name their source, and come down on request.
+              not see their cover here can ask for it to come down (section 6). The same goes for the photos of original club tickets on Inside the Clubs and the Jukebox club nights: they belong to the clubs' designers and the collections that show them, are shown small for identification, name their source, and come down on request. The same again for the record sleeves, sleeve backs, labels and press sheets on the music pages, and the video stills in their YouTube boxes: they belong to the bands, labels, artists and filmmakers, are shown for identification, name their source, and come down on request.
             </p>
             <p>
               The &ldquo;Find me, borrow me&rdquo; and &ldquo;Find me, buy me&rdquo; buttons on a Library item&rsquo;s page, and &ldquo;Find this issue&rdquo;
