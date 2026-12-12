@@ -421,6 +421,7 @@ function EntityPage() {
               )}
             </dl>
           )}
+          {bookHead?.summary && <p className="card-story"><EntityText text={bookHead.summary} self={e.name} /></p>}
           {/* A newspaper's or magazine's facts on the name card, like a book's (Front page, Lisa 22 Nov 2026). */}
           {item && !facts && item.press && (
             <dl className="card-facts">

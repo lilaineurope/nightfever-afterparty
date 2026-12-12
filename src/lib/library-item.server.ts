@@ -1,5 +1,6 @@
 // Server side of the Library item pages (Lisa, 21 Nov 2026) - see src/lib/library-item.ts. Only card-view.server.ts loads it.
 import { afterpartyOf, entityFor, episodeShort, guestOfEpisode, slugify, type Entity } from "@/data/entities";
+import { BOOK_SUMMARIES } from "@/data/book-summaries";
 import { bookClub } from "@/data/collections";
 import { coverFor } from "@/data/library-covers";
 import { coverDesign } from "@/lib/cover-design";
@@ -365,6 +366,7 @@ export function libraryItemView(e: Entity): LibraryItemView | null {
       : [],
     press: pressView(e, shelf),
     story,
+    summary: shelf === "books" && !story ? BOOK_SUMMARIES[e.slug] ?? null : null,
     find: shelf === "books" ? { isbn: facts?.isbn ?? null, query: [facts?.title ?? e.name.replace(/\s*\(.*\)$/, ""), facts?.author].filter(Boolean).join(" "), inPrint: facts ? facts.inPrint : null } : null,
   };
   return { ...view, alsoOn: alsoOnSite(e, view) };

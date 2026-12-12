@@ -445,7 +445,7 @@ const HAND: Record<string, ItemStory> = {
   },
   "city-poet": {
     intro:
-      "Brad Gooch's biography of the New York School poet Frank O'Hara - the first one ever written about him. It follows O'Hara from his Catholic boyhood in Massachusetts and Harvard, where John Ashbery and Kenneth Koch were among his friends, to New York, his curator's job at the Museum of Modern Art and the Abstract Expressionist painters he wrote about and loved. It ends with his death at 40, hit by a dune buggy on a Fire Island beach at night in 1966.",
+      "The first biography of the New York School poet Frank O'Hara: from Harvard to his curator's job at the Museum of Modern Art, the painters he loved, and his death at 40 on Fire Island in 1966.",
     reviews: [],
     facts: [
       { label: "Out", value: "1993" },
