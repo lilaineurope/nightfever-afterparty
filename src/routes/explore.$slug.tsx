@@ -1,4 +1,4 @@
-import type { CSSProperties } from "react";
+import { Fragment, type CSSProperties } from "react";
 import cardSky from "@/assets/card-pink.webp";
 import cardSkyPhone from "@/assets/card-pink-phone.webp";
 import { linkPlace, showsReadMore } from "@/lib/link-label";
@@ -7,6 +7,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { CardSections, ConnectionsBox, connectionBlocks } from "@/components/card-sections";
 import { abs, cardDescription, fitDescription, jsonLd, pageDescription, pageHead, siteTitle, SITE, SITE_NAME } from "@/lib/seo";
 import { EntityText } from "../components/entity-text";
+import { LpCover } from "@/components/media-covers";
 import { SiteFooter } from "@/components/site-footer";
 import { MemoriamSections } from "@/components/memoriam";
 import { ClubProfileSections } from "@/components/club-profile";
@@ -226,7 +227,10 @@ function EntityPage() {
   const profileOnTop = profile && !club && (!!e.wall || !!nightPage) ? profile : undefined;
   // LIVING PEOPLE BASELINE (Lisa, 5 Dec 2026, Lahoma van Zandt: "put the description text underneath the name on the top
   // left"): on a living person's page the story sits on the name card under the name, not as a paragraph under the header.
-  const storyInHead = profile && !profileOnTop && !mem && !club && e.category === "Person" ? profile.story : undefined;
+  // MUSIC PAGES (Lisa, 11 Dec 2026, The Fabulous Pop Tarts: "we need to build poptarts properly first"): a band with its
+  // records on file gets its LP sleeve taped into the header (styleguide: music = LP), its facts and story on the name card.
+  const lpHead = !pic && !cover && e.category === "Music" && profile?.records?.length ? (profile.records.find((r) => r.head) ?? profile.records[0]) : undefined;
+  const storyInHead = profile && !profileOnTop && !mem && !club && (e.category === "Person" || !!lpHead) ? profile.story : undefined;
   // LIVING PEOPLE BASELINE, rule 4 (Lisa, 5 Dec 2026, Lahoma: "add a youtube video box next to it [the work box] ... and add
   // that little pink play button to the work box item"): "<first> on film" stands beside the work box, the tiles' ▶ play in it.
   const clubFilms = withFilmedHere(e.night?.footage ?? [], e.filmedHere);
@@ -269,7 +273,7 @@ function EntityPage() {
         />
       )}
       {!clubHead && !nightHead && <section
-        className={`${pic ? "card-head card-head-photo px-4" : cover ? "card-head card-head-cover px-4" : placeMap ? "card-head card-head-place px-4" : "card-head px-4"}`}
+        className={`${pic ? "card-head card-head-photo px-4" : cover || lpHead ? "card-head card-head-cover px-4" : placeMap ? "card-head card-head-place px-4" : "card-head px-4"}`}
         style={
           placeMap ? undefined : (pic
             ? ({ "--photo": `url(${pic.photo})`, "--photo-phone": `url(${pic.phone ?? pic.photo})`, "--focus": pic.focus } as CSSProperties)
@@ -289,8 +293,14 @@ function EntityPage() {
             <figcaption>{cover.credit}</figcaption>
           </figure>
         )}
+        {lpHead && (
+          <figure className="card-cover card-cover-lp">
+            <LpCover name={lpHead.title} artist={e.name} year={lpHead.year} src={lpHead.sleeve?.src} tag={lpHead.kind} />
+            <figcaption>{lpHead.sleeve ? lpHead.sleeve.credit : [lpHead.label, lpHead.cat, lpHead.year].filter(Boolean).join(" · ")}</figcaption>
+          </figure>
+        )}
         {/* A book with facts but no picture yet keeps its facts on the paper name card, so they stay readable over the dots. */}
-        <div className={pic || cover || placeMap || facts ? "card-namecard" : "mx-auto max-w-4xl"}>
+        <div className={pic || cover || placeMap || facts || lpHead ? "card-namecard" : "mx-auto max-w-4xl"}>
           {nightPage ? (
             <Link to="/explore/$slug" params={{ slug: nightPage.club }} className="card-back">&larr; {nightPage.clubName}</Link>
           ) : (
@@ -341,6 +351,16 @@ function EntityPage() {
                 {placeMap ? <> · <Link to="/map" search={{ at: e.slug }} className="hover:text-gold">Open the big map &rarr;</Link></> : <> · <Link to="/contact" search={{ about: "Bring us home" }} className="hover:text-gold">No pin yet - bring it home &rarr;</Link></>}
               </span>
             </p>
+          )}
+          {lpHead && profile?.facts && (
+            <dl className="card-facts">
+              {profile.facts.map(([k, v]) => (
+                <Fragment key={k}>
+                  <dt>{k}</dt>
+                  <dd><EntityText text={v} self={e.name} /></dd>
+                </Fragment>
+              ))}
+            </dl>
           )}
           {facts && (
             <dl className="card-facts">

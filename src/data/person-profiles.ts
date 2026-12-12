@@ -36,6 +36,31 @@ export type PersonProfile = {
   venueLibrary?: false;
   /** Lisa's rule is two quotes per guest; a page can go higher when she says so (Kim: Mickey x3, Lisa 21 Nov 2026). */
   maxPerGuest?: number;
+  /** MUSIC PAGES (Lisa, 11 Dec 2026, The Fabulous Pop Tarts: "we need to build poptarts properly first"): a band's own
+   *  records, oldest first, each an LP sleeve (styleguide: music = LP) in "<first>'s records"; the one marked `head` is
+   *  taped into the page header next to the name card. Release facts from a record database, named in `source` - never
+   *  guessed. The sleeve is the real one from src/data/song-sleeves.json (key "<band> – '<title>'"); without it the LP
+   *  shows its stamp on plain paper, never invented art. `video`: a YouTube id from `videos` - the sleeve gets the pink ▶. */
+  records?: MusicRecord[];
+  /** Facts on the header's name card (music pages): [label, text], names in the text link to their pages. */
+  facts?: [string, string][];
+};
+
+export type MusicRecord = {
+  title: string;
+  year: string;
+  /** "Single", "Album" - what it was; the LP tag shows it. */
+  kind: string;
+  label: string;
+  /** Catalogue number, as printed. */
+  cat?: string;
+  /** One line on the record: who is on it, how it comes up on the show. */
+  line?: string;
+  source: string;
+  video?: string;
+  head?: boolean;
+  /** Filled in on the server (card-view.server.ts): the real sleeve and its credit, when song-sleeves.json has one. */
+  sleeve?: { src: string; credit: string } | undefined;
 };
 
 export const PERSON_PROFILES: Record<string, PersonProfile> = {
@@ -3209,13 +3234,37 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
     rooms: ["New York University", "Pyramid Club", "Danceteria", "Hippodrome (London)", "Straight to Hell night at the Pyramid", "Personal Records", "Columbia Pictures Music", "World of Wonder (WOW)", "Manhattan Cable"],
     also: { heading: "The band and its friends", names: ["Fenton Bailey", "Randy Barbato", "Michael Musto", "Trey Speegle", "Tish & Snooky", "Lady Bunny", "John Sex", "DJ Fat Tony", "Tasty Tim", "George Kranz", "Suz (Columbia Pictures Music)", "Arnold 'Arnie' Baskin", "RuPaul"] },
     said: [
+      { episode: "s06e07", who: "Sally Randall", time: "01:04:15", context: "Sally to Fenton and Randy at the end of her episode", quote: "I'm just so glad to see you both. I mean, when you talk about imagining me at the door of the Palladium, I imagine you as the Pop Tarts playing an absolutely wonderful song." },
+      { episode: "s06e07", who: "Sally Randall", time: "00:44:12", context: "Sally has a book idea", quote: "And I think somebody should do a book called The Pop Tarts Grow Up." },
+      { episode: "s01e10", who: "Joey Arias", time: "01:08:00", context: "Joey on how far back he goes with Fenton and Randy", quote: "I'm just saying to you, as like I've known you since when you had the Pop Tarts." },
       { episode: "s06e01", who: "James St. James", time: "00:18:30", context: "James on who told him to watch the Pop Tarts", quote: "Musto was very into the Pop Tarts and he was always telling me, watch the Pop Tarts, we've got to go to the Pop Tarts show, they're DJing, they're performing here, they're doing that. Musto was very much a champion of you guys and he put it in my head that you guys were people to watch." },
       { episode: "s06e01", who: "James St. James", time: "00:48:13", context: "Fenton asks James if he ever saw the Pop Tarts live", quote: "Yes, I've seen you... I used to call you the poor man's Tears for Fears." },
       { episode: "s06e01", who: "Fenton Bailey", time: "00:49:48", context: "Fenton on how World of Wonder began", quote: "World of Wonder began actually as a record company, because as the Pop Tarts, no record company would sign us. So we started a record company and signed ourselves." },
       { episode: "s06e01", who: "Fenton Bailey", time: "00:50:24", context: "Fenton on the publishing deal", quote: "World of Wonder's roster of the Pop Tarts wasn't exactly making it very much money, but we did have a publishing deal and that's how we were able to buy a fax machine." },
       { episode: "s04e07", who: "Randy Barbato", time: "00:01:38", context: "James asks Trey if he gave the Pop Tarts their first job as DJs", quote: "It was our first and last DJing gig." },
+      { episode: "s05e08", who: "Randy Barbato", time: "00:02:17", context: "Randy on playing the Pyramid's basement after John Sex", quote: "We were performing there as the Fabulous Pop Tarts and John Sex was on before us and he was so sweet and nice and welcoming... he was just a showbiz pro." },
     ],
-    videos: [{ id: "QCRKfmGvnbE", title: "Lady Bunny on stage with The Pop Tarts at Danceteria, 1985 (Nelson Sullivan)" }],
+    // Built properly as the first MUSIC PAGE (Lisa, 11 Dec 2026): name-card facts, their three records as LP sleeves (facts from
+    // Discogs and elvinyl: New York City Beat 12 PER 3903, 1985; Age of the Thing WOW 23, 1988; Gagging on the Lovely
+    // Extravaganza POP23, 1992) and the band on stage and in their own videos.
+    facts: [
+      ["The band", "Fenton Bailey (synths, drum machines) and Randy Barbato (vocals, guitar)"],
+      ["Records", "1985–1992 - on Personal Records, then their own label World of Wonder, then Funtone USA"],
+      ["On stage", "Pyramid Club, Danceteria, Limelight, Hippodrome (London)"],
+    ],
+    records: [
+      { title: "New York City Beat", year: "1985", kind: "Single", label: "Personal Records", cat: "12PER 3903", line: "Their first single - on Personal Records, George Kranz's label too, as Fenton tells it. Fenton and Randy are on the sleeve.", source: "Discogs; label: Fenton on the show (S3E3)" },
+      { title: "Age of the Thing", year: "1988", kind: "Album", label: "World of Wonder", cat: "WOW 23", line: "The first record on their own label, World of Wonder: Tish & Snooky on backing vocals, Gabriel Rotello on piano.", source: "Discogs", head: true },
+      { title: "Gagging on the Lovely Extravaganza", year: "1992", kind: "Album", label: "Funtone USA", cat: "POP23", line: "With RuPaul on \"Whore\" and \"Theme from Voyeurvision\", and Tish & Snooky on backing vocals again.", source: "Discogs", video: "S64WsWNKqOQ" },
+    ],
+    videos: [
+      { id: "QCRKfmGvnbE", title: "Lady Bunny on stage with The Pop Tarts at Danceteria, 1985 (Nelson Sullivan)" },
+      { id: "YarW6-f3Tb0", title: "The Fabulous Pop Tarts \"Hollywood Wives\" at Limelight NYC, mid-1980s" },
+      { id: "nHbhvujAhhU", title: "The Pop Tarts \"Flaunt It Club\" at Limelight, 30 November 1986" },
+      { id: "bIh1UsvYcDA", title: "Lady Bunny go-go dances with the Pop Tarts at Danceteria (Nelson Sullivan)" },
+      { id: "S64WsWNKqOQ", title: "The Fabulous Pop Tarts \"Whore\", featuring RuPaul" },
+      { id: "NvzXDXALJls", title: "The Fabulous Pop Tarts \"International Twinkie Song\"" },
+    ],
   },
   "laurie-pike": {
     story:
