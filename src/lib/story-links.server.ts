@@ -6,17 +6,17 @@ import { CLUB_PROFILES } from "@/data/club-profiles";
 import { MEMORIAM } from "@/data/memoriam";
 import { PERSON_PROFILES } from "@/data/person-profiles";
 import { DIARY_PAGES } from "@/data/diaries";
-import { linkNames } from "@/lib/name-links";
+import { linkNames, linkStoryNames } from "@/lib/name-links";
 
 export type StoryPage = { slug: string; name: string; kind: string };
 
 const index: Map<string, StoryPage[]> = (() => {
   const idx = new Map<string, StoryPage[]>();
-  const add = (page: string, kind: string, texts: string[], names: string[]) => {
+  const add = (page: string, kind: string, texts: string[], names: string[], story = true) => {
     const own = entityBySlug[page];
     if (!own) return;
     const found = new Set<string>();
-    for (const t of texts) for (const s of linkNames(t, page)) if (s.slug) found.add(s.slug);
+    for (const t of texts) for (const s of (story ? linkStoryNames : linkNames)(t, page)) if (s.slug) found.add(s.slug);
     for (const n of names) {
       const e = entityFor(n);
       if (e && e.slug !== page) found.add(e.slug);
@@ -34,7 +34,7 @@ const index: Map<string, StoryPage[]> = (() => {
   for (const [slug, p] of Object.entries(PERSON_PROFILES))
     add(slug, "Person", [p.story, ...p.timeline.map((t) => t[1])], [...p.liftedUp, ...p.rooms, ...(p.also?.names ?? [])]);
   for (const [slug, d] of Object.entries(DIARY_PAGES))
-    add(slug, "Diary", [d.story, ...d.moments.flatMap((m) => m.lines?.map((l) => l.text) ?? [])], [d.keeper]);
+    add(slug, "Diary", [d.story, ...d.moments.flatMap((m) => m.lines?.map((l) => l.text) ?? [])], [d.keeper], false);
   return idx;
 })();
 

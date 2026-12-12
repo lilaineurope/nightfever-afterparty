@@ -21,6 +21,7 @@ type Full = {
   cardForName: (name: string) => LinkCard | undefined;
   cardForSlug: (slug: string) => LinkCard | undefined;
   linkNames?: (text: string, selfSlug?: string) => Segment[];
+  linkStoryNames?: (text: string, selfSlug?: string) => Segment[];
 };
 
 const full: Full = { cardForName: () => undefined, cardForSlug: () => undefined };
@@ -28,7 +29,8 @@ export function registerFullLinks(f: Partial<Full>) {
   Object.assign(full, f);
 }
 
-export const textKey = (text: string, selfSlug?: string) => `${selfSlug ?? ""}|${text}`;
+/** A story box's text (`story`) gets its own key: there every name with a page links (linkStoryNames, Lisa 12 Dec 2026). */
+export const textKey = (text: string, selfSlug?: string, story?: boolean) => `${story ? "story:" : ""}${selfSlug ?? ""}|${text}`;
 
 const LinkDataContext = createContext<LinkData | null>(null);
 /** This page's own answers, or null where the full A–Z is used. */
@@ -41,7 +43,7 @@ export function LinkDataProvider({ value, children }: { value: LinkData; childre
 export type Links = {
   cardForName: (name: string) => LinkCard | undefined;
   cardForSlug: (slug: string) => LinkCard | undefined;
-  linkNames: (text: string, selfSlug?: string) => Segment[];
+  linkNames: (text: string, selfSlug?: string, story?: boolean) => Segment[];
 };
 
 /** The lookups for this page: the card's own answers inside <LinkDataProvider>, the full A–Z everywhere else. */
@@ -51,7 +53,8 @@ export function useLinks(): Links {
     return {
       cardForName: full.cardForName,
       cardForSlug: full.cardForSlug,
-      linkNames: (text, selfSlug) => full.linkNames?.(text, selfSlug) ?? [{ text }],
+      linkNames: (text, selfSlug, story) =>
+        (story ? full.linkStoryNames?.(text, selfSlug) : full.linkNames?.(text, selfSlug)) ?? [{ text }],
     };
   }
   return {
@@ -60,7 +63,9 @@ export function useLinks(): Links {
       return slug ? d.cards[slug] : undefined;
     },
     cardForSlug: (slug) => d.cards[slug],
-    linkNames: (text, selfSlug) => d.texts[textKey(text, selfSlug)] ?? [{ text }],
+    // A story text the server recorded as one (card-view.server.ts) keeps its story links wherever it shows.
+    linkNames: (text, selfSlug, story) =>
+      d.texts[textKey(text, selfSlug, story)] ?? (story ? undefined : d.texts[textKey(text, selfSlug, true)]) ?? [{ text }],
   };
 }
 

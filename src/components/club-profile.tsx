@@ -41,7 +41,7 @@ export function ClubProfileSections({ c, name, slug, night, storyInHead, wall, s
       <ol className="mt-4 space-y-3 border-l-2 border-pink/50 pl-5">
         {c.timeline.map(([y, t], i) => (
           <li key={i} className="text-sm">
-            <span className="font-semibold">{y}</span> · <span className="text-[#333]"><EntityText text={t} self={name} /></span>
+            <span className="font-semibold">{y}</span> · <span className="text-[#333]"><EntityText text={t} self={name} story /></span>
           </li>
         ))}
       </ol>
@@ -66,7 +66,7 @@ export function ClubProfileSections({ c, name, slug, night, storyInHead, wall, s
           {c.opened} – {c.closed}
         </p>
         <p className="mt-2 text-sm text-muted-foreground">{c.address}</p>
-        <p className="mx-auto mt-3 max-w-2xl text-card-foreground/85"><EntityText text={c.story} self={name} /></p>
+        <p className="mx-auto mt-3 max-w-2xl text-card-foreground/85"><EntityText text={c.story} self={name} story /></p>
       </div>
       )}
 
