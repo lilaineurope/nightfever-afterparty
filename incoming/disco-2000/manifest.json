@@ -1,19 +1,5 @@
 [
  {
-  "file": "disco2000-flickr-001-shannon-and-rachel-at-the-limelight-c-1990.jpg",
-  "title": "Shannon and Rachel at the Limelight, c. 1990-91",
-  "date": "c. 1990-91",
-  "maker": "firepile",
-  "source_url": "https://www.flickr.com/photos/firepile/1019211751/",
-  "licence": "CC BY 2.0 (licence shown on the Flickr page, 7 Dec 2026)",
-  "credit": "Photo: firepile, CC BY 2.0, via Flickr",
-  "kind": "photo",
-  "proposed_use": "background: said",
-  "notes": "ALREADY ON the Limelight page. The club in Disco 2000's first years; the photographer does not say which night, so do not caption it as Disco 2000.",
-  "w": 943,
-  "h": 760
- },
- {
   "file": "disco2000-flickr-002-karyn-and-chris-c-1992.jpg",
   "title": "Karyn and Chris, c. 1992-93",
   "date": "c. 1992-93",
@@ -40,75 +26,5 @@
   "notes": "Shows the Limelight building, not the party. A real-photo option for the header, which is a drawing today. Held since 7 Dec; not found on the Limelight page.",
   "w": 1200,
   "h": 800
- },
- {
-  "file": "disco2000-commons-002-limelight-red-door-20th-street-sep-2016.jpg",
-  "title": "Church of the Holy Communion",
-  "date": "Taken on 11 September 2016",
-  "maker": "Paranoid123",
-  "source_url": "https://commons.wikimedia.org/wiki/File:Door_1.jpg",
-  "licence": "CC BY-SA 4.0 (checked via Commons API extmetadata, 7 Dec 2026)",
-  "credit": "Photo: Paranoid123, CC BY-SA 4.0, via Wikimedia Commons",
-  "kind": "photo",
-  "proposed_use": "background: nights",
-  "notes": "ALREADY ON the Limelight page. Shows the Limelight building, not the party. ",
-  "w": 800,
-  "h": 1200
- },
- {
-  "file": "disco2000-flickr-003-rose-window-over-the-gallery-sep-2010.jpg",
-  "title": "Rose window over the gallery, Limelight Marketplace",
-  "date": "2010-09-06",
-  "maker": "Shinya Suzuki",
-  "source_url": "https://www.flickr.com/photos/shinyasuzuki/4963605033/",
-  "licence": "CC BY 2.0 (licence shown on the Flickr page, 7 Dec 2026)",
-  "credit": "Photo: Shinya Suzuki, CC BY 2.0, via Flickr",
-  "kind": "photo",
-  "proposed_use": "background: stage",
-  "notes": "ALREADY ON the Limelight page. Shows the Limelight building, not the party. Marketplace years (2010), inside the old church.",
-  "w": 768,
-  "h": 1024
- },
- {
-  "file": "disco2000-flickr-004-church-vaults-and-chandeliers-apr-2011.jpg",
-  "title": "Chandeliers and vaults, Limelight Marketplace",
-  "date": "2011-04-24",
-  "maker": "Matthew Hurst",
-  "source_url": "https://www.flickr.com/photos/skewgee/7282005708/",
-  "licence": "CC BY-SA 2.0 (licence shown on the Flickr page, 7 Dec 2026)",
-  "credit": "Photo: Matthew Hurst, CC BY-SA 2.0, via Flickr",
-  "kind": "photo",
-  "proposed_use": "background: sound",
-  "notes": "ALREADY ON the Limelight page. Shows the Limelight building, not the party. Marketplace years (2011).",
-  "w": 1024,
-  "h": 683
- },
- {
-  "file": "disco2000-flickr-005-gable-and-rose-window-mar-2008.jpg",
-  "title": "Gable and rose window (Avalon years), black and white",
-  "date": "2008-03-04",
-  "maker": "AquaLungBX",
-  "source_url": "https://www.flickr.com/photos/aqualungbx/2326149929/",
-  "licence": "CC BY-SA 2.0 (licence shown on the Flickr page, 7 Dec 2026)",
-  "credit": "Photo: AquaLungBX, CC BY-SA 2.0, via Flickr",
-  "kind": "photo",
-  "proposed_use": "background: film",
-  "notes": "ALREADY ON the Limelight page. Shows the Limelight building, not the party. Avalon years (2008).",
-  "w": 1024,
-  "h": 768
- },
- {
-  "file": "disco2000-flickr-006-church-courtyard-at-night-sep-2022.jpg",
-  "title": "The Limelight courtyard at night",
-  "date": "2022-09-07",
-  "maker": "Eden, Janine and Jim",
-  "source_url": "https://www.flickr.com/photos/edenpictures/52342716461/",
-  "licence": "CC BY 2.0 (licence shown on the Flickr page, 7 Dec 2026)",
-  "credit": "Photo: Eden, Janine and Jim, CC BY 2.0, via Flickr",
-  "kind": "photo",
-  "proposed_use": "background: list",
-  "notes": "ALREADY ON the Limelight page. Shows the Limelight building, not the party. Today's building (2022).",
-  "w": 1024,
-  "h": 1024
  }
 ]
