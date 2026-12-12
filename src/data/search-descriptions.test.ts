@@ -47,3 +47,9 @@ test("screenDescription names who brings it up, and falls back to the old wordin
     assert.ok(d.length <= 158, `${n} speakers: ${d.length}`);
   }
 });
+
+// Search pages, 10 Dec 2026: the Pop Tarts' line kept the research note "covered on the WOW page".
+test("cleanStory leaves out 'covered on the ... page' notes", async () => {
+  const { cleanStory } = await import("../lib/seo");
+  assert.equal(cleanStory("Fenton and Randy's band. No page of their own; covered on the WOW page"), "Fenton and Randy's band.");
+});
