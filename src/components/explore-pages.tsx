@@ -1,7 +1,8 @@
 import { Link } from "@tanstack/react-router";
 import type { HomeView } from "@/lib/home-view";
 
-// Home page "More to explore" (Lisa, 4 Nov 2026): six tiles in this order - Timeline, Jukebox, Clubs, Library, A–Z, Guestbook -
+// Home page "More to explore" (Lisa, 4 Nov 2026): six tiles in this order - Timeline, Jukebox, Clubs, Library, A–Z, Map
+// (Lisa, 12 Dec 2026: "instead of guestbook, make it maps" - the Guestbook stays in the top menu and footer) -
 // with live counts from the same data the pages use. Three across on desktop, so the grid is an even 3 x 2.
 // The counts come from the server with the home page (src/lib/home-view.server.ts, page weight 17 Nov 2026).
 const cardsFor = (n: HomeView["counts"]) => [
@@ -10,7 +11,7 @@ const cardsFor = (n: HomeView["counts"]) => [
   { to: "/inside-the-clubs", key: "clubs", title: "Clubs", count: `${n.clubs} Clubs` },
   { to: "/library", key: "library", title: "Library", count: `${n.library} Books & Magazines` },
   { to: "/explore", key: "explore", title: "A–Z", count: `${n.explore} Names` },
-  { to: "/guestbook", key: "guestbook", title: "Guestbook", count: "Sign it!" },
+  { to: "/map", key: "map", title: "Map", count: `${n.map} Places` },
 ];
 
 // Xerox Flyer tiles: a heavy black-ruled grid of type-only tiles, flooded pink, black or paper. The fills are set so no two

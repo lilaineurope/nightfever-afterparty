@@ -281,6 +281,30 @@ function WhereToWatch({ v }: { v: ScreenPageView }) {
   );
 }
 
+/** How it came up in the person's own AFTERPARTY, right under their name (Lisa, 12 Dec 2026, The Grind: "merge this with
+ *  who was involved"). The episode code links to the AFTERPARTY, the ▶ time plays the moment, the guest's words under it;
+ *  the name is left out when the row is theirs alone (it is right above). */
+function SaidLines({ people }: { people: Person[] }) {
+  const who = people.filter((p) => p.said?.length);
+  if (who.length === 0) return null;
+  return (
+    <ul className="scr-said">
+      {who.flatMap((p) =>
+        p.said!.map((m) => (
+          <li key={p.name + m.episodeId + m.time}>
+            <Link to={episodePath(m.episodeId as never)} className="scr-ep">
+              {m.short}
+              {people.length > 1 ? ` · ${p.name}` : ""}
+            </Link>{" "}
+            <Timestamp episodeId={m.episodeId} time={m.time} />
+            <span className="scr-said-ctx">{m.context}</span>
+          </li>
+        )),
+      )}
+    </ul>
+  );
+}
+
 function Rows({ rows }: { rows: { role: string; people: Person[] }[] }) {
   return (
     <dl className="art-credits mt-3">
@@ -289,6 +313,7 @@ function Rows({ rows }: { rows: { role: string; people: Person[] }[] }) {
           <dt>{r.role}</dt>
           <dd>
             <People people={r.people} />
+            <SaidLines people={r.people} />
           </dd>
         </div>
       ))}
@@ -303,11 +328,12 @@ function Cast({ v }: { v: ScreenPageView }) {
   return (
     <ul className="scr-cast mt-3">
       {shown.map((p, i) => (
-        <li key={p.name} className={i < v.leads ? "scr-lead" : undefined}>
+        <li key={p.name} className={[i < v.leads ? "scr-lead" : "", p.said?.length ? "scr-cast-said" : ""].filter(Boolean).join(" ") || undefined}>
           {p.polaroid && <img src={p.polaroid} alt="" className="art-face" width={240} height={240} loading="lazy" />}
           <span>
             <Name p={p} />
             {p.as && <span className="scr-as"> as {p.as}</span>}
+            <SaidLines people={[p]} />
           </span>
         </li>
       ))}
@@ -448,15 +474,15 @@ function Said({ v, className = "" }: { v: ScreenPageView; className?: string }) 
   );
 }
 
-/** Episode mentions: pink title link + yellow ▶ time code + what was said underneath (Lisa, 22 Nov 2026). */
-function CameUp({ v, className = "", one = false }: { v: ScreenPageView; className?: string; one?: boolean }) {
+/** Episode mentions: pink title link + yellow ▶ time code + what was said underneath (Lisa, 22 Nov 2026). Inside the Who was
+ *  involved box since 12 Dec 2026 (Lisa, The Grind: "merge this with who was involved"): a guest who is on the credits has
+ *  the moment on their own line (SaidLines); the guests who only talk about it are listed here, last in the box. */
+function CameUp({ v }: { v: ScreenPageView }) {
   if (v.moments.length === 0) return null;
   return (
-    <section className={className} aria-labelledby="scr-came-up">
-      <h2 id="scr-came-up" className={h}>
-        How it came up on the show
-      </h2>
-      <ul className={`art-moments mt-3${one ? " scr-moments-one" : ""}`}>
+    <>
+      <h3 className="scr-sub">How it came up on the show</h3>
+      <ul className="art-moments scr-moments-one mt-3">
         {v.moments.map((m) => (
           <li key={m.episodeId + m.time}>
             {m.polaroid && (
@@ -472,7 +498,7 @@ function CameUp({ v, className = "", one = false }: { v: ScreenPageView; classNa
           </li>
         ))}
       </ul>
-    </section>
+    </>
   );
 }
 
@@ -540,6 +566,7 @@ function ScreenPage() {
               <Team v={v} />
               <Support v={v} />
               <Awards v={v} />
+              <CameUp v={v} />
               {v.cast.length === 0 && <SourceNote v={v} />}
             </section>
           </div>
@@ -550,10 +577,7 @@ function ScreenPage() {
             </section>
           )}
           <WhereToWatch v={v} />
-          <div className="scr-pair">
-            <Said v={v} />
-            <CameUp v={v} one={v.quotes.length > 0} />
-          </div>
+          <Said v={v} className="scr-said-row" />
         </div>
 
         <More v={v} />

@@ -69,7 +69,7 @@ export function NightPageOthers({ v }: { v: NightPageView }) {
       {v.lib && (
         <div>
           <p className={`${h} mb-6 text-center`}>{v.clubName} in the Library</p>
-          <ClubLibrary v={v.lib} name={v.clubName} />
+          <ClubLibrary v={v.lib} name={v.clubName} grid />
         </div>
       )}
       {v.others.length > 0 && (

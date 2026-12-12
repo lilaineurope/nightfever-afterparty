@@ -12,6 +12,7 @@ import { bookClub, clubsMentioned, jukebox } from "@/data/collections";
 import { sceneEvents } from "@/data/scene";
 import { linkRecorder } from "@/lib/link-recorder.server";
 import { popularToday } from "@/lib/popular-pages.server";
+import { mapPage } from "@/lib/map-page.server";
 import type { BoxData, HomeView } from "@/lib/home-view";
 
 export { boxOf } from "@/lib/entity-box.server";
@@ -36,6 +37,9 @@ export function dailyPick(now = new Date()) {
   return order.slice(start, start + 3).map((i) => pool[i]!.id);
 }
 
+/** The Map tile's count: every club, place and event with a pin on /map, each counted once (Lisa, 12 Dec 2026). */
+const mapPlaces = () => new Set(mapPage().spots.flatMap((s) => s.places.map((p) => p.slug))).size;
+
 export async function homeView(): Promise<HomeView> {
   const L = linkRecorder();
   const pick = dailyPick();
@@ -53,7 +57,7 @@ export async function homeView(): Promise<HomeView> {
     if (done) interviewed[p.key] = done;
   }
   return {
-    counts: { timeline: sceneEvents.length, jukebox: jukebox.length, clubs: clubsMentioned.length, library: bookClub.length, explore: entities.length },
+    counts: { timeline: sceneEvents.length, jukebox: jukebox.length, clubs: clubsMentioned.length, library: bookClub.length, explore: entities.length, map: mapPlaces() },
     dailyPick: pick,
     stats,
     popular,
