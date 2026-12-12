@@ -2,7 +2,8 @@
 // big picture needs one. A new polaroid batch or place picture without them falls back to the big file and slows phones.
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { existsSync, readdirSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
+import { createHash } from "node:crypto";
 import { join } from "node:path";
 
 const assets = join(import.meta.dirname, "..", "assets");
@@ -18,6 +19,26 @@ test("every person photo has its 240px copy", () => {
     [],
     "Run: python3 scripts/people-photo-thumbs.py",
   );
+});
+
+// Cher, 12 Dec 2026: her polaroid was replaced but the small copies kept the old picture, because the scripts only
+// compared file dates (all equal in a fresh clone). The scripts now record a hash of each original; a changed original
+// whose copy was not redone fails here.
+const sha = (f: string) => createHash("sha1").update(readFileSync(f)).digest("hex").slice(0, 16);
+const staleIn = (manifest: string, original: (copy: string) => string) => {
+  const seen: Record<string, string> = JSON.parse(readFileSync(join(assets, "..", "..", "scripts", manifest), "utf8"));
+  return Object.entries(seen)
+    .filter(([copy]) => existsSync(join(assets, original(copy))))
+    .filter(([copy, h]) => sha(join(assets, original(copy))) !== h)
+    .map(([copy]) => copy);
+};
+
+test("no small copy is older than a changed picture", () => {
+  const stale = [
+    ...staleIn("people-photo-thumbs.sources.json", (c) => `people/${c.replace(/-240\.webp$/, ".webp")}`),
+    ...staleIn("small-pictures.sources.json", (c) => c.replace("--", "/")),
+  ];
+  assert.deepEqual(stale, [], "Run: python3 scripts/people-photo-thumbs.py and python3 scripts/small-pictures.py");
 });
 
 test("every polaroid card and place picture has its small copy", () => {
