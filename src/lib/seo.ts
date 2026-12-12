@@ -222,6 +222,14 @@ export function siteTitle(mains: string | string[], max = 65): string {
   return list[list.length - 1]!;
 }
 
+/** Library art pages whose title lost the names people search for to the "…" cut (search pages, 12 Dec 2026: the Club She
+ *  card had 22 impressions at position 5.6 in a week, no click, and read "Club She, with John Sex, Haoui Montaug and
+ *  David…, Tunnel, 1987"). Page -> its title, within 65 characters, the piece and club first, then everyone on it. */
+export const ART_TITLES: Record<string, string> = {
+  "tunnel-club-she-with-john-sex-haoui-montaug-and-david-burns-card-tunnel-1987":
+    "Club She card, Tunnel 1987 – John Sex, Haoui Montaug, David Burns",
+};
+
 /** "Sweet Charity (1969) – film", "The Real Housewives of New York City (2008) – TV show": longest first, for siteTitle. */
 export function screenTitles(name: string, kind: string, line: string): string[] {
   const label = kind.startsWith("TV") ? kind : kind.toLowerCase();

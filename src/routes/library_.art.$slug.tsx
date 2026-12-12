@@ -5,7 +5,7 @@ import { TrailerJukebox } from "@/components/library-item";
 import { episodePath } from "@/data/episodes";
 import { getArtPage } from "@/lib/art-page.functions";
 import type { ArtPageView, Named } from "@/lib/art-page.server";
-import { pageHead, siteTitle, fitDescription, libraryPageLd, pieceTitles } from "@/lib/seo";
+import { pageHead, siteTitle, fitDescription, libraryPageLd, pieceTitles, ART_TITLES } from "@/lib/seo";
 import "@fontsource/covered-by-your-grace/400.css";
 import { QuoteName } from "@/components/quote-name";
 
@@ -27,8 +27,10 @@ export const Route = createFileRoute("/library_/art/$slug")({
     const path = `/library/art/${v.page}`;
     // A club piece leads with the piece itself, like its page does - two Palladium posters had the same title (clean-up, 28 Nov 2026).
     // A long piece name loses its " · " parts from the end (SEO check, 8 Dec 2026), see pieceTitles.
-    const title =
-      v.piece !== v.name && v.kind.startsWith("Club")
+    // A hand-written title where the cut lost the names people search for (search pages, 12 Dec 2026), see ART_TITLES.
+    const title = ART_TITLES[v.page]
+      ? siteTitle(ART_TITLES[v.page]!)
+      : v.piece !== v.name && v.kind.startsWith("Club")
         ? siteTitle(pieceTitles(v.piece))
         : siteTitle([`${v.name} – ${v.kind.toLowerCase()}`, ...pieceTitles(v.name)]);
     const description = fitDescription(v.forWhat, [

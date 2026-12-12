@@ -251,6 +251,8 @@ export const ROLE_LINES: Record<string, string> = {
   // Search pages, 11 Dec 2026: "drew elliott" 6 impressions, no click; the title read "Drew Elliott - Person". His Paper
   // title from Wikipedia "Drew Elliott" (chief creative officer; left for MAC Cosmetics in 2019).
   "drew-elliott": "Paper magazine's chief creative officer",
+  // Search pages, 12 Dec 2026: the page's first Google click (4-10 Dec); its title read "Pop Tart (Cherry Vanilla) - Book".
+  "pop-tart": "book of poems",
 };
 
 // The search snippet in our own words, where the page's first story line makes a poor one (search pages, 7 Dec 2026).
@@ -288,4 +290,7 @@ export const SEARCH_DESCRIPTIONS: Record<string, string> = {
   // Search pages, 11 Dec 2026: the line was "Started as a Paper intern - Mickey calls him the grandson to Kim's mum." (S4E2
   // 00:44:53). Who he became, from his own page's timeline (Break the Internet, Paper, Nov 2014) and Wikipedia (MAC, 2019).
   "drew-elliott": "Paper intern turned chief creative officer, behind Kim Kardashian's 2014 Break the Internet cover; later MAC's global creative director.",
+  // Search pages, 12 Dec 2026: first click (4-10 Dec). The line was "Cherry's book of poems, read at her first reading." Where
+  // and why, from S3E5's Rattazzi's row (01:00:34: its private room, on her birthday, so nobody could boo).
+  "pop-tart": "her book of poems, read at her first poetry reading - in Rattazzi's private room, on her birthday, so nobody could boo.",
 };
