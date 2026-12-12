@@ -548,12 +548,14 @@ function BuyMe({ v, here, onAsk }: { v: LibraryItemView; here: Here; onAsk: () =
   );
 }
 
+/** "Also mentioned" (Lisa, 12 Dec 2026: the AFTERPARTIES are already in Who dropped it, so not "Also on the shelf in these
+ *  Afterparties"): other Library items dropped in the same AFTERPARTIES, most shared first, real covers first, top 6. */
 function ShelfMates({ v }: { v: LibraryItemView }) {
   const links = useLinks();
   if (v.shelfMates.length === 0) return null;
   return (
     <section aria-labelledby="shelf-mates">
-      <h2 id="shelf-mates" className={h}>Also on the shelf in these Afterparties</h2>
+      <h2 id="shelf-mates" className={h}>Also mentioned</h2>
       <ul className="lib-grid their-work-grid lit-mates">
         {v.shelfMates.map((m) => (
           <li key={m.slug} className="lib-item">
