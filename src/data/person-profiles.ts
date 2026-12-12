@@ -3397,7 +3397,7 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
       ["Now", "Co-host of Night Fever with James St. James and Randy Barbato"],
     ],
     liftedUp: ["RuPaul", "Thairin Smothers"],
-    rooms: ["Pyramid Club", "Danceteria", "Mudd Club", "Limelight", "Hippodrome (London)", "New York University"],
+    rooms: ["Pyramid Club", "Danceteria", "Mudd Club", "Limelight", "Hippodrome (London)", "New York University", "Club USA", "New York"],
     also: { heading: "Fenton's crowd", names: ["Randy Barbato", "James St. James", "RuPaul", "Nelson Sullivan", "Michael Musto", "Lady Bunny", "Tish & Snooky", "Gabriel Rotello", "Laurie Pike", "Thairin Smothers", "Lahoma van Zandt", "Trey Speegle"] },
     said: [
       { episode: "s06e01", who: "James St. James", time: "00:52:26", context: "James on Fenton and Randy getting him his book deal", quote: "You hooked me up with the literary agent and you got the book deal. So you have that ability in you to be the connector for people that they need. And I think people recognize that. I think Ru recognized it definitely." },
@@ -3459,7 +3459,7 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
       ["Now", "Co-host of Night Fever with James St. James and Fenton Bailey"],
     ],
     liftedUp: ["RuPaul", "Thairin Smothers"],
-    rooms: ["Pyramid Club", "Danceteria", "Boy Bar", "Limelight", "Hippodrome (London)", "New York University"],
+    rooms: ["Pyramid Club", "Danceteria", "Boy Bar", "Limelight", "Hippodrome (London)", "New York University", "New York"],
     also: { heading: "Randy's crowd", names: ["Fenton Bailey", "James St. James", "RuPaul", "Nelson Sullivan", "Michael Musto", "Lady Bunny", "Tish & Snooky", "Gabriel Rotello", "Sister Dimension", "Laurie Pike", "Thairin Smothers", "Martha Wash"] },
     said: [
       { episode: "s06e01", who: "James St. James", time: "00:02:24", context: "James on the Party Monster red carpet", quote: "Randy came up behind me and whispered in my ear. He said, sound bites, James. They want sound bites, not your life story." },
