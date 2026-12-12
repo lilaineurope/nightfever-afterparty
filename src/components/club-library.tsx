@@ -62,12 +62,26 @@ const shortName = (p: Poster) =>
 const WALL_FIRST = 24;
 
 /** All of a club's posters in straight boxes; a click opens the info box under its row (Lisa, 4 Dec 2026). */
-export function PosterWall({ posters, name, narrow = false, more = false }: { posters: Poster[]; name: string; narrow?: boolean; more?: boolean }) {
+export function PosterWall({
+  posters,
+  name,
+  narrow = false,
+  more = false,
+  phoneFirst,
+}: {
+  posters: Poster[];
+  name: string;
+  narrow?: boolean;
+  more?: boolean;
+  /** On phones show only this many before "Show all" (night and event pages, Lisa 12 Dec 2026). */
+  phoneFirst?: number | undefined;
+}) {
   const [open, setOpen] = useState<number | null>(null);
   // A long wall (Area has 100) shows its first rows, then "Show all" (7 Dec 2026).
   const [all, setAll] = useState(false);
   const shown = all || posters.length <= WALL_FIRST ? posters : posters.slice(0, WALL_FIRST);
   const cur = open === null ? undefined : posters[open];
+  const phoneCut = !all && !!phoneFirst && posters.length > phoneFirst;
   return (
     <div>
       <p className={h}>{more ? "More posters" : "The posters"}</p>
@@ -77,7 +91,7 @@ export function PosterWall({ posters, name, narrow = false, more = false }: { po
       </p>
       <div className={`poster-wall mt-6 grid grid-cols-2 gap-5 [grid-auto-flow:dense] sm:grid-cols-3 ${narrow ? "" : "md:grid-cols-4 lg:grid-cols-6"}`}>
         {shown.map((p, i) => (
-          <div key={p.page} className="contents">
+          <div key={p.page} className={phoneCut && i >= phoneFirst! && open !== i ? "contents max-sm:[&>*]:hidden" : "contents"}>
             <button
               type="button"
               onClick={() => setOpen(open === i ? null : i)}
@@ -143,8 +157,8 @@ export function PosterWall({ posters, name, narrow = false, more = false }: { po
           </div>
         ))}
       </div>
-      {shown.length < posters.length && (
-        <div className="mt-6 text-center">
+      {(shown.length < posters.length || phoneCut) && (
+        <div className={`mt-6 text-center ${shown.length < posters.length ? "" : "sm:hidden"}`}>
           <button
             type="button"
             onClick={() => setAll(true)}
@@ -234,6 +248,60 @@ function DiaryEntry({ entry, episode, short }: { entry: Entry; episode: string; 
   );
 }
 
+type Read = ClubLibraryView["reads"][number];
+
+/** The books, diaries and papers a guest ties to the club, each with its ▶ moment; `across` lays them out two to a row. */
+function ReadList({ reads, name, side, across = false }: { reads: Read[]; name: string; side: boolean; across?: boolean }) {
+  const links = useLinks();
+  return (
+    <ul className={across ? "mt-5 grid gap-x-8 gap-y-5 md:grid-cols-2" : "mt-5 space-y-5"}>
+      {reads.map((r) => (
+        <li
+          key={`${r.slug}-${r.episode}`}
+          className={`grid grid-cols-[96px_minmax(0,1fr)] items-start gap-4 ${across ? "" : "border-b border-border pb-5"}`}
+        >
+          <Link
+            {...linkToSlug(links, r.slug)}
+            className="club-read-cv lib-hit block"
+            aria-label={r.name}
+          >
+            <CoverFace d={r.design} />
+          </Link>
+          <span className="min-w-0">
+            <span className="block text-[10px] font-bold uppercase tracking-[0.14em] text-pink">
+              {r.kind}
+            </span>
+            <Link
+              {...linkToSlug(links, r.slug)}
+              className="nf-name text-[#111] hover:text-pink"
+            >
+              {r.name}
+            </Link>
+            <span className="mt-1.5 flex flex-wrap items-baseline gap-x-2 text-xs">
+              <Link
+                to={episodePath(r.episode as never)}
+                className="font-semibold text-gold hover:text-pink"
+              >
+                {r.code} · {r.guest}
+              </Link>
+              <Timestamp episodeId={r.episode} time={r.time} />
+            </span>
+            {!r.entry && (
+              <span className="mt-1 block text-sm text-muted-foreground">
+                <EntityText text={r.context} self={name} episodeId={r.episode} />
+              </span>
+            )}
+          </span>
+          {r.entry && (
+            // The whole entry, as told on the show (Lisa, 28 Nov 2026: "lots of space next to the poster").
+            <DiaryEntry entry={r.entry} episode={r.episode} short={side} />
+          )}
+        </li>
+      ))}
+    </ul>
+  );
+}
+
 /** "The poster + read about it" (Lisa, 27 Nov 2026, option L2): the club's own flyer or ticket from the Library's Cover art &
  *  posters, taped up big with what it was for and who made it, and beside it the books, diaries and papers a guest ties to
  *  the club, each with its ▶ moment. Either half shows on its own when the other is empty. */
@@ -241,17 +309,20 @@ export function ClubLibrary({
   v,
   name,
   slug,
+  grid = false,
 }: {
   v: ClubLibraryView;
   name: string;
   slug?: string | undefined;
+  /** Lay the posters out as on a club page (lead poster + reading, then a poster wall) on a night or event page too
+   *  (Lisa, 12 Dec 2026: "reformat library items into a library box so it is not one row down but uses the space more"). */
+  grid?: boolean;
 }) {
-  const links = useLinks();
   const [poster, ...more] = v.posters;
   // Every club page (slug given) lays its Library box out like Palladium's (Palladium baseline, Lisa 5 Dec 2026; first
   // built for Palladium 4 Dec 2026): the club's own posters (its ticket and Jukebox picture, else its first poster) taped up
   // big on the left, the reading on the right, every other poster in a "More posters" wall below.
-  const wall = !!slug && v.posters.length > 0;
+  const wall = (!!slug || grid) && v.posters.length > 0;
   const flagged = wall ? v.posters.filter((p) => p.lead) : [];
   const leads = !wall ? [] : flagged.length ? flagged : v.posters.slice(0, 1);
   const rest = wall ? v.posters.filter((p) => !leads.includes(p)) : [];
@@ -260,13 +331,23 @@ export function ClubLibrary({
   // we have posters next to a diary ... apply to all club pages"; first done for Studio 54 on 6 Dec): with no reading beside
   // them, the club's own poster and all its other posters share ONE wall box, the own poster first. Only a club with a diary
   // or book to read (Palladium) keeps its poster big beside the reading and the "More posters" box below.
-  if (wall && !side)
+  // Night and event pages (grid, Lisa 12 Dec 2026): ONE Library box - the reading two to a row on top, then every poster in
+  // the wall, the club's own first. Only a diary entry to read keeps the big poster beside it (as on Palladium).
+  const across = grid && !v.reads.some((r) => r.entry);
+  const phoneFirst = grid ? 8 : undefined;
+  if (wall && (!side || across))
     return (
       <section aria-labelledby="club-library" className="rounded-2xl border-2 border-[#111] bg-card p-6 shadow-[6px_7px_0_#111]">
         <h2 id="club-library" className="sr-only">
           {name} in the Library
         </h2>
-        <PosterWall posters={[...leads, ...rest]} name={name} narrow={leads.length + rest.length < 4} />
+        {side && (
+          <div className="mb-8 border-b-2 border-[#111] pb-6">
+            <p className={h}>Read about it</p>
+            <ReadList reads={v.reads} name={name} side={false} across />
+          </div>
+        )}
+        <PosterWall posters={[...leads, ...rest]} name={name} narrow={leads.length + rest.length < 4} phoneFirst={phoneFirst} />
       </section>
     );
   return (
@@ -325,56 +406,12 @@ export function ClubLibrary({
       {v.reads.length > 0 && (
         <div className={side ? "min-w-0" : undefined}>
           <p className={h}>Read about it</p>
-          <ul className="mt-5 space-y-5">
-            {v.reads.map((r) => (
-              <li
-                key={`${r.slug}-${r.episode}`}
-                className="grid grid-cols-[96px_minmax(0,1fr)] items-start gap-4 border-b border-border pb-5"
-              >
-                <Link
-                  {...linkToSlug(links, r.slug)}
-                  className="club-read-cv lib-hit block"
-                  aria-label={r.name}
-                >
-                  <CoverFace d={r.design} />
-                </Link>
-                <span className="min-w-0">
-                  <span className="block text-[10px] font-bold uppercase tracking-[0.14em] text-pink">
-                    {r.kind}
-                  </span>
-                  <Link
-                    {...linkToSlug(links, r.slug)}
-                    className="nf-name text-[#111] hover:text-pink"
-                  >
-                    {r.name}
-                  </Link>
-                  <span className="mt-1.5 flex flex-wrap items-baseline gap-x-2 text-xs">
-                    <Link
-                      to={episodePath(r.episode as never)}
-                      className="font-semibold text-gold hover:text-pink"
-                    >
-                      {r.code} · {r.guest}
-                    </Link>
-                    <Timestamp episodeId={r.episode} time={r.time} />
-                  </span>
-                  {!r.entry && (
-                    <span className="mt-1 block text-sm text-muted-foreground">
-                      <EntityText text={r.context} self={name} episodeId={r.episode} />
-                    </span>
-                  )}
-                </span>
-                {r.entry && (
-                  // The whole entry, as told on the show (Lisa, 28 Nov 2026: "lots of space next to the poster").
-                  <DiaryEntry entry={r.entry} episode={r.episode} short={side} />
-                )}
-              </li>
-            ))}
-          </ul>
+          <ReadList reads={v.reads} name={name} side={side} />
         </div>
       )}
       {wall && rest.length > 0 && (
         <section className={`rounded-2xl border-2 border-[#111] bg-card p-6 shadow-[6px_7px_0_#111] ${side ? "md:col-span-2" : ""}`}>
-          <PosterWall posters={rest} name={name} more narrow={rest.length < 4} />
+          <PosterWall posters={rest} name={name} more narrow={rest.length < 4} phoneFirst={phoneFirst} />
         </section>
       )}
     </section>
@@ -389,13 +426,13 @@ export function EventLibrary({ v, name }: { v: NonNullable<CardView["eventLib"]>
       {v.own && (
         <div>
           <p className={`${h} mb-6 text-center`}>{name} in the Library</p>
-          <ClubLibrary v={v.own} name={name} />
+          <ClubLibrary v={v.own} name={name} grid />
         </div>
       )}
       {v.venue && (
         <div>
           <p className={`${h} mb-6 text-center`}>{v.venue.name} in the Library</p>
-          <ClubLibrary v={v.venue.lib} name={v.venue.name} />
+          <ClubLibrary v={v.venue.lib} name={v.venue.name} grid />
         </div>
       )}
     </>
