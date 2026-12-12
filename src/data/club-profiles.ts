@@ -343,7 +343,7 @@ export const CLUB_PROFILES: Record<string, ClubProfile> = {
       ["1983", "The Mudd Club closes in the spring"],
       ["2007", "Creative Time puts a plaque on the building"],
     ],
-    stage: ["Steve Mass", "Anya Phillips", "Diego Cortez", "Richard Boch", "Chi Chi Valenti & Johnny Dynell", "Anita Sarko", "Keith Haring", "Jean-Michel Basquiat", "Debbie Harry", "Lauren Hutton", "Klaus Nomi", "John Sex", "Cookie Mueller", "Lydia Lunch", "Nico", "James Chance and the Contortions", "DNA", "Talking Heads", "The B-52's", "William S. Burroughs", "Allen Ginsberg", "Madonna"],
+    stage: ["Steve Mass", "Anya Phillips", "Diego Cortez", "Richard Boch", "Chi Chi Valenti & Johnny Dynell", "Anita Sarko", "Keith Haring", "Jean-Michel Basquiat", "Debbie Harry", "Lauren Hutton", "Klaus Nomi", "John Sex", "Cookie Mueller", "Lydia Lunch", "Nico", "James Chance and the Contortions", "DNA", "Talking Heads", "The B-52's", "William S. Burroughs", "Allen Ginsberg", "Madonna", "Johnny Thunders", "Kid Creole and the Coconuts", "Glenn O'Brien"],
     rooms: ["CBGB", "Max's Kansas City", "Club 57", "Studio 54", "Hurrah", "Danceteria", "Area"],
     said: [
       { episode: "s06e03", who: "Johnny Dynell", time: "00:05:56", quote: "The Mudd Club was just such a genius concept... We were sort of making fun of Studio 54 and disco and the whole idea of a door person and a disco ball and a DJ, but with a punk sensibility." },
@@ -477,7 +477,7 @@ export const CLUB_PROFILES: Record<string, ClubProfile> = {
       ["1985", "Desperately Seeking Susan films its disco scene there; Sally Randall stages a lip-sync Jesus Christ Superstar"],
       ["1986", "The 21st Street Danceteria closes"],
     ],
-    stage: ["Rudolf Piper", "Jim Fouratt", "Haoui Montaug", "Madonna", "Keith Haring", "Jean-Michel Basquiat", "Ann Magnuson", "Joey Arias", "Pulsallama", "Sally Randall", "Trey Speegle", "Mark Kamins", "Sean Cassette", "Karen Finley", "Beastie Boys", "LL Cool J", "RuPaul", "Martin Burgoyne"],
+    stage: ["Rudolf Piper", "Jim Fouratt", "Haoui Montaug", "Madonna", "Keith Haring", "Jean-Michel Basquiat", "Ann Magnuson", "Joey Arias", "Pulsallama", "Sally Randall", "Trey Speegle", "Mark Kamins", "Sean Cassette", "Karen Finley", "Beastie Boys", "LL Cool J", "RuPaul", "Martin Burgoyne", "Klaus Nomi", "John Sex", "Lady Bunny", "Tish Gervais"],
     rooms: ["Mudd Club", "Studio 54", "Club 57", "Pyramid Club", "Area", "Palladium", "Peppermint Lounge", "The Ritz"],
     said: [
       { episode: "s01e07", who: "Rudolf Piper", time: "00:53:39", quote: "We passed in front of a cafeteria and somebody said, Oh, I don't want a cafeteria, I want a dancing area. And I said, This is the name, this is the name." },

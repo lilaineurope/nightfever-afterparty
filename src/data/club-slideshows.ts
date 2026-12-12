@@ -104,6 +104,9 @@ import pyrSlideLightFixtureJan2010 from "@/assets/club-slides/pyramid-club-light
 import pyrSlidePaintedSignJul2009 from "@/assets/club-slides/pyramid-club-painted-sign-jul-2009.webp";
 import pyrSlideFrontOct2008 from "@/assets/club-slides/pyramid-club-front-oct-2008.webp";
 import pyrSlideFrontFeb2011 from "@/assets/club-slides/pyramid-club-front-feb-2011.webp";
+import mcSlideBuildingMar2008 from "@/assets/club-slides/mudd-club-77-white-street-mar-2008.webp";
+import mcSlidePlaqueMar2008 from "@/assets/club-slides/mudd-club-creative-time-plaque-mar-2008.webp";
+import mcSlideCornerJul2012 from "@/assets/club-slides/mudd-club-corner-jul-2012.webp";
 
 export type ClubSlide = {
   src: string;
@@ -854,6 +857,31 @@ export const CLUB_SLIDESHOWS: Record<string, ClubSlide[]> = {
       caption: "101 Avenue A in winter, 2011",
       credit: "Village Preservation, CC BY 2.0",
       href: "https://commons.wikimedia.org/wiki/File:Pyramid_Club_New_York_City_2011.jpg",
+    },
+  ],
+  // Mudd Club (daily club build-out, 11 Dec 2026): no free photo of the club's own years turned up, so the building as it
+  // is now. Peter Comitini's two photos are CC BY-ND: shown as they are (resized only, no crop, tint or overlay).
+  "mudd-club": [
+    {
+      src: mcSlideBuildingMar2008,
+      alt: "The five-storey red brick building at 77 White Street on the corner of Cortlandt Alley, with the street sign",
+      caption: "77 White Street at Cortlandt Alley, where the Mudd Club was, 2008",
+      credit: "Peter Comitini, CC BY-ND 2.0",
+      href: "https://www.flickr.com/photos/comitini/2396267704/",
+    },
+    {
+      src: mcSlidePlaqueMar2008,
+      alt: "Creative Time's plaque on the building: The Mudd Club, 1978-1981, with a small crowd photo",
+      caption: "Creative Time's plaque on the building: The Mudd Club, 1978-1981",
+      credit: "Peter Comitini, CC BY-ND 2.0",
+      href: "https://www.flickr.com/photos/comitini/2395432311/",
+    },
+    {
+      src: mcSlideCornerJul2012,
+      alt: "The corner of 77 White Street and Cortlandt Alley, the old Mudd Club front",
+      caption: "The club's old corner, 77 White Street, 2012",
+      credit: "Wickkey, CC BY-SA 3.0",
+      href: "https://commons.wikimedia.org/wiki/File:Facciata_del_Mudd_Club_@_NYC.jpg",
     },
   ],
 };

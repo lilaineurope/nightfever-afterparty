@@ -25,6 +25,9 @@ export const ALTERNATE_NAMES: Record<string, string[]> = {
   "julie-jewels": ["Julie Jules"],
   "michael-tronn": ["Michael Tron", "Mikel Tron"],
   "howie-pyro": ["Howard Kusten"],
+  // Search pages, 10 Dec 2026.
+  "house-of-magnifique": ["The Magnifiques", "Magnifique"],
+  "fabulous-pop-tarts": ["The Pop Tarts", "Pop Tarts", "Fabulous Pop Tarts"],
 };
 
 /** The name in an episode page's title when the guest is searched by another name too (B2a, Lisa 27 Nov 2026). */

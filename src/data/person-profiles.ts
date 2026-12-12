@@ -36,6 +36,31 @@ export type PersonProfile = {
   venueLibrary?: false;
   /** Lisa's rule is two quotes per guest; a page can go higher when she says so (Kim: Mickey x3, Lisa 21 Nov 2026). */
   maxPerGuest?: number;
+  /** MUSIC PAGES (Lisa, 11 Dec 2026, The Fabulous Pop Tarts: "we need to build poptarts properly first"): a band's own
+   *  records, oldest first, each an LP sleeve (styleguide: music = LP) in "<first>'s records"; the one marked `head` is
+   *  taped into the page header next to the name card. Release facts from a record database, named in `source` - never
+   *  guessed. The sleeve is the real one from src/data/song-sleeves.json (key "<band> – '<title>'"); without it the LP
+   *  shows its stamp on plain paper, never invented art. `video`: a YouTube id from `videos` - the sleeve gets the pink ▶. */
+  records?: MusicRecord[];
+  /** Facts on the header's name card (music pages): [label, text], names in the text link to their pages. */
+  facts?: [string, string][];
+};
+
+export type MusicRecord = {
+  title: string;
+  year: string;
+  /** "Single", "Album" - what it was; the LP tag shows it. */
+  kind: string;
+  label: string;
+  /** Catalogue number, as printed. */
+  cat?: string;
+  /** One line on the record: who is on it, how it comes up on the show. */
+  line?: string;
+  source: string;
+  video?: string;
+  head?: boolean;
+  /** Filled in on the server (card-view.server.ts): the real sleeve and its credit, when song-sleeves.json has one. */
+  sleeve?: { src: string; credit: string } | undefined;
 };
 
 export const PERSON_PROFILES: Record<string, PersonProfile> = {
@@ -3166,6 +3191,79 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
       { id: "z3X5Igcf4Ms", title: "Jose Xtravaganza interview" },
       { id: "rcmcuANg-sg", title: "Hector Xtravaganza walks Legendary Statement Status, Evisu Ball, 2010" },
       { id: "IfSmZcH1Opo", title: "Night Fever with Luis Xtravaganza Camacho (S1E8, WOW Presents)" },
+    ],
+  },
+  // Search pages, 10 Dec 2026 (Search Console 2-8 Dec): "house of magnifique" 31 impressions without a click on a page that
+  // only said "One of the houses at the Love Ball", and "the fabulous pop tarts" got its first click on a page with no
+  // story. Story and timeline from the episode rows; quotes from the transcripts (S2E3, S4E7 and S6E1 in the project
+  // files, the rest already on the site and checked before).
+  "house-of-magnifique": {
+    first: "the House",
+    story:
+      "A voguing house of New York's late-80s ball scene - the Xtravaganzas' sister house, as Luis remembers it. Michelle Visage found the Magnifiques on the Christopher Street piers, Cesar Valentino became her house father and pulled her into her first ball, and she vogued with them at the first Love Ball in 1989. James remembers Red Zone giving its floor over to the Xtravaganzas and the Magnifiques right before Vogue and Paris Is Burning, and Christina Visca names it among the houses that made the Sound Factory home.",
+    timeline: [
+      ["Late 80s", "Michelle Visage meets the Magnifiques on the Christopher Street piers; Cesar Valentino becomes her house father"],
+      ["Late 80s", "Cesar pulls Michelle onto the floor for her first ball, in Fem Queen Vogue"],
+      ["10 May 1989", "Walks the first Love Ball at Roseland, the Magnifiques in outfits they made themselves"],
+      ["Late 80s", "Red Zone gives its floor over to the Xtravaganzas and the Magnifiques, right before Vogue and Paris Is Burning"],
+      ["1989–95", "One of the houses that make the Sound Factory home"],
+    ],
+    liftedUp: ["Michelle Visage"],
+    rooms: ["Christopher Street", "Love Ball", "Red Zone", "Sound Factory", "Voguing"],
+    also: { heading: "The Magnifiques and the other houses", names: ["Cesar Valentino", "Michelle Visage", "Miguel Magnifique", "Frankie Magnifique", "Jerome Pendavis", "House of Xtravaganza", "House of Ninja", "Willi Ninja", "House of Omni", "House of Adonis", "Paris Is Burning"] },
+    said: [
+      { episode: "s02e01", who: "Michelle Visage", time: "00:13:14", context: "Michelle on the piers, when the Magnifiques saw her", quote: "And I didn't know what it was, but I knew that I wanted to be a part of the house. Everybody wanted to be an Xtravaganza. Xtravaganza paid me no mind, but the Magnifiques saw me and I was like, yeah, I want to do this." },
+      { episode: "s02e01", who: "Michelle Visage", time: "00:32:00", context: "Michelle walked the first Love Ball with the House of Magnifique", quote: "And yeah, vogued with the Magnifiques and had my knee pads on, had my blonde ponytail on... We dressed ourselves because we weren't high profile like the other houses were." },
+      { episode: "s02e03", who: "James St. James", time: "00:41:30", context: "James to Susanne Bartsch about the first Love Ball", quote: "And you had all the different houses there. You had Omni and Magnifique and Xtravaganza and Adonis and everybody." },
+      { episode: "s06e06", who: "James St. James", time: "00:32:41", context: "James to Lincoln Palsgrove IV about Red Zone", quote: "It was sort of right before Vogue and Paris Is Burning and everything. When those kids were just red hot and we sort of gave the club over to them, the Xtravaganzas, the Magnifiques." },
+    ],
+  },
+  "fabulous-pop-tarts": {
+    first: "the band",
+    story:
+      "Fenton Bailey and Randy Barbato's band, born at NYU film school: Fenton spent his tuition money on synths and drum machines, and Randy could sing and play the guitar. They played the Pyramid Club basement, Danceteria and Fat Tony's night at the London Hippodrome, with Tish & Snooky on backing vocals and Michael Musto telling everyone to go and see them. No record company would sign them, so in 1988 they started their own and signed themselves: World of Wonder.",
+    timeline: [
+      ["Film school", "Fenton and Randy meet in the hallways of the NYU film school on Seventh Street; Arnie Baskin puts them in the same class"],
+      ["Film school", "Fenton spends his tuition money on synths and drum machines - the band begins"],
+      ["c. 1984", "Their first and last DJ gig: Trey Speegle's Straight to Hell night at the Pyramid"],
+      ["1985", "On stage at Danceteria with Lady Bunny, on Nelson Sullivan's tape"],
+      ["1988", "No record company will sign them, so they start one and sign themselves: World of Wonder"],
+      ["Late 80s", "Suz signs them to Columbia Pictures Music; the publishing deal buys World of Wonder its fax machine"],
+    ],
+    liftedUp: [],
+    rooms: ["New York University", "Pyramid Club", "Danceteria", "Hippodrome (London)", "Straight to Hell night at the Pyramid", "Personal Records", "Columbia Pictures Music", "World of Wonder (WOW)", "Manhattan Cable"],
+    also: { heading: "The band and its friends", names: ["Fenton Bailey", "Randy Barbato", "Michael Musto", "Trey Speegle", "Tish & Snooky", "Lady Bunny", "John Sex", "DJ Fat Tony", "Tasty Tim", "George Kranz", "Suz (Columbia Pictures Music)", "Arnold 'Arnie' Baskin", "RuPaul"] },
+    said: [
+      { episode: "s06e07", who: "Sally Randall", time: "01:04:15", context: "Sally to Fenton and Randy at the end of her episode", quote: "I'm just so glad to see you both. I mean, when you talk about imagining me at the door of the Palladium, I imagine you as the Pop Tarts playing an absolutely wonderful song." },
+      { episode: "s06e07", who: "Sally Randall", time: "00:44:12", context: "Sally has a book idea", quote: "And I think somebody should do a book called The Pop Tarts Grow Up." },
+      { episode: "s01e10", who: "Joey Arias", time: "01:08:00", context: "Joey on how far back he goes with Fenton and Randy", quote: "I'm just saying to you, as like I've known you since when you had the Pop Tarts." },
+      { episode: "s06e01", who: "James St. James", time: "00:18:30", context: "James on who told him to watch the Pop Tarts", quote: "Musto was very into the Pop Tarts and he was always telling me, watch the Pop Tarts, we've got to go to the Pop Tarts show, they're DJing, they're performing here, they're doing that. Musto was very much a champion of you guys and he put it in my head that you guys were people to watch." },
+      { episode: "s06e01", who: "James St. James", time: "00:48:13", context: "Fenton asks James if he ever saw the Pop Tarts live", quote: "Yes, I've seen you... I used to call you the poor man's Tears for Fears." },
+      { episode: "s06e01", who: "Fenton Bailey", time: "00:49:48", context: "Fenton on how World of Wonder began", quote: "World of Wonder began actually as a record company, because as the Pop Tarts, no record company would sign us. So we started a record company and signed ourselves." },
+      { episode: "s06e01", who: "Fenton Bailey", time: "00:50:24", context: "Fenton on the publishing deal", quote: "World of Wonder's roster of the Pop Tarts wasn't exactly making it very much money, but we did have a publishing deal and that's how we were able to buy a fax machine." },
+      { episode: "s04e07", who: "Randy Barbato", time: "00:01:38", context: "James asks Trey if he gave the Pop Tarts their first job as DJs", quote: "It was our first and last DJing gig." },
+      { episode: "s05e08", who: "Randy Barbato", time: "00:02:17", context: "Randy on playing the Pyramid's basement after John Sex", quote: "We were performing there as the Fabulous Pop Tarts and John Sex was on before us and he was so sweet and nice and welcoming... he was just a showbiz pro." },
+    ],
+    // Built properly as the first MUSIC PAGE (Lisa, 11 Dec 2026): name-card facts, their three records as LP sleeves (facts from
+    // Discogs and elvinyl: New York City Beat 12 PER 3903, 1985; Age of the Thing WOW 23, 1988; Gagging on the Lovely
+    // Extravaganza POP23, 1992) and the band on stage and in their own videos.
+    facts: [
+      ["The band", "Fenton Bailey (synths, drum machines) and Randy Barbato (vocals, guitar)"],
+      ["Records", "1985–1992 - on Personal Records, then their own label World of Wonder, then Funtone USA"],
+      ["On stage", "Pyramid Club, Danceteria, Limelight, Hippodrome (London)"],
+    ],
+    records: [
+      { title: "New York City Beat", year: "1985", kind: "Single", label: "Personal Records", cat: "12PER 3903", line: "Their first single - on Personal Records, George Kranz's label too, as Fenton tells it. Fenton and Randy are on the sleeve.", source: "Discogs; label: Fenton on the show (S3E3)" },
+      { title: "Age of the Thing", year: "1988", kind: "Album", label: "World of Wonder", cat: "WOW 23", line: "The first record on their own label, World of Wonder: Tish & Snooky on backing vocals, Gabriel Rotello on piano.", source: "Discogs", head: true },
+      { title: "Gagging on the Lovely Extravaganza", year: "1992", kind: "Album", label: "Funtone USA", cat: "POP23", line: "With RuPaul on \"Whore\" and \"Theme from Voyeurvision\", and Tish & Snooky on backing vocals again.", source: "Discogs", video: "S64WsWNKqOQ" },
+    ],
+    videos: [
+      { id: "QCRKfmGvnbE", title: "Lady Bunny on stage with The Pop Tarts at Danceteria, 1985 (Nelson Sullivan)" },
+      { id: "YarW6-f3Tb0", title: "The Fabulous Pop Tarts \"Hollywood Wives\" at Limelight NYC, mid-1980s" },
+      { id: "nHbhvujAhhU", title: "The Pop Tarts \"Flaunt It Club\" at Limelight, 30 November 1986" },
+      { id: "bIh1UsvYcDA", title: "Lady Bunny go-go dances with the Pop Tarts at Danceteria (Nelson Sullivan)" },
+      { id: "S64WsWNKqOQ", title: "The Fabulous Pop Tarts \"Whore\", featuring RuPaul" },
+      { id: "NvzXDXALJls", title: "The Fabulous Pop Tarts \"International Twinkie Song\"" },
     ],
   },
   "laurie-pike": {

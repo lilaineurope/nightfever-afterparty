@@ -63,6 +63,12 @@ import stud from "@/assets/club-tickets/stud.webp";
 import bonSoir from "@/assets/club-tickets/bon-soir.webp";
 import twilo from "@/assets/club-tickets/twilo.webp";
 import milkBar from "@/assets/club-tickets/milk-bar.webp";
+import happyValley from "@/assets/club-tickets/happy-valley.webp";
+import savage from "@/assets/club-tickets/savage.webp";
+import quick from "@/assets/club-tickets/quick.webp";
+import ritz from "@/assets/club-tickets/ritz.webp";
+import underground from "@/assets/club-tickets/underground.webp";
+import blitzClub from "@/assets/club-tickets/blitz-club.webp";
 import regines from "@/assets/club-tickets/re-gine-s.webp";
 import areaJoeDolceCardAreaNightclubMid1980s1 from "@/assets/club-tickets/area-joe-dolce-card-area-nightclub-mid-1980s.webp";
 import areaHalloweenPoster1980s2 from "@/assets/club-tickets/area-halloween-poster-1980s.webp";
@@ -266,6 +272,133 @@ import tnProlongLust from "@/assets/club-tickets/tunnel-prolong-lust.webp";
 import tnSecretMondaysBasement from "@/assets/club-tickets/tunnel-secret-mondays-basement.webp";
 import tnFigurativeWorks1992 from "@/assets/club-tickets/tunnel-figurative-works-1992.webp";
 import tnCosmicCavern1995 from "@/assets/club-tickets/tunnel-cosmic-cavern-1995.webp";
+import dtReopeningRoughTradeRemPoster1982 from "@/assets/club-tickets/danceteria-reopening-rough-trade-rem-poster-1982.webp";
+import dtColetteBeautifulDreamer1980 from "@/assets/club-tickets/danceteria-colette-beautiful-dreamer-1980.webp";
+import dtMuseumOfTheNightIv1981 from "@/assets/club-tickets/danceteria-museum-of-the-night-iv-1981.webp";
+import dtSeptemberProgram1981 from "@/assets/club-tickets/danceteria-september-program-1981.webp";
+import dtColetteArtOnStage1982 from "@/assets/club-tickets/danceteria-colette-art-on-stage-1982.webp";
+import dtExtendedSensibilities1982 from "@/assets/club-tickets/danceteria-extended-sensibilities-1982.webp";
+import dtBombPublishingParty1982 from "@/assets/club-tickets/danceteria-bomb-publishing-party-1982.webp";
+import dtNoEntiendes1982 from "@/assets/club-tickets/danceteria-no-entiendes-1982.webp";
+import dtZippyBillGriffith1982 from "@/assets/club-tickets/danceteria-zippy-bill-griffith-1982.webp";
+import dtNewWaveNostalgiaNight1982 from "@/assets/club-tickets/danceteria-new-wave-nostalgia-night-1982.webp";
+import dtNoReservations1982 from "@/assets/club-tickets/danceteria-no-reservations-1982.webp";
+import dtSleeplessNights1982 from "@/assets/club-tickets/danceteria-sleepless-nights-1982.webp";
+import dtZiegfieldGirls1982 from "@/assets/club-tickets/danceteria-ziegfield-girls-1982.webp";
+import dtTwoIfBySea1982 from "@/assets/club-tickets/danceteria-two-if-by-sea-1982.webp";
+import dtFireflyInroads1982 from "@/assets/club-tickets/danceteria-firefly-inroads-1982.webp";
+import dtStrangerThanParadise1982 from "@/assets/club-tickets/danceteria-stranger-than-paradise-1982.webp";
+import dtNoEntiendesGaryPanter1982 from "@/assets/club-tickets/danceteria-no-entiendes-gary-panter-1982.webp";
+import dtStrangeParty1982 from "@/assets/club-tickets/danceteria-strange-party-1982.webp";
+import dtPerformancesApril21251982 from "@/assets/club-tickets/danceteria-performances-april-21-25-1982.webp";
+import dtPerformancesApril14181982 from "@/assets/club-tickets/danceteria-performances-april-14-18-1982.webp";
+import dtRedtapeDoubleSummerIssue1983 from "@/assets/club-tickets/danceteria-redtape-double-summer-issue-1983.webp";
+import dtDazeHipHopArtExplosion1983 from "@/assets/club-tickets/danceteria-daze-hip-hop-art-explosion-1983.webp";
+import dtColette1983 from "@/assets/club-tickets/danceteria-colette-1983.webp";
+import dtCubanOrchestraYello1983 from "@/assets/club-tickets/danceteria-cuban-orchestra-yello-1983.webp";
+import dtBairdJones28thBirthday1983 from "@/assets/club-tickets/danceteria-baird-jones-28th-birthday-1983.webp";
+import dtLaurieAndersonUnitedStates1983 from "@/assets/club-tickets/danceteria-laurie-anderson-united-states-1983.webp";
+import dtSueCoeBookSigning1983 from "@/assets/club-tickets/danceteria-sue-coe-book-signing-1983.webp";
+import dtNoEntiendes1983 from "@/assets/club-tickets/danceteria-no-entiendes-1983.webp";
+import dtPulsallama1983 from "@/assets/club-tickets/danceteria-pulsallama-1983.webp";
+import dtWhitneyAfterParty1983 from "@/assets/club-tickets/danceteria-whitney-after-party-1983.webp";
+import dtAntoniaAndTheOperators1983 from "@/assets/club-tickets/danceteria-antonia-and-the-operators-1983.webp";
+import dtElvira1983 from "@/assets/club-tickets/danceteria-elvira-1983.webp";
+import dtEndlessCocktailParty1983 from "@/assets/club-tickets/danceteria-endless-cocktail-party-1983.webp";
+import dtSade1983 from "@/assets/club-tickets/danceteria-sade-1983.webp";
+import dtChristopherMakos1983 from "@/assets/club-tickets/danceteria-christopher-makos-1983.webp";
+import dt3TeensKill4Konk1983 from "@/assets/club-tickets/danceteria-3-teens-kill-4-konk-1983.webp";
+import dtLowerEastSideGalleries1983 from "@/assets/club-tickets/danceteria-lower-east-side-galleries-1983.webp";
+import dt1000Balloons1983 from "@/assets/club-tickets/danceteria-1000-balloons-1983.webp";
+import dtGreekMaggotBingo1983 from "@/assets/club-tickets/danceteria-greek-maggot-bingo-1983.webp";
+import dtFastestShowOnEarth1983 from "@/assets/club-tickets/danceteria-fastest-show-on-earth-1983.webp";
+import dtDutchieAmishFashion1983 from "@/assets/club-tickets/danceteria-dutchie-amish-fashion-1983.webp";
+import dtMermaidsOnHeroin1983 from "@/assets/club-tickets/danceteria-mermaids-on-heroin-1983.webp";
+import dtIgtimesBenefit1984 from "@/assets/club-tickets/danceteria-igtimes-benefit-1984.webp";
+import dtRedtapeArtDamaged1984 from "@/assets/club-tickets/danceteria-redtape-art-damaged-1984.webp";
+import dtRedtapeWhiteLies1984 from "@/assets/club-tickets/danceteria-redtape-white-lies-1984.webp";
+import dtBobbyG1984 from "@/assets/club-tickets/danceteria-bobby-g-1984.webp";
+import dtEastVillageLookAgain1984 from "@/assets/club-tickets/danceteria-east-village-look-again-1984.webp";
+import dtTuffCity1984 from "@/assets/club-tickets/danceteria-tuff-city-1984.webp";
+import dtGroundZeroTimeCapsule1984 from "@/assets/club-tickets/danceteria-ground-zero-time-capsule-1984.webp";
+import dtFashionImpersonators1984 from "@/assets/club-tickets/danceteria-fashion-impersonators-1984.webp";
+import dtFashionModa1984 from "@/assets/club-tickets/danceteria-fashion-moda-1984.webp";
+import dtNoEntiendes1984 from "@/assets/club-tickets/danceteria-no-entiendes-1984.webp";
+import dtNoEntiendes19842 from "@/assets/club-tickets/danceteria-no-entiendes-1984-2.webp";
+import dtDebutantesSpringBall1984 from "@/assets/club-tickets/danceteria-debutantes-spring-ball-1984.webp";
+import dtCountryWesternBenefit1984 from "@/assets/club-tickets/danceteria-country-western-benefit-1984.webp";
+import dtBlackDesignersCollective1984 from "@/assets/club-tickets/danceteria-black-designers-collective-1984.webp";
+import dtPleasureDome1984 from "@/assets/club-tickets/danceteria-pleasure-dome-1984.webp";
+import dtBallsConvictFameCult1984 from "@/assets/club-tickets/danceteria-balls-convict-fame-cult-1984.webp";
+import dtAfrikanAbstrakts1984 from "@/assets/club-tickets/danceteria-afrikan-abstrakts-1984.webp";
+import dtIDontGoOutMuchAnymore1984 from "@/assets/club-tickets/danceteria-i-dont-go-out-much-anymore-1984.webp";
+import dtJohnSexID1984 from "@/assets/club-tickets/danceteria-john-sex-i-d-1984.webp";
+import dtArtoLindsayEnvy1984 from "@/assets/club-tickets/danceteria-arto-lindsay-envy-1984.webp";
+import dtGlitzAndGlamour1984 from "@/assets/club-tickets/danceteria-glitz-and-glamour-1984.webp";
+import dtDearJohn1984 from "@/assets/club-tickets/danceteria-dear-john-1984.webp";
+import dtDryIrelandGroupShow1984 from "@/assets/club-tickets/danceteria-dry-ireland-group-show-1984.webp";
+import dtEastVillageEye5thAnniversary1984 from "@/assets/club-tickets/danceteria-east-village-eye-5th-anniversary-1984.webp";
+import dtNonStopSoapOpera1984 from "@/assets/club-tickets/danceteria-non-stop-soap-opera-1984.webp";
+import dtRedtapeArtDamagedLankton1984 from "@/assets/club-tickets/danceteria-redtape-art-damaged-lankton-1984.webp";
+import dtAsSeenOnTv1984 from "@/assets/club-tickets/danceteria-as-seen-on-tv-1984.webp";
+import dt2ndBirthday1984 from "@/assets/club-tickets/danceteria-2nd-birthday-1984.webp";
+import dtMermaidRobot1984 from "@/assets/club-tickets/danceteria-mermaid-robot-1984.webp";
+import dtMermaidsOnTheRun1984 from "@/assets/club-tickets/danceteria-mermaids-on-the-run-1984.webp";
+import dtNatashaNewYorkGlamour1984 from "@/assets/club-tickets/danceteria-natasha-new-york-glamour-1984.webp";
+import dtStraightToHellBoysNightOut1984 from "@/assets/club-tickets/danceteria-straight-to-hell-boys-night-out-1984.webp";
+import dtGaylordsCarnival1984 from "@/assets/club-tickets/danceteria-gaylords-carnival-1984.webp";
+import dtEastVillageEye2ndBirthday1984 from "@/assets/club-tickets/danceteria-east-village-eye-2nd-birthday-1984.webp";
+import dtDaliAndGala1985 from "@/assets/club-tickets/danceteria-dali-and-gala-1985.webp";
+import dtAbcNoRioDinero1985 from "@/assets/club-tickets/danceteria-abc-no-rio-dinero-1985.webp";
+import dtTheFamily1985 from "@/assets/club-tickets/danceteria-the-family-1985.webp";
+import dtJohnSexInConcert1985 from "@/assets/club-tickets/danceteria-john-sex-in-concert-1985.webp";
+import dtJesusChristSuperstar1985 from "@/assets/club-tickets/danceteria-jesus-christ-superstar-1985.webp";
+import dtEricStantonCongoBill1985 from "@/assets/club-tickets/danceteria-eric-stanton-congo-bill-1985.webp";
+import dtImpossibleMission1985 from "@/assets/club-tickets/danceteria-impossible-mission-1985.webp";
+import dtPmrcNight1986 from "@/assets/club-tickets/danceteria-pmrc-night-1986.webp";
+import dtLowerEastSideEdgeOfNight from "@/assets/club-tickets/danceteria-lower-east-side-edge-of-night.webp";
+import dtAreUModOrAreURock from "@/assets/club-tickets/danceteria-are-u-mod-or-are-u-rock.webp";
+import dtDondiFunGalleryCrewParty from "@/assets/club-tickets/danceteria-dondi-fun-gallery-crew-party.webp";
+import dtReelClubSuper8 from "@/assets/club-tickets/danceteria-reel-club-super-8.webp";
+import mcArtistsSpace1979 from "@/assets/club-tickets/mudd-club-artists-space-benefit-1979.webp";
+import mcScheduleMap1979 from "@/assets/club-tickets/mudd-club-schedule-and-map-1979.webp";
+import mcJoeShow1979 from "@/assets/club-tickets/mudd-club-joe-show-1979.webp";
+import mcAlteredToSuit1979 from "@/assets/club-tickets/mudd-club-altered-to-suit-1979.webp";
+import mcAprilNewsletter1979 from "@/assets/club-tickets/mudd-club-april-newsletter-1979.webp";
+import mcSummerNewsletter1979 from "@/assets/club-tickets/mudd-club-summer-newsletter-1979.webp";
+import mcPajamaParty1979 from "@/assets/club-tickets/mudd-club-pajama-party-1979.webp";
+import mcWarGames1979 from "@/assets/club-tickets/mudd-club-war-games-1979.webp";
+import mcFebruaryCalendar1980 from "@/assets/club-tickets/mudd-club-february-calendar-1980.webp";
+import mcYPantsPoofo1980 from "@/assets/club-tickets/mudd-club-y-pants-poofo-1980.webp";
+import mcLongIslandFour1980 from "@/assets/club-tickets/mudd-club-long-island-four-1980.webp";
+import mcVideoClub1980 from "@/assets/club-tickets/mudd-club-video-club-1980.webp";
+import mcJuneCalendar1980 from "@/assets/club-tickets/mudd-club-june-calendar-1980.webp";
+import mcSleeplessNights1980 from "@/assets/club-tickets/mudd-club-sleepless-nights-1980.webp";
+import mcEastVillageEye1980 from "@/assets/club-tickets/mudd-club-east-village-eye-benefit-1980.webp";
+import mcBlondNight1980 from "@/assets/club-tickets/mudd-club-blond-night-1980.webp";
+import mcColdWarZeitgeist1980 from "@/assets/club-tickets/mudd-club-cold-war-zeitgeist-1980.webp";
+import mcNinaHagen1980 from "@/assets/club-tickets/mudd-club-nina-hagen-1980.webp";
+import mcLowerManhattanDrawingShow1981 from "@/assets/club-tickets/mudd-club-lower-manhattan-drawing-show-1981.webp";
+import mcCalendarMarchApril1981 from "@/assets/club-tickets/mudd-club-calendar-march-april-1981.webp";
+import mcBeyondWordsPoster1981 from "@/assets/club-tickets/mudd-club-beyond-words-poster-1981.webp";
+import mcBeyondWordsCard1981 from "@/assets/club-tickets/mudd-club-beyond-words-card-1981.webp";
+import mcNamJunePaik1981 from "@/assets/club-tickets/mudd-club-nam-june-paik-1981.webp";
+import mcCardboardAirBand1981 from "@/assets/club-tickets/mudd-club-cardboard-air-band-1981.webp";
+import mcCarolLondon1981 from "@/assets/club-tickets/mudd-club-carol-london-1981.webp";
+import mcMaySchedule1981 from "@/assets/club-tickets/mudd-club-may-schedule-1981.webp";
+import mcThereButFor1981 from "@/assets/club-tickets/mudd-club-there-but-for-1981.webp";
+import mcDesigneredToDeath1981 from "@/assets/club-tickets/mudd-club-designered-to-death-1981.webp";
+import mcFightForLife1981 from "@/assets/club-tickets/mudd-club-fight-for-life-1981.webp";
+import mcOfficeParty1981 from "@/assets/club-tickets/mudd-club-office-party-1981.webp";
+import mcCharlesHenriFord1982 from "@/assets/club-tickets/mudd-club-charles-henri-ford-birthday-1982.webp";
+import mcGlennBranca1982 from "@/assets/club-tickets/mudd-club-glenn-branca-1982.webp";
+import mcSonicYouth1982 from "@/assets/club-tickets/mudd-club-sonic-youth-1982.webp";
+import mcBrazilNight1982 from "@/assets/club-tickets/mudd-club-brazil-night-1982.webp";
+import mcEarthsEnd from "@/assets/club-tickets/mudd-club-earths-end.webp";
+import mcFuzztonesChesterfieldKings from "@/assets/club-tickets/mudd-club-fuzztones-chesterfield-kings.webp";
+import mcParanoidsBall from "@/assets/club-tickets/mudd-club-paranoids-ball.webp";
+import mcUltrawaveFashions from "@/assets/club-tickets/mudd-club-ultrawave-fashions.webp";
+import mcBewareOfTheDog from "@/assets/club-tickets/mudd-club-beware-of-the-dog.webp";
 
 /** Real period club tickets (Lisa, 30 Oct 2026 - like the Library covers): a photo of an original drink ticket, admission ticket or
  *  membership card, captured once at card size and hosted here (never hotlinked), with the source named on the page.
@@ -287,6 +420,16 @@ export type ClubTicket = {
    *  shows the poster (Lisa, 4 Dec 2026, Palladium: "add posters to the party boxes background"). */
   party?: string;
 };
+
+const QUICK = {
+    src: quick,
+    w: 640,
+    h: 800,
+    pos: "center 50%",
+    alt: "The red-brick stable at 157 Hudson Street, seen from Hubert Street: Area, then Rudolf Piper's Quick",
+    credit: "Photo: Kidfly182, July 2022, CC BY-SA 4.0 (Wikimedia Commons), cropped",
+    href: "https://commons.wikimedia.org/wiki/File:Tribeca_Manhattan_July_2022_123.jpg",
+  };
 
 export const CLUB_TICKETS: Record<string, ClubTicket> = {
   // Xenon (Lisa, 27 Nov 2026: "cover for xenon", "cross reference to library"): the original Everybody Hates Punk poster the
@@ -407,6 +550,61 @@ export const CLUB_TICKETS: Record<string, ClubTicket> = {
     alt: "Milk Bar's peach invitation card for Pop Art, curated by Baird Jones, Friday 4 November 1988, at 22 7th Ave. South",
     credit: "Card: Milk Bar, 1988. Courtesy Gallery 98",
     href: "https://gallery98.org/2018/milk-bar-baird-jones-pop-art-card-1988/",
+  },
+  // Happy Valley, Savage, Quick (living people baseline run 11 Dec 2026, Kenny Kenny's page): no free photo of the clubs
+  // themselves. Happy Valley, 14 East 27th Street (address per UrbanDaddy): a carved owl on the building, the only free picture.
+  "happy-valley": {
+    src: happyValley,
+    w: 640,
+    h: 640,
+    pos: "center 50%",
+    alt: "A carved stone owl on the front of 14 East 27th Street, the building Happy Valley was in",
+    credit: "Photo: Beyond My Ken, May 2011, CC BY-SA 4.0 (Wikimedia Commons), cropped",
+    href: "https://commons.wikimedia.org/wiki/File:14_East_27th_Street_ornamentation_4.jpg",
+  },
+  // Savage, Susanne Bartsch's first New York party (1986), in a small club under the Hotel Chelsea: the hotel's neon sign.
+  savage: {
+    src: savage,
+    w: 600,
+    h: 800,
+    pos: "center 50%",
+    alt: "The Hotel Chelsea's vertical neon sign at night; Savage was a small club under the hotel",
+    credit: "Photo: Monteverde, May 2005, CC BY 2.5 (Wikimedia Commons), black edges added",
+    href: "https://commons.wikimedia.org/wiki/File:Hotel_Chelsea_dark_sign.jpg",
+  },
+  // Quick (c. 1990-91) in the old Area building, 157 Hudson Street; its Panty Girdle night wears the same photo.
+  quick: QUICK,
+  "panty-girdle": QUICK,
+  // The Ritz, the Underground and the Blitz (work tiles on the living people pages, 10 Dec 2026): no free photo of the clubs
+  // themselves, so their buildings. The Ritz ran 1980-89 in Webster Hall on East 11th Street (photo of today's facade).
+  ritz: {
+    src: ritz,
+    w: 640,
+    h: 800,
+    pos: "center 50%",
+    alt: "The red-brick Webster Hall on East 11th Street, home of the Ritz from 1980 to 1989, with its green entrance canopy",
+    credit: "Photo: Epicgenius, July 2025, CC BY-SA 4.0 (Wikimedia Commons), cropped",
+    href: "https://commons.wikimedia.org/wiki/File:East_Village_Manhattan_Jul_2025_128.jpg",
+  },
+  // The Underground, 860 Broadway at East 17th Street: the city's tax photo of the building, taken 1983-88, the club's own years.
+  underground: {
+    src: underground,
+    w: 640,
+    h: 800,
+    pos: "center 50%",
+    alt: "860 Broadway at East 17th Street, home of the Underground, in the city's tax photo from the mid-1980s",
+    credit: "Photo: New York City Department of Finance tax photo, 1983-88, public domain (Wikimedia Commons), cropped",
+    href: "https://commons.wikimedia.org/wiki/File:860-Broadway-NY-Tax-Photo.jpg",
+  },
+  // The Blitz, 4 Great Queen Street, Covent Garden (1979-80): the blue house today, with the Spandau Ballet plaque by the door.
+  "blitz-club": {
+    src: blitzClub,
+    w: 640,
+    h: 800,
+    pos: "center 50%",
+    alt: "The blue house at 4 Great Queen Street in Covent Garden, once the Blitz Club, with its plaque beside the door",
+    credit: "Photo: Spudgun67, 2019, CC BY-SA 4.0 (Wikimedia Commons), cropped",
+    href: "https://commons.wikimedia.org/wiki/File:Site_of_the_Blitz_Club_-_4_Great_Queen_Street_London_WC2B_5DJ.jpg",
   },
   // Régine's (Lisa, 28 Nov 2026, picked "New card drawn with Gemini"): the only real card found is LeRoy Neiman's own member
   // card (LeRoy Neiman Foundation, ask their archivist), so this one is drawn - not a copy of it.
@@ -2477,6 +2675,1038 @@ export const MORE_PIECES: Record<string, ClubTicket[]> = {
       alt: "Card with Kenny Scharf's colourful space painting: Cosmic Cavern",
       credit: "Kenny Scharf's Cosmic Cavern, with Susanne Bartsch, Maripol and Cindy Sherman, card, Tunnel, 1995 - Gallery 98",
       href: "https://gallery98.org/2025/kenny-scharf-cosmic-cavern-with-susanne-bartsch-maripol-cindy-sherman-tunnel-card-1995/",
+    },
+  ],
+  // Danceteria build-out (9-10 Dec 2026): Danceteria's own cards, posters and flyers, Gallery 98 (Lisa: "only posters from Danceteria itself").
+  danceteria: [
+    {
+      src: dtReopeningRoughTradeRemPoster1982,
+      w: 615,
+      h: 800,
+      alt: "Poster for the opening of Jim Fouratt and Rudolf's Danceteria on 30 West 21st Street, with Rough Trade and R.E.M., Danceteria, 4 Feb 1982",
+      credit: "The opening of Jim Fouratt and Rudolf's Danceteria on 30 West 21st Street, with Rough Trade and R.E.M., poster, Danceteria, 4 Feb 1982 - Gallery 98",
+      href: "https://gallery98.org/2019/danceteria-rough-trade-jim-fouratt-rudolf-rem-poster-1982/",
+    },
+    {
+      src: dtColetteBeautifulDreamer1980,
+      w: 800,
+      h: 521,
+      alt: "Card for Colette's Beautiful Dreamer benefit party at the first Danceteria, Danceteria, 8 Oct 1980",
+      credit: "Colette's Beautiful Dreamer benefit party at the first Danceteria, card, Danceteria, 8 Oct 1980 - Gallery 98",
+      href: "https://gallery98.org/2018/danceteria-colette-beautiful-dreamer-card-1980/",
+    },
+    {
+      src: dtMuseumOfTheNightIv1981,
+      w: 800,
+      h: 514,
+      alt: "Card for Yuki Watanabe's Museum of the Night IV, with Ikue Mori's ensemble, Danceteria, 1981",
+      credit: "Yuki Watanabe's Museum of the Night IV, with Ikue Mori's ensemble, card, Danceteria, 1981 - Gallery 98",
+      href: "https://gallery98.org/2023/yuki-watanabe-museum-of-the-night-iv-card-danceteria-1981/",
+    },
+    {
+      src: dtSeptemberProgram1981,
+      w: 520,
+      h: 800,
+      alt: "Calendar for the September programme: Kenneth Anger, James White, ESG and more, Danceteria, Sep 1981",
+      credit: "The September programme: Kenneth Anger, James White, ESG and more, calendar, Danceteria, Sep 1981 - Gallery 98",
+      href: "https://gallery98.org/2023/danceteria-september-program-double-sided-three-fold-brochure-1981/",
+    },
+    {
+      src: dtColetteArtOnStage1982,
+      w: 502,
+      h: 800,
+      alt: "Card for Colette's art on stage, Danceteria, 1982",
+      credit: "Colette's art on stage, card, Danceteria, 1982 - Gallery 98",
+      href: "https://gallery98.org/2010/colette-2-invitations-1980-82/",
+    },
+    {
+      src: dtExtendedSensibilities1982,
+      w: 800,
+      h: 642,
+      alt: "Cards for the New Museum's Extended Sensibilities party, with Divine, Danceteria, 1982",
+      credit: "The New Museum's Extended Sensibilities party, with Divine, cards, Danceteria, 1982 - Gallery 98",
+      href: "https://gallery98.org/2018/the-new-museum-dan-cameron-extended-sensibilities-card-1982/",
+    },
+    {
+      src: dtBombPublishingParty1982,
+      w: 498,
+      h: 800,
+      alt: "Card for BOMB magazine's publishing party, Danceteria, 30 Nov 1982",
+      credit: "BOMB magazine's publishing party, card, Danceteria, 30 Nov 1982 - Gallery 98",
+      href: "https://gallery98.org/2018/danceteria-bomb-publishing-party-card-1982/",
+    },
+    {
+      src: dtNoEntiendes1982,
+      w: 800,
+      h: 637,
+      alt: "Card for Haoui Montaug's No Entiendes, Danceteria, 1982",
+      credit: "Haoui Montaug's No Entiendes, card, Danceteria, 1982 - Gallery 98",
+      href: "https://gallery98.org/2019/danceteria-haoui-montaug-no-entiendes-card-1982/",
+      party: "No Entiendes",
+    },
+    {
+      src: dtZippyBillGriffith1982,
+      w: 498,
+      h: 800,
+      alt: "Card for Zippy the Pinhead night with Bill Griffith, Danceteria, 1982",
+      credit: "Zippy the Pinhead night with Bill Griffith, card, Danceteria, 1982 - Gallery 98",
+      href: "https://gallery98.org/2019/danceteria-zippy-bill-griffith-card-1982/",
+    },
+    {
+      src: dtNewWaveNostalgiaNight1982,
+      w: 527,
+      h: 800,
+      alt: "Card for New Wave Nostalgia Night with Tom Goodkind, Lenny Kaye and Roberta Bayley, Danceteria, 1982",
+      credit: "New Wave Nostalgia Night with Tom Goodkind, Lenny Kaye and Roberta Bayley, card, Danceteria, 1982 - Gallery 98",
+      href: "https://gallery98.org/2019/danceteria-tom-goodkind-lenny-kaye-roberta-bayley-new-wave-nostalgia-night-card-1982/",
+    },
+    {
+      src: dtNoReservations1982,
+      w: 519,
+      h: 800,
+      alt: "Card for No Reservations, with Brian Saltern and Patricia Field, Danceteria, 1982",
+      credit: "No Reservations, with Brian Saltern and Patricia Field, card, Danceteria, 1982 - Gallery 98",
+      href: "https://gallery98.org/2019/danceteria-no-reservations-brian-saltern-patricia-fields-card-1982/",
+    },
+    {
+      src: dtSleeplessNights1982,
+      w: 511,
+      h: 800,
+      alt: "Folded card for Sleepless Nights, with John Lurie, Gary Panter and Haoui Montaug, Danceteria, 1982",
+      credit: "Sleepless Nights, with John Lurie, Gary Panter and Haoui Montaug, folded card, Danceteria, 1982 - Gallery 98",
+      href: "https://gallery98.org/2019/danceteria-sleepless-nights-gary-panter-haoui-montaug-folded-card-1982/",
+    },
+    {
+      src: dtZiegfieldGirls1982,
+      w: 514,
+      h: 800,
+      alt: "Folded card for Ziegfield Girls, with Animal X, Nico and Klaus Nomi, Danceteria, 1982",
+      credit: "Ziegfield Girls, with Animal X, Nico and Klaus Nomi, folded card, Danceteria, 1982 - Gallery 98",
+      href: "https://gallery98.org/2019/danceteria-ziegfield-girls-animal-x-nico-klaus-nomi-folded-card-1982/",
+    },
+    {
+      src: dtTwoIfBySea1982,
+      w: 514,
+      h: 800,
+      alt: "Folded card for Two If By Sea, Patricia Field and Brian Saltern's party with Animal X, Danceteria, 1982",
+      credit: "Two If By Sea, Patricia Field and Brian Saltern's party with Animal X, folded card, Danceteria, 1982 - Gallery 98",
+      href: "https://gallery98.org/2019/danceteria-patricia-field-brian-saltern-two-if-by-sea-animal-x-folded-card-1982/",
+    },
+    {
+      src: dtFireflyInroads1982,
+      w: 543,
+      h: 800,
+      alt: "Flyer for R.T. Firefly, Inroads and Jon Waine, with William Pope.L and Franc Palaia, Danceteria, Nov-Dec 1982",
+      credit: "R.T. Firefly, Inroads and Jon Waine, with William Pope.L and Franc Palaia, flyer, Danceteria, Nov-Dec 1982 - Gallery 98",
+      href: "https://gallery98.org/2019/danceteria-r-t-firefly-inroads-jon-waine-william-pope-l-franc-palaia-flyer-1982/",
+    },
+    {
+      src: dtStrangerThanParadise1982,
+      w: 800,
+      h: 520,
+      alt: "Card for the Stranger Than Paradise screening party, with Jim Jarmusch, John Lurie and the Lounge Lizards, Danceteria, 1982",
+      credit: "The Stranger Than Paradise screening party, with Jim Jarmusch, John Lurie and the Lounge Lizards, card, Danceteria, 1982 - Gallery 98",
+      href: "https://gallery98.org/2020/danceteria-jim-jarmusch-john-lurie-the-lounge-lizards-stranger-than-paradise-screening-party-card-1982/",
+    },
+    {
+      src: dtNoEntiendesGaryPanter1982,
+      w: 530,
+      h: 800,
+      alt: "Folded card for Haoui Montaug's No Entiendes, with a party for Gary Panter, Danceteria, 1982",
+      credit: "Haoui Montaug's No Entiendes, with a party for Gary Panter, folded card, Danceteria, 1982 - Gallery 98",
+      href: "https://gallery98.org/2022/haoui-montaugs-no-entiendes-with-special-party-for-artist-gary-panther-folded-card-danceteria-1982/",
+    },
+    {
+      src: dtStrangeParty1982,
+      w: 496,
+      h: 800,
+      alt: "Tri-fold card for Strange Party, with Klaus Nomi and Tseng Kwong Chi, Danceteria, 1982",
+      credit: "Strange Party, with Klaus Nomi and Tseng Kwong Chi, tri-fold card, Danceteria, 1982 - Gallery 98",
+      href: "https://gallery98.org/2025/danceteria-klaus-nomi-tseng-kwong-chi-strange-party-card-1982/",
+    },
+    {
+      src: dtPerformancesApril21251982,
+      w: 610,
+      h: 800,
+      alt: "Poster for the performances of 21-25 April, Danceteria, Apr 1982",
+      credit: "The performances of 21-25 April, poster, Danceteria, Apr 1982 - Gallery 98",
+      href: "https://gallery98.org/2026/danceteria-performances-in-april-poster-1982/",
+    },
+    {
+      src: dtPerformancesApril14181982,
+      w: 635,
+      h: 800,
+      alt: "Poster for the performances of 14-18 April, with R.E.M., Danceteria, Apr 1982",
+      credit: "The performances of 14-18 April, with R.E.M., poster, Danceteria, Apr 1982 - Gallery 98",
+      href: "https://gallery98.org/2026/danceteria-performances-in-april-14-18-poster-1982/",
+    },
+    {
+      src: dtRedtapeDoubleSummerIssue1983,
+      w: 800,
+      h: 611,
+      alt: "Flyer for Redtape magazine's Double Summer Issue release party, Danceteria, 1983",
+      credit: "Redtape magazine's Double Summer Issue release party, flyer, Danceteria, 1983 - Gallery 98",
+      href: "https://gallery98.org/2017/redtape-magazine-party-lankton-1983/",
+    },
+    {
+      src: dtDazeHipHopArtExplosion1983,
+      w: 800,
+      h: 538,
+      alt: "Card for Daze's Hip Hop Art Explosion, Danceteria, 1983",
+      credit: "Daze's Hip Hop Art Explosion, card, Danceteria, 1983 - Gallery 98",
+      href: "https://gallery98.org/2018/danceteria-daze-hip-hop-art-explosion-card-1983/",
+    },
+    {
+      src: dtColette1983,
+      w: 800,
+      h: 598,
+      alt: "Card for Colette's invitation, Danceteria, 1983",
+      credit: "Colette's invitation, card, Danceteria, 1983 - Gallery 98",
+      href: "https://gallery98.org/2018/danceteria-colette-invitation-card-1983/",
+    },
+    {
+      src: dtCubanOrchestraYello1983,
+      w: 528,
+      h: 800,
+      alt: "Card for a Cuban orchestra and Yello, Danceteria, 1983",
+      credit: "A Cuban orchestra and Yello, card, Danceteria, 1983 - Gallery 98",
+      href: "https://gallery98.org/2018/danceteria-cuban-orchestra-and-yello-card-1983/",
+    },
+    {
+      src: dtBairdJones28thBirthday1983,
+      w: 800,
+      h: 545,
+      alt: "Card for Baird Jones' 28th birthday, hosted by Johnny Rotten, Danceteria, 1983",
+      credit: "Baird Jones' 28th birthday, hosted by Johnny Rotten, card, Danceteria, 1983 - Gallery 98",
+      href: "https://gallery98.org/2018/danceteria-baird-jones-28th-birthday-card-1983/",
+    },
+    {
+      src: dtLaurieAndersonUnitedStates1983,
+      w: 800,
+      h: 545,
+      alt: "Card for the party for the premiere of Laurie Anderson's United States, Parts I-IV, Danceteria, 6 Feb 1983",
+      credit: "The party for the premiere of Laurie Anderson's United States, Parts I-IV, card, Danceteria, 6 Feb 1983 - Gallery 98",
+      href: "https://gallery98.org/2018/danceteria-laurie-anderson-united-states-parts-i-to-iv-card-1983/",
+    },
+    {
+      src: dtSueCoeBookSigning1983,
+      w: 580,
+      h: 800,
+      alt: "Card for Sue Coe's book signing for How to Commit Suicide in South Africa, Danceteria, 1983",
+      credit: "Sue Coe's book signing for How to Commit Suicide in South Africa, card, Danceteria, 1983 - Gallery 98",
+      href: "https://gallery98.org/2019/p-p-o-w-sue-coe-and-holly-metz-how-to-commit-suicide-in-south-africa-card-1983/",
+    },
+    {
+      src: dtNoEntiendes1983,
+      w: 622,
+      h: 800,
+      alt: "Card for Haoui Montaug's No Entiendes, Danceteria, 1983",
+      credit: "Haoui Montaug's No Entiendes, card, Danceteria, 1983 - Gallery 98",
+      href: "https://gallery98.org/2019/danceteria-haoui-montaug-no-entiendes-card-1983/",
+    },
+    {
+      src: dtPulsallama1983,
+      w: 800,
+      h: 448,
+      alt: "Card for Ann Magnuson's Pulsallama, Danceteria, 1983",
+      credit: "Ann Magnuson's Pulsallama, card, Danceteria, 1983 - Gallery 98",
+      href: "https://gallery98.org/2019/danceteria-ann-magnuson-pulsallama-club-57-1983/",
+    },
+    {
+      src: dtWhitneyAfterParty1983,
+      w: 800,
+      h: 611,
+      alt: "Card for the Whitney Museum's after-party for its comics show: Chester Gould, George Herriman, R. Crumb, Keith Haring, Danceteria, 1983",
+      credit: "The Whitney Museum's after-party for its comics show: Chester Gould, George Herriman, R. Crumb, Keith Haring, card, Danceteria, 1983 - Gallery 98",
+      href: "https://gallery98.org/2019/danceteria-whitney-museum-george-herriman-stuart-davis-r-crumb-keith-haring-card-1983/",
+    },
+    {
+      src: dtAntoniaAndTheOperators1983,
+      w: 794,
+      h: 800,
+      alt: "Card for Rudolf presents Antonia and the Operators, Danceteria, 1983",
+      credit: "Rudolf presents Antonia and the Operators, card, Danceteria, 1983 - Gallery 98",
+      href: "https://gallery98.org/2019/danceteria-rudolf-antonia-the-operators-card-1983/",
+    },
+    {
+      src: dtElvira1983,
+      w: 800,
+      h: 517,
+      alt: "Card for Elvira: spend the weekend with me, Danceteria, 1983",
+      credit: "Elvira: spend the weekend with me, card, Danceteria, 1983 - Gallery 98",
+      href: "https://gallery98.org/2019/danceteria-elvira-card-1983/",
+    },
+    {
+      src: dtEndlessCocktailParty1983,
+      w: 512,
+      h: 800,
+      alt: "Card for Haoui Montaug's No Entiendes: The Endless Cocktail Party, drawn by Serge Clerc, Danceteria, 1983",
+      credit: "Haoui Montaug's No Entiendes: The Endless Cocktail Party, drawn by Serge Clerc, card, Danceteria, 1983 - Gallery 98",
+      href: "https://gallery98.org/2019/danceteria-haoui-montaug-no-entiendes-serge-clerc-endless-cocktail-party-1983/",
+    },
+    {
+      src: dtSade1983,
+      w: 517,
+      h: 800,
+      alt: "Folded card for Sade Adu's Danceteria card, Danceteria, 1983",
+      credit: "Sade Adu's Danceteria card, folded card, Danceteria, 1983 - Gallery 98",
+      href: "https://gallery98.org/2020/danceteria-sade-adu-folded-card-1983/",
+    },
+    {
+      src: dtChristopherMakos1983,
+      w: 800,
+      h: 545,
+      alt: "Card for a Christopher Makos night, Danceteria, 1983",
+      credit: "A Christopher Makos night, card, Danceteria, 1983 - Gallery 98",
+      href: "https://gallery98.org/2021/danceteria-christopher-makos-card-1983/",
+    },
+    {
+      src: dt3TeensKill4Konk1983,
+      w: 512,
+      h: 800,
+      alt: "Card for 3 Teens Kill 4 and Konk, Danceteria, Aug 1983",
+      credit: "3 Teens Kill 4 and Konk, card, Danceteria, Aug 1983 - Gallery 98",
+      href: "https://gallery98.org/2022/3-teens-kill-4-konk-card-danceteria-1983/",
+    },
+    {
+      src: dtLowerEastSideGalleries1983,
+      w: 490,
+      h: 800,
+      alt: "Card for a celebration of the Lower East Side galleries: Civilian Warfare, Fun Gallery, Nature Morte, P.P.O.W, Danceteria, Sep 1983",
+      credit: "A celebration of the Lower East Side galleries: Civilian Warfare, Fun Gallery, Nature Morte, P.P.O.W, card, Danceteria, Sep 1983 - Gallery 98",
+      href: "https://gallery98.org/2022/celebration-of-lower-east-side-galleries-at-danceteria-featuring-civilian-warfare-fun-gallery-nature-morte-and-p-p-o-w-card-1983/",
+    },
+    {
+      src: dt1000Balloons1983,
+      w: 623,
+      h: 800,
+      alt: "Flyer for 1000 balloons released from the roof, with designs by 100 artists, Danceteria, 1983",
+      credit: "1000 balloons released from the roof, with designs by 100 artists, flyer, Danceteria, 1983 - Gallery 98",
+      href: "https://gallery98.org/2022/1000-balloons-show-flyer-danceteria-1983/",
+    },
+    {
+      src: dtGreekMaggotBingo1983,
+      w: 800,
+      h: 515,
+      alt: "Card for the world premiere benefit party for Nick Zedd's Geek Maggot Bingo, Danceteria, 1983",
+      credit: "The world premiere benefit party for Nick Zedd's Geek Maggot Bingo, card, Danceteria, 1983 - Gallery 98",
+      href: "https://gallery98.org/2023/nick-zedd-invitation-to-the-world-premiere-benefit-party-for-greek-maggot-bingo-card-danceteria-1983/",
+    },
+    {
+      src: dtFastestShowOnEarth1983,
+      w: 493,
+      h: 800,
+      alt: "Folded flyer for the Fastest Show on Earth: 100 performances in 30 minutes, with Richard Hambleton, Stephen Sprouse and Haoui Montaug, Danceteria, 1983",
+      credit: "The Fastest Show on Earth: 100 performances in 30 minutes, with Richard Hambleton, Stephen Sprouse and Haoui Montaug, folded flyer, Danceteria, 1983 - Gallery 98",
+      href: "https://gallery98.org/2024/danceteria-benefit-party-for-the-interactive-art-library-system-of-the-organization-of-international-affairs-1st-floor-at-midnight-the-fastest-show-on-earth-100-performances-in-30-minutes-with-k/",
+    },
+    {
+      src: dtDutchieAmishFashion1983,
+      w: 559,
+      h: 800,
+      alt: "Card for Dutchie's debut: Amish fashion, Danceteria, 1983",
+      credit: "Dutchie's debut: Amish fashion, card, Danceteria, 1983 - Gallery 98",
+      href: "https://gallery98.org/2025/danceteria-dutchie-debut-amish-fashion-card-1983/",
+    },
+    {
+      src: dtMermaidsOnHeroin1983,
+      w: 354,
+      h: 800,
+      alt: "Card for Mermaids on Heroin, with Joey Arias, Klaus Nomi and Brian Damage, Danceteria, 1983",
+      credit: "Mermaids on Heroin, with Joey Arias, Klaus Nomi and Brian Damage, card, Danceteria, 1983 - Gallery 98",
+      href: "https://gallery98.org/2025/danceteria-mermaids-on-heroin-joey-arias-klaus-nomi-brian-damage-card-1983/",
+    },
+    {
+      src: dtIgtimesBenefit1984,
+      w: 520,
+      h: 796,
+      alt: "Card for a benefit party for International Graffiti Times, Danceteria, 1984",
+      credit: "A benefit party for International Graffiti Times, card, Danceteria, 1984 - Gallery 98",
+      href: "https://gallery98.org/2010/igtimes-postcard-1984/",
+    },
+    {
+      src: dtRedtapeArtDamaged1984,
+      w: 595,
+      h: 800,
+      alt: "Card for Redtape magazine's Art Damaged release party, Danceteria, 1984",
+      credit: "Redtape magazine's Art Damaged release party, card, Danceteria, 1984 - Gallery 98",
+      href: "https://gallery98.org/2017/art-damaged-party-danceteria-flyer-1984/",
+    },
+    {
+      src: dtRedtapeWhiteLies1984,
+      w: 522,
+      h: 800,
+      alt: "Flyer for Redtape magazine's White Lies release party, with Certain General, Danceteria, 28 Aug 1984",
+      credit: "Redtape magazine's White Lies release party, with Certain General, flyer, Danceteria, 28 Aug 1984 - Gallery 98",
+      href: "https://gallery98.org/2017/redtape-magazine-party-white-lies-danceteria-1984/",
+    },
+    {
+      src: dtBobbyG1984,
+      w: 574,
+      h: 800,
+      alt: "Card for Bobby G's party, Danceteria, 1984",
+      credit: "Bobby G's party, card, Danceteria, 1984 - Gallery 98",
+      href: "https://gallery98.org/2018/danceteria-bobby-g-party-invitation-1984/",
+    },
+    {
+      src: dtEastVillageLookAgain1984,
+      w: 800,
+      h: 535,
+      alt: "Folded card for the East Village Look - Again! A fashion show and an art show, Danceteria, 11 Oct 1984",
+      credit: "The East Village Look - Again! A fashion show and an art show, folded card, Danceteria, 11 Oct 1984 - Gallery 98",
+      href: "https://gallery98.org/2018/danceteria-the-east-village-look-again-folded-card-1984/",
+    },
+    {
+      src: dtTuffCity1984,
+      w: 735,
+      h: 800,
+      alt: "Card for Tuff City, Danceteria, 1984",
+      credit: "Tuff City, card, Danceteria, 1984 - Gallery 98",
+      href: "https://gallery98.org/2018/danceteria-tuff-city-card-1984/",
+    },
+    {
+      src: dtGroundZeroTimeCapsule1984,
+      w: 471,
+      h: 800,
+      alt: "Card for Marguerite Van Cook and James Romberger's Ground Zero Time Capsule, Danceteria, 1984",
+      credit: "Marguerite Van Cook and James Romberger's Ground Zero Time Capsule, card, Danceteria, 1984 - Gallery 98",
+      href: "https://gallery98.org/2018/danceteria-marguerite-van-cook-james-romberger-ground-zero-time-capsule-card-1984/",
+    },
+    {
+      src: dtFashionImpersonators1984,
+      w: 454,
+      h: 800,
+      alt: "Card for Stefano Castronovo's Fashion Impersonators, Danceteria, 1984",
+      credit: "Stefano Castronovo's Fashion Impersonators, card, Danceteria, 1984 - Gallery 98",
+      href: "https://gallery98.org/2018/danceteria-stefano-castronovo-fashion-impersonators-card-1984/",
+    },
+    {
+      src: dtFashionModa1984,
+      w: 800,
+      h: 520,
+      alt: "Card for Fashion Moda's Art for Someone Else's Home, Danceteria, 1984",
+      credit: "Fashion Moda's Art for Someone Else's Home, card, Danceteria, 1984 - Gallery 98",
+      href: "https://gallery98.org/2018/danceteria-fashion-moda-art-for-someone-elses-home-card-1984/",
+    },
+    {
+      src: dtNoEntiendes1984,
+      w: 563,
+      h: 800,
+      alt: "Card for Haoui Montaug's No Entiendes, Danceteria, 1984",
+      credit: "Haoui Montaug's No Entiendes, card, Danceteria, 1984 - Gallery 98",
+      href: "https://gallery98.org/2018/danceteria-haoui-montaug-no-entiendes-card-1984/",
+    },
+    {
+      src: dtNoEntiendes19842,
+      w: 461,
+      h: 800,
+      alt: "Card for Haoui Montaug's No Entiendes, Danceteria, 1984",
+      credit: "Haoui Montaug's No Entiendes, card, Danceteria, 1984 - Gallery 98",
+      href: "https://gallery98.org/2018/danceteria-haoui-montaug-no-entiendes-card-1984-2/",
+    },
+    {
+      src: dtDebutantesSpringBall1984,
+      w: 800,
+      h: 655,
+      alt: "Folded card for the Debutantes for a Better Society Spring Ball, Danceteria, 1984",
+      credit: "The Debutantes for a Better Society Spring Ball, folded card, Danceteria, 1984 - Gallery 98",
+      href: "https://gallery98.org/2018/danceteria-debutantes-for-a-better-society-spring-ball-i-folded-card-1984/",
+    },
+    {
+      src: dtCountryWesternBenefit1984,
+      w: 747,
+      h: 800,
+      alt: "Card for a country and western benefit, with Michael J. Stewart and Ned Sublette, Danceteria, 1984",
+      credit: "A country and western benefit, with Michael J. Stewart and Ned Sublette, card, Danceteria, 1984 - Gallery 98",
+      href: "https://gallery98.org/2019/danceteria-country-western-benefit-michael-j-stewart-lenny-kaye-card-1984/",
+    },
+    {
+      src: dtBlackDesignersCollective1984,
+      w: 511,
+      h: 800,
+      alt: "Card for the Black Designers' Collective, Danceteria, 1984",
+      credit: "The Black Designers' Collective, card, Danceteria, 1984 - Gallery 98",
+      href: "https://gallery98.org/2020/danceteria-the-black-designers-collective-card-1984/",
+    },
+    {
+      src: dtPleasureDome1984,
+      w: 800,
+      h: 343,
+      alt: "Folded card for the Pleasure Dome, Dianne Brill and Rudolf's party for Holly Johnson and Frankie Goes to Hollywood, Danceteria, 1984",
+      credit: "The Pleasure Dome, Dianne Brill and Rudolf's party for Holly Johnson and Frankie Goes to Hollywood, folded card, Danceteria, 1984 - Gallery 98",
+      href: "https://gallery98.org/2020/danceteria-dianne-brill-rudolf-the-pleasure-dome-holly-frankie-goes-to-hollywood-folded-card-1984/",
+      party: "Frankie Goes to Hollywood's first New York show",
+    },
+    {
+      src: dtBallsConvictFameCult1984,
+      w: 522,
+      h: 800,
+      alt: "Card for Balls and Convict Fame Cult, with Keiko Bonk, Danceteria, 1984",
+      credit: "Balls and Convict Fame Cult, with Keiko Bonk, card, Danceteria, 1984 - Gallery 98",
+      href: "https://gallery98.org/2020/danceteria-balls-convict-fame-cult-keiko-bonk-card-1984/",
+    },
+    {
+      src: dtAfrikanAbstrakts1984,
+      w: 512,
+      h: 800,
+      alt: "Card for Afrikan Abstrakts, Danceteria, 18 Feb 1984",
+      credit: "Afrikan Abstrakts, card, Danceteria, 18 Feb 1984 - Gallery 98",
+      href: "https://gallery98.org/2021/danceteria-afrikan-abstrakts-card-february-18-1984/",
+    },
+    {
+      src: dtIDontGoOutMuchAnymore1984,
+      w: 523,
+      h: 800,
+      alt: "Folded card for I Don't Go Out Much Anymore, a show in the Congo Bill room, Danceteria, Mar 1984",
+      credit: "I Don't Go Out Much Anymore, a show in the Congo Bill room, folded card, Danceteria, Mar 1984 - Gallery 98",
+      href: "https://gallery98.org/2021/danceteria-i-dont-go-out-anymore-folded-card-c1984/",
+    },
+    {
+      src: dtJohnSexID1984,
+      w: 800,
+      h: 547,
+      alt: "Card for John Sex and i-D magazine, Danceteria, 1984",
+      credit: "John Sex and i-D magazine, card, Danceteria, 1984 - Gallery 98",
+      href: "https://gallery98.org/2021/danceteria-john-sex-i-d-magazine-card-1984/",
+    },
+    {
+      src: dtArtoLindsayEnvy1984,
+      w: 579,
+      h: 800,
+      alt: "Card for Editions EG's release party for Arto Lindsay's Ambitious Lovers and their album Envy, Danceteria, 1984",
+      credit: "Editions EG's release party for Arto Lindsay's Ambitious Lovers and their album Envy, card, Danceteria, 1984 - Gallery 98",
+      href: "https://gallery98.org/2023/release-party-for-arto-lindsay-ambitious-lovers-and-their-album-envy-invitation-card-danceteria-1984/",
+    },
+    {
+      src: dtGlitzAndGlamour1984,
+      w: 622,
+      h: 800,
+      alt: "Card for Glitz and Glamour, with John Sex and Katy K, Danceteria, 24 Mar 1984",
+      credit: "Glitz and Glamour, with John Sex and Katy K, card, Danceteria, 24 Mar 1984 - Gallery 98",
+      href: "https://gallery98.org/2023/john-sex-and-katy-k-glitz-and-glamour-card-danceteria-1984/",
+    },
+    {
+      src: dtDearJohn1984,
+      w: 800,
+      h: 508,
+      alt: "Folded card for Dear John: Rites of Exegesis for the Paradigm of the Lost Cause, with Lydia Lunch and Ven Yu, Danceteria, 4 Oct 1984",
+      credit: "Dear John: Rites of Exegesis for the Paradigm of the Lost Cause, with Lydia Lunch and Ven Yu, folded card, Danceteria, 4 Oct 1984 - Gallery 98",
+      href: "https://gallery98.org/2023/dear-john-rites-of-exegesis-for-the-paradigm-of-the-lost-cause-with-lydia-lunch-and-ven-yu-folded-card-danceteria-1984/",
+    },
+    {
+      src: dtDryIrelandGroupShow1984,
+      w: 514,
+      h: 800,
+      alt: "Card for Dry Ireland, a group show with David Wojnarowicz, Richard Hambleton, Greer Lankton and others, Danceteria, 1984",
+      credit: "Dry Ireland, a group show with David Wojnarowicz, Richard Hambleton, Greer Lankton and others, card, Danceteria, 1984 - Gallery 98",
+      href: "https://gallery98.org/2023/group-show-with-wojnarowicz-hambleton-lankton-brezinski-and-others-dry-ireland-cover-by-holly-anderson-card-danceteria-1984/",
+    },
+    {
+      src: dtEastVillageEye5thAnniversary1984,
+      w: 517,
+      h: 800,
+      alt: "Folded card for the East Village Eye's 5th anniversary party, Danceteria, 1984",
+      credit: "The East Village Eye's 5th anniversary party, folded card, Danceteria, 1984 - Gallery 98",
+      href: "https://gallery98.org/2023/east-village-eye-5th-anniversary-party-at-danceteria-folded-card-cover-by-futura-1984/",
+    },
+    {
+      src: dtNonStopSoapOpera1984,
+      w: 506,
+      h: 800,
+      alt: "Card for Life as a Non-Stop Soap Opera!, with Christopher Makos, John Sex, Rudolf and Ruth Warrick, Danceteria, 27 Apr 1984",
+      credit: "Life as a Non-Stop Soap Opera!, with Christopher Makos, John Sex, Rudolf and Ruth Warrick, card, Danceteria, 27 Apr 1984 - Gallery 98",
+      href: "https://gallery98.org/2023/christopher-makos-john-sex-rudolf-ruth-warrick-life-as-a-non-stop-soap-opera-card-danceteria-1984/",
+    },
+    {
+      src: dtRedtapeArtDamagedLankton1984,
+      w: 529,
+      h: 800,
+      alt: "Card for Redtape magazine's Art Damaged release party, with Greer Lankton and David Wojnarowicz, Danceteria, 1984",
+      credit: "Redtape magazine's Art Damaged release party, with Greer Lankton and David Wojnarowicz, card, Danceteria, 1984 - Gallery 98",
+      href: "https://gallery98.org/2025/redtape-magazine-art-damaged-release-party-at-danceteria-illustration-by-michael-roman-card-1984/",
+    },
+    {
+      src: dtAsSeenOnTv1984,
+      w: 800,
+      h: 780,
+      alt: "Cards for As Seen on TV!, weekly video nights curated by John Sanborn and Claire Wilson, Danceteria, 1984",
+      credit: "As Seen on TV!, weekly video nights curated by John Sanborn and Claire Wilson, cards, Danceteria, 1984 - Gallery 98",
+      href: "https://gallery98.org/2025/danceteria-as-seen-on-tv-a-series-of-weekly-video-presentations-curated-by-john-sanborn-and-claire-wilson-two-cards-1984/",
+    },
+    {
+      src: dt2ndBirthday1984,
+      w: 528,
+      h: 800,
+      alt: "Accordion-fold card for Danceteria's 2nd birthday party, Danceteria, Feb 1984",
+      credit: "Danceteria's 2nd birthday party, accordion-fold card, Danceteria, Feb 1984 - Gallery 98",
+      href: "https://gallery98.org/2025/danceteria-danceterias-2nd-birthday-party-accordion-fold-card-1984/",
+    },
+    {
+      src: dtMermaidRobot1984,
+      w: 731,
+      h: 800,
+      alt: "Card for Mermaid Robot, Danceteria, 1984",
+      credit: "Mermaid Robot, card, Danceteria, 1984 - Gallery 98",
+      href: "https://gallery98.org/2026/danceteria-mermaid-robot-card-1984/",
+    },
+    {
+      src: dtMermaidsOnTheRun1984,
+      w: 800,
+      h: 510,
+      alt: "Card for Mermaids on the Run, in the Congo Bill room, Danceteria, 1984",
+      credit: "Mermaids on the Run, in the Congo Bill room, card, Danceteria, 1984 - Gallery 98",
+      href: "https://gallery98.org/2026/danceteria-mermaids-on-the-run-card-1984/",
+    },
+    {
+      src: dtNatashaNewYorkGlamour1984,
+      w: 541,
+      h: 800,
+      alt: "Card for New York Glamour, a fashion show by Natasha, Danceteria, 1984",
+      credit: "New York Glamour, a fashion show by Natasha, card, Danceteria, 1984 - Gallery 98",
+      href: "https://gallery98.org/2026/danceteria-new-york-glamour-a-fashion-show-by-natasha-card-1984/",
+    },
+    {
+      src: dtStraightToHellBoysNightOut1984,
+      w: 508,
+      h: 800,
+      alt: "Card for Straight to Hell: Boys' Night Out, Danceteria, 1984",
+      credit: "Straight to Hell: Boys' Night Out, card, Danceteria, 1984 - Gallery 98",
+      href: "https://gallery98.org/2026/danceteria-straight-to-hell-boys-night-out-card-1984/",
+    },
+    {
+      src: dtGaylordsCarnival1984,
+      w: 511,
+      h: 800,
+      alt: "Card for Congo Bill's Heat Wave: the Gaylords Carnival, Danceteria, 1984",
+      credit: "Congo Bill's Heat Wave: the Gaylords Carnival, card, Danceteria, 1984 - Gallery 98",
+      href: "https://gallery98.org/2026/danceteria-congo-bills-heat-wave-gaylords-carnival-card-1984/",
+    },
+    {
+      src: dtEastVillageEye2ndBirthday1984,
+      w: 800,
+      h: 572,
+      alt: "Magazine page for Danceteria's 2nd birthday week, every night listed - an ad in the East Village Eye, Danceteria, Feb 1984",
+      credit: "Danceteria's 2nd birthday week, every night listed - an ad in the East Village Eye, magazine page, Danceteria, Feb 1984 - East Village Eye, via Gallery 98",
+      href: "https://gallery98.org/2012/east-village-eye-glenn-blanca-artists-call-christof-kohlhofer-james-romberger/",
+    },
+    {
+      src: dtDaliAndGala1985,
+      w: 525,
+      h: 800,
+      alt: "Card for Joey Arias and Ann Magnuson present Dali and Gala, Danceteria, 1985",
+      credit: "Joey Arias and Ann Magnuson present Dali and Gala, card, Danceteria, 1985 - Gallery 98",
+      href: "https://gallery98.org/2010/daneteria/",
+    },
+    {
+      src: dtAbcNoRioDinero1985,
+      w: 664,
+      h: 800,
+      alt: "Postcard for ABC No Rio's Dinero book party, Danceteria, 1985",
+      credit: "ABC No Rio's Dinero book party, postcard, Danceteria, 1985 - Gallery 98",
+      href: "https://gallery98.org/2010/abc-no-rio-dinero-book-party-1985/",
+    },
+    {
+      src: dtTheFamily1985,
+      w: 511,
+      h: 800,
+      alt: "Postcard for the Family!, with Joey Arias as Charlie and Ann Magnuson as Squeaky, Danceteria, 1985",
+      credit: "The Family!, with Joey Arias as Charlie and Ann Magnuson as Squeaky, postcard, Danceteria, 1985 - Gallery 98",
+      href: "https://gallery98.org/2010/the-fowlstein-agency-presents-family-invitation/",
+    },
+    {
+      src: dtJohnSexInConcert1985,
+      w: 508,
+      h: 800,
+      alt: "Card for John Sex in concert, Danceteria, c. 1985",
+      credit: "John Sex in concert, card, Danceteria, c. 1985 - Gallery 98",
+      href: "https://gallery98.org/2018/danceteria-john-sex-in-concert-card-c-1985/",
+    },
+    {
+      src: dtJesusChristSuperstar1985,
+      w: 524,
+      h: 800,
+      alt: "Card for Haoui Montaug presents Jesus Christ Superstar, the lip-sync opera, Danceteria, 1985",
+      credit: "Haoui Montaug presents Jesus Christ Superstar, the lip-sync opera, card, Danceteria, 1985 - Gallery 98",
+      href: "https://gallery98.org/2018/danceteria-haoui-montaug-jesus-christ-superstar-the-lip-sync-opera-card-1985/",
+      party: "Jesus Christ Superstar lip-sync opera",
+    },
+    {
+      src: dtEricStantonCongoBill1985,
+      w: 478,
+      h: 800,
+      alt: "Card for Eric Stanton's opening in the Congo Bill room, Danceteria, 1985",
+      credit: "Eric Stanton's opening in the Congo Bill room, card, Danceteria, 1985 - Gallery 98",
+      href: "https://gallery98.org/2025/eric-stanton-card-danceteria-1985/",
+    },
+    {
+      src: dtImpossibleMission1985,
+      w: 525,
+      h: 800,
+      alt: "Card for Peter Ily Huemer's film The Impossible Mission, Danceteria, 1985",
+      credit: "Peter Ily Huemer's film The Impossible Mission, card, Danceteria, 1985 - Gallery 98",
+      href: "https://gallery98.org/2026/danceteria-the-impossible-mission-film-by-peter-ily-huemer-card-1985/",
+    },
+    {
+      src: dtPmrcNight1986,
+      w: 508,
+      h: 800,
+      alt: "Card for PMRC Night: Vacuum Bag and Das Damen, Danceteria, 3 Apr 1986",
+      credit: "PMRC Night: Vacuum Bag and Das Damen, card, Danceteria, 3 Apr 1986 - Gallery 98",
+      href: "https://gallery98.org/2026/danceteria-pmrc-night-presenting-vacuum-bag-das-damen-card-1986/",
+    },
+    {
+      src: dtLowerEastSideEdgeOfNight,
+      w: 800,
+      h: 606,
+      alt: "Card for Lower East Side of the Edge of Night, Danceteria, 1980s",
+      credit: "Lower East Side of the Edge of Night, card, Danceteria, 1980s - Gallery 98",
+      href: "https://gallery98.org/2018/danceteria-lower-east-side-of-the-edge-of-night-card/",
+    },
+    {
+      src: dtAreUModOrAreURock,
+      w: 800,
+      h: 530,
+      alt: "Card for Are U Mod or Are U Rock - a Beatles-Rolling Stones extravaganza, Danceteria, 1980s",
+      credit: "Are U Mod or Are U Rock - a Beatles-Rolling Stones extravaganza, card, Danceteria, 1980s - Gallery 98",
+      href: "https://gallery98.org/2018/danceteria-are-u-mod-or-are-u-rock-a-beatles-rolling-stones-extravaganza-card/",
+    },
+    {
+      src: dtDondiFunGalleryCrewParty,
+      w: 800,
+      h: 582,
+      alt: "Card for Dondi White's Fun Gallery crew party, Danceteria, 1980s",
+      credit: "Dondi White's Fun Gallery crew party, card, Danceteria, 1980s - Gallery 98",
+      href: "https://gallery98.org/2018/danceteria-dondi-white-fun-gallery-crew-party-card/",
+    },
+    {
+      src: dtReelClubSuper8,
+      w: 800,
+      h: 329,
+      alt: "Card for the Reel Club: super evenings of super music and Super 8 films, Danceteria, Early 1980s",
+      credit: "The Reel Club: super evenings of super music and Super 8 films, card, Danceteria, Early 1980s - Gallery 98",
+      href: "https://gallery98.org/2023/the-reel-club-super-evenings-of-super-music-and-super-8-films-invitation-card-danceteria-early-1980s/",
+    },
+  ],
+  // Mudd Club (daily club build-out, 11 Dec 2026; Lisa "Publish" to the contact sheet): the club's own Gallery 98 cards,
+  // flyers, newsletters and calendars, 1979-82, in date order, undated ones last. Four sit on their night tiles (Burroughs,
+  // Marianne Faithfull, Lower Manhattan Drawing Show, Beyond Words). Left out under the own-posters rule: the Zantees band
+  // flyer (it names four venues).
+  "mudd-club": [
+    {
+      src: mcArtistsSpace1979,
+      w: 567,
+      h: 800,
+      alt: "Card with palm trees and dancers: Artists Space invites you to its sixth anniversary benefit party, dancing, Thursday October 25, The Mudd Clubb, 77 White Street, RSVP",
+      credit: "Artists Space sixth anniversary benefit party at \"The Mudd Clubb\", card, 1979 - Gallery 98",
+      href: "https://gallery98.org/2026/artists-space-sixth-anniversary-benefit-party-the-mudd-clubb-card-1978/",
+    },
+    {
+      src: mcScheduleMap1979,
+      w: 439,
+      h: 800,
+      alt: "Hand-drawn map \"How to get there\" to 77 White Street with the club's schedule, drawn by Ken Weiner of Punk Magazine",
+      credit: "Schedule and map by Ken Weiner (Punk Magazine), 1979 - Gallery 98",
+      href: "https://gallery98.org/2018/mudd-club-schedule-and-map-1979/",
+    },
+    {
+      src: mcJoeShow1979,
+      w: 523,
+      h: 800,
+      alt: "Cartoon flyer for The Joe Show, a cartoon concept by John Holmstrom, at the Mudd Club",
+      credit: "John Holmstrom's \"The Joe Show\", flyer, 1979 - Gallery 98",
+      href: "https://gallery98.org/2018/mudd-club-john-holmstrom-the-joe-show-flyer-1979/",
+    },
+    {
+      src: mcAlteredToSuit1979,
+      w: 800,
+      h: 800,
+      alt: "Red and white poster: Peter Gordon, David Van Tieghem, Love of Life Orchestra, Altered to Suit, a film by Lawrence Weiner, Mudd Club, 77 White St., April 23",
+      credit: "\"Altered to Suit\" with Peter Gordon, David Van Tieghem and Lawrence Weiner, poster, 1979 - Gallery 98",
+      href: "https://gallery98.org/2018/mudd-club-peter-gordon-david-van-teighem-lawrence-weiner-altered-to-suit-poster-1979/",
+    },
+    {
+      src: mcAprilNewsletter1979,
+      w: 611,
+      h: 800,
+      alt: "Typed Mudd Club newsletter of April 1979, with a programme that includes William Burroughs, Richard Hell and Nico",
+      credit: "Mudd Club newsletter, April 1979 - Gallery 98",
+      href: "https://gallery98.org/2018/mudd-club-april-newsletter-1979/",
+      party: "William Burroughs reading",
+    },
+    {
+      src: mcSummerNewsletter1979,
+      w: 629,
+      h: 800,
+      alt: "Typed Mudd Club summer newsletter, 1979",
+      credit: "Mudd Club summer newsletter, 1979 - Gallery 98",
+      href: "https://gallery98.org/2018/mudd-club-summer-newsletter-1979/",
+    },
+    {
+      src: mcPajamaParty1979,
+      w: 594,
+      h: 800,
+      alt: "Black card with a woman in a long white nightgown: Pajama Party at the Mudd Club",
+      credit: "Pajama Party, card, 1979 - Gallery 98",
+      href: "https://gallery98.org/2018/mudd-club-pajama-party-card-1979/",
+    },
+    {
+      src: mcWarGames1979,
+      w: 800,
+      h: 606,
+      alt: "Collage flyer of soldiers and tanks: War Games, a Combat Love party with Legs McNeil, Arturo Vega and Tina L'Hotsky",
+      credit: "\"War Games\" with Legs McNeil, Arturo Vega and Tina L'Hotsky, flyer, 1979 - Gallery 98",
+      href: "https://gallery98.org/2010/flyer-for-war-gamescombat-love-party-1984/",
+    },
+    {
+      src: mcFebruaryCalendar1980,
+      w: 800,
+      h: 485,
+      alt: "The Mudd Club February calendar: Marianne Faithfull on the 10th, Hanna Schygulla, Valentine's Day",
+      credit: "February calendar and newsletter with Marianne Faithfull and Hanna Schygulla, 1980 - Gallery 98",
+      href: "https://gallery98.org/2026/mudd-club-marianne-faithful-hanna-schyugula-valentines-day-february-calendar-and-newsletter-flyer-1980/",
+      party: "Marianne Faithfull",
+    },
+    {
+      src: mcYPantsPoofo1980,
+      w: 800,
+      h: 680,
+      alt: "Flyer: Y Pants at the Mudd, with the film Poofo (Nice Hot Bath) by Ellen Cooper, Kiki Smith and Cara Perlman",
+      credit: "Y Pants and the film \"Poofo\", flyer, 1980 - Gallery 98",
+      href: "https://gallery98.org/2024/y-pants-barbara-ess-virginia-piersol-and-gail-vachon-poofo-film-with-a-feminist-theme-by-ellen-cooper-kiki-smith-and-cara-perlman-mudd-club-flyer-1980/",
+    },
+    {
+      src: mcLongIslandFour1980,
+      w: 800,
+      h: 595,
+      alt: "Typed flyer with a portrait: benefit for The Long Island Four, a film by Anders Grafström starring Klaus Nomi, Monday 28 April 1980",
+      credit: "Benefit for \"The Long Island Four\" starring Klaus Nomi, flyer, 1980 - Gallery 98",
+      href: "https://gallery98.org/2010/the-long-island-four/",
+    },
+    {
+      src: mcVideoClub1980,
+      w: 489,
+      h: 800,
+      alt: "Black and white flyer: Video, May 14, 15, Mudd Club, Lake Placid 1980, Nam June Paik, selected tapes by Michael Robinson, Edit DeAk",
+      credit: "Video Club with Nam June Paik, Walter Steding and Edit DeAk, flyer, 1980 - Gallery 98",
+      href: "https://gallery98.org/2026/mudd-club-video-club-with-nam-june-paik-michael-walter-robinson-edit-deak-flyer-1980/",
+    },
+    {
+      src: mcJuneCalendar1980,
+      w: 800,
+      h: 620,
+      alt: "The Mudd Club June calendar with Kenneth Anger, Tom Baker and Duncan Smith",
+      credit: "June calendar and newsletter with Kenneth Anger, Tom Baker and Duncan Smith, 1980 - Gallery 98",
+      href: "https://gallery98.org/2018/mudd-club-june-calendar-and-newsletter-flyer/",
+    },
+    {
+      src: mcSleeplessNights1980,
+      w: 477,
+      h: 800,
+      alt: "Black flyer with a face in profile: Sleepless Nights, a film by Becky Johnston with Rene Ricard, John Lurie, Eric Mitchell, at the Mudd Club",
+      credit: "\"Sleepless Nights\" with Rene Ricard, John Lurie and Eric Mitchell, flyer, 1980 - Gallery 98",
+      href: "https://gallery98.org/2021/mudd-club-sleepless-nights-rene-ricard-john-lurie-eric-mitchell-becky-johnston-flyer-1980/",
+    },
+    {
+      src: mcEastVillageEye1980,
+      w: 528,
+      h: 800,
+      alt: "Xerox flyer: East Village Eye benefit at the Mudd Club, Monday Aug 4, the Revelons, Snuky Tate, Jill Kroesen, David McDermott, They Eat Scum",
+      credit: "East Village Eye benefit concert with David McDermott, Nick Zedd, Jill Kroesen and Snuky Tate, flyer, 1980 - Gallery 98",
+      href: "https://gallery98.org/2023/east-village-eye-the-mudd-club-benefit-concert-with-david-mcdermott-nick-zedd-jill-kroesen-and-snuky-tate-xerox-flyer-1980/",
+    },
+    {
+      src: mcBlondNight1980,
+      w: 682,
+      h: 800,
+      alt: "Card: Blond Night at the Mudd Club, 77 White St., special admission for blondes, with a lock of blonde hair attached on the back",
+      credit: "Tina L'Hotsky's Blond Night, card, c. 1980 - Gallery 98",
+      href: "https://gallery98.org/2024/blond-night-mudd-club-card-with-blonde-hair-attached-on-back-c-1980/",
+    },
+    {
+      src: mcColdWarZeitgeist1980,
+      w: 633,
+      h: 800,
+      alt: "Typed press release: Cold War Zeitgeist at the Mudd Club, with Judy Rifka, Jeanne Quinne and Lynne Augeri",
+      credit: "\"Cold War Zeitgeist\" with Judy Rifka, Jeanne Quinne and Lynne Augeri, press release, 1980 - Gallery 98",
+      href: "https://gallery98.org/2018/mudd-club-judy-rifka-jeanne-quinne-lynne-augeri-cold-war-zeitgeist-3-page-press-release-1980/",
+    },
+    {
+      src: mcNinaHagen1980,
+      w: 610,
+      h: 800,
+      alt: "Flyer with a photo of Nina Hagen: performance at the Mudd Club, 77 White St.",
+      credit: "Nina Hagen performance, flyer, 1980 - Gallery 98",
+      href: "https://gallery98.org/2026/nina-hagen-performance-at-the-mudd-club-flyer-1980/",
+    },
+    {
+      src: mcLowerManhattanDrawingShow1981,
+      w: 612,
+      h: 800,
+      alt: "Typed press release: Lower Manhattan Drawing Show, 77 White Street Gallery Space, organised by Keith Haring and Steve Mass, with a long list of artists incl. Jean-Michel Basquiat",
+      credit: "Lower Manhattan Drawing Show, press release, 77 White Street Gallery, February 1981 - Gallery 98",
+      href: "https://gallery98.org/2018/collective-keith-haring-steve-mass-lower-manhattan-drawing-show-press-release-1981/",
+      party: "Lower Manhattan Drawing Show",
+    },
+    {
+      src: mcCalendarMarchApril1981,
+      w: 617,
+      h: 800,
+      alt: "The Mudd Club calendar newsletter for March and April 1981, with Ann Magnuson, Wall of Voodoo and Martha and the Muffins",
+      credit: "Calendar newsletter, March/April 1981 - Gallery 98",
+      href: "https://gallery98.org/2019/mudd-club-calendar-newsletter-march-april-1981/",
+    },
+    {
+      src: mcBeyondWordsPoster1981,
+      w: 643,
+      h: 800,
+      alt: "Red poster with a spray can and names in blue: Beyond Words, graffiti-based, rooted and related work, with Samo, Haring, Fred Brathwaite, Futura and more, 9-24 April 1981, Mudd 4th floor gallery",
+      credit: "\"Beyond Words\" with Samo, Haring, Fred Brathwaite and Futura, poster, 1981 - Gallery 98",
+      href: "https://gallery98.org/2020/mudd-club-beyond-words-samo-haring-fred-brathwaite-futura-poster-1981/",
+      party: "Beyond Words show",
+    },
+    {
+      src: mcBeyondWordsCard1981,
+      w: 800,
+      h: 632,
+      alt: "Card drawn by Futura 2000 for Beyond Words: a brick wall with the show's name and a spray can, Mudd Club, April 1981",
+      credit: "\"Beyond Words\" card by Futura 2000, April 1981 - Gallery 98",
+      href: "https://gallery98.org/2018/mudd-club-futura-2000-beyond-words-card-1981/",
+    },
+    {
+      src: mcNamJunePaik1981,
+      w: 800,
+      h: 540,
+      alt: "Lime green card: Nam June Paik, Mudd Club 77 White Street, Sunday April 19, one of his rare public appearances",
+      credit: "Nam June Paik, card, 1981 - Gallery 98",
+      href: "https://gallery98.org/2018/mudd-club-nam-june-paik-card-1981/",
+    },
+    {
+      src: mcCardboardAirBand1981,
+      w: 606,
+      h: 800,
+      alt: "Flyer with dancers: No Rio's Own Cardboard Air Band, Mudd Club, Sunday 26 April",
+      credit: "No Rio's Own Cardboard Air Band, flyer, 1981 - Gallery 98",
+      href: "https://gallery98.org/2024/no-rios-own-cardboard-air-band-mudd-club-flyer-1981/",
+    },
+    {
+      src: mcCarolLondon1981,
+      w: 800,
+      h: 621,
+      alt: "Collage flyer: A lady sings, she's fit for space, Carole London, Mudd, Thurs April 2, 1981",
+      credit: "Carole London sings, flyer, 1981 - Gallery 98",
+      href: "https://gallery98.org/2010/carole-london-sings-1981/",
+    },
+    {
+      src: mcMaySchedule1981,
+      w: 800,
+      h: 615,
+      alt: "The Mudd Club May schedule: 3 Teens Kill 4, File Magazine party, The Cramps, Martha Reeves",
+      credit: "May schedule with 3 Teens Kill 4 and File Magazine, flyer, 1981 - Gallery 98",
+      href: "https://gallery98.org/2018/mudd-club-may-schedule-flyer/",
+    },
+    {
+      src: mcThereButFor1981,
+      w: 800,
+      h: 785,
+      alt: "Green poster: There But For, a structure by Lawrence Weiner, Mudd Club, Thurs night Jan 17",
+      credit: "Lawrence Weiner's \"There But For\", small poster, 1981 - Gallery 98",
+      href: "https://gallery98.org/2018/mudd-club-lawrence-weiner-there-but-for-small-poster-1981/",
+    },
+    {
+      src: mcDesigneredToDeath1981,
+      w: 800,
+      h: 485,
+      alt: "Folded card with a crowd of faces: Designered to Death at the Mudd Club",
+      credit: "\"Designered to Death\", folded card, 1981 - Gallery 98",
+      href: "https://gallery98.org/2020/mudd-club-designered-to-death-folded-card-1981/",
+    },
+    {
+      src: mcFightForLife1981,
+      w: 800,
+      h: 572,
+      alt: "Card with a photo of the Rolling Stones: Mudd Club and Mudd Films casting call for the film Fight for Life",
+      credit: "Mudd Club / Mudd Films casting call with the Rolling Stones, card, 1981 - Gallery 98",
+      href: "https://gallery98.org/2020/mudd-club-rolling-stones-concert-fight-for-life-card-1981/",
+    },
+    {
+      src: mcOfficeParty1981,
+      w: 527,
+      h: 800,
+      alt: "Typed invitation: you are cordially invited to the Mudd Club Office Party, Sunday December 20, 1981, free pass",
+      credit: "Office Party, card, 1981 - Gallery 98",
+      href: "https://gallery98.org/2018/mudd-club-office-party-card-1981/",
+    },
+    {
+      src: mcCharlesHenriFord1982,
+      w: 503,
+      h: 800,
+      alt: "Black and white card with Charles Henri Ford in a light suit: his birthday party at the Mudd Club",
+      credit: "Charles Henri Ford birthday party, card, 1982 - Gallery 98",
+      href: "https://gallery98.org/2018/mudd-club-charles-henri-ford-birthday-party-card-1982/",
+    },
+    {
+      src: mcGlennBranca1982,
+      w: 454,
+      h: 800,
+      alt: "Card: Glenn Branca, John Lurie, John Cale, Konk, Keshavan, Mudd Club, 77 White Street, $2.00 admission with this card",
+      credit: "Glenn Branca, John Lurie, John Cale and Konk, card, 1982 - Gallery 98",
+      href: "https://gallery98.org/2025/mudd-club-glen-branca-card-1982/",
+    },
+    {
+      src: mcSonicYouth1982,
+      w: 456,
+      h: 800,
+      alt: "Card with the band's faces: Sonic Youth at the Mudd Club, 77 White Street, Thurs April 1",
+      credit: "Sonic Youth, card, 1982 - Gallery 98",
+      href: "https://gallery98.org/2020/mudd-club-sonic-youth-card-1982/",
+    },
+    {
+      src: mcBrazilNight1982,
+      w: 561,
+      h: 800,
+      alt: "Card with a drawn dancer in a feathered headdress: Mudd, Brazil Night",
+      credit: "Brazil Night, card, 1982 - Gallery 98",
+      href: "https://gallery98.org/2019/mudd-club-brazil-night-card-1982/",
+    },
+    {
+      src: mcEarthsEnd,
+      w: 800,
+      h: 536,
+      alt: "Card with a photo of a long hall: Mudd Club and Steve Mass invite you to a party in honor of Catherine Robbe-Grillet, Halloween, Earth's End",
+      credit: "Party for Catherine and Alain Robbe-Grillet, \"Earth's End\", card - Gallery 98",
+      href: "https://gallery98.org/2018/mudd-club-catherine-robbe-grillet-earths-end-card/",
+    },
+    {
+      src: mcFuzztonesChesterfieldKings,
+      w: 609,
+      h: 800,
+      alt: "Psychedelic flyer: Mudd Club Mind Blast! The Fuzztones and the Chesterfield Kings, Mudd Club, 77 White St.",
+      credit: "The Fuzztones and the Chesterfield Kings, \"Mudd Club Mind Blast!\", flyer - Gallery 98",
+      href: "https://gallery98.org/2018/mudd-club-the-fuzztones-and-the-chesterfield-kings-flyer/",
+    },
+    {
+      src: mcParanoidsBall,
+      w: 800,
+      h: 611,
+      alt: "Flyer with a black mask: The Paranoids' Ball, Mudd Club, March 22, 77 White St., masked ball, publication party benefit for Paranoids Anonymous Newsletter",
+      credit: "\"The Paranoids' Ball\" with Martha Wilson and Rene Ricard, flyer - Gallery 98",
+      href: "https://gallery98.org/2018/mudd-club-martha-wilson-rene-ricard-the-paranoids-ball-flyer/",
+    },
+    {
+      src: mcUltrawaveFashions,
+      w: 800,
+      h: 618,
+      alt: "Drawn flyer: invitation to a showing of costumes and Ultrawave fashions on a theme of fantasy by Animal X, Mudd Club, 77 White St.",
+      credit: "Animal X, \"Ultrawave Fashions on a Theme of Fantasy\", flyer - Gallery 98",
+      href: "https://gallery98.org/2018/mudd-club-animal-x-ultrawave-fashions-on-a-theme-of-fantasy-flyer/",
+    },
+    {
+      src: mcBewareOfTheDog,
+      w: 800,
+      h: 612,
+      alt: "Folded card with a wolf: The Gallery Above the Mudd Club, Beware of the Dog, work by artists involved in the Cave Canem book project, Jenny Holzer and others",
+      credit: "\"Beware of the Dog\" with Jenny Holzer, the gallery above the Mudd Club, folded card, c. 1980 - Gallery 98",
+      href: "https://gallery98.org/2018/mudd-club-holzer-beware-of-the-dog-folded-card-c-1980s/",
     },
   ],
 };

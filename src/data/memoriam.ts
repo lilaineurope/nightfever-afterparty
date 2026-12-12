@@ -645,6 +645,49 @@ export const MEMORIAM: Record<string, Memoriam> = {
       { episode: "s04e10", who: "Ann Magnuson", time: "00:48:55", quote: "John Sex and Wendy Wild performed a lot at the Pyramid." },
     ],
     wikidata: "https://www.wikidata.org/wiki/Q6257352",
+  },
+  // Lisa, 10 Dec 2026 ("merge it with the in memoriam baseline, keep the items which are currently on its page"): his A–Z
+  // page (work box, episodes, Connections, polaroid) becomes an In memoriam page. Facts: Wikipedia (born 2 April 1956 in
+  // Chicago, died 12 August 1992 in New York, AIDS-related illness; Kansas City Art Institute; Phyllis Kind Gallery;
+  // Art Against AIDS PSA 1987; Pickle Surprise + Strawberry Shortcut 1989; Love Shack bartender; Listen to This 1992 with
+  // David Wojnarowicz, at MoMA's Club 57 show 2017-18) and Visual AIDS (Artists Space 1980, SoHo studio, the Pyramid
+  // crowd). Quotes: S4E7 transcript (speakers redone 4 Dec 2026) and the S5E8 transcript.
+  "tom-rubnitz": {
+    born: "1956",
+    died: "1992",
+    diedLine: "Died 12 August 1992 in New York, of an AIDS-related illness, aged 36",
+    story:
+      "A video artist from Chicago who filmed the East Village queer scene of the 1980s in short, wild videos shaped like cooking shows, music videos and kids' TV, with Ann Magnuson, RuPaul, Lady Bunny, Hapi Phace and John Sex. Pickle Surprise is the one most people know today.",
+    timeline: [
+      ["1956", "Born Thomas Block Rubnitz on 2 April in Chicago"],
+      ["1970s", "Studies art at the Kansas City Art Institute"],
+      ["1980", "In a three-person show at Artists Space in New York"],
+      ["1980s", "Works at the Phyllis Kind Gallery in SoHo and keeps a studio there"],
+      ["1984", "Made for TV, with Ann Magnuson playing every character on the dial"],
+      ["1980s", "Films John Sex's videos, Hustle with My Muscle among them, as April Palmieri tells it"],
+      ["1987", "A public service announcement with The B-52's for Art Against AIDS, the Sgt. Pepper cover as a living picture"],
+      ["1989", "Strawberry Shortcut and Pickle Surprise, his spoof cooking shows"],
+      ["1989", "The bartender in The B-52's Love Shack video"],
+      ["1992", "Works on Listen to This with David Wojnarowicz; dies of an AIDS-related illness on 12 August, aged 36, before it is finished"],
+      ["2017", "Made for TV plays on a loop at MoMA's Club 57 show, as Trey Speegle tells it; Listen to This is shown there too"],
+    ],
+    liftedUp: [],
+    rooms: ["Pyramid Club", "Club 57"],
+    also: { heading: "In his videos", names: ["Ann Magnuson", "John Sex", "RuPaul", "Lady Bunny", "Hapi Phace", "The B-52's"] },
+    said: [
+      { episode: "s04e07", who: "Trey Speegle", time: "00:42:51", context: "Randy asks Trey to tell people who Tom was", quote: "He was a videographer and he made quite a famous documentary-style TV show called Made for TV with Ann Magnuson, where she performs as all of these different characters. When they did the Club 57 show at MoMA, they had it on a loop." },
+      { episode: "s04e07", who: "James St. James", time: "00:43:12", context: "James on the videos people know him for now", quote: "Also very famous for the Strawberry Shortcut and the Pickle Surprise, which is what most people today know." },
+      { episode: "s05e08", who: "April Palmieri", time: "00:32:26", context: "James asks April if she was in the John Sex videos Tom made, like Hustle with My Muscle", quote: "Yes, I was in a lot of those videos, not exclusively, because he would mix it up and it was really fun. He did different mixes and did some with me." },
+      { episode: "s04e07", who: "Trey Speegle", time: "00:42:35", context: "Trey on Tom, and the friends AIDS took", quote: "Tom and I dated for a little while. The sad thing about having these conversations is John died of AIDS and Tom died of AIDS, and so many of these..." },
+      { episode: "s05e08", who: "April Palmieri", time: "00:32:32", context: "On tour with John Sex, the last time April saw Tom", quote: "We played in Chicago, we visited Tom at home, but he wasn't well. Tom was not well at all at that point. His father was a doctor and they had this really amazing house on the shore. We walked down to the beach, it was really neat." },
+    ],
+    // On film: the four videos his Jukebox picks already play (S4E7 / S5E8 episode-videos).
+    videos: [
+      { id: "VUIN33WzEq8", title: "Pickle Surprise (1989)" },
+      { id: "awIwWCHK5n8", title: "Strawberry Shortcut (1989)" },
+      { id: "uutggCGatMQ", title: "Made for TV, with Ann Magnuson (1984)" },
+      { id: "P-S-JsJFKKk", title: "Listen to This (1992), from the David Wojnarowicz Foundation" },
+    ],
   },  // Batch 3 (6 Nov 2026). Facts: Wikipedia; Dean Johnson also NYU Fales finding aid MSS.335; James Revson: NYT obituary 12 Jul 1991.
   "steve-rubell": {
     born: "1943",
