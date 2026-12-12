@@ -544,6 +544,27 @@ const WROTE_FOR: [string, string, MadeRole, number?][] = [
 ];
 for (const [who, paper, role, year] of WROTE_FOR) (MADE_BY[paper] ??= []).push(m(who, role, year));
 
+// Living people baseline, run 12 Dec 2026 (daily patch): the work these pages tell, as tiles in their work box. Sources:
+// Wikipedia (Angie Bowie: sewed costumes for David and the band, the Ziggy Stardust ones too, in her own account; Cyndi
+// Lauper on Wikipedia's list of Club 57 performers; the Manila Film Center, spearheaded by Imelda Marcos from January 1981,
+// finished in 1982 for the first Manila International Film Festival; Sting: bass and lead vocals in the Police from 1977;
+// Calvin Klein founded his company in 1968; Sarah Jessica Parker as Rusty in Footloose, 1984); and the episodes (Richie
+// Rich on Paris Hilton in Heatherette's shows S04E08; Sally Randall and James on the club kids' Oprah show S06E07; Kevin
+// Aviance on Renaissance S03E03; Zaldy on Beyoncé's Vanity Fair music issue cover S04E04).
+const RUN_12DEC: [string, string, MadeRole, number?][] = [
+  ["Angie Bowie", "Ziggy Stardust and the Spiders from Mars", "Sewed the costumes, she says", 1972],
+  ["Cyndi Lauper", "Club 57", "On stage there"],
+  ["Sting", "The Police", "Bass and lead vocals", 1977],
+  ["Paris Hilton", "Heatherette", "Walked in its shows"],
+  ["Oprah Winfrey", "The club crowd on The Oprah Winfrey Show", "Had them on her show", 1985],
+  ["Beyoncé", "Renaissance (Beyoncé album)", "Made it", 2022],
+  ["Beyoncé", "Vanity Fair", "On its music issue cover, in Zaldy's gold lamé"],
+  ["Calvin Klein", "Calvin Klein Inc.", "Founded it", 1968],
+  ["Sarah Jessica Parker", "Footloose", "In it, as Rusty", 1984],
+];
+for (const [who, work, role, year] of RUN_12DEC) (MADE_BY[work] ??= []).push(m(who, role, year));
+(MADE_BY["Manila Film Center"] ??= []).push(place("Imelda Marcos", "Had it built for the 1982 film festival", 1982));
+
 // Living people baseline, run 11 Dec 2026 (daily patch): the work these pages tell, as tiles in their work box. Sources:
 // Wikipedia (Mathu Andersen: make-up and hair on The RuPaul Show 1996-98, creative producer of Drag Race All Stars from 2012,
 // make-up designer of This Is It 2009; Rudy Giuliani hosted Saturday Night Live, 22 Nov 1997; Ross Bleckner: the Mudd Club
@@ -806,6 +827,32 @@ export const OTHER_WORKS: Record<string, OtherWork[]> = {
     { title: "Screamin' Rachael – 'Give Me My Freedom (Murder in Clubland)'", kind: "Music", role: "Sang it" }, // S05E09
     { title: "Screamin' Rachael – 'The Real Thing'", kind: "Music", role: "Sang it" }, // S05E09: video shot at the World
     { title: "Trax Records", kind: "Music", role: "Runs it" },
+  ],
+  // Living people baseline, run 12 Dec 2026 (rule 6: a work their page names, without a page yet, gets one on its kind's
+  // baseline). Facts: Wikipedia (Angie Bowie's books; She's So Unusual; Kinky Boots (musical); Synchronicity; The Dream of
+  // the Blue Turtles; The Simple Life; Easy Rider; One Flew Over the Cuckoo's Nest; Terms of Endearment; Dangerously in
+  // Love; And Just Like That...).
+  "Angie Bowie": [
+    { title: "Free Spirit", kind: "Book", role: "Wrote it", year: 1981 },
+    { title: "Backstage Passes", kind: "Book", role: "Wrote it, her life with David Bowie", year: 1993 },
+  ],
+  "Cyndi Lauper": [
+    { title: "Cyndi Lauper – She's So Unusual", kind: "Music", role: "Made it, her first solo album", year: 1983, card: "Music" },
+    { title: "Kinky Boots", kind: "Play", role: "Wrote the music and lyrics", year: 2013, card: "Event" },
+  ],
+  Sting: [
+    { title: "The Police – Synchronicity", kind: "Music", role: "Sang, played bass, wrote 'Every Breath You Take'", year: 1983, card: "Music" },
+    { title: "Sting – The Dream of the Blue Turtles", kind: "Music", role: "Made it, his first solo album", year: 1985, card: "Music" },
+  ],
+  "Paris Hilton": [{ title: "The Simple Life", kind: "TV", role: "Starred in it, with Nicole Richie", year: 2003, card: "TV" }],
+  "Jack Nicholson": [
+    { title: "Easy Rider", kind: "Film", role: "In it, as George Hanson", year: 1969, card: "Film" },
+    { title: "One Flew Over the Cuckoo's Nest", kind: "Film", role: "Starred in it, as McMurphy", year: 1975, card: "Film" },
+    { title: "Terms of Endearment", kind: "Film", role: "In it, as Garrett Breedlove", year: 1983, card: "Film" },
+  ],
+  "Beyoncé": [{ title: "Beyoncé – Dangerously in Love", kind: "Music", role: "Made it, her first solo album", year: 2003, card: "Music" }],
+  "Sarah Jessica Parker": [
+    { title: "And Just Like That", kind: "TV", role: "Starred in it and produced it", year: 2021, card: "TV" },
   ],
   // Living people baseline, run 11 Dec 2026 (rule 6: a work their page names, without a page yet, gets one on its kind's
   // baseline). Facts: Wikipedia (Pink Flamingos; Polyester; Rumours; Bella Donna; World Clique: hand lettering by Tabboo!,
