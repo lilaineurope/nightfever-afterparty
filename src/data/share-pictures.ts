@@ -279,6 +279,7 @@ export const SHARE_PICTURES: ReadonlySet<string> = new Set([
   "club-kid-cards",
   "club-king",
   "club-usa",
+  "cody-ravioli",
   "colin-kaepernick",
   "colleen-weinstein",
   "color-purple",
