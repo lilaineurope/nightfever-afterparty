@@ -159,6 +159,10 @@ export type Ap2Idea = {
   text: string;
   time: string;
   note?: string | undefined;
+  /** Made and in the Library: its Library page, its published title and its real cover. */
+  slug?: string | undefined;
+  madeAs?: string | undefined;
+  cover?: string | undefined;
 };
 
 export type Ap2Tip = {

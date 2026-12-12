@@ -30,7 +30,7 @@ import { Polaroid } from "@/components/episode-block";
 import { toSeconds } from "@/lib/time";
 import type { Ap2Line, Ap2Name, Ap2Quote, Ap2TimeRow, Ap2View } from "@/lib/afterparty-v2";
 import "./afterparty-v2.css";
-import { FilmFrame, LpCover } from "@/components/media-covers";
+import { FilmFrame, LpCover, MailCover } from "@/components/media-covers";
 
 type Tab = "who" | "timeline" | "timestamp";
 
@@ -120,7 +120,7 @@ function QuoteCard({ q, ep, i }: { q: Ap2Quote; ep: string; i?: number }) {
               {q.who}
             </Link>
           )}
-          {!q.host && (
+          {(!q.host || q.episode !== ep) && (
             <>
               {" · "}
               <Link to={episodePath(q.episode as never)} className="ap2-ep">
@@ -128,7 +128,7 @@ function QuoteCard({ q, ep, i }: { q: Ap2Quote; ep: string; i?: number }) {
               </Link>
             </>
           )}{" "}
-          <T ep={q.host ? ep : q.episode} t={q.time} /> · {q.on}
+          <T ep={q.episode} t={q.time} /> · {q.on}
         </figcaption>
       </div>
     </figure>
@@ -702,14 +702,42 @@ function Who({ v, toTimeline }: { v: Ap2View; toTimeline: () => void }) {
             keyOf={(t) => t.title}
             fallbackCols={2}
             cell={(t, _i, isOpen, toggle) => (
-              <div key={t.title} className={`ap2-tip ap2-ce${isOpen ? " is-open" : ""}`}>
-                <ExpandHit open={isOpen} label={t.title} onClick={toggle} />
-                <p className="ap2-tags">
-                  <b className="gr">{t.kind}</b>
-                  <b className="yl">{t.status}</b>
-                </p>
-                <h3>{t.title}</h3>
-                <p>{t.text}</p>
+              <div
+                key={t.title}
+                className={`ap2-tip ap2-ce${t.slug ? " has-cv" : ""}${isOpen ? " is-open" : ""}`}
+              >
+                <ExpandHit open={isOpen} label={t.madeAs ?? t.title} onClick={toggle} />
+                {t.slug && (
+                  // Made and in the Library (Lisa 12 Dec 2026): the real book, linked to its Library page.
+                  <Link {...cardTo(t.slug)} className="ap2-idea-cv" aria-label={t.madeAs}>
+                    {/* Styleguide: books = real cover + mailing label, films = 35mm frame. */}
+                    {t.kind === "FILM" ? (
+                      <FilmFrame name={t.madeAs ?? t.title} src={t.cover} />
+                    ) : (
+                      <MailCover
+                        name={t.madeAs ?? t.title}
+                        src={t.cover}
+                        label={{ kind: "Book", code: v.code.replace(" · ", " "), time: t.time }}
+                      />
+                    )}
+                  </Link>
+                )}
+                <div>
+                  <p className="ap2-tags">
+                    <b className="gr">{t.kind}</b>
+                    <b className="yl">{t.status}</b>
+                  </p>
+                  <h3>
+                    {t.slug ? (
+                      <Link {...cardTo(t.slug)} className="ap2-nm">
+                        {t.madeAs}
+                      </Link>
+                    ) : (
+                      t.title
+                    )}
+                  </h3>
+                  <p>{t.text}</p>
+                </div>
               </div>
             )}
             box={(t) => (

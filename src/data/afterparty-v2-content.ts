@@ -2953,6 +2953,15 @@ export const AP2_CONTENT: Record<string, Ap2Content> = {
         on: "the Sunday party at the Cock",
       },
       {
+        // Fenton in Kevin Aviance's episode (S3 E3), on the records playing at the Pyramid (Lisa 12 Dec 2026: more quotes on Man's page).
+        who: "Fenton Bailey",
+        episode: "s03e03",
+        time: "00:27:53",
+        quote:
+          "…it was playing at the Pyramid. It was one of those songs like that and Hip Hop, Don't Stop, Man Parrish, and Planet Rock.",
+        on: "Din Daa Daa and Hip Hop, Be Bop at the Pyramid",
+      },
+      {
         who: "James St. James",
         time: "00:08:41",
         quote: "But that is a legendary performance.",

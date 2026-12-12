@@ -14,6 +14,7 @@ import { episodeQuotes } from "@/data/quotes";
 import { PERSON_PORTRAITS } from "@/data/person-portraits";
 import { CLUB_TICKETS } from "@/data/club-tickets";
 import { coverFor } from "@/data/library-covers";
+import { LIBRARY_CARDS } from "@/data/still-to-make";
 import { sleeveFor } from "@/data/song-sleeves";
 import { COME_BACK } from "@/data/interview-next";
 import { SPOTIFY_SONGS, YOUTUBE_VIDEOS, episodeSpotifyUrl } from "@/data/episode-spotify";
@@ -302,7 +303,8 @@ export async function afterpartyV2(id: string): Promise<Ap2View | null> {
             return n <= 2;
           })
           .slice(0, 6 - guestQuotes.length)
-          .map((x) => quoteOf({ ...x, episode: id }, true))
+          // A host line may come from another episode (Fenton on Man Parrish in S3 E3); it then keeps its own code.
+          .map((x) => quoteOf({ ...x, episode: x.episode ?? id }, true))
       : [];
   const dropRows = (about?.byEpisode ?? [])
     .map((b) => {
@@ -534,6 +536,15 @@ export async function afterpartyV2(id: string): Promise<Ap2View | null> {
     text: i.why,
     time: i.time ?? "",
     note: i.status,
+    // Made and on the Library shelf (Lisa 12 Dec 2026, Man Parrish: "link to his actual book"): the card shows the real
+    // book - its title, its real cover with the mailing label - and links to its Library page.
+    ...(i.made === "made" && i.library && LIBRARY_CARDS[i.library]
+      ? {
+          slug: LIBRARY_CARDS[i.library],
+          madeAs: (i.madeAs ?? i.library).replace(/\s*\([^)]*\)$/, ""),
+          cover: coverFor(i.library)?.src,
+        }
+      : {}),
   }));
 
   // Timeline: rows written from the transcripts (content) + what our own data knows (the A–Z card and the Timeline page).
