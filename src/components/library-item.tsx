@@ -722,30 +722,6 @@ function MadeSince({ v, name }: { v: LibraryItemView; name: string }) {
   );
 }
 
-/** The page under the header (Lisa, 21 Nov 2026: "too messy and empty spaces"): full-width rows for who dropped it, the quotes
- *  and the issues, then two columns that each stack their own boxes, so a short box never leaves a hole next to a tall one. */
-const SHELF_LABEL: Record<string, string> = { books: "Book", magazines: "Magazine", newspapers: "Newspaper", columns: "Column", diaries: "Diary", film: "Film", tv: "TV show" };
-
-/** The front-page dateline under the header: what it is, when it started, and how much the show talks about it. */
-function Dateline({ v }: { v: LibraryItemView }) {
-  const mentions = v.dropped.reduce((n, d) => n + d.mentions, 0);
-  const year = v.press?.founded ? `Est. ${v.press.founded}` : v.facts?.year ? `First out ${v.facts.year}` : null;
-  const bits = [
-    SHELF_LABEL[v.shelf] ?? null,
-    year,
-    mentions ? `${mentions} mention${mentions === 1 ? "" : "s"} on the show` : null,
-    v.dropped.length ? `${v.dropped.length} Afterpart${v.dropped.length === 1 ? "y" : "ies"}` : null,
-    v.writer ? "Not dropped on the show yet" : null,
-    v.trailers.length ? `${v.trailers.length} video${v.trailers.length === 1 ? "" : "s"}` : null,
-  ].filter((b): b is string => !!b);
-  if (bits.length < 2) return null;
-  return (
-    <p className="lit-dateline">
-      {bits.map((b) => <span key={b}>{b}</span>)}
-    </p>
-  );
-}
-
 /** "Also on the site" (Lisa, 23 Nov 2026, on Creative Vandal: the three chip boxes "don't make sense"). One list in place of
  *  "Also named on these cards", "Pops up in the guests' stories" and "In the same rooms": each card says why it is here and
  *  where on the show, like every episode mention. Nothing that is already higher on the page; no box when nothing is left. */
@@ -781,8 +757,9 @@ function AlsoOnSite({ v, name }: { v: LibraryItemView; name: string }) {
 }
 
 /** The page under the header - the Front page (Lisa, 22 Nov 2026: "not organized enough and white space" - she picked mockup
- *  A, "apply it to all pages"). Full-width bands, so a short box never leaves a hole next to a tall one: the dateline, who
- *  dropped it in level columns, the wide Jukebox, the small boxes side by side in one row (all the same height), the shelves
+ *  A, "apply it to all pages"). Full-width bands, so a short box never leaves a hole next to a tall one: who dropped it in
+ *  level columns (no dateline bar on top - Lisa, 12 Dec 2026: "drop this from all pages"), the wide Jukebox, the small
+ *  boxes side by side in one row (all the same height), the shelves
  *  and "Got a copy?". With fewer than three small boxes "Got a copy?" joins their row; one or two issues sit next to the shelf. */
 export function LibraryItemSections({ v, name }: { v: LibraryItemView; name: string }) {
   const [here, nearMe] = usePlace();
@@ -804,7 +781,6 @@ export function LibraryItemSections({ v, name }: { v: LibraryItemView; name: str
   const fewIssues = issues > 0 && issues <= 2 && v.shelfMates.length > 0;
   return (
     <div className="lit-front">
-      <Dateline v={v} />
       <MadeSince v={v} name={name} />
       <DroppedBy v={v} name={name} />
       <Story st={v.story} name={name} />

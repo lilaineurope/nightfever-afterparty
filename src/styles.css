@@ -1201,13 +1201,10 @@ a.jbx-srckey:hover { background: var(--pink); color: #fff; }
 .nf-map .leaflet-tile-pane { filter: grayscale(1) sepia(0.35) brightness(1.04) contrast(0.9); }
 .nf-map .leaflet-control-attribution { background: rgba(246, 240, 234, 0.85); font-size: 10px; }
 .nf-map .leaflet-tooltip { border: 2px solid #111; border-radius: 0; box-shadow: 3px 3px 0 #111; background: #f6f0ea; color: #111; font-weight: 700; }
-/* Library item pages - the Front page (Lisa, 22 Nov 2026, mockup A, "apply it to all pages"): full-width bands under a
-   newspaper dateline, flat newsprint boxes with thin column rules, so nothing leaves a hole next to something taller. */
+/* Library item pages - the Front page (Lisa, 22 Nov 2026, mockup A, "apply it to all pages"): full-width bands (no dateline
+   bar - Lisa, 12 Dec 2026), flat newsprint boxes with thin column rules, so nothing leaves a hole next to something taller. */
 .lit-front { display: grid; gap: 56px; }
 .lit-front > * { min-width: 0; }
-.lit-dateline { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 0; border-top: 4px double #111; border-bottom: 4px double #111; padding: 8px 0; font: 12px/1.4 var(--font-flyer); letter-spacing: .14em; text-transform: uppercase; }
-.lit-dateline span + span::before { content: "•"; margin: 0 14px; color: var(--color-pink); }
-@media (max-width: 640px) { .lit-dateline { letter-spacing: .08em; font-size: 11px; } .lit-dateline span + span::before { margin: 0 8px; } }
 .lit-front h2 { display: flex; align-items: center; gap: 14px; color: #111; font-family: var(--font-flyer); font-size: 15px; font-weight: normal; letter-spacing: .12em; }
 .lit-front h2::after { content: ""; flex: 1; border-top: 2px solid #111; }
 /* Who dropped it: up to three columns that end about level (dealt in library-item.tsx), a rule between them. On a phone the
