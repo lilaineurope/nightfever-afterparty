@@ -445,7 +445,7 @@ const HAND: Record<string, ItemStory> = {
   },
   "city-poet": {
     intro:
-      "Brad Gooch's biography of the New York School poet Frank O'Hara.",
+      "Brad Gooch's biography of the New York School poet Frank O'Hara - the first one ever written about him. It follows O'Hara from his Catholic boyhood in Massachusetts and Harvard, where John Ashbery and Kenneth Koch were among his friends, to New York, his curator's job at the Museum of Modern Art and the Abstract Expressionist painters he wrote about and loved. It ends with his death at 40, hit by a dune buggy on a Fire Island beach at night in 1966.",
     reviews: [],
     facts: [
       { label: "Out", value: "1993" },
@@ -459,7 +459,7 @@ const HAND: Record<string, ItemStory> = {
       { when: "On the show", what: "James names it in his introduction (he says John O'Hara).", source: "S05E05", episode: "s05e05", time: "00:00:48" },
       { when: "On the show", what: "Brad says he was more drawn to Frank O'Hara and the New York School poets than to the Burroughs crowd.", source: "S05E05", episode: "s05e05", time: "00:22:47" },
     ],
-    sources: ["The book's own cover and listing", "S05E05 AFTERPARTY references", "Our Library publications (no reviews or mentions yet)"],
+    sources: ["The book's own cover and listing", "Kirkus Reviews (June 1993)", "S05E05 AFTERPARTY references", "Our Library publications (no reviews or mentions yet)"],
   },
   "flannery": {
     intro:

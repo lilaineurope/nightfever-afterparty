@@ -58,7 +58,7 @@ function dealColumns(list: DroppedByT[], n: number, quoteLen: (id: string) => nu
  *  this next to 'dropped it'" - Rattazzi's, where Cherry read from it). One per free column; the rest stay in the box below. */
 const besideDrops = (v: LibraryItemView): AlsoOn[] =>
   v.dropped.length > 0 && v.dropped.length < 3 ? v.alsoOn.slice(0, 3 - v.dropped.length) : [];
-function DroppedBy({ v, name, beside, events = [], faces, story }: { v: LibraryItemView; name: string; beside: AlsoOn[]; events?: SceneEvent[]; faces?: Faces | undefined; story?: ReactNode }) {
+function DroppedBy({ v, name, beside, events = [], faces, story, mates = true, conn = false }: { v: LibraryItemView; name: string; beside: AlsoOn[]; events?: SceneEvent[]; faces?: Faces | undefined; story?: ReactNode; mates?: boolean; conn?: boolean }) {
   const [all, setAll] = useState(false);
   const links = useLinks();
   if (v.dropped.length === 0) return null;
@@ -66,7 +66,7 @@ function DroppedBy({ v, name, beside, events = [], faces, story }: { v: LibraryI
   const shown = all ? ordered : ordered.slice(0, DROPPED_SHOWN);
   // Each "Also mentioned" item sits in the box of the first guest whose AFTERPARTY dropped it too.
   const matesOf = new Map<string, ShelfMate[]>();
-  for (const m of v.shelfMates) {
+  for (const m of mates ? v.shelfMates : []) {
     const d = ordered.find((x) => m.eps.includes(x.short));
     if (d) matesOf.set(d.episodeId, [...(matesOf.get(d.episodeId) ?? []), m]);
   }
@@ -111,7 +111,12 @@ function DroppedBy({ v, name, beside, events = [], faces, story }: { v: LibraryI
       </div>
     </li>,
   ]);
+  // Lisa, 12 Dec 2026 (Pop Tart: "move connections underneath Rattazzi's"): a short Connections list joins the wall,
+  // under the entry beside the drops - or as the first card of a free column.
+  const connCard = conn ? <li key="conn" className="lit-drop lit-drop-also" style={{ order: shown.length + beside.length }}><div className="min-w-0"><Connections v={v} inWall /></div></li> : null;
+  if (connCard && extra.length) extra[0]!.push(connCard);
   const cards: ReactNode[] = [
+    ...(connCard && !extra.length ? [connCard] : []),
     ...(story ? [<li key="story" className="lit-drop lit-drop-also lit-drop-story" style={{ order: shown.length + beside.length }}><div className="min-w-0">{story}</div></li>] : []),
     ...events.map((ev, i) => eventCard(ev, shown.length + beside.length + 1 + i)),
   ];
@@ -431,12 +436,13 @@ export function TrailerJukebox({ trailers, name }: { trailers: Trailer[]; name: 
   );
 }
 
-function Connections({ v }: { v: LibraryItemView }) {
+function Connections({ v, inWall = false }: { v: LibraryItemView; inWall?: boolean }) {
   const links = useLinks();
   if (v.connections.length === 0) return null;
+  const title = v.connections.some((c) => c.label === "On screen" || c.label === "The book") ? "From page to screen" : "Connections";
   return (
-    <section className="lit-box" aria-labelledby="connections">
-      <h2 id="connections" className={h}>{v.connections.some((c) => c.label === "On screen" || c.label === "The book") ? "From page to screen" : "Connections"}</h2>
+    <section className={inWall ? "lit-wall-conn" : "lit-box"} aria-labelledby="connections">
+      {inWall ? <p id="connections" className="lit-drop-kicker">{title}</p> : <h2 id="connections" className={h}>{title}</h2>}
       <ul className="mt-4 space-y-3">
         {v.connections.map((c, i) => (
           <li key={c.slug} className="flex items-center gap-3">
@@ -608,15 +614,15 @@ function BuyMe({ v, here, onAsk }: { v: LibraryItemView; here: Here; onAsk: () =
 /** "Also mentioned" (Lisa, 12 Dec 2026): other Library items dropped in the same AFTERPARTY, inside that guest's Who dropped
  *  it box ("move and merge this with who dropped it box so it makes it a readable and cohesive"). The cover opens the
  *  item's page, its "N× dropped" line opens every moment right under the covers (click and expand). */
-function DropMates({ mates }: { mates: ShelfMate[] }) {
+function DropMates({ mates, heading = false }: { mates: ShelfMate[]; heading?: boolean }) {
   const links = useLinks();
   const [open, setOpen] = useState<string | null>(null);
   if (mates.length === 0) return null;
   const foot = (m: ShelfMate) =>
     "by" in m.design.foot ? `by ${m.design.foot.by}` : `${m.design.foot.mentions}× dropped in ${m.design.foot.afterparties} ${m.design.foot.afterparties === 1 ? "AFTERPARTY" : "AFTERPARTIES"}`;
   return (
-    <div className="lit-drop-mates">
-      <p className="lit-drop-kicker">Also mentioned</p>
+    <div className={heading ? "lit-copy-mates" : "lit-drop-mates"}>
+      {heading ? <h2 className={h}>Also mentioned</h2> : <p className="lit-drop-kicker">Also mentioned</p>}
       <ul>
         {mates.map((m) => (
           <li key={m.slug} className="lit-dm">
@@ -885,24 +891,34 @@ export function LibraryItemSections({ v, name, timeline, events = [], faces }: {
   // the Who dropped it boxes now (DropMates).
   const book = v.shelf === "books";
   const shops = v.find || v.press?.buy;
+  // A short Connections list (up to 3) goes into the Who dropped it wall when the wall has a column beside the drops.
+  const dropCols = Math.min(3, DROPPED_SHOWN, v.dropped.length);
+  const connInWall = v.dropped.length > 0 && v.connections.length > 0 && v.connections.length <= 3 && (beside.length > 0 || dropCols < 3);
+  // The two shop boxes stack only when the row would otherwise have more than three columns (Lisa, 12 Dec 2026: City
+  // Poet "stack those", Pop Tart "move borrow me next to buy me").
+  const others = Number(hasWhoMadeMe(v)) + Number(!connInWall && v.connections.length > 0) + Number(v.alsoOn.length > 0);
+  const stack = book && !!v.find && others > 0;
   const boxes = [
     hasWhoMadeMe(v) ? <WhoMadeMe key="who" v={v} name={name} /> : null,
-    book && v.find ? (
+    stack ? (
       <div key="shops" className="lit-box lit-shops">
         <BuyMe v={v} here={here} onAsk={nearMe} />
         <FindBorrow v={v} here={here} onAsk={nearMe} />
       </div>
     ) : null,
-    !(book && v.find) && shops ? <BuyMe key="buy" v={v} here={here} onAsk={nearMe} /> : null,
-    !(book && v.find) && v.find ? <FindBorrow key="borrow" v={v} here={here} onAsk={nearMe} /> : null,
-    v.connections.length > 0 ? <Connections key="conn" v={v} /> : null,
+    !stack && shops ? <BuyMe key="buy" v={v} here={here} onAsk={nearMe} /> : null,
+    !stack && v.find ? <FindBorrow key="borrow" v={v} here={here} onAsk={nearMe} /> : null,
+    v.connections.length > 0 && !connInWall ? <Connections key="conn" v={v} /> : null,
     v.alsoOn.length > 0 ? <AlsoOnSite key="also" v={v} name={name} /> : null,
   ].filter(Boolean);
   const copy = v.shelf !== "film" && v.shelf !== "tv" ? <FanSuggestions box="copies" about={name} variant="inset" className="lit-copy" /> : null;
   const copyInRow = !!copy && boxes.length < 3;
   // Lisa, 25 Nov 2026 (Jailbait vs Golden Age): at most four boxes side by side - a fifth ("Also on the site") gets its
   // own full-width band under the row, so the row never falls back to one stacked column.
-  const all = copyInRow ? [...boxes, <div key="copy" className="lit-box lit-copy-box">{copy}</div>] : boxes;
+  // Lisa, 12 Dec 2026 (City Poet: "move also mentioned underneath got a copy"): when "Got a copy?" stands in the row,
+  // "Also mentioned" is the list under it in that column; otherwise it stays in the Who dropped it boxes.
+  const matesUnderCopy = copyInRow && v.shelfMates.length > 0;
+  const all = copyInRow ? [...boxes, <div key="copy" className="lit-box lit-copy-box">{copy}{matesUnderCopy && <DropMates mates={v.shelfMates} heading />}</div>] : boxes;
   const row = all.slice(0, 4);
   const extra = all.slice(4);
   return (
@@ -914,6 +930,8 @@ export function LibraryItemSections({ v, name, timeline, events = [], faces }: {
         beside={beside}
         events={events}
         faces={faces}
+        mates={!matesUnderCopy}
+        conn={connInWall}
         story={inWall && v.story ? <><p className="lit-drop-kicker">The story</p><StoryBody st={v.story} self={name} className="lit-story lit-story-card" /></> : undefined}
       />
       <Story st={v.story} name={name} inWall={inWall} />

@@ -2745,3 +2745,6 @@ a.nf-name:focus-visible {
 .lit-dm-drop { margin-top: 3px; font-size: 12px; color: #111; text-align: left; }
 .lit-dm-drop:hover, .lit-dm-drop[aria-expanded="true"] { color: var(--color-pink); text-decoration: underline; }
 .lit-dm-open { grid-column: 1 / -1; }
+.lit-copy-mates { margin-top: 26px; border-top: 1px solid #111; padding-top: 18px; }
+.lit-copy-mates ul { display: grid; gap: 10px; margin-top: 14px; }
+.lit-wall-conn ul { margin-top: 10px !important; }
