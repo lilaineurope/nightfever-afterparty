@@ -3424,7 +3424,6 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
       { id: "MyDfDobLYuw", title: "Fenton and Randy on Drag Race's Emmy win, DragCon NYC 2018 (Billboard)" },
       { id: "usCQ9maUWm4", title: "The WOW Factor: Fenton and Randy in conversation (Sheffield DocFest)" },
     ],
-    playlist: "https://www.youtube.com/playlist?list=PLO3fp_itfFlY",
     workFirst: ["Music"],
     workVideos: {
       "Graffiti magazine (Canada)": "RalGPEfg-w8",
@@ -3483,7 +3482,6 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
       { id: "MyDfDobLYuw", title: "Randy and Fenton on Drag Race's Emmy win, DragCon NYC 2018 (Billboard)" },
       { id: "usCQ9maUWm4", title: "The WOW Factor: Randy and Fenton in conversation (Sheffield DocFest)" },
     ],
-    playlist: "https://www.youtube.com/playlist?list=PLFFWLSObSQuk",
     workFirst: ["Music"],
     workVideos: {
       "Mapplethorpe: Look at the Pictures": "idZfwInEOZs",
