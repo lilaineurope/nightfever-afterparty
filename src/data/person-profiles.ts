@@ -1041,6 +1041,16 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
     workVideos: { "Blond Ambition World Tour": "T8yETDcK-zo" },
   },
   marilyn: {
+    // Living people baseline, run 10 Dec 2026 (daily patch): videos found on YouTube 10 Dec 2026, each description read and
+    // embedding checked; `at` = the A–Z places the description names.
+    // Lisa's YouTube playlist, same order, PUBLIC (Voting Everyone), made 10 Dec 2026.
+    playlist: "https://www.youtube.com/playlist?list=PLARai9hvHmnM",
+    videos: [
+      { id: "tBbolfmVHJA", title: "Marilyn - Calling Your Name, the music video (1983)" },
+      { id: "CfH2pCanQOw", title: "Marilyn - Calling Your Name on Top of the Pops, 1983" },
+      { id: "-5iDKWV6Chg", title: "Eurythmics - Who's That Girl?, the official video, with Marilyn (1983)" },
+    ],
+    workVideos: { "Marilyn – 'Calling Your Name'": "tBbolfmVHJA", "Eurythmics – 'Who's That Girl?'": "-5iDKWV6Chg" },
     story:
       "Boy George's friend from the London Blitz scene and a pop star of 1983, so stunning that Miss Guy copied the look and James followed him everywhere.",
     timeline: [
@@ -1059,6 +1069,16 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
     ],
   },
   "david-lachapelle": {
+    // Living people baseline, run 10 Dec 2026 (daily patch): videos found on YouTube 10 Dec 2026, each description read and
+    // embedding checked; `at` = the A–Z places the description names.
+    // Lisa's YouTube playlist, same order, PUBLIC (Voting Everyone), made 10 Dec 2026.
+    playlist: "https://www.youtube.com/playlist?list=PLer2lmtVrqP8",
+    videos: [
+      { id: "AJ1Ghzg1Q5c", title: "VICE Meets David LaChapelle: his early New York days, working at Studio 54 and the Mudd Club nights", at: ["Studio 54", "Mudd Club"] },
+      { id: "21oVEDEBUF8", title: "David LaChapelle on starting out at Interview magazine at 17 (MTV Breaks)" },
+      { id: "xmqKlVaKvE4", title: "Rize (2005) - the trailer" },
+    ],
+    workVideos: { "Studio 54": "AJ1Ghzg1Q5c", "Interview magazine": "21oVEDEBUF8", "Rize": "xmqKlVaKvE4" },
     story:
       "The photographer who made Amanda Lepore his muse, built a house for the Love Ball and helped shape and spread the Heatherette look.",
     timeline: [
@@ -1081,6 +1101,19 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
     ],
   },
   "grace-jones": {
+    // Living people baseline, run 10 Dec 2026 (daily patch): videos found on YouTube 10 Dec 2026, each description read and
+    // embedding checked; `at` = the A–Z places the description names.
+    // Lisa's YouTube playlist, same order, PUBLIC (Voting Everyone), made 10 Dec 2026.
+    playlist: "https://www.youtube.com/playlist?list=PLPVBNspsaQJ8",
+    videos: [
+      { id: "Tc1IphRx1pk", title: "Grace Jones - Pull Up to the Bumper, the official video (from Nightclubbing, 1981)" },
+      { id: "Z0XLzIswI2s", title: "Grace Jones - Slave to the Rhythm, the video (1985)" },
+      { id: "9e4s0fwcbj0", title: "Grace Jones - Slave to the Rhythm at the Palladium, New Year's Eve 1991, in a David Spada costume", at: ["Palladium"] },
+      { id: "svsVSvWqhzU", title: "Grace Jones - I'm Not Perfect (But I'm Perfect for You) at the Palladium, New Year's Eve 1991", at: ["Palladium"] },
+      { id: "_8FEJSxlzTY", title: "A View to a Kill (1985) - the trailer" },
+      { id: "_6Lq_xr8MIY", title: "Grace Jones: Bloodlight and Bami (2017) - the official trailer" },
+    ],
+    workVideos: { "Grace Jones – Nightclubbing": "Tc1IphRx1pk", "Grace Jones – Slave to the Rhythm": "Z0XLzIswI2s", "Palladium": "9e4s0fwcbj0", "A View to a Kill": "_8FEJSxlzTY", "Grace Jones: Bloodlight and Bami": "_6Lq_xr8MIY" },
     story:
       "Model, singer and nightclub queen who held court in the Limelight library and played the Sound Factory's first Halloween, rider and all.",
     timeline: [
@@ -1089,7 +1122,10 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
       ["1981", "Nightclubbing"],
       ["80s", "Dates Dolph Lundgren; the two hang out in the Limelight library"],
       ["Mid 80s", "Her party at the Palladium"],
+      ["1985", "May Day in the Bond film A View to a Kill; Slave to the Rhythm with Trevor Horn"],
+      ["80s", "On stage at the Paradise Garage, body-painted by Keith Haring"],
       ["1989", "A two-hour Halloween concert at the Sound Factory"],
+      ["2017", "Bloodlight and Bami, Sophie Fiennes's film about her"],
     ],
     liftedUp: [],
     rooms: ["Studio 54", "Area", "Palladium", "Limelight", "Sound Factory"],
@@ -1103,13 +1139,23 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
     ],
   },
   "iggy-pop": {
+    // Living people baseline, run 10 Dec 2026 (daily patch): videos found on YouTube 10 Dec 2026, each description read and
+    // embedding checked; `at` = the A–Z places the description names.
+    // Lisa's YouTube playlist, same order, PUBLIC (Voting Everyone), made 10 Dec 2026.
+    playlist: "https://www.youtube.com/playlist?list=PLShPTzJKpZTw",
+    videos: [
+      { id: "def3ob2h-1s", title: "Iggy Pop - Real Wild Child (Wild One), the music video (1986)" },
+      { id: "ZcMuCncbQGc", title: "Iggy Pop - Nightclubbing, live at the Ritz, New York, 14 November 1986", at: ["The Ritz"] },
+      { id: "T14C1JXXafA", title: "Iggy Pop - Nightclubbing, from The Idiot (1977)" },
+    ],
+    workVideos: { "Real Wild Child": "def3ob2h-1s", "The Ritz": "ZcMuCncbQGc", "Iggy Pop – 'Nightclubbing'": "ZcMuCncbQGc", "Iggy Pop – The Idiot": "T14C1JXXafA" },
     first: "Iggy",
     story:
       "The Stooges singer, a friend from the Max's days who Bebe Buell patched up, and whose Blah-Blah-Blah cover and Real Wild Child video Nick Egan made.",
     timeline: [
       ["Early 70s", "Cuts himself on stage at Max's; Bebe Buell cleans him up and he turns up at her door"],
       ["70s", "Photographed by Dustin Pittman, a friend from before anyone made it"],
-      ["1977", "Writes Nightclubbing with David Bowie"],
+      ["1977", "The Idiot, produced by David Bowie, with Nightclubbing, which they wrote together"],
       ["1986", "Blah-Blah-Blah, with Nick Egan's cover and Real Wild Child video"],
     ],
     liftedUp: [],
@@ -1123,11 +1169,24 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
     ],
   },
   cher: {
+    // Living people baseline, run 10 Dec 2026 (daily patch): videos found on YouTube 10 Dec 2026, each description read and
+    // embedding checked; `at` = the A–Z places the description names.
+    // Lisa's YouTube playlist, same order, PUBLIC (Voting Everyone), made 10 Dec 2026.
+    playlist: "https://www.youtube.com/playlist?list=PLK407wu7PCYU",
+    videos: [
+      { id: "nZXRV4MezEw", title: "Cher - Believe, the official video (1998)" },
+      { id: "iO7oPM_btsU", title: "Cher on The RuPaul Show, 1997: the interview and her song" },
+      { id: "cYsLiOQdBeA", title: "Moonstruck (1987) - the trailer" },
+      { id: "Q6d3CszheJM", title: "Mermaids (1990) - the trailer" },
+      { id: "BERd61bDY7k", title: "Sonny & Cher - I Got You Babe on Top of the Pops, 1965" },
+    ],
+    workVideos: { "Cher – 'Believe'": "nZXRV4MezEw", "The RuPaul Show": "iO7oPM_btsU", "Moonstruck": "cYsLiOQdBeA", "Mermaids": "Q6d3CszheJM", "Sonny & Cher – 'I Got You Babe'": "BERd61bDY7k" },
     story:
       "The star who taught Michael Schmidt how glamorous a woman could be, turned down It's Raining Men and was famously turned away at Nell's door.",
     timeline: [
       ["1982", "Turns down It's Raining Men, as Paul Jabara told Martha Wash"],
       ["80s", "Sees Michael Schmidt's chain-mail dress in a shop window and calls him"],
+      ["1987", "Moonstruck: the Oscar for best actress"],
       ["Late 80s", "Turned away at Nell's door; Nell apologises at Barneys three days later"],
       ["1990", "Mermaids"],
       ["1996-98", "A guest on The RuPaul Show"],
@@ -1175,12 +1234,22 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
     workVideos: { "The Stud": "sModEF2NqnE" },
   },
   "naomi-campbell": {
+    // Living people baseline, run 10 Dec 2026 (daily patch): videos found on YouTube 10 Dec 2026, each description read and
+    // embedding checked; `at` = the A–Z places the description names.
+    // Lisa's YouTube playlist, same order, PUBLIC (Voting Everyone), made 10 Dec 2026.
+    playlist: "https://www.youtube.com/playlist?list=PLBNb83z5EAx8",
+    videos: [
+      { id: "diYAc7gB-0A", title: "George Michael - Freedom! '90, the official video, with Naomi Campbell (1990)" },
+      { id: "0_vCmthxE2I", title: "Naomi Campbell on shooting the Freedom! '90 video (Watch What Happens Live)" },
+    ],
+    workVideos: { "George Michael – 'Freedom! '90'": "diYAc7gB-0A" },
     story:
       "The supermodel who came to Love Machine every week with Linda and Christy, walked for Heatherette and turned up at Squeezebox with Marc Jacobs.",
     timeline: [
       ["Mid 80s", "Starts modelling in London as a teenager"],
       ["Early 90s", "At Love Machine every week with Linda Evangelista and Christy Turlington"],
       ["90s", "The red cowgirl look at Mugler was first meant for her, Connie says"],
+      ["1990", "Lip-syncs George Michael's Freedom! '90 in David Fincher's video, with Linda, Christy, Cindy and Tatjana"],
       ["1994", "The part Kevin Aviance plays in Madonna's Secret video was first meant for her, he heard"],
       ["90s", "Comes to Squeezebox with Marc Jacobs"],
       ["2000s", "Walks for Heatherette in a star-spangled dress"],
@@ -1250,6 +1319,17 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
     ],
   },
   "kenny-scharf": {
+    // Living people baseline, run 10 Dec 2026 (daily patch): videos found on YouTube 10 Dec 2026, each description read and
+    // embedding checked; `at` = the A–Z places the description names.
+    // Lisa's YouTube playlist, same order, PUBLIC (Voting Everyone), made 10 Dec 2026.
+    playlist: "https://www.youtube.com/playlist?list=PLWKWJHrD4eR0",
+    videos: [
+      { id: "nDO7vVHykkc", title: "Kenny Scharf: When Worlds Collide (2020) - the trailer" },
+      { id: "A5QAhf2mSJU", title: "Kenny Scharf's Cosmic Cavern: the black-light room he first made in 1981" },
+      { id: "Zkokjjn_Z70", title: "Kenny Scharf talks to Pharrell Williams about Keith Haring and Jean-Michel Basquiat" },
+      { id: "-u342vHUhoY", title: "In the studio with Kenny Scharf (The Hundreds, 2015)" },
+    ],
+    workVideos: { "Kenny Scharf: When Worlds Collide": "nDO7vVHykkc" },
     story:
       "Painter from Los Angeles who studied at the School of Visual Arts with Keith Haring, ran between Club 57 and the Mudd Club, and painted rooms for the Palladium and the Tunnel.",
     timeline: [
@@ -1258,8 +1338,11 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
       ["1981", "The Cosmic Closet in the Times Square apartment he shares with Keith Haring; Customized Appliances at Club 57"],
       ["Early 80s", "One of the few who go to both Club 57 and the Mudd Club"],
       ["Mid 80s", "His room at Steve Rubell's Palladium"],
+      ["1986", "Paints the cover of the B-52's Bouncing Off the Satellites"],
       ["1989", "Makes one of the Love Ball trophies for Susanne Bartsch"],
       ["90s", "Art for Club USA; the Cosmic Cavern at the far end of the Tunnel (1996)"],
+      ["2017", "His work in MoMA's Club 57 show"],
+      ["2020", "When Worlds Collide, a documentary about him"],
     ],
     liftedUp: [],
     rooms: ["Club 57", "Mudd Club", "Palladium", "Tunnel", "Club USA"],
@@ -1273,6 +1356,17 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
     ],
   },
   "meryl-streep": {
+    // Living people baseline, run 10 Dec 2026 (daily patch): videos found on YouTube 10 Dec 2026, each description read and
+    // embedding checked; `at` = the A–Z places the description names.
+    // Lisa's YouTube playlist, same order, PUBLIC (Voting Everyone), made 10 Dec 2026.
+    playlist: "https://www.youtube.com/playlist?list=PLbT6rtrvkHEg",
+    videos: [
+      { id: "OXw67SqTtNg", title: "Kramer vs. Kramer (1979) - the trailer" },
+      { id: "4Nk_L4iREwA", title: "She-Devil (1989) - the trailer" },
+      { id: "6ZOZwUQKu3E", title: "The Devil Wears Prada (2006) - the trailer" },
+      { id: "9CR4l-OHwnI", title: "The Iron Lady (2011) - the trailer" },
+    ],
+    workVideos: { "Kramer vs. Kramer": "OXw67SqTtNg", "She-Devil": "4Nk_L4iREwA", "The Devil Wears Prada": "6ZOZwUQKu3E", "The Iron Lady": "9CR4l-OHwnI" },
     story:
       "The actor Susan Seidelman directed as the pink romance novelist in She-Devil and Patricia Field dressed, white hair and all, as Miranda Priestly in The Devil Wears Prada.",
     timeline: [
@@ -1295,6 +1389,12 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
     ],
   },
   "steve-lewis": {
+    // Living people baseline, run 10 Dec 2026 (daily patch): videos found on YouTube 10 Dec 2026, each description read and
+    // embedding checked; `at` = the A–Z places the description names.
+    videos: [
+      { id: "NFLpYA7XhgE", title: "Steve Lewis on running the Tunnel, Palladium and the Limelight in the 1990s (Gay Barchives)", at: ["The Tunnel", "Palladium", "Limelight"] },
+    ],
+    workVideos: { "The Tunnel": "NFLpYA7XhgE", "Palladium": "NFLpYA7XhgE", "Limelight": "NFLpYA7XhgE" },
     story:
       "Club operator, door philosopher and nightlife writer, who ran the Underground, trained James and Lincoln on the door of The World, and still credits Chi Chi Valenti turning him away upstairs at the Mudd Club with starting his career.",
     timeline: [
@@ -1304,7 +1404,8 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
       ["Late 80s", "At The World on Avenue C: with Frank Roccio and Arthur Weinstein he sits James down - no Club Kid shenanigans at the door"],
       ["1989-90", "Puts together the band Evergreen with Moby, DJ Keoki and his wife Jennifer"],
       ["Early 90s", "Has the microphone at Red Zone the night 'Anna Banana' walks on stage"],
-      ["Later", "Writes about nightlife; interviews Rudolf Piper about his favourite club"],
+      ["80s-90s", "Runs clubs: the Limelight, the Tunnel, Club USA, Palladium, Red Zone, the World"],
+      ["Later", "Designs bars and clubs; writes about nightlife (Good Night Mr. Lewis, BlackBook); interviews Rudolf Piper about his favourite club"],
     ],
     liftedUp: ["James St. James", "Lincoln Palsgrove IV", "Moby"],
     rooms: ["The World", "Underground", "Palladium", "Red Zone", "Mudd Club"],
@@ -1318,6 +1419,15 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
     ],
   },
   "gabriel-rotello": {
+    // Living people baseline, run 10 Dec 2026 (daily patch): videos found on YouTube 10 Dec 2026, each description read and
+    // embedding checked; `at` = the A–Z places the description names.
+    // Lisa's YouTube playlist, same order, PUBLIC (Voting Everyone), made 10 Dec 2026.
+    playlist: "https://www.youtube.com/playlist?list=PLQFeN0mCt41I",
+    videos: [
+      { id: "mpPG9y0JaQ0", title: "Gabriel Rotello talks to James St. James about OutWeek (WOWPresents)" },
+      { id: "9O9AOrFHt0U", title: "The Strange History of Don't Ask, Don't Tell (2011) - the HBO trailer" },
+    ],
+    workVideos: { "OutWeek": "mpPG9y0JaQ0", "The Strange History of Don't Ask, Don't Tell": "9O9AOrFHt0U" },
     story:
       "Musician who ran the Downtown Dukes and Divas revues, then founded OutWeek and hired Michelangelo Signorile; he put Tish (Brian Belovitch) on stage, and James St. James says Gabriel was one of the people who got him help in the 80s.",
     timeline: [
@@ -1329,6 +1439,7 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
       ["1991", "OutWeek folds"],
       ["1997", "Publishes Sexual Ecology"],
       ["Later", "Makes documentaries for HBO and the History Channel, several with World of Wonder"],
+      ["2011", "Produces The Strange History of Don't Ask, Don't Tell, World of Wonder's film for HBO"],
     ],
     liftedUp: ["Michelangelo Signorile", "Brian Belovitch", "James St. James"],
     rooms: ["OutWeek", "Downtown Dukes and Divas", "Limelight"],

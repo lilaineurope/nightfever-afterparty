@@ -633,6 +633,46 @@ const RUN_9DEC: [string, string, MadeRole, number?][] = [
 ];
 for (const [who, work, role, year] of RUN_9DEC) (MADE_BY[work] ??= []).push(m(who, role, year));
 
+// Living people baseline, run 10 Dec 2026 (daily patch): the work these pages tell, as tiles in their work box. Sources:
+// Wikipedia (Kenny Scharf: Customized Appliances at Club 57 1981, the Cosmic Cavern at the Tunnel 1996; Rize; Grace Jones);
+// artnet "The Lost Masterpieces of New York's Palladium Nightclub" (the Kenny Scharf room, c. 1985); Dangerous Minds (Keith
+// Haring painted Grace Jones for her show at the Paradise Garage); Steve Lewis's own bio on VinePair (clubs he operated:
+// Limelight, Tunnel, the World, Club USA, Palladium, Red Zone); TV Guide credits (Gabriel Rotello produced The Strange
+// History of Don't Ask, Don't Tell); and the episodes (LaChapelle's Love Ball house S04E04, his shoots with Daphne S04E01,
+// Kenny's Love Ball trophy S02E03 and Club USA art S06E02, Grace's Halloween concert S06E02, Gabriel's
+// Downtown Dukes and Divas S02E10, Steve Lewis at the Underground S02E01 and on the World door S06E06).
+const RUN_10DEC: [string, string, MadeRole, number?][] = [
+  ["David LaChapelle", "Interview magazine", "Photographer - his first job, from Andy Warhol"],
+  ["David LaChapelle", "Love Ball", "Dressed a house for the competition"],
+  ["David LaChapelle", "J.Lo video shoot with LaChapelle", "Directed it"],
+  ["David LaChapelle", "Tatler couture backstage shoot with LaChapelle", "Shot it"],
+  ["Grace Jones", "Paradise Garage", "On stage there, body-painted by Keith Haring"],
+  ["Grace Jones", "Grace Jones's Halloween concert at the Sound Factory", "Sang it, two hours", 1989],
+  ["Grace Jones", "Grace Jones party at the Palladium", "Her party"],
+  // Rule 5: the places her, his and their videos show them working (YouTube descriptions, 10 Dec 2026).
+  ["Grace Jones", "Palladium", "On stage there, New Year's Eve", 1991],
+  ["Iggy Pop", "Max's Kansas City", "On stage there with the Stooges"],
+  ["Iggy Pop", "The Ritz", "On stage there", 1986],
+  ["David LaChapelle", "Studio 54", "Worked there when he was starting out"],
+  ["Cher", "The RuPaul Show", "A guest on it"],
+  ["Kenny Scharf", "Club 57", "Showed Customized Appliances there", 1981],
+  ["Kenny Scharf", "Palladium", "Made the Kenny Scharf room", 1985],
+  ["Kenny Scharf", "Love Ball", "Made one of the trophies", 1989],
+  ["Kenny Scharf", "Club USA", "Made art for it"],
+  ["Kenny Scharf", "Tunnel", "Made the Cosmic Cavern", 1996],
+  ["Kenny Scharf", "Club 57 exhibition at MoMA", "His work in it", 2017],
+  ["Steve Lewis", "Underground", "Ran it"],
+  ["Steve Lewis", "The World", "Ran it; set the door rules"],
+  ["Steve Lewis", "Steve Lewis's door rules at the World", "Made them"],
+  ["Steve Lewis", "Palladium", "Ran it"],
+  ["Steve Lewis", "Limelight", "Ran it"],
+  ["Steve Lewis", "Tunnel", "Ran it"],
+  ["Steve Lewis", "Club USA", "Ran it"],
+  ["Steve Lewis", "Red Zone", "Ran it"],
+  ["Gabriel Rotello", "Downtown Dukes and Divas", "Produced it", 1985],
+];
+for (const [who, work, role, year] of RUN_10DEC) (MADE_BY[work] ??= []).push(m(who, role, year));
+
 /** Works by people on the site that no guest drops on the show, so they have no Library or A–Z card yet. Shown in the
  *  same box without a link, marked "not on the show yet". Only works the person's own page already names. */
 export type OtherWork = {
@@ -698,7 +738,8 @@ export const OTHER_WORKS: Record<string, OtherWork[]> = {
   "Jackie Curtis": [{ title: "Glamour, Glory and Gold", kind: "Play", role: "Wrote it", year: 1967 }],
   "Candy Darling": [{ title: "Glamour, Glory and Gold", kind: "Play", role: "Starred in it", year: 1967 }],
   "Ethyl Eichelberger": [{ title: "Leer", kind: "Play", role: "Wrote it", year: 1984 }],
-  "David LaChapelle": [{ title: "Rize", kind: "Film", role: "Directed it", year: 2005 }],
+  // Rize gets its page (living people baseline run 10 Dec 2026, rule 6): Wikipedia "Rize (film)".
+  "David LaChapelle": [{ title: "Rize", kind: "Film", role: "Directed it", year: 2005, card: "Film" }],
   "Herb Ritts": [
     { title: "Madonna, 'Cherish' video", kind: "Music", role: "Directed it", year: 1989 },
     { title: "Chris Isaak, 'Wicked Game' video", kind: "Music", role: "Directed it", year: 1991 },
@@ -786,6 +827,33 @@ export const OTHER_WORKS: Record<string, OtherWork[]> = {
     { title: "Junior Vasquez – 'X'", kind: "Music", role: "Produced it", year: 1994, card: "Music" },
     { title: "Junior Vasquez – 'If Madonna Calls'", kind: "Music", role: "Produced it", year: 1996, card: "Music" },
   ],
+  // Living people baseline, run 10 Dec 2026 (rule 6: "if page doesn't exist for the item, create one and use the item's
+  // baseline"): work their pages name, each with a page of its own. Facts: Wikipedia (Calling Your Name; Nightclubbing and
+  // Slave to the Rhythm, the Grace Jones albums; A View to a Kill; Grace Jones: Bloodlight and Bami; The Idiot; Believe;
+  // Moonstruck; Freedom! '90; Bouncing Off the Satellites; Kenny Scharf (When Worlds Collide); Kramer vs. Kramer; The Iron
+  // Lady) and TV Guide's credits for The Strange History of Don't Ask, Don't Tell.
+  "Marilyn": [{ title: "Marilyn – 'Calling Your Name'", kind: "Music", role: "Sang it, co-wrote it", year: 1983, card: "Music" }],
+  "Grace Jones": [
+    { title: "Grace Jones – Nightclubbing", kind: "Music", role: "Made it", year: 1981, card: "Music" },
+    { title: "A View to a Kill", kind: "Film", role: "In it, as May Day", year: 1985, card: "Film" },
+    { title: "Grace Jones – Slave to the Rhythm", kind: "Music", role: "Made it", year: 1985, card: "Music" },
+    { title: "Grace Jones: Bloodlight and Bami", kind: "Film", role: "About her", year: 2017, card: "Film" },
+  ],
+  "Iggy Pop": [{ title: "Iggy Pop – The Idiot", kind: "Music", role: "Made it, with David Bowie", year: 1977, card: "Music" }],
+  "Cher": [
+    { title: "Moonstruck", kind: "Film", role: "Starred in it (Oscar, best actress)", year: 1987, card: "Film" },
+    { title: "Cher – 'Believe'", kind: "Music", role: "Sang it", year: 1998, card: "Music" },
+  ],
+  "Naomi Campbell": [{ title: "George Michael – 'Freedom! '90'", kind: "Music", role: "In the video", year: 1990, card: "Music" }],
+  "Kenny Scharf": [
+    { title: "The B-52's – Bouncing Off the Satellites", kind: "Music", role: "Painted the cover", year: 1986, card: "Music" },
+    { title: "Kenny Scharf: When Worlds Collide", kind: "Film", role: "About him", year: 2020, card: "Film" },
+  ],
+  "Meryl Streep": [
+    { title: "Kramer vs. Kramer", kind: "Film", role: "In it (Oscar, supporting actress)", year: 1979, card: "Film" },
+    { title: "The Iron Lady", kind: "Film", role: "Starred in it (Oscar, best actress)", year: 2011, card: "Film" },
+  ],
+  "Gabriel Rotello": [{ title: "The Strange History of Don't Ask, Don't Tell", kind: "Film", role: "Produced it", year: 2011, card: "Film" }],
   // Living people baseline, run 9 Dec 2026: work their timelines name, with pages of their own (Wikipedia: Karma Chameleon,
   // Culture Club's 1983 number one; Videodrome, David Cronenberg's 1983 film with Debbie Harry as Nicki Brand).
   "Boy George": [{ title: "Culture Club – 'Karma Chameleon'", kind: "Music", role: "Sang it, co-wrote it", year: 1983, card: "Music" }],
