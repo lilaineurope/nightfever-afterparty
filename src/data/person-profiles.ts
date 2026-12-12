@@ -1350,11 +1350,29 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
       ["90s", "Mathu and Zaldy: Susanne Bartsch's invitations and presentations at Club USA"],
       ["90s", "Make-up for Steven Meisel and Steven Klein shoots, bringing drag make-up into fashion"],
       ["Early 90s", "With Zaldy, creates RuPaul's look for his first album and video"],
+      ["1996-98", "Make-up and hair on The RuPaul Show"],
+      ["2009", "Make-up designer on Michael Jackson's This Is It"],
       ["2009-17", "Creative and consulting producer on RuPaul's Drag Race"],
+      ["2012-16", "Creative producer on RuPaul's Drag Race All Stars"],
       ["2015", "Emmy nomination for his Drag Race make-up"],
     ],
     liftedUp: ["Zaldy"],
     rooms: ["Club USA", "RuPaul's Drag Race"],
+    // Living people baseline, run 11 Dec 2026: videos found on YouTube, each description read; `at` = the A–Z places it names.
+    // Lisa's YouTube playlist of the same videos, PUBLIC (11 Dec 2026), Voting Everyone.
+    playlist: "https://www.youtube.com/playlist?list=PLCZ0iArvnu4c",
+    videos: [
+      { id: "Ogc1PXk0oIU", title: "James St. James and Mathu Andersen: Transformations (WOWPresents, 2013)" },
+      { id: "deCuyKqfJFc", title: "Mathu turns James into a cat lady: Transformations (WOWPresents, 2013)" },
+      { id: "qOaTzD5mWVk", title: "Mathu turns James into a skeleton: Transformations, Halloween edition (WOWPresents, 2013)" },
+      { id: "rZ-rpMWdtDs", title: "Raja draws Mathu, who tells how he started as a make-up artist (Raja Drawja, WOWPresents, 2014)" },
+      { id: "qnSFkUhqS74", title: "Mathu on his inspirations and working with RuPaul (Alyssa's Secret, WOWPresents, 2016)" },
+      { id: "0WMy4BmjGAw", title: "Mathu, the man behind RuPaul's looks, on Hey Qween with Jonny McGovern (2015)" },
+      { id: "HimjgSzVujg", title: "Mathu plays Look at Huh on Hey Qween (2015)" },
+      { id: "oSCSvV8klRg", title: "The opening of The Instagram Art of Mathu Andersen, with RuPaul and James St. James (2014)" },
+      { id: "4nTl4Rmf6AI", title: "RuPaul – 'Supermodel (You Better Work)', the look Mathu made with Zaldy (Tommy Boy)" },
+    ],
+    workVideos: { "RuPaul – 'Supermodel (You Better Work)'": "4nTl4Rmf6AI" },
     said: [
       { episode: "s04e04", who: "Zaldy", time: "00:28:52", quote: "Mathu was working with Steven Meisel, Steven Klein, you know, like that was what was also happening in fashion: this drag make-up. So, in a way, Mathu was bridging the fashion and the drag, and sort of like smashing them together." },
       { episode: "s04e04", who: "Zaldy", time: "00:47:44", quote: "Ru said to Mathu and me, do you want to help create this icon, the look? And we were like, of course, whatever this all means. And that's really where it was born." },
@@ -1370,10 +1388,16 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
       ["90s", "Lives at the Hotel 17 with Richie Rich, Brooke and Amanda Lepore"],
       ["1998", "Works on the Party Monster documentary, on Linda's recommendation"],
       ["After", "Moves to LA to work for World of Wonder; Linda tells him to go for it"],
-      ["Later", "Co-executive producer of Drag Race in the US, UK, Canada and Down Under"],
+      ["2018-21", "Senior producer of RuPaul's Drag Race"],
+      ["From 2022", "Co-executive producer of Drag Race in the US, UK, Canada and Down Under"],
     ],
     liftedUp: [],
     rooms: ["Hotel 17", "World of Wonder", "RuPaul's Drag Race"],
+    // Living people baseline, run 11 Dec 2026: videos found on YouTube, each description read; `at` = the A–Z places it names.
+    videos: [
+      { id: "4THoHFfHyG0", title: "Drag Race's producers, Thairin among them, take the PGA award for competition television (2024)" },
+    ],
+    workVideos: { "RuPaul's Drag Race": "4THoHFfHyG0" },
     said: [
       { episode: "s04e08", who: "James St. James", time: "00:03:10", quote: "Thairin would follow and do it all night long with you and Brooke. And then when Thairin moved to LA and started at Drag Race, he would say it to RuPaul. He'd say it to Michelle Visage. He'd say it to all the queens." },
       { episode: "s02e09", who: "Linda Simpson", time: "00:52:05", quote: "Thairin was very enthusiastic about the scene and dived in head first. Not just the drag queen stuff, but certainly the club kids' scene, too." },
@@ -1445,6 +1469,7 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
       ["1944", "Born 28 May in Brooklyn"],
       ["1983-89", "US Attorney for the Southern District of New York, going after Wall Street"],
       ["1994", "Becomes mayor; the quality-of-life campaign begins"],
+      ["1997", "Hosts Saturday Night Live, 22 November"],
       ["1996", "After Angel Melendez's killing, the crackdown on nightlife hardens, Michael Musto says"],
       ["Late 90s", "Task force, undercover buys and nuisance-abatement closings at Peter Gatien's clubs, then his federal trial"],
       ["2001", "Leaves office"],
@@ -1452,6 +1477,11 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
     ],
     liftedUp: [],
     rooms: [],
+    // Living people baseline, run 11 Dec 2026: videos found on YouTube, each description read; `at` = the A–Z places it names.
+    videos: [
+      { id: "adI_M-nQw-E", title: "Mayor Rudy Giuliani's Saturday Night Live monologue, 22 November 1997 (NBC)" },
+    ],
+    workVideos: { "Saturday Night Live": "adI_M-nQw-E" },
     said: [
       { episode: "s01e02", who: "Michael Musto", time: "00:35:21", quote: "Another horror of Angel's death is not just the loss of life. It fed into the Giuliani crackdowns of, look, nightlife is full of bad people. Nightlife is full of drug dealers." },
       { episode: "s01e07", who: "Rudolf Piper", time: "00:05:46", quote: "The crowds and the music and the whole spirit of New York started to change. And then came Giuliani. I just felt that my time, my stint in New York was over." },
@@ -1510,6 +1540,16 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
     ],
     liftedUp: [],
     rooms: ["Paper", "Heatherette"],
+    // Living people baseline, run 11 Dec 2026: videos found on YouTube, each description read; `at` = the A–Z places it names.
+    // Lisa's YouTube playlist of the same videos, PUBLIC (11 Dec 2026), Voting Everyone.
+    playlist: "https://www.youtube.com/playlist?list=PLNRp60UkLoMc",
+    videos: [
+      { id: "41C8CbMyFDo", title: "Keeping Up with the Kardashians, season 1 trailer (2007)" },
+      { id: "vb6HtadThDk", title: "Kim's first interview for Keeping Up with the Kardashians, 2007 (E!)" },
+      { id: "pqIJf9r3m_A", title: "Fashion Week: Kim with Jenna Jameson at the Heatherette show, spring 2008 collection" },
+      { id: "ggRN8_mjDN0", title: "Kim on running SKIMS (TIME100 Companies, 2023)" },
+    ],
+    workVideos: { "Keeping Up with the Kardashians": "41C8CbMyFDo", "Heatherette": "pqIJf9r3m_A" },
     said: [
       { episode: "s04e02", who: "Mickey Boardman", time: "00:44:42", quote: "She pulled up and she was great. She said, sorry I'm late, even though she was not late. And she walked in and she said, I'm really excited about this. I'll stay as long as you need. If we're gonna do this, let's really do it. And we were like, we're home." },
       { episode: "s04e02", who: "Mickey Boardman", time: "00:49:47", quote: "She was like a dream. She got it immediately, and opened like 50 bottles of champagne. She's one of the easiest people I've ever worked with and the nicest." },
@@ -1533,6 +1573,18 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
     ],
     liftedUp: [],
     rooms: ["Squeezebox", "Pyramid Club"],
+    // Living people baseline, run 11 Dec 2026: videos found on YouTube, each description read; `at` = the A–Z places it names.
+    // Lisa's YouTube playlist of the same videos, PUBLIC (11 Dec 2026), Voting Everyone.
+    playlist: "https://www.youtube.com/playlist?list=PLHJoVzO28-as",
+    videos: [
+      { id: "MtfqOP2Un6M", title: "John Waters's life in parties (W Magazine, 2025)" },
+      { id: "l4l5JDICmcI", title: "RuPaul Drives... John Waters (WOWPresents, 2014)" },
+      { id: "uxRjVLluHuk", title: "John Waters on Serial Mom and his other films, 1994 interview" },
+      { id: "-VzSiilYSKs", title: "John Waters's no-smoking cinema PSA (Academy Film Archive)" },
+      { id: "z1DU0Vs2pq0", title: "Pink Flamingos (1972) - the original trailer" },
+      { id: "ndt-QtXDxzc", title: "Polyester (1981) - the original trailer" },
+    ],
+    workVideos: { "Pink Flamingos": "z1DU0Vs2pq0", "Polyester": "ndt-QtXDxzc" },
     said: [
       { episode: "s04e07", who: "Trey Speegle", time: "00:04:28", quote: "When I did Straight to Hell at the Pyramid, John Waters was one of the first people to do the show. And he came to that apartment and I made Mexican food for him and his boyfriend." },
       { episode: "s04e07", who: "Trey Speegle", time: "00:50:45", quote: "At his 90th birthday party, John Waters was sitting at his feet. And there were people kind of surrounding him as though Oscar Wilde had just come back." },
@@ -1555,6 +1607,16 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
     ],
     liftedUp: [],
     rooms: ["Savage", "The Building", "Red Zone", "Quick", "The World"],
+    // Living people baseline, run 11 Dec 2026: videos found on YouTube, each description read; `at` = the A–Z places it names.
+    // Lisa's YouTube playlist of the same videos, PUBLIC (11 Dec 2026), Voting Everyone.
+    playlist: "https://www.youtube.com/playlist?list=PLB-vdvpEznU0",
+    videos: [
+      { id: "QdsVxo9RPu4", title: "Behind the velvet rope with Kenny Kenny, on Susanne Bartsch's door at the Copacabana (Nelson Sullivan)", at: ["Copacabana"] },
+      { id: "pZlBwKTiWbk", title: "Good advice from Kenny Kenny and Armand in Greenwich Village (Nelson Sullivan)", at: ["Greenwich Village"] },
+      { id: "p_0KZ3Yj6Q0", title: "Club Kid, Kenny Kenny: a profile of the artist (Retro Room, 2017)" },
+      { id: "yVx_zQFY984", title: "Kenny Kenny in 2003, a photographer's muse (Club Kids & Fashion)" },
+    ],
+    workVideos: { "Copacabana": "QdsVxo9RPu4" },
     said: [
       { episode: "s02e03", who: "James St. James", time: "00:33:42", quote: "When you got to the door and you saw Kenny there, you knew, oh, this is how we have to dress to get in." },
       { episode: "s02e03", who: "Susanne Bartsch", time: "00:33:31", quote: "But Kenny was making jewelry. And I liked how he looked. I said, hey, Kenny, come through the door. Get away from that jewelry and do my door." },
@@ -1577,6 +1639,19 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
     ],
     liftedUp: [],
     rooms: ["Jackie 60", "Night of a Thousand Stevies"],
+    // Living people baseline, run 11 Dec 2026: videos found on YouTube, each description read; `at` = the A–Z places it names.
+    // Lisa's YouTube playlist of the same videos, PUBLIC (11 Dec 2026), Voting Everyone.
+    playlist: "https://www.youtube.com/playlist?list=PLXsml2yUVcEM",
+    videos: [
+      { id: "449DD26iOfE", title: "Stevie Nicks's message for Night of 1000 Stevies 21, 2011 (jackiefactory)", at: ["Night of a Thousand Stevies"] },
+      { id: "UmPgMc3R8zg", title: "Stevie Nicks – 'Edge of Seventeen' (official video, from Bella Donna)" },
+      { id: "Y3ywicffOj4", title: "Fleetwood Mac – 'Dreams', Stevie's song from Rumours, live in Paris 1980" },
+      { id: "08B6RKTs2m8", title: "Stevie on the Bella Donna project, ABC interview 1981" },
+      { id: "lLaWDjNLC_4", title: "Fleetwood Mac interview with Lindsey Buckingham, Stevie Nicks and Christine McVie, 1977" },
+      { id: "gaHK0ZHf7kk", title: "Night of 1,000 Stevies on stage in 360 (The New York Times, 2017)", at: ["Night of a Thousand Stevies"] },
+      { id: "xSZCEjFGS5k", title: "Inside Night of 1000 Stevies, its 25th year (Rolling Stone, 2015)", at: ["Night of a Thousand Stevies"] },
+    ],
+    workVideos: { "Night of a Thousand Stevies": "449DD26iOfE", "Fleetwood Mac – Rumours": "Y3ywicffOj4", "Stevie Nicks – Bella Donna": "UmPgMc3R8zg" },
     said: [
       { episode: "s06e03", who: "Chi Chi Valenti", time: "00:55:57", quote: "I happened to be out at my first Stevie Nicks concert, and I ran into Dean Johnson, Joey Arias, and several other people from the whole drag performance scene in New York, and they were all Stevie fans. So I was like, we should do this Stevie Nicks night. And it just really caught on and became an annual." },
       { episode: "s06e03", who: "Chi Chi Valenti", time: "00:57:09", quote: "From being a club that had maybe 100, 150 people at it, there were an additional like 40 or 50 Stevie fans there who knew every word, were wearing shawls, had tambourines." },
@@ -1601,6 +1676,16 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
     ],
     liftedUp: [],
     rooms: ["Mudd Club"],
+    // Living people baseline, run 11 Dec 2026: videos found on YouTube, each description read; `at` = the A–Z places it names.
+    // Lisa's YouTube playlist of the same videos, PUBLIC (11 Dec 2026), Voting Everyone.
+    playlist: "https://www.youtube.com/playlist?list=PLIRLn5Yha_tw",
+    videos: [
+      { id: "S8NUp4S8jGc", title: "Ross Bleckner: Remember Me - trailer (Checkerboard Films)" },
+      { id: "1kNlZDfiNF4", title: "How Ross Bleckner addresses AIDS in his art (Big Think, 2012)" },
+      { id: "Pu6Xj9g2KJE", title: "Ross Bleckner on his daily routine in the studio (Big Think, 2012)" },
+      { id: "_n-WuUHfYf4", title: "Ross Bleckner on contemporary art (Big Think, 2012)" },
+      { id: "XrmWKCrLj00", title: "David S. Rubin talks with Ross Bleckner, part 1 (San Antonio Museum of Art, 2012)" },
+    ],
     said: [
       { episode: "s06e03", who: "Johnny Dynell", time: "00:24:25", quote: "Ross Bleckner, the artist, the painter, he owned the building. And he lived on the top floor and had a studio on the floor below. For a while, I lived in his painting studio. And that's where I was when we met." },
       { episode: "s02e11", who: "Richard Boch", time: "00:22:39", quote: "Ross bought the building maybe one or two years before the Mudd Club opened. He signed the lease with Steve Mass when they were looking for a space." },
@@ -1622,6 +1707,15 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
     ],
     liftedUp: [],
     rooms: ["Love Ball", "Wigstock"],
+    // Living people baseline, run 11 Dec 2026: videos found on YouTube, each description read; `at` = the A–Z places it names.
+    // Lisa's YouTube playlist of the same videos, PUBLIC (11 Dec 2026), Voting Everyone.
+    playlist: "https://www.youtube.com/playlist?list=PLDWmD5QpygRU",
+    videos: [
+      { id: "mDkt0UGue0U", title: "Mr. Pearl with Dita Von Teese, a fashion film by Diane Pernet" },
+      { id: "9orVczC2k8U", title: "Mr. Pearl talks to Diane Pernet (A Shaded View, 2009)" },
+      { id: "_X8uFIdWYXs", title: "Mr. Lacroix's Pearls, by Diane Pernet and Matthew Hawkins (2009)" },
+      { id: "sGswUvUsOXw", title: "Fashion intervention: Mr. Pearl and Diane Pernet (2012)" },
+    ],
     said: [
       { episode: "s02e03", who: "Susanne Bartsch", time: "00:52:51", quote: "Mr. Pearl stuff. It's just the craftsmanship and how you feel in it. It's just amazing. And Mr. Pearl, may I say, I was the first person who ordered and had Mr. Pearl make a corset, just so you know. First." },
       { episode: "s02e03", who: "James St. James", time: "00:53:07", quote: "Mr. Pearl is one of those great characters. There needs to be a documentary about Mr. Pearl." },
@@ -1633,18 +1727,33 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
   tabboo: {
     first: "Tabboo!",
     story:
-      "Pyramid star and painter, born Stephen Tashjian, who said yes to Linda Simpson's Pride float, gave her the name Linda and painted the cover of Deee-Lite's World Clique.",
+      "Pyramid star and painter, born Stephen Tashjian, who said yes to Linda Simpson's Pride float, gave her the name Linda and did the hand lettering on Deee-Lite's World Clique.",
     timeline: [
       ["1959", "Born Stephen Tashjian in Leicester, Massachusetts"],
       ["80s", "A Pyramid Club drag star, sharing a flat with Happyface"],
       ["1986", "Says yes to Linda Simpson's Pyramid float for the Pride parade"],
       ["Late 80s", "Suggests the name Linda when Linda Simpson starts doing drag"],
       ["Late 80s", "Lip-syncs Alice Cooper in drippy eye make-up and a 60s Cher wig; Miss Guy decides that's what she wants to do"],
-      ["1990", "Paints the cover of Deee-Lite's World Clique"],
+      ["1990", "Hand lettering on the cover of Deee-Lite's World Clique, art-directed by Nick Egan"],
       ["1995", "In Wigstock: The Movie"],
     ],
     liftedUp: ["Linda Simpson"],
     rooms: ["Pyramid Club", "Wigstock"],
+    // Living people baseline, run 11 Dec 2026: videos found on YouTube, each description read; `at` = the A–Z places it names.
+    // Lisa's YouTube playlist of the same videos, PUBLIC (11 Dec 2026), Voting Everyone.
+    playlist: "https://www.youtube.com/playlist?list=PLaZPHrVYYyno",
+    videos: [
+      { id: "KvEb9jU8O5M", title: "Tabboo! - 'It's Natural', from Wigstock: The Movie (1995)", at: ["Wigstock"] },
+      { id: "MXPSVIGwgWg", title: "Tabboo!'s rap attack at the Pyramid Club (Nelson Sullivan)", at: ["Pyramid Club"] },
+      { id: "NxDvN7mxtEs", title: "The history of the Pyramid Club, part 2: Tabboo! and Audrey White, at its 5th birthday, 1986 (Nelson Sullivan)", at: ["Pyramid Club"] },
+      { id: "qYX_EziH3-I", title: "Hattie Hathaway with Tabboo! on percussion at the Pyramid Club's 7th birthday (Nelson Sullivan)", at: ["Pyramid Club"] },
+      { id: "tts1rjDhaOI", title: "Tabboo!'s puppet show in the chapel at Limelight (Nelson Sullivan)", at: ["Limelight"] },
+      { id: "WViX5LejCto", title: "Tabboo! at Kenny Kenny's party at Happy Valley, 2006 (Alice O'Malley)", at: ["Happy Valley (New York)"] },
+      { id: "fdaL_xscqIs", title: "Kembra Pfahler visits Stephen Tashjian aka Tabboo! (2025)" },
+      { id: "6lANna2EURs", title: "Tabboo! and Pamela Sneed on Tabboo!: Early Works (The Brooklyn Rail, 2025)" },
+      { id: "etviGf1uWlg", title: "Deee-Lite – 'Groove Is in the Heart', from World Clique (official video)" },
+    ],
+    workVideos: { "Wigstock: The Movie": "KvEb9jU8O5M", "Pyramid Club": "MXPSVIGwgWg", "Limelight": "tts1rjDhaOI", "Deee-Lite – World Clique": "etviGf1uWlg" },
     said: [
       { episode: "s02e09", who: "Linda Simpson", time: "00:17:44", quote: "Trey said, why don't you call up Stephen Tashjian, which is Tabboo!'s real name. And so I called up Tabboo! and I said I had this idea for a float, and he was receptive. And so we created this crazy float with mostly people from the Pyramid." },
       { episode: "s02e09", who: "Linda Simpson", time: "00:18:54", quote: "I didn't really even have a name at first, and so, finally, Tabboo! just suggested Linda. My real last name is Simpson. Thank you, Tabboo!, for giving me a Midwestern name." },

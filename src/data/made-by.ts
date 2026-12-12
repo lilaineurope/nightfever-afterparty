@@ -544,6 +544,48 @@ const WROTE_FOR: [string, string, MadeRole, number?][] = [
 ];
 for (const [who, paper, role, year] of WROTE_FOR) (MADE_BY[paper] ??= []).push(m(who, role, year));
 
+// Living people baseline, run 11 Dec 2026 (daily patch): the work these pages tell, as tiles in their work box. Sources:
+// Wikipedia (Mathu Andersen: make-up and hair on The RuPaul Show 1996-98, creative producer of Drag Race All Stars from 2012,
+// make-up designer of This Is It 2009; Rudy Giuliani hosted Saturday Night Live, 22 Nov 1997; Ross Bleckner: the Mudd Club
+// in his building at 77 White Street; Mr. Pearl: a human bustle on Leigh Bowery's Love Ball costume, 1989; Stephen Tashjian:
+// Wigstock: The Movie 1995, the Pyramid Club and Wigstock stages); the Television Academy (Thairin Smothers: senior producer
+// of Drag Race 2018-21, co-executive producer from 2022); and the episodes (Zaldy on Mathu and RuPaul's look S04E04, the
+// Mathu and Zaldy presentation at Club USA S01E06, Kim at Heatherette S04E08, Trey Speegle's Straight to Hell night
+// S04E07, Kenny Kenny's doors S02E03/S02E07/S05E07b, Stevie's video for Jackie 60 S06E03, James on Mr. Pearl's Wigstock
+// butterfly S04E04, Linda Simpson and Tabboo!'s Pride float S02E09).
+const RUN_11DEC: [string, string, MadeRole, number?][] = [
+  ["Mathu Andersen", "RuPaul – 'Supermodel (You Better Work)'", "Made RuPaul's look, with Zaldy", 1992],
+  ["Mathu Andersen", "The RuPaul Show", "Make-up and hair", 1996],
+  ["Mathu Andersen", "RuPaul's Drag Race All Stars", "Creative producer", 2012],
+  ["Mathu Andersen", "Club USA", "Presentations there, with Zaldy"],
+  ["Mathu Andersen", "This Is It tour", "Make-up designer for the This Is It film", 2009],
+  ["Thairin Smothers", "RuPaul's Drag Race", "Senior producer, then co-executive producer", 2018],
+  ["Rudy Giuliani", "Saturday Night Live", "Hosted it", 1997],
+  ["Kim Kardashian", "Break the Internet (Paper, 2014)", "The cover star", 2014],
+  ["Kim Kardashian", "Heatherette", "Walked in its show"],
+  ["John Waters", "Straight to Hell night at the Pyramid", "One of its first speakers"],
+  ["John Waters", "Hairspray", "Made the 1988 film it is based on"],
+  ["Kenny Kenny", "Savage", "On the door, for Susanne Bartsch"],
+  ["Kenny Kenny", "The Building", "On the door"],
+  ["Kenny Kenny", "Red Zone", "On the door, with Lincoln Palsgrove"],
+  ["Kenny Kenny", "Quick", "On the door"],
+  ["Stevie Nicks", "Night of a Thousand Stevies", "Made a video for it"],
+  ["Ross Bleckner", "Mudd Club", "Owned the building; signed the lease"],
+  ["Mr. Pearl", "Love Ball", "A human bustle on Leigh Bowery's look", 1989],
+  ["Mr. Pearl", "Wigstock", "Made the butterfly"],
+  ["Tabboo!", "Pyramid Club", "On stage there"],
+  ["Tabboo!", "Pyramid float at the Pride parade", "Made it, with Linda Simpson", 1986],
+  ["Tabboo!", "Wigstock", "On stage there"],
+  ["Tabboo!", "Wigstock: The Movie", "In it", 1995],
+  // Rule 5: places their videos show them working (YouTube descriptions, 11 Dec 2026): Nelson Sullivan's tapes of Kenny Kenny
+  // on Susanne Bartsch's door at the Copacabana and of Tabboo!'s puppet show in the Limelight chapel; Alice O'Malley's tape
+  // of Kenny Kenny's party at Happy Valley, 2006.
+  ["Kenny Kenny", "Copacabana", "On the door, for Susanne Bartsch"],
+  ["Kenny Kenny", "Happy Valley (New York)", "His party there", 2006],
+  ["Tabboo!", "Limelight", "Put on a puppet show in the chapel"],
+];
+for (const [who, work, role, year] of RUN_11DEC) (MADE_BY[work] ??= []).push(m(who, role, year));
+
 // Living people baseline, run 9 Dec 2026 (daily patch; Lisa 5 Dec 2026: "apply baseline to all people pages"): the work
 // these pages tell, as tiles in their work box. Sources: Colleen Weinstein's own account in PIN-UP 27 (the rooms she
 // designed for Arthur Weinstein's clubs); Wikipedia (Madonna's "Everybody": first sung live at Haoui Montaug's No Entiendes
@@ -724,6 +766,19 @@ export const OTHER_WORKS: Record<string, OtherWork[]> = {
     { title: "Screamin' Rachael – 'The Real Thing'", kind: "Music", role: "Sang it" }, // S05E09: video shot at the World
     { title: "Trax Records", kind: "Music", role: "Runs it" },
   ],
+  // Living people baseline, run 11 Dec 2026 (rule 6: a work their page names, without a page yet, gets one on its kind's
+  // baseline). Facts: Wikipedia (Pink Flamingos; Polyester; Rumours; Bella Donna; World Clique: hand lettering by Tabboo!,
+  // art direction and design by Nick Egan; Keeping Up with the Kardashians).
+  "John Waters": [
+    { title: "Pink Flamingos", kind: "Film", role: "Wrote and directed it", year: 1972, card: "Film" },
+    { title: "Polyester", kind: "Film", role: "Wrote and directed it", year: 1981, card: "Film" },
+  ],
+  "Stevie Nicks": [
+    { title: "Fleetwood Mac – Rumours", kind: "Music", role: "Sang on it, wrote 'Dreams'", year: 1977, card: "Music" },
+    { title: "Stevie Nicks – Bella Donna", kind: "Music", role: "Made it, her first solo album", year: 1981, card: "Music" },
+  ],
+  "Tabboo!": [{ title: "Deee-Lite – World Clique", kind: "Music", role: "Hand lettering on the cover", year: 1990, card: "Music" }],
+  "Kim Kardashian": [{ title: "Keeping Up with the Kardashians", kind: "TV", role: "Starred in it", year: 2007, card: "TV" }],
   // Living people baseline, run 9 Dec 2026 (rule 6: "if page doesn't exist for the item, create one"): his three singles get
   // record pages (card "Music", sleeve + story); Wikipedia "Junior Vasquez" and "If Madonna Calls".
   "Junior Vasquez": [
