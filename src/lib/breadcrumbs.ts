@@ -49,7 +49,8 @@ export function breadcrumbsFor(pathname: string, data?: Record<string, unknown>)
     const view = obj(data?.["view"]);
     const club = obj(view?.["club"]);
     // A party at a club (Lisa, 12 Dec 2026: an event, not a club) sits under its venue when the venue has a page.
-    const held = obj(club?.["heldAt"]);
+    // Every party at a club wears the event header (EVENT BASELINE, 12 Dec 2026): its venue comes from eventHead too.
+    const held = obj(club?.["heldAt"]) ?? obj(obj(view?.["eventHead"])?.["heldAt"]);
     if (held) {
       const at = str(held["slug"]);
       const atName = str(held["name"]);

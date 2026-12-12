@@ -4,7 +4,8 @@
 import { musicPicture, videoThumb } from "@/data/music-media";
 import { clubPhoto, clubPicture } from "@/lib/club-picture";
 import { smallPic } from "@/lib/small-pic";
-import { PARTY_EVENTS } from "@/data/party-events";
+import { EVENT_HELD_AT, PARTY_EVENTS } from "@/data/party-events";
+import type { ClubHead } from "@/data/club-heads";
 import { PLACE_PICTURES } from "@/data/place-pictures";
 import { LOOKS_SHOWN } from "@/data/collections-light";
 import { SHARE_PICTURES } from "@/data/share-pictures";
@@ -408,7 +409,7 @@ function cardView(e: Entity): CardView {
   // 5 Dec 2026: such pages showed no people at all; fixed with the Palladium club baseline).
   // Parties at a club (PARTY_EVENTS, Event since Lisa's 12 Dec 2026 rule) keep "On the list" like the club pages they were.
   const partyAtClub = e.category === "Event" && partyEventSlugs().has(e.slug);
-  const crowd = club ? clubCrowdOf(e, club.stage) : !g && !nightPage && (e.category === "Club" || partyAtClub) ? clubCrowdOf(e, []) : null;
+  const crowd = club ? clubCrowdOf(e, club.stage) : !g && (partyAtClub || (!nightPage && e.category === "Club")) ? clubCrowdOf(e, []) : null;
   // Club header rank (Lisa, 4 Dec 2026, club headers round 2): "#3 most talked about of 304", from the same counts as the Clubs page.
   // A party at a club (heldAt) is not ranked among the clubs; its header still counts its own mentions and AFTERPARTIES.
   const clubRank = club?.heldAt
@@ -561,7 +562,10 @@ function cardView(e: Entity): CardView {
   }
   if (eventLib?.venue) L.card(eventLib.venue.slug);
 
+  const eventHead = partyAtClub && !CLUB_HEADS[e.slug] ? eventHeadOf(e, wall) : null;
+
   return {
+    eventHead,
     wall: wall && wall.length ? wall : null,
     saidMore,
     eventLib,
@@ -727,4 +731,31 @@ function clubRankOf(slug: string): { rank: number; of: number; mentions: number;
 let partySlugs: Set<string> | undefined;
 function partyEventSlugs(): Set<string> {
   return (partySlugs ??= new Set(PARTY_EVENTS.map((n) => entityFor(n)?.slug ?? slugify(n))));
+}
+
+/** EVENT BASELINE (Lisa, 12 Dec 2026: "Squeezebox look for all 42"): a party held at a club wears the event header - the
+ *  Squeezebox header in the AFTERPARTY pink, "★ Event · <where it was held>", a link back to the club. Its ticket is its own
+ *  picture (CLUB_TICKETS), else a typed pink flyer (styleguide: events = real flyer or typed pink flyer). One guest quote when the page has one. Disco 2000, Jackie 60, Squeezebox: own CLUB_HEADS. */
+const OWN_TICKET_LINE: Record<string, string> = { savage: "The Hotel Chelsea sign", "blitz-club": "4 Great Queen Street" };
+function eventHeadOf(e: Entity, wall: SaidBox[] | null): NonNullable<CardView["eventHead"]> {
+  const held = EVENT_HELD_AT[e.slug] ?? CLUB_PROFILES[e.slug]?.heldAt ?? { text: "A party" };
+  // Never a picture another club page already shows (Lisa, 12 Dec 2026, Disco 2000: "don't use pictures which are already on
+  // limelight"): not the host club's photo, and not a ticket the party shares with its club (Panty Girdle = Quick's).
+  const own = CLUB_TICKETS[e.slug];
+  const shared = !!own && !!held.slug && (CLUB_TICKETS[held.slug]?.src === own.src || CLUB_HEADS[held.slug]?.polaroid.src === own.src);
+  const ticket = own && !shared
+    ? { src: own.src, alt: own.alt, w: own.w ?? 760, h: own.h ?? 646, line: OWN_TICKET_LINE[e.slug] ?? held.text, credit: `Picture: ${own.credit}.` }
+    : { src: "", alt: "", w: 760, h: 646, line: held.text, credit: "" };
+  const q = (wall ?? []).find((b) => b.quote);
+  const h: ClubHead = {
+    look: "event",
+    polaroid: { src: ticket.src, alt: ticket.alt, w: ticket.w, h: ticket.h, line: ticket.line },
+    pieces: [],
+    intro: [],
+    ...(q ? { quote: { who: q.who, episode: q.episode, code: q.code.replace(/^S(\d+)E(\d+)\w*$/, "S$1 E$2"), time: q.time, quote: q.quote!, on: q.label ? q.label.charAt(0).toLowerCase() + q.label.slice(1) : "on the show" } } : {}),
+    crowdHeading: "Who went",
+    credit: ticket.credit,
+  };
+  const eps = new Set(e.refs.map((r) => r.episode).filter(Boolean)).size;
+  return { h, heldAt: held, rank: { rank: 0, of: 0, mentions: e.refs.reduce((n, r) => n + r.mentions, 0), episodes: eps } };
 }

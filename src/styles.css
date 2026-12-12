@@ -2349,24 +2349,31 @@ a.jbx-idle { text-decoration: none; }
 .ch-jackie-60 .ch-more { color: #d0021b; }
 .ch-jackie-60 .ch-wall-1 { height: 470px; }
 .ch-jackie-60 .ch-fl1 { left: auto; right: -12px; top: 336px; width: 230px; transform: none; }
-.ch-squeezebox { background-color: #0d0a0c; color: #fff0f8; border-bottom: 3px solid #ff2fa0; }
-.ch-squeezebox { background-image: radial-gradient(ellipse 55% 60% at 78% 0, rgba(255,47,160,.3), transparent 70%), radial-gradient(ellipse 40% 50% at 95% 30%, rgba(255,200,40,.18), transparent 70%); }
-.ch-squeezebox .ch-title { display: flex; gap: 0 16px; flex-wrap: wrap; }
-.ch-squeezebox .ch-title span { font-family: var(--font-flyer); font-size: 80px; line-height: 1; text-transform: uppercase; color: #ff2fa0; text-shadow: 3px 3px 0 #fff, 6px 6px 0 #000; transform: none; }
-.ch-squeezebox .ch-stamp { background: transparent; color: #fff0f8; border-color: #ff2fa0; transform: none; letter-spacing: .14em; font-size: 13px; }
-.ch-squeezebox .ch-label { display: table; background: #ff2fa0; color: #fff; }
-.ch-squeezebox .ch-facts { color: #e3c9d8; }
-.ch-squeezebox .ch-listen { background: #ff2fa0; border-color: #ff2fa0; color: #fff; }
-.ch-squeezebox .ch-share { color: #fff0f8; border-color: #fff0f8; }
-.ch-squeezebox .ch-listen:hover, .ch-squeezebox .ch-share:hover { box-shadow: 0 0 18px #ff2fa0; }
-.ch-squeezebox .ch-q p { font-family: "Covered By Your Grace", cursive; font-size: 26px; line-height: 1.18; color: #ffd0ea; }
-.ch-squeezebox .ch-q footer { color: #e3c9d8; }
-.ch-squeezebox .ch-ep { color: #ff8fc0; }
-.ch-squeezebox .ch-pol.ch-tix { --tk: #fff0f8; --ink: #0d0a0c; --acc: #ff2fa0; transform: none; box-shadow: 0 0 50px rgba(0,0,0,.35), 0 18px 40px rgba(0,0,0,.75); }
-.ch-squeezebox .ch-tix-adm { color: #ff2fa0; }
-.ch-squeezebox .ch-crowd h2 { color: #ff2fa0; }
-.ch-squeezebox .ch-crowd h2 span { color: #e3c9d8; }
-.ch-squeezebox .ch-more { color: #ff2fa0; }
+.ch-squeezebox, .ch-event { background-color: #0d0a0c; color: #fff0f8; border-bottom: 3px solid #ff2fa0; }
+.ch-squeezebox, .ch-event { background-image: radial-gradient(ellipse 55% 60% at 78% 0, rgba(255,47,160,.3), transparent 70%), radial-gradient(ellipse 40% 50% at 95% 30%, rgba(255,200,40,.18), transparent 70%); }
+.ch-squeezebox .ch-title, .ch-event .ch-title { display: flex; gap: 0 16px; flex-wrap: wrap; }
+.ch-squeezebox .ch-title span, .ch-event .ch-title span { font-family: var(--font-flyer); font-size: 80px; line-height: 1; text-transform: uppercase; color: #ff2fa0; text-shadow: 3px 3px 0 #fff, 6px 6px 0 #000; transform: none; }
+.ch-squeezebox .ch-stamp, .ch-event .ch-stamp { background: transparent; color: #fff0f8; border-color: #ff2fa0; transform: none; letter-spacing: .14em; font-size: 13px; }
+.ch-squeezebox .ch-label, .ch-event .ch-label { display: table; background: #ff2fa0; color: #fff; }
+.ch-squeezebox .ch-facts, .ch-event .ch-facts { color: #e3c9d8; }
+.ch-squeezebox .ch-listen, .ch-event .ch-listen { background: #ff2fa0; border-color: #ff2fa0; color: #fff; }
+.ch-squeezebox .ch-share, .ch-event .ch-share { color: #fff0f8; border-color: #fff0f8; }
+.ch-squeezebox .ch-listen:hover, .ch-squeezebox .ch-share:hover, .ch-event .ch-listen:hover, .ch-event .ch-share:hover { box-shadow: 0 0 18px #ff2fa0; }
+.ch-squeezebox .ch-q p, .ch-event .ch-q p { font-family: "Covered By Your Grace", cursive; font-size: 26px; line-height: 1.18; color: #ffd0ea; }
+.ch-squeezebox .ch-q footer, .ch-event .ch-q footer { color: #e3c9d8; }
+.ch-squeezebox .ch-ep, .ch-event .ch-ep { color: #ff8fc0; }
+.ch-squeezebox .ch-pol.ch-tix, .ch-event .ch-pol.ch-tix { --tk: #fff0f8; --ink: #0d0a0c; --acc: #ff2fa0; transform: none; box-shadow: 0 0 50px rgba(0,0,0,.35), 0 18px 40px rgba(0,0,0,.75); }
+.ch-squeezebox .ch-tix-adm, .ch-event .ch-tix-adm { color: #ff2fa0; }
+.ch-squeezebox .ch-crowd h2, .ch-event .ch-crowd h2 { color: #ff2fa0; }
+.ch-squeezebox .ch-crowd h2 span, .ch-event .ch-crowd h2 span { color: #e3c9d8; }
+.ch-squeezebox .ch-more, .ch-event .ch-more { color: #ff2fa0; }
+/* EVENT BASELINE (Lisa, 12 Dec 2026): a party with no picture of its own or of its club gets a typed pink flyer as its ticket. */
+.ch-tix-typed { display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 10px; aspect-ratio: 4 / 3.4; padding: 18px 62px 70px 18px; background: #ff2fa0; color: #0d0a0c; text-align: center; font-family: var(--font-type); }
+.ch-tix-typed-kind { font-size: 13px; letter-spacing: .3em; text-transform: uppercase; }
+.ch-tix-typed-name { max-width: 100%; overflow-wrap: anywhere; font-family: var(--font-flyer); font-size: 34px; line-height: .95; text-transform: uppercase; color: #fff; text-shadow: 3px 3px 0 #0d0a0c; }
+.ch-tix-typed-at { font-size: 14px; line-height: 1.3; max-width: 26ch; }
+.ch-pol.ch-tix:has(.ch-tix-typed) .ch-pol-name, .ch-pol.ch-tix:has(.ch-tix-typed) .ch-pol-line { display: none; }
+.ch-event .ch-pol.ch-tix:has(.ch-tix-typed) figcaption { background: linear-gradient(transparent, rgba(13,10,12,.7) 42%); }
 .ch-cbgb { background-color: #0b0b0b; color: #f3f3f3; border-bottom: 3px solid #e01f26; }
 .ch-cbgb { --ch-shade: linear-gradient(90deg, #0b0b0b 0%, rgba(11,11,11,.9) 48%, rgba(11,11,11,.55) 78%, rgba(11,11,11,.82) 100%), linear-gradient(180deg, transparent 45%, #0b0b0b 100%); --ch-shade-m: linear-gradient(180deg, rgba(11,11,11,.55), #0b0b0b 70%); }
 .ch-cbgb::before { content: ""; position: absolute; z-index: 1; left: 0; right: 0; top: 0; height: 12px; background: repeating-linear-gradient(90deg, #e01f26 0 70px, #f3f3f3 70px 140px); }
@@ -2438,7 +2445,7 @@ a.jbx-idle { text-decoration: none; }
   .ch-sound-factory .ch-title span, .ch-paradise-garage .ch-title span, .ch-peppermint-lounge .ch-title span { font-size: 46px; }
   .ch-roxy .ch-title span, .ch-cbgb .ch-title span { font-size: 64px; }
   .ch-xenon .ch-title span, .ch-club-usa .ch-title span, .ch-jackie-60 .ch-title span { font-size: 52px; }
-  .ch-squeezebox .ch-title span { font-size: 40px; }
+  .ch-squeezebox .ch-title span, .ch-event .ch-title span { font-size: 40px; }
   .ch-peppermint-lounge .ch-title span { font-size: 38px; }
   .ch-hurrah .ch-title span { font-size: 76px; }
   .ch-sound-factory .ch-wall, .ch-paradise-garage .ch-wall, .ch-roxy .ch-wall, .ch-xenon .ch-wall, .ch-cbgb .ch-wall { height: 430px; }

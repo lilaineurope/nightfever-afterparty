@@ -874,7 +874,7 @@ export const CLUB_PROFILES: Record<string, ClubProfile> = {
     portrait: { photo: pepperPhoto, phone: pepperPhotoPhone, polaroid: pepperPolaroid, focus: "35%", credit: PEPPERMINT_CREDIT },
   },
   "jackie-60": {
-    heldAt: { text: "Tuesdays at Nell's, then Mother" },
+    heldAt: { text: "Tuesdays at Nell's, then Mother", slug: "mother", name: "Mother" },
     opened: "1990",
     closed: "1999",
     address: "432 West 14th Street",

@@ -111,6 +111,8 @@ export type CardView = {
   saidMore: SaidBox[] | null;
   /** An event's Library box: what was talked about with it, then its club venue's poster and reading list. */
   eventLib: { own: ClubLibraryView | null; venue: { slug: string; name: string; lib: ClubLibraryView } | null } | null;
+  /** EVENT BASELINE (Lisa, 12 Dec 2026): a party held at a club wears the event header (card-view.server.ts eventHeadOf). */
+  eventHead?: { h: import("@/data/club-heads").ClubHead; heldAt: { text: string; slug?: string | undefined; name?: string | undefined }; rank: { rank: number; of: number; mentions: number; episodes: number } } | null;
   /** "Who else was there" (club pages only). */
   crowd: ClubCrowdView | null;
   /** Club pages: place among every club the guests mention, by mentions (the Clubs page counts). */
