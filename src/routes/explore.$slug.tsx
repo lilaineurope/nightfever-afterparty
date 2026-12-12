@@ -4,7 +4,7 @@ import cardSkyPhone from "@/assets/card-pink-phone.webp";
 import { linkPlace, showsReadMore } from "@/lib/link-label";
 import { GuestEpisodeLinks } from "@/components/guest-episode-links";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { CardSections, ConnectionsBox, connectionBlocks } from "@/components/card-sections";
+import { CardSections, connectionBlocks } from "@/components/card-sections";
 import { abs, cardDescription, fitDescription, jsonLd, pageDescription, pageHead, siteTitle, SITE, SITE_NAME } from "@/lib/seo";
 import { EntityText } from "../components/entity-text";
 import { LpCover } from "@/components/media-covers";
@@ -439,7 +439,7 @@ function EntityPage() {
         className={`mx-auto ${item ? "max-w-6xl space-y-14 pt-12" : mem || club || nightPage || profile || place || e.mapBand ? "max-w-5xl space-y-14" : diary ? "max-w-4xl space-y-14" : "max-w-4xl space-y-12"} px-6 pb-20 ${boxBgs ? "club-bgs" : ""}`}
         style={boxBgs}
       >
-        {mem && <MemoriamSections m={mem} name={e.name} faces={e.faces} side={<ConnectionsBox v={e} inside />} />}
+        {mem && <MemoriamSections m={mem} name={e.name} faces={e.faces} side={connectionBlocks(e)} />}
         {club && (
           <ClubProfileSections
             c={club}
