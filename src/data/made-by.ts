@@ -574,6 +574,12 @@ for (const [who, work, role, year] of RUN_12DEC) (MADE_BY[work] ??= []).push(m(w
 // Mathu and Zaldy presentation at Club USA S01E06, Kim at Heatherette S04E08, Trey Speegle's Straight to Hell night
 // S04E07, Kenny Kenny's doors S02E03/S02E07/S05E07b, Stevie's video for Jackie 60 S06E03, James on Mr. Pearl's Wigstock
 // butterfly S04E04, Linda Simpson and Tabboo!'s Pride float S02E09).
+// Justine (Lisa, 12 Dec 2026: "make it a proper page"): Joey Arias's first drag persona. Wigstock: Nelson Sullivan's tape
+// "Joey Arias stars in 'Justine & The Pussycats' at Lady Bunny's Wigstock" (5ninthavenueproject) and Joey on S01E10 00:43:37
+// ("I was doing Wigstock as Justine"); To Wong Foo: Wikipedia's cast list, "Joey Arias as Justine" (1995).
+(MADE_BY["Wigstock"] ??= []).push(m("Justine", "Sang there with The Pussycats"));
+(MADE_BY["To Wong Foo, Thanks for Everything! Julie Newmar"] ??= []).push(m("Justine", "Joey plays a queen called Justine", 1995));
+
 const RUN_11DEC: [string, string, MadeRole, number?][] = [
   ["Mathu Andersen", "RuPaul – 'Supermodel (You Better Work)'", "Made RuPaul's look, with Zaldy", 1992],
   ["Mathu Andersen", "The RuPaul Show", "Make-up and hair", 1996],

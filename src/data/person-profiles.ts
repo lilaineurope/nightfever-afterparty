@@ -3416,6 +3416,55 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
       "Love Ball": "7IcODsQD9hM",
     },
   },
+  // Justine (Lisa, 12 Dec 2026: "we need to make it a proper page with pulling as much info and material as possible"):
+  // Joey Arias's first drag persona - a living person page on the Lahoma baseline (a persona, like Lahoma). Sources: Joey on
+  // S01E10 (00:43:37-00:47:04, Mac transcript read 12 Dec 2026); Xtra, 18 Sep 2002 ("I came up with this vixen type character
+  // that night called Justine"); HuffPost "After Dark" (Justine at Bunny's Wigstock "singing a Led Zeppelin song");
+  // Thotyssey, 25 Nov 2024 (Warhol's Halloween party, "the theme was drag"); Boo-Hooray item 5032 (the 1989 Graceland
+  // poster, from Joey's own archive); Wikipedia "To Wong Foo" cast ("Joey Arias as Justine"). No year is known for the party.
+  justine: {
+    first: "Justine",
+    story:
+      "Joey Arias's first drag persona, a wild-haired vixen born at Andy Warhol's drag Halloween party. Joey hated drag until friends dressed him for that party; asked his name, he said Justine, and Andy, taking Polaroids, wanted to know if she was for real. Justine sang at Lady Bunny's early Wigstocks with The Pussycats - Nelson Sullivan taped it - until Bunny asked for the Billie Holiday thing instead. In 1989 a Vancouver poster still billed 'Justine / Joey Arias', and in 1995 Joey played a queen called Justine in To Wong Foo.",
+    timeline: [
+      ["Halloween", "Born at Andy Warhol's drag Halloween party: Joey, who couldn't stand drag, lets friends dress him and can hardly walk in the heels. Andy, taking Polaroids, asks Justine if she's for real"],
+      ["80s", "Joey sees Lady Bunny's crowd at the Pyramid Club and starts to enjoy a drag show - 'a hundred dollars as a boy, a thousand dollars in drag'"],
+      ["Mid-80s", "Justine & The Pussycats at one of Lady Bunny's earliest Wigstocks, taped by Nelson Sullivan - a Led Zeppelin song, Joey remembers"],
+      ["Later", "Lady Bunny asks Joey for the Billie Holiday thing at Wigstock instead - the show has so many kooky acts"],
+      ["1989", "Bad Boys Night Out at Graceland, Vancouver, Tuesday 15 August: 'From N.Y.C. Justine, Joey Arias appearing live'"],
+      ["1995", "Joey plays a queen called Justine in To Wong Foo, Thanks for Everything! Julie Newmar"],
+      ["2002", "'I came up with this vixen type character that night called Justine', Joey tells Xtra"],
+    ],
+    liftedUp: [],
+    rooms: ["Andy Warhol's drag Halloween party", "Wigstock", "Pyramid Club"],
+    // Joey's own words on S01E10, cleaned up lightly from the transcript ("Andy World" = Andy Warhol, "polar words" = Polaroids).
+    said: [
+      { episode: "s01e10", who: "Joey Arias", time: "00:44:47", context: "How Justine was born", quote: "The reason I got into drag was 'cause Andy Warhol had a Halloween party in drag. And that's why Justine was born." },
+      { episode: "s01e10", who: "Joey Arias", time: "00:45:20", context: "Andy meets Justine", quote: "Andy was taking Polaroids. He goes, 'Oh, who are you?' I said, 'Justine.' Then he comes up to me and goes, 'Oh, are you for real?'" },
+    ],
+    also: { heading: "The crowd", names: ["Joey Arias", "Andy Warhol", "Lady Bunny", "Nelson Sullivan", "Billie Holiday"] },
+    // Living people baseline rule 4: videos of Justine on YouTube (searched 12 Dec 2026, each description read). Nelson
+    // Sullivan's Wigstock tape is the only footage that names her; the Night Fever episode is on the show's own channel.
+    // Lisa's YouTube playlist, same order, PUBLIC (Voting Everyone, description with the page link), made 12 Dec 2026.
+    playlist: "https://www.youtube.com/playlist?list=PLUGmZ21b_0_I",
+    videos: [
+      { id: "Iy_hcWUt78c", title: "Joey Arias as Justine with The Pussycats at Lady Bunny's Wigstock - taped by Nelson Sullivan", at: ["Wigstock"] },
+      { id: "LDyvRW2RxJ0", title: "Night Fever S1E10: Joey Arias tells how Justine was born - the whole episode" },
+      { id: "P2yNnEhsFno", title: "To Wong Foo, Thanks for Everything! Julie Newmar (1995) - the trailer; Joey plays Justine" },
+    ],
+    workVideos: {
+      Wigstock: "Iy_hcWUt78c",
+      "To Wong Foo, Thanks for Everything! Julie Newmar": "P2yNnEhsFno",
+    },
+    // A real flyer (styleguide: events = real flyer): the dealer's photo of Joey's own copy, credited like the Gallery 98 tickets.
+    pictures: [
+      {
+        file: "justine-graceland-1989-poster.webp",
+        caption: "Bad Boys Night Out at Graceland, Vancouver, Tuesday 15 August 1989: 'From N.Y.C. Justine, Joey Arias appearing live'. Red and black offset poster, 11 x 17 in., from Joey Arias's own archive",
+        credit: "Boo-Hooray, New York (item 5032)",
+      },
+    ],
+  },
   // Search pages, 4 Dec 2026: Google's first click on /explore/erich-conrad. One page for "Eric" (S02E05) and "Erich" (SAME_AS in
   // entities.ts). Quotes from the Mac transcripts (read 4 Dec 2026; "Eric", "Bee Bar", "Dora" are how they heard it). Facts: New
   // York magazine's "Gay Power 101" list via BizBash (5 Mar 2001: "party promoter and Chelsea Park social director ... the man

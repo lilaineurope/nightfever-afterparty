@@ -310,8 +310,9 @@ function EntityPage() {
             <figcaption>{lpHead.sleeve ? lpHead.sleeve.credit : [lpHead.label, lpHead.cat, lpHead.year].filter(Boolean).join(" · ")}</figcaption>
           </figure>
         )}
-        {/* A book with facts but no picture yet keeps its facts on the paper name card, so they stay readable over the dots. */}
-        <div className={pic || cover || placeMap || facts || lpHead ? "card-namecard" : "mx-auto max-w-4xl"}>
+        {/* A book with facts but no picture yet keeps its facts on the paper name card, so they stay readable over the dots.
+            So does a living person's story while their polaroid is still a placeholder (Justine, 12 Dec 2026). */}
+        <div className={pic || cover || placeMap || facts || lpHead || storyInHead ? "card-namecard" : "mx-auto max-w-4xl"}>
           {nightPage ? (
             <Link to="/explore/$slug" params={{ slug: nightPage.club }} className="card-back">&larr; {nightPage.clubName}</Link>
           ) : (

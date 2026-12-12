@@ -197,7 +197,7 @@ export function PersonProfileSections({ m, name, faces, more = [], saidOnTop = f
       {/* Music pages (Lisa, 12 Dec 2026: "add a YouTube box and a picture gallery to the music page"): the YouTube box takes
           On film's place (the band's own videos and the club footage, stills hosted here), then "<first> in pictures". */}
       {part !== "media" && !filmByWork && m.videos && m.videos.length > 0 && (m.records?.length ? <YouTubeBox videos={m.videos} playlist={m.playlist} first={first!} /> : <ProfileVideos videos={m.videos} playlist={m.playlist} first={first!} />)}
-      {part !== "media" && m.records?.length && m.pictures && m.pictures.length > 0 ? <PictureGallery pictures={m.pictures} first={first!} self={name} /> : null}
+      {part !== "media" && m.pictures && m.pictures.length > 0 ? <PictureGallery pictures={m.pictures} first={first!} self={name} /> : null}
       {part !== "story" && m.jukebox && <ProfileJukebox episode={m.jukebox} first={first!} />}
     </>
   );
