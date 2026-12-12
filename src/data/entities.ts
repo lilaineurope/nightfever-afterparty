@@ -179,7 +179,7 @@ const NOT_A_CARD = new Set(
 );
 // Cards known only from the Timeline or guest stories, so no episode row sets their category.
 const CARD_CATEGORY: Record<string, string> = {
-  "sound-factory": "Club", "junior-vasquez-nights": "Club", bartschland: "Club", wigstock: "Event",
+  "sound-factory": "Club", "junior-vasquez-nights": "Event", bartschland: "Event", wigstock: "Event",
   "london-punk": "Music", "nyc-dance-music": "Music", "logo-tv": "Organisation", fox: "Organisation",
   "v2-records": "Organisation", "cirque-du-soleil": "Organisation",
 };

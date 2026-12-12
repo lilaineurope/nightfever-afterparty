@@ -47,7 +47,15 @@ export function breadcrumbsFor(pathname: string, data?: Record<string, unknown>)
     if (!name) return [];
     const raw = str(data?.["rawCategory"]);
     const view = obj(data?.["view"]);
-    if (view?.["club"]) return [HOME, section("/inside-the-clubs"), here(name)];
+    const club = obj(view?.["club"]);
+    // A party at a club (Lisa, 12 Dec 2026: an event, not a club) sits under its venue when the venue has a page.
+    const held = obj(club?.["heldAt"]);
+    if (held) {
+      const at = str(held["slug"]);
+      const atName = str(held["name"]);
+      return at && atName ? [HOME, section("/inside-the-clubs"), { name: atName, to: `/explore/${at}` }, here(name)] : [HOME, section("/explore"), here(name)];
+    }
+    if (club) return [HOME, section("/inside-the-clubs"), here(name)];
     if (view?.["item"]) return [HOME, LIBRARY, libraryCategory(raw === "Film" || raw === "TV" ? "moving-images" : "publications"), here(name)];
     if (view?.["place"]) return [HOME, section("/map"), here(name)];
     return [HOME, section("/explore"), here(name)];

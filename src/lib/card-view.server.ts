@@ -4,6 +4,7 @@
 import { musicPicture, videoThumb } from "@/data/music-media";
 import { clubPhoto, clubPicture } from "@/lib/club-picture";
 import { smallPic } from "@/lib/small-pic";
+import { PARTY_EVENTS } from "@/data/party-events";
 import { PLACE_PICTURES } from "@/data/place-pictures";
 import { LOOKS_SHOWN } from "@/data/collections-light";
 import { SHARE_PICTURES } from "@/data/share-pictures";
@@ -402,9 +403,16 @@ function cardView(e: Entity): CardView {
   }
   // A club page without a club profile (Celebrity Club, Taboo) gets "On the list" too, so its people are on it (Lisa,
   // 5 Dec 2026: such pages showed no people at all; fixed with the Palladium club baseline).
-  const crowd = club ? clubCrowdOf(e, club.stage) : !g && !nightPage && e.category === "Club" ? clubCrowdOf(e, []) : null;
+  // Parties at a club (PARTY_EVENTS, Event since Lisa's 12 Dec 2026 rule) keep "On the list" like the club pages they were.
+  const partyAtClub = e.category === "Event" && partyEventSlugs().has(e.slug);
+  const crowd = club ? clubCrowdOf(e, club.stage) : !g && !nightPage && (e.category === "Club" || partyAtClub) ? clubCrowdOf(e, []) : null;
   // Club header rank (Lisa, 4 Dec 2026, club headers round 2): "#3 most talked about of 304", from the same counts as the Clubs page.
-  const clubRank = club ? clubRankOf(e.slug) : null;
+  // A party at a club (heldAt) is not ranked among the clubs; its header still counts its own mentions and AFTERPARTIES.
+  const clubRank = club?.heldAt
+    ? { rank: 0, of: 0, mentions: e.refs.reduce((n, r) => n + r.mentions, 0), episodes: new Set(e.refs.map((r) => r.episode)).size }
+    : club
+      ? clubRankOf(e.slug)
+      : null;
   if (crowd) {
     crowd.regulars.forEach(L.name);
     crowd.posters.forEach((p) => L.name(p.name));
@@ -671,7 +679,7 @@ export function cardPageData(slug: string) {
     thin: isThinCard(e),
     guest: e.guest ? guestFacts(e.guest.episode, e.guest.tagline) : null,
     // In memoriam and club pages (not guests) get their own head (SEO check, 16 Nov 2026): the facts it needs travel here.
-    club: !e.guest && club ? { story: club.story, address: club.address, opened: club.opened, closed: club.closed, portrait: !!club.portrait, aka: club.aka ?? null, city: club.city ?? null, country: club.country ?? null } : null,
+    club: !e.guest && club ? { story: club.story, address: club.address, opened: club.opened, closed: club.closed, portrait: !!club.portrait, aka: club.aka ?? null, city: club.city ?? null, country: club.country ?? null, heldAt: club.heldAt ?? null } : null,
     mem: !e.guest && mem ? { born: mem.born, died: mem.died, aka: mem.aka ?? null, story: mem.story, wikidata: mem.wikidata ?? null } : null,
     portrait: !!PERSON_PORTRAITS[e.slug],
     view: cardView(e),
@@ -687,4 +695,9 @@ function clubRankOf(slug: string): { rank: number; of: number; mentions: number;
   );
   const r = clubOrder.get(slug);
   return r ? { ...r, of: clubOrder.size } : null;
+}
+
+let partySlugs: Set<string> | undefined;
+function partyEventSlugs(): Set<string> {
+  return (partySlugs ??= new Set(PARTY_EVENTS.map((n) => entityFor(n)?.slug ?? slugify(n))));
 }

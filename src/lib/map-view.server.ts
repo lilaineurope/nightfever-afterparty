@@ -145,6 +145,9 @@ export function mapSectionOf(e: Entity): { band: MapBand } | { home: MapHome } |
     if (!EVENT_PLACES.some((x) => entityFor(x.event)?.slug === e.slug)) return { home: { kind: "club", name: e.name, hint: HOME_HINTS[e.name] } };
   } else if (e.category !== "Event") return null;
   const p = EVENT_PLACES.find((x) => entityFor(x.event)?.slug === e.slug);
+  // A party at a club with its own pin (Disco 2000, Squeezebox, Jackie 60 - Club cards until 12 Dec 2026) keeps that pin.
+  const own = !p ? pins().find((x) => x.slug === e.slug) : undefined;
+  if (own) return { band: band("event", own, "", e.name, own.area, own.tip, e.slug) };
   if (!p) {
     // History, tours, TV and the rest with no single place stay off the map (Lisa, 23 Nov 2026); the others come home.
     if ([...NO_SINGLE_PLACE].some((n) => entityFor(n)?.slug === e.slug)) return null;

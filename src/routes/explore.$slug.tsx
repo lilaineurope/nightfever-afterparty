@@ -71,7 +71,10 @@ export const Route = createFileRoute("/explore/$slug")({
       ? // When the whole line is too long, the role still beats "in memoriam" (search pages, 29 Nov 2026: people find Dean
         // Johnson through "dean and the weenies", which his title dropped).
         siteTitle([...(role ? [`${d.name} (${years}), ${role} – in memoriam`, `${d.name} (${years}), ${role}`] : []), `${d.name} (${years}) – in memoriam`, `${d.name} (${years})`])
-      : club
+      : club?.heldAt
+        ? // A party at a club is an event, not a club (Lisa, 12 Dec 2026): when and where it ran instead of "club".
+          siteTitle([`${clubName} (${years}) – ${club.heldAt.text}, New York`, `${clubName} (${years}) – New York party`, `${clubName} (${years})`])
+        : club
         ? siteTitle([`${clubName} (${years}) – ${club.city ?? "New York"} club`, `${clubName} (${years})`])
         : role
           ? // A bracketed other name ("Lahoma van Zandt (John Witherspoon)") left no room for the role, so the title fell
@@ -82,7 +85,9 @@ export const Route = createFileRoute("/explore/$slug")({
     const own = SEARCH_DESCRIPTIONS[d.slug];
     const description = own
       ? fitDescription(`${d.name}: ${own}`, [d.episodes.length > 3 ? ` Mentioned in ${d.episodes.length} Night Fever episodes.` : ` Mentioned in Night Fever ${d.episodes.join(", ")}.`, ""])
-      : club
+      : club?.heldAt
+        ? pageDescription(`${clubName}, ${club.heldAt.text}, New York (${years})`, d.story, d.episodes)
+        : club
         ? // The words people search with (SEO check, 8 Dec 2026: "the tunnel new york club", "cbgb club nyc", "studio 54 new
           // york"): the city, "club" and the years lead the line, then the club's own story.
           pageDescription(`${clubName}, the ${club.city ?? "New York"} club (${years})`, d.story, d.episodes)
@@ -106,7 +111,10 @@ export const Route = createFileRoute("/explore/$slug")({
     const type = d.rawCategory === "Music" ? musicType : d.rawCategory === "Publication" ? "Periodical" : d.rawCategory === "Podcast" ? "PodcastSeries" : TYPES[d.rawCategory];
     const thing: Record<string, unknown> = { "@type": type ?? "Thing", name: d.name };
     if (/wikipedia\.org|imdb\.com/.test(d.link)) thing["sameAs"] = d.link;
-    if (club) {
+    if (club?.heldAt) {
+      // A party: no street address or founding date of its own (it is a "Thing", like every other event).
+      thing["description"] = club.story;
+    } else if (club) {
       thing["description"] = club.story;
       thing["address"] = { "@type": "PostalAddress", streetAddress: club.address, addressLocality: club.city ?? "New York", addressCountry: club.country ?? "US" };
       thing["foundingDate"] = club.opened;
@@ -261,6 +269,7 @@ function EntityPage() {
           rank={e.clubRank}
           crowd={e.crowd}
           songs={e.night?.songs?.length}
+          heldAt={club.heldAt}
         />
       )}
       {nightHead && nightPage && (
@@ -474,7 +483,7 @@ function EntityPage() {
         {e.wall && !club && <SaidWall items={e.wall} name={e.name} id="card-said" />}
         {/* A club without a club profile (Celebrity Club, Taboo) lists its people on "On the list" under the wall, like every
             club page (Lisa, 5 Dec 2026, with the Palladium club baseline): who told us about it and its regulars. */}
-        {!club && e.wall && e.crowd && e.category === "Club" && (e.crowd.told.length > 0 || e.crowd.regulars.length > 0) && (
+        {!club && e.wall && e.crowd && (e.category === "Club" || e.category === "Event") && (e.crowd.told.length > 0 || e.crowd.regulars.length > 0) && (
           <ClubCrowd c={{ ...e.crowd, posters: [] }} name={e.name} address={e.mapBand?.pin?.area ?? ""} faces={e.faces} />
         )}
         {/* ... and its story box right under the wall, above the map ("the petting zoo party's story above the map box"). */}

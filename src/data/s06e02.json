@@ -338,7 +338,7 @@
  {
   "rank": 31,
   "mentions": 3,
-  "category": "Club",
+  "category": "Event",
   "name": "The Space",
   "heard": "the space",
   "time": "00:00:47",
@@ -720,7 +720,7 @@
  {
   "rank": 64,
   "mentions": 2,
-  "category": "Club",
+  "category": "Event",
   "name": "Birdcage Sunday party",
   "heard": "Birdcage",
   "time": "00:40:01",
@@ -984,7 +984,7 @@
  {
   "rank": 87,
   "mentions": 1,
-  "category": "Club",
+  "category": "Event",
   "name": "Disco 2000",
   "heard": "Disco 2000",
   "time": "00:13:23",
@@ -1221,7 +1221,7 @@
  {
   "rank": 108,
   "mentions": 1,
-  "category": "Club",
+  "category": "Event",
   "name": "Christina and Junior Take Over the World",
   "heard": "Christina and Junior Take Over the World",
   "time": "00:33:19",
@@ -1292,7 +1292,7 @@
  {
   "rank": 114,
   "mentions": 1,
-  "category": "Club",
+  "category": "Event",
   "name": "Bump (Club USA)",
   "heard": "Bump",
   "time": "00:36:59",
@@ -1347,7 +1347,7 @@
  {
   "rank": 119,
   "mentions": 1,
-  "category": "Club",
+  "category": "Event",
   "name": "Tea at Toy",
   "heard": "Tea at Toy",
   "time": "00:40:08",
@@ -1391,7 +1391,7 @@
  {
   "rank": 123,
   "mentions": 1,
-  "category": "Club",
+  "category": "Event",
   "name": "Sunset Discotheque",
   "heard": "Sunset Discotec",
   "time": "00:40:19",
@@ -1424,7 +1424,7 @@
  {
   "rank": 126,
   "mentions": 1,
-  "category": "Club",
+  "category": "Event",
   "name": "Keep On Dancing",
   "heard": "Keep on Dancing",
   "time": "00:40:38",
@@ -1468,7 +1468,7 @@
  {
   "rank": 130,
   "mentions": 1,
-  "category": "Club",
+  "category": "Event",
   "name": "Trippin' on the Moon",
   "heard": "Trippin' on the Move",
   "time": "00:40:49",
@@ -1479,7 +1479,7 @@
  {
   "rank": 131,
   "mentions": 1,
-  "category": "Club",
+  "category": "Event",
   "name": "Come Together",
   "heard": "Come Together",
   "time": "00:40:55",

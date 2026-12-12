@@ -152,6 +152,10 @@ export type ClubProfile = {
   timelineEvent?: string; // scene.ts event id for "On the Timeline"
   // A documentary or podcast about the club. Shown only once its maker has said yes (approved: true).
   listen?: { title: string; by: string; href: string; note: string; approved: boolean };
+  /** A party or theme night held at a club, not a club of its own (Lisa, 12 Dec 2026: "it shouldn't be labelled as club
+   * when it is a theme at a club ... it should be an event"): its A–Z rows are Event, and the page says when and where it
+   * ran instead of "club". `slug` = the venue's own page, when it has one. */
+  heldAt?: { text: string; slug?: string; name?: string };
 };
 
 const CBGB_CREDIT =
@@ -870,6 +874,7 @@ export const CLUB_PROFILES: Record<string, ClubProfile> = {
     portrait: { photo: pepperPhoto, phone: pepperPhotoPhone, polaroid: pepperPolaroid, focus: "35%", credit: PEPPERMINT_CREDIT },
   },
   "jackie-60": {
+    heldAt: { text: "Tuesdays at Nell's, then Mother" },
     opened: "1990",
     closed: "1999",
     address: "432 West 14th Street",
@@ -922,6 +927,7 @@ export const CLUB_PROFILES: Record<string, ClubProfile> = {
     portrait: { photo: redZonePhoto, phone: redZonePhotoPhone, polaroid: redZonePolaroid, focus: "50%", credit: RED_ZONE_CREDIT },
   },
   squeezebox: {
+    heldAt: { text: "Fridays at Don Hill's", slug: "don-hill-s", name: "Don Hill's" },
     opened: "1994",
     closed: "2000s",
     address: "Don Hill's, 511 Greenwich Street",
@@ -1310,6 +1316,7 @@ export const CLUB_PROFILES: Record<string, ClubProfile> = {
   // Club card in the A–Z, so it gets the club standard. Facts: NPR (Limelight documentary, 2011), Wikipedia DJ Keoki, Club Kids and
   // Michael Alig; years and the rest from the guests (Mac transcripts). Living-people rule: no sex stories, nothing unproven.
   "disco-2000": {
+    heldAt: { text: "Wednesdays at the Limelight", slug: "limelight", name: "Limelight" },
     opened: "c. 1989",
     closed: "c. 1996",
     address: "Wednesdays at the Limelight, Sixth Avenue at 20th Street",
