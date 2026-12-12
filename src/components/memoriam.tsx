@@ -21,7 +21,7 @@ export function MemoriamSections({ m, name, faces, side }: { m: Memoriam; name: 
         <p className="font-[family-name:var(--font-flyer)] text-4xl uppercase tracking-wide text-foreground md:text-5xl">
           {m.born} – {m.died}
         </p>
-        <p className="mx-auto mt-3 max-w-2xl text-card-foreground/85"><EntityText text={m.story} self={name} /></p>
+        <p className="mx-auto mt-3 max-w-2xl text-card-foreground/85"><EntityText text={m.story} self={name} story /></p>
       </div>
 
       {m.said.length > 0 && (
@@ -75,7 +75,7 @@ export function MemoriamSections({ m, name, faces, side }: { m: Memoriam; name: 
               <ol className="mt-4 space-y-3 border-l border-gold/40 pl-5">
                 {m.timeline.map(([y, t], i) => (
                   <li key={i} className="text-sm">
-                    <span className="font-semibold text-foreground">{y}</span> · <span className="text-card-foreground/80"><EntityText text={t} self={name} /></span>
+                    <span className="font-semibold text-foreground">{y}</span> · <span className="text-card-foreground/80"><EntityText text={t} self={name} story /></span>
                   </li>
                 ))}
               </ol>
@@ -83,19 +83,19 @@ export function MemoriamSections({ m, name, faces, side }: { m: Memoriam; name: 
             m.liftedUp.length > 0 && (
               <div key="lifted">
                 <h2 className={h}>Who {first} lifted up</h2>
-                <NamePile names={m.liftedUp} faces={faces} />
+                <NamePile names={m.liftedUp} faces={faces} boxes uniform />
               </div>
             ),
             m.rooms.length > 0 && (
               <div key="rooms">
                 <h2 className={h}>{first}'s rooms</h2>
-                <NamePile names={m.rooms} faces={faces} />
+                <NamePile names={m.rooms} faces={faces} boxes uniform kind="place" />
               </div>
             ),
             m.also && m.also.names.length > 0 && (
               <div key="also">
                 <h2 className={h}>{m.also.heading}</h2>
-                <NamePile names={m.also.names} faces={faces} />
+                <NamePile names={m.also.names} faces={faces} boxes uniform />
               </div>
             ),
             // The page's Connections, next to the story (Lisa, 29 Nov 2026), one block per group so each can move on its own.
