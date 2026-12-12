@@ -33,6 +33,14 @@ import tnBoxStage from "@/assets/club-boxes/tunnel-stage.webp";
 import tnBoxSound from "@/assets/club-boxes/tunnel-sound.webp";
 import tnBoxLibrary from "@/assets/club-boxes/tunnel-library.webp";
 import tnBoxMap from "@/assets/club-boxes/tunnel-map.webp";
+import pyrBoxSaid from "@/assets/club-boxes/pyramid-club-said.webp";
+import pyrBoxFilm from "@/assets/club-boxes/pyramid-club-film.webp";
+import pyrBoxNights from "@/assets/club-boxes/pyramid-club-nights.webp";
+import pyrBoxList from "@/assets/club-boxes/pyramid-club-list.webp";
+import pyrBoxStage from "@/assets/club-boxes/pyramid-club-stage.webp";
+import pyrBoxSound from "@/assets/club-boxes/pyramid-club-sound.webp";
+import pyrBoxLibrary from "@/assets/club-boxes/pyramid-club-library.webp";
+import pyrBoxMap from "@/assets/club-boxes/pyramid-club-map.webp";
 
 /** The boxes of a club page, in the Palladium baseline order. */
 export type ClubBox = "said" | "film" | "nights" | "list" | "stage" | "sound" | "library" | "map";
@@ -78,6 +86,16 @@ export const CLUB_BOX_BGS: Record<string, Partial<Record<ClubBox, string>>> = {
     library: tnBoxLibrary,
     map: tnBoxMap,
   },
+  "pyramid-club": {
+    said: pyrBoxSaid,
+    film: pyrBoxFilm,
+    nights: pyrBoxNights,
+    list: pyrBoxList,
+    stage: pyrBoxStage,
+    sound: pyrBoxSound,
+    library: pyrBoxLibrary,
+    map: pyrBoxMap,
+  },
 };
 
 /** Who took each background photo, shown in small type under the boxes. */
@@ -90,6 +108,8 @@ export const CLUB_BOX_CREDITS: Record<string, string> = {
     "Box pictures: the door at night, Alan Light (CC BY 2.0); the chandeliers and the room today, Epicgenius (CC BY-SA 4.0); the 54 in the front doors, Marian Baston (CC BY-SA 3.0); the entrance, David Goehring (CC BY 2.0); the Statue of Liberty head made for Studio 54, William Armstrong (public domain); NIGHT magazine No. 1, Gallery 98; the building, Americasroof (CC BY-SA 3.0) - all via Wikimedia Commons.",
   tunnel:
     "Box pictures: the arch and painted sign of the Terminal Stores, Beyond My Ken, 2011 (CC BY-SA 4.0); its painted sign, Kidfly182, 2024 (CC BY 4.0); the old railroad tunnel through the building, Jim.henderson, 2020 (CC BY-SA 4.0); the corner on Eleventh Avenue, Ajay Suresh, 2026 (CC BY 4.0); the building in 1893, King's Handbook of New York City (public domain) - via Wikimedia Commons; inside the closed club - the main room, the dance floor and the stairs to the basement, Lian Chang, 2007 (CC BY 2.0, Flickr).",
+  "pyramid-club":
+    "Box pictures: the Wild Hyenas backstage with Wendy Wild, Miss April NYC, 1986 (CC BY 2.0); the doorway, the dance floor, the DJ booth and the red bar, GothEric, 2004 (CC BY-SA 2.0); the green room, kenji ross, 2008 (CC BY 2.0); the painted sign over the door, Eden, Janine and Jim, 2009 (CC BY 2.0) - via Flickr; a band on the stage, jebb, 2007 (CC BY-SA 2.0, Wikimedia Commons).",
 };
 
 /** The CSS variables a club page sets so each box shows its picture (see .club-bgs in styles.css). */

@@ -89,6 +89,21 @@ import tnSlideNorthSide29thStreetMay2020 from "@/assets/club-slides/tunnel-north
 import tnSlideTerminalStoresAndStarrettLehighMar2011 from "@/assets/club-slides/tunnel-terminal-stores-and-starrett-lehigh-mar-2011.webp";
 import tnSlideChelseaTerminalWarehouseJun2026 from "@/assets/club-slides/tunnel-chelsea-terminal-warehouse-jun-2026.webp";
 import tnSlideCentralStoresTerminalWarehouse1893 from "@/assets/club-slides/tunnel-central-stores-terminal-warehouse-1893.webp";
+import pyrSlideWildHyenasBackstage1986 from "@/assets/club-slides/pyramid-club-wild-hyenas-backstage-1986.webp";
+import pyrSlideEthylEichelbergerDancing1980s from "@/assets/club-slides/pyramid-club-ethyl-eichelberger-dancing-1980s.webp";
+import pyrSlideSwampZombiesOnStageJun1989 from "@/assets/club-slides/pyramid-club-swamp-zombies-on-stage-jun-1989.webp";
+import pyrSlideNeonPyramidSignSep2004 from "@/assets/club-slides/pyramid-club-neon-pyramid-sign-sep-2004.webp";
+import pyrSlideDoorwayToTheDanceFloorSep2004 from "@/assets/club-slides/pyramid-club-doorway-to-the-dance-floor-sep-2004.webp";
+import pyrSlideDancersUnderTheMirrorBallSep2004 from "@/assets/club-slides/pyramid-club-dancers-under-the-mirror-ball-sep-2004.webp";
+import pyrSlideDancersOnTheFloorSep2004 from "@/assets/club-slides/pyramid-club-dancers-on-the-floor-sep-2004.webp";
+import pyrSlideDanceFloorAndDjBoothSep2004 from "@/assets/club-slides/pyramid-club-dance-floor-and-dj-booth-sep-2004.webp";
+import pyrSlideTheRedBarSep2004 from "@/assets/club-slides/pyramid-club-the-red-bar-sep-2004.webp";
+import pyrSlideBandOnStageApr2007 from "@/assets/club-slides/pyramid-club-band-on-stage-apr-2007.webp";
+import pyrSlideGreenRoomOct2008 from "@/assets/club-slides/pyramid-club-green-room-oct-2008.webp";
+import pyrSlideLightFixtureJan2010 from "@/assets/club-slides/pyramid-club-light-fixture-jan-2010.webp";
+import pyrSlidePaintedSignJul2009 from "@/assets/club-slides/pyramid-club-painted-sign-jul-2009.webp";
+import pyrSlideFrontOct2008 from "@/assets/club-slides/pyramid-club-front-oct-2008.webp";
+import pyrSlideFrontFeb2011 from "@/assets/club-slides/pyramid-club-front-feb-2011.webp";
 import mcSlideBuildingMar2008 from "@/assets/club-slides/mudd-club-77-white-street-mar-2008.webp";
 import mcSlidePlaqueMar2008 from "@/assets/club-slides/mudd-club-creative-time-plaque-mar-2008.webp";
 import mcSlideCornerJul2012 from "@/assets/club-slides/mudd-club-corner-jul-2012.webp";
@@ -733,6 +748,115 @@ export const CLUB_SLIDESHOWS: Record<string, ClubSlide[]> = {
       caption: "The Central Stores of the Terminal Warehouse Company in 1893, with the rail arch",
       credit: "King's Handbook of New York City, 1893, public domain",
       href: "https://commons.wikimedia.org/wiki/File:(King1893NYC)_pg821_CENTRAL_STORES,_TERMINAL_WAREHOUSE_COMPANY,_ELEVENTH_AVENUE,_NORTH_RIVER_,_27TH_AND_28TH_STREETS.jpg",
+    },
+  ],
+  // Pyramid Club (10 Dec 2026): the club years first (the Wild Hyenas with Wendy Wild 1986, Ethyl Eichelberger, Swamp Zombies 1989),
+  // then inside the club in 2004-2010 (Flickr), then the front on Avenue A.
+  "pyramid-club": [
+    {
+      src: pyrSlideWildHyenasBackstage1986,
+      alt: "Backstage at the Pyramid in 1986: the Wild Hyenas with Wendy Wild in gold",
+      caption: "The Wild Hyenas backstage, with Wendy Wild in gold, 1986",
+      credit: "Miss April NYC, CC BY 2.0",
+      href: "https://www.flickr.com/photos/missapril1956/308799502/",
+    },
+    {
+      src: pyrSlideEthylEichelbergerDancing1980s,
+      alt: "Ethyl Eichelberger dancing on the Pyramid stage in a green tulle dress and a grey wig",
+      caption: "Ethyl Eichelberger dancing at the Pyramid, 1980s",
+      credit: "Ande Whyland - Gallery 98",
+      href: "https://gallery98.org/2026/ethyl-eichelberger-dancing-at-pyramid-1980s-photo-by-ande-whyland-color-xerox-connected-to-the-new-museums-exhibition-east-village-usa-2004/",
+    },
+    {
+      src: pyrSlideSwampZombiesOnStageJun1989,
+      alt: "The band Swamp Zombies playing on the Pyramid stage, a painted backdrop behind them",
+      caption: "Swamp Zombies on the Pyramid stage, June 1989",
+      credit: "Maicocpa, CC0",
+      href: "https://commons.wikimedia.org/wiki/File:Pyramid_Edited.jpg",
+    },
+    {
+      src: pyrSlideNeonPyramidSignSep2004,
+      alt: "The blue neon pyramid sign over the inner door, Union Jack banners and a crowd",
+      caption: "The neon sign over the inner door, 2004",
+      credit: "GothEric, CC BY-SA 2.0",
+      href: "https://www.flickr.com/photos/gotheric/59664485/",
+    },
+    {
+      src: pyrSlideDoorwayToTheDanceFloorSep2004,
+      alt: "Through the doorway with its blue velvet curtain onto the dance floor, an exit sign above",
+      caption: "The doorway to the dance floor, 2004",
+      credit: "GothEric, CC BY-SA 2.0",
+      href: "https://www.flickr.com/photos/gotheric/59663615/",
+    },
+    {
+      src: pyrSlideDancersUnderTheMirrorBallSep2004,
+      alt: "A crowded dance floor at the Pyramid",
+      caption: "Dancers under the mirror ball, 2004",
+      credit: "GothEric, CC BY-SA 2.0",
+      href: "https://www.flickr.com/photos/gotheric/59664217/",
+    },
+    {
+      src: pyrSlideDancersOnTheFloorSep2004,
+      alt: "Two dancers on the Pyramid floor",
+      caption: "Dancers on the floor, 2004",
+      credit: "GothEric, CC BY-SA 2.0",
+      href: "https://www.flickr.com/photos/gotheric/59664368/",
+    },
+    {
+      src: pyrSlideDanceFloorAndDjBoothSep2004,
+      alt: "The dance floor with its red poles and the DJ booth at the back",
+      caption: "The dance floor, red poles and DJ booth, 2004",
+      credit: "GothEric, CC BY-SA 2.0",
+      href: "https://www.flickr.com/photos/gotheric/59663736/",
+    },
+    {
+      src: pyrSlideTheRedBarSep2004,
+      alt: "The Pyramid's bar with its red counter and stools",
+      caption: "The red bar, 2004",
+      credit: "GothEric, CC BY-SA 2.0",
+      href: "https://www.flickr.com/photos/gotheric/59663893/",
+    },
+    {
+      src: pyrSlideBandOnStageApr2007,
+      alt: "A band on the red-lit Pyramid stage, seen from the floor",
+      caption: "A band on the Pyramid stage, 2007",
+      credit: "jebb, CC BY-SA 2.0",
+      href: "https://commons.wikimedia.org/wiki/File:Pyramid_Club_New_York_City_2007.jpg",
+    },
+    {
+      src: pyrSlideGreenRoomOct2008,
+      alt: "The small backstage green room down the narrow stairs",
+      caption: "Backstage in the green room, down the tiniest stairs, 2008",
+      credit: "kenji ross, CC BY 2.0",
+      href: "https://www.flickr.com/photos/grenade/2936537445/",
+    },
+    {
+      src: pyrSlideLightFixtureJan2010,
+      alt: "A green lamp and fairy lights in the dark at a party",
+      caption: "A lamp at 'The Metro' party, 2010",
+      credit: "Elyaqim Mosheh Adam, CC BY-SA 2.0",
+      href: "https://www.flickr.com/photos/elyaqim/15659508790/",
+    },
+    {
+      src: pyrSlidePaintedSignJul2009,
+      alt: "The painted Pyramid Club sign over the door: a martini glass, an eye and a moon on a yellow pyramid",
+      caption: "The painted sign over the door, 2009",
+      credit: "Eden, Janine and Jim, CC BY 2.0",
+      href: "https://www.flickr.com/photos/edenpictures/3747731871/",
+    },
+    {
+      src: pyrSlideFrontOct2008,
+      alt: "The Pyramid Club's front on Avenue A by day, between a cleaners and a sushi bar",
+      caption: "101 Avenue A by day, 2008",
+      credit: "kenji ross, CC BY 2.0",
+      href: "https://commons.wikimedia.org/wiki/File:Pyramid_Club_New_York_City_2008.jpg",
+    },
+    {
+      src: pyrSlideFrontFeb2011,
+      alt: "The building at 101 Avenue A in winter",
+      caption: "101 Avenue A in winter, 2011",
+      credit: "Village Preservation, CC BY 2.0",
+      href: "https://commons.wikimedia.org/wiki/File:Pyramid_Club_New_York_City_2011.jpg",
     },
   ],
   // Mudd Club (daily club build-out, 11 Dec 2026): no free photo of the club's own years turned up, so the building as it
