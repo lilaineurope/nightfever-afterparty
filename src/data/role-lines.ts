@@ -16,7 +16,8 @@ export const ROLE_LINES: Record<string, string> = {
   "lynn-wagenknecht": "co-owner of the Odeon and Nell's",
   "serge-becker": "designer of MK and Club USA",
   "angie-xtravaganza": "mother of the House of Xtravaganza",
-  "haoui-montaug": "downtown doorman",
+  // Search pages, 12 Dec 2026 (Lisa "change both now"): "haoui montaug" 95 impressions at position 5.7, no click.
+  "haoui-montaug": "Danceteria doorman & No Entiendes host",
   "shawn-hausman": "Area co-founder and Standard hotels designer",
   "anita-sarko": "Mudd Club and Danceteria DJ",
   "stephen-sprouse": "fashion designer",
@@ -267,7 +268,8 @@ export const SEARCH_DESCRIPTIONS: Record<string, string> = {
   // Search pages, 8 Dec 2026 (no click yet in a week): Pat Ast's line ran to 176 characters and Google cut it.
   "pat-ast": "Halston's larger-than-life saleswoman and Halstonette, who popped out of a cake at his 1972 show and played the landlady in Warhol's Heat.",
   // Haoui Montaug, 22 impressions: the clubs plus the cabaret people search him for.
-  "haoui-montaug": "the doorman everyone wanted to know at Hurrah, the Mudd Club, Danceteria and Studio 54, whose cabaret No Entiendes gave Madonna an early stage.",
+  // 12 Dec 2026 (95 impressions, no click): the Beastie Boys too, as his page's own intro says.
+  "haoui-montaug": "the doorman of Hurrah, the Mudd Club, Danceteria and Studio 54 whose No Entiendes cabaret gave Madonna and the Beastie Boys early stages.",
   // Greer Lankton, 26 impressions: the dolls plus the Area invitation photo with Warhol.
   "greer-lankton": "East Village artist of life-size, hand-sewn dolls, who dressed Einstein's windows and posed for Area's invitation with Warhol and Mapplethorpe.",
   // Search pages, 8 Dec 2026 (second list, 30 Nov-6 Dec): Stephan Lupino's first click - say what he shot.
