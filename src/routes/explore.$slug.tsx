@@ -156,7 +156,7 @@ export const Route = createFileRoute("/explore/$slug")({
     // ~3 s LCP). Preload it with the page, the phone crop on phones.
     const pic = d.view.pic;
     // A club with its own header preloads its own real photos instead (Lisa, 4 Dec 2026, src/data/club-heads.ts).
-    const ownHead = d.view.club ? CLUB_HEADS[d.view.slug] : d.view.nightPage ? CLUB_HEADS[d.view.nightPage.club] : undefined;
+    const ownHead = d.view.club ? CLUB_HEADS[d.view.slug] : d.view.eventHead?.h.polaroid.src ? d.view.eventHead.h : d.view.nightPage && !d.view.eventHead ? CLUB_HEADS[d.view.nightPage.club] : undefined;
     const picLinks: { rel: string; as: string; href: string; media: string; fetchPriority: "high" }[] = ownHead
       ? [
           ...(ownHead.bg
@@ -167,7 +167,7 @@ export const Route = createFileRoute("/explore/$slug")({
                 { rel: "preload", as: "image", href: ownHead.bg.photo, media: "(min-width: 760.02px)", fetchPriority: "high" as const },
               ]
             : []),
-          { rel: "preload", as: "image", href: ownHead.polaroid.src, media: "all", fetchPriority: "high" },
+          ...(ownHead.polaroid.src ? [{ rel: "preload", as: "image", href: ownHead.polaroid.src, media: "all", fetchPriority: "high" as const }] : []),
         ]
       : pic
       ? [
@@ -248,7 +248,10 @@ function EntityPage() {
   const clubHead = club ? CLUB_HEADS[e.slug] : undefined;
   const boxBgs = club ? (clubBoxStyle(e.slug) as CSSProperties | undefined) : undefined;
   // A night at a club with its own header wears that club's look (Lisa, 4 Dec 2026).
-  const nightHead = nightPage ? CLUB_HEADS[nightPage.club] : undefined;
+  // EVENT BASELINE (Lisa, 12 Dec 2026, "Squeezebox look for all 42"): a party held at a club wears the event header, in
+  // place of its club's night header or the A–Z card header.
+  const eventHead = !clubHead ? e.eventHead : null;
+  const nightHead = nightPage && !eventHead ? CLUB_HEADS[nightPage.club] : undefined;
   const clubReads = { fit: (e.clubLib?.reads ?? []).filter((r) => !r.entry), stay: (e.clubLib?.reads ?? []).filter((r) => !!r.entry) };
 
   return (
@@ -272,6 +275,19 @@ function EntityPage() {
           heldAt={club.heldAt}
         />
       )}
+      {eventHead && (
+        <ClubHeadSection
+          h={eventHead.h}
+          slug={e.slug}
+          name={e.name}
+          years=""
+          address=""
+          rank={eventHead.rank}
+          crowd={e.crowd}
+          songs={e.night?.songs?.length}
+          heldAt={eventHead.heldAt}
+        />
+      )}
       {nightHead && nightPage && (
         <NightHeadSection
           h={nightHead}
@@ -283,7 +299,7 @@ function EntityPage() {
           years={nightPage.years}
         />
       )}
-      {!clubHead && !nightHead && <section
+      {!clubHead && !nightHead && !eventHead && <section
         className={`${pic ? "card-head card-head-photo px-4" : cover || lpHead ? "card-head card-head-cover px-4" : placeMap ? "card-head card-head-place px-4" : "card-head px-4"}`}
         style={
           placeMap ? undefined : (pic

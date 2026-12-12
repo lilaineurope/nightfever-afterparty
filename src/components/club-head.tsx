@@ -34,7 +34,7 @@ type Props = {
   rank?: { rank: number; of: number; mentions: number; episodes: number } | null | undefined;
   crowd?: ClubCrowdView | null | undefined;
   songs?: number | undefined;
-  heldAt?: { text: string; slug?: string; name?: string } | undefined;
+  heldAt?: { text: string; slug?: string | undefined; name?: string | undefined } | undefined;
 };
 
 /** A club header made for its own club (Lisa, 4 Dec 2026, club headers round 2): real photos only, the club's own graphics,
@@ -65,19 +65,29 @@ export function ClubHeadSection({
   const polaroid = (
     // A photo ticket, not a polaroid: polaroids are for people (Lisa, 4 Dec 2026, "3": the photo is the ticket).
     <figure className="ch-pol ch-tix">
-      <img
-        src={h.polaroid.src}
-        alt={h.polaroid.alt}
-        width={h.polaroid.w}
-        height={h.polaroid.h}
-        fetchPriority="high"
-      />
+      {h.polaroid.src ? (
+        <img
+          src={h.polaroid.src}
+          alt={h.polaroid.alt}
+          width={h.polaroid.w}
+          height={h.polaroid.h}
+          fetchPriority="high"
+        />
+      ) : (
+        // No picture of the party or its club yet: a typed pink flyer (styleguide, 4 Dec 2026: events = real flyer or typed
+        // pink flyer), until a real one turns up.
+        <div className="ch-tix-typed" aria-hidden="true">
+          <span className="ch-tix-typed-kind">★ Event ★</span>
+          <span className="ch-tix-typed-name">{name}</span>
+          <span className="ch-tix-typed-at">{heldAt?.text}</span>
+        </div>
+      )}
       <figcaption>
         <span className="ch-pol-name">{name}</span>
         <span className="ch-pol-line">{h.polaroid.line}</span>
         {mentions > 0 && (
           <span className="ch-rf">
-            <b>{mentions}</b> mentions · <i>{eps}</i> AFTERPARTIES
+            <b>{mentions}</b> {mentions === 1 ? "mention" : "mentions"} · <i>{eps}</i> {eps === 1 ? "AFTERPARTY" : "AFTERPARTIES"}
           </span>
         )}
       </figcaption>
@@ -135,18 +145,26 @@ export function ClubHeadSection({
             </p>
           ) : null}
           <p className="ch-facts">
-            {h.stamp ? `Open ${years}` : `${where} · ${years}`}
-            <br />
-            Talked about in {eps} AFTERPARTIES · {mentions} mentions
+            {(() => {
+              // An event with no address or years on file (a small party) skips that line and keeps its counts.
+              const line = h.stamp ? (years ? `Open ${years}` : "") : [where, years].filter(Boolean).join(" · ");
+              return line ? (
+                <>
+                  {line}
+                  <br />
+                </>
+              ) : null;
+            })()}
+            Talked about in {eps} {eps === 1 ? "AFTERPARTY" : "AFTERPARTIES"} · {mentions} {mentions === 1 ? "mention" : "mentions"}
           </p>
-          <p className="ch-story">
+          {h.intro.length > 0 && <p className="ch-story">
             {h.intro.map((s, i) => (
               <span key={i} className={i > 0 ? "ch-s2" : undefined}>
                 {i > 0 ? " " : ""}
                 <EntityText text={s} self={name} story />
               </span>
             ))}
-          </p>
+          </p>}
           <div className="ch-btns">
             {songs ? (
               <Link to="/jukebox" search={{ club: slug }} className="ch-listen">
@@ -155,7 +173,7 @@ export function ClubHeadSection({
             ) : null}
             <ShareButton path={`/explore/${slug}`} title={name} className="ch-share" />
           </div>
-          <blockquote className="ch-q">
+          {q && <blockquote className="ch-q">
             <p>&ldquo;{q.quote}&rdquo;</p>
             <footer>
               - <QuoteName who={q.who} episodeId={q.episode} className="ch-nm" /> ·{" "}
@@ -164,7 +182,7 @@ export function ClubHeadSection({
               </Link>{" "}
               <Timestamp episodeId={q.episode} time={q.time} /> · {q.on}
             </footer>
-          </blockquote>
+          </blockquote>}
         </div>
         <div className="ch-side">
           {h.pieces.length > 0 ? (
@@ -219,7 +237,7 @@ export function ClubHeadSection({
           </div>
         </div>
       )}
-      <p className="ch-credit">{h.credit}</p>
+      {h.credit && <p className="ch-credit">{h.credit}</p>}
     </header>
   );
 }
