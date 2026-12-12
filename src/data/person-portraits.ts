@@ -1895,6 +1895,8 @@ import lauraBraniganPhoto from "@/assets/people/laura-branigan-photo.webp";
 import lauraBraniganPolaroid from "@/assets/people/laura-branigan-polaroid.webp";
 import laverneCoxPhoto from "@/assets/people/laverne-cox-photo.webp";
 import laverneCoxPolaroid from "@/assets/people/laverne-cox-polaroid.webp";
+import codyRavioliPhoto from "@/assets/people/cody-ravioli-photo.webp";
+import codyRavioliPolaroid from "@/assets/people/cody-ravioli-polaroid.webp";
 import harveyFiersteinPhoto from "@/assets/people/harvey-fierstein-photo.webp";
 import harveyFiersteinPolaroid from "@/assets/people/harvey-fierstein-polaroid.webp";
 import billyPrestonPhoto from "@/assets/people/billy-preston-photo.webp";
@@ -2994,6 +2996,7 @@ export const PERSON_PORTRAITS: Record<string, PersonPortrait> = {
   "kimberly-stewart": { photo: kimberlyStewartPhoto, polaroid: kimberlyStewartPolaroid, focus: "30%", credit: "Illustration made with Gemini, not a photo" },
   "laura-branigan": { photo: lauraBraniganPhoto, polaroid: lauraBraniganPolaroid, focus: "30%", credit: "Illustration made with Gemini, not a photo" },
   "laverne-cox": { photo: laverneCoxPhoto, polaroid: laverneCoxPolaroid, focus: "30%", credit: "Illustration made with Gemini, not a photo" },
+  "cody-ravioli": { photo: codyRavioliPhoto, polaroid: codyRavioliPolaroid, focus: "30%", credit: "Illustration made with Gemini, not a photo" },
   "harvey-fierstein": { photo: harveyFiersteinPhoto, polaroid: harveyFiersteinPolaroid, focus: "30%", credit: "Illustration made with Gemini, not a photo" },
   "billy-preston": { photo: billyPrestonPhoto, polaroid: billyPrestonPolaroid, focus: "30%", credit: "Illustration made with Gemini, not a photo" },
   "phyllis-diller": { photo: phyllisDillerPhoto, polaroid: phyllisDillerPolaroid, focus: "30%", credit: "Illustration made with Gemini, not a photo" },
