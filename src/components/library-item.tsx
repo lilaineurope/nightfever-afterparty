@@ -14,7 +14,7 @@ const fullTime = (t: string) => {
   return p.join(":");
 };
 import { linkToSlug, useLinks } from "@/lib/link-index";
-import type { AlsoOn, StoryView, DroppedBy as DroppedByT, LibraryItemView, Trailer } from "@/lib/library-item";
+import type { AlsoOn, ShelfMate, StoryView, DroppedBy as DroppedByT, LibraryItemView, Trailer } from "@/lib/library-item";
 import { QuoteName } from "@/components/quote-name";
 import { CoverFace } from "@/components/cover-face";
 import { RemoteEntityBox } from "@/components/remote-entity-box";
@@ -64,7 +64,13 @@ function DroppedBy({ v, name, beside, events = [], faces, story }: { v: LibraryI
   if (v.dropped.length === 0) return null;
   const ordered = [...v.dropped].sort((a, b) => Number(quotesOf(v, b.episodeId).length > 0) - Number(quotesOf(v, a.episodeId).length > 0));
   const shown = all ? ordered : ordered.slice(0, DROPPED_SHOWN);
-  const cols = dealColumns(shown, 3, (id) => quotesOf(v, id).reduce((t, q) => t + q.quote.length + 9, 0));
+  // Each "Also mentioned" item sits in the box of the first guest whose AFTERPARTY dropped it too.
+  const matesOf = new Map<string, ShelfMate[]>();
+  for (const m of v.shelfMates) {
+    const d = ordered.find((x) => m.eps.includes(x.short));
+    if (d) matesOf.set(d.episodeId, [...(matesOf.get(d.episodeId) ?? []), m]);
+  }
+  const cols = dealColumns(shown, 3, (id) => quotesOf(v, id).reduce((t, q) => t + q.quote.length + 9, 0) + (matesOf.get(id)?.length ?? 0) * 120);
   // Lisa, 12 Dec 2026 (City Poet, Pop Tart): "who dropped it and on the scene timeline should be merged" - the scene
   // events are cards in this wall: in the free columns first, otherwise under the shortest column (the last ones).
   // A name that already has its drop box here is not boxed again under the event.
@@ -151,6 +157,7 @@ function DroppedBy({ v, name, beside, events = [], faces, story }: { v: LibraryI
                     </p>
                   ))}
                 </div>
+                <DropMates mates={matesOf.get(d.episodeId) ?? []} />
               </li>
             ))}
             {dropTail[ci]}
@@ -598,47 +605,42 @@ function BuyMe({ v, here, onAsk }: { v: LibraryItemView; here: Here; onAsk: () =
   );
 }
 
-/** "Also mentioned" (Lisa, 12 Dec 2026: the AFTERPARTIES are already in Who dropped it, so not "Also on the shelf in these
- *  Afterparties"): other Library items dropped in the same AFTERPARTIES, most shared first, real covers first, top 6. */
-function ShelfMates({ v }: { v: LibraryItemView }) {
+/** "Also mentioned" (Lisa, 12 Dec 2026): other Library items dropped in the same AFTERPARTY, inside that guest's Who dropped
+ *  it box ("move and merge this with who dropped it box so it makes it a readable and cohesive"). The cover opens the
+ *  item's page, its "N× dropped" line opens every moment right under the covers (click and expand). */
+function DropMates({ mates }: { mates: ShelfMate[] }) {
   const links = useLinks();
   const [open, setOpen] = useState<string | null>(null);
-  if (v.shelfMates.length === 0) return null;
-  // Lisa, 12 Dec 2026: no episode codes under the covers; the cover opens the item's page, its "N× dropped" line opens
-  // every moment right under the row (click and expand, like the Library shelves).
+  if (mates.length === 0) return null;
+  const foot = (m: ShelfMate) =>
+    "by" in m.design.foot ? `by ${m.design.foot.by}` : `${m.design.foot.mentions}× dropped in ${m.design.foot.afterparties} ${m.design.foot.afterparties === 1 ? "AFTERPARTY" : "AFTERPARTIES"}`;
   return (
-    <section aria-labelledby="shelf-mates">
-      <h2 id="shelf-mates" className={h}>Also mentioned</h2>
-      <ul className="lib-grid their-work-grid lit-mates">
-        {v.shelfMates.map((m) => (
-          <Fragment key={m.slug}>
-            <li className="lib-item lit-mate">
-              <Link {...linkToSlug(links, m.slug)} className="lib-hit">
-                <CoverFace d={m.design} />
-              </Link>
-              <button
-                type="button"
-                className="lit-mate-drop"
-                aria-expanded={open === m.slug}
-                aria-label={`Where ${m.name} is dropped`}
-                onClick={() => setOpen((o) => (o === m.slug ? null : m.slug))}
-              />
-            </li>
+    <div className="lit-drop-mates">
+      <p className="lit-drop-kicker">Also mentioned</p>
+      <ul>
+        {mates.map((m) => (
+          <li key={m.slug} className="lit-dm">
+            <Link {...linkToSlug(links, m.slug)} className="lit-dm-cv" aria-hidden tabIndex={-1}>
+              <span className="lit-dm-zoom"><CoverFace d={m.design} /></span>
+            </Link>
+            <div className="min-w-0">
+              <Link {...linkToSlug(links, m.slug)} className="lit-dm-nm">{m.name}</Link>
+              <button type="button" className="lit-dm-drop" aria-expanded={open === m.slug} onClick={() => setOpen((o) => (o === m.slug ? null : m.slug))}>
+                {foot(m)} {open === m.slug ? "▴" : "▾"}
+              </button>
+            </div>
             {open === m.slug && (
-              <li className="lib-detail">
+              <div className="lit-dm-open">
                 <RemoteEntityBox slug={m.slug} onClose={() => setOpen(null)} />
-              </li>
+              </div>
             )}
-          </Fragment>
+          </li>
         ))}
       </ul>
-    </section>
+    </div>
   );
 }
 
-/** "The story" (Lisa, 23 Nov 2026, tested on Creative Vandal): what it is and who made it, then the film itself with its
- *  chapters (each chapter plays the film from that moment; a chapter about a work on the site links to it, with its cover),
- *  then what happened since and what the press on our Library shelves said. From src/data/item-stories.ts. */
 /** The story's own text - intro, facts table, cover / who is in it. On a page with drops it is a card inside Who dropped it
  *  (Lisa, 12 Dec 2026, City Poet: "merge and clean up"); otherwise it heads "The story". */
 function StoryBody({ st, self, className = "lit-story mt-5" }: { st: StoryView; self: string; className?: string }) {
@@ -873,17 +875,16 @@ export function LibraryItemSections({ v, name, timeline, events = [], faces }: {
   const [here, nearMe] = usePlace();
   // The story text joins Who dropped it when someone dropped it (Lisa, 12 Dec 2026: "merge and clean up").
   const inWall = v.dropped.length > 0 && !!v.story?.intro;
+  // Lisa, 12 Dec 2026 (City Poet: "move jukebox to the bottom"): a Jukebox that only plays the guests' or the writer's
+  // own videos - no clip of the item itself - goes to the bottom of the page.
+  const jukeboxLast = v.trailers.every((t) => t.kind === "guest" || t.kind === "writer");
   // What sits next to "Who dropped it" is not repeated in "Also on the site" further down.
   const beside = besideDrops(v);
   v = beside.length ? { ...v, alsoOn: v.alsoOn.slice(beside.length) } : v;
-  const issues = v.press?.issues.length ?? 0;
-  const fewIssues = issues > 0 && issues <= 2 && v.shelfMates.length > 0;
-  // Lisa, 12 Dec 2026 (City Poet: "stack those and move also mentioned in the column in the middle"): a book's two shop
-  // boxes stack in one column, and "Also mentioned" stands in the row as the middle column, between the shops and the
-  // connections - not a band of its own under the row.
+  // Lisa, 12 Dec 2026 (City Poet: "stack those"): a book's two shop boxes stack in one column. "Also mentioned" lives in
+  // the Who dropped it boxes now (DropMates).
   const book = v.shelf === "books";
   const shops = v.find || v.press?.buy;
-  const matesInRow = book && !fewIssues && v.shelfMates.length > 0;
   const boxes = [
     hasWhoMadeMe(v) ? <WhoMadeMe key="who" v={v} name={name} /> : null,
     book && v.find ? (
@@ -894,7 +895,6 @@ export function LibraryItemSections({ v, name, timeline, events = [], faces }: {
     ) : null,
     !(book && v.find) && shops ? <BuyMe key="buy" v={v} here={here} onAsk={nearMe} /> : null,
     !(book && v.find) && v.find ? <FindBorrow key="borrow" v={v} here={here} onAsk={nearMe} /> : null,
-    matesInRow ? <div key="mates" className="lit-box lit-mates-box"><ShelfMates v={v} /></div> : null,
     v.connections.length > 0 ? <Connections key="conn" v={v} /> : null,
     v.alsoOn.length > 0 ? <AlsoOnSite key="also" v={v} name={name} /> : null,
   ].filter(Boolean);
@@ -920,19 +920,12 @@ export function LibraryItemSections({ v, name, timeline, events = [], faces }: {
       <WriterOnShow v={v} />
       {v.dropped.length === 0 && timeline}
       <GuestQuotes v={v} />
-      {!fewIssues && <IssueShelf v={v} name={name} />}
-      {v.trailers.length > 0 && <TrailerJukebox trailers={v.trailers} name={name} />}
+      <IssueShelf v={v} name={name} />
+      {v.trailers.length > 0 && !jukeboxLast && <TrailerJukebox trailers={v.trailers} name={name} />}
       {row.length > 0 && <div className={`lit-row lit-row-${row.length}`}>{row}</div>}
       {extra.length > 0 && <div className={`lit-row lit-row-${extra.length} lit-row-extra`}>{extra}</div>}
-      {fewIssues ? (
-        <div className="lit-shelves">
-          <IssueShelf v={v} name={name} />
-          <ShelfMates v={v} />
-        </div>
-      ) : (
-        !matesInRow && <ShelfMates v={v} />
-      )}
       {copy && !copyInRow && <div className="lit-copy-band">{copy}</div>}
+      {v.trailers.length > 0 && jukeboxLast && <TrailerJukebox trailers={v.trailers} name={name} />}
     </div>
   );
 }
