@@ -5,10 +5,11 @@ import { NamePile } from "@/components/name-pile";
 import { EntityText } from "@/components/entity-text";
 import { polaroidThumb } from "@/lib/polaroids";
 import { episodeById, episodePath } from "@/data/episodes";
-import type { PersonProfile } from "@/data/person-profiles";
+import type { MusicRecord, PersonProfile } from "@/data/person-profiles";
 import type { SaidBox } from "@/lib/card-view";
 import { QuoteName } from "@/components/quote-name";
-import { ProfileVideos } from "@/components/profile-videos";
+import { ProfileVideos, WORK_PLAY } from "@/components/profile-videos";
+import { LpCover } from "@/components/media-covers";
 import { OnTheShowList } from "@/components/said-wall";
 
 const h = "text-xs font-semibold uppercase tracking-[0.2em] text-pink";
@@ -186,11 +187,52 @@ export function PersonProfileSections({ m, name, faces, more = [], saidOnTop = f
       </section>
       )}
 
+      {/* Music pages (Lisa, 11 Dec 2026, Pop Tarts): the band's own records as LP sleeves, between the story and On film. */}
+      {part !== "media" && m.records && m.records.length > 0 && <RecordsBox records={m.records} first={first!} band={name} />}
+
       {/* On film right under the story box, above the map (Lisa, 28 Nov 2026: "love ball on film above map"). */}
       {/* Living people: "<first> on film" sits next to the work box instead (filmByWork, Lisa 5 Dec 2026). */}
       {part !== "media" && !filmByWork && m.videos && m.videos.length > 0 && <ProfileVideos videos={m.videos} playlist={m.playlist} first={first!} />}
       {part !== "story" && m.jukebox && <ProfileJukebox episode={m.jukebox} first={first!} />}
     </>
+  );
+}
+
+/** "<first>'s records" (music pages, Lisa 11 Dec 2026): each record an LP sleeve (styleguide: music = LP), the real sleeve
+ *  when we have it, else the stamp on plain paper; year, label and catalogue number under it, then one line and the source
+ *  of the facts. A record with a video gets the pink ▶ - it plays in the "<first> on film" box under it. Nothing tilted. */
+function RecordsBox({ records, first, band }: { records: MusicRecord[]; first: string; band: string }) {
+  return (
+    <section aria-labelledby="records">
+      <h2 id="records" className={`${h} text-center`}>{first}'s records</h2>
+      <div className={`mx-auto mt-8 grid gap-10 ${records.length >= 3 ? "max-w-4xl sm:grid-cols-3" : records.length === 2 ? "max-w-2xl sm:grid-cols-2" : "max-w-xs"}`}>
+        {records.map((r, i) => (
+          <figure key={r.title} className="mx-auto w-full max-w-[240px]">
+            <div className="relative">
+              <LpCover name={r.title} artist={band} year={r.year} src={r.sleeve?.src} tag={r.kind} tint={i} />
+              {r.video && (
+                <button
+                  type="button"
+                  onClick={() => window.dispatchEvent(new CustomEvent<string>(WORK_PLAY, { detail: r.video! }))}
+                  aria-label={`Play the video of ${r.title}`}
+                  title={`Play the video of ${r.title}`}
+                  className="absolute -right-2 -top-2 z-10 flex h-8 w-8 items-center justify-center rounded-full border-2 border-[#111] bg-pink text-xs text-white shadow-[2px_2px_0_#111] transition-transform hover:scale-110"
+                >
+                  <span aria-hidden>▶</span>
+                </button>
+              )}
+            </div>
+            <figcaption className="mt-4 text-sm">
+              <span className="block font-semibold text-foreground">{[r.year, r.label, r.cat].filter(Boolean).join(" · ")}</span>
+              {r.line && <span className="mt-1 block text-card-foreground/80"><EntityText text={r.line} self={band} /></span>}
+              <span className="mt-2 block font-[family-name:var(--font-mono-body)] text-[10px] uppercase tracking-wide text-muted-foreground">
+                {r.sleeve ? `${r.sleeve.credit} · ` : ""}Release facts: {r.source}
+              </span>
+            </figcaption>
+          </figure>
+        ))}
+      </div>
+    </section>
   );
 }
 
