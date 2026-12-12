@@ -173,6 +173,13 @@ const EPISODE_TOPICS: Record<string, string> = {
   s04e06: "Behind the Velvet Ropes, Studio 54 & Le Jardin",
 };
 
+/** Hand-written episode titles, where who the guest is says more than the topics (search pages, 12 Dec 2026, Lisa "change
+ *  both now": "lauren ezersky" 97 impressions in a week, no click, with "Lauren Ezersky – Night Fever S4E6: Behind the
+ *  Velvet Ropes"). Within 65 characters; episodeHead uses it before episodeTitle(). */
+export const EPISODE_SEARCH_TITLES: Record<string, string> = {
+  s04e06: "Lauren Ezersky – Behind the Velvet Ropes host, Night Fever S4E6",
+};
+
 /** Hand-written search descriptions for episode pages people find on Google without clicking (search pages, 8 Dec 2026),
  *  where the blurb was cut mid-sentence ("…on St.…") or never said who the guest is. Whole sentences, under 158. */
 export const EPISODE_SEARCH_DESCRIPTIONS: Record<string, string> = {
@@ -221,6 +228,14 @@ export function siteTitle(mains: string | string[], max = 65): string {
     for (const end of [" | Night Fever AFTERPARTY", " | Night Fever", ""]) if (main.length + end.length <= max) return main + end;
   return list[list.length - 1]!;
 }
+
+/** Library art pages whose title lost the names people search for to the "…" cut (search pages, 12 Dec 2026: the Club She
+ *  card had 22 impressions at position 5.6 in a week, no click, and read "Club She, with John Sex, Haoui Montaug and
+ *  David…, Tunnel, 1987"). Page -> its title, within 65 characters, the piece and club first, then everyone on it. */
+export const ART_TITLES: Record<string, string> = {
+  "tunnel-club-she-with-john-sex-haoui-montaug-and-david-burns-card-tunnel-1987":
+    "Club She card, Tunnel 1987 – John Sex, Haoui Montaug, David Burns",
+};
 
 /** "Sweet Charity (1969) – film", "The Real Housewives of New York City (2008) – TV show": longest first, for siteTitle. */
 export function screenTitles(name: string, kind: string, line: string): string[] {
@@ -303,7 +318,7 @@ export function episodeHead(id: string, references: number) {
   const ep = episodeById(id);
   const code = `S${ep.season}E${ep.episode}${ep.part ?? ""}`;
   const topics = EPISODE_TOPICS[id];
-  const title = episodeTitle(EPISODE_TITLE_NAME[id] ?? ep.guest, code, topics);
+  const title = EPISODE_SEARCH_TITLES[id] ?? episodeTitle(EPISODE_TITLE_NAME[id] ?? ep.guest, code, topics);
   // Each episode its own description (Lisa, 27 Nov 2026, "A2"): who the guest is and what they talk about, from the blurb,
   // then the AFTERPARTY line. Before, every episode said the same "All N names, clubs, places and looks…".
   const blurb = ep.blurb?.trim().replace(/[.!]$/, "");

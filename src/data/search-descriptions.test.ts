@@ -1,6 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { EPISODE_SEARCH_DESCRIPTIONS, SCREEN_SEARCH, screenDescription } from "../lib/seo";
+import { ART_TITLES, EPISODE_SEARCH_DESCRIPTIONS, EPISODE_SEARCH_TITLES, SCREEN_SEARCH, screenDescription } from "../lib/seo";
+import { LIBRARY_SHARE_PICTURES } from "./library-share-pictures";
 import { SEARCH_DESCRIPTIONS } from "./role-lines";
 import { episodes } from "./episodes";
 
@@ -21,6 +22,26 @@ test("hand-written search descriptions are whole sentences within 158 characters
   for (const [slug, { lead }] of Object.entries(SCREEN_SEARCH)) {
     assert.ok(lead.length <= 158, `${slug}: ${lead.length} characters`);
     assert.match(lead, /[.!?]$/, `${slug} ends mid-sentence`);
+  }
+});
+
+// Hand-written episode titles (search pages, 12 Dec 2026): a real episode, its guest first, within 65 characters.
+test("hand-written episode titles belong to an episode and fit", () => {
+  for (const [id, t] of Object.entries(EPISODE_SEARCH_TITLES)) {
+    const ep = episodes.find((e) => e.id === id);
+    assert.ok(ep, `${id} is not an episode`);
+    assert.ok(t.startsWith(ep.guest), `${id} does not start with ${ep.guest}`);
+    assert.ok(t.length <= 65, `${id}: ${t.length} characters`);
+  }
+});
+
+// Hand-written Library art titles (search pages, 12 Dec 2026): a real page (one with its share picture - the art data
+// itself imports pictures, which this test can't load), within 65 characters, never cut with "…".
+test("hand-written art titles belong to a page and fit", () => {
+  for (const [page, t] of Object.entries(ART_TITLES)) {
+    assert.ok(LIBRARY_SHARE_PICTURES.has(`art/${page}`), `${page} is not a Library art page`);
+    assert.ok(t.length <= 65, `${page}: ${t.length} characters`);
+    assert.ok(!t.includes("…"), `${page} is cut`);
   }
 });
 
