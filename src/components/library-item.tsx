@@ -58,7 +58,7 @@ function dealColumns(list: DroppedByT[], n: number, quoteLen: (id: string) => nu
  *  this next to 'dropped it'" - Rattazzi's, where Cherry read from it). One per free column; the rest stay in the box below. */
 const besideDrops = (v: LibraryItemView): AlsoOn[] =>
   v.dropped.length > 0 && v.dropped.length < 3 ? v.alsoOn.slice(0, 3 - v.dropped.length) : [];
-function DroppedBy({ v, name, beside, events = [], faces, story, mates = true, conn = false }: { v: LibraryItemView; name: string; beside: AlsoOn[]; events?: SceneEvent[]; faces?: Faces | undefined; story?: ReactNode; mates?: boolean; conn?: boolean }) {
+function DroppedBy({ v, name, beside, events = [], faces, story, mates = true, conn = false, sources }: { v: LibraryItemView; name: string; beside: AlsoOn[]; events?: SceneEvent[]; faces?: Faces | undefined; story?: ReactNode; mates?: boolean; conn?: boolean; sources?: string[] | undefined }) {
   const [all, setAll] = useState(false);
   const links = useLinks();
   if (v.dropped.length === 0) return null;
@@ -166,6 +166,11 @@ function DroppedBy({ v, name, beside, events = [], faces, story, mates = true, c
               </li>
             ))}
             {dropTail[ci]}
+            {/* Lisa, 12 Dec 2026 (City Poet: "move the little writing to the left column"): the story's sources sit
+                under the drops in the first column. */}
+            {ci === 0 && sources && sources.length > 0 && (
+              <li className="lit-drop-src" style={{ order: 999 }}><p className="lit-story-sources">Sources: {sources.join(" · ")}</p></li>
+            )}
           </ul>
         ))}
         {[...extra, ...evCols].map((col, i) => (
@@ -813,7 +818,7 @@ export function Story({ st, name: self, inWall = false }: { st: StoryView | null
           )}
         </div>
       )}
-      <p className="lit-story-sources">Sources: {st.sources.join(" · ")}</p>
+      {!inWall && <p className="lit-story-sources">Sources: {st.sources.join(" · ")}</p>}
     </>
   );
 }
@@ -932,6 +937,7 @@ export function LibraryItemSections({ v, name, timeline, events = [], faces }: {
         faces={faces}
         mates={!matesUnderCopy}
         conn={connInWall}
+        sources={inWall ? v.story?.sources : undefined}
         story={inWall && v.story ? <><p className="lit-drop-kicker">The story</p><StoryBody st={v.story} self={name} className="lit-story lit-story-card" /></> : undefined}
       />
       <Story st={v.story} name={name} inWall={inWall} />

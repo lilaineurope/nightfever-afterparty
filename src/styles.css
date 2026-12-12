@@ -2748,3 +2748,5 @@ a.nf-name:focus-visible {
 .lit-copy-mates { margin-top: 26px; border-top: 1px solid #111; padding-top: 18px; }
 .lit-copy-mates ul { display: grid; gap: 10px; margin-top: 14px; }
 .lit-wall-conn ul { margin-top: 10px !important; }
+.lit-drop-src { list-style: none; }
+.lit-drop-src .lit-story-sources { margin: 0; }
