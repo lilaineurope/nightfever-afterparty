@@ -1024,6 +1024,10 @@ a.jbx-srckey:hover { background: var(--pink); color: #fff; }
 /* "Also on the shelf in these Afterparties" (Lisa, 27 Nov 2026): the same covers as the Library shelves, a size smaller. */
 .lit-mates { margin-top: 26px; }
 .lit-mates .lit-shelf-eps { margin-top: 10px; }
+/* Also mentioned (Lisa, 12 Dec 2026): the cover opens the page, the "N× dropped" line at the foot of the label opens the moments. */
+.lit-mate-drop { position: absolute; left: 0; right: 0; bottom: 0; height: 46px; z-index: 4; border: 0; padding: 0; background: transparent; cursor: pointer; }
+.lit-mate:has(.lit-mate-drop:hover) .lib-foot, .lit-mate:has(.lit-mate-drop[aria-expanded="true"]) .lib-foot { color: var(--color-pink); text-decoration: underline; }
+.lit-mate-drop:focus-visible { outline: 2px solid var(--color-pink); outline-offset: 2px; }
 .lit-made { border-left: 6px solid var(--color-pink); padding: 4px 0 4px 16px; }
 .card-back { display: inline-block; background: #f4f1ea; color: #111; border: 2px solid #111; padding: 3px 10px; font-size: 12px; text-transform: uppercase; letter-spacing: .14em; }
 .card-back:hover { background: var(--color-pink); color: #fff; }
@@ -1201,13 +1205,10 @@ a.jbx-srckey:hover { background: var(--pink); color: #fff; }
 .nf-map .leaflet-tile-pane { filter: grayscale(1) sepia(0.35) brightness(1.04) contrast(0.9); }
 .nf-map .leaflet-control-attribution { background: rgba(246, 240, 234, 0.85); font-size: 10px; }
 .nf-map .leaflet-tooltip { border: 2px solid #111; border-radius: 0; box-shadow: 3px 3px 0 #111; background: #f6f0ea; color: #111; font-weight: 700; }
-/* Library item pages - the Front page (Lisa, 22 Nov 2026, mockup A, "apply it to all pages"): full-width bands under a
-   newspaper dateline, flat newsprint boxes with thin column rules, so nothing leaves a hole next to something taller. */
+/* Library item pages - the Front page (Lisa, 22 Nov 2026, mockup A, "apply it to all pages"): full-width bands (no dateline
+   bar - Lisa, 12 Dec 2026), flat newsprint boxes with thin column rules, so nothing leaves a hole next to something taller. */
 .lit-front { display: grid; gap: 56px; }
 .lit-front > * { min-width: 0; }
-.lit-dateline { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 0; border-top: 4px double #111; border-bottom: 4px double #111; padding: 8px 0; font: 12px/1.4 var(--font-flyer); letter-spacing: .14em; text-transform: uppercase; }
-.lit-dateline span + span::before { content: "•"; margin: 0 14px; color: var(--color-pink); }
-@media (max-width: 640px) { .lit-dateline { letter-spacing: .08em; font-size: 11px; } .lit-dateline span + span::before { margin: 0 8px; } }
 .lit-front h2 { display: flex; align-items: center; gap: 14px; color: #111; font-family: var(--font-flyer); font-size: 15px; font-weight: normal; letter-spacing: .12em; }
 .lit-front h2::after { content: ""; flex: 1; border-top: 2px solid #111; }
 /* Who dropped it: up to three columns that end about level (dealt in library-item.tsx), a rule between them. On a phone the
@@ -1226,6 +1227,10 @@ a.jbx-srckey:hover { background: var(--pink); color: #fff; }
 }
 .lit-drop { background: transparent; border: 0; box-shadow: none; padding: 0 0 20px; border-bottom: 1px solid rgba(17,17,17,.35); grid-template-columns: 84px 1fr; }
 .lit-wall-col .lit-drop:nth-child(even) .lit-pol { transform: none; }
+/* "Also on the site" moments filling a short Who dropped it wall (Lisa, 12 Dec 2026): no polaroid, the text takes the box. */
+.lit-drop.lit-drop-also { grid-template-columns: 1fr; }
+.lit-drop-also .lit-drop-said { margin-top: 6px; }
+.lit-drop-also .lit-drop-line { margin-top: 6px; font-size: 13px; color: #111; }
 /* The wide Jukebox: screen on the left, the track list on the right. */
 .lit-jbx { max-width: none; border-radius: 22px; padding: 26px 28px 0; display: grid; gap: 0 32px; }
 .lit-jbx::before { inset: 0 0 auto 0; height: 7px; border: 0; border-radius: 0; -webkit-mask: none; mask: none; background: linear-gradient(90deg, var(--color-pink), #f2c14e, var(--color-pink)); }

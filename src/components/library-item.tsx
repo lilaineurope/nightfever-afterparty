@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { Fragment, useEffect, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { Timestamp } from "@/components/episode-player";
 import { EntityLink } from "@/components/entity-link";
@@ -14,9 +14,10 @@ const fullTime = (t: string) => {
   return p.join(":");
 };
 import { linkToSlug, useLinks } from "@/lib/link-index";
-import type { StoryView, DroppedBy as DroppedByT, LibraryItemView, Trailer } from "@/lib/library-item";
+import type { AlsoOn, StoryView, DroppedBy as DroppedByT, LibraryItemView, Trailer } from "@/lib/library-item";
 import { QuoteName } from "@/components/quote-name";
 import { CoverFace } from "@/components/cover-face";
+import { RemoteEntityBox } from "@/components/remote-entity-box";
 
 // Library item pages (Lisa, 21 Nov 2026 - "yes to everything"): the extra boxes a book, magazine, newspaper, column, diary,
 // film or TV card gets under its header - who dropped it (their polaroids), what the guests said about it, the trailer
@@ -49,7 +50,11 @@ function dealColumns(list: DroppedByT[], n: number, quoteLen: (id: string) => nu
   });
   return cols;
 }
-function DroppedBy({ v, name }: { v: LibraryItemView; name: string }) {
+/** "Also on the site" entries that fill the empty columns of a short "Who dropped it" wall (Lisa, 12 Dec 2026, Pop Tart: "add
+ *  this next to 'dropped it'" - Rattazzi's, where Cherry read from it). One per free column; the rest stay in the box below. */
+const besideDrops = (v: LibraryItemView): AlsoOn[] =>
+  v.dropped.length > 0 && v.dropped.length < 3 ? v.alsoOn.slice(0, 3 - v.dropped.length) : [];
+function DroppedBy({ v, name, beside }: { v: LibraryItemView; name: string; beside: AlsoOn[] }) {
   const [all, setAll] = useState(false);
   if (v.dropped.length === 0) return null;
   const ordered = [...v.dropped].sort((a, b) => Number(quotesOf(v, b.episodeId).length > 0) - Number(quotesOf(v, a.episodeId).length > 0));
@@ -58,7 +63,7 @@ function DroppedBy({ v, name }: { v: LibraryItemView; name: string }) {
   return (
     <section aria-labelledby="dropped-by">
       <h2 id="dropped-by" className={h}>Who dropped it</h2>
-      <div className={`lit-wall lit-wall-${cols.length} mt-5`}>
+      <div className={`lit-wall lit-wall-${cols.length + beside.length} mt-5`}>
         {cols.map((col, ci) => (
           <ul key={ci} className="lit-wall-col">
             {col.map(({ d, at }) => (
@@ -86,6 +91,22 @@ function DroppedBy({ v, name }: { v: LibraryItemView; name: string }) {
                 </div>
               </li>
             ))}
+          </ul>
+        ))}
+        {beside.map((a, i) => (
+          <ul key={`beside-${a.slug}`} className="lit-wall-col">
+            <li className="lit-drop lit-drop-also" style={{ order: shown.length + i }}>
+              <div className="min-w-0">
+                <EntityLink name={a.slug} className="lit-drop-who">{a.name}</EntityLink>
+                {a.why && <p className="lit-drop-said"><EntityText text={a.why} self={name} /></p>}
+                {a.episodeId && (
+                  <p className="lit-drop-line">
+                    <Link to={episodePath(a.episodeId as never)} className="lit-story-link">{a.short}</Link>
+                    {a.time && <> <Timestamp episodeId={a.episodeId} time={a.time} /></>}
+                  </p>
+                )}
+              </div>
+            </li>
           </ul>
         ))}
       </div>
@@ -528,20 +549,38 @@ function BuyMe({ v, here, onAsk }: { v: LibraryItemView; here: Here; onAsk: () =
   );
 }
 
+/** "Also mentioned" (Lisa, 12 Dec 2026: the AFTERPARTIES are already in Who dropped it, so not "Also on the shelf in these
+ *  Afterparties"): other Library items dropped in the same AFTERPARTIES, most shared first, real covers first, top 6. */
 function ShelfMates({ v }: { v: LibraryItemView }) {
   const links = useLinks();
+  const [open, setOpen] = useState<string | null>(null);
   if (v.shelfMates.length === 0) return null;
+  // Lisa, 12 Dec 2026: no episode codes under the covers; the cover opens the item's page, its "N× dropped" line opens
+  // every moment right under the row (click and expand, like the Library shelves).
   return (
     <section aria-labelledby="shelf-mates">
-      <h2 id="shelf-mates" className={h}>Also on the shelf in these Afterparties</h2>
+      <h2 id="shelf-mates" className={h}>Also mentioned</h2>
       <ul className="lib-grid their-work-grid lit-mates">
         {v.shelfMates.map((m) => (
-          <li key={m.slug} className="lib-item">
-            <Link {...linkToSlug(links, m.slug)} className="lib-hit">
-              <CoverFace d={m.design} />
-            </Link>
-            <span className="lit-shelf-eps">{m.eps.join(", ")}</span>
-          </li>
+          <Fragment key={m.slug}>
+            <li className="lib-item lit-mate">
+              <Link {...linkToSlug(links, m.slug)} className="lib-hit">
+                <CoverFace d={m.design} />
+              </Link>
+              <button
+                type="button"
+                className="lit-mate-drop"
+                aria-expanded={open === m.slug}
+                aria-label={`Where ${m.name} is dropped`}
+                onClick={() => setOpen((o) => (o === m.slug ? null : m.slug))}
+              />
+            </li>
+            {open === m.slug && (
+              <li className="lib-detail">
+                <RemoteEntityBox slug={m.slug} onClose={() => setOpen(null)} />
+              </li>
+            )}
+          </Fragment>
         ))}
       </ul>
     </section>
@@ -722,30 +761,6 @@ function MadeSince({ v, name }: { v: LibraryItemView; name: string }) {
   );
 }
 
-/** The page under the header (Lisa, 21 Nov 2026: "too messy and empty spaces"): full-width rows for who dropped it, the quotes
- *  and the issues, then two columns that each stack their own boxes, so a short box never leaves a hole next to a tall one. */
-const SHELF_LABEL: Record<string, string> = { books: "Book", magazines: "Magazine", newspapers: "Newspaper", columns: "Column", diaries: "Diary", film: "Film", tv: "TV show" };
-
-/** The front-page dateline under the header: what it is, when it started, and how much the show talks about it. */
-function Dateline({ v }: { v: LibraryItemView }) {
-  const mentions = v.dropped.reduce((n, d) => n + d.mentions, 0);
-  const year = v.press?.founded ? `Est. ${v.press.founded}` : v.facts?.year ? `First out ${v.facts.year}` : null;
-  const bits = [
-    SHELF_LABEL[v.shelf] ?? null,
-    year,
-    mentions ? `${mentions} mention${mentions === 1 ? "" : "s"} on the show` : null,
-    v.dropped.length ? `${v.dropped.length} Afterpart${v.dropped.length === 1 ? "y" : "ies"}` : null,
-    v.writer ? "Not dropped on the show yet" : null,
-    v.trailers.length ? `${v.trailers.length} video${v.trailers.length === 1 ? "" : "s"}` : null,
-  ].filter((b): b is string => !!b);
-  if (bits.length < 2) return null;
-  return (
-    <p className="lit-dateline">
-      {bits.map((b) => <span key={b}>{b}</span>)}
-    </p>
-  );
-}
-
 /** "Also on the site" (Lisa, 23 Nov 2026, on Creative Vandal: the three chip boxes "don't make sense"). One list in place of
  *  "Also named on these cards", "Pops up in the guests' stories" and "In the same rooms": each card says why it is here and
  *  where on the show, like every episode mention. Nothing that is already higher on the page; no box when nothing is left. */
@@ -781,11 +796,15 @@ function AlsoOnSite({ v, name }: { v: LibraryItemView; name: string }) {
 }
 
 /** The page under the header - the Front page (Lisa, 22 Nov 2026: "not organized enough and white space" - she picked mockup
- *  A, "apply it to all pages"). Full-width bands, so a short box never leaves a hole next to a tall one: the dateline, who
- *  dropped it in level columns, the wide Jukebox, the small boxes side by side in one row (all the same height), the shelves
+ *  A, "apply it to all pages"). Full-width bands, so a short box never leaves a hole next to a tall one: who dropped it in
+ *  level columns (no dateline bar on top - Lisa, 12 Dec 2026: "drop this from all pages"), the wide Jukebox, the small
+ *  boxes side by side in one row (all the same height), the shelves
  *  and "Got a copy?". With fewer than three small boxes "Got a copy?" joins their row; one or two issues sit next to the shelf. */
 export function LibraryItemSections({ v, name }: { v: LibraryItemView; name: string }) {
   const [here, nearMe] = usePlace();
+  // What sits next to "Who dropped it" is not repeated in "Also on the site" further down.
+  const beside = besideDrops(v);
+  v = beside.length ? { ...v, alsoOn: v.alsoOn.slice(beside.length) } : v;
   const boxes = [
     hasWhoMadeMe(v) ? <WhoMadeMe key="who" v={v} name={name} /> : null,
     v.find || v.press?.buy ? <BuyMe key="buy" v={v} here={here} onAsk={nearMe} /> : null,
@@ -804,9 +823,8 @@ export function LibraryItemSections({ v, name }: { v: LibraryItemView; name: str
   const fewIssues = issues > 0 && issues <= 2 && v.shelfMates.length > 0;
   return (
     <div className="lit-front">
-      <Dateline v={v} />
       <MadeSince v={v} name={name} />
-      <DroppedBy v={v} name={name} />
+      <DroppedBy v={v} name={name} beside={beside} />
       <Story st={v.story} name={name} />
       <WriterOnShow v={v} />
       <GuestQuotes v={v} />
