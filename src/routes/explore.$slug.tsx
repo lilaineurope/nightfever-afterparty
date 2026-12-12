@@ -539,7 +539,7 @@ function EntityPage() {
         {/* "<first>'s work" (Lisa, 22 Nov 2026): their books, papers, films, TV, podcasts and music, under their story. */}
         {filmByWork ? (
           <div className="work-film">
-            <TheirWork works={e.works} first={profile!.first ?? e.name.split(" ")[0]!} play={profile!.workVideos} />
+            <TheirWork works={e.works} first={profile!.first ?? e.name.split(" ")[0]!} play={profile!.workVideos} groupsFirst={profile!.workFirst} />
             <ProfileVideos videos={profile!.videos!} playlist={profile!.playlist} first={profile!.first ?? e.name.split(" ")[0]!} />
           </div>
         ) : (

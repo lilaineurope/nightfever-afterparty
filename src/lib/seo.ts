@@ -367,7 +367,7 @@ export function episodeHead(id: string, references: number) {
 // link goes - useful in the reference list, not in a search result. cardDescription() leaves them out.
 // "covered on the WOW page" (search pages, 10 Dec 2026): the Pop Tarts' snippet read "Fenton and Randy's band. covered on
 // the WOW page." once "No page of their own;" had gone.
-const NOTE = /\b(wikipedia|links? (is )?to|link goes to|not (found|confirmed) online|no page|page of (its|his|her|their) own|has no page|covered (on|by) the [^.;]* page)\b/i;
+const NOTE = /\b(source shows|wikipedia|links? (is )?to|link goes to|not (found|confirmed) online|no page|page of (its|his|her|their) own|has no page|covered (on|by) the [^.;]* page)\b/i;
 
 /** Drop research notes and "Likewise"-style openers from a story line; "" when nothing readable is left. */
 // A full stop after "St." (St. Marks Place), "Dr.", "Mr.", "No." or an initial ("J. Edgar") doesn't end a sentence - the
@@ -386,6 +386,12 @@ export function cleanStory(story: string): string {
   if (!text) return "";
   const sentence = text.charAt(0).toUpperCase() + text.slice(1);
   return /[.!?…]$/.test(sentence) ? sentence : `${sentence}.`;
+}
+
+/** Research notes out of a line, nothing else changed (no capital, no full stop added) - for card lines and "what was said"
+ *  on the AFTERPARTY pages (hosts' pages, 12 Dec 2026: James's Filthy Mouth Contest card read "Source shows a 1987..."). */
+export function dropNotes(line: string): string {
+  return line.split(SENTENCE_GAP).filter((part) => part.trim() && !NOTE.test(part)).join(" ").trim().replace(/[;,:\s–-]+$/, "");
 }
 
 // Small words a cut must not end on ("…the Club Kids - and.").
