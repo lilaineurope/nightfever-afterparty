@@ -58,7 +58,7 @@ function dealColumns(list: DroppedByT[], n: number, quoteLen: (id: string) => nu
  *  this next to 'dropped it'" - Rattazzi's, where Cherry read from it). One per free column; the rest stay in the box below. */
 const besideDrops = (v: LibraryItemView): AlsoOn[] =>
   v.dropped.length > 0 && v.dropped.length < 3 ? v.alsoOn.slice(0, 3 - v.dropped.length) : [];
-function DroppedBy({ v, name, beside, events = [], faces }: { v: LibraryItemView; name: string; beside: AlsoOn[]; events?: SceneEvent[]; faces?: Faces | undefined }) {
+function DroppedBy({ v, name, beside, events = [], faces, story }: { v: LibraryItemView; name: string; beside: AlsoOn[]; events?: SceneEvent[]; faces?: Faces | undefined; story?: ReactNode }) {
   const [all, setAll] = useState(false);
   const links = useLinks();
   if (v.dropped.length === 0) return null;
@@ -69,6 +69,11 @@ function DroppedBy({ v, name, beside, events = [], faces }: { v: LibraryItemView
   // events are cards in this wall: in the free columns first, otherwise under the shortest column (the last ones).
   // A name that already has its drop box here is not boxed again under the event.
   const guests = new Set(v.dropped.map((d) => d.guest));
+  // Lisa, 12 Dec 2026 (City Poet: "this feels like double-up. merge and clean up"): the book's own release event ("Brad
+  // Gooch: Publishes City Poet") only repeats the name card and the story, so it goes; the story text itself is a card here.
+  const esc = name.replace(/\s*\(.*\)$/, "").replace(/[.*+?^$()|[\]\\{}]/g, "\\$&");
+  const self = new RegExp("\\b" + esc + "\\b", "i");
+  events = events.filter((ev) => !self.test(ev.title));
   const eventCard = (ev: SceneEvent, at: number) => {
     const names = [...ev.people.map((p) => links.cardForSlug(p)?.name ?? p), ...ev.figures].filter((n) => !guests.has(n));
     return (
@@ -100,10 +105,13 @@ function DroppedBy({ v, name, beside, events = [], faces }: { v: LibraryItemView
       </div>
     </li>,
   ]);
-  const evCols: ReactNode[][] = Array.from({ length: Math.min(free, events.length) }, () => []);
+  const cards: ReactNode[] = [
+    ...(story ? [<li key="story" className="lit-drop lit-drop-also lit-drop-story" style={{ order: shown.length + beside.length }}><div className="min-w-0">{story}</div></li>] : []),
+    ...events.map((ev, i) => eventCard(ev, shown.length + beside.length + 1 + i)),
+  ];
+  const evCols: ReactNode[][] = Array.from({ length: Math.min(free, cards.length) }, () => []);
   const tail: ReactNode[] = [];
-  events.forEach((ev, i) => {
-    const card = eventCard(ev, shown.length + beside.length + i);
+  cards.forEach((card, i) => {
     if (evCols.length) evCols[i % evCols.length]!.push(card);
     else tail.push(card);
   });
@@ -423,11 +431,12 @@ function Connections({ v }: { v: LibraryItemView }) {
     <section className="lit-box" aria-labelledby="connections">
       <h2 id="connections" className={h}>{v.connections.some((c) => c.label === "On screen" || c.label === "The book") ? "From page to screen" : "Connections"}</h2>
       <ul className="mt-4 space-y-3">
-        {v.connections.map((c) => (
+        {v.connections.map((c, i) => (
           <li key={c.slug} className="flex items-center gap-3">
             {c.cover ? <img src={c.cover} alt="" className="lit-conn-cover" loading="lazy" decoding="async" /> : null}
             <span className="text-sm">
-              <span className="mr-2 text-xs font-semibold uppercase tracking-wider text-muted-foreground">{c.label}</span>
+              {/* The label once for a run of the same kind (Lisa, 12 Dec 2026: "Also by Brad Gooch" once, not seven times). */}
+              {v.connections[i - 1]?.label !== c.label && <span className="mr-2 block text-xs font-semibold uppercase tracking-wider text-muted-foreground">{c.label}</span>}
               <Link {...linkToSlug(links, c.slug)} className="diary-chip">{c.name} →</Link>
               {c.note && <span className="mt-1 block text-xs text-muted-foreground">{c.note}</span>}
             </span>
@@ -630,53 +639,62 @@ function ShelfMates({ v }: { v: LibraryItemView }) {
 /** "The story" (Lisa, 23 Nov 2026, tested on Creative Vandal): what it is and who made it, then the film itself with its
  *  chapters (each chapter plays the film from that moment; a chapter about a work on the site links to it, with its cover),
  *  then what happened since and what the press on our Library shelves said. From src/data/item-stories.ts. */
-export function Story({ st, name: self }: { st: StoryView | null; name: string }) {
+/** The story's own text - intro, facts table, cover / who is in it. On a page with drops it is a card inside Who dropped it
+ *  (Lisa, 12 Dec 2026, City Poet: "merge and clean up"); otherwise it heads "The story". */
+function StoryBody({ st, self, className = "lit-story mt-5" }: { st: StoryView; self: string; className?: string }) {
+  const links = useLinks();
+  const name = (n: { name: string; slug?: string | undefined }) =>
+    n.slug ? <Link {...linkToSlug(links, n.slug)} className="lit-story-link">{n.name}</Link> : <span>{n.name}</span>;
+  return (
+    <div className={className}>
+      <p className="lit-story-intro">{st.intro}</p>
+      {st.facts.length > 0 && <dl className="lit-story-facts">
+        {st.facts.map((f) => (
+          <div key={f.label}>
+            <dt>{f.label}</dt>
+            <dd>{f.value}</dd>
+          </div>
+        ))}
+      </dl>}
+      {(st.cover || st.inIt.length > 0) && (
+        <div className="lit-story-side">
+          {st.cover && (
+            <figure className={`lit-story-cover${st.cover.square ? " is-square" : ""}`}>
+              <img src={st.cover.src} alt={`Cover of ${self}`} loading="lazy" decoding="async" />
+              <figcaption>{st.cover.credit}</figcaption>
+            </figure>
+          )}
+          {st.inIt.length > 0 && (
+            <div className="lit-story-in">
+              <p className="lit-story-k">{st.inItLabel}</p>
+              <ul>
+                {st.inIt.map((p) => (
+                  <li key={p.name}>
+                    {name(p)}
+                    {p.note && <span className="lit-story-note"> · {p.note}</span>}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+        </div>
+      )}
+    </div>
+  );
+}
+
+export function Story({ st, name: self, inWall = false }: { st: StoryView | null; name: string; inWall?: boolean }) {
   const links = useLinks();
   const [at, setAt] = useState<number | null>(null);
   if (!st) return null;
   const film = st.film;
-  const name = (n: { name: string; slug?: string | undefined }) =>
-    n.slug ? <Link {...linkToSlug(links, n.slug)} className="lit-story-link">{n.name}</Link> : <span>{n.name}</span>;
   // Lisa, 12 Dec 2026 (City Poet: "put it next to each other"): without a film in between, the story and "Since it came
   // out" stand side by side in one row instead of one under the other.
-  const pair = !film && st.since.length > 0;
+  const pair = !inWall && !film && st.since.length > 0;
   const storyBox = (
     <section className={pair ? "lit-box lit-story-box" : undefined} aria-labelledby="the-story">
       <h2 id="the-story" className={h}>The story</h2>
-      <div className="lit-story mt-5">
-        <p className="lit-story-intro">{st.intro}</p>
-        <dl className="lit-story-facts">
-          {st.facts.map((f) => (
-            <div key={f.label}>
-              <dt>{f.label}</dt>
-              <dd>{f.value}</dd>
-            </div>
-          ))}
-        </dl>
-        {(st.cover || st.inIt.length > 0) && (
-          <div className="lit-story-side">
-            {st.cover && (
-              <figure className={`lit-story-cover${st.cover.square ? " is-square" : ""}`}>
-                <img src={st.cover.src} alt={`Cover of ${self}`} loading="lazy" decoding="async" />
-                <figcaption>{st.cover.credit}</figcaption>
-              </figure>
-            )}
-            {st.inIt.length > 0 && (
-              <div className="lit-story-in">
-                <p className="lit-story-k">{st.inItLabel}</p>
-                <ul>
-                  {st.inIt.map((p) => (
-                    <li key={p.name}>
-                      {name(p)}
-                      {p.note && <span className="lit-story-note"> · {p.note}</span>}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            )}
-          </div>
-        )}
-      </div>
+      <StoryBody st={st} self={self} />
     </section>
   );
   const sinceBox = st.since.length > 0 ? (
@@ -699,7 +717,7 @@ export function Story({ st, name: self }: { st: StoryView | null; name: string }
   const below = (pair ? 0 : st.since.length > 0 ? 1 : 0) + (st.reviews.length > 0 ? 1 : 0);
   return (
     <>
-      {pair ? <div className="lit-row lit-row-2 lit-story-pair">{storyBox}{sinceBox}</div> : storyBox}
+      {inWall ? null : pair ? <div className="lit-row lit-row-2 lit-story-pair">{storyBox}{sinceBox}</div> : storyBox}
       {film && st.chapters.length > 0 && (
         <section aria-labelledby="inside-the-film">
           <h2 id="inside-the-film" className={h}>Inside the film</h2>
@@ -853,6 +871,8 @@ function AlsoOnSite({ v, name }: { v: LibraryItemView; name: string }) {
  *  guest has dropped yet. */
 export function LibraryItemSections({ v, name, timeline, events = [], faces }: { v: LibraryItemView; name: string; timeline?: ReactNode; events?: SceneEvent[]; faces?: Faces | undefined }) {
   const [here, nearMe] = usePlace();
+  // The story text joins Who dropped it when someone dropped it (Lisa, 12 Dec 2026: "merge and clean up").
+  const inWall = v.dropped.length > 0 && !!v.story?.intro;
   // What sits next to "Who dropped it" is not repeated in "Also on the site" further down.
   const beside = besideDrops(v);
   v = beside.length ? { ...v, alsoOn: v.alsoOn.slice(beside.length) } : v;
@@ -888,8 +908,15 @@ export function LibraryItemSections({ v, name, timeline, events = [], faces }: {
   return (
     <div className="lit-front">
       <MadeSince v={v} name={name} />
-      <DroppedBy v={v} name={name} beside={beside} events={events} faces={faces} />
-      <Story st={v.story} name={name} />
+      <DroppedBy
+        v={v}
+        name={name}
+        beside={beside}
+        events={events}
+        faces={faces}
+        story={inWall && v.story ? <><p className="lit-drop-kicker">The story</p><StoryBody st={v.story} self={name} className="lit-story lit-story-card" /></> : undefined}
+      />
+      <Story st={v.story} name={name} inWall={inWall} />
       <WriterOnShow v={v} />
       {v.dropped.length === 0 && timeline}
       <GuestQuotes v={v} />

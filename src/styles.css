@@ -2729,3 +2729,6 @@ a.nf-name:focus-visible {
 .lit-story-pair > .lit-box > h2 + * { margin-top: 18px; }
 .lit-story-pair .lit-story { grid-template-columns: 1fr; }
 .lit-story-pair .lit-story-intro { grid-column: auto; }
+.lit-drop-story .lit-story-card { display: grid; gap: 14px; }
+.lit-drop-story .lit-story-intro { font-size: 17px; line-height: 1.5; }
+.lit-drop-story .lit-story-facts { margin-top: 0; }
