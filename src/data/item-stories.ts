@@ -445,21 +445,21 @@ const HAND: Record<string, ItemStory> = {
   },
   "city-poet": {
     intro:
-      "Brad Gooch's biography of the New York School poet Frank O'Hara.",
+      "The first biography of the New York School poet Frank O'Hara: from Harvard to his curator's job at the Museum of Modern Art, the painters he loved, and his death at 40 on Fire Island in 1966.",
     reviews: [],
     facts: [
       { label: "Out", value: "1993" },
       { label: "Full title", value: "City Poet: The Life and Times of Frank O'Hara" },
       { label: "Written by", value: "Brad Gooch" },
       { label: "Published by", value: "Knopf" },
-      { label: "ISBN", value: "9780060976132" },
+      { label: "ISBN", value: "9780394571188" },
     ],
     inIt: [],
     since: [
       { when: "On the show", what: "James names it in his introduction (he says John O'Hara).", source: "S05E05", episode: "s05e05", time: "00:00:48" },
       { when: "On the show", what: "Brad says he was more drawn to Frank O'Hara and the New York School poets than to the Burroughs crowd.", source: "S05E05", episode: "s05e05", time: "00:22:47" },
     ],
-    sources: ["The book's own cover and listing", "S05E05 AFTERPARTY references", "Our Library publications (no reviews or mentions yet)"],
+    sources: ["The book's own cover and listing", "Kirkus Reviews (June 1993)", "S05E05 AFTERPARTY references", "Our Library publications (no reviews or mentions yet)"],
   },
   "flannery": {
     intro:

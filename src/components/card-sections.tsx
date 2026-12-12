@@ -9,7 +9,7 @@ import { useLinks } from "@/lib/link-index";
 import type { CardView } from "@/lib/card-view";
 import { EntityText } from "@/components/entity-text";
 import { EntityLink } from "@/components/entity-link";
-import { SlugPile, type BlankKind } from "@/components/name-pile";
+import { NamePile, SlugPile, type BlankKind } from "@/components/name-pile";
 import type { ReactNode } from "react";
 
 // The A–Z card's sections, drawn from the CardView the server sends with the page (src/lib/card-view.server.ts) - the card
@@ -99,6 +99,38 @@ export function connectionBlocks(v: Pick<CardView, "connections" | "faces">): Re
     </div>
   ));
 }
+/** "On the scene timeline": the Timeline moments that name this card. A Library page shows it right under Who dropped it
+ *  (Lisa, 12 Dec 2026, Pop Tart: "this should be underneath who dropped it"), with every name as a standard box. */
+export function SceneTimeline({ v }: { v: Pick<CardView, "events" | "faces" | "item"> }) {
+  const links = useLinks();
+  if (v.events.length === 0) return null;
+  return (
+    <section>
+      <h2 className={h}>On the scene timeline</h2>
+      <ol className="mt-4 space-y-5 border-l border-gold/25 pl-5">
+        {v.events.map((ev) => (
+          <li key={ev.id}>
+            <p className="text-xs uppercase tracking-wider text-pink">
+              {ev.when} · <EntityLink name={ev.place.split(",")[0]!} className="hover:text-gold">{ev.place}</EntityLink>
+            </p>
+            <h3 className="mt-1 font-semibold text-gold">{ev.title}</h3>
+            <p className="mt-1 text-sm text-muted-foreground"><EntityText text={ev.text} /></p>
+            {v.item ? (
+              // Book baseline rule 7 (Lisa, 12 Dec 2026): on Library pages every name is a standard box by kind, no round chips.
+              <NamePile names={[...ev.people.map((p) => links.cardForSlug(p)?.name ?? p), ...ev.figures]} faces={v.faces} boxes uniform />
+            ) : (
+              <div className="mt-2 flex flex-wrap gap-2">
+                {ev.people.map((p) => <EntityLink key={p} name={p} className={chip}>{links.cardForSlug(p)?.name ?? p}</EntityLink>)}
+                {ev.figures.map((f) => <EntityLink key={f} name={f} className={chip} />)}
+              </div>
+            )}
+          </li>
+        ))}
+      </ol>
+    </section>
+  );
+}
+
 const PILE_KIND: Record<string, BlankKind> = { People: "person", "Clubs & places": "place", "Nights & events": "event", "Works & more": "work" };
 
 /** Everything an A–Z card shows under its header (/explore/<slug>). A guest with an AFTERPARTY gets GuestAboutBox on the
@@ -156,26 +188,7 @@ export function CardSections({ v, skipRefs = false, skipEvents = false, skipConn
 
       {/* A club page drops the old A–Z lists below (Lisa, 27 Nov 2026: "feels outdated"): its story box, quotes and "Who else
           was there" say the same with a face and a reason. */}
-      {v.events.length > 0 && !skipEvents && !lean && (
-        <section>
-          <h2 className={h}>On the scene timeline</h2>
-          <ol className="mt-4 space-y-5 border-l border-gold/25 pl-5">
-            {v.events.map((ev) => (
-              <li key={ev.id}>
-                <p className="text-xs uppercase tracking-wider text-pink">
-                  {ev.when} · <EntityLink name={ev.place.split(",")[0]!} className="hover:text-gold">{ev.place}</EntityLink>
-                </p>
-                <h3 className="mt-1 font-semibold text-gold">{ev.title}</h3>
-                <p className="mt-1 text-sm text-muted-foreground"><EntityText text={ev.text} /></p>
-                <div className="mt-2 flex flex-wrap gap-2">
-                  {ev.people.map((p) => <EntityLink key={p} name={p} className={chip}>{links.cardForSlug(p)?.name ?? p}</EntityLink>)}
-                  {ev.figures.map((f) => <EntityLink key={f} name={f} className={chip} />)}
-                </div>
-              </li>
-            ))}
-          </ol>
-        </section>
-      )}
+      {v.events.length > 0 && !skipEvents && !lean && <SceneTimeline v={v} />}
 
       {/* One Connections box (Lisa, 28 Nov 2026: "it feels like we are doubling up here and mixing up databases - how can we
           combine that also with our page standard"): what used to be "Also named on these cards", "On these AFTERPARTY pages",

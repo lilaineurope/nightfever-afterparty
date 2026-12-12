@@ -753,13 +753,13 @@ export const BOOK_FACTS: Record<string, BookFacts> = {
     "checked": "2026-11-21"
   },
   "pop-tart": {
-    "title": "Pop Tart",
+    "title": "Pop Tart Compositions: Poems and Drawings by Cherry Vanilla",
     "author": "Cherry Vanilla",
-    "year": null,
-    "publisher": "Not found",
+    "year": 1974,
+    "publisher": "Vanilla Paper",
     "isbn": null,
-    "inPrint": true,
-    "status": "Unknown (not found yet)",
+    "inPrint": false,
+    "status": "Out of print - 250 copies",
     "stockholm": {
       "kulturhuset": false,
       "dieselverkstaden": false,
