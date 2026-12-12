@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Link } from "@tanstack/react-router";
 import { Timestamp } from "@/components/episode-player";
 import { NamePile } from "@/components/name-pile";
@@ -13,7 +13,7 @@ const h = "text-xs font-semibold uppercase tracking-[0.2em] text-pink";
 
 /** In memoriam (Lisa, 4 Nov 2026, option C): dates, story, "Remembered by the guests" wall, and their story box.
  *  Sits above the usual A–Z card sections. */
-export function MemoriamSections({ m, name, faces, side }: { m: Memoriam; name: string; faces?: Record<string, { src: string; framed?: boolean; mast?: "light" | "dark" }>; side?: ReactNode }) {
+export function MemoriamSections({ m, name, faces, side }: { m: Memoriam; name: string; faces?: Record<string, { src: string; framed?: boolean; mast?: "light" | "dark" }>; side?: ReactNode | ReactNode[] }) {
   const first = m.first ?? name.split(" ")[0];
   return (
     <>
@@ -65,70 +65,119 @@ export function MemoriamSections({ m, name, faces, side }: { m: Memoriam; name: 
       )}
 
       <section className="grid gap-8 rounded-2xl border-2 border-[#111] bg-card p-6 shadow-[6px_7px_0_#111] md:grid-cols-2">
-        <div>
-          <h2 className={h}>{first}'s story</h2>
-          <ol className="mt-4 space-y-3 border-l border-gold/40 pl-5">
-            {m.timeline.map(([y, t], i) => (
-              <li key={i} className="text-sm">
-                <span className="font-semibold text-foreground">{y}</span> · <span className="text-card-foreground/80"><EntityText text={t} self={name} /></span>
-              </li>
-            ))}
-          </ol>
-        </div>
-        <div>
-          {m.liftedUp.length > 0 && (
-            <>
-              <h2 className={h}>Who {first} lifted up</h2>
-              <NamePile names={m.liftedUp} faces={faces} />
-            </>
-          )}
-          {m.rooms.length > 0 && (
-            <>
-              <h2 className={`${h} [&:not(:first-child)]:mt-6`}>{first}'s rooms</h2>
-              <NamePile names={m.rooms} faces={faces} />
-            </>
-          )}
-          {m.also && m.also.names.length > 0 && (
-            <>
-              <h2 className={`${h} [&:not(:first-child)]:mt-6`}>{m.also.heading}</h2>
-              <NamePile names={m.also.names} faces={faces} />
-            </>
-          )}
-          {/* The page's Connections, next to the story (Lisa, 29 Nov 2026). */}
-          {side}
-          {m.watch && m.watch.length > 0 && (
-            <>
-              <h2 className={`${h} mt-6`}>Watch {first}</h2>
-              {/* Plain links to YouTube (Lisa, 6 Nov 2026) - nothing loads from YouTube on this page */}
-              <ul className="mt-3 space-y-2">
-                {m.watch.map((v) => (
-                  <li key={v.youtube} className="text-sm">
-                    <a href={`https://www.youtube.com/watch?v=${v.youtube}`} target="_blank" rel="noopener noreferrer" className="text-pink underline hover:text-gold">
-                      ▶ {v.title}
-                    </a>
-                    {v.note && <span className="text-card-foreground/70"> · {v.note}</span>}
+        {/* Lisa, 12 Dec 2026 (Haoui Montaug: "put this into the left column of the box"): the story stays top left and the
+            last sections of the right column - Clubs & places, Leave a note, the died line - move up under it, so the two
+            columns come out level and nothing hangs below on its own (TailColumns). */}
+        <TailColumns
+          blocks={[
+            <div key="story">
+              <h2 className={h}>{first}'s story</h2>
+              <ol className="mt-4 space-y-3 border-l border-gold/40 pl-5">
+                {m.timeline.map(([y, t], i) => (
+                  <li key={i} className="text-sm">
+                    <span className="font-semibold text-foreground">{y}</span> · <span className="text-card-foreground/80"><EntityText text={t} self={name} /></span>
                   </li>
                 ))}
-              </ul>
-            </>
-          )}
-          <h2 className={`${h} mt-6`}>Leave a note</h2>
-          <p className="mt-3 text-sm text-card-foreground/80">
-            <Link to="/guestbook" className="text-pink underline hover:text-gold">Sign the AFTERPARTY Guestbook</Link> for {first}
-            {m.memorial && (
-              <>
-                , or visit the memorial guestbook at{" "}
-                <a href={m.memorial.href} target="_blank" rel="noopener noreferrer" className="text-pink underline hover:text-gold">
-                  {m.memorial.label}
-                </a>
-              </>
-            )}
-            .
-          </p>
-          <p className="mt-4 text-xs text-muted-foreground">{m.diedLine}.</p>
-        </div>
+              </ol>
+            </div>,
+            m.liftedUp.length > 0 && (
+              <div key="lifted">
+                <h2 className={h}>Who {first} lifted up</h2>
+                <NamePile names={m.liftedUp} faces={faces} />
+              </div>
+            ),
+            m.rooms.length > 0 && (
+              <div key="rooms">
+                <h2 className={h}>{first}'s rooms</h2>
+                <NamePile names={m.rooms} faces={faces} />
+              </div>
+            ),
+            m.also && m.also.names.length > 0 && (
+              <div key="also">
+                <h2 className={h}>{m.also.heading}</h2>
+                <NamePile names={m.also.names} faces={faces} />
+              </div>
+            ),
+            // The page's Connections, next to the story (Lisa, 29 Nov 2026), one block per group so each can move on its own.
+            // Every name is a box, places a map tag with the pink pin, never a round chip (Lisa, 12 Dec 2026: "bowery should be a
+            // box like the world").
+            ...(Array.isArray(side) ? side : side ? [<div key="side">{side}</div>] : []),
+            m.watch && m.watch.length > 0 && (
+              <div key="watch">
+                <h2 className={h}>Watch {first}</h2>
+                {/* Plain links to YouTube (Lisa, 6 Nov 2026) - nothing loads from YouTube on this page */}
+                <ul className="mt-3 space-y-2">
+                  {m.watch.map((v) => (
+                    <li key={v.youtube} className="text-sm">
+                      <a href={`https://www.youtube.com/watch?v=${v.youtube}`} target="_blank" rel="noopener noreferrer" className="text-pink underline hover:text-gold">
+                        ▶ {v.title}
+                      </a>
+                      {v.note && <span className="text-card-foreground/70"> · {v.note}</span>}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ),
+            <div key="note">
+              <h2 className={h}>Leave a note</h2>
+              <p className="mt-3 text-sm text-card-foreground/80">
+                <Link to="/guestbook" className="text-pink underline hover:text-gold">Sign the AFTERPARTY Guestbook</Link> for {first}
+                {m.memorial && (
+                  <>
+                    , or visit the memorial guestbook at{" "}
+                    <a href={m.memorial.href} target="_blank" rel="noopener noreferrer" className="text-pink underline hover:text-gold">
+                      {m.memorial.label}
+                    </a>
+                  </>
+                )}
+                .
+              </p>
+              <p className="mt-4 text-xs text-muted-foreground">{m.diedLine}.</p>
+            </div>,
+          ].filter(Boolean) as ReactNode[]}
+        />
       </section>
       {m.videos && m.videos.length > 0 && <ProfileVideos videos={m.videos} playlist={m.playlist} first={first!} />}
+    </>
+  );
+}
+
+/** The In memoriam story box's two columns (Lisa, 12 Dec 2026, Haoui Montaug). The story opens the left column and every
+ *  other section starts on the right in reading order; when the right runs longer, its LAST sections move up under the
+ *  story (left column), as many as make the two columns most even. The server guesses the cut from the section count; the
+ *  browser measures the real heights and moves it if needed. Below md the columns are display: contents and every section
+ *  keeps its reading order (CSS order), so a phone reads one column top to bottom as before. */
+function TailColumns({ blocks }: { blocks: ReactNode[] }) {
+  const n = blocks.length;
+  const refs = useRef<(HTMLDivElement | null)[]>([]);
+  // cut = first block that moves to the left column (n = none moves).
+  const [cut, setCut] = useState(() => (n > 3 ? n - 2 : n));
+  useEffect(() => {
+    const measure = () => {
+      if (window.innerWidth < 768 || n < 3) return;
+      const hs = refs.current.slice(0, n).map((el) => el?.offsetHeight ?? 0);
+      const gap = 24;
+      const sum = (a: number[]) => a.reduce((x, y) => x + y, 0) + gap * Math.max(0, a.length - 1);
+      let best = n, bestMax = Infinity;
+      for (let k = n; k >= 2; k--) {
+        const max = Math.max(sum([hs[0] ?? 0, ...hs.slice(k)]), sum(hs.slice(1, k)));
+        if (max < bestMax - 1) { bestMax = max; best = k; }
+      }
+      if (best !== cut) setCut(best);
+    };
+    measure();
+    window.addEventListener("resize", measure);
+    return () => window.removeEventListener("resize", measure);
+  }, [n, cut]);
+  const cell = (i: number) => (
+    <div key={i} ref={(el) => { refs.current[i] = el; }} style={{ order: i }}>{blocks[i]}</div>
+  );
+  const left = [0, ...Array.from({ length: n - cut }, (_, j) => cut + j)];
+  const right = Array.from({ length: Math.max(0, cut - 1) }, (_, j) => 1 + j);
+  return (
+    <>
+      <div className="flex flex-col gap-6 max-md:contents">{left.map(cell)}</div>
+      {right.length > 0 && <div className="flex flex-col gap-6 max-md:contents">{right.map(cell)}</div>}
     </>
   );
 }
