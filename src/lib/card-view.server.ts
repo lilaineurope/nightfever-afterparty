@@ -606,6 +606,8 @@ function cardView(e: Entity): CardView {
       ...inGuestStories.map((x) => x.name),
       ...onPages.map((x) => x.name),
       ...related.map((x) => x.name),
+      // Book baseline rule 7 (Lisa, 12 Dec 2026): a Library page's "On the scene timeline" names are boxes, not round chips.
+      ...(item ? e.events.flatMap((ev) => [...ev.people.map((p) => entityBySlug[p]?.name ?? p), ...ev.figures]) : []),
     ]),
     connector: connectorRank(e.slug),
     share: SHARE_PICTURES.has(e.slug),

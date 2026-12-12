@@ -2701,3 +2701,17 @@ a.nf-name:focus-visible {
 .pg-prev { left: -21px; top: 45%; } .pg-next { right: -21px; top: 45%; } .pg-close { right: -16px; top: -16px; width: 36px; height: 36px; font-size: 22px; }
 @media (max-width: 640px) { .pg-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 12px; } .pg-print { padding: 6px 6px 8px; box-shadow: 4px 5px 0 #111; } .pg-cap { font-size: 12px; } .pg-prev { left: 4px; } .pg-next { right: 4px; } .pg-close { right: 4px; top: 4px; } }
 .pg-rec { display: block; margin-bottom: 2px; font: 12px/1.3 var(--font-flyer); text-transform: uppercase; letter-spacing: .03em; color: #111; }
+/* BOOK BASELINE (Lisa, 12 Dec 2026): the header book is the styleguide object (cover + AFTERPARTY mailing label + pink
+   bookmark, MailCover), drawn big; a book with no cover gets the typed photocopy cover in the same spot. */
+.card-cover-book::before { display: none; }
+.card-cover-book .nf-ml-cv { box-shadow: 7px 8px 0 #111; outline: 3px solid #111; }
+.card-cover-book .nf-ml-cv > img { border: 0; box-shadow: none; background: none; }
+.card-cover-book .nf-ml-rb { width: 22px; clip-path: polygon(0 0, 100% 0, 100% 100%, 50% calc(100% - 11px), 0 100%); }
+.card-cover-book .nf-ml-lbl { padding: 8px 10px 9px; }
+.card-cover-book .nf-ml-lbl .h { font-size: 9px; }
+.card-cover-book .nf-ml-lbl b { font-size: 17px; }
+.card-cover-book .nf-ml-lbl i, .card-cover-book .nf-ml-lbl .cd { font-size: 12px; }
+.card-cover-book .nf-ml-ty b { font-size: 22px; }
+.card-cover-book .nf-ml-ty .k { font-size: 12px; }
+.card-cover-book .nf-ml-ty i { font-size: 14px; }
+.lit-front .lit-story-intro { max-width: none; }

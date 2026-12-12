@@ -207,7 +207,9 @@ function GuestQuotes({ v }: { v: LibraryItemView }) {
  *  For a magazine or newspaper it is the masthead: who founded it, and the guests and people on the site who worked there,
  *  in their own words on the show (src/data/publication-facts.ts). */
 function hasWhoMadeMe(v: LibraryItemView): boolean {
-  if (v.shelf === "books") return !!v.facts || v.credits.length > 0;
+  // Book baseline rule 1 (Lisa, 12 Dec 2026): writer, publisher, year and ISBN sit on the name card only, so a book's box
+  // shows only when there are more names (editor, photographer, foreword...).
+  if (v.shelf === "books") return v.credits.length > 0;
   return (v.press?.team.length ?? 0) > 0;
 }
 function WhoMadeMe({ v, name }: { v: LibraryItemView; name: string }) {
@@ -216,13 +218,9 @@ function WhoMadeMe({ v, name }: { v: LibraryItemView; name: string }) {
   const chip = (n: { name: string; slug?: string | undefined }) =>
     n.slug ? <Link key={n.name} {...linkToSlug(links, n.slug)} className="diary-chip">{n.name} →</Link> : <span key={n.name}>{n.name}</span>;
   const rows: { role: string; body: React.ReactNode; key: string }[] = [];
-  const f = v.facts;
   const p = v.press;
   if (v.shelf === "books") {
-    if (f?.author) rows.push({ key: "author", role: "Written by", body: <EntityText text={f.author} self={name} /> });
-    if (f?.publisher) rows.push({ key: "publisher", role: "Published by", body: <>{f.publisher}{f.year ? <span className="text-muted-foreground"> · {f.year}</span> : null}</> });
     for (const c of v.credits) rows.push({ key: c.role + c.name, role: c.role, body: chip(c) });
-    if (f?.isbn) rows.push({ key: "isbn", role: "ISBN", body: <span className="font-mono text-xs">{f.isbn}</span> });
   } else if (p) {
     // Who founded it and when sit on the name card in the header (src/routes/explore.$slug.tsx) - here only the people.
     for (const t of p.team)

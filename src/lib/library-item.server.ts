@@ -280,6 +280,28 @@ function alsoOnSite(e: Entity, v: Omit<LibraryItemView, "alsoOn">): AlsoOn[] {
   return out;
 }
 
+/** Book baseline (Lisa, 12 Dec 2026): The story keeps only what the page doesn't already say - facts that sit on the name
+ *  card (year, writer, publisher, ISBN) leave its table (rule 1), and "Since it came out" leaves out the moments already in
+ *  Who dropped it (rule 5). */
+const ON_NAME_CARD = /^(out|first out|year|published|written by|writer|author|by|publisher|published by|isbn)$/i;
+function bookStory(st: StoryView | null, shelf: string, dropped: DroppedBy[]): StoryView | null {
+  if (!st || shelf !== "books") return st;
+  const said = new Set(dropped.flatMap((d) => d.said.map((m) => `${d.episodeId} ${m.time}`)));
+  return {
+    ...st,
+    facts: st.facts.filter((f) => !ON_NAME_CARD.test(f.label.trim())),
+    since: st.since.filter((n) => !(n.episode && n.time && said.has(`${n.episode} ${n.time}`))),
+  };
+}
+
+/** Book baseline (Lisa, 12 Dec 2026, rule 2): a fact we don't have is left out, never printed as "Not found", "Unknown (not
+ *  found yet)" or "Many". */
+const UNKNOWN = /not found|^unknown|^many$|^n\/a$/i;
+const known = <T,>(x: T): T | null => (typeof x === "string" && UNKNOWN.test(x.trim()) ? null : x);
+function knownFacts<F extends { author: string | null; year: number | null; publisher: string | null; isbn: string | null; status: string }>(f: F): F {
+  return { ...f, author: known(f.author), publisher: known(f.publisher), isbn: known(f.isbn), status: known(f.status) ?? "" };
+}
+
 export function libraryItemView(e: Entity): LibraryItemView | null {
   if (!isLibraryItem(e)) return null;
   const item = libraryBySlug[e.slug];
@@ -304,17 +326,19 @@ export function libraryItemView(e: Entity): LibraryItemView | null {
   if (writer?.slug && trailers.length === 0) trailers.push(...writerJukebox(writer.slug, writer.name));
   trailers.unshift(...about);
   const quotes = (ITEM_QUOTES[e.slug] ?? []).map((q) => ({ ...q, episodeId: q.episode, short: episodeShort(q.episode), polaroid: guestPolaroid(q.episode) }));
+  const conns = connections(e, shelf);
   const view: Omit<LibraryItemView, "alsoOn"> = {
     shelf,
     // Diaries and columns already wear their keeper's or writer's polaroid on their own sections.
     cover: c && shelf !== "diaries" ? { src: c.src, credit: c.credit, mast: c.kind === "mast", light: !!c.light } : null,
-    facts: facts ? { ...facts, authorGuest: authorGuest(facts.author) } : null,
+    facts: facts ? { ...knownFacts(facts), authorGuest: authorGuest(facts.author) } : null,
     madeSince: made ? { episodeId: made.episodeId, short: episodeShort(made.episodeId), time: made.time, why: made.why, year: made.year } : null,
     dropped,
     writer,
     quotes,
-    connections: connections(e, shelf),
-    shelfMates: item ? shelfMates(e, dropped) : [],
+    connections: conns,
+    // Book baseline rule 5 (Lisa, 12 Dec 2026): a book already in Connections is not shown again in "Also mentioned".
+    shelfMates: item ? shelfMates(e, dropped).filter((m) => !conns.some((c) => c.slug === m.slug)) : [],
     trailers,
     credits: shelf === "books"
       ? [...(BOOK_CREDITS[e.slug] ?? [])]
@@ -322,7 +346,7 @@ export function libraryItemView(e: Entity): LibraryItemView | null {
           .map((c) => ({ role: c.role, name: c.name, slug: entityFor(c.name)?.slug }))
       : [],
     press: pressView(e, shelf),
-    story: storyView(e),
+    story: bookStory(storyView(e), shelf, dropped),
     find: shelf === "books" ? { isbn: facts?.isbn ?? null, query: [facts?.title ?? e.name.replace(/\s*\(.*\)$/, ""), facts?.author].filter(Boolean).join(" "), inPrint: facts ? facts.inPrint : null } : null,
   };
   return { ...view, alsoOn: alsoOnSite(e, view) };

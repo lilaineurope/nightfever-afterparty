@@ -9,7 +9,7 @@ import { useLinks } from "@/lib/link-index";
 import type { CardView } from "@/lib/card-view";
 import { EntityText } from "@/components/entity-text";
 import { EntityLink } from "@/components/entity-link";
-import { SlugPile, type BlankKind } from "@/components/name-pile";
+import { NamePile, SlugPile, type BlankKind } from "@/components/name-pile";
 import type { ReactNode } from "react";
 
 // The A–Z card's sections, drawn from the CardView the server sends with the page (src/lib/card-view.server.ts) - the card
@@ -167,10 +167,15 @@ export function CardSections({ v, skipRefs = false, skipEvents = false, skipConn
                 </p>
                 <h3 className="mt-1 font-semibold text-gold">{ev.title}</h3>
                 <p className="mt-1 text-sm text-muted-foreground"><EntityText text={ev.text} /></p>
-                <div className="mt-2 flex flex-wrap gap-2">
-                  {ev.people.map((p) => <EntityLink key={p} name={p} className={chip}>{links.cardForSlug(p)?.name ?? p}</EntityLink>)}
-                  {ev.figures.map((f) => <EntityLink key={f} name={f} className={chip} />)}
-                </div>
+                {v.item ? (
+                  // Book baseline rule 7 (Lisa, 12 Dec 2026): on Library pages every name is a standard box by kind, no round chips.
+                  <NamePile names={[...ev.people.map((p) => links.cardForSlug(p)?.name ?? p), ...ev.figures]} faces={v.faces} boxes uniform />
+                ) : (
+                  <div className="mt-2 flex flex-wrap gap-2">
+                    {ev.people.map((p) => <EntityLink key={p} name={p} className={chip}>{links.cardForSlug(p)?.name ?? p}</EntityLink>)}
+                    {ev.figures.map((f) => <EntityLink key={f} name={f} className={chip} />)}
+                  </div>
+                )}
               </li>
             ))}
           </ol>
