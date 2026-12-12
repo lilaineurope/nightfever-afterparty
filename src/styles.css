@@ -1024,6 +1024,10 @@ a.jbx-srckey:hover { background: var(--pink); color: #fff; }
 /* "Also on the shelf in these Afterparties" (Lisa, 27 Nov 2026): the same covers as the Library shelves, a size smaller. */
 .lit-mates { margin-top: 26px; }
 .lit-mates .lit-shelf-eps { margin-top: 10px; }
+/* Also mentioned (Lisa, 12 Dec 2026): the cover opens the page, the "N× dropped" line at the foot of the label opens the moments. */
+.lit-mate-drop { position: absolute; left: 0; right: 0; bottom: 0; height: 46px; z-index: 4; border: 0; padding: 0; background: transparent; cursor: pointer; }
+.lit-mate:has(.lit-mate-drop:hover) .lib-foot, .lit-mate:has(.lit-mate-drop[aria-expanded="true"]) .lib-foot { color: var(--color-pink); text-decoration: underline; }
+.lit-mate-drop:focus-visible { outline: 2px solid var(--color-pink); outline-offset: 2px; }
 .lit-made { border-left: 6px solid var(--color-pink); padding: 4px 0 4px 16px; }
 .card-back { display: inline-block; background: #f4f1ea; color: #111; border: 2px solid #111; padding: 3px 10px; font-size: 12px; text-transform: uppercase; letter-spacing: .14em; }
 .card-back:hover { background: var(--color-pink); color: #fff; }

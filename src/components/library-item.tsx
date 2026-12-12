@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { Fragment, useEffect, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { Timestamp } from "@/components/episode-player";
 import { EntityLink } from "@/components/entity-link";
@@ -17,6 +17,7 @@ import { linkToSlug, useLinks } from "@/lib/link-index";
 import type { AlsoOn, StoryView, DroppedBy as DroppedByT, LibraryItemView, Trailer } from "@/lib/library-item";
 import { QuoteName } from "@/components/quote-name";
 import { CoverFace } from "@/components/cover-face";
+import { RemoteEntityBox } from "@/components/remote-entity-box";
 
 // Library item pages (Lisa, 21 Nov 2026 - "yes to everything"): the extra boxes a book, magazine, newspaper, column, diary,
 // film or TV card gets under its header - who dropped it (their polaroids), what the guests said about it, the trailer
@@ -552,18 +553,34 @@ function BuyMe({ v, here, onAsk }: { v: LibraryItemView; here: Here; onAsk: () =
  *  Afterparties"): other Library items dropped in the same AFTERPARTIES, most shared first, real covers first, top 6. */
 function ShelfMates({ v }: { v: LibraryItemView }) {
   const links = useLinks();
+  const [open, setOpen] = useState<string | null>(null);
   if (v.shelfMates.length === 0) return null;
+  // Lisa, 12 Dec 2026: no episode codes under the covers; the cover opens the item's page, its "N× dropped" line opens
+  // every moment right under the row (click and expand, like the Library shelves).
   return (
     <section aria-labelledby="shelf-mates">
       <h2 id="shelf-mates" className={h}>Also mentioned</h2>
       <ul className="lib-grid their-work-grid lit-mates">
         {v.shelfMates.map((m) => (
-          <li key={m.slug} className="lib-item">
-            <Link {...linkToSlug(links, m.slug)} className="lib-hit">
-              <CoverFace d={m.design} />
-            </Link>
-            <span className="lit-shelf-eps">{m.eps.join(", ")}</span>
-          </li>
+          <Fragment key={m.slug}>
+            <li className="lib-item lit-mate">
+              <Link {...linkToSlug(links, m.slug)} className="lib-hit">
+                <CoverFace d={m.design} />
+              </Link>
+              <button
+                type="button"
+                className="lit-mate-drop"
+                aria-expanded={open === m.slug}
+                aria-label={`Where ${m.name} is dropped`}
+                onClick={() => setOpen((o) => (o === m.slug ? null : m.slug))}
+              />
+            </li>
+            {open === m.slug && (
+              <li className="lib-detail">
+                <RemoteEntityBox slug={m.slug} onClose={() => setOpen(null)} />
+              </li>
+            )}
+          </Fragment>
         ))}
       </ul>
     </section>
