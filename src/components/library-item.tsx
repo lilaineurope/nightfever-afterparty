@@ -58,7 +58,7 @@ function dealColumns(list: DroppedByT[], n: number, quoteLen: (id: string) => nu
  *  this next to 'dropped it'" - Rattazzi's, where Cherry read from it). One per free column; the rest stay in the box below. */
 const besideDrops = (v: LibraryItemView): AlsoOn[] =>
   v.dropped.length > 0 && v.dropped.length < 3 ? v.alsoOn.slice(0, 3 - v.dropped.length) : [];
-function DroppedBy({ v, name, beside, events = [], faces, story, mates = true, conn = false, sources }: { v: LibraryItemView; name: string; beside: AlsoOn[]; events?: SceneEvent[]; faces?: Faces | undefined; story?: ReactNode; mates?: boolean; conn?: boolean; sources?: string[] | undefined }) {
+function DroppedBy({ v, name, beside, events = [], faces, story, mates = true, conn = false, who = false, sources }: { v: LibraryItemView; name: string; beside: AlsoOn[]; events?: SceneEvent[]; faces?: Faces | undefined; story?: ReactNode; mates?: boolean; conn?: boolean; who?: boolean; sources?: string[] | undefined }) {
   const [all, setAll] = useState(false);
   const links = useLinks();
   if (v.dropped.length === 0) return null;
@@ -138,7 +138,9 @@ function DroppedBy({ v, name, beside, events = [], faces, story, mates = true, c
   });
   if (lanes) {
     const laneMates = mates ? v.shelfMates : [];
-    dropTail = [[...extra.flat(), ...(connCard && !extra.length ? [connCard] : [])]];
+    // Lisa, 12 Dec 2026 (Nightbirds: "move who made me underneath who dropped it"): the credits join the left lane too.
+    const whoCard = who ? <li key="who" className="lit-drop lit-drop-also" style={{ order: shown.length + beside.length }}><div className="min-w-0"><WhoMadeMe v={v} name={name} inWall /></div></li> : null;
+    dropTail = [[...extra.flat(), ...(connCard && !extra.length ? [connCard] : []), ...(whoCard ? [whoCard] : [])]];
     const middle = cards.filter((c) => c !== connCard);
     evCols = [
       ...(middle.length ? [middle] : []),
@@ -293,7 +295,7 @@ function hasWhoMadeMe(v: LibraryItemView): boolean {
   if (v.shelf === "books") return v.credits.length > 0;
   return (v.press?.team.length ?? 0) > 0;
 }
-function WhoMadeMe({ v, name }: { v: LibraryItemView; name: string }) {
+function WhoMadeMe({ v, name, inWall = false }: { v: LibraryItemView; name: string; inWall?: boolean }) {
   const links = useLinks();
   if (!hasWhoMadeMe(v)) return null;
   const chip = (n: { name: string; slug?: string | undefined }) =>
@@ -323,8 +325,8 @@ function WhoMadeMe({ v, name }: { v: LibraryItemView; name: string }) {
       });
   }
   return (
-    <section className="lit-box lit-made-by" aria-labelledby="who-made-me">
-      <h2 id="who-made-me" className={h}>Who made me</h2>
+    <section className={inWall ? "lit-wall-conn lit-made-by" : "lit-box lit-made-by"} aria-labelledby="who-made-me">
+      {inWall ? <p id="who-made-me" className="lit-drop-kicker">Who made me</p> : <h2 id="who-made-me" className={h}>Who made me</h2>}
       <dl className="lit-credits mt-4">
         {rows.map((r) => (
           <div key={r.key}>
@@ -915,10 +917,20 @@ export function LibraryItemSections({ v, name, timeline, events = [], faces }: {
   const connInWall = v.dropped.length > 0 && v.connections.length > 0 && v.connections.length <= 3 && (beside.length > 0 || dropCols < 3);
   // The two shop boxes stack only when the row would otherwise have more than three columns (Lisa, 12 Dec 2026: City
   // Poet "stack those", Pop Tart "move borrow me next to buy me").
-  const others = Number(hasWhoMadeMe(v)) + Number(!connInWall && v.connections.length > 0) + Number(v.alsoOn.length > 0);
-  const stack = book && !!v.find && others > 0;
+  const whoInWall = v.dropped.length === 1 && hasWhoMadeMe(v);
+  const whoInRow = hasWhoMadeMe(v) && !whoInWall;
+  // Lisa, 12 Dec 2026 (Freak Show, Edie): with two or more drops, "Also mentioned" is the column next to the shops (the
+  // shops stacked on the left), and Connections and "Also on the site" share one column.
+  const multi = v.dropped.length > 1 && v.shelfMates.length > 0;
+  const others = Number(whoInRow) + Number(!connInWall && v.connections.length > 0) + Number(v.alsoOn.length > 0);
+  const stack = book && !!v.find && (others > 0 || multi);
+  // Lisa, 12 Dec 2026 (Freak Show: "move also mentioned to middle, right next to find me buy me. move connections with
+  // also on the site"): with two or more drops and a full row, "Also mentioned" is the column next to the shops, and
+  // Connections and "Also on the site" share the last column.
+  const matesInRow = multi;
+  const connAlso = matesInRow && !connInWall && v.connections.length > 0 && v.alsoOn.length > 0;
   const boxes = [
-    hasWhoMadeMe(v) ? <WhoMadeMe key="who" v={v} name={name} /> : null,
+    whoInRow ? <WhoMadeMe key="who" v={v} name={name} /> : null,
     stack ? (
       <div key="shops" className="lit-box lit-shops">
         <BuyMe v={v} here={here} onAsk={nearMe} />
@@ -927,8 +939,13 @@ export function LibraryItemSections({ v, name, timeline, events = [], faces }: {
     ) : null,
     !stack && shops ? <BuyMe key="buy" v={v} here={here} onAsk={nearMe} /> : null,
     !stack && v.find ? <FindBorrow key="borrow" v={v} here={here} onAsk={nearMe} /> : null,
-    v.connections.length > 0 && !connInWall ? <Connections key="conn" v={v} /> : null,
-    v.alsoOn.length > 0 ? <AlsoOnSite key="also" v={v} name={name} /> : null,
+    matesInRow ? <div key="mates" className="lit-box lit-mates-box"><DropMates mates={v.shelfMates} heading /></div> : null,
+    ...(connAlso
+      ? [<div key="conn-also" className="lit-box lit-shops"><Connections v={v} /><AlsoOnSite v={v} name={name} /></div>]
+      : [
+          v.connections.length > 0 && !connInWall ? <Connections key="conn" v={v} /> : null,
+          v.alsoOn.length > 0 ? <AlsoOnSite key="also" v={v} name={name} /> : null,
+        ]),
   ].filter(Boolean);
   const copy = v.shelf !== "film" && v.shelf !== "tv" ? <FanSuggestions box="copies" about={name} variant="inset" className="lit-copy" /> : null;
   const copyInRow = !!copy && boxes.length < 3;
@@ -936,7 +953,7 @@ export function LibraryItemSections({ v, name, timeline, events = [], faces }: {
   // own full-width band under the row, so the row never falls back to one stacked column.
   // Lisa, 12 Dec 2026 (City Poet: "move also mentioned underneath got a copy"): when "Got a copy?" stands in the row,
   // "Also mentioned" is the list under it in that column; otherwise it stays in the Who dropped it boxes.
-  const matesUnderCopy = copyInRow && v.shelfMates.length > 0 && v.dropped.length > 1;
+  const matesUnderCopy = false;
   const all = copyInRow ? [...boxes, <div key="copy" className="lit-box lit-copy-box">{copy}{matesUnderCopy && <DropMates mates={v.shelfMates} heading />}</div>] : boxes;
   const row = all.slice(0, 4);
   const extra = all.slice(4);
@@ -949,8 +966,9 @@ export function LibraryItemSections({ v, name, timeline, events = [], faces }: {
         beside={beside}
         events={events}
         faces={faces}
-        mates={!matesUnderCopy}
+        mates={!matesUnderCopy && !matesInRow}
         conn={connInWall}
+        who={whoInWall}
         sources={inWall ? v.story?.sources : undefined}
         story={inWall && v.story ? <><p className="lit-drop-kicker">The story</p><StoryBody st={v.story} self={name} className="lit-story lit-story-card" /></> : undefined}
       />
