@@ -1,7 +1,7 @@
 // Records every name -> card answer a page's links ask for, the way EntityLink, EntityText and MomentsBox ask
 // (src/lib/link-index.tsx), so a page can get them from the server instead of loading the whole A–Z. Server only.
 import { entityBySlug, entityFor, linkCard } from "@/data/entities";
-import { linkNames } from "@/lib/name-links";
+import { linkNames, linkStoryNames } from "@/lib/name-links";
 import { showParts } from "@/components/show-text";
 import { textKey, type LinkCard, type LinkData, type Segment } from "@/lib/link-index";
 
@@ -20,15 +20,15 @@ export function linkRecorder() {
     data.names[n] = e?.slug ?? null;
     if (e) card(e.slug);
   };
-  /** <EntityText text={t} self={self}> */
-  const text = (t: string, self: string) => {
+  /** <EntityText text={t} self={self}> (`story`: <EntityText story>, a story box - every name with a page links) */
+  const text = (t: string, self: string, story = false) => {
     name(self);
     const selfSlug = entityFor(self)?.slug ?? "";
     for (const part of showParts(t)) {
       if (part === "Night Fever" || part === "World of Wonder") continue;
-      const segs: Segment[] = linkNames(part, selfSlug);
+      const segs: Segment[] = story ? linkStoryNames(part, selfSlug) : linkNames(part, selfSlug);
       // Text without a name to link needs no entry: the page shows it as it is (useLinks falls back to the plain text).
-      if (segs.some((s) => s.slug)) data.texts[textKey(part, selfSlug)] = segs;
+      if (segs.some((s) => s.slug)) data.texts[textKey(part, selfSlug, story)] = segs;
       for (const s of segs) if (s.slug) card(s.slug);
     }
   };
