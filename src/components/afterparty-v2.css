@@ -940,6 +940,30 @@ html:has(.ap2) nav[aria-label="Breadcrumb"] {
   line-height: 1.45;
   margin: 0 0 6px;
 }
+/* To be published, a book that is made and in the Library: its real cover on the right (Lisa 12 Dec 2026). */
+.ap2-tip.has-cv {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 140px;
+  column-gap: 18px;
+  align-items: start;
+}
+.ap2-tip.has-cv > div {
+  grid-column: 1;
+  grid-row: 1;
+}
+.ap2-idea-cv {
+  grid-column: 2;
+  grid-row: 1;
+  margin-bottom: 4px;
+}
+@media (max-width: 700px) {
+  .ap2-tip.has-cv {
+    grid-template-columns: minmax(0, 1fr) 112px;
+  }
+}
+.ap2-idea-cv:hover .nf-ml-lbl b {
+  color: var(--ap2-pink);
+}
 .ap2-tags {
   display: flex;
   justify-content: space-between;
