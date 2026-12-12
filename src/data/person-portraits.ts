@@ -1747,6 +1747,56 @@ import waltDisneyPhoto from "@/assets/people/walt-disney-photo.webp";
 import waltDisneyPolaroid from "@/assets/people/walt-disney-polaroid.webp";
 import p50CentPhoto from "@/assets/people/50-cent-photo.webp";
 import p50CentPolaroid from "@/assets/people/50-cent-polaroid.webp";
+import aaronSorkinPhoto from "@/assets/people/aaron-sorkin-photo.webp";
+import aaronSorkinPolaroid from "@/assets/people/aaron-sorkin-polaroid.webp";
+import ahmetErtegunPhoto from "@/assets/people/ahmet-ertegun-photo.webp";
+import ahmetErtegunPolaroid from "@/assets/people/ahmet-ertegun-polaroid.webp";
+import akiraKurosawaPhoto from "@/assets/people/akira-kurosawa-photo.webp";
+import akiraKurosawaPolaroid from "@/assets/people/akira-kurosawa-polaroid.webp";
+import alanMidgettePhoto from "@/assets/people/alan-midgette-photo.webp";
+import alanMidgettePolaroid from "@/assets/people/alan-midgette-polaroid.webp";
+import alanaStewartPhoto from "@/assets/people/alana-stewart-photo.webp";
+import alanaStewartPolaroid from "@/assets/people/alana-stewart-polaroid.webp";
+import andreaBocelliPhoto from "@/assets/people/andrea-bocelli-photo.webp";
+import andreaBocelliPolaroid from "@/assets/people/andrea-bocelli-polaroid.webp";
+import andrewHornPhoto from "@/assets/people/andrew-horn-photo.webp";
+import andrewHornPolaroid from "@/assets/people/andrew-horn-polaroid.webp";
+import anneBassPhoto from "@/assets/people/anne-bass-photo.webp";
+import anneBassPolaroid from "@/assets/people/anne-bass-polaroid.webp";
+import annieLeibovitzPhoto from "@/assets/people/annie-leibovitz-photo.webp";
+import annieLeibovitzPolaroid from "@/assets/people/annie-leibovitz-polaroid.webp";
+import annieSprinklePhoto from "@/assets/people/annie-sprinkle-photo.webp";
+import annieSprinklePolaroid from "@/assets/people/annie-sprinkle-polaroid.webp";
+import antheaDisneyPhoto from "@/assets/people/anthea-disney-photo.webp";
+import antheaDisneyPolaroid from "@/assets/people/anthea-disney-polaroid.webp";
+import anthonyFauciPhoto from "@/assets/people/anthony-fauci-photo.webp";
+import anthonyFauciPolaroid from "@/assets/people/anthony-fauci-polaroid.webp";
+import aprilAshleyPhoto from "@/assets/people/april-ashley-photo.webp";
+import aprilAshleyPolaroid from "@/assets/people/april-ashley-polaroid.webp";
+import armandVanHeldenPhoto from "@/assets/people/armand-van-helden-photo.webp";
+import armandVanHeldenPolaroid from "@/assets/people/armand-van-helden-polaroid.webp";
+import arnoldSchwarzeneggerPhoto from "@/assets/people/arnold-schwarzenegger-photo.webp";
+import arnoldSchwarzeneggerPolaroid from "@/assets/people/arnold-schwarzenegger-polaroid.webp";
+import artoLindsayPhoto from "@/assets/people/arto-lindsay-photo.webp";
+import artoLindsayPolaroid from "@/assets/people/arto-lindsay-polaroid.webp";
+import augustoPinochetPhoto from "@/assets/people/augusto-pinochet-photo.webp";
+import augustoPinochetPolaroid from "@/assets/people/augusto-pinochet-polaroid.webp";
+import babyJaneHolzerPhoto from "@/assets/people/baby-jane-holzer-photo.webp";
+import babyJaneHolzerPolaroid from "@/assets/people/baby-jane-holzer-polaroid.webp";
+import barackObamaPhoto from "@/assets/people/barack-obama-photo.webp";
+import barackObamaPolaroid from "@/assets/people/barack-obama-polaroid.webp";
+import barbaraKrugerPhoto from "@/assets/people/barbara-kruger-photo.webp";
+import barbaraKrugerPolaroid from "@/assets/people/barbara-kruger-polaroid.webp";
+import barbaraWaltersPhoto from "@/assets/people/barbara-walters-photo.webp";
+import barbaraWaltersPolaroid from "@/assets/people/barbara-walters-polaroid.webp";
+import billBlassPhoto from "@/assets/people/bill-blass-photo.webp";
+import billBlassPolaroid from "@/assets/people/bill-blass-polaroid.webp";
+import billySquierPhoto from "@/assets/people/billy-squier-photo.webp";
+import billySquierPolaroid from "@/assets/people/billy-squier-polaroid.webp";
+import bryanFerryPhoto from "@/assets/people/bryan-ferry-photo.webp";
+import bryanFerryPolaroid from "@/assets/people/bryan-ferry-polaroid.webp";
+import bobHolmanPhoto from "@/assets/people/bob-holman-photo.webp";
+import bobHolmanPolaroid from "@/assets/people/bob-holman-polaroid.webp";
 import harveyFiersteinPhoto from "@/assets/people/harvey-fierstein-photo.webp";
 import harveyFiersteinPolaroid from "@/assets/people/harvey-fierstein-polaroid.webp";
 import billyPrestonPhoto from "@/assets/people/billy-preston-photo.webp";
@@ -2772,6 +2822,31 @@ export const PERSON_PORTRAITS: Record<string, PersonPortrait> = {
   "tobey-maguire": { photo: tobeyMaguirePhoto, polaroid: tobeyMaguirePolaroid, focus: "30%", credit: "Illustration made with Gemini, not a photo" },
   "walt-disney": { photo: waltDisneyPhoto, polaroid: waltDisneyPolaroid, focus: "30%", credit: "Illustration made with Gemini, not a photo" },
   "50-cent": { photo: p50CentPhoto, polaroid: p50CentPolaroid, focus: "30%", credit: "Illustration made with Gemini, not a photo" },
+  "aaron-sorkin": { photo: aaronSorkinPhoto, polaroid: aaronSorkinPolaroid, focus: "30%", credit: "Illustration made with Gemini, not a photo" },
+  "ahmet-ertegun": { photo: ahmetErtegunPhoto, polaroid: ahmetErtegunPolaroid, focus: "30%", credit: "Illustration made with Gemini, not a photo" },
+  "akira-kurosawa": { photo: akiraKurosawaPhoto, polaroid: akiraKurosawaPolaroid, focus: "30%", credit: "Illustration made with Gemini, not a photo" },
+  "alan-midgette": { photo: alanMidgettePhoto, polaroid: alanMidgettePolaroid, focus: "30%", credit: "Illustration made with Gemini, not a photo" },
+  "alana-stewart": { photo: alanaStewartPhoto, polaroid: alanaStewartPolaroid, focus: "30%", credit: "Illustration made with Gemini, not a photo" },
+  "andrea-bocelli": { photo: andreaBocelliPhoto, polaroid: andreaBocelliPolaroid, focus: "30%", credit: "Illustration made with Gemini, not a photo" },
+  "andrew-horn": { photo: andrewHornPhoto, polaroid: andrewHornPolaroid, focus: "30%", credit: "Illustration made with Gemini, not a photo" },
+  "anne-bass": { photo: anneBassPhoto, polaroid: anneBassPolaroid, focus: "30%", credit: "Illustration made with Gemini, not a photo" },
+  "annie-leibovitz": { photo: annieLeibovitzPhoto, polaroid: annieLeibovitzPolaroid, focus: "30%", credit: "Illustration made with Gemini, not a photo" },
+  "annie-sprinkle": { photo: annieSprinklePhoto, polaroid: annieSprinklePolaroid, focus: "30%", credit: "Illustration made with Gemini, not a photo" },
+  "anthea-disney": { photo: antheaDisneyPhoto, polaroid: antheaDisneyPolaroid, focus: "30%", credit: "Illustration made with Gemini, not a photo" },
+  "anthony-fauci": { photo: anthonyFauciPhoto, polaroid: anthonyFauciPolaroid, focus: "30%", credit: "Illustration made with Gemini, not a photo" },
+  "april-ashley": { photo: aprilAshleyPhoto, polaroid: aprilAshleyPolaroid, focus: "30%", credit: "Illustration made with Gemini, not a photo" },
+  "armand-van-helden": { photo: armandVanHeldenPhoto, polaroid: armandVanHeldenPolaroid, focus: "30%", credit: "Illustration made with Gemini, not a photo" },
+  "arnold-schwarzenegger": { photo: arnoldSchwarzeneggerPhoto, polaroid: arnoldSchwarzeneggerPolaroid, focus: "30%", credit: "Illustration made with Gemini, not a photo" },
+  "arto-lindsay": { photo: artoLindsayPhoto, polaroid: artoLindsayPolaroid, focus: "30%", credit: "Illustration made with Gemini, not a photo" },
+  "augusto-pinochet": { photo: augustoPinochetPhoto, polaroid: augustoPinochetPolaroid, focus: "30%", credit: "Illustration made with Gemini, not a photo" },
+  "baby-jane-holzer": { photo: babyJaneHolzerPhoto, polaroid: babyJaneHolzerPolaroid, focus: "30%", credit: "Illustration made with Gemini, not a photo" },
+  "barack-obama": { photo: barackObamaPhoto, polaroid: barackObamaPolaroid, focus: "30%", credit: "Illustration made with Gemini, not a photo" },
+  "barbara-kruger": { photo: barbaraKrugerPhoto, polaroid: barbaraKrugerPolaroid, focus: "30%", credit: "Illustration made with Gemini, not a photo" },
+  "barbara-walters": { photo: barbaraWaltersPhoto, polaroid: barbaraWaltersPolaroid, focus: "30%", credit: "Illustration made with Gemini, not a photo" },
+  "bill-blass": { photo: billBlassPhoto, polaroid: billBlassPolaroid, focus: "30%", credit: "Illustration made with Gemini, not a photo" },
+  "billy-squier": { photo: billySquierPhoto, polaroid: billySquierPolaroid, focus: "30%", credit: "Illustration made with Gemini, not a photo" },
+  "bryan-ferry": { photo: bryanFerryPhoto, polaroid: bryanFerryPolaroid, focus: "30%", credit: "Illustration made with Gemini, not a photo" },
+  "bob-holman": { photo: bobHolmanPhoto, polaroid: bobHolmanPolaroid, focus: "30%", credit: "Illustration made with Gemini, not a photo" },
   "harvey-fierstein": { photo: harveyFiersteinPhoto, polaroid: harveyFiersteinPolaroid, focus: "30%", credit: "Illustration made with Gemini, not a photo" },
   "billy-preston": { photo: billyPrestonPhoto, polaroid: billyPrestonPolaroid, focus: "30%", credit: "Illustration made with Gemini, not a photo" },
   "phyllis-diller": { photo: phyllisDillerPhoto, polaroid: phyllisDillerPolaroid, focus: "30%", credit: "Illustration made with Gemini, not a photo" },
