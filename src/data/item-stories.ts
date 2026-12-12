@@ -1012,6 +1012,27 @@ const HAND: Record<string, ItemStory> = {
     since: [],
     sources: ["Wikipedia: Keeping Up with the Kardashians", "Our Library publications (no reviews or mentions yet)"],
   },
+  // Lisa 12 Dec 2026: "can we show the cover which it is referring to?" - the real Paper cover beside the story.
+  "break-the-internet": {
+    intro:
+      "Paper magazine's Winter 2014 issue, with Kim Kardashian on the cover shot by Jean-Paul Goude. In the champagne cover she pops a bottle and the spray lands in a glass balanced behind her, a re-creation of Goude's 1976 Champagne Incident.",
+    reviews: [],
+    facts: [
+      { label: "Issue", value: "Paper, Winter 2014 (New York)" },
+      { label: "Out online", value: "November 2014" },
+      { label: "Photographer", value: "Jean-Paul Goude" },
+      { label: "Covers", value: "Two: the champagne cover and a second shot from the same shoot" },
+      { label: "Interview", value: "No Filter: An Afternoon with Kim Kardashian, by Amanda Fortini" },
+    ],
+    inIt: [
+      { name: "Kim Kardashian", note: "the cover star" },
+      { name: "Jean-Paul Goude", note: "photographer" },
+      { name: "Drew Elliott", note: "came up with the phrase" },
+      { name: "Mickey Boardman", note: "suggested making the whole issue about it" },
+    ],
+    since: [],
+    sources: ["Wikipedia: Paper (magazine)", "1stdibs, The Study: the Goude shot that inspired the cover", "Mickey Boardman's AFTERPARTY (S4E2, 00:44:19)"],
+  },
   // Living people baseline, run 9 Dec 2026 (rule 6: a work without a page gets one on its kind's baseline).
   "culture-club-karma-chameleon": {
     intro: "Culture Club's 1983 single from Colour by Numbers, sung by Boy George. Number one in the UK and on the US Billboard Hot 100.",
