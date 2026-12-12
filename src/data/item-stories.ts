@@ -452,7 +452,7 @@ const HAND: Record<string, ItemStory> = {
       { label: "Full title", value: "City Poet: The Life and Times of Frank O'Hara" },
       { label: "Written by", value: "Brad Gooch" },
       { label: "Published by", value: "Knopf" },
-      { label: "ISBN", value: "9780060976132" },
+      { label: "ISBN", value: "9780394571188" },
     ],
     inIt: [],
     since: [
