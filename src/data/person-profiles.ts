@@ -3456,14 +3456,6 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
       Wigstock: "Iy_hcWUt78c",
       "To Wong Foo, Thanks for Everything! Julie Newmar": "P2yNnEhsFno",
     },
-    // A real flyer (styleguide: events = real flyer): the dealer's photo of Joey's own copy, credited like the Gallery 98 tickets.
-    pictures: [
-      {
-        file: "justine-graceland-1989-poster.webp",
-        caption: "Bad Boys Night Out at Graceland, Vancouver, Tuesday 15 August 1989: 'From N.Y.C. Justine, Joey Arias appearing live'. Red and black offset poster, 11 x 17 in., from Joey Arias's own archive",
-        credit: "Boo-Hooray, New York (item 5032)",
-      },
-    ],
   },
   // Search pages, 4 Dec 2026: Google's first click on /explore/erich-conrad. One page for "Eric" (S02E05) and "Erich" (SAME_AS in
   // entities.ts). Quotes from the Mac transcripts (read 4 Dec 2026; "Eric", "Bee Bar", "Dora" are how they heard it). Facts: New
