@@ -599,7 +599,7 @@ function Who({ v, toTimeline }: { v: Ap2View; toTimeline: () => void }) {
                     cell={(p, i, isOpen, toggle) => (
                       // Nights out = typed flyers (Lisa, 8 Dec 2026, option E): the pink-flyer design in the matchbook
                       // colours - black and pink paper by turns, the picture on top when there is one, a tear-off
-                      // strip with just the number of mentions and the ▶ time code.
+                      // strip with just the number of mentions and the ▶ time code. No "★ NIGHT OUT ★" label strip.
                       <div
                         key={p.name}
                         className={`ap2-inv ap2-fl ${i % 4 === 1 || i % 4 === 2 ? "ap2-fl-pk" : "ap2-fl-bk"} ap2-ce${isOpen ? " is-open" : ""}`}
@@ -609,13 +609,9 @@ function Who({ v, toTimeline }: { v: Ap2View; toTimeline: () => void }) {
                         <ExpandHit open={isOpen} label={p.name} onClick={toggle} />
                         <i className="ap2-fl-tape l" aria-hidden="true" />
                         <i className="ap2-fl-tape r" aria-hidden="true" />
-                        {p.pic ? (
-                          <div className={`ap2-fl-pic${p.pic.logo ? " is-logo" : ""}`} aria-hidden="true" />
-                        ) : (
-                          <div className="ap2-fl-top" aria-hidden="true">
-                            ★ NIGHT OUT ★
-                          </div>
-                        )}
+                        {/* No label strip on top (Lisa, 12 Dec 2026, baseline: "take the top of the boxes away"):
+                            a flyer without a picture starts straight with its name. */}
+                        {p.pic && <div className={`ap2-fl-pic${p.pic.logo ? " is-logo" : ""}`} aria-hidden="true" />}
                         <div className="ap2-fl-body">
                           <b>
                             <Nm n={p} />
