@@ -1250,15 +1250,8 @@ a.jbx-srckey:hover { background: var(--pink); color: #fff; }
   .work-film .lit-jbx { grid-template-columns: minmax(0, 1fr); }
   .work-film .lit-jbx-r { margin-top: 16px; }
   .work-film .lit-jbx-sel { max-height: 340px; overflow-y: auto; padding-right: 6px; }
-  /* The video box runs as long as the work list beside it, its video list filling the extra room and scrolling when
-     longer (Lisa, 12 Dec 2026, Fenton: "extend movie box to the length of the list on the left"). The box adds nothing to
-     the row's height (height 0), then stretches to it; the row is never shorter than the box needs to show a few videos. */
-  .work-film { align-items: stretch; grid-auto-rows: minmax(680px, auto); }
-  .work-film .on-film { height: 0; min-height: 100%; display: flex; flex-direction: column; }
-  .work-film .on-film .lit-jbx { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; align-items: stretch; }
-  .work-film .on-film .lit-jbx > * { flex: none; }
-  .work-film .on-film .lit-jbx > .lit-jbx-r { flex: 1 1 0; min-height: 0; justify-content: flex-start; }
-  .work-film .lit-jbx-sel { flex: 1 1 0; min-height: 0; max-height: none; align-content: start; }
+  /* A long work list: the video box rides along beside it. */
+  .work-film .on-film { position: sticky; top: 96px; }
 }
 .work-film .on-film { scroll-margin-top: 24px; }
 /* The small boxes side by side in one row, all the same height, a rule between them. */

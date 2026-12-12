@@ -523,9 +523,7 @@ function cardView(e: Entity): CardView {
 
   // "What the guests say" on club and event pages (Lisa, 28 Nov 2026: "show all quotes ... same applies to events pages"):
   // a club's own quotes, then a box for every other episode that talks about it; an event gets a box per mention.
-  // Research notes ("No Wikipedia page of his own; links to WOW") are for the reference list, never a line on the page
-  // (hosts' pages, 12 Dec 2026: Fenton's "Also on the show" repeated it under a dozen episodes).
-  const mentionBox = (r: Entity["refs"][number]): SaidBox => ({ episode: r.episode!, code: episodeShort(r.episode!), who: episodeById(r.episode!).guest, time: r.time ?? "", context: r.context ? cleanStory(r.context) || undefined : r.context, mentions: r.mentions });
+  const mentionBox = (r: Entity["refs"][number]): SaidBox => ({ episode: r.episode!, code: episodeShort(r.episode!), who: episodeById(r.episode!).guest, time: r.time ?? "", context: r.context, mentions: r.mentions });
   const wall: SaidBox[] | null =
     g || nightPage || item || diary || column ? null
     : club
@@ -548,10 +546,6 @@ function cardView(e: Entity): CardView {
     ? e.refs
         .filter((r, i, all) => r.episode && !profile.said.some((q) => q.episode === r.episode) && all.findIndex((x) => x.episode === r.episode) === i)
         .map(mentionBox)
-        // The hosts are in every episode (Lisa, 12 Dec 2026, hosts' pages): a line that only says they co-host - "Co-host.",
-        // "Co-host and co-founder of World of Wonder", named in the intro, away this week - is left off; what they said stays.
-        .filter((b) => !HOSTS.has(e.slug) || !hostOnly(b.context ?? ""))
-        .map((b) => (HOSTS.has(e.slug) && b.context ? { ...b, context: hostLine(b.context) } : b))
     : null;
   for (const q of saidMore ?? []) if (q.context) L.text(q.context, e.name);
   const eventLib = e.category === "Event" && !nightPage && !g ? eventLibraryOf(e, mapBand?.pin.slug) : null;
@@ -657,22 +651,6 @@ function guestFacts(episode: string, tagline: string) {
 }
 
 /** The card page's loader data: the head's facts plus the CardView. Throws the redirects and the 404 the page had before. */
-/** The two co-hosts with a person page, and a test for an "Also on the show" line that says nothing but the host role. */
-const HOSTS = new Set(["fenton-bailey", "randy-barbato"]);
-const HOST_WORDS = [
-  /\b(co-)?host\b/gi, /\bco-?founder of world of wonder\b/gi, /\bworld of wonder co-?founder\b/gi, /\bnamed in the intro\b/gi,
-  /\bintroduced at the top of the show\b/gi, /\bnot seen on camera\b/gi, /\b(away|off)\b[^.;]*/gi, /\bon (a )?['"]?(special |secret )?assignment['"]?[^.;]*/gi,
-];
-/** On a host's own page every line started "Co-host; ..." - the role goes, what they said stays ("Asks how she stayed sober"). */
-const hostLine = (t: string): string => {
-  const x = t
-    .replace(/^(co-)?host( and (world of wonder )?co-?founder( of world of wonder)?|; co-?founder of world of wonder)?(, named in the intro)?\s*[;,.:–-]\s*/i, "")
-    .replace(/^the two co-hosts' voices were not separated in the transcript: one of them says/i, "One of the hosts says");
-  // "..., which made Party Monster" and "- 'the feisty Fenton Bailey'" need the role to make sense: keep those whole.
-  return x && !/^(which|['"])/i.test(x) ? x.charAt(0).toUpperCase() + x.slice(1) : t;
-};
-const hostOnly = (t: string): boolean => !HOST_WORDS.reduce((x, re) => x.replace(re, ""), t).replace(/\band\b|[\s.,;:'"-]/gi, "");
-
 export function cardPageData(slug: string) {
   const e = entityBySlug[slug];
   if (!e) {

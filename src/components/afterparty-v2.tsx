@@ -594,7 +594,6 @@ function Who({ v, toTimeline }: { v: Ap2View; toTimeline: () => void }) {
                   <ExpandGrid
                     className="ap2-invs"
                     items={v.events}
-                    oneRow={NIGHTS_ONE_ROW.has(v.id)}
                     keyOf={(p) => p.name}
                     fallbackCols={2}
                     cell={(p, i, isOpen, toggle) => (
@@ -982,15 +981,10 @@ function ExpandHit({
 /** A grid of boxes where a click on a box opens what was said about it right under its row (baseline, Lisa 5 Dec
  *  2026: "apply a click and expand principle right under the box which shows the quotes and timestamps", to every box
  *  on every guest page). */
-/** Pages whose nights out show one row, the rest behind "more" (Lisa, 12 Dec 2026, James St. James: "night out after
- *  first row do a 'more' click and expand"). */
-const NIGHTS_ONE_ROW = new Set(["s06e01"]);
-
 function ExpandGrid<X>({
   className,
   items,
   fit,
-  oneRow,
   keyOf,
   fallbackCols,
   cell,
@@ -1000,8 +994,6 @@ function ExpandGrid<X>({
   items: X[];
   /** Show this many, the rest open in place with "more" (baseline, Lisa 6 Dec 2026). */
   fit?: number;
-  /** Show only the first row (as many as the grid has columns right now), the rest behind "more". */
-  oneRow?: boolean;
   keyOf: (x: X) => string;
   fallbackCols: number;
   cell: (x: X, i: number, open: boolean, toggle: () => void) => ReactNode;
@@ -1009,7 +1001,7 @@ function ExpandGrid<X>({
 }) {
   const [ref, cols] = useCols(fallbackCols);
   const [open, setOpen] = useState<string | null>(null);
-  const [list, more] = useMore(items, oneRow ? cols : fit);
+  const [list, more] = useMore(items, fit);
   const idx = list.findIndex((x) => keyOf(x) === open);
   return (
     <>

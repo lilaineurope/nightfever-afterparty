@@ -31,8 +31,6 @@ export type PersonProfile = {
    *  video and add that little pink play button to the work box item"): the work's name as its tile shows it -> a video id
    *  from `videos`. The tile gets the pink ▶, which plays that video in the "<first> on film" box next to the work. */
   workVideos?: Record<string, string>;
-  /** Work groups shown first, in this order (e.g. ["Music"]); the rest keep their usual order (Lisa, 12 Dec 2026, Fenton). */
-  workFirst?: string[];
   /** A Jukebox box (Lisa, 28 Nov 2026, petting zoo party: "add to petting zoo page, the jukebox"): no film of the night
    *  exists, so the page turns on the AFTERPARTY Jukebox of the episode it comes from (/jukebox?afterparty=<id>). */
   jukebox?: string;
@@ -3366,129 +3364,6 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
       { episode: "s06e05", who: "Nora Burns", time: "00:06:14", context: "Nora's diary, 2 May 1980, read on air", quote: "I took $5 and went to Xenon, and then got into a limo with... Brenda Vaccaro... and some other actors, and we went to Magique. Wednesday night was Bond's, Xenon, Magique, Xenon and Bond's again, all with different people. It seems like I don't live in sunshine hours." },
     ],
     also: { heading: "The Xenon crowd", names: ["Howard Stein", "Nikki Haskell", "Christina Visca", "Nora Burns", "Nora Burns's diaries (1980)", "Andy Warhol", "Brooke Shields", "Halston"] },
-  },
-  // THE HOSTS (Lisa, 12 Dec 2026: "prepare hosts email - so let's clean up james', fenton and brady pages"): Fenton and Randy
-  // get the living people baseline (Lahoma). Facts: the episodes (their own rows and words) and Wikipedia's World of Wonder
-  // article (read 12 Dec 2026: founded as a label in the mid-80s, production company 1991, RuPaul's first album 1986, IDA
-  // Pioneer Award 2014). Quotes from the Mac transcripts, lightly cleaned; voices only where the transcript names the guest.
-  // Videos: YouTube, each description read 12 Dec 2026, all embeddable; Alig-centred tapes left out (living-people rule).
-  "fenton-bailey": {
-    first: "Fenton",
-    story:
-      "Night Fever co-host from England who met Randy Barbato at NYU film school, made records with him as the Fabulous Pop Tarts and co-founded World of Wonder, the company behind Party Monster, The Eyes of Tammy Faye and RuPaul's Drag Race. He came to New York in 1981, lived round the corner from the Mudd Club on Crosby Street, and in 1986 wrote 'Super Drag' for Graffiti magazine about the new drag he saw at the Pyramid.",
-    timeline: [
-      ["School days", "At boarding school in England; he remembers Pork's London run"],
-      ["Oxford", "Dyes his hair electric blue with Manic Panic as a student, then back to black to be an extra in Heaven's Gate"],
-      ["1981", "Arrives in New York and lives round the corner on Crosby Street; goes to the Mudd Club \"literally twice\""],
-      ["Film school", "Meets Randy Barbato at NYU's graduate film school - Arnold 'Arnie' Baskin puts them in the same class"],
-      ["Mid 80s", "The Fabulous Pop Tarts with Randy: the Pyramid Club basement, Danceteria, and DJing the Studio 54 album on Danceteria's fourth floor"],
-      ["1985", "Nelson Sullivan films the Pop Tarts on stage with Lady Bunny at Danceteria"],
-      ["1986", "Writes \"Super Drag\" for Graffiti magazine (Canada), with RuPaul and Lahoma van Zandt in the photo shoot"],
-      ["1986", "With Randy, produces RuPaul's first album, Starbooty"],
-      ["1988", "No record company will sign the Pop Tarts, so they start their own and sign themselves: World of Wonder"],
-      ["1991", "World of Wonder becomes a production company: Manhattan Cable with Laurie Pike, and RuPaul's managers"],
-      ["1998", "Party Monster: The Shockumentary, with Thairin Smothers on the team"],
-      ["1999", "Helps James St. James land the book deal for Disco Bloodbath"],
-      ["2000", "The Eyes of Tammy Faye"],
-      ["2003", "Directs Party Monster with Randy, from James's book"],
-      ["2009", "RuPaul's Drag Race starts"],
-      ["2014", "The IDA Pioneer Award, with Randy"],
-      ["2016", "Mapplethorpe: Look at the Pictures"],
-      ["Now", "Co-host of Night Fever with James St. James and Randy Barbato"],
-    ],
-    liftedUp: ["RuPaul", "Thairin Smothers"],
-    rooms: ["Pyramid Club", "Danceteria", "Mudd Club", "Limelight", "Hippodrome (London)", "New York University"],
-    also: { heading: "Fenton's crowd", names: ["Randy Barbato", "James St. James", "RuPaul", "Nelson Sullivan", "Michael Musto", "Lady Bunny", "Tish & Snooky", "Gabriel Rotello", "Laurie Pike", "Thairin Smothers", "Lahoma van Zandt", "Trey Speegle"] },
-    said: [
-      { episode: "s06e01", who: "James St. James", time: "00:52:26", context: "James on Fenton and Randy getting him his book deal", quote: "You hooked me up with the literary agent and you got the book deal. So you have that ability in you to be the connector for people that they need. And I think people recognize that. I think Ru recognized it definitely." },
-      { episode: "s01e02", who: "Michael Musto", time: "00:55:08", context: "Michael on Marc Shaiman and Scott Wittman at Club 57", quote: "That's one male duo like you two, Randy and Fenton, who showed the talent early on and both made it so big. I'm proud of you four." },
-      { episode: "s01e01", who: "Dianne Brill", time: "00:20:22", context: "Randy says they always felt like outsiders, watching", quote: "Randy, you and Fenton - we would never have imagined that you didn't feel part of the inner sanctum. That is really funny." },
-      { episode: "s02e09", who: "Linda Simpson", time: "00:54:07", context: "Linda on Thairin Smothers moving to LA to work for World of Wonder", quote: "I'm sure you did this for many people - give them a framework and kind of a professionalism. Bravo to you, Randy and Fenton, for saving young lives." },
-      { episode: "s03e08", who: "Larry Tee", time: "00:07:33", context: "Larry on the Atlanta scene", quote: "We were from Atlanta, and Atlanta had a scene going too. If I remember, I think we got Fenton and Randy down there once to come hang out at the Bonaventure." },
-      { episode: "s02e01", who: "James St. James", time: "00:48:27", context: "James, just moved to Los Angeles in 1997", quote: "I remember I had dinner with Randy and Fenton, and they gave me a copy of the album. They said, this is, you know, Ru has just done this album." },
-    ],
-    videos: [
-      { id: "QCRKfmGvnbE", title: "Going to see Lady Bunny with the Pop Tarts at Danceteria in 1985 (Nelson Sullivan)", at: ["Danceteria"] },
-      { id: "RalGPEfg-w8", title: "RuPaul and Lahoma talk drag with Fenton, for his Graffiti magazine piece (Nelson Sullivan)" },
-      { id: "FYwX-j70iQ0", title: "RuPaul's rooftop photo shoot with Randy and Fenton, 1986 (Nelson Sullivan)" },
-      { id: "Dd_T92H9cDY", title: "Brunch at Gabriel Rotello's with the Pop Tarts (Nelson Sullivan)" },
-      { id: "hHdjkX1Z5vE", title: "An evening at Nirvana in Times Square with Randy and Fenton (Nelson Sullivan)", at: ["Times Square"] },
-      { id: "0_x8LyxX4DI", title: "Fenton on Nelson Sullivan" },
-      { id: "zFXQ-mgs84g", title: "Fenton and Randy on the genesis of World of Wonder (IDA Doc U)" },
-      { id: "JCmx9OHeriQ", title: "Why \"World of Wonder\"? (IDA Doc U)" },
-      { id: "86k5VkS6PAU", title: "Fenton and Randy on The Eyes of Tammy Faye (IDA Doc U)" },
-      { id: "-KkFVTX5fhs", title: "Party Monster: behind the scenes with James St. James and Fenton (WOW Presents)" },
-      { id: "-46BrbCoFFM", title: "Fenton and Randy's 2011 Outfest Achievement Award reel (WOW Presents)" },
-      { id: "4AcTd4XHKO4", title: "Monica Lewinsky presents the 2014 IDA Pioneer Award to Fenton and Randy" },
-      { id: "idZfwInEOZs", title: "Fenton and Randy on Mapplethorpe: Look at the Pictures (DP/30)" },
-      { id: "MyDfDobLYuw", title: "Fenton and Randy on Drag Race's Emmy win, DragCon NYC 2018 (Billboard)" },
-      { id: "usCQ9maUWm4", title: "The WOW Factor: Fenton and Randy in conversation (Sheffield DocFest)" },
-    ],
-    workFirst: ["Music"],
-    workVideos: {
-      "Graffiti magazine (Canada)": "RalGPEfg-w8",
-      "Party Monster": "-KkFVTX5fhs",
-      "Mapplethorpe: Look at the Pictures": "idZfwInEOZs",
-      "The Eyes of Tammy Faye": "86k5VkS6PAU",
-      "RuPaul's Drag Race": "MyDfDobLYuw",
-      "The Fabulous Pop Tarts": "QCRKfmGvnbE",
-    },
-  },
-  "randy-barbato": {
-    first: "Randy",
-    story:
-      "Night Fever co-host and the singing, guitar-playing half of the Fabulous Pop Tarts, who met Fenton Bailey at NYU film school and co-founded World of Wonder with him, the company behind Party Monster, The Eyes of Tammy Faye and RuPaul's Drag Race. The Pyramid Club was their way into New York, and by day he worked at an advertising agency off Madison Avenue - 'Randy kept body and soul together', Fenton says.",
-    timeline: [
-      ["Film school", "Meets Fenton Bailey at NYU's graduate film school; the two skip editing class for happy hour at the Pyramid Club"],
-      ["Mid 80s", "The Pyramid is their way into New York, and they find their Ninth Street apartment through Sister Dimension"],
-      ["Mid 80s", "Sings and plays guitar in the Fabulous Pop Tarts; by day he works at an advertising agency off Madison Avenue"],
-      ["1985", "Nelson Sullivan films the Pop Tarts on stage with Lady Bunny at Danceteria"],
-      ["Mid 80s", "The Pop Tarts play Fat Tony's night at the London Hippodrome, with Fenton's father in the audience"],
-      ["1986", "With Fenton, produces RuPaul's first album, Starbooty"],
-      ["1988", "No record company will sign the Pop Tarts, so they start their own and sign themselves: World of Wonder"],
-      ["1991", "World of Wonder becomes a production company: Manhattan Cable with Laurie Pike, and RuPaul's managers"],
-      ["1997-98", "Meets Martha Wash on the set of RuPaul's \"It's Raining Men\" video"],
-      ["1998", "Party Monster: The Shockumentary, with Thairin Smothers on the team"],
-      ["1999", "Helps James St. James land the book deal for Disco Bloodbath"],
-      ["2000", "The Eyes of Tammy Faye"],
-      ["2003", "Directs Party Monster with Fenton, from James's book; on the red carpet he tells James: \"sound bites\""],
-      ["2009", "RuPaul's Drag Race starts"],
-      ["2014", "The IDA Pioneer Award, with Fenton"],
-      ["2016", "Mapplethorpe: Look at the Pictures"],
-      ["Now", "Co-host of Night Fever with James St. James and Fenton Bailey"],
-    ],
-    liftedUp: ["RuPaul", "Thairin Smothers"],
-    rooms: ["Pyramid Club", "Danceteria", "Boy Bar", "Limelight", "Hippodrome (London)", "New York University"],
-    also: { heading: "Randy's crowd", names: ["Fenton Bailey", "James St. James", "RuPaul", "Nelson Sullivan", "Michael Musto", "Lady Bunny", "Tish & Snooky", "Gabriel Rotello", "Sister Dimension", "Laurie Pike", "Thairin Smothers", "Martha Wash"] },
-    said: [
-      { episode: "s06e01", who: "James St. James", time: "00:02:24", context: "James on the Party Monster red carpet", quote: "Randy came up behind me and whispered in my ear. He said, sound bites, James. They want sound bites, not your life story." },
-      { episode: "s01e02", who: "Michael Musto", time: "00:55:08", context: "Michael on Marc Shaiman and Scott Wittman at Club 57", quote: "That's one male duo like you two, Randy and Fenton, who showed the talent early on and both made it so big. I'm proud of you four." },
-      { episode: "s01e01", who: "Dianne Brill", time: "00:20:22", context: "Randy says they always felt like outsiders, watching", quote: "Randy, you and Fenton - we would never have imagined that you didn't feel part of the inner sanctum. That is really funny." },
-      { episode: "s06e01", who: "James St. James", time: "00:52:26", context: "James on Fenton and Randy getting him his book deal", quote: "You hooked me up with the literary agent and you got the book deal. So you have that ability in you to be the connector for people that they need. And I think people recognize that. I think Ru recognized it definitely." },
-      { episode: "s02e09", who: "Linda Simpson", time: "00:09:13", context: "Linda before she met the three hosts", quote: "I knew who all of you were, Randy, Fenton, James, before I met you, because I was very immersed in the nightlife. Mostly as an observer - I read Details magazine religiously, Paper magazine." },
-      { episode: "s03e08", who: "Larry Tee", time: "00:07:33", context: "Larry on the Atlanta scene", quote: "We were from Atlanta, and Atlanta had a scene going too. If I remember, I think we got Fenton and Randy down there once to come hang out at the Bonaventure." },
-    ],
-    videos: [
-      { id: "QCRKfmGvnbE", title: "Going to see Lady Bunny with the Pop Tarts at Danceteria in 1985 (Nelson Sullivan)", at: ["Danceteria"] },
-      { id: "FYwX-j70iQ0", title: "RuPaul's rooftop photo shoot with Randy and Fenton, 1986 (Nelson Sullivan)" },
-      { id: "Dd_T92H9cDY", title: "Brunch at Gabriel Rotello's with the Pop Tarts (Nelson Sullivan)" },
-      { id: "hHdjkX1Z5vE", title: "An evening at Nirvana in Times Square with Randy and Fenton (Nelson Sullivan)", at: ["Times Square"] },
-      { id: "zFXQ-mgs84g", title: "Randy and Fenton on the genesis of World of Wonder (IDA Doc U)" },
-      { id: "JCmx9OHeriQ", title: "Why \"World of Wonder\"? (IDA Doc U)" },
-      { id: "86k5VkS6PAU", title: "Randy and Fenton on The Eyes of Tammy Faye (IDA Doc U)" },
-      { id: "-46BrbCoFFM", title: "Randy and Fenton's 2011 Outfest Achievement Award reel (WOW Presents)" },
-      { id: "4AcTd4XHKO4", title: "Monica Lewinsky presents the 2014 IDA Pioneer Award to Randy and Fenton" },
-      { id: "idZfwInEOZs", title: "Randy and Fenton on Mapplethorpe: Look at the Pictures (DP/30)" },
-      { id: "MyDfDobLYuw", title: "Randy and Fenton on Drag Race's Emmy win, DragCon NYC 2018 (Billboard)" },
-      { id: "usCQ9maUWm4", title: "The WOW Factor: Randy and Fenton in conversation (Sheffield DocFest)" },
-    ],
-    workFirst: ["Music"],
-    workVideos: {
-      "Mapplethorpe: Look at the Pictures": "idZfwInEOZs",
-      "The Eyes of Tammy Faye": "86k5VkS6PAU",
-      "RuPaul's Drag Race": "MyDfDobLYuw",
-      "The Fabulous Pop Tarts": "QCRKfmGvnbE",
-    },
   },
   "lahoma-van-zandt": {
     first: "Lahoma",
