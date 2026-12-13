@@ -41,10 +41,6 @@ import pyrBoxStage from "@/assets/club-boxes/pyramid-club-stage.webp";
 import pyrBoxSound from "@/assets/club-boxes/pyramid-club-sound.webp";
 import pyrBoxLibrary from "@/assets/club-boxes/pyramid-club-library.webp";
 import pyrBoxMap from "@/assets/club-boxes/pyramid-club-map.webp";
-// Boy Bar (13 Dec 2026): no free photo of no. 15 itself or from inside - the street around it.
-import bbBoxNights from "@/assets/club-boxes/boy-bar-nights.webp";
-import bbBoxFilm from "@/assets/club-boxes/boy-bar-film.webp";
-import bbBoxMap from "@/assets/club-boxes/boy-bar-map.webp";
 
 /** The boxes of a club page, in the Palladium baseline order. */
 export type ClubBox = "said" | "film" | "nights" | "list" | "stage" | "sound" | "library" | "map";
@@ -100,13 +96,6 @@ export const CLUB_BOX_BGS: Record<string, Partial<Record<ClubBox, string>>> = {
     library: pyrBoxLibrary,
     map: pyrBoxMap,
   },
-  // Boy Bar (Lisa, 13 Dec 2026, from the contact sheet): the neon window next door behind the nights, St. Marks Place in
-  // 1979 behind On film, the block with a slice of no. 15 behind the map.
-  "boy-bar": {
-    film: bbBoxFilm,
-    nights: bbBoxNights,
-    map: bbBoxMap,
-  },
 };
 
 /** Who took each background photo, shown in small type under the boxes. */
@@ -121,8 +110,6 @@ export const CLUB_BOX_CREDITS: Record<string, string> = {
     "Box pictures: the arch and painted sign of the Terminal Stores, Beyond My Ken, 2011 (CC BY-SA 4.0); its painted sign, Kidfly182, 2024 (CC BY 4.0); the old railroad tunnel through the building, Jim.henderson, 2020 (CC BY-SA 4.0); the corner on Eleventh Avenue, Ajay Suresh, 2026 (CC BY 4.0); the building in 1893, King's Handbook of New York City (public domain) - via Wikimedia Commons; inside the closed club - the main room, the dance floor and the stairs to the basement, Lian Chang, 2007 (CC BY 2.0, Flickr).",
   "pyramid-club":
     "Box pictures: the Wild Hyenas backstage with Wendy Wild, Miss April NYC, 1986 (CC BY 2.0); the doorway, the dance floor, the DJ booth and the red bar, GothEric, 2004 (CC BY-SA 2.0); the green room, kenji ross, 2008 (CC BY 2.0); the painted sign over the door, Eden, Janine and Jim, 2009 (CC BY 2.0) - via Flickr; a band on the stage, jebb, 2007 (CC BY-SA 2.0, Wikimedia Commons).",
-  "boy-bar":
-    "Box pictures: the neon tattoo shop window next door at 17 St. Marks Place, Jorge Royan, 2005 (CC BY-SA 3.0); St. Marks Place at Second Avenue, John Maher, 1979 (public domain); the block from no. 15 to the old Electric Circus, Jim.henderson, 2018 (CC BY-SA 4.0) - via Wikimedia Commons.",
 };
 
 /** The CSS variables a club page sets so each box shows its picture (see .club-bgs in styles.css). */
