@@ -257,8 +257,9 @@ function EntityPage() {
   // LIVING PEOPLE BASELINE, rule 4 (Lisa, 5 Dec 2026, Lahoma: "add a youtube video box next to it [the work box] ... and add
   // that little pink play button to the work box item"): "<first> on film" stands beside the work box, the tiles' ▶ play in it.
   const clubFilms = withFilmedHere(e.night?.footage ?? [], e.filmedHere);
-  // An In memoriam page with its work next to On film under the story box (Lisa, 13 Dec 2026, Marlene Dietrich).
-  const memWorkFilm = !!mem?.workByFilm && !!mem.videos?.length && e.works.length > 0;
+  // In memoriam pages: their work next to On film, right under the story box (Lisa, 13 Dec 2026, Marlene Dietrich first,
+  // then "combine 'xxx work' of people with a video box next to it, like we did with marlene. apply to all").
+  const memWorkFilm = !!mem?.videos?.length && e.works.length > 0;
   const filmByWork = !!storyInHead && !!profile?.videos?.length && e.works.length > 0;
   const clubHead = club ? CLUB_HEADS[e.slug] : undefined;
   const boxBgs = club ? (clubBoxStyle(e.slug) as CSSProperties | undefined) : undefined;
