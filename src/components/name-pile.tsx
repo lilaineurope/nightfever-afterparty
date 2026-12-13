@@ -79,15 +79,14 @@ export type PileFace = { src: string; framed?: boolean; ticket?: boolean; mast?:
  *  look like every story-box pile (Lisa, 13 Dec 2026: "apply all"). An open one gets a pink ring. */
 export const PILE_ITEM = "group flex w-[84px] flex-col text-center aria-expanded:[&>span]:shadow-[3px_4px_0_var(--pink,#e0007a)] aria-expanded:[&>span]:outline aria-expanded:[&>span]:outline-2 aria-expanded:[&>span]:outline-pink";
 /** One standard box on its own: the picture in its frame (polaroid, ticket, cover) or the placeholder for its kind, with the
- *  name (and an optional small line) inside the frame. Always the uniform shape. */
-export function PileBox({ name, face, kind = "person", sub, i = 0 }: { name: string; face?: PileFace | undefined; kind?: BlankKind; sub?: string | undefined; i?: number }) {
+ *  name inside the frame (no episode codes under small polaroids, #474). Always the uniform shape. */
+export function PileBox({ name, face, kind = "person", i = 0 }: { name: string; face?: PileFace | undefined; kind?: BlankKind; i?: number }) {
   return face?.src ? (
     <Face face={face} i={i} uniform>
       <span className={NAME}>{name}</span>
-      {sub && <span className="mt-0.5 block text-[10px] leading-tight text-[#555]">{sub}</span>}
     </Face>
   ) : (
-    <Blank name={name} i={i} sub={sub} kind={face?.kind ?? kind} uniform />
+    <Blank name={name} i={i} kind={face?.kind ?? kind} uniform />
   );
 }
 /** The row the boxes sit in. */
