@@ -4,10 +4,10 @@ import cardSkyPhone from "@/assets/card-pink-phone.webp";
 import { linkPlace, showsReadMore } from "@/lib/link-label";
 import { GuestEpisodeLinks } from "@/components/guest-episode-links";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { CardSections, connectionBlocks } from "@/components/card-sections";
+import { CardSections, connectionBlocks, SceneTimeline } from "@/components/card-sections";
 import { abs, cardDescription, fitDescription, jsonLd, pageDescription, pageHead, siteTitle, SITE, SITE_NAME } from "@/lib/seo";
 import { EntityText } from "../components/entity-text";
-import { LpCover } from "@/components/media-covers";
+import { LpCover, MailCover } from "@/components/media-covers";
 import { SiteFooter } from "@/components/site-footer";
 import { MemoriamSections } from "@/components/memoriam";
 import { ClubProfileSections } from "@/components/club-profile";
@@ -156,7 +156,7 @@ export const Route = createFileRoute("/explore/$slug")({
     // ~3 s LCP). Preload it with the page, the phone crop on phones.
     const pic = d.view.pic;
     // A club with its own header preloads its own real photos instead (Lisa, 4 Dec 2026, src/data/club-heads.ts).
-    const ownHead = d.view.club ? CLUB_HEADS[d.view.slug] : d.view.nightPage ? CLUB_HEADS[d.view.nightPage.club] : undefined;
+    const ownHead = d.view.club ? CLUB_HEADS[d.view.slug] : d.view.eventHead?.h.polaroid.src ? d.view.eventHead.h : d.view.nightPage && !d.view.eventHead ? CLUB_HEADS[d.view.nightPage.club] : undefined;
     const picLinks: { rel: string; as: string; href: string; media: string; fetchPriority: "high" }[] = ownHead
       ? [
           ...(ownHead.bg
@@ -167,7 +167,7 @@ export const Route = createFileRoute("/explore/$slug")({
                 { rel: "preload", as: "image", href: ownHead.bg.photo, media: "(min-width: 760.02px)", fetchPriority: "high" as const },
               ]
             : []),
-          { rel: "preload", as: "image", href: ownHead.polaroid.src, media: "all", fetchPriority: "high" },
+          ...(ownHead.polaroid.src ? [{ rel: "preload", as: "image", href: ownHead.polaroid.src, media: "all", fetchPriority: "high" as const }] : []),
         ]
       : pic
       ? [
@@ -227,6 +227,13 @@ function EntityPage() {
   const item = e.item ?? undefined;
   const cover = !pic ? item?.cover ?? undefined : undefined;
   const facts = item?.facts ?? undefined;
+  // BOOK BASELINE (Lisa, 12 Dec 2026, rules 3+4): a book's header shows the styleguide book - the real cover with the typed
+  // AFTERPARTY mailing label and the pink bookmark - and a book without a cover gets the typed photocopy cover in the same spot.
+  const bookHead = !pic && item?.shelf === "books" ? item : undefined;
+  const twoLineM = /^(.+?)\s*\(([^()]+)\)$/.exec(e.name);
+  // Only when the brackets hold the writer (the book's author or its keeper/writer), never a kind, a paper or a place.
+  const twoLine = twoLineM && [facts?.author, item?.writer?.name].some((w) => !!w && w.includes(twoLineM[2]!)) ? twoLineM : null;
+  const firstDrop = bookHead?.dropped[0];
   // Place pages (Lisa, 22 Nov 2026, mockup C): the drawn map fills the header, the name card sits on it.
   const place = e.place ?? undefined;
   const placeMap = place?.map ?? undefined;
@@ -248,7 +255,10 @@ function EntityPage() {
   const clubHead = club ? CLUB_HEADS[e.slug] : undefined;
   const boxBgs = club ? (clubBoxStyle(e.slug) as CSSProperties | undefined) : undefined;
   // A night at a club with its own header wears that club's look (Lisa, 4 Dec 2026).
-  const nightHead = nightPage ? CLUB_HEADS[nightPage.club] : undefined;
+  // EVENT BASELINE (Lisa, 12 Dec 2026, "Squeezebox look for all 42"): a party held at a club wears the event header, in
+  // place of its club's night header or the A–Z card header.
+  const eventHead = !clubHead ? e.eventHead : null;
+  const nightHead = nightPage && !eventHead ? CLUB_HEADS[nightPage.club] : undefined;
   const clubReads = { fit: (e.clubLib?.reads ?? []).filter((r) => !r.entry), stay: (e.clubLib?.reads ?? []).filter((r) => !!r.entry) };
 
   return (
@@ -272,6 +282,19 @@ function EntityPage() {
           heldAt={club.heldAt}
         />
       )}
+      {eventHead && (
+        <ClubHeadSection
+          h={eventHead.h}
+          slug={e.slug}
+          name={e.name}
+          years=""
+          address=""
+          rank={eventHead.rank}
+          crowd={e.crowd}
+          songs={e.night?.songs?.length}
+          heldAt={eventHead.heldAt}
+        />
+      )}
       {nightHead && nightPage && (
         <NightHeadSection
           h={nightHead}
@@ -283,8 +306,8 @@ function EntityPage() {
           years={nightPage.years}
         />
       )}
-      {!clubHead && !nightHead && <section
-        className={`${pic ? "card-head card-head-photo px-4" : cover || lpHead ? "card-head card-head-cover px-4" : placeMap ? "card-head card-head-place px-4" : "card-head px-4"}`}
+      {!clubHead && !nightHead && !eventHead && <section
+        className={`${pic ? "card-head card-head-photo px-4" : cover || lpHead || bookHead ? "card-head card-head-cover px-4" : placeMap ? "card-head card-head-place px-4" : "card-head px-4"}`}
         style={
           placeMap ? undefined : (pic
             ? ({ "--photo": `url(${pic.photo})`, "--photo-phone": `url(${pic.phone ?? pic.photo})`, "--focus": pic.focus } as CSSProperties)
@@ -298,7 +321,17 @@ function EntityPage() {
             <figcaption>{pic.credit}</figcaption>
           </figure>
         )}
-        {cover && (
+        {bookHead && (
+          <figure className="card-cover card-cover-book">
+            <MailCover
+              name={facts?.title ?? e.name}
+              src={cover?.src}
+              label={{ kind: "Book", sub: [facts?.author, facts?.year].filter(Boolean).join(" · ") || undefined, code: firstDrop?.short, time: firstDrop?.time }}
+            />
+            {cover && <figcaption>{cover.credit}</figcaption>}
+          </figure>
+        )}
+        {cover && !bookHead && (
           <figure className={`card-cover${cover.mast ? (cover.light ? " card-cover-mast card-cover-mast-light" : " card-cover-mast") : ""}`}>
             <img src={cover.src} alt={cover.mast ? `${e.name} masthead` : `Cover of ${e.name}`} />
             <figcaption>{cover.credit}</figcaption>
@@ -312,7 +345,7 @@ function EntityPage() {
         )}
         {/* A book with facts but no picture yet keeps its facts on the paper name card, so they stay readable over the dots.
             So does a living person's story while their polaroid is still a placeholder (Justine, 12 Dec 2026). */}
-        <div className={pic || cover || placeMap || facts || lpHead || storyInHead ? "card-namecard" : "mx-auto max-w-4xl"}>
+        <div className={pic || cover || bookHead || placeMap || facts || lpHead || storyInHead ? "card-namecard" : "mx-auto max-w-4xl"}>
           {nightPage ? (
             <Link to="/explore/$slug" params={{ slug: nightPage.club }} className="card-back">&larr; {nightPage.clubName}</Link>
           ) : (
@@ -321,11 +354,23 @@ function EntityPage() {
           <p className="mt-5">
             {/* IN MEMORIAM band sits on the name card, next to the category (Lisa, 5 Nov 2026): in the header corner it slid under
                 the top menu and covered the stickers in the photo. Pictures never cover text, text never covers pictures' text. */}
-            {mem && <span className="az-st az-s2 memoriam-band">In memoriam</span>}
+            {/* Lisa, 13 Dec 2026 ("they all don't say in memoriam although they are dead"): people in died.ts wear the sticker
+                too while their In memoriam page waits in the daily queue (memoriam-profiles/daily-2). */}
+            {(mem || e.died) && <span className="az-st az-s2 memoriam-band">In memoriam</span>}
             <span className={`az-st az-s2 ${KIND[e.category] ?? "az-paper"}`}>{g ? `Night Fever guest · ${g.episode}` : nightPage ? nightPage.kind : e.category}</span>
           </p>
           <h1 className="card-title">
-            <span className="timeline-strip timeline-strip-ink">{e.name}</span>
+            {/* Lisa, 12 Dec 2026 (Pop Tart): a Library item named "Title (Who)" reads on two lines - the title, then the
+                name, without the brackets. */}
+            {item && twoLine ? (
+              <>
+                <span className="timeline-strip timeline-strip-ink">{twoLine[1]}</span>
+                <br />
+                <span className="timeline-strip timeline-strip-ink">{twoLine[2]}</span>
+              </>
+            ) : (
+              <span className="timeline-strip timeline-strip-ink">{e.name}</span>
+            )}
           </h1>
           {storyInHead && <p className="card-story"><EntityText text={storyInHead} self={e.name} story /></p>}
           {/* Badges (Lisa, 21 Nov 2026): gold for the Hall of Fame top 10, pink for places 11-100 of the top 100 (great connectors, src/lib/connector-rank.ts) - one badge per person. */}
@@ -400,8 +445,15 @@ function EntityPage() {
                   <dd>{facts.status}</dd>
                 </>
               )}
+              {bookHead && facts.isbn && (
+                <>
+                  <dt>ISBN</dt>
+                  <dd className="font-mono text-xs">{facts.isbn}</dd>
+                </>
+              )}
             </dl>
           )}
+          {bookHead?.summary && <p className="card-story"><EntityText text={bookHead.summary} self={e.name} /></p>}
           {/* A newspaper's or magazine's facts on the name card, like a book's (Front page, Lisa 22 Nov 2026). */}
           {item && !facts && item.press && (
             <dl className="card-facts">
@@ -506,7 +558,7 @@ function EntityPage() {
         {/* "<first>'s work" (Lisa, 22 Nov 2026): their books, papers, films, TV, podcasts and music, under their story. */}
         {filmByWork ? (
           <div className="work-film">
-            <TheirWork works={e.works} first={profile!.first ?? e.name.split(" ")[0]!} play={profile!.workVideos} />
+            <TheirWork works={e.works} first={profile!.first ?? e.name.split(" ")[0]!} play={profile!.workVideos} groupsFirst={profile!.workFirst} />
             <ProfileVideos videos={profile!.videos!} playlist={profile!.playlist} first={profile!.first ?? e.name.split(" ")[0]!} />
           </div>
         ) : (
@@ -516,7 +568,7 @@ function EntityPage() {
         <TheirTapes tapes={e.tapes ?? []} first={mem || profile ? ((mem ?? profile)!.first ?? e.name.split(" ")[0]!) : e.name.split(" ")[0]!} />
         {diary && <DiarySections d={diary} name={e.name} />}
         {column && <ColumnIndex c={column} name={e.name} />}
-        {item && <LibraryItemSections v={item} name={e.name} />}
+        {item && <LibraryItemSections v={item} name={e.name} timeline={<SceneTimeline v={e} />} events={e.events} faces={e.faces} />}
         {place && <PlaceSections p={place} name={e.name} events={e.events} />}
         {/* Hall of Fame family tree (Lisa, 21 Nov 2026): top 10 mentors, for now only TREE_ON_PAGE. */}
         {e.tree && TREE_ON_PAGE.has(e.slug) && <MentorTree t={e.tree} badge={<HallOfFameBadge rank={e.tree.rank} />} foldable />}
@@ -526,7 +578,7 @@ function EntityPage() {
             <Story st={e.story} name={e.name} />
           </div>
         )}
-        <CardSections v={e} skipRefs={!!item || !!place || !!nightPage || !!e.wall || (!!profile && e.refs.every((r) => r.episode))} skipEvents={!!place} skipConnections={!!mem || (!!profile && !profileOnTop)} />
+        <CardSections v={e} skipRefs={!!item || !!place || !!nightPage || !!e.wall || (!!profile && e.refs.every((r) => r.episode))} skipEvents={!!place || !!item} skipConnections={!!mem || (!!profile && !profileOnTop)} />
         {nightPage && <NightPageOthers v={nightPage} />}
         {/* With its own story box, an event's reading list sits in that box; the foot keeps the venue's Library box. */}
         {e.eventLib && <EventLibrary v={profileOnTop ? { ...e.eventLib, own: e.eventLib.own?.posters.length ? { ...e.eventLib.own, reads: [] } : null } : e.eventLib} name={e.name} />}

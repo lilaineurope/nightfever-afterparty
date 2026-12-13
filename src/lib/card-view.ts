@@ -100,6 +100,8 @@ export type CardView = {
   /** Videos filmed here, tagged on person pages (living people baseline rule 5, Lisa 5 Dec 2026, src/lib/filmed-at.ts). */
   filmedHere: { id: string; title: string }[];
   mem: Memoriam | null;
+  /** Has died (src/data/died.ts) but no In memoriam page yet: the IN MEMORIAM sticker still shows (Lisa, 13 Dec 2026). */
+  died: boolean;
   club: ClubProfile | null;
   /** The club's theme nights and parties, folded in from their own cards (Lisa, 22 Nov 2026, src/data/club-parts.ts). */
   parts: ClubPartsView | null;
@@ -111,6 +113,8 @@ export type CardView = {
   saidMore: SaidBox[] | null;
   /** An event's Library box: what was talked about with it, then its club venue's poster and reading list. */
   eventLib: { own: ClubLibraryView | null; venue: { slug: string; name: string; lib: ClubLibraryView } | null } | null;
+  /** EVENT BASELINE (Lisa, 12 Dec 2026): a party held at a club wears the event header (card-view.server.ts eventHeadOf). */
+  eventHead?: { h: import("@/data/club-heads").ClubHead; heldAt: { text: string; slug?: string | undefined; name?: string | undefined }; rank: { rank: number; of: number; mentions: number; episodes: number } } | null;
   /** "Who else was there" (club pages only). */
   crowd: ClubCrowdView | null;
   /** Club pages: place among every club the guests mention, by mentions (the Clubs page counts). */

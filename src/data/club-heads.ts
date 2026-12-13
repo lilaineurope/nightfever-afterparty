@@ -105,12 +105,16 @@ export type ClubHead = {
     | "club-usa"
     | "jackie-60"
     | "squeezebox"
+    // EVENT BASELINE (Lisa, 12 Dec 2026: "Squeezebox look for all 42"): every party held at a club wears the Squeezebox
+    // header in the AFTERPARTY pink - one look for all events (src/data/party-events.ts EVENT_HEADS).
+    | "event"
     | "cbgb"
     | "peppermint-lounge"
     | "hurrah";
   /** Real photo behind the header (desktop and phone), when the look has one. */
   bg?: { photo: string; phone: string };
-  /** The polaroid: a real square photo; the name and its line are written in the white frame. */
+  /** The polaroid: a real square photo; the name and its line are written in the white frame. An event with no picture
+   *  yet has src "" and shows a typed pink flyer instead (club-head.tsx). */
   polaroid: ClubHeadPic & { line: string };
   /** The club's own name sign (Studio 54's admission pass, Danceteria's drink ticket) in place of the name in words. */
   titlePic?: ClubHeadPic;
@@ -118,7 +122,8 @@ export type ClubHead = {
   pieces: ClubHeadPic[];
   /** Up to two sentences of the club story shown in the header (the rest stays in the story box). */
   intro: string[];
-  quote: ClubHeadQuote;
+  /** One guest quote; a small event without a quote of its own leaves it out. */
+  quote?: ClubHeadQuote;
   /** Heading over the guest polaroids, and the address stamp line. */
   crowdHeading: string;
   stamp?: string;
@@ -838,6 +843,31 @@ export const CLUB_HEADS: Record<string, ClubHead> = {
     stamp: "432 WEST 14TH STREET · MEATPACKING",
     credit:
       "Pictures: Jackie 60 card, 2000, and the All-Star Poetry Burlesque flyer, Jackie 60 - Gallery 98.",
+  },
+  // Disco 2000: Michael Alig's Wednesday at the Limelight - an event, so the event look (Lisa, 12 Dec 2026). No free picture
+  // of the party exists that the Limelight page doesn't already show (Lisa, 12 Dec 2026: "don't use pictures which are already
+  // on limelight" - the church photo is the Limelight's ticket), so its ticket is the typed pink flyer (src ""), until a real
+  // one is cleared (Project X ads, the first invitation: Ernie Glam).
+  "disco-2000": {
+    look: "event",
+    polaroid: { src: "", alt: "", w: 760, h: 646, line: "Wednesdays at the Limelight" },
+    pieces: [],
+    intro: [
+      "Michael Alig's Wednesday night at Peter Gatien's Limelight, the Club Kids' party in the old church on Sixth Avenue.",
+      "Clara the Carefree Chicken came out of her egg on opening night; DJ Keoki was the resident, and behind the effortless look were fourteen-hour days.",
+    ],
+    quote: {
+      who: "Ernie Glam",
+      episode: "s01e05",
+      code: "S1 E5",
+      time: "00:17:45",
+      quote:
+        "People think that we were just partying all the time, but in the early years of Disco 2000, when we arrived at the Limelight, from the summer of 1990 to 1992, we were literally working 14-hour days.",
+      on: "on making Wednesdays happen",
+    },
+    crowdHeading: "Who came on Wednesdays",
+    stamp: "WEDNESDAYS · LIMELIGHT · SIXTH AVENUE AT 20TH",
+    credit: "",
   },
   // Squeezebox: drag queens with a live punk band at Don Hill's - the Don Hill's stage as the ticket.
   squeezebox: {

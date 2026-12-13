@@ -42,7 +42,7 @@ export type ClubNightPicture = { src: string; credit: string };
 
 function clubPicture(club: string): ClubNightPicture | undefined {
   const head = CLUB_HEADS[club];
-  if (!head) return undefined;
+  if (!head?.polaroid.src) return undefined;
   if (club === "boy-bar") {
     const card = head.pieces[0];
     return card ? { src: card.src, credit: "Georges Piette, Boy Bar opening card, 1984 - Gallery 98" } : undefined;

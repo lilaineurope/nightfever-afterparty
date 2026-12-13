@@ -9,7 +9,7 @@ export type ClubPicture = { src: string; framed?: boolean; ticket: true };
 
 export function clubPicture(slug: string): ClubPicture | undefined {
   const head = CLUB_HEADS[slug];
-  if (head) return { src: head.polaroid.src, ticket: true };
+  if (head?.polaroid.src) return { src: head.polaroid.src, ticket: true };
   const polaroid = CLUB_PROFILES[slug]?.portrait?.polaroid;
   if (polaroid) return { src: polaroid, framed: true, ticket: true };
   const ticket = CLUB_TICKETS[slug]?.src;
@@ -20,5 +20,5 @@ export function clubPicture(slug: string): ClubPicture | undefined {
 /** A club's real picture for a cover (a night's box, an event next door, a guest's work): its new header's photo, else its
  *  ticket - never the old polaroid card (baseline v3, 4 Dec 2026: polaroids are for people only). None: the cover is typed. */
 export function clubPhoto(slug: string): string | undefined {
-  return CLUB_HEADS[slug]?.polaroid.src ?? CLUB_TICKETS[slug]?.src;
+  return CLUB_HEADS[slug]?.polaroid.src || CLUB_TICKETS[slug]?.src;
 }

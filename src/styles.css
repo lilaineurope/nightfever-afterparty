@@ -1024,6 +1024,10 @@ a.jbx-srckey:hover { background: var(--pink); color: #fff; }
 /* "Also on the shelf in these Afterparties" (Lisa, 27 Nov 2026): the same covers as the Library shelves, a size smaller. */
 .lit-mates { margin-top: 26px; }
 .lit-mates .lit-shelf-eps { margin-top: 10px; }
+/* Also mentioned (Lisa, 12 Dec 2026): the cover opens the page, the "N× dropped" line at the foot of the label opens the moments. */
+.lit-mate-drop { position: absolute; left: 0; right: 0; bottom: 0; height: 46px; z-index: 4; border: 0; padding: 0; background: transparent; cursor: pointer; }
+.lit-mate:has(.lit-mate-drop:hover) .lib-foot, .lit-mate:has(.lit-mate-drop[aria-expanded="true"]) .lib-foot { color: var(--color-pink); text-decoration: underline; }
+.lit-mate-drop:focus-visible { outline: 2px solid var(--color-pink); outline-offset: 2px; }
 .lit-made { border-left: 6px solid var(--color-pink); padding: 4px 0 4px 16px; }
 .card-back { display: inline-block; background: #f4f1ea; color: #111; border: 2px solid #111; padding: 3px 10px; font-size: 12px; text-transform: uppercase; letter-spacing: .14em; }
 .card-back:hover { background: var(--color-pink); color: #fff; }
@@ -1201,13 +1205,10 @@ a.jbx-srckey:hover { background: var(--pink); color: #fff; }
 .nf-map .leaflet-tile-pane { filter: grayscale(1) sepia(0.35) brightness(1.04) contrast(0.9); }
 .nf-map .leaflet-control-attribution { background: rgba(246, 240, 234, 0.85); font-size: 10px; }
 .nf-map .leaflet-tooltip { border: 2px solid #111; border-radius: 0; box-shadow: 3px 3px 0 #111; background: #f6f0ea; color: #111; font-weight: 700; }
-/* Library item pages - the Front page (Lisa, 22 Nov 2026, mockup A, "apply it to all pages"): full-width bands under a
-   newspaper dateline, flat newsprint boxes with thin column rules, so nothing leaves a hole next to something taller. */
+/* Library item pages - the Front page (Lisa, 22 Nov 2026, mockup A, "apply it to all pages"): full-width bands (no dateline
+   bar - Lisa, 12 Dec 2026), flat newsprint boxes with thin column rules, so nothing leaves a hole next to something taller. */
 .lit-front { display: grid; gap: 56px; }
 .lit-front > * { min-width: 0; }
-.lit-dateline { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 0; border-top: 4px double #111; border-bottom: 4px double #111; padding: 8px 0; font: 12px/1.4 var(--font-flyer); letter-spacing: .14em; text-transform: uppercase; }
-.lit-dateline span + span::before { content: "•"; margin: 0 14px; color: var(--color-pink); }
-@media (max-width: 640px) { .lit-dateline { letter-spacing: .08em; font-size: 11px; } .lit-dateline span + span::before { margin: 0 8px; } }
 .lit-front h2 { display: flex; align-items: center; gap: 14px; color: #111; font-family: var(--font-flyer); font-size: 15px; font-weight: normal; letter-spacing: .12em; }
 .lit-front h2::after { content: ""; flex: 1; border-top: 2px solid #111; }
 /* Who dropped it: up to three columns that end about level (dealt in library-item.tsx), a rule between them. On a phone the
@@ -1226,6 +1227,10 @@ a.jbx-srckey:hover { background: var(--pink); color: #fff; }
 }
 .lit-drop { background: transparent; border: 0; box-shadow: none; padding: 0 0 20px; border-bottom: 1px solid rgba(17,17,17,.35); grid-template-columns: 84px 1fr; }
 .lit-wall-col .lit-drop:nth-child(even) .lit-pol { transform: none; }
+/* "Also on the site" moments filling a short Who dropped it wall (Lisa, 12 Dec 2026): no polaroid, the text takes the box. */
+.lit-drop.lit-drop-also { grid-template-columns: 1fr; }
+.lit-drop-also .lit-drop-said { margin-top: 6px; }
+.lit-drop-also .lit-drop-line { margin-top: 6px; font-size: 13px; color: #111; }
 /* The wide Jukebox: screen on the left, the track list on the right. */
 .lit-jbx { max-width: none; border-radius: 22px; padding: 26px 28px 0; display: grid; gap: 0 32px; }
 .lit-jbx::before { inset: 0 0 auto 0; height: 7px; border: 0; border-radius: 0; -webkit-mask: none; mask: none; background: linear-gradient(90deg, var(--color-pink), #f2c14e, var(--color-pink)); }
@@ -1245,8 +1250,15 @@ a.jbx-srckey:hover { background: var(--pink); color: #fff; }
   .work-film .lit-jbx { grid-template-columns: minmax(0, 1fr); }
   .work-film .lit-jbx-r { margin-top: 16px; }
   .work-film .lit-jbx-sel { max-height: 340px; overflow-y: auto; padding-right: 6px; }
-  /* A long work list: the video box rides along beside it. */
-  .work-film .on-film { position: sticky; top: 96px; }
+  /* The video box runs as long as the work list beside it, its video list filling the extra room and scrolling when
+     longer (Lisa, 12 Dec 2026, Fenton: "extend movie box to the length of the list on the left"). The box adds nothing to
+     the row's height (height 0), then stretches to it; the row is never shorter than the box needs to show a few videos. */
+  .work-film { align-items: stretch; grid-auto-rows: minmax(680px, auto); }
+  .work-film .on-film { height: 0; min-height: 100%; display: flex; flex-direction: column; }
+  .work-film .on-film .lit-jbx { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; align-items: stretch; }
+  .work-film .on-film .lit-jbx > * { flex: none; }
+  .work-film .on-film .lit-jbx > .lit-jbx-r { flex: 1 1 0; min-height: 0; justify-content: flex-start; }
+  .work-film .lit-jbx-sel { flex: 1 1 0; min-height: 0; max-height: none; align-content: start; }
 }
 .work-film .on-film { scroll-margin-top: 24px; }
 /* The small boxes side by side in one row, all the same height, a rule between them. */
@@ -1420,6 +1432,13 @@ a.scr-ours:hover { color: #111; }
 .scr-big figcaption { margin-top: 8px; }
 .scr-quotes { margin-top: 12px; }
 .scr-moments-one { grid-template-columns: 1fr !important; gap: 10px !important; }
+/* How it came up, on the person's own line in Who was involved (Lisa, 12 Dec 2026, The Grind: "merge this with who was involved") */
+.scr-said { list-style: none; padding: 0; margin: 6px 0 0; display: grid; gap: 6px; font-weight: 400; }
+.scr-said li, .scr-cast .scr-said li { display: block; font-size: 14px; line-height: 1.4; }
+.scr-said-ctx { display: block; color: var(--color-muted-foreground, #555); }
+.scr-cast .scr-cast-said { grid-column: 1 / -1; align-items: flex-start; }
+.scr-box .art-moments li { border-top: 1px dashed #1114; padding-top: 8px; }
+.scr-said-row { margin-top: 22px; }
 .scr-more-row { margin-top: 28px; }
 .scr-more-strip { grid-template-columns: repeat(auto-fill, minmax(112px, 1fr)); gap: 12px; }
 .scr-pair { display: grid; gap: 22px; align-items: start; }
@@ -2330,24 +2349,31 @@ a.jbx-idle { text-decoration: none; }
 .ch-jackie-60 .ch-more { color: #d0021b; }
 .ch-jackie-60 .ch-wall-1 { height: 470px; }
 .ch-jackie-60 .ch-fl1 { left: auto; right: -12px; top: 336px; width: 230px; transform: none; }
-.ch-squeezebox { background-color: #0d0a0c; color: #fff0f8; border-bottom: 3px solid #ff2fa0; }
-.ch-squeezebox { background-image: radial-gradient(ellipse 55% 60% at 78% 0, rgba(255,47,160,.3), transparent 70%), radial-gradient(ellipse 40% 50% at 95% 30%, rgba(255,200,40,.18), transparent 70%); }
-.ch-squeezebox .ch-title { display: flex; gap: 0 16px; flex-wrap: wrap; }
-.ch-squeezebox .ch-title span { font-family: var(--font-flyer); font-size: 80px; line-height: 1; text-transform: uppercase; color: #ff2fa0; text-shadow: 3px 3px 0 #fff, 6px 6px 0 #000; transform: none; }
-.ch-squeezebox .ch-stamp { background: transparent; color: #fff0f8; border-color: #ff2fa0; transform: none; letter-spacing: .14em; font-size: 13px; }
-.ch-squeezebox .ch-label { display: table; background: #ff2fa0; color: #fff; }
-.ch-squeezebox .ch-facts { color: #e3c9d8; }
-.ch-squeezebox .ch-listen { background: #ff2fa0; border-color: #ff2fa0; color: #fff; }
-.ch-squeezebox .ch-share { color: #fff0f8; border-color: #fff0f8; }
-.ch-squeezebox .ch-listen:hover, .ch-squeezebox .ch-share:hover { box-shadow: 0 0 18px #ff2fa0; }
-.ch-squeezebox .ch-q p { font-family: "Covered By Your Grace", cursive; font-size: 26px; line-height: 1.18; color: #ffd0ea; }
-.ch-squeezebox .ch-q footer { color: #e3c9d8; }
-.ch-squeezebox .ch-ep { color: #ff8fc0; }
-.ch-squeezebox .ch-pol.ch-tix { --tk: #fff0f8; --ink: #0d0a0c; --acc: #ff2fa0; transform: none; box-shadow: 0 0 50px rgba(0,0,0,.35), 0 18px 40px rgba(0,0,0,.75); }
-.ch-squeezebox .ch-tix-adm { color: #ff2fa0; }
-.ch-squeezebox .ch-crowd h2 { color: #ff2fa0; }
-.ch-squeezebox .ch-crowd h2 span { color: #e3c9d8; }
-.ch-squeezebox .ch-more { color: #ff2fa0; }
+.ch-squeezebox, .ch-event { background-color: #0d0a0c; color: #fff0f8; border-bottom: 3px solid #ff2fa0; }
+.ch-squeezebox, .ch-event { background-image: radial-gradient(ellipse 55% 60% at 78% 0, rgba(255,47,160,.3), transparent 70%), radial-gradient(ellipse 40% 50% at 95% 30%, rgba(255,200,40,.18), transparent 70%); }
+.ch-squeezebox .ch-title, .ch-event .ch-title { display: flex; gap: 0 16px; flex-wrap: wrap; }
+.ch-squeezebox .ch-title span, .ch-event .ch-title span { font-family: var(--font-flyer); font-size: 80px; line-height: 1; text-transform: uppercase; color: #ff2fa0; text-shadow: 3px 3px 0 #fff, 6px 6px 0 #000; transform: none; }
+.ch-squeezebox .ch-stamp, .ch-event .ch-stamp { background: transparent; color: #fff0f8; border-color: #ff2fa0; transform: none; letter-spacing: .14em; font-size: 13px; }
+.ch-squeezebox .ch-label, .ch-event .ch-label { display: table; background: #ff2fa0; color: #fff; }
+.ch-squeezebox .ch-facts, .ch-event .ch-facts { color: #e3c9d8; }
+.ch-squeezebox .ch-listen, .ch-event .ch-listen { background: #ff2fa0; border-color: #ff2fa0; color: #fff; }
+.ch-squeezebox .ch-share, .ch-event .ch-share { color: #fff0f8; border-color: #fff0f8; }
+.ch-squeezebox .ch-listen:hover, .ch-squeezebox .ch-share:hover, .ch-event .ch-listen:hover, .ch-event .ch-share:hover { box-shadow: 0 0 18px #ff2fa0; }
+.ch-squeezebox .ch-q p, .ch-event .ch-q p { font-family: "Covered By Your Grace", cursive; font-size: 26px; line-height: 1.18; color: #ffd0ea; }
+.ch-squeezebox .ch-q footer, .ch-event .ch-q footer { color: #e3c9d8; }
+.ch-squeezebox .ch-ep, .ch-event .ch-ep { color: #ff8fc0; }
+.ch-squeezebox .ch-pol.ch-tix, .ch-event .ch-pol.ch-tix { --tk: #fff0f8; --ink: #0d0a0c; --acc: #ff2fa0; transform: none; box-shadow: 0 0 50px rgba(0,0,0,.35), 0 18px 40px rgba(0,0,0,.75); }
+.ch-squeezebox .ch-tix-adm, .ch-event .ch-tix-adm { color: #ff2fa0; }
+.ch-squeezebox .ch-crowd h2, .ch-event .ch-crowd h2 { color: #ff2fa0; }
+.ch-squeezebox .ch-crowd h2 span, .ch-event .ch-crowd h2 span { color: #e3c9d8; }
+.ch-squeezebox .ch-more, .ch-event .ch-more { color: #ff2fa0; }
+/* EVENT BASELINE (Lisa, 12 Dec 2026): a party with no picture of its own or of its club gets a typed pink flyer as its ticket. */
+.ch-tix-typed { display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 10px; aspect-ratio: 4 / 3.4; padding: 18px 62px 70px 18px; background: #ff2fa0; color: #0d0a0c; text-align: center; font-family: var(--font-type); }
+.ch-tix-typed-kind { font-size: 13px; letter-spacing: .3em; text-transform: uppercase; }
+.ch-tix-typed-name { max-width: 100%; overflow-wrap: anywhere; font-family: var(--font-flyer); font-size: 34px; line-height: .95; text-transform: uppercase; color: #fff; text-shadow: 3px 3px 0 #0d0a0c; }
+.ch-tix-typed-at { font-size: 14px; line-height: 1.3; max-width: 26ch; }
+.ch-pol.ch-tix:has(.ch-tix-typed) .ch-pol-name, .ch-pol.ch-tix:has(.ch-tix-typed) .ch-pol-line { display: none; }
+.ch-event .ch-pol.ch-tix:has(.ch-tix-typed) figcaption { background: linear-gradient(transparent, rgba(13,10,12,.7) 42%); }
 .ch-cbgb { background-color: #0b0b0b; color: #f3f3f3; border-bottom: 3px solid #e01f26; }
 .ch-cbgb { --ch-shade: linear-gradient(90deg, #0b0b0b 0%, rgba(11,11,11,.9) 48%, rgba(11,11,11,.55) 78%, rgba(11,11,11,.82) 100%), linear-gradient(180deg, transparent 45%, #0b0b0b 100%); --ch-shade-m: linear-gradient(180deg, rgba(11,11,11,.55), #0b0b0b 70%); }
 .ch-cbgb::before { content: ""; position: absolute; z-index: 1; left: 0; right: 0; top: 0; height: 12px; background: repeating-linear-gradient(90deg, #e01f26 0 70px, #f3f3f3 70px 140px); }
@@ -2419,7 +2445,7 @@ a.jbx-idle { text-decoration: none; }
   .ch-sound-factory .ch-title span, .ch-paradise-garage .ch-title span, .ch-peppermint-lounge .ch-title span { font-size: 46px; }
   .ch-roxy .ch-title span, .ch-cbgb .ch-title span { font-size: 64px; }
   .ch-xenon .ch-title span, .ch-club-usa .ch-title span, .ch-jackie-60 .ch-title span { font-size: 52px; }
-  .ch-squeezebox .ch-title span { font-size: 40px; }
+  .ch-squeezebox .ch-title span, .ch-event .ch-title span { font-size: 40px; }
   .ch-peppermint-lounge .ch-title span { font-size: 38px; }
   .ch-hurrah .ch-title span { font-size: 76px; }
   .ch-sound-factory .ch-wall, .ch-paradise-garage .ch-wall, .ch-roxy .ch-wall, .ch-xenon .ch-wall, .ch-cbgb .ch-wall { height: 430px; }
@@ -2698,3 +2724,54 @@ a.nf-name:focus-visible {
 .pg-prev { left: -21px; top: 45%; } .pg-next { right: -21px; top: 45%; } .pg-close { right: -16px; top: -16px; width: 36px; height: 36px; font-size: 22px; }
 @media (max-width: 640px) { .pg-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 12px; } .pg-print { padding: 6px 6px 8px; box-shadow: 4px 5px 0 #111; } .pg-cap { font-size: 12px; } .pg-prev { left: 4px; } .pg-next { right: 4px; } .pg-close { right: 4px; top: 4px; } }
 .pg-rec { display: block; margin-bottom: 2px; font: 12px/1.3 var(--font-flyer); text-transform: uppercase; letter-spacing: .03em; color: #111; }
+/* BOOK BASELINE (Lisa, 12 Dec 2026): the header book is the styleguide object (cover + AFTERPARTY mailing label + pink
+   bookmark, MailCover), drawn big; a book with no cover gets the typed photocopy cover in the same spot. */
+.card-cover-book::before { display: none; }
+.card-cover-book .nf-ml-cv { box-shadow: 7px 8px 0 #111; outline: 3px solid #111; }
+.card-cover-book .nf-ml-cv > img { border: 0; box-shadow: none; background: none; }
+.card-cover-book .nf-ml-rb { width: 22px; clip-path: polygon(0 0, 100% 0, 100% 100%, 50% calc(100% - 11px), 0 100%); }
+.card-cover-book .nf-ml-lbl { padding: 8px 10px 9px; }
+.card-cover-book .nf-ml-lbl .h { font-size: 9px; }
+.card-cover-book .nf-ml-lbl b { font-size: 17px; }
+.card-cover-book .nf-ml-lbl i, .card-cover-book .nf-ml-lbl .cd { font-size: 12px; }
+.card-cover-book .nf-ml-ty b { font-size: 22px; }
+.card-cover-book .nf-ml-ty .k { font-size: 12px; }
+.card-cover-book .nf-ml-ty i { font-size: 14px; }
+.lit-front .lit-story-intro { max-width: none; }
+
+/* Book page baseline, Lisa 12 Dec 2026 (City Poet): scene events inside Who dropped it, shops stacked, "Also mentioned" as
+   the middle column of the box row, the story and "Since it came out" side by side. */
+.lit-drop-kicker { font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--color-pink); margin-bottom: 4px; }
+.lit-drop-kicker a:hover { color: #111; }
+.lit-drop-event .lit-drop-who { display: block; text-transform: none; font-size: 16px; line-height: 1.25; }
+.lit-drop-event .lit-drop-said { margin-top: 6px; }
+.lit-drop-event .name-pile, .lit-drop-event > div > div:last-child { margin-top: 10px; }
+.lit-shops > .lit-box { background: transparent; border: 0; box-shadow: none; padding: 0; }
+.lit-shops > .lit-box + .lit-box { border-top: 1px solid #111; margin-top: 18px; padding-top: 18px; }
+.lit-mates-box .lit-mates { margin-top: 18px; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 16px; }
+.lit-story-pair > .lit-box > h2 + * { margin-top: 18px; }
+.lit-story-pair .lit-story { grid-template-columns: 1fr; }
+.lit-story-pair .lit-story-intro { grid-column: auto; }
+.lit-drop-story .lit-story-card { display: grid; gap: 14px; }
+.lit-drop-story .lit-story-intro { font-size: 17px; line-height: 1.5; }
+.lit-drop-story .lit-story-facts { margin-top: 0; }
+/* "Also mentioned" inside the guest's Who dropped it box (Lisa, 12 Dec 2026): a short list - small cover, name (its page),
+   "N× dropped" opens every moment under it. */
+.lit-drop-mates { grid-column: 1 / -1; margin-top: 2px; border-top: 1px dashed rgba(17,17,17,.35); padding-top: 12px; }
+.lit-drop-mates ul { display: grid; gap: 10px; margin-top: 8px; }
+.lit-dm { display: grid; grid-template-columns: 46px minmax(0, 1fr); gap: 12px; align-items: center; }
+.lit-dm-cv { display: block; width: 46px; height: 62px; overflow: hidden; border: 1.5px solid #111; background: #fff; }
+.lit-dm-zoom { display: block; width: 184px; zoom: .25; pointer-events: none; }
+.lit-dm-zoom .lib-foot { display: none; }
+.lit-dm-nm { display: block; font: 13px/1.25 var(--font-flyer); text-transform: uppercase; }
+.lit-dm-nm:hover { color: var(--color-pink); }
+.lit-dm-drop { margin-top: 3px; font-size: 12px; color: #111; text-align: left; }
+.lit-dm-drop:hover, .lit-dm-drop[aria-expanded="true"] { color: var(--color-pink); text-decoration: underline; }
+.lit-dm-open { grid-column: 1 / -1; }
+.lit-copy-mates { margin-top: 26px; border-top: 1px solid #111; padding-top: 18px; }
+.lit-copy-mates ul { display: grid; gap: 10px; margin-top: 14px; }
+.lit-wall-conn ul { margin-top: 10px !important; }
+.lit-drop-src { list-style: none; }
+.lit-drop-src .lit-story-sources { margin: 0; }
+.lit-drop-matescol .lit-drop-mates { border-top: 0; padding-top: 0; margin-top: 0; }
+.lit-mates-box .lit-copy-mates { margin-top: 0; border-top: 0; padding-top: 0; }

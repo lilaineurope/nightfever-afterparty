@@ -4,8 +4,10 @@
 import { musicPicture, videoThumb } from "@/data/music-media";
 import { clubPhoto, clubPicture } from "@/lib/club-picture";
 import { smallPic } from "@/lib/small-pic";
-import { PARTY_EVENTS } from "@/data/party-events";
+import { EVENT_HELD_AT, PARTY_EVENTS } from "@/data/party-events";
+import type { ClubHead } from "@/data/club-heads";
 import { PLACE_PICTURES } from "@/data/place-pictures";
+import { DIED } from "@/data/died";
 import { LOOKS_SHOWN } from "@/data/collections-light";
 import { SHARE_PICTURES } from "@/data/share-pictures";
 import { notFound, redirect } from "@tanstack/react-router";
@@ -408,7 +410,7 @@ function cardView(e: Entity): CardView {
   // 5 Dec 2026: such pages showed no people at all; fixed with the Palladium club baseline).
   // Parties at a club (PARTY_EVENTS, Event since Lisa's 12 Dec 2026 rule) keep "On the list" like the club pages they were.
   const partyAtClub = e.category === "Event" && partyEventSlugs().has(e.slug);
-  const crowd = club ? clubCrowdOf(e, club.stage) : !g && !nightPage && (e.category === "Club" || partyAtClub) ? clubCrowdOf(e, []) : null;
+  const crowd = club ? clubCrowdOf(e, club.stage) : !g && (partyAtClub || (!nightPage && e.category === "Club")) ? clubCrowdOf(e, []) : null;
   // Club header rank (Lisa, 4 Dec 2026, club headers round 2): "#3 most talked about of 304", from the same counts as the Clubs page.
   // A party at a club (heldAt) is not ranked among the clubs; its header still counts its own mentions and AFTERPARTIES.
   const clubRank = club?.heldAt
@@ -522,7 +524,9 @@ function cardView(e: Entity): CardView {
 
   // "What the guests say" on club and event pages (Lisa, 28 Nov 2026: "show all quotes ... same applies to events pages"):
   // a club's own quotes, then a box for every other episode that talks about it; an event gets a box per mention.
-  const mentionBox = (r: Entity["refs"][number]): SaidBox => ({ episode: r.episode!, code: episodeShort(r.episode!), who: episodeById(r.episode!).guest, time: r.time ?? "", context: r.context, mentions: r.mentions });
+  // Research notes ("No Wikipedia page of his own; links to WOW") are for the reference list, never a line on the page
+  // (hosts' pages, 12 Dec 2026: Fenton's "Also on the show" repeated it under a dozen episodes).
+  const mentionBox = (r: Entity["refs"][number]): SaidBox => ({ episode: r.episode!, code: episodeShort(r.episode!), who: episodeById(r.episode!).guest, time: r.time ?? "", context: r.context ? cleanStory(r.context) || undefined : r.context, mentions: r.mentions });
   const wall: SaidBox[] | null =
     g || nightPage || item || diary || column ? null
     : club
@@ -545,6 +549,10 @@ function cardView(e: Entity): CardView {
     ? e.refs
         .filter((r, i, all) => r.episode && !profile.said.some((q) => q.episode === r.episode) && all.findIndex((x) => x.episode === r.episode) === i)
         .map(mentionBox)
+        // The hosts are in every episode (Lisa, 12 Dec 2026, hosts' pages): a line that only says they co-host - "Co-host.",
+        // "Co-host and co-founder of World of Wonder", named in the intro, away this week - is left off; what they said stays.
+        .filter((b) => !HOSTS.has(e.slug) || !hostOnly(b.context ?? ""))
+        .map((b) => (HOSTS.has(e.slug) && b.context ? { ...b, context: hostLine(b.context) } : b))
     : null;
   for (const q of saidMore ?? []) if (q.context) L.text(q.context, e.name);
   const eventLib = e.category === "Event" && !nightPage && !g ? eventLibraryOf(e, mapBand?.pin.slug) : null;
@@ -555,7 +563,10 @@ function cardView(e: Entity): CardView {
   }
   if (eventLib?.venue) L.card(eventLib.venue.slug);
 
+  const eventHead = partyAtClub && !CLUB_HEADS[e.slug] ? eventHeadOf(e, wall) : null;
+
   return {
+    eventHead,
     wall: wall && wall.length ? wall : null,
     saidMore,
     eventLib,
@@ -572,6 +583,7 @@ function cardView(e: Entity): CardView {
     // A person page with videos of its own (an event like the Love Ball) adds them to its own video box instead.
     filmedHere: e.category === "Person" || profile?.videos?.length ? [] : filmedAt(e.slug),
     mem: roomsShown(mem),
+    died: !mem && e.category === "Person" && !g && DIED.has(e.slug),
     club,
     parts,
     nightPage,
@@ -609,6 +621,8 @@ function cardView(e: Entity): CardView {
       ...inGuestStories.map((x) => x.name),
       ...onPages.map((x) => x.name),
       ...related.map((x) => x.name),
+      // Book baseline rule 7 (Lisa, 12 Dec 2026): a Library page's "On the scene timeline" names are boxes, not round chips.
+      ...(item ? e.events.flatMap((ev) => [...ev.people.map((p) => entityBySlug[p]?.name ?? p), ...ev.figures]) : []),
     ]),
     connector: connectorRank(e.slug),
     share: SHARE_PICTURES.has(e.slug),
@@ -648,6 +662,22 @@ function guestFacts(episode: string, tagline: string) {
 }
 
 /** The card page's loader data: the head's facts plus the CardView. Throws the redirects and the 404 the page had before. */
+/** The two co-hosts with a person page, and a test for an "Also on the show" line that says nothing but the host role. */
+const HOSTS = new Set(["fenton-bailey", "randy-barbato"]);
+const HOST_WORDS = [
+  /\b(co-)?host\b/gi, /\bco-?founder of world of wonder\b/gi, /\bworld of wonder co-?founder\b/gi, /\bnamed in the intro\b/gi,
+  /\bintroduced at the top of the show\b/gi, /\bnot seen on camera\b/gi, /\b(away|off)\b[^.;]*/gi, /\bon (a )?['"]?(special |secret )?assignment['"]?[^.;]*/gi,
+];
+/** On a host's own page every line started "Co-host; ..." - the role goes, what they said stays ("Asks how she stayed sober"). */
+const hostLine = (t: string): string => {
+  const x = t
+    .replace(/^(co-)?host( and (world of wonder )?co-?founder( of world of wonder)?|; co-?founder of world of wonder)?(, named in the intro)?\s*[;,.:–-]\s*/i, "")
+    .replace(/^the two co-hosts' voices were not separated in the transcript: one of them says/i, "One of the hosts says");
+  // "..., which made Party Monster" and "- 'the feisty Fenton Bailey'" need the role to make sense: keep those whole.
+  return x && !/^(which|['"])/i.test(x) ? x.charAt(0).toUpperCase() + x.slice(1) : t;
+};
+const hostOnly = (t: string): boolean => !HOST_WORDS.reduce((x, re) => x.replace(re, ""), t).replace(/\band\b|[\s.,;:'"-]/gi, "");
+
 export function cardPageData(slug: string) {
   const e = entityBySlug[slug];
   if (!e) {
@@ -706,4 +736,31 @@ function clubRankOf(slug: string): { rank: number; of: number; mentions: number;
 let partySlugs: Set<string> | undefined;
 function partyEventSlugs(): Set<string> {
   return (partySlugs ??= new Set(PARTY_EVENTS.map((n) => entityFor(n)?.slug ?? slugify(n))));
+}
+
+/** EVENT BASELINE (Lisa, 12 Dec 2026: "Squeezebox look for all 42"): a party held at a club wears the event header - the
+ *  Squeezebox header in the AFTERPARTY pink, "★ Event · <where it was held>", a link back to the club. Its ticket is its own
+ *  picture (CLUB_TICKETS), else a typed pink flyer (styleguide: events = real flyer or typed pink flyer). One guest quote when the page has one. Disco 2000, Jackie 60, Squeezebox: own CLUB_HEADS. */
+const OWN_TICKET_LINE: Record<string, string> = { savage: "The Hotel Chelsea sign", "blitz-club": "4 Great Queen Street" };
+function eventHeadOf(e: Entity, wall: SaidBox[] | null): NonNullable<CardView["eventHead"]> {
+  const held = EVENT_HELD_AT[e.slug] ?? CLUB_PROFILES[e.slug]?.heldAt ?? { text: "A party" };
+  // Never a picture another club page already shows (Lisa, 12 Dec 2026, Disco 2000: "don't use pictures which are already on
+  // limelight"): not the host club's photo, and not a ticket the party shares with its club (Panty Girdle = Quick's).
+  const own = CLUB_TICKETS[e.slug];
+  const shared = !!own && !!held.slug && (CLUB_TICKETS[held.slug]?.src === own.src || CLUB_HEADS[held.slug]?.polaroid.src === own.src);
+  const ticket = own && !shared
+    ? { src: own.src, alt: own.alt, w: own.w ?? 760, h: own.h ?? 646, line: OWN_TICKET_LINE[e.slug] ?? held.text, credit: `Picture: ${own.credit}.` }
+    : { src: "", alt: "", w: 760, h: 646, line: held.text, credit: "" };
+  const q = (wall ?? []).find((b) => b.quote);
+  const h: ClubHead = {
+    look: "event",
+    polaroid: { src: ticket.src, alt: ticket.alt, w: ticket.w, h: ticket.h, line: ticket.line },
+    pieces: [],
+    intro: [],
+    ...(q ? { quote: { who: q.who, episode: q.episode, code: q.code.replace(/^S(\d+)E(\d+)\w*$/, "S$1 E$2"), time: q.time, quote: q.quote!, on: q.label ? q.label.charAt(0).toLowerCase() + q.label.slice(1) : "on the show" } } : {}),
+    crowdHeading: "Who went",
+    credit: ticket.credit,
+  };
+  const eps = new Set(e.refs.map((r) => r.episode).filter(Boolean)).size;
+  return { h, heldAt: held, rank: { rank: 0, of: 0, mentions: e.refs.reduce((n, r) => n + r.mentions, 0), episodes: eps } };
 }

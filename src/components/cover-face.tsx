@@ -4,7 +4,7 @@ import { FashionCover } from "@/components/fashion-cover";
 import { FilmFrame, LpCover } from "@/components/media-covers";
 
 // Draws one Library cover from its CoverDesign (src/lib/cover-design.ts). Loads no data, so any page can use it - the
-// Library shelves, a guest's own Library and "Also on the shelf in these Afterparties" all look the same.
+// Library shelves, a guest's own Library and "Also mentioned" (was "Also on the shelf in these Afterparties" until 12 Dec 2026) all look the same.
 
 const afterparties = (n: number) => `${n} ${n === 1 ? "Afterparty" : "Afterparties"}`;
 

@@ -12,7 +12,7 @@ export type BoxData = { name: string; slug: string; mentions: number; moments: M
  *  doesn't download the whole A–Z (page weight, 17 Nov 2026). Types only - this file loads nothing. */
 export type HomeView = {
   /** "More to explore" counts */
-  counts: { timeline: number; jukebox: number; clubs: number; library: number; explore: number };
+  counts: { timeline: number; jukebox: number; clubs: number; library: number; explore: number; map: number };
   /** Daily pick: today's three AFTERPARTY ids (Stockholm date) */
   dailyPick: string[];
   /** Box totals of the Daily pick AFTERPARTIES */

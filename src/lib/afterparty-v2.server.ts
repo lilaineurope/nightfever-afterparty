@@ -2,6 +2,7 @@
 // out from the site's own data is worked out here (references, people, work, clubs, places, Library, Jukebox, mentors,
 // Top of the drop, map, Timestamp); what has to be written from the transcripts (intro, short story, guest quotes,
 // Timeline rows) comes from src/data/afterparty-v2-content.ts. Behind the hidden switch in src/lib/afterparty-v2.ts.
+import { dropNotes } from "@/lib/seo";
 import { isBroadPlace } from "@/lib/place-kind";
 import { smallPic } from "@/lib/small-pic";
 import { LOCATIONS } from "@/data/locations";
@@ -112,9 +113,9 @@ const CHIP: Record<string, string> = {
   Mood: "Fashion",
 };
 
-/** Never a polaroid on these pages (standing rules: no polaroid for Angel Melendez or Freeze Riggs; Trump and Giuliani stay out of the Hall of Fame too). */
+/** Never a polaroid on these pages (standing rules: no polaroid for Freeze Riggs; Trump and Giuliani stay out of the Hall of Fame too).
+ *  Angel Melendez shows his polaroid again (Lisa, 12 Dec 2026: "show Angel polaroid on pages"). */
 const NO_GANG = new Set([
-  "Andre 'Angel' Melendez",
   "Robert 'Freeze' Riggs",
   "Donald Trump",
   "Rudy Giuliani",
@@ -125,7 +126,7 @@ const NOT_WORN =
   /\b(wall|walls|wallpaper|room|shelf|shelves|shelving|book|books|bookshelf|spines?|panel|panelling|curtains?|mic|microphone|sofa|poster|chair|lamp|window|cabinet|orchids?|wood|steel|screen-print|print black|skin|hair|daybed|studio|gear)\b/i;
 
 const short = (s: string, n = 120) => {
-  const t = s.replace(/\s+/g, " ").trim();
+  const t = dropNotes(s).replace(/\s+/g, " ").trim();
   if (t.length <= n) return t;
   const cut = t.slice(0, n);
   return `${cut.slice(0, cut.lastIndexOf(" "))}…`;
@@ -319,7 +320,7 @@ export async function afterpartyV2(id: string): Promise<Ap2View | null> {
         count: b.count,
         // What they said, for the click-and-expand under their polaroid (Lisa, 4 Dec 2026).
         // Every moment, never cut (click and expand lists them all, baseline 5 Dec 2026).
-        said: b.moments.map((m) => ({ time: m.time, text: m.context })),
+        said: b.moments.map((m) => ({ time: m.time, text: dropNotes(m.context) })),
       };
     })
     .sort((a, b) => b.mentions - a.mentions || b.count - a.count);
@@ -350,7 +351,7 @@ export async function afterpartyV2(id: string): Promise<Ap2View | null> {
       mentions: r.mentions,
       line: short(r.context, 110),
       time: r.time,
-      said: r.context,
+      said: dropNotes(r.context),
       guestEp: slug ? afterpartyForSlug(slug) : undefined,
     };
   };
@@ -377,7 +378,8 @@ export async function afterpartyV2(id: string): Promise<Ap2View | null> {
     .filter((w) => !w.offShow || content.work?.includes(w.name))
     .filter((w) => !content.workOut?.includes(w.name))
     // Books still being written live only in "To be published" (baseline, Lisa 30 Nov; Nick's Duck Rock book was in both, 6 Dec 2026).
-    .filter((w) => !UNMADE.test(w.name) && !w.roles.some((r) => /^(making|writing) it$/i.test(r)))
+    // coverName keeps the "(unpublished)" that works.ts drops from the shown name (James's Super Freak was in both, 12 Dec 2026).
+    .filter((w) => !UNMADE.test(w.coverName ?? w.name) && !w.roles.some((r) => /^(making|writing) it$/i.test(r)))
     // No cap: full rows show, the rest opens with "more" (baseline, Lisa 4 Dec 2026).
     .map((w) => ({
       name: w.name.replace(/\s*\((column|film|TV series|book|album)\)$/i, ""),
@@ -386,7 +388,7 @@ export async function afterpartyV2(id: string): Promise<Ap2View | null> {
       year: w.year,
       cover: w.cover,
       time: refTime(w.name, w.slug),
-      said: refOf(w.name, w.slug)?.context,
+      said: refOf(w.name, w.slug)?.context && dropNotes(refOf(w.name, w.slug)!.context),
     }));
   const workNames = new Set(worksOf(guest.slug).map((w) => w.name));
 
