@@ -8,13 +8,17 @@ import { EntityText } from "@/components/entity-text";
 import { polaroidThumb } from "@/lib/polaroids";
 import { episodeById, episodePath } from "@/data/episodes";
 import type { Memoriam } from "@/data/memoriam";
+import type { OfficialSite } from "@/data/memoriam-official";
+
+/** "haring.com" from "https://www.haring.com/". */
+const hostOf = (href: string) => new URL(href).host.replace(/^www\./, "");
 import { QuoteName } from "@/components/quote-name";
 
 const h = "text-xs font-semibold uppercase tracking-[0.2em] text-pink";
 
 /** In memoriam (Lisa, 4 Nov 2026, option C): dates, story, "Remembered by the guests" wall, and their story box.
  *  Sits above the usual A–Z card sections. */
-export function MemoriamSections({ m, name, faces, side }: { m: Memoriam; name: string; faces?: Record<string, { src: string; framed?: boolean; mast?: "light" | "dark" }>; side?: ReactNode | ReactNode[] }) {
+export function MemoriamSections({ m, name, faces, side, polaroid, official }: { m: Memoriam; name: string; faces?: Record<string, { src: string; framed?: boolean; mast?: "light" | "dark" }>; side?: ReactNode | ReactNode[]; polaroid?: string | undefined; official?: OfficialSite | undefined }) {
   const first = m.first ?? name.split(" ")[0];
   return (
     <>
@@ -124,22 +128,80 @@ export function MemoriamSections({ m, name, faces, side }: { m: Memoriam; name: 
         />
       </section>
       {/* "Leave a note" is a box of its own under the story box on every In memoriam page (Lisa, 13 Dec 2026: "we should make
-          leave a note as a seperate box for all in memorian pages"). */}
-      <section className="rounded-2xl border-2 border-[#111] bg-card p-6 shadow-[6px_7px_0_#111]">
-        <h2 className={h}>Leave a note</h2>
-        <p className="mt-3 text-sm text-card-foreground/80">
-          <Link to="/guestbook" className="text-pink underline hover:text-gold">Sign the AFTERPARTY Guestbook</Link> for {first}
-          {m.memorial && (
+          leave a note as a seperate box for all in memorian pages"), version A "Guestbook page" with the official site box beside it
+          (Lisa, 13 Dec 2026: "version a", "apply to all in memorian and thereafter"). The official site is an outside link on purpose
+          (MEMORIAM_OFFICIAL, like the memorial link); without one the box asks visitors to tell us about one. */}
+      <section aria-label={`Leave a note for ${first}`} className="grid gap-7 md:grid-cols-[2fr_1fr]">
+        <div className="flex flex-wrap items-start gap-6 border-2 border-[#111] bg-[#fbf8f1] p-6 shadow-[6px_7px_0_#111]">
+          {polaroid && <img src={polaroid} alt="" width={720} height={893} loading="lazy" className="block h-auto w-[150px] flex-none max-sm:w-[120px]" />}
+          <div className="min-w-[220px] flex-1">
+            <h2 className="font-[family-name:var(--font-flyer)] text-[28px] uppercase leading-[1.02] text-card-foreground max-sm:text-[24px]">
+              Leave a note
+              <br />
+              <span className="text-pink">for {first}</span>
+            </h2>
+            <div className="relative mt-4 border border-[#d6d6d6] bg-white py-2 pl-12 pr-4" aria-hidden="true">
+              <span className="absolute inset-y-0 left-[34px] border-l-2 border-[#f3a3c8]" />
+              <p className="mt-1.5 font-type text-base text-[#777]">Dear {first},</p>
+              <div className="h-8 border-b border-[#9ab3d6]" />
+              <div className="h-8 border-b border-[#9ab3d6]" />
+              <div className="h-8 border-b border-[#9ab3d6]" />
+            </div>
+            <p className="mt-5">
+              <Link
+                to="/guestbook"
+                className="inline-block rounded-full border-2 border-pink bg-pink px-5 py-2.5 font-type text-[15px] text-white no-underline shadow-[3px_3px_0_#111] hover:bg-white hover:text-[#111]"
+              >
+                Write in the AFTERPARTY Guestbook →
+              </Link>
+            </p>
+            <p className="mt-4 font-type text-xs text-[#777]">{m.diedLine}.</p>
+          </div>
+        </div>
+        <aside className="flex flex-col gap-3 bg-[#111] p-6 text-white shadow-[6px_7px_0_#e6007e]">
+          {official ? (
             <>
-              , or visit the memorial guestbook at{" "}
-              <a href={m.memorial.href} target="_blank" rel="noopener noreferrer" className="text-pink underline hover:text-gold">
-                {m.memorial.label}
-              </a>
+              <p className="font-[family-name:var(--font-flyer)] text-xs uppercase tracking-[0.2em] text-pink">
+                {first}'s {official.kind === "memorial" ? "memorial" : "official"} site
+              </p>
+              <div className="relative border border-[#111] bg-white px-4 pb-3.5 pt-5 text-[#111]">
+                <span className="absolute inset-x-0 top-0 h-1.5 bg-pink" />
+                <p className="font-[family-name:var(--font-flyer)] text-[19px] uppercase leading-[1.05]">{official.name}</p>
+                <p className="mt-2 font-type text-[15px]">{hostOf(official.href)}</p>
+                <p className="mt-2.5 font-type text-[13px] text-[#555]">{official.about}</p>
+              </div>
+              <p className="mt-1">
+                <a
+                  href={official.href}
+                  target="_blank"
+                  rel="noopener"
+                  className="inline-block rounded-full border-2 border-pink bg-pink px-5 py-2.5 font-type text-[15px] text-white no-underline shadow-[3px_3px_0_#fff] hover:bg-white hover:text-[#111]"
+                >
+                  Visit {hostOf(official.href)} ↗
+                </a>
+              </p>
+              <p className="mt-1.5 font-type text-xs text-[#bbb]">
+                Run another site for {first}? <a href="#suggest" className="text-pink underline">Tell us</a>
+              </p>
+            </>
+          ) : (
+            <>
+              <p className="font-[family-name:var(--font-flyer)] text-xs uppercase tracking-[0.2em] text-pink">{first}'s official site</p>
+              <p className="font-[family-name:var(--font-flyer)] text-[19px] uppercase leading-[1.05]">Know a site for {first}?</p>
+              <p className="font-type text-[14px] text-[#ddd]">
+                A foundation, an estate, a fan archive or a memorial page? Tell us and we'll put it here.
+              </p>
+              <p className="mt-1">
+                <a
+                  href="#suggest"
+                  className="inline-block rounded-full border-2 border-pink bg-pink px-5 py-2.5 font-type text-[15px] text-white no-underline shadow-[3px_3px_0_#fff] hover:bg-white hover:text-[#111]"
+                >
+                  Tell us →
+                </a>
+              </p>
             </>
           )}
-          .
-        </p>
-        <p className="mt-4 text-xs text-muted-foreground">{m.diedLine}.</p>
+        </aside>
       </section>
       {m.videos && m.videos.length > 0 && <ProfileVideos videos={m.videos} playlist={m.playlist} first={first!} />}
     </>
