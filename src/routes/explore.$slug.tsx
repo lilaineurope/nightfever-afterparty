@@ -27,6 +27,7 @@ import { ClubLibrary, EventLibrary } from "@/components/club-library";
 import { ClubCrowd } from "@/components/club-crowd";
 import { SaidWall } from "@/components/said-wall";
 import { PersonProfileSections } from "@/components/person-profile";
+import { OfficialSite, SITE_PLACE } from "@/components/official-site";
 import { DiarySections } from "@/components/diary";
 import { ColumnIndex } from "@/components/column-index";
 import { TheirTapes, TheirWork } from "@/components/their-work";
@@ -374,6 +375,7 @@ function EntityPage() {
             )}
           </h1>
           {storyInHead && <p className="card-story"><EntityText text={storyInHead} self={e.name} story /></p>}
+          {storyInHead && profile?.site && SITE_PLACE === "line" && <OfficialSite site={profile.site} name={e.name} first={profile.first ?? e.name.split(" ")[0]!} variant="line" />}
           {/* Badges (Lisa, 21 Nov 2026): gold for the Hall of Fame top 10, pink for places 11-100 of the top 100 (great connectors, src/lib/connector-rank.ts) - one badge per person. */}
           {/* Off on every page for now (Lisa 4 Dec 2026, 23:52: "drop the hall of fame and great connector for now for all pages"). */}
           {SHOW_HONOURS && (e.tree || e.connector) && (
@@ -554,8 +556,10 @@ function EntityPage() {
         {profile && (profileOnTop ? (
           <PersonProfileSections m={profile} name={e.name} faces={e.faces} saidOnTop part="media" />
         ) : (
-          <PersonProfileSections m={profile} name={e.name} faces={e.faces} more={e.saidMore ?? []} storyInHead={!!storyInHead} filmByWork={filmByWork} side={connectionBlocks(e)} events={e.events} />
+          <PersonProfileSections m={profile} name={e.name} faces={e.faces} more={e.saidMore ?? []} storyInHead={!!storyInHead} filmByWork={filmByWork} side={e.category === "Person" && SITE_PLACE === "card" ? [<OfficialSite key="site" site={profile.site} name={e.name} first={profile.first ?? e.name.split(" ")[0]!} variant="card" />, ...connectionBlocks(e)] : connectionBlocks(e)} events={e.events} />
         ))}
+        {/* Official website (Lisa, 13 Dec 2026): the In memoriam pages' black official-site box, as a row of its own under the story box. */}
+        {profile && !profileOnTop && e.category === "Person" && SITE_PLACE === "row" && <OfficialSite site={profile.site} name={e.name} first={profile.first ?? e.name.split(" ")[0]!} variant="row" />}
         {/* "<first>'s work" (Lisa, 22 Nov 2026): their books, papers, films, TV, podcasts and music, under their story. */}
         {filmByWork ? (
           <WorkFilm works={e.works} first={profile!.first ?? e.name.split(" ")[0]!} play={profile!.workVideos} groupsFirst={profile!.workFirst} groupOf={profile!.workGroup} noNote={profile!.workNoNote} videos={profile!.videos!} playlist={profile!.playlist} />

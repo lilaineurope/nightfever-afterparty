@@ -16,7 +16,13 @@ export type PersonTour = {
   dates: [string, string, string][];
 };
 
+/** A person's own official website (Lisa, 13 Dec 2026): checked by hand, never a fan site. `label` overrides the shown address. */
+export type PersonSite = { url: string; about?: string };
+
 export type PersonProfile = {
+  /** Their official website (Lisa, 13 Dec 2026: "check if they have an official website and create a box/place where to fit
+   *  it in" - for backlink outreach later). Only their OWN site, checked by hand; see src/components/official-site.tsx. */
+  site?: PersonSite;
   /** "Kim's story" - used when the first name isn't what people call them. */
   first?: string;
   /** One or two sentences, also the page description. */
@@ -874,6 +880,7 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
     workVideos: { "Disco 2000": "TdCdMJBPFQ8", "DJ Keoki – Jealousy": "iRYqvVIPC48", Limelight: "b1nfGowN4fw" },
   },
   "lady-bunny": {
+    site: { url: "https://www.ladybunny.net/" },
     // Living people baseline, run 9 Dec 2026 (daily patch): videos found on YouTube 9 Dec 2026, each description read and
     // embedding checked; `at` = the A–Z places the description (or the record's Wikipedia page) names.
     videos: [
@@ -1339,6 +1346,7 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
     ],
   },
   "kenny-scharf": {
+    site: { url: "https://www.kennyscharf.com/" },
     // Living people baseline, run 10 Dec 2026 (daily patch): videos found on YouTube 10 Dec 2026, each description read and
     // embedding checked; `at` = the A–Z places the description names.
     // Lisa's YouTube playlist, same order, PUBLIC (Voting Everyone), made 10 Dec 2026.
@@ -3951,6 +3959,7 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
   // roastmaster, for the Hurricane Bianca film, organised by Brandon Voss); Out, 29 May 2017 (Musto's own roast, Actors
   // Temple); NPR, 4 Oct 2018 (Wigstock); Out, 15 Aug 2018 (Wigstock on the new rooftop of Pier 17, 1 Sep 2018); The Advocate, 9 Sep 2014 and TheWrap (In Bed with Joan, filmed 2014).
   "bianca-del-rio": {
+    site: { url: "https://www.thebiancadelrio.com/", about: "Tour dates, tickets and her shop." },
     first: "Bianca",
     story:
       "New Orleans costume designer turned drag queen and insult comic. After Hurricane Katrina she came to New York, became Lady Bunny's MC at Hot Mess at XL and in 2014 won RuPaul's Drag Race - on Night Fever, James calls her today's Gene Malin.",
