@@ -9,11 +9,12 @@ const chip = "rounded-full border border-border bg-secondary px-3 py-1 text-xs t
 /** The names in a story box (rooms, who they lifted up, a club's stage, "also" lists) as a pile of small polaroids
  *  (Lisa, 27 Nov 2026: make the pages "cohesive and sticky"): every name that has a picture on the site - a person's
  *  polaroid, a guest's AFTERPARTY polaroid, a club's polaroid or ticket, a Library cover - shows it, so the next page
- *  is a face to tap instead of a word. Names without a picture stay chips, after the pictures. */
+ *  is a face to tap instead of a word. A name without a picture gets the standard placeholder box for its kind - never a
+ *  grey round chip (Lisa, 13 Dec 2026: "we need to turn the grey round items into items", all pages). */
 export function NamePile({
   names,
   faces,
-  boxes = false,
+  boxes = true,
   kind = "person",
   uniform = false,
   play,
@@ -81,7 +82,7 @@ export const STAGE_PLAY = "afterparty:stage-play";
 export function SlugPile({
   items,
   faces,
-  boxes = false,
+  boxes = true,
   kind = "person",
   uniform = false,
 }: {
@@ -233,9 +234,30 @@ const initialsOf = (name: string) =>
     .map((w) => w[0])
     .join("");
 
+/** Long single words ("INSTAGRAM", "WIGSTOCK") would run out of the small typed cover or flyer: step the type down so the
+ *  whole word fits (Lisa, 13 Dec 2026). */
+const fitType = (name: string, base: number, room = 56) => {
+  const longest = Math.max(...name.split(/\s+/).map((w) => w.length));
+  // Archivo Black capitals run about 0.8 em wide; the cover has ~56 px of room for a word (the flyer ~64 px).
+  return Math.max(6, Math.min(base, Math.floor((room / (longest * 0.8)) * 2) / 2));
+};
+
 /** A name with no picture yet, in the same box as the pictured ones. */
 function Blank({ name, i, sub, kind = "person", uniform = false }: { name: string; i: number; sub?: string | undefined; kind?: BlankKind; uniform?: boolean }) {
   const subLine = sub && <span className="mt-0.5 block text-[10px] leading-tight text-[#555]">{sub}</span>;
+  // Outside a uniform pile a club with no photo is the same dark door ticket as its neighbours, name printed on the band
+  // (Limelight's rooms, 13 Dec 2026), not a paper frame with the name under it.
+  if (kind === "club" && !uniform)
+    return (
+      <span className="nf-tix nf-tix-s">
+        <span className="nf-tix-ph flex items-center justify-center bg-[#1a1a1a] font-[family-name:var(--font-flyer)] text-2xl text-white/30">
+          {initialsOf(name)}
+        </span>
+        <span className="nf-tix-band">
+          <span className={NAME}>{name}</span>
+        </span>
+      </span>
+    );
   const face =
     kind === "club" ? (
       // A club with no photo yet: the dark ticket, notched, its initials where the photo goes.
@@ -256,12 +278,12 @@ function Blank({ name, i, sub, kind = "person", uniform = false }: { name: strin
       // The typed pink flyer.
       <span className="flex aspect-square w-full flex-col justify-between bg-pink p-1.5 text-left">
         <span className="font-[family-name:var(--font-type)] text-[7px] uppercase tracking-[0.2em] text-white/80">Night out</span>
-        <span className="line-clamp-3 font-[family-name:var(--font-flyer)] text-[13px] uppercase leading-none text-white">{name}</span>
+        <span className="line-clamp-3 break-words font-[family-name:var(--font-flyer)] uppercase leading-none text-white" style={{ fontSize: fitType(name, 13, 64) }}>{name}</span>
       </span>
     ) : kind === "work" ? (
       // A typed cover: black title band on paper.
       <span className="flex aspect-square w-full flex-col justify-center bg-[#f4efe6] p-1.5 [background-image:radial-gradient(#111_0.9px,transparent_1.1px)] [background-size:6px_6px] [background-position:right_bottom]">
-        <span className="line-clamp-3 bg-[#111] px-1 py-0.5 text-left font-[family-name:var(--font-flyer)] text-[11px] uppercase leading-[1.05] text-white">{name}</span>
+        <span className="line-clamp-3 break-words bg-[#111] px-1 py-0.5 text-left font-[family-name:var(--font-flyer)] uppercase leading-[1.05] text-white" style={{ fontSize: fitType(name, 11) }}>{name}</span>
       </span>
     ) : (
       <span className="flex aspect-square w-full items-center justify-center bg-[#ece6dc] font-[family-name:var(--font-flyer)] text-2xl text-[#111]/45 transition-colors group-hover:text-pink">

@@ -1493,6 +1493,11 @@ html:has(.ap2) nav[aria-label="Breadcrumb"] {
   color: var(--ap2-grey);
   margin: 8px 0 4px;
 }
+/* The second matching heading stays clear of the places grid / "Also in" line (Lisa, 13 Dec 2026). */
+.ap2-signs ~ .ap2-h,
+.ap2-also ~ .ap2-h {
+  margin-top: 18px;
+}
 .ap2-inv {
   background: #fff;
   border: 2px solid var(--ap2-pink);

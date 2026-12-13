@@ -1694,7 +1694,12 @@ main.episode-page a.map-btn:not([class*="bg-"]):not([class~="border"]):not([clas
 .ch-gp-name { font-family: var(--font-type); font-size: 12.5px; line-height: 1.15; margin-top: 6px; text-decoration: underline dotted var(--color-pink); text-underline-offset: 3px; }
 .ch-gp:hover .ch-gp-name { color: var(--color-pink); }
 .ch-gp-line { font-family: var(--font-mono-body); font-size: 10px; color: #555; margin-top: 3px; }
-.ch-more { align-self: center; font-family: var(--font-mono-body); font-size: 13px; line-height: 1.5; }
+.ch-more { align-self: center; font-family: var(--font-mono-body); font-size: 13px; line-height: 1.5; background: none; border: 0; padding: 0; color: inherit; text-align: left; cursor: pointer; }
+.ch-more:hover { text-decoration: underline; text-underline-offset: 3px; }
+/* "+ N more AFTERPARTIES" opens the other guests right under the row (13 Dec 2026, baseline A7); the last column stays empty. */
+.ch-list-rest { margin-top: 16px; grid-template-columns: repeat(6, minmax(0, 1fr)); padding-right: 136px; }
+.ch-list-rest[hidden] { display: none; }
+.ch-gp-blank { display: block; width: 100%; aspect-ratio: 1; background: #d9d6d0; }
 .ch-credit { position: relative; max-width: 1072px; margin: 0 auto; padding: 14px 16px 14px; font-family: var(--font-mono-body); font-size: 10.5px; opacity: .7; }
 
 /* Studio 54: the door at night. */
@@ -1755,6 +1760,7 @@ main.episode-page a.map-btn:not([class*="bg-"]):not([class~="border"]):not([clas
   .ch-s2, .ch-wide { display: none; }
   .ch-list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .ch-more { grid-column: 1 / -1; text-align: center; }
+  .ch-list-rest { padding-right: 0; }
   .ch-studio-54 .ch-bg { background-image: var(--ch-bg-phone); }
   .ch-studio-54 .ch-bg::after { background: linear-gradient(180deg, rgba(9,8,11,.5), #09080b 55%); }
   .ch-studio-54 .ch-side { max-width: 290px; margin: 0 auto; width: 100%; }
@@ -2791,6 +2797,47 @@ a.nf-name:focus-visible {
 }
 .work-film.wf-measure .wf-more { display: none; }
 
+/* A designer look as its own box (Lisa, 13 Dec 2026, Marlene Dietrich's dress): src/components/dress-box.tsx. */
+.dress-slides { outline: none; }
+.dress-slides:focus-visible .dress-frame { box-shadow: 0 0 0 3px var(--pink); }
+.dress-frame { position: relative; background: #f2efe8; border: 2px solid #111; aspect-ratio: 2 / 3; overflow: hidden; }
+.dress-frame-wide { aspect-ratio: 4 / 3; }
+.dress-frame img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.dress-arrow { position: absolute; top: 50%; transform: translateY(-50%); width: 44px; height: 44px; border: 2px solid #111; background: #fff; color: #111; font-family: var(--font-flyer); font-size: 20px; line-height: 1; box-shadow: 3px 3px 0 #111; cursor: pointer; }
+.dress-arrow:hover { background: var(--pink); color: #fff; }
+.dress-prev { left: 10px; }
+.dress-next { right: 10px; }
+.dress-count { position: absolute; left: 10px; bottom: 10px; background: #111; color: #fff; font-family: var(--font-mono-body); font-size: 12px; padding: 2px 8px; }
+.dress-thumbs { display: flex; gap: 8px; margin-top: 12px; }
+.dress-thumbs button { flex: 1 1 0; min-width: 0; padding: 0; border: 2px solid #111; background: #f2efe8; opacity: .55; cursor: pointer; aspect-ratio: 1 / 1; overflow: hidden; }
+.dress-thumbs button.on, .dress-thumbs button:hover { opacity: 1; outline: 3px solid var(--pink); outline-offset: -1px; }
+.dress-thumbs img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.dress-left > p:first-child { margin-top: 0; text-align: left; }
+.dress-left dl { justify-content: flex-start; }
+.dress-left dl > div { text-align: left; }
+/* a: tickets */
+.dress-ticket { background: #fff; border: 2px solid #111; box-shadow: 5px 6px 0 #111; }
+.dress-ticket-top { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; background: var(--pink); color: #fff; padding: 10px 14px; border-bottom: 2px dashed #111; }
+/* b: timeline */
+.dress-line { position: relative; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; padding-top: 22px; }
+.dress-line::before { content: ""; position: absolute; left: 0; right: 0; top: 7px; border-top: 3px solid #111; }
+.dress-line-item { position: relative; }
+.dress-pin { position: absolute; top: -22px; left: 14px; width: 16px; height: 16px; border-radius: 9999px; background: var(--pink); border: 2px solid #111; }
+.dress-stop { background: #fff; border: 2px solid #111; box-shadow: 5px 6px 0 #111; padding: 14px; }
+@media (max-width: 767px) {
+  .dress-line { grid-template-columns: 1fr; padding-top: 0; padding-left: 26px; }
+  .dress-line::before { left: 7px; right: auto; top: 0; bottom: 0; border-top: 0; border-left: 3px solid #111; }
+  .dress-pin { top: 14px; left: -26px; }
+}
+/* c: catalogue on black */
+.dress-c, .dress-c .nf-name, .dress-c .text-foreground, .dress-c .text-card-foreground\/85 { color: #f5f1ea; }
+.dress-c dt { color: #b9b2aa !important; }
+.dress-c .pg-credit { color: #b9b2aa; }
+.dress-label { background: #f5f1ea; color: #111; border-left: 6px solid var(--pink); padding: 14px 16px; }
+.dress-label .text-card-foreground\/85 { color: #333; }
+.dress-slides-dark .dress-frame { border-color: #f5f1ea; }
+.dress-slides-dark figcaption { color: #f5f1ea; }
+.dress-slides-dark .dress-thumbs button { border-color: #f5f1ea; }
 /* "<first> on tour" (Lisa, 13 Dec 2026, Bianca Del Rio): a black box with the pink shadow, the coming shows as cream door
    tickets with a stub, then the pink tickets button and the plain website button. */
 .on-tour { margin-top: 56px; }

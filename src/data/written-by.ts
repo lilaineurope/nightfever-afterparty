@@ -27,6 +27,11 @@ export type WrittenBy = {
 };
 
 export const WRITTEN_BY: WrittenBy[] = [
+  // Ross Bleckner's two books (Lisa, 13 Dec 2026: "can you find more work from ross"), both Edgewise Press, facts from the
+  // publisher's own pages: his writings 1972-2007 (with the 1979 Artforum essay "Transcendent Anti-Fetishism") and a collage
+  // of his New York Times clippings.
+  { name: "Examined Life (Ross Bleckner)", title: "Examined Life: Writings 1972-2007", by: "Ross Bleckner", with: "edited by Richard Milazzo", role: "Wrote it", year: 2009, publisher: "Edgewise Press", isbn: "9781893207165" },
+  { name: "My Life in The New York Times", title: "My Life in The New York Times", by: "Ross Bleckner", role: "Wrote it", year: 2011, publisher: "Edgewise Press", isbn: "9781893207271", inPrint: false },
   // Jenny Go-Getter, the Tunnel party hostess, writes as Jennifer Banash (Lisa, 28 Nov 2026). First editions, Open Library.
   { name: "Hollywoodland (Jennifer Banash)", title: "Hollywoodland: An American Fairy Tale", by: "Jenny Go-Getter (Jennifer Banash)", role: "Wrote it", year: 2006, publisher: "Impetus Press", isbn: "9780977669301" },
   { name: "The Elite (Jennifer Banash)", title: "The Elite", by: "Jenny Go-Getter (Jennifer Banash)", role: "Wrote it", year: 2008, publisher: "Berkley JAM", isbn: "9780425221570" },

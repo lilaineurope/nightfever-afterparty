@@ -1,7 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { NIGHT_FEVER_URL, WOW_URL } from "@/data/guests";
 import { linkToSlug, useLinks } from "@/lib/link-index";
-import { LINK_CLASS, ShowText, showParts } from "@/components/show-text";
+import { ELEKTROCOUTURE_URL, LINK_CLASS, ShowText, showParts } from "@/components/show-text";
 import { TimeText } from "@/components/time-text";
 
 const NAME_CLASS =
@@ -38,6 +38,10 @@ export function EntityText({
         ) : part === "World of Wonder" ? (
           <a key={i} href={WOW_URL} target="_blank" rel="noopener noreferrer" className={className}>
             World of Wonder
+          </a>
+        ) : part === "ElektroCouture" ? (
+          <a key={i} href={ELEKTROCOUTURE_URL} target="_blank" rel="noopener noreferrer" className={className}>
+            ElektroCouture
           </a>
         ) : (
           links.linkNames(part, selfSlug, story).map((seg, j) =>
