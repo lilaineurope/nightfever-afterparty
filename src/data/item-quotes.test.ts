@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { ITEM_QUOTES } from "./item-quotes";
+import { HOST_QUOTE_PAGES, ITEM_QUOTES } from "./item-quotes";
 import { BOOK_CREDITS } from "./book-credits";
 import { PRESS } from "./publication-facts";
 import { entityBySlug } from "./entities";
@@ -20,7 +20,7 @@ test("guest quotes on Library pages: max 9, max 2 per guest, guests only, real c
       assert.ok(episodeIds.has(q.episode as never), `${slug}: unknown episode ${q.episode}`);
       assert.match(q.time, /^\d\d:\d\d:\d\d$/);
       // Hosts only count as guests on their own episode (James, S06E01).
-      if (HOSTS.includes(q.who)) assert.equal(q.episode, "s06e01", `${slug}: host quote outside S06E01`);
+      if (HOSTS.includes(q.who) && !HOST_QUOTE_PAGES.has(slug)) assert.equal(q.episode, "s06e01", `${slug}: host quote outside S06E01`);
     }
   }
 });

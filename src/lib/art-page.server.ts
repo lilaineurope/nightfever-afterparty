@@ -144,6 +144,10 @@ export function videosFor(slug: string, name: string, firstEpisode: string | und
   // A film or TV show: the trailers and clips its Library page plays.
   const e = entityFor(name);
   if (e) for (const t of libraryItemView(e)?.trailers ?? []) if (t.kind !== "guest") add(t);
+  // A work with a page of its own but no guest drop yet (made-by OTHER_WORKS card): the film its story names (Lisa, 13 Dec
+  // 2026, Marlene Dietrich: the Library pages of her films said "No clip of it" though each story carries one).
+  const own = ITEM_STORIES[slug]?.film;
+  if (own) add({ id: own.id, title: own.title, label: name, episodeId: firstEpisode ?? "", short: firstEpisode ? episodeShort(firstEpisode) : "", kind: "clip" });
   // Its own video in the AFTERPARTY playlists.
   for (const [path, clips] of Object.entries(clipFiles)) {
     const episodeId = path

@@ -1,22 +1,22 @@
 // Server side of the A–Z card page (page weight, 16 Nov 2026): loads the whole A–Z, works out what one card shows and
 // every name -> card answer its links need, and sends just that (CardView, src/lib/card-view.ts). Only the server and
 // the server function in card-view.functions.ts load this file.
+import { NO_PAGE } from "@/data/no-page";
 import { musicPicture, videoThumb } from "@/data/music-media";
-import { clubPhoto, clubPicture } from "@/lib/club-picture";
-import { smallPic } from "@/lib/small-pic";
+import { clubPhoto } from "@/lib/club-picture";
 import { EVENT_HELD_AT, PARTY_EVENTS } from "@/data/party-events";
 import type { ClubHead } from "@/data/club-heads";
-import { PLACE_PICTURES } from "@/data/place-pictures";
 import { DIED } from "@/data/died";
 import { LOOKS_SHOWN } from "@/data/collections-light";
 import { SHARE_PICTURES } from "@/data/share-pictures";
 import { notFound, redirect } from "@tanstack/react-router";
 import { screenBySlug } from "@/data/moving-images";
+import { ONE_PAGE_WORKS } from "@/data/one-page-works";
 import { afterpartyOf, entityBySlug, entityFor, SAME_AS, slugify, episodeShort, isThinCard, relatedTo, type Entity } from "@/data/entities";
 import { namedOn } from "@/lib/name-links";
 import { clubsMentioned, jukebox } from "@/data/collections";
 import { clubNightFor } from "@/data/club-nights";
-import { MEMORIAM } from "@/data/memoriam";
+import { MEMORIAM, type Memoriam } from "@/data/memoriam";
 import { CLUB_HEADS } from "@/data/club-heads";
 import { CLUB_PROFILES } from "@/data/club-profiles";
 import { ALSO_AT, CLUB_PARTS, NIGHT_PARTS, nightKind, type NightPart } from "@/data/club-parts";
@@ -39,58 +39,17 @@ import { mapSectionOf, roomsMapOf } from "@/lib/map-view.server";
 import { worksOf } from "@/lib/works";
 import { filmedAt } from "@/lib/filmed-at";
 import { tapesOf } from "@/lib/tapes.server";
-import { allCovers, coverFor } from "@/data/library-covers";
-import { sleeveFor, songSleeve } from "@/data/song-sleeves";
+import { coverFor } from "@/data/library-covers";
+import { songSleeve } from "@/data/song-sleeves";
 import { storyPagesFor } from "@/lib/story-links.server";
 import { ITEM_STORIES } from "@/data/item-stories";
 import { CLUB_TICKETS, JUKEBOX_PICTURES, MORE_PIECES, NIGHT_PHOTOS } from "@/data/club-tickets";
-import { EVENT_COVERS } from "@/data/event-covers";
-import { CLUB_NIGHT_PICTURES } from "@/data/club-night-pictures";
 import { CLUB_PIECES, coverArt, clubPieceFacts } from "@/data/cover-art";
 import { CLUB_READING } from "@/data/club-reading";
 import { bookClub } from "@/data/collections";
 import { coverDesign, KIND as COVER_KIND, type CoverDesign } from "@/lib/cover-design";
-import type { BlankKind } from "@/components/name-pile";
+import { facesOf, workCover } from "@/lib/name-face.server";
 
-/** The picture on a work in "<first>'s work": the Library cover of a book, else - for a club they opened or ran (Lisa,
- *  27 Nov 2026: "cover for xenon") - the club's period ticket or poster, else its polaroid from the club page. */
-const workCover = (n: string): string | undefined => {
-  const c = coverFor(n);
-  if (c?.kind === "book") return c.src;
-  const sleeve = sleeveFor(n)?.src; // a record: its real sleeve (Lisa, 4 Dec 2026)
-  if (sleeve) return sleeve;
-  const s = entityFor(n)?.slug ?? slugify(n);
-  // Every work box has a picture behind it (living people baseline rule 6, Lisa 5 Dec 2026: "make sure there are background
-  // pictures to the boxes"): the club's photo, its drawn header (Mars), the photo of the club it ran inside (Celebrity Club
-  // in the Tunnel's basement), an event's own picture (the Love Ball's invitation). Nothing found: typed, and reported.
-  const inside = INSIDE[s];
-  const event = entityBySlug[s]?.category === "Event";
-  return clubPhoto(s) ?? CLUB_PROFILES[s]?.portrait?.photo ??
-    (inside ? clubPhoto(inside) ?? CLUB_PROFILES[inside]?.portrait?.photo : undefined) ??
-    (event ? PERSON_PORTRAITS[s]?.photo : undefined) ??
-    // An event's own invitation or poster from the club's pieces (Gaultier's paper-mask invite to his Palladium look-alike
-    // contest, living people baseline run 7 Dec 2026), else the night-out pictures the guest pages use.
-    (event && EVENT_PIECE[s] ? MORE_PIECES[EVENT_PIECE[s]![0]]?.find((t) => t.party === EVENT_PIECE[s]![1])?.src : undefined) ??
-    (event ? EVENT_COVERS[s]?.src ?? CLUB_NIGHT_PICTURES[s]?.src : undefined) ??
-    (PLACE_PICTURES[s] && !PLACE_PICTURES[s]!.logo ? smallPic(PLACE_PICTURES[s]!.src) : undefined); // a restaurant, a hotel
-};
-/** A club night that ran inside another club wears that club's photo; so does a party held at a club. */
-const INSIDE: Record<string, string> = {
-  "celebrity-club": "tunnel",
-  "disco-2000": "limelight",
-  beige: "bowery-bar",
-  "gaultier-party-at-re-gine-s": "re-gine-s",
-  // Living people baseline, run 9 Dec 2026: Christina Visca and Junior Vasquez's night at the World; Boy George's
-  // Breakfast in Bed birthday, held at Area (and the Palladium).
-  "christina-and-junior-take-over-the-world": "world",
-  "breakfast-in-bed-with-boy-george": "area",
-  // Living people baseline, run 10 Dec 2026: Grace Jones's party, one of the Palladium memories in S01E07.
-  "grace-jones-party-at-the-palladium": "palladium",
-};
-/** An event whose own invitation or poster is one of its club's pieces (MORE_PIECES): club slug + the piece's party. */
-const EVENT_PIECE: Record<string, [string, string]> = {
-  "gaultier-lookalike-contest-at-the-palladium": ["palladium", "Gaultier lookalike contest"],
-};
 /** A club night's songs with their real sleeves, for the LP covers on the club page (Lisa, 4 Dec 2026). */
 const withSleeves = <N extends { songs: { artist: string; title: string }[] }>(n: N | undefined) =>
   n && { ...n, songs: n.songs.map((s) => ({ ...s, cover: songCover(s.artist, s.title) })) };
@@ -104,55 +63,6 @@ const workLogo = (n: string): string | undefined => {
   const c = coverFor(n);
   return c?.kind === "mast" ? c.src : undefined;
 };
-
-/** The picture for a name in a story box (Lisa, 27 Nov 2026: make the pages "sticky"): the person's polaroid, their
- *  AFTERPARTY polaroid, the club's polaroid or ticket, the diary keeper's polaroid, else a Library cover. Names without
- *  one stay plain chips. */
-type Face = { src: string; framed?: boolean; ticket?: boolean; mast?: "light" | "dark"; kind?: BlankKind };
-/** What a name without a picture is, so its placeholder box looks like its kind (name-pile.tsx, Lisa 9 Dec 2026). */
-const blankKind = (category: string | undefined): BlankKind =>
-  category === "Person" ? "person" : category === "Club" ? "club" : category === "Location" ? "place" : category === "Event" ? "event" : "work";
-const faceOf = (n: string): Face | undefined => {
-  const e = entityFor(n);
-  const s = e?.slug ?? slugify(n);
-  const ep = afterpartyOf(e);
-  const diary = DIARY_PAGES[s];
-  // Person and club polaroids are whole polaroid cards (photo at 40-680 px of a 720 x 892 card): the pile shows the photo part.
-  const framed = smallPic(PERSON_PORTRAITS[s]?.polaroid ?? CLUB_PROFILES[s]?.portrait?.polaroid);
-  if (framed && PERSON_PORTRAITS[s]) return { src: framed, framed: true };
-  // A club is a photo ticket, never a polaroid (Lisa, 4 Dec 2026, "3").
-  const club = clubPicture(s);
-  if (club) return { ...club, src: smallPic(club.src) };
-  const flat =
-    (ep ? polaroidThumb(ep, 240) : undefined) ??
-    (framed ? undefined : CLUB_TICKETS[s]?.src) ??
-    (diary?.keeperEpisode ? polaroidThumb(diary.keeperEpisode, 240) : undefined);
-  if (flat) return { src: flat };
-  if (framed) return { src: framed, framed: true };
-  // A magazine's masthead is a wide logo: shown whole on paper (Lisa, 28 Nov 2026: Details "needs ... its own logo
-  // displayed on the box"), not cropped to a square. A cover with a slugified name ("Nations (Chi Chi Valenti, Details)" is the
-  // Nations card) is found by its slug.
-  const cover = coverFor(n) ?? coverBySlug(s);
-  if (cover) return cover.kind === "mast" ? { src: cover.src, mast: cover.light ? "dark" : "light" } : { src: cover.src };
-  // The same picture its work tile wears (living people baseline rule 6): a club's photo, the club a night ran inside, an
-  // event's own picture, a restaurant's photo. A club stays a ticket.
-  if (e?.category !== "Person") {
-    const w = workCover(n);
-    if (w) return e?.category === "Club" ? { src: w, ticket: true } : { src: w };
-  }
-  // No picture: an empty face that says what it is, for the placeholder box (src "" = no picture).
-  return { src: "", kind: blankKind(e?.category) };
-};
-let slugCovers: Map<string, ReturnType<typeof coverFor>> | undefined;
-const coverBySlug = (s: string) => {
-  slugCovers ??= new Map(allCovers().map(([name, c]) => [slugify(name), c]));
-  return slugCovers.get(s);
-};
-const facesOf = (names: string[]): Record<string, Face> =>
-  Object.fromEntries(names.flatMap((n) => {
-    const f = faceOf(n);
-    return f ? [[n, f]] : [];
-  }));
 
 type Conn = { slug: string; name: string; short?: string | undefined };
 const GROUP: Record<string, string> = { Person: "People", Club: "Clubs & places", Location: "Clubs & places", Event: "Nights & events" };
@@ -357,6 +267,19 @@ function nightPageOf(e: Entity): NightPageView | null {
   };
 }
 
+/** The names an organisation's zine page shows in its family tree and film strip (OrgHouse). */
+const houseNames = (p: PersonProfile | null | undefined): string[] =>
+  p?.house ? [...p.house.parents.map((x) => x[0]), ...p.house.children.map((x) => x[0]), ...p.house.houses] : [];
+
+/** The zine front page's lead photo (a real photo with its credit, from the lead page's portrait or club photo) and the
+ *  dateline counts (Lisa, 13 Dec 2026, organisation pages "d2"). */
+function houseView(p: PersonProfile | null | undefined, e: Entity): NonNullable<CardView["house"]> | null {
+  if (!p?.house) return null;
+  const pic = PERSON_PORTRAITS[p.house.lead] ?? CLUB_PROFILES[p.house.lead]?.portrait;
+  const episodes = new Set(e.refs.map((r) => r.episode).filter(Boolean)).size;
+  return { lead: pic ? { src: pic.photo, phone: pic.phone ?? null, credit: pic.credit } : null, quotes: p.said.length, episodes };
+}
+
 /** What the card page shows (mirrors src/components/card-sections.tsx, memoriam.tsx and club-profile.tsx). */
 function cardView(e: Entity): CardView {
   const g = e.guest;
@@ -387,7 +310,12 @@ function cardView(e: Entity): CardView {
     if (t) L.text(t, e.name, true);
   // Music pages: the records' lines and the name-card facts link their names too (Lisa, 11 Dec 2026, Pop Tarts).
   for (const t of [...(profile?.records ?? []).map((r) => r.line), ...(profile?.facts ?? []).map((f) => f[1]), ...(profile?.pictures ?? []).map((x) => x.caption)]) if (t) L.text(t, e.name);
+  // Scene timeline moments sit inside the story on people pages (Lisa, 13 Dec 2026: living since Fenton, In memoriam since Leigh
+  // Bowery), so their names link like story lines.
+  if (mem || profile) for (const ev of e.events) for (const t of [ev.title, ev.text]) L.text(t, e.name, true);
   for (const n of [...(club?.also?.names ?? []), ...(mem?.also?.names ?? []), ...(profile?.also?.names ?? [])]) L.name(n);
+  // The designer look on an In memoriam page (Lisa, 13 Dec 2026, Marlene Dietrich's dress): its story and captions link names.
+  for (const t of [mem?.look?.text, ...(mem?.look?.facts ?? []).map((f) => f[1]), ...(mem?.look?.pictures ?? []).map((x) => x.caption)]) if (t) L.text(t, e.name);
   mem?.liftedUp.forEach(L.name);
   mem?.rooms.forEach(L.name);
   club?.stage.forEach(L.name);
@@ -429,6 +357,7 @@ function cardView(e: Entity): CardView {
   }
   parts?.looks.forEach(L.name);
   profile?.liftedUp.forEach(L.name);
+  houseNames(profile).forEach(L.name);
   profile?.rooms.forEach(L.name);
   if (g) {
     g.scenes.forEach(L.name);
@@ -478,10 +407,27 @@ function cardView(e: Entity): CardView {
   const workSlugs = new Set(works.flatMap((w) => (w.slug ? [w.slug] : [])));
   const roomsShown = <T extends { rooms: string[] }>(p: T | null): T | null =>
     p && workSlugs.size ? { ...p, rooms: p.rooms.filter((n) => !workSlugs.has(entityFor(n)?.slug ?? slugify(n))) } : p;
-  const connections = item || club ? [] : connectionsOf(e, [named, onPages, inGuestStories, related], [
-    ...(profile ? [...profile.liftedUp, ...profile.rooms, ...(profile.also?.names ?? [])] : []),
+  const allConnections = item || club ? [] : connectionsOf(e, [named, onPages, inGuestStories, related], [
+    ...(profile ? [...profile.liftedUp, ...profile.rooms, ...(profile.also?.names ?? []), ...houseNames(profile)] : []),
     ...(mem ? [...mem.liftedUp, ...mem.rooms, ...(mem.also?.names ?? [])] : []),
   ], [...workSlugs]);
+  // ROOMS & NIGHTS (Lisa, 13 Dec 2026, baseline: "we should merge rooms and nights and events on all pages"): on living and
+  // In memoriam pages "<first>'s rooms" and the Connections groups "Clubs & places" and "Nights & events" are ONE box,
+  // "<first>'s rooms & nights" - clubs (tickets) first, then places (map tags), then nights and events (flyers), the
+  // hand-picked rooms first within each kind. Connections keeps People and Works & more.
+  const MERGED = new Set(["Clubs & places", "Nights & events"]);
+  const mergeRooms = !!(profile || mem);
+  const connections = mergeRooms ? allConnections.filter((g) => !MERGED.has(g.heading)) : allConnections;
+  const KIND_ORDER: Record<string, number> = { Club: 0, Location: 1, Event: 2 };
+  const roomsAndNights = <T extends { rooms: string[] }>(p: T | null): T | null => {
+    if (!p || !mergeRooms) return p;
+    const extra = allConnections.filter((g) => MERGED.has(g.heading)).flatMap((g) => g.items.map((x) => entityBySlug[x.slug]?.name ?? x.name));
+    const names = [...new Set([...p.rooms, ...extra])];
+    const rank = (n: string) => KIND_ORDER[entityFor(n)?.category ?? ""] ?? 3;
+    const rooms = names.map((n, i) => [n, i] as const).sort((a, b) => rank(a[0]) - rank(b[0]) || a[1] - b[1]).map(([n]) => n);
+    rooms.forEach(L.name);
+    return { ...p, rooms };
+  };
   if (item) {
     if (item.facts?.author) L.text(item.facts.author, e.name);
     if (item.madeSince) L.text(item.madeSince.why, e.name);
@@ -549,10 +495,9 @@ function cardView(e: Entity): CardView {
     ? e.refs
         .filter((r, i, all) => r.episode && !profile.said.some((q) => q.episode === r.episode) && all.findIndex((x) => x.episode === r.episode) === i)
         .map(mentionBox)
-        // The hosts are in every episode (Lisa, 12 Dec 2026, hosts' pages): a line that only says they co-host - "Co-host.",
-        // "Co-host and co-founder of World of Wonder", named in the intro, away this week - is left off; what they said stays.
-        .filter((b) => !HOSTS.has(e.slug) || !hostOnly(b.context ?? ""))
-        .map((b) => (HOSTS.has(e.slug) && b.context ? { ...b, context: hostLine(b.context) } : b))
+        // The hosts are in every episode (Lisa, 12 Dec 2026, hosts' pages): every episode keeps its box ("where are the
+        // quotes?"); a line that only says they co-host reads "Co-host of this episode", the rest loses its "Co-host;" start.
+        .map((b) => (!HOSTS.has(e.slug) ? b : { ...b, context: hostOnly(b.context ?? "") ? "Co-host of this episode." : hostLine(b.context!) }))
     : null;
   for (const q of saidMore ?? []) if (q.context) L.text(q.context, e.name);
   const eventLib = e.category === "Event" && !nightPage && !g ? eventLibraryOf(e, mapBand?.pin.slug) : null;
@@ -582,7 +527,7 @@ function cardView(e: Entity): CardView {
     night: withSleeves(clubNightFor(e.slug)) ?? null,
     // A person page with videos of its own (an event like the Love Ball) adds them to its own video box instead.
     filmedHere: e.category === "Person" || profile?.videos?.length ? [] : filmedAt(e.slug),
-    mem: roomsShown(mem),
+    mem: withLookPictures(roomsAndNights(roomsShown(mem))),
     died: !mem && e.category === "Person" && !g && DIED.has(e.slug),
     club,
     parts,
@@ -592,11 +537,11 @@ function cardView(e: Entity): CardView {
     clubLib,
     pic,
     profile: withRecordSleeves(
-      roomsShown(
+      roomsAndNights(roomsShown(
         profile?.videos?.length && e.category !== "Person"
           ? { ...profile, videos: [...profile.videos, ...filmedAt(e.slug).filter((v) => !profile.videos!.some((x) => x.id === v.id))] }
           : profile,
-      ),
+      )),
       e.name,
     ),
     diary,
@@ -611,8 +556,9 @@ function cardView(e: Entity): CardView {
     rooms,
     works,
     tapes,
+    house: houseView(profile, e),
     faces: facesOf([
-      ...(profile ? [...profile.liftedUp, ...profile.rooms, ...(profile.also?.names ?? [])] : []),
+      ...(profile ? [...profile.liftedUp, ...profile.rooms, ...(profile.also?.names ?? []), ...houseNames(profile)] : []),
       ...(mem ? [...mem.liftedUp, ...mem.rooms, ...(mem.also?.names ?? [])] : []),
       ...(club ? [...club.stage, ...club.rooms, ...(club.also?.names ?? [])] : []),
       ...(crowd ? [...crowd.regulars, ...crowd.posters.map((p) => p.name)] : []),
@@ -654,6 +600,22 @@ function withRecordSleeves(p: PersonProfile | null, band: string): PersonProfile
   };
 }
 
+/** The pictures of an In memoriam page's designer look (Lisa, 13 Dec 2026, Marlene Dietrich), hosted like the music pages'
+ *  gallery (src/data/music-media.ts); a picture whose file is missing is left out. */
+function withLookPictures<T extends Memoriam>(m: T | null): T | null {
+  if (!m?.look) return m;
+  return {
+    ...m,
+    look: {
+      ...m.look,
+      pictures: m.look.pictures.flatMap((x) => {
+        const src = musicPicture(x.file);
+        return src ? [{ ...x, src }] : [];
+      }),
+    },
+  };
+}
+
 /** "Season 1, Episode 6" -> the episode id, code, guest line and AFTERPARTY page (when there is one) for the Person markup. */
 function guestFacts(episode: string, tagline: string) {
   const id = episodeIdOf(episode);
@@ -679,7 +641,7 @@ const hostLine = (t: string): string => {
 const hostOnly = (t: string): boolean => !HOST_WORDS.reduce((x, re) => x.replace(re, ""), t).replace(/\band\b|[\s.,;:'"-]/gi, "");
 
 export function cardPageData(slug: string) {
-  const e = entityBySlug[slug];
+  const e = NO_PAGE.has(slug) ? undefined : entityBySlug[slug];
   if (!e) {
     // /explore/CBGB or /explore/Studio-54 (typed or shared with capitals) finds the card instead of a 404.
     const lower = slug.toLowerCase();
@@ -695,6 +657,8 @@ export function cardPageData(slug: string) {
   // A one-episode film or TV card (noindex) forwards to its Library page, which has the same moments plus cast, team and
   // clip (search pages, 8 Dec 2026: "sweet charity" found the noindex card, and the card never linked the Library page).
   if (screenBySlug[e.slug] && isThinCard(e)) throw redirect({ to: "/library/moving-images/$slug", params: { slug: e.slug }, statusCode: 301 });
+  // One page per work (Lisa, 13 Dec 2026, Behind the Velvet Ropes): the card's lines live on the Moving Images page now.
+  if (screenBySlug[e.slug] && ONE_PAGE_WORKS.has(e.slug)) throw redirect({ to: "/library/moving-images/$slug", params: { slug: e.slug }, statusCode: 301 });
   // The first story line that still says something once research notes are left out ("Likewise" alone doesn't).
   const lines = [...e.refs.map((r) => r.context), ...e.events.map((ev) => ev.text)].filter((t): t is string => !!t);
   // A club page leads with its own story (Lisa, 13 Nov 2026) - CBGB's first line was a guest saying she skipped it.

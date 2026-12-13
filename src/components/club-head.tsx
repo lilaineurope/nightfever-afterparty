@@ -1,4 +1,4 @@
-import { Fragment, type CSSProperties } from "react";
+import { Fragment, useState, type CSSProperties } from "react";
 import { Link } from "@tanstack/react-router";
 import { Timestamp } from "@/components/episode-player";
 import { QuoteName } from "@/components/quote-name";
@@ -53,7 +53,9 @@ export function ClubHeadSection({
   heldAt,
 }: Props) {
   const guests = (crowd?.told ?? []).filter((t) => t.pol).slice(0, 6);
-  const more = Math.max(0, (crowd?.told.length ?? 0) - guests.length);
+  // Everyone else who told us about it, in the same order (most mentions first), opened in place by "+ N more" (Lisa,
+  // 13 Dec 2026, Mudd Club: the link jumped down to On the list instead of expanding; baseline A7 "show everything + more").
+  const rest = (crowd?.told ?? []).filter((t) => !guests.includes(t));
   const mentions = rank?.mentions ?? 0;
   const eps = rank?.episodes ?? crowd?.told.length ?? 0;
   const where = [address, area].filter(Boolean).join(", ");
@@ -77,9 +79,9 @@ export function ClubHeadSection({
         // No picture of the party or its club yet: a typed pink flyer (styleguide, 4 Dec 2026: events = real flyer or typed
         // pink flyer), until a real one turns up.
         <div className="ch-tix-typed" aria-hidden="true">
-          <span className="ch-tix-typed-kind">★ Event ★</span>
+          <span className="ch-tix-typed-kind">{heldAt ? "★ Event ★" : "★ Club ★"}</span>
           <span className="ch-tix-typed-name">{name}</span>
-          <span className="ch-tix-typed-at">{heldAt?.text}</span>
+          <span className="ch-tix-typed-at">{heldAt?.text ?? address}</span>
         </div>
       )}
       <figcaption>
@@ -210,35 +212,74 @@ export function ClubHeadSection({
           <h2>
             {h.crowdHeading} <span>· the Night Fever guests, most mentions first</span>
           </h2>
-          <div className="ch-list">
-            {guests.map((g) => (
-              <Link
-                key={`${g.episode}-${g.guest}`}
-                to={episodePath(g.episode as never)}
-                className="ch-gp"
-              >
-                <img src={g.pol} alt="" width={240} height={240} loading="lazy" />
-                <span className="ch-gp-name">
-                  {g.guest.replace("Chi Chi Valenti & Johnny Dynell", "Chi Chi & Johnny")}
-                </span>
-                <span className="ch-gp-line">
-                  {g.code.replace(/^S(\d+)E(\d+)$/, "S$1 E$2")} · {g.mentions}{" "}
-                  {g.mentions === 1 ? "mention" : "mentions"}
-                </span>
-              </Link>
-            ))}
-            {more > 0 && (
-              <a href="#who-else" className="ch-more">
-                + {more} more
-                <br />
-                AFTERPARTIES &rarr;
-              </a>
-            )}
-          </div>
+          <CrowdRow guests={guests} rest={rest} />
         </div>
       )}
       {h.credit && <p className="ch-credit">{h.credit}</p>}
     </header>
+  );
+}
+
+type Told = ClubCrowdView["told"][number];
+
+function CrowdCard({ g }: { g: Told }) {
+  return (
+    <Link to={episodePath(g.episode as never)} className="ch-gp">
+      {g.pol ? (
+        <img src={g.pol} alt="" width={240} height={240} loading="lazy" />
+      ) : (
+        <span className="ch-gp-blank" aria-hidden="true" />
+      )}
+      <span className="ch-gp-name">
+        {g.guest.replace("Chi Chi Valenti & Johnny Dynell", "Chi Chi & Johnny")}
+      </span>
+      <span className="ch-gp-line">
+        {g.code.replace(/^S(\d+)E(\d+)$/, "S$1 E$2")} · {g.mentions}{" "}
+        {g.mentions === 1 ? "mention" : "mentions"}
+      </span>
+    </Link>
+  );
+}
+
+/** The guests' polaroid row under a club or event header: the first six, then "+ N more AFTERPARTIES" opens every other
+ *  guest who talks about it right under the row, and "less" folds them back (baseline A7, Lisa 6 Dec 2026; fixed on Mudd
+ *  Club 13 Dec 2026, where the link only jumped down the page to On the list). */
+function CrowdRow({ guests, rest }: { guests: Told[]; rest: Told[] }) {
+  const [open, setOpen] = useState(false);
+  return (
+    <>
+      <div className="ch-list">
+        {guests.map((g) => (
+          <CrowdCard key={`${g.episode}-${g.guest}`} g={g} />
+        ))}
+        {rest.length > 0 && (
+          <button
+            type="button"
+            className="ch-more"
+            aria-expanded={open}
+            aria-controls="ch-list-rest"
+            onClick={() => setOpen(!open)}
+          >
+            {open ? (
+              <>less &uarr;</>
+            ) : (
+              <>
+                + {rest.length} more
+                <br />
+                {rest.length === 1 ? "AFTERPARTY" : "AFTERPARTIES"} &darr;
+              </>
+            )}
+          </button>
+        )}
+      </div>
+      {rest.length > 0 && (
+        <div id="ch-list-rest" className="ch-list ch-list-rest" hidden={!open}>
+          {rest.map((g) => (
+            <CrowdCard key={`${g.episode}-${g.guest}`} g={g} />
+          ))}
+        </div>
+      )}
+    </>
   );
 }
 

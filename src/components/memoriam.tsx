@@ -1,25 +1,36 @@
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import type { ReactNode } from "react";
+import { pileChunks, SplitColumns } from "@/components/split-columns";
 import { Link } from "@tanstack/react-router";
 import { Timestamp } from "@/components/episode-player";
 import { NamePile } from "@/components/name-pile";
 import { ProfileVideos } from "@/components/profile-videos";
+import { PictureGallery } from "@/components/picture-gallery";
+import { DressBox, LookFilm } from "@/components/dress-box";
 import { EntityText } from "@/components/entity-text";
+import { LINK_CLASS } from "@/components/show-text";
 import { polaroidThumb } from "@/lib/polaroids";
 import { episodeById, episodePath } from "@/data/episodes";
 import type { Memoriam } from "@/data/memoriam";
+import type { SceneEvent } from "@/data/scene";
+import { storyWithScene } from "@/components/person-profile";
+import type { OfficialSite } from "@/data/memoriam-official";
+import { OfficialSiteBox } from "@/components/official-site";
+
 import { QuoteName } from "@/components/quote-name";
+
+/** "haring.com" from "https://www.haring.com/". */
 
 const h = "text-xs font-semibold uppercase tracking-[0.2em] text-pink";
 
 /** In memoriam (Lisa, 4 Nov 2026, option C): dates, story, "Remembered by the guests" wall, and their story box.
  *  Sits above the usual A–Z card sections. */
-export function MemoriamSections({ m, name, faces, side }: { m: Memoriam; name: string; faces?: Record<string, { src: string; framed?: boolean; mast?: "light" | "dark" }>; side?: ReactNode | ReactNode[] }) {
+export function MemoriamSections({ m, name, faces, side, polaroid, official, work, scene = [] }: { m: Memoriam; name: string; faces?: Record<string, { src: string; framed?: boolean; mast?: "light" | "dark" }>; side?: ReactNode | ReactNode[]; polaroid?: string | undefined; official?: OfficialSite | undefined; work?: ReactNode; scene?: SceneEvent[] }) {
   const first = m.first ?? name.split(" ")[0];
   return (
     <>
       <div className="pt-4 text-center">
         <p className="font-[family-name:var(--font-flyer)] text-4xl uppercase tracking-wide text-foreground md:text-5xl">
-          {m.born} – {m.died}
+          {m.born ? <>{m.born} – {m.died}</> : <>Died {m.died}</>}
         </p>
         <p className="mx-auto mt-3 max-w-2xl text-card-foreground/85"><EntityText text={m.story} self={name} story /></p>
       </div>
@@ -65,17 +76,24 @@ export function MemoriamSections({ m, name, faces, side }: { m: Memoriam; name: 
       )}
 
       <section className="grid gap-8 rounded-2xl border-2 border-[#111] bg-card p-6 shadow-[6px_7px_0_#111] md:grid-cols-2">
-        {/* Lisa, 12 Dec 2026 (Haoui Montaug: "put this into the left column of the box"): the story stays top left and the
-            last sections of the right column - Clubs & places, Leave a note, the died line - move up under it, so the two
-            columns come out level and nothing hangs below on its own (TailColumns). */}
-        <TailColumns
+        {/* Level columns (Lisa, 12 Dec 2026, Haoui Montaug; 13 Dec 2026, Keith Haring): the story stays top left and every other
+            section goes to whichever side keeps the two columns most even (SplitColumns). */}
+        <SplitColumns
           blocks={[
             <div key="story">
               <h2 className={h}>{first}'s story</h2>
               <ol className="mt-4 space-y-3 border-l border-gold/40 pl-5">
-                {m.timeline.map(([y, t], i) => (
+                {storyWithScene(m.timeline, ownMoments(scene)).map((row, i) => row.ev ? (
+                  // "On the scene timeline" merged into the story on every people page (Lisa, 13 Dec 2026, Leigh Bowery: "we need to
+                  // merge On the scene timeline and story for people pages, like leigh bowery apply for all"): each moment at its year.
+                  <li key={`ev-${row.ev.id}`} className="text-sm">
+                    <span className="font-semibold text-foreground">{row.ev.when}</span> ·{" "}
+                    <span className="font-semibold text-card-foreground"><EntityText text={row.ev.title} self={name} story /></span>
+                    <span className="block text-card-foreground/70"><EntityText text={row.ev.text} self={name} story /></span>
+                  </li>
+                ) : (
                   <li key={i} className="text-sm">
-                    <span className="font-semibold text-foreground">{y}</span> · <span className="text-card-foreground/80"><EntityText text={t} self={name} story /></span>
+                    <span className="font-semibold text-foreground">{row.t![0]}</span> · <span className="text-card-foreground/80"><EntityText text={row.t![1]} self={name} story /></span>
                   </li>
                 ))}
               </ol>
@@ -86,12 +104,14 @@ export function MemoriamSections({ m, name, faces, side }: { m: Memoriam; name: 
                 <NamePile names={m.liftedUp} faces={faces} boxes uniform />
               </div>
             ),
-            m.rooms.length > 0 && (
-              <div key="rooms">
-                <h2 className={h}>{first}'s rooms</h2>
-                <NamePile names={m.rooms} faces={faces} boxes uniform kind="place" />
-              </div>
-            ),
+            // "<first>'s rooms & nights" (Lisa, 13 Dec 2026): one box for rooms, clubs, places and nights, in pieces of 12 so
+            // part of a long pile can move to the other column.
+            ...pileChunks("rooms", m.rooms, 12, <h2 className={h}>{first}'s rooms &amp; nights</h2>, (part, top) => (
+              <>
+                {top && <h2 className={h}>{first}'s rooms &amp; nights</h2>}
+                <NamePile names={part} faces={faces} boxes uniform kind="place" />
+              </>
+            )),
             m.also && m.also.names.length > 0 && (
               <div key="also">
                 <h2 className={h}>{m.also.heading}</h2>
@@ -118,66 +138,110 @@ export function MemoriamSections({ m, name, faces, side }: { m: Memoriam; name: 
                 </ul>
               </div>
             ),
-            <div key="note">
-              <h2 className={h}>Leave a note</h2>
-              <p className="mt-3 text-sm text-card-foreground/80">
-                <Link to="/guestbook" className="text-pink underline hover:text-gold">Sign the AFTERPARTY Guestbook</Link> for {first}
-                {m.memorial && (
-                  <>
-                    , or visit the memorial guestbook at{" "}
-                    <a href={m.memorial.href} target="_blank" rel="noopener noreferrer" className="text-pink underline hover:text-gold">
-                      {m.memorial.label}
-                    </a>
-                  </>
-                )}
-                .
-              </p>
-              <p className="mt-4 text-xs text-muted-foreground">{m.diedLine}.</p>
-            </div>,
           ].filter(Boolean) as ReactNode[]}
         />
       </section>
-      {m.videos && m.videos.length > 0 && <ProfileVideos videos={m.videos} playlist={m.playlist} first={first!} />}
+      {/* "<first>'s work" next to "<first> on film", right under the story box (Lisa, 13 Dec 2026, Marlene Dietrich: "move
+          marlene work below marlene storyline combine it with marlene on film box"): the living people's WorkFilm pair, no line under the heading (Lisa: "take the subtitle away under marlen's work"). */}
+      {work}
+      {/* "Leave a note" is a box of its own under the story box on every In memoriam page (Lisa, 13 Dec 2026: "we should make
+          leave a note as a seperate box for all in memorian pages"), version A "Guestbook page" with the official site box beside it
+          (Lisa, 13 Dec 2026: "version a", "apply to all in memorian and thereafter"). The official site is an outside link on purpose
+          (MEMORIAM_OFFICIAL, like the memorial link); without one the box asks visitors to tell us about one. */}
+      <section aria-label={`Leave a note for ${first}`} className="grid gap-7 md:grid-cols-[2fr_1fr]">
+        <div className="flex flex-wrap items-start gap-6 border-2 border-[#111] bg-[#fbf8f1] p-6 shadow-[6px_7px_0_#111]">
+          {polaroid && <img src={polaroid} alt="" width={720} height={893} loading="lazy" className="block h-auto w-[150px] flex-none max-sm:w-[120px]" />}
+          <div className="min-w-[220px] flex-1">
+            <h2 className="font-[family-name:var(--font-flyer)] text-[28px] uppercase leading-[1.02] text-card-foreground max-sm:text-[24px]">
+              Leave a note
+              <br />
+              <span className="text-pink">for {first}</span>
+            </h2>
+            <div className="relative mt-4 border border-[#d6d6d6] bg-white py-2 pl-12 pr-4" aria-hidden="true">
+              <span className="absolute inset-y-0 left-[34px] border-l-2 border-[#f3a3c8]" />
+              <p className="mt-1.5 font-type text-base text-[#777]">Dear {first},</p>
+              <div className="h-8 border-b border-[#9ab3d6]" />
+              <div className="h-8 border-b border-[#9ab3d6]" />
+              <div className="h-8 border-b border-[#9ab3d6]" />
+            </div>
+            <p className="mt-5">
+              <Link
+                to="/guestbook"
+                className="inline-block rounded-full border-2 border-pink bg-pink px-5 py-2.5 font-type text-[15px] text-white no-underline shadow-[3px_3px_0_#111] hover:bg-white hover:text-[#111]"
+              >
+                Write in the AFTERPARTY Guestbook →
+              </Link>
+            </p>
+            <p className="mt-4 font-type text-xs text-[#777]">{m.diedLine}.</p>
+          </div>
+        </div>
+        <OfficialSiteBox site={official} first={first ?? name} ask="A foundation, an estate, a fan archive or a memorial page? Tell us and we'll put it here." />
+      </section>
+      {/* A designer look made for them, real photos only (Lisa, 13 Dec 2026, Marlene Dietrich's ElektroCouture dress): its story,
+          a few facts, then the prints - press one to see it big. Sits right above "On film", where its making-of film plays. */}
+      {m.look && m.look.pictures.some((p) => p.src) && (m.look.shows && m.look.shows.length > 0 ? (
+        <DressBox heading={m.look.heading} pictures={m.look.pictures} shows={m.look.shows} layout={m.look.layout}>
+          <p className="mx-auto mt-4 max-w-3xl text-center text-card-foreground/85"><OutLinkText text={m.look.text} self={name} links={m.look.links} /></p>
+          {m.look.facts && m.look.facts.length > 0 && (
+            <dl className="mx-auto mt-6 flex max-w-4xl flex-wrap justify-center gap-x-8 gap-y-3 text-sm">
+              {m.look.facts.map(([k, v]) => (
+                <div key={k} className="text-center">
+                  <dt className="font-[family-name:var(--font-mono-body)] text-[11px] uppercase tracking-wide text-[#6b6460]">{k}</dt>
+                  <dd className="text-foreground"><OutLinkText text={v} self={name} links={m.look!.links} /></dd>
+                </div>
+              ))}
+            </dl>
+          )}
+        </DressBox>
+      ) : (
+        <PictureGallery pictures={m.look.pictures} first={first!} self={name} heading={m.look.heading}>
+          <p className="mx-auto mt-4 max-w-3xl text-center text-card-foreground/85"><OutLinkText text={m.look.text} self={name} links={m.look.links} /></p>
+          {m.look.facts && m.look.facts.length > 0 && (
+            <dl className="mx-auto mt-6 flex max-w-4xl flex-wrap justify-center gap-x-8 gap-y-3 text-sm">
+              {m.look.facts.map(([k, v]) => (
+                <div key={k} className="text-center">
+                  <dt className="font-[family-name:var(--font-mono-body)] text-[11px] uppercase tracking-wide text-[#6b6460]">{k}</dt>
+                  <dd className="text-foreground"><OutLinkText text={v} self={name} links={m.look!.links} /></dd>
+                </div>
+              ))}
+            </dl>
+          )}
+        </PictureGallery>
+      ))}
+      {m.look?.film && <LookFilm film={m.look.film} />}
+      {!work && m.videos && m.videos.length > 0 && <ProfileVideos videos={m.videos} playlist={m.playlist} first={first!} />}
     </>
   );
 }
 
-/** The In memoriam story box's two columns (Lisa, 12 Dec 2026, Haoui Montaug). The story opens the left column and every
- *  other section starts on the right in reading order; when the right runs longer, its LAST sections move up under the
- *  story (left column), as many as make the two columns most even. The server guesses the cut from the section count; the
- *  browser measures the real heights and moves it if needed. Below md the columns are display: contents and every section
- *  keeps its reading order (CSS order), so a phone reads one column top to bottom as before. */
-function TailColumns({ blocks }: { blocks: ReactNode[] }) {
-  const n = blocks.length;
-  const refs = useRef<(HTMLDivElement | null)[]>([]);
-  // cut = first block that moves to the left column (n = none moves).
-  const [cut, setCut] = useState(() => (n > 3 ? n - 2 : n));
-  useEffect(() => {
-    const measure = () => {
-      if (window.innerWidth < 768 || n < 3) return;
-      const hs = refs.current.slice(0, n).map((el) => el?.offsetHeight ?? 0);
-      const gap = 24;
-      const sum = (a: number[]) => a.reduce((x, y) => x + y, 0) + gap * Math.max(0, a.length - 1);
-      let best = n, bestMax = Infinity;
-      for (let k = n; k >= 2; k--) {
-        const max = Math.max(sum([hs[0] ?? 0, ...hs.slice(k)]), sum(hs.slice(1, k)));
-        if (max < bestMax - 1) { bestMax = max; best = k; }
-      }
-      if (best !== cut) setCut(best);
-    };
-    measure();
-    window.addEventListener("resize", measure);
-    return () => window.removeEventListener("resize", measure);
-  }, [n, cut]);
-  const cell = (i: number) => (
-    <div key={i} ref={(el) => { refs.current[i] = el; }} style={{ order: i }}>{blocks[i]}</div>
-  );
-  const left = [0, ...Array.from({ length: n - cut }, (_, j) => cut + j)];
-  const right = Array.from({ length: Math.max(0, cut - 1) }, (_, j) => 1 + j);
+/** Text where the given words link out (a new tab), the first mention of each link only, and every other name links as usual
+ *  (EntityText). For a designer look's exhibitions (Lisa, 13 Dec 2026, Marlene Dietrich's dress). */
+function OutLinkText({ text, self, links }: { text: string; self: string; links?: [string, string][] | undefined }) {
+  if (!links || links.length === 0) return <EntityText text={text} self={self} />;
+  const esc = (w: string) => w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const parts = text.split(new RegExp(`(${links.map(([w]) => esc(w)).join("|")})`, "g"));
+  const used = new Set<string>();
   return (
     <>
-      <div className="flex flex-col gap-6 max-md:contents">{left.map(cell)}</div>
-      {right.length > 0 && <div className="flex flex-col gap-6 max-md:contents">{right.map(cell)}</div>}
+      {parts.map((part, i) => {
+        const href = links.find(([w]) => w === part)?.[1];
+        if (!href || used.has(href)) return part ? <EntityText key={i} text={part} self={self} /> : null;
+        used.add(href);
+        return (
+          <a key={i} href={href} target="_blank" rel="noopener noreferrer" className={LINK_CLASS}>
+            {part}
+          </a>
+        );
+      })}
     </>
   );
+}
+
+/** The scene moments that belong in this person's story: a guest's own life lines that only match because the guest's bio names
+ *  this person (Keith Haring: four "Brad Gooch: ..." lines, each with Brad's bio as the text) are left out - a text that repeats
+ *  on two or more moments is a bio, not a moment. */
+function ownMoments(scene: SceneEvent[]): SceneEvent[] {
+  const n = new Map<string, number>();
+  for (const ev of scene) n.set(ev.text, (n.get(ev.text) ?? 0) + 1);
+  return scene.filter((ev) => (n.get(ev.text) ?? 0) < 2);
 }

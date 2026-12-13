@@ -9,18 +9,19 @@ const chip = "rounded-full border border-border bg-secondary px-3 py-1 text-xs t
 /** The names in a story box (rooms, who they lifted up, a club's stage, "also" lists) as a pile of small polaroids
  *  (Lisa, 27 Nov 2026: make the pages "cohesive and sticky"): every name that has a picture on the site - a person's
  *  polaroid, a guest's AFTERPARTY polaroid, a club's polaroid or ticket, a Library cover - shows it, so the next page
- *  is a face to tap instead of a word. Names without a picture stay chips, after the pictures. */
+ *  is a face to tap instead of a word. A name without a picture gets the standard placeholder box for its kind - never a
+ *  grey round chip (Lisa, 13 Dec 2026: "we need to turn the grey round items into items", all pages). */
 export function NamePile({
   names,
   faces,
-  boxes = false,
+  boxes = true,
   kind = "person",
   uniform = false,
   play,
 }: {
   names: string[];
   faces:
-    | Record<string, { src: string; framed?: boolean; ticket?: boolean; mast?: "light" | "dark"; kind?: BlankKind }>
+    | Record<string, PileFace>
     | undefined;
   /** Names without a picture get a box too, with their initials (Lisa, 4 Dec 2026, Palladium's stage). */ boxes?: boolean;
   /** The placeholder look for a name without a picture, when the server didn't say what it is. */ kind?: BlankKind;
@@ -72,22 +73,52 @@ export function NamePile({
   );
 }
 
+/** What a box needs to draw a name: its picture, or (src "") the kind of placeholder (card-view / name-face.server.ts). */
+export type PileFace = {
+  src: string;
+  framed?: boolean;
+  ticket?: boolean;
+  mast?: "light" | "dark";
+  kind?: BlankKind;
+  /** A place's map tag (public/place-maps/<slug>.svg in src): the state, country or borough typed on it, "" for none. */
+  map?: string;
+  /** A place photo's small map in the corner (Lisa, 13 Dec 2026, option B). */
+  inset?: string;
+};
+/** The link or button around one box, so pages that open a box underneath (the episode header timeline, /timeline, /guests)
+ *  look like every story-box pile (Lisa, 13 Dec 2026: "apply all"). An open one gets a pink ring. */
+export const PILE_ITEM = "group flex w-[84px] flex-col text-center aria-expanded:[&>span]:shadow-[3px_4px_0_var(--pink,#e0007a)] aria-expanded:[&>span]:outline aria-expanded:[&>span]:outline-2 aria-expanded:[&>span]:outline-pink";
+/** One standard box on its own: the picture in its frame (polaroid, ticket, cover) or the placeholder for its kind, with the
+ *  name inside the frame (no episode codes under small polaroids, #474). Always the uniform shape. */
+export function PileBox({ name, face, kind = "person", i = 0 }: { name: string; face?: PileFace | undefined; kind?: BlankKind; i?: number }) {
+  return face?.src ? (
+    <Face face={face} i={i} uniform>
+      <span className={NAME}>{name}</span>
+    </Face>
+  ) : (
+    <Blank name={name} i={i} kind={face?.kind ?? kind} uniform />
+  );
+}
+/** The row the boxes sit in. */
+export const PILE_ROW = "mt-4 flex flex-wrap gap-x-3 gap-y-4";
+
 /** The event a stage polaroid's ▶ sends with a clip id; the stage clips box (src/components/stage-clips.tsx) plays it. */
 export const STAGE_PLAY = "afterparty:stage-play";
 
 /** The same pile for the A–Z lists under a card ("Also named on these cards", "In the same rooms", "Pops up in the guests'
  *  stories", "On these AFTERPARTY pages" - Lisa, 28 Nov 2026: "don't we show them with picture boxes instead?"). Items link
- *  by slug; `sub` is the small grey line under the name (the episode code, or what kind of page it is). */
+ *  by slug. No episode codes under the names (Lisa, 13 Dec 2026: "take the episode numbers off the little polaroids on
+ *  all pages"): an item's `sub` is not shown - the box is the picture and the name, nothing else. */
 export function SlugPile({
   items,
   faces,
-  boxes = false,
+  boxes = true,
   kind = "person",
   uniform = false,
 }: {
   items: { slug: string; name: string; sub?: string | undefined }[];
   faces:
-    | Record<string, { src: string; framed?: boolean; ticket?: boolean; mast?: "light" | "dark"; kind?: BlankKind }>
+    | Record<string, PileFace>
     | undefined;
   /** People without a polaroid get the placeholder box with their initials, never a grey chip (Lisa, 5 Dec 2026). */
   boxes?: boolean;
@@ -112,14 +143,9 @@ export function SlugPile({
               {faces?.[x.name]?.src ? (
                 <Face face={faces![x.name]!} i={i} uniform={uniform}>
                   <span className={NAME}>{x.name}</span>
-                  {x.sub && (
-                    <span className="mt-0.5 block text-[10px] leading-tight text-[#555]">
-                      {x.sub}
-                    </span>
-                  )}
                 </Face>
               ) : (
-                <Blank name={x.name} i={i} sub={x.sub} kind={faces?.[x.name]?.kind ?? kind} uniform={uniform} />
+                <Blank name={x.name} i={i} kind={faces?.[x.name]?.kind ?? kind} uniform={uniform} />
               )}
             </Link>
           ))}
@@ -130,7 +156,6 @@ export function SlugPile({
           {rest.map((x) => (
             <Link key={x.slug} {...linkToSlug(links, x.slug)} className={chip}>
               {x.name}
-              {x.sub && <span className="ml-1.5 text-muted-foreground">{x.sub}</span>}
             </Link>
           ))}
         </div>
@@ -153,7 +178,7 @@ function Face({
   children,
   uniform = false,
 }: {
-  face: { src: string; framed?: boolean; ticket?: boolean; mast?: "light" | "dark"; kind?: BlankKind };
+  face: PileFace;
   i: number;
   children?: ReactNode;
   uniform?: boolean;
@@ -181,7 +206,7 @@ function Face({
     );
   return (
     <span className={uniform ? FRAME_U : FRAME}>
-      <span className="block aspect-square w-full overflow-hidden">
+      <span className="relative block aspect-square w-full overflow-hidden">
         {face.mast ? (
           // A magazine masthead: the whole logo on paper (or on black for a white logo).
           <span
@@ -214,6 +239,22 @@ function Face({
             className="block h-full w-full object-cover"
           />
         )}
+        {/* A place's map tag: the state, country or borough typed on the paper (Lisa, 13 Dec 2026, option B). */}
+        {face.map && (
+          <span className="absolute bottom-[3px] left-[4px] bg-[#f4efe6] px-[2px] py-px font-[family-name:var(--font-type)] text-[7px] uppercase leading-none tracking-[0.08em] text-[#111]">
+            {face.map}
+          </span>
+        )}
+        {/* A place photo keeps its photo, with the small map of where it is in the corner. */}
+        {face.inset && (
+          <img
+            src={face.inset}
+            alt=""
+            loading="lazy"
+            decoding="async"
+            className="absolute bottom-[3px] right-[3px] block h-[30px] w-[30px] border border-[#111] shadow-[1.5px_1.5px_0_#111]"
+          />
+        )}
       </span>
       {children}
     </span>
@@ -233,9 +274,29 @@ const initialsOf = (name: string) =>
     .map((w) => w[0])
     .join("");
 
+/** Long single words ("INSTAGRAM", "WIGSTOCK") would run out of the small typed cover or flyer: step the type down so the
+ *  whole word fits (Lisa, 13 Dec 2026). */
+const fitType = (name: string, base: number, room = 56) => {
+  const longest = Math.max(...name.split(/\s+/).map((w) => w.length));
+  // Archivo Black capitals run about 0.8 em wide; the cover has ~56 px of room for a word (the flyer ~64 px).
+  return Math.max(6, Math.min(base, Math.floor((room / (longest * 0.8)) * 2) / 2));
+};
+
 /** A name with no picture yet, in the same box as the pictured ones. */
-function Blank({ name, i, sub, kind = "person", uniform = false }: { name: string; i: number; sub?: string | undefined; kind?: BlankKind; uniform?: boolean }) {
-  const subLine = sub && <span className="mt-0.5 block text-[10px] leading-tight text-[#555]">{sub}</span>;
+function Blank({ name, i, kind = "person", uniform = false }: { name: string; i: number; kind?: BlankKind; uniform?: boolean }) {
+  // Outside a uniform pile a club with no photo is the same dark door ticket as its neighbours, name printed on the band
+  // (Limelight's rooms, 13 Dec 2026), not a paper frame with the name under it.
+  if (kind === "club" && !uniform)
+    return (
+      <span className="nf-tix nf-tix-s">
+        <span className="nf-tix-ph flex items-center justify-center bg-[#1a1a1a] font-[family-name:var(--font-flyer)] text-2xl text-white/30">
+          {initialsOf(name)}
+        </span>
+        <span className="nf-tix-band">
+          <span className={NAME}>{name}</span>
+        </span>
+      </span>
+    );
   const face =
     kind === "club" ? (
       // A club with no photo yet: the dark ticket, notched, its initials where the photo goes.
@@ -256,12 +317,12 @@ function Blank({ name, i, sub, kind = "person", uniform = false }: { name: strin
       // The typed pink flyer.
       <span className="flex aspect-square w-full flex-col justify-between bg-pink p-1.5 text-left">
         <span className="font-[family-name:var(--font-type)] text-[7px] uppercase tracking-[0.2em] text-white/80">Night out</span>
-        <span className="line-clamp-3 font-[family-name:var(--font-flyer)] text-[13px] uppercase leading-none text-white">{name}</span>
+        <span className="line-clamp-3 break-words font-[family-name:var(--font-flyer)] uppercase leading-none text-white" style={{ fontSize: fitType(name, 13, 64) }}>{name}</span>
       </span>
     ) : kind === "work" ? (
       // A typed cover: black title band on paper.
       <span className="flex aspect-square w-full flex-col justify-center bg-[#f4efe6] p-1.5 [background-image:radial-gradient(#111_0.9px,transparent_1.1px)] [background-size:6px_6px] [background-position:right_bottom]">
-        <span className="line-clamp-3 bg-[#111] px-1 py-0.5 text-left font-[family-name:var(--font-flyer)] text-[11px] uppercase leading-[1.05] text-white">{name}</span>
+        <span className="line-clamp-3 break-words bg-[#111] px-1 py-0.5 text-left font-[family-name:var(--font-flyer)] uppercase leading-[1.05] text-white" style={{ fontSize: fitType(name, 11) }}>{name}</span>
       </span>
     ) : (
       <span className="flex aspect-square w-full items-center justify-center bg-[#ece6dc] font-[family-name:var(--font-flyer)] text-2xl text-[#111]/45 transition-colors group-hover:text-pink">
@@ -272,7 +333,6 @@ function Blank({ name, i, sub, kind = "person", uniform = false }: { name: strin
     <span className={uniform ? FRAME_U : FRAME}>
       {face}
       <span className={NAME}>{name}</span>
-      {subLine}
     </span>
   );
 }

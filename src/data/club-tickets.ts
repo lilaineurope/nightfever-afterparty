@@ -55,6 +55,15 @@ import soundFactory from "@/assets/club-tickets/sound-factory.webp";
 import xenon from "@/assets/club-tickets/xenon.webp";
 import lesBainsDouches from "@/assets/club-tickets/les-bains-douches.webp";
 import stringfellows from "@/assets/club-tickets/stringfellows.webp";
+// Elyssa Maxx Goodman's clubs (Lisa, 13 Dec 2026: "background pictures in club boxes"): the early drag and queer venues of
+// her episode, each with a free picture of the place, its show or its star.
+import websterHall from "@/assets/club-tickets/webster-hall.webp";
+import club82Ticket from "@/assets/club-tickets/club-82.webp";
+import clamHouse from "@/assets/club-tickets/harry-hansberry-s-clam-house.webp";
+import paresisHall from "@/assets/club-tickets/paresis-hall.webp";
+import theSlide from "@/assets/club-tickets/slide.webp";
+import club181 from "@/assets/club-tickets/club-181.webp";
+import cottonClub from "@/assets/club-tickets/cotton-club.webp";
 import boweryBar from "@/assets/club-tickets/bowery-bar.webp";
 import leBain from "@/assets/club-tickets/le-bain.webp";
 import bowlmorLanes from "@/assets/club-tickets/bowlmor-lanes.webp";
@@ -460,6 +469,70 @@ export const CLUB_TICKETS: Record<string, ClubTicket> = {
   },
   // Stringfellows New York (35 East 21st Street, 1986-; Lahoma's work tile, living people baseline, 5 Dec 2026): no free photo
   // or card of the club itself exists, so the ticket is its building today (Jeff Hitchcock, Jan 2025, CC BY 2.0).
+  // Elyssa Maxx Goodman's clubs (S4 E11, Lisa 13 Dec 2026): free pictures of each place, its show or its star. Club Abbey and
+  // Lulu Belle's have none yet (the only Lulu Belle picture is Lenore Ulric's 1926 stage role in dark make-up - left out).
+  "webster-hall": {
+    src: websterHall,
+    w: 800,
+    h: 539,
+    pos: "center 40%",
+    alt: "A costume ball in Webster Hall in the 1920s: dancers in a long line across the floor, costumed figures on the stage and the balconies full",
+    credit: "Photo: drag ball in Webster Hall, 1920s, unknown photographer, public domain (Wikimedia Commons)",
+    href: "https://commons.wikimedia.org/wiki/File:Drag_Ball_in_Webster_Hall--1920s.jpg",
+  },
+  "club-82": {
+    src: club82Ticket,
+    w: 800,
+    h: 600,
+    pos: "center 50%",
+    alt: "A night at Club 82 drawn for the AFTERPARTY: performers in gowns on the little stage, the uptown crowd at tables in the dark",
+    credit: "A Club 82 night, drawn for the AFTERPARTY",
+  },
+  "harry-hansberry-s-clam-house": {
+    src: clamHouse,
+    w: 675,
+    h: 998,
+    pos: "center 18%",
+    alt: "Gladys Bentley in a white tuxedo, tails and top hat beside her piano, signed card \"America's greatest sepia piano artist\", about 1930",
+    credit: "Photo: Gladys Bentley, the Clam House's star, about 1930 - unknown photographer, public domain (Wikimedia Commons)",
+    href: "https://commons.wikimedia.org/wiki/File:Gladys_Bentley_circa_1930.jpg",
+  },
+  "paresis-hall": {
+    src: paresisHall,
+    w: 548,
+    h: 417,
+    pos: "center 50%",
+    alt: "Newspaper drawing of the crowded hall at 392 Bowery in 1894: couples at little tables, a waiter, gas lamps",
+    credit: "Drawing: inside Columbia (Paresis) Hall, The Evening World, 9 June 1894 - public domain (Wikimedia Commons)",
+    href: "https://commons.wikimedia.org/wiki/File:Scene,_interior_illustration_of_Columbia_or_Paresis_Hall,_mistakenly_written_as_Columbus_Hall.jpg",
+  },
+  slide: {
+    src: theSlide,
+    w: 800,
+    h: 532,
+    pos: "center 50%",
+    alt: "157 Bleecker Street, the house of the Slide in the 1890s, in 2009 as the music bar Kenny's Castaways",
+    credit: "Photo: Jazz Guy, 2009, CC BY 2.0 (Wikimedia Commons) - 157 Bleecker Street as Kenny's Castaways",
+    href: "https://commons.wikimedia.org/wiki/File:New_York,_New_York._A_Hell_of_a_Town...._(3926794337).jpg",
+  },
+  "club-181": {
+    src: club181,
+    w: 800,
+    h: 568,
+    pos: "center 50%",
+    alt: "The old Yiddish Art Theatre at 181 Second Avenue and 12th Street in 1985 - Club 181 was in its basement",
+    credit: "Photo: Albert Winn, 1985, public domain (Wikimedia Commons) - the theatre at 181 Second Avenue",
+    href: "https://commons.wikimedia.org/wiki/File:Jaffe_Art_Theater_Exterior_(1985).jpg",
+  },
+  "cotton-club": {
+    src: cottonClub,
+    w: 510,
+    h: 786,
+    pos: "center 25%",
+    alt: "Newspaper advertisement: on the stage, the Cotton Club Revue of 1934 with Adelaide Hall and the Mills Blue Rhythm Band",
+    credit: "Advertisement: Cotton Club Revue of 1934, CC BY-SA 4.0 (Wikimedia Commons)",
+    href: "https://commons.wikimedia.org/wiki/File:Adelaide_Hall_-_Cotton_Club_Revue_of_1934,_Loew%27s_Metropolitan_Theater,_Brooklyn,_6_September_1934,_(Advertisment).jpg",
+  },
   stringfellows: {
     src: stringfellows,
     w: 800,

@@ -22,7 +22,7 @@ import { BOOK_FACTS_EXTRA } from "@/data/book-facts-extra";
 import { BOOKS_TO_WRITE, FILMS_TO_MAKE, type StillToMake } from "@/data/still-to-make";
 import { COME_BACK, NEW_FACES, type InterviewTip } from "@/data/interview-next";
 
-export type WorkKind = "Book" | "Diary" | "Magazine" | "Paper" | "Column" | "Film" | "TV" | "Podcast" | "Music" | "Club" | "Event" | "Place" | "Play";
+export type WorkKind = "Book" | "Diary" | "Magazine" | "Paper" | "Column" | "Film" | "TV" | "Podcast" | "Music" | "Club" | "Event" | "Place" | "Play" | "Photo" | "Art";
 
 export type PersonWork = {
   /** The work's A–Z card; missing for a work no guest has dropped yet. */
@@ -40,9 +40,11 @@ export type PersonWork = {
   offShow?: boolean | undefined;
   /** The A–Z name the Library cover is filed under. */
   coverName?: string | undefined;
+  /** Where an off-show work lives online (made-by.ts OTHER_WORKS url): its stamp links there, no page of our own. */
+  url?: string | undefined;
 };
 
-const KIND_ORDER: WorkKind[] = ["Book", "Diary", "Magazine", "Paper", "Column", "Film", "TV", "Podcast", "Music", "Club", "Event", "Place", "Play"];
+const KIND_ORDER: WorkKind[] = ["Book", "Diary", "Magazine", "Paper", "Column", "Film", "TV", "Podcast", "Music", "Club", "Event", "Place", "Play", "Photo", "Art"];
 const SHELF_KIND: Record<string, WorkKind> = { books: "Book", diaries: "Diary", magazines: "Magazine", newspapers: "Paper", columns: "Column" };
 const libraryBySlug = new Map(bookClub.map((b) => [b.slug, b]));
 
@@ -122,7 +124,7 @@ function build(): Index {
   // A song's artist match ("Sang it") is a guess: a role written down for that person and record replaces it
   // (Junior Vasquez produced his records, living people baseline run 9 Dec 2026).
   const guessed = new WeakSet<PersonWork>();
-  const add = (person: string, work: { slug?: string; name: string; category?: string; kind?: WorkKind; offShow?: boolean }, role: string, year?: string | number, guess = false) => {
+  const add = (person: string, work: { slug?: string; name: string; category?: string; kind?: WorkKind; offShow?: boolean; url?: string | undefined }, role: string, year?: string | number, guess = false) => {
     const p = personSlug(person);
     if (!p) return;
     const e: Entity | undefined = work.slug ? undefined : entityFor(work.name);
@@ -153,6 +155,7 @@ function build(): Index {
       roles: [role],
       year: year ? String(year) : undefined,
       offShow: work.offShow || undefined,
+      url: work.url,
     };
     list.set(key, made);
     if (guess) guessed.add(made);
@@ -196,7 +199,7 @@ function build(): Index {
   // Everything else.
   for (const [work, makers] of Object.entries(MADE_BY)) for (const m of makers) add(m.name, m.kind ? { name: work, kind: m.kind } : { name: work }, m.role, m.year);
   for (const [person, works] of Object.entries(OTHER_WORKS))
-    for (const w of works) add(person, { name: w.title, kind: w.kind, offShow: !w.card }, w.role, w.year);
+    for (const w of works) add(person, { name: w.title, kind: w.kind, offShow: !w.card, url: w.url }, w.role, w.year);
   return idx;
 }
 

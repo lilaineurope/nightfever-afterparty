@@ -5,6 +5,9 @@ import { linkPlace, showsReadMore } from "@/lib/link-label";
 import { GuestEpisodeLinks } from "@/components/guest-episode-links";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { CardSections, connectionBlocks, SceneTimeline } from "@/components/card-sections";
+import { WorkFilm } from "@/components/work-film";
+import { OnTour } from "@/components/on-tour";
+import { OpenToday } from "@/components/open-today";
 import { abs, cardDescription, fitDescription, jsonLd, pageDescription, pageHead, siteTitle, SITE, SITE_NAME } from "@/lib/seo";
 import { EntityText } from "../components/entity-text";
 import { LpCover, MailCover } from "@/components/media-covers";
@@ -25,6 +28,7 @@ import { ClubLibrary, EventLibrary } from "@/components/club-library";
 import { ClubCrowd } from "@/components/club-crowd";
 import { SaidWall } from "@/components/said-wall";
 import { PersonProfileSections } from "@/components/person-profile";
+import { OrgZine } from "@/components/org-zine";
 import { DiarySections } from "@/components/diary";
 import { ColumnIndex } from "@/components/column-index";
 import { TheirTapes, TheirWork } from "@/components/their-work";
@@ -41,6 +45,9 @@ import { getCardPage } from "@/lib/card-view.functions";
 import { ROLE_LINES, SEARCH_DESCRIPTIONS } from "@/data/role-lines";
 import { ALTERNATE_NAMES } from "@/data/alternate-names";
 import { LinkDataProvider } from "@/lib/link-index";
+import { MEMORIAM_OFFICIAL } from "@/data/memoriam-official";
+import { PERSON_OFFICIAL } from "@/data/person-official";
+import { OfficialSiteBox, livingAsk } from "@/components/official-site";
 import "@fontsource/covered-by-your-grace/400.css";
 
 
@@ -59,7 +66,7 @@ export const Route = createFileRoute("/explore/$slug")({
     const mem = d.mem;
     // In memoriam and club pages are full pages, not cards (SEO check, 16 Nov 2026): the name with its years in the title,
     // their own story as the description, and their own share picture (public/og/explore/<slug>.jpg, scripts/og-cards.py).
-    const years = mem ? `${mem.born}–${mem.died}` : club ? `${club.opened}–${club.closed}` : "";
+    const years = mem ? (mem.born ? `${mem.born}–${mem.died}` : `died ${mem.died}`) : club ? `${club.opened}–${club.closed}` : "";
     // Who someone is in the title (Lisa, 27 Nov 2026, "A1"): "Peppo Vanini – co-owner of Xenon nightclub, New York".
     const role = ROLE_LINES[d.slug];
     // Kept within what Google shows (siteTitle, SEO check 29 Nov 2026): the fullest wording that fits, then shorter ones.
@@ -129,7 +136,7 @@ export const Route = createFileRoute("/explore/$slug")({
     const geo = d.view.place?.geo;
     if (geo) thing["geo"] = { "@type": "GeoCoordinates", latitude: geo.lat, longitude: geo.lng };
     if (mem) {
-      thing["birthDate"] = mem.born;
+      if (mem.born) thing["birthDate"] = mem.born;
       thing["deathDate"] = mem.died;
       thing["description"] = mem.story;
       if (mem.wikidata) thing["sameAs"] = thing["sameAs"] ? [thing["sameAs"] as string, mem.wikidata] : mem.wikidata;
@@ -247,10 +254,16 @@ function EntityPage() {
   // MUSIC PAGES (Lisa, 11 Dec 2026, The Fabulous Pop Tarts: "we need to build poptarts properly first"): a band with its
   // records on file gets its LP sleeve taped into the header (styleguide: music = LP), its facts and story on the name card.
   const lpHead = !pic && !cover && e.category === "Music" && profile?.records?.length ? (profile.records.find((r) => r.head) ?? profile.records[0]) : undefined;
+  // ORGANISATION PAGES (Lisa, 13 Dec 2026, option D2): a house with its family on file is a zine front page with its
+  // family tree, in place of the A–Z header and the story box.
+  const zine = profile?.house && e.house && !profileOnTop && !club ? { m: profile as typeof profile & { house: NonNullable<typeof profile.house> }, v: e.house } : undefined;
   const storyInHead = profile && !profileOnTop && !mem && !club && (e.category === "Person" || !!lpHead) ? profile.story : undefined;
   // LIVING PEOPLE BASELINE, rule 4 (Lisa, 5 Dec 2026, Lahoma: "add a youtube video box next to it [the work box] ... and add
   // that little pink play button to the work box item"): "<first> on film" stands beside the work box, the tiles' ▶ play in it.
   const clubFilms = withFilmedHere(e.night?.footage ?? [], e.filmedHere);
+  // In memoriam pages: their work next to On film, right under the story box (Lisa, 13 Dec 2026, Marlene Dietrich first,
+  // then "combine 'xxx work' of people with a video box next to it, like we did with marlene. apply to all").
+  const memWorkFilm = !!mem?.videos?.length && e.works.length > 0;
   const filmByWork = !!storyInHead && !!profile?.videos?.length && e.works.length > 0;
   const clubHead = club ? CLUB_HEADS[e.slug] : undefined;
   const boxBgs = club ? (clubBoxStyle(e.slug) as CSSProperties | undefined) : undefined;
@@ -306,7 +319,7 @@ function EntityPage() {
           years={nightPage.years}
         />
       )}
-      {!clubHead && !nightHead && !eventHead && <section
+      {!clubHead && !nightHead && !eventHead && !zine && <section
         className={`${pic ? "card-head card-head-photo px-4" : cover || lpHead || bookHead ? "card-head card-head-cover px-4" : placeMap ? "card-head card-head-place px-4" : "card-head px-4"}`}
         style={
           placeMap ? undefined : (pic
@@ -343,8 +356,9 @@ function EntityPage() {
             <figcaption>{lpHead.sleeve ? lpHead.sleeve.credit : [lpHead.label, lpHead.cat, lpHead.year].filter(Boolean).join(" · ")}</figcaption>
           </figure>
         )}
-        {/* A book with facts but no picture yet keeps its facts on the paper name card, so they stay readable over the dots.
-            So does a living person's story while their polaroid is still a placeholder (Justine, 12 Dec 2026). */}
+        {/* A book with facts but no picture yet keeps its facts on the paper name card, so they stay readable over the dots. */}
+        {/* A living person page without a polaroid yet keeps its story on the paper name card too (13 Dec 2026, Joey Dee:
+            the story over the dots could not be read). */}
         <div className={pic || cover || bookHead || placeMap || facts || lpHead || storyInHead ? "card-namecard" : "mx-auto max-w-4xl"}>
           {nightPage ? (
             <Link to="/explore/$slug" params={{ slug: nightPage.club }} className="card-back">&larr; {nightPage.clubName}</Link>
@@ -385,7 +399,7 @@ function EntityPage() {
           {mem && (
             <div className={pic ? undefined : "memoriam-meta"}>
               {mem.aka && <p className="memoriam-aka">aka {mem.aka}</p>}
-              <p className="mt-2 text-sm text-muted-foreground">{mem.born} – {mem.died}{mem.convictedLine && <> · {mem.convictedLine}</>} · {mem.diedLine.replace(/^Died/, "died")}</p>
+              <p className="mt-2 text-sm text-muted-foreground">{mem.born ? `${mem.born} – ` : ""}{mem.died}{mem.convictedLine && <> · {mem.convictedLine}</>} · {mem.diedLine.replace(/^Died/, "died")}</p>
             </div>
           )}
           {nightPage && (
@@ -492,7 +506,18 @@ function EntityPage() {
         className={`mx-auto ${item ? "max-w-6xl space-y-14 pt-12" : mem || club || nightPage || profile || place || e.mapBand ? "max-w-5xl space-y-14" : diary ? "max-w-4xl space-y-14" : "max-w-4xl space-y-12"} px-6 pb-20 ${boxBgs ? "club-bgs" : ""}`}
         style={boxBgs}
       >
-        {mem && <MemoriamSections m={mem} name={e.name} faces={e.faces} side={connectionBlocks(e)} />}
+        {mem && (
+          <MemoriamSections
+            m={mem}
+            name={e.name}
+            faces={e.faces}
+            side={connectionBlocks(e)}
+            polaroid={pic?.polaroid}
+            scene={e.events}
+            official={MEMORIAM_OFFICIAL[e.slug] ?? (mem.memorial ? { name: mem.memorial.label, href: mem.memorial.href, about: "Their memorial site.", kind: "memorial" } : undefined)}
+            work={memWorkFilm ? <WorkFilm works={e.works} first={mem.first ?? e.name.split(" ")[0]!} play={mem.workVideos} noNote videos={mem.videos!} playlist={mem.playlist} /> : undefined}
+          />
+        )}
         {club && (
           <ClubProfileSections
             c={club}
@@ -524,6 +549,7 @@ function EntityPage() {
             faces={e.faces}
           />
         )}
+        {club?.openNow && <OpenToday o={club.openNow} name={e.name} />}
         {/* An event with its own story (Lisa, 28 Nov 2026, petting zoo party: "move to the top"): the story opens the page,
             right above the wall. */}
         {profileOnTop && (
@@ -550,20 +576,23 @@ function EntityPage() {
             read={e.eventLib?.own?.reads.length ? <ClubLibrary v={{ posters: [], reads: e.eventLib.own.reads }} name={e.name} /> : undefined}
           />
         )}
-        {profile && (profileOnTop ? (
+        {zine ? (
+          <OrgZine m={zine.m} v={zine.v} name={e.name} faces={e.faces} more={e.saidMore ?? []} events={e.events} crowd={e.connections.find((g) => g.heading === "People")?.items ?? []} side={connectionBlocks({ ...e, connections: e.connections.filter((g) => g.heading !== "People") })} />
+        ) : profile && (profileOnTop ? (
           <PersonProfileSections m={profile} name={e.name} faces={e.faces} saidOnTop part="media" />
         ) : (
-          <PersonProfileSections m={profile} name={e.name} faces={e.faces} more={e.saidMore ?? []} storyInHead={!!storyInHead} filmByWork={filmByWork} side={connectionBlocks(e)} />
+          // The official site box at the top of the story box's right column on living person pages (Lisa, 13 Dec 2026, option B).
+          <PersonProfileSections m={profile} name={e.name} faces={e.faces} more={e.saidMore ?? []} storyInHead={!!storyInHead} filmByWork={filmByWork} side={connectionBlocks({ ...e, connections: e.connections.filter((g) => g.heading !== "People") })} crowd={e.connections.find((g) => g.heading === "People")?.items ?? []} events={e.events}
+            site={e.category === "Person" ? <OfficialSiteBox site={PERSON_OFFICIAL[e.slug]} first={profile.first ?? e.name.split(" ")[0]!} ask={livingAsk(profile.first ?? e.name.split(" ")[0]!)} /> : undefined} />
         ))}
         {/* "<first>'s work" (Lisa, 22 Nov 2026): their books, papers, films, TV, podcasts and music, under their story. */}
-        {filmByWork ? (
-          <div className="work-film">
-            <TheirWork works={e.works} first={profile!.first ?? e.name.split(" ")[0]!} play={profile!.workVideos} groupsFirst={profile!.workFirst} />
-            <ProfileVideos videos={profile!.videos!} playlist={profile!.playlist} first={profile!.first ?? e.name.split(" ")[0]!} />
-          </div>
+        {memWorkFilm ? null : filmByWork ? (
+          <WorkFilm works={e.works} first={profile!.first ?? e.name.split(" ")[0]!} play={profile!.workVideos} groupsFirst={profile!.workFirst} groupOf={profile!.workGroup} noNote={profile!.workNoNote} videos={profile!.videos!} playlist={profile!.playlist} />
         ) : (
           <TheirWork works={e.works} first={mem || profile ? ((mem ?? profile)!.first ?? e.name.split(" ")[0]!) : e.name.replace(/\s*\(.*\)$/, "")} />
         )}
+        {/* "<first> on tour" (Lisa, 13 Dec 2026, Bianca Del Rio): coming shows, tickets and their own site. */}
+        {profile?.tour && <OnTour t={profile.tour} first={profile.first ?? e.name.split(" ")[0]!} />}
         {/* A maker's own tapes (Lisa, 27 Nov 2026, Nelson Sullivan): each one's Moving Images page, not on the Library shelves. */}
         <TheirTapes tapes={e.tapes ?? []} first={mem || profile ? ((mem ?? profile)!.first ?? e.name.split(" ")[0]!) : e.name.split(" ")[0]!} />
         {diary && <DiarySections d={diary} name={e.name} />}
@@ -578,7 +607,7 @@ function EntityPage() {
             <Story st={e.story} name={e.name} />
           </div>
         )}
-        <CardSections v={e} skipRefs={!!item || !!place || !!nightPage || !!e.wall || (!!profile && e.refs.every((r) => r.episode))} skipEvents={!!place || !!item} skipConnections={!!mem || (!!profile && !profileOnTop)} />
+        <CardSections v={e} skipRefs={!!mem?.noEpisodeList || !!item || !!place || !!nightPage || !!e.wall || (!!profile && e.refs.every((r) => r.episode))} skipEvents={!!mem || !!place || !!item || (!!profile && !profileOnTop)} skipConnections={!!mem || (!!profile && !profileOnTop)} />
         {nightPage && <NightPageOthers v={nightPage} />}
         {/* With its own story box, an event's reading list sits in that box; the foot keeps the venue's Library box. */}
         {e.eventLib && <EventLibrary v={profileOnTop ? { ...e.eventLib, own: e.eventLib.own?.posters.length ? { ...e.eventLib.own, reads: [] } : null } : e.eventLib} name={e.name} />}

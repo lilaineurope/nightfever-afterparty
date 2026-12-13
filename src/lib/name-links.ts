@@ -11,6 +11,8 @@ const COMMON = new Set([
   "vogue", "details", "interview", "paper", "the face", "face", "time", "life", "people", "glamour", "elle", "nest",
   "madame", "drag", "fashion", "mood", "money", "candy", "kids", "the kids", "the ritz", "ritz", "boy", "the boy",
   "ballroom", "the ballroom", "downtown", "uptown", "the saint", "trash", "white trash", "the gallery", "gallery", "the loft", "loft", "nells",
+  // A first name alone ("Joseph (Luis's friend)", S1E8) is never linked in running text (13 Dec 2026, "Born Joseph DiNicola").
+  "joseph",
 ]);
 
 const SKIP_CATS = new Set(["Mood"]);
@@ -118,6 +120,11 @@ const STORY_SHORT: Record<string, string> = {
   "Pat Briggs": "patrick-briggs",
   "Arnie Baskin": "arnold-arnie-baskin",
   "Fat Tony": "dj-fat-tony",
+  // Birth names that our stories use before the stage name (13 Dec 2026, story-name pages batch 1).
+  "John McLoughlin": "john-sex",
+  // Marlene Dietrich's songs (Lisa, 13 Dec 2026): the cards carry her name in front.
+  "Falling in Love Again": "marlene-dietrich-falling-in-love-again",
+  "Lili Marleen": "marlene-dietrich-lili-marleen",
 };
 const linkableText = new Set(linkable.map((l) => l.text));
 const storyLinkable: { text: string; slug: string; lower?: string }[] = (() => {

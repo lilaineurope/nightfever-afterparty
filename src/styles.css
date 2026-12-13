@@ -873,7 +873,6 @@ a.jbx-srckey:hover { background: var(--pink); color: #fff; }
 .place-polaroid:hover { transform: scale(1.04) !important; }
 .place-polaroid img, .place-polaroid-blank { display: block; width: 100%; aspect-ratio: 1; height: auto; background: #ddd; }
 .place-polaroid-name { margin-top: 6px; font: 700 11px/1.25 var(--font-mono-body); }
-.place-polaroid-ep { font: 10px var(--font-type); color: #666; }
 .place-box { background: #efebe4; color: #111; border: 2px solid #111; box-shadow: 6px 6px 0 #111; padding: 22px 24px; }
 .place-near { display: flex; justify-content: space-between; gap: 12px; padding: 7px 0; border-bottom: 1px dashed #bbb; font: 13px var(--font-mono-body); }
 .place-key { display: inline-block; width: 10px; height: 10px; border-radius: 50%; border: 2px solid #111; background: #fff; margin-right: 8px; vertical-align: -1px; }
@@ -1447,6 +1446,15 @@ a.scr-ours:hover { color: #111; }
 /* Front page rows */
 .scr-head-wide { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px 40px; align-items: end; }
 @media (min-width: 900px) { .scr-head-wide { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); } .scr-head-wide .scr-facts { margin-top: 0; } }
+/* One page per work (Lisa, 13 Dec 2026): the other lines on the show that name it, in their own box, two columns on desktop. */
+.scr-also { gap: 12px 32px; margin-top: 10px; }
+@media (min-width: 900px) { .scr-also { grid-template-columns: 1fr 1fr; } }
+/* ...and its title card top right, beside the facts. */
+.scr-head-side { display: flex; gap: 18px; align-items: flex-end; flex-wrap: wrap; }
+.scr-head-side .scr-facts { flex: 1 1 140px; }
+.scr-titlecard { flex: 0 1 300px; margin: 0; border: 2px solid #111; background: #111; box-shadow: 6px 6px 0 var(--color-pink); }
+.scr-titlecard img { display: block; width: 100%; height: auto; }
+.scr-titlecard figcaption { padding: 4px 8px; font-size: 11px; color: #ddd; background: #111; }
 @media (min-width: 900px) { .scr-c-row { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 22px; align-items: stretch; } }
 .scr-c-row { display: grid; gap: 22px; }
 .scr-c-row .scr-big { display: flex; flex-direction: column; }
@@ -1459,6 +1467,9 @@ a.scr-ours:hover { color: #111; }
 .scr-c-row .scr-jbx > * { width: 100%; }
 /* Watch it in full + Where to watch (Lisa, 24 Nov 2026) */
 .scr-full-tag { margin-left: 8px; background: var(--color-pink); color: #fff; }
+/* "Watch it on WOW Presents Plus" on a Library film/TV page (Lisa, 13 Dec 2026): the pink pill, paper on hover. */
+.scr-wow { display: inline-block; border: 2px solid var(--color-pink); border-radius: 9999px; background: var(--color-pink); color: #fff; padding: 0.55rem 1.25rem; font-weight: 600; text-decoration: none; }
+.scr-wow:hover, .scr-wow:focus-visible { background: var(--color-card); color: var(--color-cream); border-color: var(--color-cream); }
 .scr-full-k { color: #fff; background: var(--color-pink); padding: 2px 8px; }
 .scr-file { position: absolute; inset: 0; width: 100%; height: 100%; background: #000; }
 .scr-sel b { color: #f2c14e; font-weight: 600; }
@@ -1691,7 +1702,12 @@ main.episode-page a.map-btn:not([class*="bg-"]):not([class~="border"]):not([clas
 .ch-gp-name { font-family: var(--font-type); font-size: 12.5px; line-height: 1.15; margin-top: 6px; text-decoration: underline dotted var(--color-pink); text-underline-offset: 3px; }
 .ch-gp:hover .ch-gp-name { color: var(--color-pink); }
 .ch-gp-line { font-family: var(--font-mono-body); font-size: 10px; color: #555; margin-top: 3px; }
-.ch-more { align-self: center; font-family: var(--font-mono-body); font-size: 13px; line-height: 1.5; }
+.ch-more { align-self: center; font-family: var(--font-mono-body); font-size: 13px; line-height: 1.5; background: none; border: 0; padding: 0; color: inherit; text-align: left; cursor: pointer; }
+.ch-more:hover { text-decoration: underline; text-underline-offset: 3px; }
+/* "+ N more AFTERPARTIES" opens the other guests right under the row (13 Dec 2026, baseline A7); the last column stays empty. */
+.ch-list-rest { margin-top: 16px; grid-template-columns: repeat(6, minmax(0, 1fr)); padding-right: 136px; }
+.ch-list-rest[hidden] { display: none; }
+.ch-gp-blank { display: block; width: 100%; aspect-ratio: 1; background: #d9d6d0; }
 .ch-credit { position: relative; max-width: 1072px; margin: 0 auto; padding: 14px 16px 14px; font-family: var(--font-mono-body); font-size: 10.5px; opacity: .7; }
 
 /* Studio 54: the door at night. */
@@ -1752,6 +1768,7 @@ main.episode-page a.map-btn:not([class*="bg-"]):not([class~="border"]):not([clas
   .ch-s2, .ch-wide { display: none; }
   .ch-list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .ch-more { grid-column: 1 / -1; text-align: center; }
+  .ch-list-rest { padding-right: 0; }
   .ch-studio-54 .ch-bg { background-image: var(--ch-bg-phone); }
   .ch-studio-54 .ch-bg::after { background: linear-gradient(180deg, rgba(9,8,11,.5), #09080b 55%); }
   .ch-studio-54 .ch-side { max-width: 290px; margin: 0 auto; width: 100%; }
@@ -2434,6 +2451,27 @@ a.jbx-idle { text-decoration: none; }
 .ch-hurrah .ch-crowd h2 { color: #c4122f; }
 .ch-hurrah .ch-crowd h2 span { color: #d4c8b8; }
 .ch-hurrah .ch-more { color: #c4122f; }
+/* SPEAKEASY look (Lisa, 13 Dec 2026, Elyssa Maxx Goodman's clubs): one look for the early drag and queer venues, 1890s-1950s -
+   lamp-black and brass, a Prohibition club card. */
+.ch-speakeasy { background-color: #14100b; color: #f3e6cc; border-bottom: 3px solid #c99a3c; }
+.ch-speakeasy { background-image: repeating-linear-gradient(90deg, rgba(201,154,60,.06) 0 1px, transparent 1px 28px), radial-gradient(ellipse 55% 60% at 78% 0, rgba(201,154,60,.22), transparent 70%); }
+.ch-speakeasy .ch-title { display: flex; gap: 0 16px; flex-wrap: wrap; }
+.ch-speakeasy .ch-title span { font-family: var(--font-flyer); font-size: 72px; line-height: 1; text-transform: uppercase; color: #e2b75a; text-shadow: 3px 3px 0 #000; transform: none; }
+.ch-speakeasy .ch-stamp { background: transparent; color: #f3e6cc; border-color: #c99a3c; transform: none; letter-spacing: .14em; font-size: 13px; }
+.ch-speakeasy .ch-label { display: table; background: #c99a3c; color: #14100b; }
+.ch-speakeasy .ch-facts { color: #d8c7a4; }
+.ch-speakeasy .ch-listen { background: #c99a3c; border-color: #c99a3c; color: #14100b; }
+.ch-speakeasy .ch-share { color: #f3e6cc; border-color: #f3e6cc; }
+.ch-speakeasy .ch-listen:hover, .ch-speakeasy .ch-share:hover { box-shadow: 0 0 18px #c99a3c; }
+.ch-speakeasy .ch-q p { font-size: 19px; line-height: 1.42; color: #fff; }
+.ch-speakeasy .ch-q footer { color: #d8c7a4; }
+.ch-speakeasy .ch-ep { color: #ff8fc0; }
+.ch-speakeasy .ch-pol.ch-tix { --tk: #f3e6cc; --ink: #14100b; --acc: #c99a3c; transform: none; box-shadow: 0 0 50px rgba(0,0,0,.35), 0 18px 40px rgba(0,0,0,.75); }
+.ch-speakeasy .ch-tix-adm { color: #c99a3c; }
+.ch-speakeasy .ch-crowd h2 { color: #e2b75a; }
+.ch-speakeasy .ch-crowd h2 span { color: #d8c7a4; }
+.ch-speakeasy .ch-more { color: #e2b75a; }
+.ch-speakeasy .ch-pol.ch-tix:has(.ch-tix-typed) figcaption { background: linear-gradient(transparent, rgba(20,16,11,.7) 42%); }
 .ch-paradise-garage .ch-fl1 { width: 110px; top: 250px; left: -30px; }
 .ch-paradise-garage .ch-fl2 { width: 220px; top: 380px; }
 .ch-xenon .ch-fl1 { width: 170px; top: 320px; }
@@ -2448,6 +2486,7 @@ a.jbx-idle { text-decoration: none; }
   .ch-squeezebox .ch-title span, .ch-event .ch-title span { font-size: 40px; }
   .ch-peppermint-lounge .ch-title span { font-size: 38px; }
   .ch-hurrah .ch-title span { font-size: 76px; }
+  .ch-speakeasy .ch-title span { font-size: 44px; }
   .ch-sound-factory .ch-wall, .ch-paradise-garage .ch-wall, .ch-roxy .ch-wall, .ch-xenon .ch-wall, .ch-cbgb .ch-wall { height: 430px; }
   .ch-sound-factory .ch-fl1, .ch-roxy .ch-fl1, .ch-xenon .ch-fl1, .ch-cbgb .ch-fl1 { left: -14px; top: 250px; width: 130px; }
   .ch-sound-factory .ch-fl2, .ch-roxy .ch-fl2, .ch-xenon .ch-fl2, .ch-cbgb .ch-fl2 { right: -14px; top: 266px; width: 118px; }
@@ -2775,3 +2814,141 @@ a.nf-name:focus-visible {
 .lit-drop-src .lit-story-sources { margin: 0; }
 .lit-drop-matescol .lit-drop-mates { border-top: 0; padding-top: 0; margin-top: 0; }
 .lit-mates-box .lit-copy-mates { margin-top: 0; border-top: 0; padding-top: 0; }
+/* Work box and "<first> on film" the same length (Lisa, 13 Dec 2026, work-film.tsx): the longer one is cut, "+ N more" opens it. */
+.wf-hide { display: none !important; }
+.wf-more { margin-top: 18px; text-align: center; }
+.on-film .wf-more { margin-top: 10px; flex: none; }
+@media (min-width: 1024px) {
+  .work-film.wf-fit { grid-auto-rows: auto; }
+  .work-film.wf-cut-film .lit-jbx-sel { overflow: hidden; }
+  .work-film.wf-film-open { grid-auto-rows: auto; }
+  .work-film.wf-film-open .on-film { height: auto; }
+  .work-film.wf-film-open .lit-jbx-sel { flex: none; overflow: visible; }
+}
+.work-film.wf-measure .wf-more { display: none; }
+
+/* A designer look as its own box (Lisa, 13 Dec 2026, Marlene Dietrich's dress): src/components/dress-box.tsx. */
+.dress-slides { outline: none; }
+.dress-slides:focus-visible .dress-frame { box-shadow: 0 0 0 3px var(--pink); }
+.dress-frame { position: relative; background: #f2efe8; border: 2px solid #111; aspect-ratio: 2 / 3; overflow: hidden; }
+.dress-frame-wide { aspect-ratio: 4 / 3; }
+.dress-frame img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.dress-arrow { position: absolute; top: 50%; transform: translateY(-50%); width: 44px; height: 44px; border: 2px solid #111; background: #fff; color: #111; font-family: var(--font-flyer); font-size: 20px; line-height: 1; box-shadow: 3px 3px 0 #111; cursor: pointer; }
+.dress-arrow:hover { background: var(--pink); color: #fff; }
+.dress-prev { left: 10px; }
+.dress-next { right: 10px; }
+.dress-count { position: absolute; left: 10px; bottom: 10px; background: #111; color: #fff; font-family: var(--font-mono-body); font-size: 12px; padding: 2px 8px; }
+.dress-thumbs { display: flex; gap: 8px; margin-top: 12px; }
+.dress-thumbs button { flex: 1 1 0; min-width: 0; padding: 0; border: 2px solid #111; background: #f2efe8; opacity: .55; cursor: pointer; aspect-ratio: 1 / 1; overflow: hidden; }
+.dress-thumbs button.on, .dress-thumbs button:hover { opacity: 1; outline: 3px solid var(--pink); outline-offset: -1px; }
+.dress-thumbs img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.dress-left > p:first-child { margin-top: 0; text-align: left; }
+.dress-left dl { justify-content: flex-start; }
+.dress-left dl > div { text-align: left; }
+/* a: tickets */
+.dress-ticket { background: #fff; border: 2px solid #111; box-shadow: 5px 6px 0 #111; }
+.dress-ticket-top { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; background: var(--pink); color: #fff; padding: 10px 14px; border-bottom: 2px dashed #111; }
+/* b: timeline */
+.dress-line { position: relative; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; padding-top: 22px; }
+.dress-line::before { content: ""; position: absolute; left: 0; right: 0; top: 7px; border-top: 3px solid #111; }
+.dress-line-item { position: relative; }
+.dress-pin { position: absolute; top: -22px; left: 14px; width: 16px; height: 16px; border-radius: 9999px; background: var(--pink); border: 2px solid #111; }
+.dress-stop { background: #fff; border: 2px solid #111; box-shadow: 5px 6px 0 #111; padding: 14px; }
+@media (max-width: 767px) {
+  .dress-line { grid-template-columns: 1fr; padding-top: 0; padding-left: 26px; }
+  .dress-line::before { left: 7px; right: auto; top: 0; bottom: 0; border-top: 0; border-left: 3px solid #111; }
+  .dress-pin { top: 14px; left: -26px; }
+}
+/* c: catalogue on black */
+.dress-c, .dress-c .nf-name, .dress-c .text-foreground, .dress-c .text-card-foreground\/85 { color: #f5f1ea; }
+.dress-c dt { color: #b9b2aa !important; }
+.dress-c .pg-credit { color: #b9b2aa; }
+.dress-label { background: #f5f1ea; color: #111; border-left: 6px solid var(--pink); padding: 14px 16px; }
+.dress-label .text-card-foreground\/85 { color: #333; }
+.dress-slides-dark .dress-frame { border-color: #f5f1ea; }
+.dress-slides-dark figcaption { color: #f5f1ea; }
+.dress-slides-dark .dress-thumbs button { border-color: #f5f1ea; }
+/* "<first> on tour" (Lisa, 13 Dec 2026, Bianca Del Rio): a black box with the pink shadow, the coming shows as cream door
+   tickets with a stub, then the pink tickets button and the plain website button. */
+.on-tour { margin-top: 56px; }
+.on-tour-box { margin: 16px auto 0; max-width: 960px; background: #111; color: #f3ede2; border: 2px solid #111; box-shadow: 8px 8px 0 var(--color-pink); padding: 26px 26px 22px; }
+.on-tour-head { text-align: center; }
+.on-tour-kicker { font-size: 11px; letter-spacing: .2em; text-transform: uppercase; color: #e3b300; }
+.on-tour-name { font-family: var(--font-flyer); text-transform: uppercase; font-size: clamp(28px, 4vw, 44px); line-height: 1; margin-top: 6px; }
+.on-tour-note { font-size: 13px; margin: 10px auto 0; max-width: 620px; color: #d9d2c6; text-align: center; }
+.on-tour-dates { list-style: none; padding: 0; margin: 22px 0 0; display: grid; gap: 10px; grid-template-columns: 1fr; }
+@media (min-width: 640px) { .on-tour-dates { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 1024px) { .on-tour-dates { grid-template-columns: 1fr 1fr 1fr 1fr; } }
+.on-tour-tix { display: grid; grid-template-columns: 64px 1fr; background: #f3ede2; color: #111; border: 2px solid #f3ede2; min-height: 64px; }
+.on-tour-day { display: flex; flex-direction: column; align-items: center; justify-content: center; border-right: 2px dashed #111; font-size: 11px; text-transform: uppercase; line-height: 1.15; text-align: center; padding: 6px 2px; }
+.on-tour-day b { font-family: var(--font-flyer); font-size: 22px; color: var(--color-pink); }
+.on-tour-where { padding: 8px 10px; font-size: 12px; line-height: 1.3; display: flex; flex-direction: column; justify-content: center; }
+.on-tour-where b { font-family: var(--font-flyer); text-transform: uppercase; font-size: 12px; font-weight: 400; letter-spacing: .02em; }
+.on-tour-box .wf-more .map-btn { background: #f3ede2; color: #111; }
+.on-tour-btns { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin-top: 22px; }
+.on-tour-btn { display: inline-block; border: 2px solid #f3ede2; padding: 10px 18px; font-family: var(--font-flyer); text-transform: uppercase; font-size: 13px; color: #f3ede2; text-decoration: none; }
+.on-tour-btn:hover { background: #f3ede2; color: #111; }
+.on-tour-btn-pink { background: var(--color-pink); border-color: var(--color-pink); color: #fff; }
+.on-tour-btn-pink:hover { background: #fff; border-color: #fff; color: #111; }
+.on-tour-small { margin-top: 12px; font-size: 11px; color: #a9a196; text-align: center; }
+/* "<Club> today" (Lisa, 13 Dec 2026): one wide ticket in the On tour box. */
+.open-today-tix { grid-column: 1 / -1; width: 100%; max-width: 560px; justify-self: center; }
+.open-today-tix { grid-template-columns: 112px 1fr; }
+.open-today-tix .on-tour-day b { font-size: 18px; }
+
+/* ORGANISATION PAGES (Lisa, 13 Dec 2026, House of Magnifique, option D2): a photocopied zine front page - masthead and
+   dateline, the lead photo | the story with a pulled quote | the family tree down the right edge, then the other houses
+   in a film strip and Headlines | quotes | Where to find them. Square corners, nothing tilted, ink + one pink. */
+.zine { width: min(1180px, calc(100vw - 32px)); margin-top: 34px; margin-left: calc(50% - min(590px, 50vw - 16px)); background: #fbfaf6; color: #111; border: 2px solid #111; box-shadow: 8px 9px 0 #111; padding: 26px 30px 30px; }
+.zine-mast { border-bottom: 5px double #111; text-align: center; padding-bottom: 10px; }
+.zine-kicker { font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: #6b6460; margin: 0; }
+.zine-title { font-family: var(--font-flyer); text-transform: uppercase; font-size: clamp(34px, 7.2vw, 92px); line-height: 1; letter-spacing: -.01em; margin: 6px 0 0; overflow-wrap: anywhere; }
+.zine-dateline { display: flex; justify-content: space-between; gap: 6px 18px; flex-wrap: wrap; border-bottom: 2px solid #111; padding: 6px 0; margin: 0 0 22px; font-size: 12px; text-transform: uppercase; letter-spacing: .06em; }
+.zine-front { display: grid; grid-template-columns: 1.1fr 1fr 290px; gap: 26px; align-items: start; }
+.zine-lead { margin: 0; }
+.zine-lead img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border: 2px solid #111; filter: grayscale(1) contrast(1.15); }
+.zine-lead figcaption { font-size: 10px; line-height: 1.4; color: #6b6460; margin-top: 6px; }
+.zine-drop { font-size: 15px; line-height: 1.6; margin: 0; }
+.zine-drop::first-letter { font-family: var(--font-flyer); float: left; font-size: 54px; line-height: .85; padding: 4px 8px 0 0; color: var(--pink); }
+.zine-pull { border-top: 3px solid #111; border-bottom: 3px solid #111; padding: 14px 0; margin: 18px 0 0; }
+.zine-pull > p { font-size: 21px; line-height: 1.35; margin: 0; }
+.zine-pull footer { display: flex; justify-content: space-between; align-items: center; gap: 10px; font-size: 12px; margin-top: 10px; }
+.zine-tree { border-left: 2px solid #111; padding-left: 18px; }
+.zine-tree ul { list-style: none; margin: 16px 0 0; padding: 0; }
+.zine-tree li { display: flex; gap: 12px; align-items: center; margin-bottom: 12px; position: relative; }
+.zine-tree li > div { margin-top: 0; flex: 0 0 auto; }
+.zine-parents li::before, .zine-kids li::before { content: ""; position: absolute; left: -18px; top: 50%; width: 14px; border-top: 2px solid #111; }
+.zine-down { display: block; border-left: 3px double #111; margin: 2px 0 12px 42px; height: 26px; }
+.zine-tree ul.zine-kids { margin: 0 0 0 42px; border-left: 2px solid var(--pink); padding-left: 16px; }
+.zine-kids li::before { left: -16px; border-color: var(--pink); }
+.zine-role { display: flex; flex-direction: column; font-size: 14px; line-height: 1.3; min-width: 0; }
+.zine-role > span { font-size: 10px; text-transform: uppercase; letter-spacing: .05em; color: #6b6460; margin-top: 3px; }
+.zine-role-name { font-family: var(--font-flyer); text-decoration: none; }
+.zine-role-name:hover { color: var(--pink); }
+.zine-film { margin-top: 16px; background: #111; padding: 16px 12px 22px; overflow-x: auto;
+  background-image: repeating-linear-gradient(90deg, #f3efe6 0 8px, transparent 8px 18px), repeating-linear-gradient(90deg, #f3efe6 0 8px, transparent 8px 18px);
+  background-size: 100% 6px; background-position: 0 4px, 0 calc(100% - 4px); background-repeat: no-repeat; }
+.zine-film > div { flex-wrap: nowrap; justify-content: safe center; margin-top: 4px; }
+.zine-film > div > div { flex: 0 0 auto; }
+.zine-film a { color: #f3efe6; }
+.zine-lower { display: grid; grid-template-columns: 1fr 1fr 300px; gap: 30px; margin-top: 40px; align-items: start; }
+.zine-headlines { list-style: none; margin: 16px 0 0; padding: 0; }
+.zine-headlines li { border-bottom: 1px solid #bbb; padding: 8px 0; font-size: 14px; line-height: 1.5; }
+.zine-yr { display: block; font-family: var(--font-flyer); text-transform: uppercase; font-size: 13px; color: var(--pink); }
+.zine-side { border-left: 2px solid #111; padding-left: 20px; }
+@media (max-width: 1023px) {
+  .zine-front { grid-template-columns: 1fr 1fr; }
+  .zine-tree { grid-column: 1 / -1; }
+  .zine-lower { grid-template-columns: 1fr 1fr; }
+  .zine-side { grid-column: 1 / -1; border-left: 0; padding-left: 0; border-top: 2px solid #111; padding-top: 20px; }
+}
+@media (max-width: 640px) {
+  .zine { width: calc(100vw - 20px); margin-top: 16px; margin-left: calc(50% - 50vw + 10px); padding: 16px; box-shadow: 5px 6px 0 #111; }
+  .zine-front, .zine-lower { grid-template-columns: 1fr; }
+  .zine-tree { border-left: 0; padding-left: 0; }
+  .zine-parents li::before { display: none; }
+  .zine-pull > p { font-size: 18px; }
+}
+/* The page's h1 is the house's own name on the dateline (search pages), the masthead its nickname. */
+.zine .zine-name { font: inherit; letter-spacing: inherit; margin: 0; }
+.zine-conn-more h2 { display: none; }

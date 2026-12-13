@@ -12,7 +12,7 @@
  *  "In the band", "About them" (a film or book about the person)... */
 export type MadeRole = string;
 
-export type Maker = { name: string; role: MadeRole; year?: number | undefined; kind?: "Place" | undefined };
+export type Maker = { name: string; role: MadeRole; year?: number | undefined; kind?: "Place" | "TV" | undefined };
 
 const m = (name: string, role: MadeRole, year?: number): Maker => ({ name, role, year });
 /** A place they made (a hotel, a restaurant): shown as a Place in their work box, not as a book. */
@@ -104,6 +104,12 @@ export const MADE_BY: Record<string, Maker[]> = {
   "Out magazine – 'The Glass Closet'": [m("Michael Musto", "Wrote it", 2007)],
   "Columbia Spectator": [m("Michael Musto", "Theatre critic")],
   "Graffiti magazine (Canada)": [m("Fenton Bailey", "Wrote 'Super Drag'", 1986)],
+  // The hosts' company and the channel that first aired Drag Race go in their work box, not in "Works & more" (Lisa, 12 Dec
+  // 2026, Randy: "works & more merge with randy's work").
+  "World of Wonder (WOW)": [{ ...m("Fenton Bailey", "Co-founded it", 1991), kind: "TV" }, { ...m("Randy Barbato", "Co-founded it", 1991), kind: "TV" },
+    // James: not a founder or officer (CA corp 1746254 + UK 02808234 list only Fenton and Randy) - he hosts and writes for it (Lisa, 13 Dec 2026).
+    { ...m("James St. James", "Hosts and writes for it"), kind: "TV" }],
+  "Logo TV": [{ ...m("Fenton Bailey", "Made RuPaul's Drag Race for it", 2009), kind: "TV" }, { ...m("Randy Barbato", "Made RuPaul's Drag Race for it", 2009), kind: "TV" }],
   "The Seattle Times": [m("Really Denise", "Wrote the Sunday magazine cover story")],
   "xoJane": [m("Jane Pratt", "Founded it", 2011), m("Cat Marnell", "Beauty and party columnist")],
   "Vice": [m("Cat Marnell", "Columnist")],
@@ -514,6 +520,8 @@ export const MADE_BY: Record<string, Maker[]> = {
   "Hedwig and the Angry Inch": [m("John Cameron Mitchell", "Made it", 1998), m("Stephen Trask", "Wrote the songs", 1998)],
   "Jesus Christ Superstar": [m("Andrew Lloyd Webber", "Wrote the music", 1970), m("Sally Randall", "Put on a downtown version"), m("Dean Johnson", "Played Herod")],
   "Flora the Red Menace": [m("Liza Minnelli", "Starred in it", 1965)],
+  // Marlene Dietrich's In memoriam page (Lisa, 13 Dec 2026). Wikipedia "Morocco (1930 film)".
+  "Morocco (1930 film)": [m("Marlene Dietrich", "Starred in it as Amy Jolly", 1930)],
   "Victor/Victoria (Broadway)": [m("Raquel Welch", "Took over the lead", 1997)],
   "The Rocky Horror Show": [m("Richard O'Brien", "Wrote it", 1973), m("Jim Sharman", "Directed it", 1973), m("Nell Campbell", "In it", 1973), m("Tim Curry", "In it", 1973), m("Brian Thomson", "Designed it", 1973), m("Sue Blane", "Costumes", 1973)],
   "'Science Fiction/Double Feature' (Rocky Horror)": [m("Richard O'Brien", "Wrote it", 1973)],
@@ -563,6 +571,17 @@ const RUN_13DEC: [string, string, MadeRole, number?][] = [
 for (const [who, work, role, year] of RUN_13DEC) (MADE_BY[work] ??= []).push(m(who, role, year));
 (MADE_BY["Continental Baths"] ??= []).push(place("Bette Midler", "Sang there, Barry Manilow on piano", 1970));
 (MADE_BY["Central Park"] ??= []).push(place("Diana Ross", "Sang there in the rain, 21 and 22 July 1983", 1983));
+// Bianca Del Rio's page (Lisa, 13 Dec 2026: "we need to do a very good bianca del rio page give special attention to it").
+// Facts: Wikipedia "Bianca Del Rio" (season 6 winner, crowned 19 May 2014); NPR, 4 Oct 2018 ("Sherry Vine, Jackie Beat, Lady
+// Bunny and Bianca Del Rio open up the show" at the revived Wigstock); BroadwayWorld, 9 May 2017 (Bianca on the bill of
+// "Fork on the Left, Knife in the Back: Broadway Roasts Michael Musto", Actors Temple, 22 May 2017, for Callen-Lorde).
+const BIANCA: [string, string, MadeRole, number?][] = [
+  ["Bianca Del Rio", "RuPaul's Drag Race", "Won season 6", 2014],
+  ["Bianca Del Rio", "Wigstock", "Opened the 2018 show with Lady Bunny, Sherry Vine and Jackie Beat", 2018],
+  ["Bianca Del Rio", "Michael Musto roast", "On the bill", 2017],
+  ["Bianca Del Rio", "She's Living for This", "Sherry Vine's guest", 2012],
+];
+for (const [who, work, role, year] of BIANCA) (MADE_BY[work] ??= []).push(m(who, role, year));
 
 // Living people baseline, run 12 Dec 2026 (daily patch): the work these pages tell, as tiles in their work box. Sources:
 // Wikipedia (Angie Bowie: sewed costumes for David and the band, the Ziggy Stardust ones too, in her own account; Cyndi
@@ -724,15 +743,77 @@ for (const [who, work, role, year] of RUN_10DEC) (MADE_BY[work] ??= []).push(m(w
  *  same box without a link, marked "not on the show yet". Only works the person's own page already names. */
 export type OtherWork = {
   title: string;
-  kind: "Book" | "Film" | "TV" | "Music" | "Magazine" | "Play" | "Club";
+  kind: "Book" | "Film" | "TV" | "Music" | "Magazine" | "Column" | "Event" | "Play" | "Club" | "Photo" | "Art";
   role: MadeRole;
   year?: number | undefined;
   /** Gets an A–Z card and page of its own in this category, though no guest has dropped it yet (Lisa, 27 Nov 2026, Dean
    *  Johnson: "each item needs a page"). Its cover and story go in work-covers.json and item-stories.ts like any work. */
   card?: "Music" | "Film" | "TV" | "Event";
+  /** Where the work itself lives (the article, the newsletter, the talk): a click on its stamp opens it there instead of
+   *  a page of our own (Lisa, 13 Dec 2026, Elyssa Maxx Goodman: "find links to her work so we don't create extra pages"). */
+  url?: string;
 };
 
 export const OTHER_WORKS: Record<string, OtherWork[]> = {
+  // Marlene Dietrich's In memoriam page (Lisa, 13 Dec 2026: "special attention on marlene dietrich"): the films and songs her
+  // story names, from Wikipedia (Marlene Dietrich, The Blue Angel, Destry Rides Again, Witness for the Prosecution (1957 film),
+  // Just a Gigolo (1978 film), Falling in Love Again, Lili Marleen, Marlene (1984 film)). The Blue Angel keeps its German title:
+  // "Blue Angel" is already the club card (S02E10). Marlene (1984) gets its card as "Marlene (1984 film)" (Lisa 13 Dec 2026, 👍 on "give it its own film page").
+  "Marlene Dietrich": [
+    { title: "Der blaue Engel", kind: "Film", role: "Starred in it as Lola Lola", year: 1930, card: "Film" },
+    { title: "Marlene Dietrich – 'Falling in Love Again'", kind: "Music", role: "Sang it", year: 1930, card: "Music" },
+    { title: "Destry Rides Again", kind: "Film", role: "Starred in it as Frenchy", year: 1939, card: "Film" },
+    { title: "Marlene Dietrich – 'Lili Marleen'", kind: "Music", role: "Sang it", year: 1944, card: "Music" },
+    { title: "Witness for the Prosecution", kind: "Film", role: "Starred in it as Christine Vole", year: 1957, card: "Film" },
+    { title: "Just a Gigolo", kind: "Film", role: "Her last film", year: 1978, card: "Film" },
+    { title: "Marlene (1984 film)", kind: "Film", role: "About her: her voice, never her face", year: 1984, card: "Film" },
+  ],
+  // Ross Bleckner's work (Lisa, 13 Dec 2026: "can you find more work from ross"): his paintings in museum collections, each
+  // linking to the museum's own page for it (no page of our own - Lisa, 13 Dec 2026, Elyssa: "find links to her work so we
+  // don't create extra pages"), his shows and the film about him. Facts: the museums' collection pages (MoMA 278.1994, Whitney
+  // 89.28, SFMOMA 87.93, Jewish Museum 2000-15, National Gallery of Art, The Broad, the Parrish via Google Arts & Culture);
+  // Wikipedia (8,122+ As of January 1986); SFMOMA (New Work, 13 April - 12 June 1988, his first solo museum show); Lehmann
+  // Maupin and UNODC (Welcome to Gulu, May 2009); Petzel and Capitain Petzel (Mashber 2024, It Used To Be 2025, Octopus 2026);
+  // Checkerboard Films (Remember Me, Barbara Wolf, 2000, 54 min). No picture of a painting is free to use (he is a living
+  // painter, the museums don't release them), so every painting wears an AFTERPARTY designed cover.
+  "Ross Bleckner": [
+    { title: "Ross Bleckner at the Guggenheim", kind: "Event", role: "His retrospective, at 45", year: 1995, card: "Event" },
+    { title: "Ross Bleckner: Remember Me", kind: "Film", role: "About him", year: 2000, card: "Film" },
+    { title: "Bed Flower", kind: "Art", role: "Oil on canvas, The Broad", year: 1985, url: "https://www.thebroad.org/art/ross-bleckner" },
+    { title: "8,122+ As of January 1986", kind: "Art", role: "Painted it, for the AIDS dead", year: 1986 },
+    { title: "Knights not Nights", kind: "Art", role: "SFMOMA", year: 1987, url: "https://www.sfmoma.org/artwork/87.93/" },
+    { title: "Unknown Quantities of Light (Part IV)", kind: "Art", role: "The Broad", year: 1988, url: "https://www.thebroad.org/art/ross-bleckner" },
+    { title: "New Work: Ross Bleckner, at SFMOMA", kind: "Event", role: "His first solo museum show", year: 1988, url: "https://www.sfmoma.org/exhibition/new-work-ross-bleckner/" },
+    { title: "Count No Count", kind: "Art", role: "Whitney Museum", year: 1989, url: "https://whitney.org/collection/works/7259" },
+    // SFMOMA wall label (photo on Wikimedia Commons, GualdimG, CC BY-SA 4.0): "count" = T-cell count; Fisher Collection.
+    { title: "Second Count No Count", kind: "Art", role: "SFMOMA, Fisher Collection", year: 1990 },
+    { title: "Architecture of the Sky", kind: "Art", role: "Parrish Art Museum", year: 1990, url: "https://artsandculture.google.com/asset/architecture-of-the-sky/awG95uCSATuyHQ" },
+    { title: "Double Portrait (Gay Flag)", kind: "Art", role: "The Jewish Museum", year: 1993, url: "https://collections.thejewishmuseum.org/collection/27476-double-portrait-gay-flag" },
+    { title: "Blue Dome", kind: "Art", role: "National Gallery of Art", year: 1993, url: "https://www.nga.gov/artworks/171826-blue-dome" },
+    { title: "Memorial II", kind: "Art", role: "Museum of Modern Art", year: 1994, url: "https://www.moma.org/collection/works/79377" },
+    { title: "Birds Falling", kind: "Art", role: "National Gallery of Art", year: 1995, url: "https://www.nga.gov/artworks/108360-birds-falling" },
+    { title: "Welcome to Gulu", kind: "Event", role: "Put it on, for the UN", year: 2009, url: "https://lehmannmaupin.com/exhibitions/welcome-to-gulu/press-release" },
+    // Galerie W&K - Wienerroither & Kohlbacher, Palais Schönborn-Batthyány, Vienna, 29 Nov 2018 - 22 Feb 2019 (Commons photo).
+    { title: "Ross Bleckner at W&K, Vienna", kind: "Event", role: "His show", year: 2018 },
+    { title: "Mashber, at Petzel", kind: "Event", role: "His show", year: 2024, url: "https://www.petzel.com/exhibitions/ross-bleckner3" },
+    { title: "It Used To Be, at Capitain Petzel", kind: "Event", role: "His show, Berlin", year: 2025, url: "https://www.capitainpetzel.de/exhibitions/131-ross-bleckner-it-used-to-be/" },
+    { title: "Octopus, at Petzel", kind: "Event", role: "His show", year: 2026, url: "https://www.petzel.com/exhibitions/ross-bleckner4" },
+  ],
+  // Elyssa Maxx Goodman's work beyond Glitter and Concrete (Lisa, 13 Dec 2026, before the outreach email: "does elyssas
+  // work show all her work?"): her reading series, newsletter, photography and drag history writing, from her own site
+  // elyssamaxxgoodman.com (Writing > Drag, Photography, Reading Series) and missmanhattan.substack.com. Food, travel and
+  // personal essays left out. Shown on her page through afterparty-v2-content.ts s04e11 `work`. Every link goes to her
+  // own website (Lisa, 13 Dec 2026: "set links to her page"); the newsletter is the Substack her site links to.
+  "Elyssa Maxx Goodman": [
+    { title: "Miss Manhattan Non-Fiction Reading Series", kind: "Event", role: "Founded and hosts it", year: 2014, url: "https://www.elyssamaxxgoodman.com/miss-manhattan-nonfiction-reading-series" },
+    { title: "Miss Manhattan newsletter", kind: "Column", role: "Writes it", url: "https://missmanhattan.substack.com/" },
+    { title: "Her photography: drag, dance, fashion, music", kind: "Photo", role: "Took the pictures", url: "https://www.elyssamaxxgoodman.com/photography" },
+    { title: "Drag Herstory", kind: "Column", role: "Wrote the series (them.)", url: "https://www.elyssamaxxgoodman.com/writing/drag" },
+    { title: "Overlooked No More: Go-won-go Mohawk", kind: "Column", role: "Wrote it (The New York Times)", year: 2024, url: "https://www.elyssamaxxgoodman.com/writing/drag" },
+    { title: "Huge archive of drag culture takes on new urgency", kind: "Column", role: "Wrote it (CNN)", year: 2025, url: "https://www.elyssamaxxgoodman.com/writing/drag" },
+    { title: "This Designer Created Iconic Costumes for 'Bride of Frankenstein'", kind: "Column", role: "Wrote it (Smithsonian)", url: "https://www.elyssamaxxgoodman.com/writing/fashion-art" },
+    { title: "Drag King History of the Village and NYC", kind: "Event", role: "Spoke at it (GVSHP)", year: 2021, url: "https://www.elyssamaxxgoodman.com/writing/drag" },
+  ],
   // Living people baseline, run 8 Dec 2026 (daily patch): work their pages now name, sourced from Wikipedia (Rosie
   // O'Donnell: her talk show, The View, Taboo on Broadway; Barbra Streisand: Funny Girl, Live at the Bon Soir, her memoir).
   "Rosie O'Donnell": [
@@ -860,6 +941,26 @@ export const OTHER_WORKS: Record<string, OtherWork[]> = {
   // Great Disgrace, Peabody 1972; ...Baby One More Time; Toxic; The Woman in Me; Diana, by Nile Rodgers and Bernard Edwards;
   // Lady Sings the Blues).
   "Sherry Vine": [{ title: "She's Living for This", kind: "TV", role: "Made it and hosted it", year: 2012, card: "TV" }],
+  // Bianca Del Rio's page (Lisa, 13 Dec 2026, "give special attention to it"): her own work, each with a page of its own
+  // (rule 6). Facts: Wikipedia "Bianca Del Rio" (Hurricane Bianca 2016 and From Russia with Hate 2018; the Logo special 2016;
+  // her book 2018, Dey Street / Virgin Books; It's Jester Joke 2019, "the first drag queen to headline Wembley Arena";
+  // Everybody's Talking About Jamie, Apollo Theatre 2019, as Hugo/Loco Chanelle; Drag Me to Dinner 2023, Hulu, judge; The Pit
+  // Stop, WOW Presents, host 2023; Tartuffe 2025, New York Theatre Workshop, Madame Pernelle); Metro Weekly, 3 Aug 2012 (Lady
+  // Bunny: "Hot Mess" at XL, "every Wednesday", "a really hilarious emcee, Bianca del Rio"); The Advocate, 9 Sep 2014 (In Bed
+  // with Joan, "one of the last episodes that Joan Rivers shot for her web series").
+  "Bianca Del Rio": [
+    { title: "Hot Mess at XL", kind: "Event", role: "The MC, in Lady Bunny's weekly show", year: 2012, card: "Event" },
+    { title: "In Bed with Joan", kind: "TV", role: "Joan Rivers's guest, one of her last episodes", year: 2014, card: "TV" },
+    { title: "Bianca's Rolodex of Hate", kind: "TV", role: "Her stand-up special, on Logo", year: 2016, card: "TV" },
+    { title: "Hurricane Bianca", kind: "Film", role: "Starred in it, as Richard and Bianca", year: 2016, card: "Film" },
+    { title: "Hurricane Bianca: From Russia with Hate", kind: "Film", role: "Starred in it", year: 2018, card: "Film" },
+    { title: "Blame It on Bianca Del Rio", kind: "Book", role: "Wrote it", year: 2018 },
+    { title: "It's Jester Joke", kind: "Play", role: "Her tour, the first drag queen to headline Wembley Arena", year: 2019, card: "Event" },
+    { title: "Everybody's Talking About Jamie", kind: "Play", role: "Loco Chanelle, in the West End", year: 2019, card: "Event" },
+    { title: "Drag Me to Dinner", kind: "TV", role: "Judge", year: 2023, card: "TV" },
+    { title: "The Pit Stop", kind: "TV", role: "Hosted it, the Drag Race recap show", year: 2023, card: "TV" },
+    { title: "Tartuffe", kind: "Play", role: "Madame Pernelle, off-Broadway", year: 2025, card: "Event" },
+  ],
   "Chloë Sevigny": [
     { title: "Boys Don't Cry", kind: "Film", role: "In it, as Lana Tisdel (Oscar nomination)", year: 1999, card: "Film" },
     { title: "Big Love", kind: "TV", role: "In it, as Nicolette Grant (Golden Globe)", year: 2006, card: "TV" },

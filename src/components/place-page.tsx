@@ -78,8 +78,8 @@ export function PlaceSections({ p, name, events }: { p: PlaceView; name: string;
             {p.who.slice(0, 12).map((w) => (
               <Link key={w.episode} to={episodePath(w.episode as never)} className="place-polaroid">
                 {w.polaroid ? <img src={w.polaroid} alt="" loading="lazy" width={240} height={240} /> : <span className="place-polaroid-blank" aria-hidden="true" />}
+                {/* No episode code under the name (Lisa, 13 Dec 2026, all small polaroids). */}
                 <span className="place-polaroid-name">{w.guest}</span>
-                <span className="place-polaroid-ep">{w.short}</span>
               </Link>
             ))}
           </div>

@@ -1,4 +1,5 @@
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useState, type ReactNode } from "react";
+import { pileChunks, SplitColumns } from "@/components/split-columns";
 import { Link } from "@tanstack/react-router";
 import { Timestamp } from "@/components/episode-player";
 import { NamePile } from "@/components/name-pile";
@@ -7,6 +8,7 @@ import { polaroidThumb } from "@/lib/polaroids";
 import { episodeById, episodePath } from "@/data/episodes";
 import type { MusicRecord, PersonProfile } from "@/data/person-profiles";
 import type { SaidBox } from "@/lib/card-view";
+import type { SceneEvent } from "@/data/scene";
 import { QuoteName } from "@/components/quote-name";
 import { ProfileVideos, WORK_PLAY } from "@/components/profile-videos";
 import { LpCover } from "@/components/media-covers";
@@ -45,16 +47,85 @@ function columnsOf<T extends { quote?: string | undefined; context?: string | un
 
 /** Person pages (Lisa, 20 Nov 2026, Kim Hastreiter first): story, "What the guests say" wall, and their story box -
  *  the In memoriam layout for people who are still with us. Sits above the usual A–Z card sections. */
-export function PersonProfileSections({ m, name, faces, more = [], saidOnTop = false, part = "all", read, side, storyInHead = false, filmByWork = false }: { m: PersonProfile; name: string; faces?: Record<string, { src: string; framed?: boolean; mast?: "light" | "dark" }>; more?: SaidBox[]; saidOnTop?: boolean; part?: "all" | "story" | "media"; read?: ReactNode; side?: ReactNode | ReactNode[]; storyInHead?: boolean; filmByWork?: boolean }) {
+export function PersonProfileSections({ m, name, faces, more = [], saidOnTop = false, part = "all", read, side, site, storyInHead = false, filmByWork = false, events = [], crowd = [] }: { m: PersonProfile; name: string; faces?: Record<string, { src: string; framed?: boolean; mast?: "light" | "dark" }>; more?: SaidBox[]; saidOnTop?: boolean; part?: "all" | "story" | "media"; read?: ReactNode; side?: ReactNode | ReactNode[]; site?: ReactNode; storyInHead?: boolean; filmByWork?: boolean; events?: SceneEvent[]; crowd?: { slug: string; name: string }[] }) {
   const first = m.first ?? name.split(" ")[0];
   // Every episode that talks about them is a box (Lisa, 28 Nov 2026): their quotes first, then each other mention with
   // what was said, labelled "On the show" like the club and event walls.
   // An event or night page shows its quotes on the one wall at the top instead (saidOnTop, Lisa 28 Nov 2026, petting zoo party).
   // Only real quotes go on the wall (Lisa, 8 Dec 2026): the other mentions are lines in "Also on the show" under it.
-  const said: { episode: string; who: string; time: string; quote?: string | undefined; context?: string | undefined; mentions?: number | undefined; onShow?: boolean }[] = saidOnTop ? [] : [...m.said];
+  const said: { episode: string; who: string; time: string; quote?: string | undefined; context?: string | undefined; mentions?: number | undefined; onShow?: boolean; more?: boolean | undefined }[] = saidOnTop ? [] : [...m.said];
   const notes = saidOnTop ? [] : more.filter((b) => !b.quote);
   const [all, setAll] = useState(false);
-  const shown = all ? said : said.slice(0, SHOW);
+  // A quote marked `more` waits behind the button so the wall stays even (Lisa, 13 Dec 2026, RuPaul).
+  const first9 = said.filter((s) => !s.more).slice(0, SHOW);
+  const shown = all ? said : first9;
+  const hidden = said.length - first9.length;
+  // The story box's sections (story first), the official site box and the Connections blocks after it.
+  const storyBlocks = [
+            <div key="story">
+              <h2 className={h}>{first}'s story</h2>
+              <ol className="mt-4 space-y-3 border-l border-gold/40 pl-5">
+                {storyWithScene(m.timeline, events).map((row, i) => row.ev ? (
+                  // "On the scene timeline" merged into the story (Lisa, 13 Dec 2026, Fenton: "can't we merge on the scene
+                  // timeline with story?"): each scene moment sits at its year, title + one line, no name chips.
+                  <li key={`ev-${row.ev.id}`} className="text-sm">
+                    <span className="font-semibold text-foreground">{row.ev.when}</span> ·{" "}
+                    <span className="font-semibold text-card-foreground"><EntityText text={row.ev.title} self={name} story /></span>
+                    <span className="block text-card-foreground/70"><EntityText text={row.ev.text} self={name} story /></span>
+                  </li>
+                ) : (() => { const [y, t, url] = row.t!; return (
+                  <li key={i} className="text-sm">
+                    <span className="font-semibold text-foreground">{y}</span> ·{" "}
+                    {url ? (
+                      <a href={url} target="_blank" rel="noopener noreferrer" className="text-card-foreground/80 transition-colors hover:text-pink">
+                        {t} ↗
+                      </a>
+                    ) : (
+                      <span className="text-card-foreground/80"><EntityText text={t} self={name} story /></span>
+                    )}
+                  </li>
+                ); })())}
+              </ol>
+            </div>,
+            m.liftedUp.length > 0 && (
+              <div key="lifted">
+                <h2 className={h}>Who {first} lifted up</h2>
+                <NamePile names={m.liftedUp} faces={faces} boxes uniform />
+              </div>
+            ),
+            // "<first>'s rooms & nights" (Lisa, 13 Dec 2026): one box for rooms, clubs, places and nights, in pieces of 12 so
+            // part of a long pile can move to the other column.
+            ...pileChunks("rooms", m.rooms, 12, <h2 className={h}>{first}'s rooms &amp; nights</h2>, (part, top) => (
+              <>
+                {top && <h2 className={h}>{first}'s rooms &amp; nights</h2>}
+                <NamePile names={part} faces={faces} boxes uniform kind="place" />
+              </>
+            )),
+            // One people box (Lisa, 13 Dec 2026, living person pages: "isn't crowd and people and connections the same"):
+            // Connections' People join "<first>'s crowd". A themed group ("The Tunnel kids", "On the runway") keeps its own
+            // box, and the other people become "<first>'s crowd" next to it.
+            ...(() => {
+              const others = crowd.map((p) => p.name);
+              const generic = !!m.also && /^(?:.+'s crowd|The crowd)$/i.test(m.also.heading);
+              const themed = m.also && !generic && m.also.names.length > 0 ? [
+                <div key="also">
+                  <h2 className={h}>{m.also.heading}</h2>
+                  <NamePile names={m.also.names} faces={faces} boxes uniform />
+                </div>,
+              ] : [];
+              const heading = generic ? m.also!.heading : `${first}'s crowd`;
+              const names = [...new Set([...(generic ? m.also!.names : []), ...others.filter((n) => !m.also?.names.includes(n))])];
+              const box = names.length ? pileChunks("crowd", names, 12, <h2 className={h}>{heading}</h2>, (part, top) => (
+                <>
+                  {top && <h2 className={h}>{heading}</h2>}
+                  <NamePile names={part} faces={faces} boxes uniform />
+                </>
+              )) : [];
+              return [...themed, ...box];
+            })(),
+            // The page's Connections, next to the story (Lisa, 29 Nov 2026: Grandmaster Flash, Linda Evangelista), one block per group.
+  ].filter(Boolean) as ReactNode[];
+  const sideBlocks: ReactNode[] = Array.isArray(side) ? side : side ? [<div key="side">{side}</div>] : [];
   return (
     <>
       {/* Living people: the story is on the name card in the header (storyInHead, Lisa 5 Dec 2026). */}
@@ -116,11 +187,11 @@ export function PersonProfileSections({ m, name, faces, more = [], saidOnTop = f
             </div>
             ))}
           </div>
-          {said.length > SHOW && (
+          {hidden > 0 && (
             // More than 9 (Xenon as the blueprint, Lisa 28 Nov 2026): a More button under the wall opens the rest as boxes.
             <p className="mt-12 text-center">
               <button type="button" className="map-btn" aria-expanded={all} onClick={() => setAll(!all)}>
-                {all ? "Fewer quotes \u2191" : `${said.length - SHOW} more quotes \u2193`}
+                {all ? "Fewer quotes \u2191" : hidden === 1 ? "1 more quote \u2193" : `${hidden} more quotes \u2193`}
               </button>
             </p>
           )}
@@ -141,47 +212,10 @@ export function PersonProfileSections({ m, name, faces, more = [], saidOnTop = f
         {/* LIVING PEOPLE BASELINE (Lisa, 5 Dec 2026, Lahoma's crowd): a person without a polaroid is never a grey chip - it gets the
             usual placeholder box (initials in the white frame, `boxes`), and the missing polaroid is reported to the coordinator.
             Lisa, 9 Dec 2026 (RuPaul): every round chip is a standard box, and the two columns stay level - whole sections move
-            to the shorter side (BalancedColumns). */}
-        <BalancedColumns
-          blocks={[
-            <div key="story">
-              <h2 className={h}>{first}'s story</h2>
-              <ol className="mt-4 space-y-3 border-l border-gold/40 pl-5">
-                {m.timeline.map(([y, t, url], i) => (
-                  <li key={i} className="text-sm">
-                    <span className="font-semibold text-foreground">{y}</span> ·{" "}
-                    {url ? (
-                      <a href={url} target="_blank" rel="noopener noreferrer" className="text-card-foreground/80 transition-colors hover:text-pink">
-                        {t} ↗
-                      </a>
-                    ) : (
-                      <span className="text-card-foreground/80"><EntityText text={t} self={name} story /></span>
-                    )}
-                  </li>
-                ))}
-              </ol>
-            </div>,
-            m.liftedUp.length > 0 && (
-              <div key="lifted">
-                <h2 className={h}>Who {first} lifted up</h2>
-                <NamePile names={m.liftedUp} faces={faces} boxes uniform />
-              </div>
-            ),
-            m.rooms.length > 0 && (
-              <div key="rooms">
-                <h2 className={h}>{first}'s rooms</h2>
-                <NamePile names={m.rooms} faces={faces} boxes uniform kind="place" />
-              </div>
-            ),
-            m.also && m.also.names.length > 0 && (
-              <div key="also">
-                <h2 className={h}>{m.also.heading}</h2>
-                <NamePile names={m.also.names} faces={faces} boxes uniform />
-              </div>
-            ),
-            // The page's Connections, next to the story (Lisa, 29 Nov 2026: Grandmaster Flash, Linda Evangelista), one block per group.
-            ...(Array.isArray(side) ? side : side ? [<div key="side">{side}</div>] : []),
-          ].filter(Boolean) as ReactNode[]}
+            to the shorter side (SplitColumns). */}
+        <SplitColumns
+          pinRight={site ? storyBlocks.length : undefined}
+          blocks={[...storyBlocks, ...(site ? [<div key="site">{site}</div>] : []), ...sideBlocks]}
         />
         {/* "Read about it" inside the story box (Lisa, 28 Nov 2026, Love Ball: "move 'read about' into the 'love ball story'
             box"): the books and papers a guest ties to it, across the box under the story. */}
@@ -259,38 +293,35 @@ function ProfileJukebox({ episode, first }: { episode: string; first: string }) 
   );
 }
 
-/** The story box's two columns, level (living people baseline, Lisa 9 Dec 2026: "make sure the two columns are balanced, if
- *  one is longer than the other, then move a section to the other side"). The sections stay in reading order - the story
- *  first, top to bottom, left column then right - and the cut between the columns goes where they come out most even.
- *  The server guesses the cut from the section sizes; the browser measures the real heights and moves it if needed. Below md
- *  the columns are display: contents, so a phone reads one column in order. */
-function BalancedColumns({ blocks }: { blocks: ReactNode[] }) {
-  const refs = useRef<(HTMLDivElement | null)[]>([]);
-  const [cut, setCut] = useState(() => Math.max(1, Math.min(blocks.length - 1, Math.ceil(blocks.length / 2))));
-  useEffect(() => {
-    const measure = () => {
-      if (window.innerWidth < 768 || blocks.length < 2) return;
-      const hs = refs.current.slice(0, blocks.length).map((el) => el?.offsetHeight ?? 0);
-      const gap = 24;
-      const sum = (a: number[]) => a.reduce((x, y) => x + y, 0) + gap * Math.max(0, a.length - 1);
-      let best = cut, bestMax = Infinity;
-      for (let k = 1; k < blocks.length; k++) {
-        const max = Math.max(sum(hs.slice(0, k)), sum(hs.slice(k)));
-        if (max < bestMax - 1) { bestMax = max; best = k; }
-      }
-      if (best !== cut) setCut(best);
-    };
-    measure();
-    window.addEventListener("resize", measure);
-    return () => window.removeEventListener("resize", measure);
-  }, [blocks.length, cut]);
-  const col = (from: number, to: number) => blocks.slice(from, to).map((b, j) => (
-    <div key={from + j} ref={(el) => { refs.current[from + j] = el; }}>{b}</div>
-  ));
-  return (
-    <>
-      <div className="flex flex-col gap-6 max-md:contents">{col(0, cut)}</div>
-      {cut < blocks.length && <div className="flex flex-col gap-6 max-md:contents">{col(cut, blocks.length)}</div>}
-    </>
-  );
+/** The story timeline with the page's scene moments (SceneTimeline) slotted in at their year (Lisa, 13 Dec 2026). A story
+ *  line's year is its first 4-digit year ("Mid 80s" = 1985); a line without one ("School days", "Oxford") keeps the year
+ *  before it, "Now" sorts last. A scene moment the story already tells (same year, same first three title words) is left out. */
+export function storyWithScene(timeline: PersonProfile["timeline"], events: SceneEvent[]): { t?: PersonProfile["timeline"][number]; ev?: SceneEvent }[] {
+  if (!events.length) return timeline.map((t) => ({ t }));
+  const words = (s: string) => s.toLowerCase().replace(/[^a-z0-9' ]/g, " ").split(/\s+/).filter(Boolean);
+  let prev = -Infinity;
+  const keyed = timeline.map((t) => {
+    const y = t[0];
+    // "1980s" is a decade (key 1985, early 1982, late 1988), not the year 1980; a plain year is itself ("1977", "26 April 1977").
+    const decade4 = y.match(/(?<!\d)(1[89]\d|20\d)0s\b/);
+    const four = decade4 ? null : y.match(/(?<!\d)(1[89]\d\d|20\d\d)(?!\d)/);
+    const decade = y.match(/\b(?:early|mid|late)?\s*'?(\d)0s\b/i);
+    let k = decade4 ? +decade4[1]! * 10 + (/early/i.test(y) ? 2 : /late/i.test(y) ? 8 : 5) : four ? +four[1]! : decade ? (+decade[1]! >= 3 ? 1900 : 2000) + +decade[1]! * 10 + (/early/i.test(y) ? 2 : /late/i.test(y) ? 8 : 5) : /^now$/i.test(y.trim()) ? Infinity : prev;
+    if (k < prev && !four && !decade4) k = prev;
+    prev = k;
+    return { t, k };
+  });
+  const told = (ev: SceneEvent) => {
+    const head = words(ev.title).slice(0, 3).join(" ");
+    return keyed.some(({ t, k }) => k === ev.year && words(t[1]).join(" ").includes(head));
+  };
+  const out: { t?: PersonProfile["timeline"][number]; ev?: SceneEvent }[] = [];
+  const evs = events.filter((ev) => !told(ev)).sort((a, b) => a.year - b.year);
+  let j = 0;
+  for (const { t, k } of keyed) {
+    while (j < evs.length && evs[j]!.year < k) out.push({ ev: evs[j++]! });
+    out.push({ t });
+  }
+  while (j < evs.length) out.push({ ev: evs[j++]! });
+  return out;
 }

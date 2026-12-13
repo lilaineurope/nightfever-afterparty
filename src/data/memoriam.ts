@@ -3,6 +3,9 @@
 // Quotes are cleaned-up lines from the episode transcripts; show Lisa new quotes before they go live.
 // Facts: obituaries (Brian: Los Angeles Blade 31 Jan 2019, amNY Feb 2019, Howl! Arts 30 Jan 2019); daily batches: Wikipedia.
 
+import type { MusicPicture } from "@/data/person-profiles";
+import type { LookShow } from "@/components/dress-box";
+
 export type MemoriamQuote = {
   episode: string; // episode id, e.g. "s04e10"
   who: string; // who says it
@@ -10,10 +13,12 @@ export type MemoriamQuote = {
   quote: string;
   /** What was being talked about, in a few words, shown above the quote (Lisa, 27 Nov 2026: "for quotes give them more context"). */
   context?: string;
+  /** Kept behind the wall's "more quotes" button so the three columns stay even (Lisa, 13 Dec 2026, RuPaul). */
+  more?: boolean;
 };
 
 export type Memoriam = {
-  born: string;
+  born: string; // "" when no source gives the year (the page then shows "Died <year>")
   died: string;
   diedLine: string; // "Died 30 January 2019 in New York, aged 62"
   convictedLine?: string; // on the name card between the dates and "died" (Michael Alig, Lisa 21 Nov 2026)
@@ -29,11 +34,35 @@ export type Memoriam = {
   /** "On film" (Lisa, 27 Nov 2026): videos about them in the jukebox cabinet, like person pages; `playlist` once public. */
   videos?: { id: string; title: string }[];
   playlist?: string;
+  /** No "In the episodes" list: the quote wall already shows every moment (Lisa, 13 Dec 2026, Marlene Dietrich: "that is a
+   *  double, drop in the episodes, we have the quotes already"). */
+  noEpisodeList?: boolean;
+  /** A work card's ▶ (a video of On film): the work list sits next to On film under the story box on every In memoriam page
+   *  with both (Lisa, 13 Dec 2026, Marlene Dietrich first, then "apply to all"). */
+  workVideos?: Record<string, string>;
   memorial?: { label: string; href: string };
   // "Read more" on the name card instead of the Google search, when there is no Wikipedia article (Lisa, 4 Nov 2026).
   readMore?: { label: string; href: string };
   wikidata?: string; // for the page markup (sameAs)
   watch?: { title: string; youtube: string; note?: string }[]; // YouTube links (Lisa, 6 Nov 2026)
+  /** A designer look made for them, shown with REAL photos only (Lisa, 13 Dec 2026, Marlene Dietrich: "include elektrocouture
+   *  marlene dress"): a heading, a few lines of its story (names link) and the pictures, each a file in src/assets/music-pictures
+   *  with its caption and credit - the same prints and big view as "<first> in pictures" on music pages. */
+  look?: {
+    heading: string;
+    text: string;
+    facts?: [string, string][];
+    pictures: MusicPicture[];
+    /** Words in the text and facts that link out, e.g. an exhibition to its page (Lisa, 13 Dec 2026, Marlene Dietrich: "set
+     *  link to google arts, stuttgart and chicago exhibition"). Only pages that still load; first mention of each link only. */
+    links?: [string, string][];
+    /** Every place it was on show, each in its own box (Lisa, 13 Dec 2026: "boxes per exhibition"); with these the look is
+     *  its own box (DressBox) with the prints as a slideshow. */
+    shows?: LookShow[];
+    layout?: "a" | "b" | "c";
+    /** The film about it, in its own video box under the look (Lisa, 13 Dec 2026). Not repeated in On film. */
+    film?: { id: string; title: string; note?: string };
+  };
 };
 
 export const MEMORIAM: Record<string, Memoriam> = {
@@ -55,6 +84,18 @@ export const MEMORIAM: Record<string, Memoriam> = {
     ],
     liftedUp: [],
     rooms: ["House of Xtravaganza", "Sound Factory", "Paris Is Burning"],
+    // On film (Lisa, 13 Dec 2026: "combine 'xxx work' of people with a video box next to it, like we did with marlene. apply
+    // to all"): work beside On film. Embeddable, checked with YouTube oEmbed 13 Dec 2026.
+    videos: [
+      { id: "N4ailV-B1jA", title: "Venus in Paris Is Burning" },
+      { id: "9SqvD1-0odY", title: "Paris Is Burning - trailer" },
+      { id: "Y0vHOIg6K40", title: "I'm Your Venus - trailer" },
+      { id: "sn4l7_sibBc", title: "Honoring the legacy of Venus Xtravaganza (Jersey City Free Public Library)" },
+    ],
+    playlist: "https://www.youtube.com/playlist?list=PLWzWgS5PMGac",
+    workVideos: {
+      "Paris Is Burning": "9SqvD1-0odY",
+    },
     said: [
       { episode: "s06e02", who: "James St. James", time: "00:27:03", context: "Talking to Christina Visca about who came to the Sound Factory in the Paris Is Burning years", quote: "You had like Mother Angie Xtravaganza who I would see there every week and Willie Ninja and Venus Xtravaganza." },
       { episode: "s06e02", who: "James St. James", time: "00:27:28", context: "James asks Christina to remember the ballroom legends who have died; she answers that they were family and the Sound Factory held balls too", quote: "I just wonder if you wanted to talk about like maybe Venus or Angie, or just some of those people that we've lost along the way, Willie." },
@@ -79,6 +120,20 @@ export const MEMORIAM: Record<string, Memoriam> = {
     ],
     liftedUp: ["Lypsinka", "Ethyl Eichelberger", "Lady Bunny", "Sister Dimension"],
     rooms: ["Pyramid Club", "Jackie 60", "Wigstock", "Howl! Happening"],
+    // On film (Lisa, 13 Dec 2026: "combine 'xxx work' of people with a video box next to it, like we did with marlene. apply
+    // to all"): work beside On film. Embeddable, checked with YouTube oEmbed 13 Dec 2026.
+    videos: [
+      { id: "gylGhU0j5D8", title: "The Pyramid Club on Night Flight (1983)" },
+      { id: "iSmi0pGxY5o", title: "The history of the Pyramid Club, part 6: Kennan Raines and Brian Butterick" },
+      { id: "qYX_EziH3-I", title: "Hattie Hathaway at the Pyramid Club's 7th birthday, Taboo on percussion" },
+      { id: "tKGyJzJUi3I", title: "\"We Started a Nightclub\": the birth of the Pyramid (Village Preservation)" },
+      { id: "kOyU3fZ5AxI", title: "Hattie Hathaway & Hapi Phace live at the Whitney (2015)" },
+      { id: "i4kKhGn654E", title: "Celebrating Hattie Hathaway (Howl! Arts)" },
+    ],
+    playlist: "https://www.youtube.com/playlist?list=PLB7QIF-XVB50",
+    workVideos: {
+      "We Started a Nightclub (Pyramid book)": "tKGyJzJUi3I",
+    },
     said: [
       { episode: "s04e10", who: "Ann Magnuson", time: "00:47:39", quote: "Bobby Bradley and Brian Butterick put it together, and Kestutis Nakas helped a lot." },
       { episode: "s04e07", who: "Trey Speegle", time: "00:17:47", quote: "I was friends with Bobby Bradley and with Brian Butterick. They were the managers and they ran the Pyramid." },
@@ -111,6 +166,32 @@ export const MEMORIAM: Record<string, Memoriam> = {
     ],
     liftedUp: ["Jean-Michel Basquiat", "Christopher Makos", "Benjamin Liu", "Edie Sedgwick"],
     rooms: ["The Factory", "Studio 54", "Area", "Palladium", "Limelight"],
+    // On film (Lisa, 13 Dec 2026: "combine 'xxx work' of people with a video box next to it, like we did with marlene. apply
+    // to all"): work beside On film. Embeddable, checked with YouTube oEmbed 13 Dec 2026.
+    videos: [
+      { id: "n49ucyyTB34", title: "Andy Warhol interviewed in 1964" },
+      { id: "NZkjWW-mENk", title: "Andy on his pets, Thames Television (1976)" },
+      { id: "0aGt8lsTn98", title: "Andy Warhol's Fifteen Minutes on MTV" },
+      { id: "nnEAFshOUxA", title: "Andy with Bianca Jagger, Christopher Reeve and Boy George at the Palladium (1985)" },
+      { id: "xMpJswC4QXM", title: "Andy Warhol interviewed in 1986 (ITN)" },
+      { id: "zEDmwUxndqI", title: "Trash (1970) with Joe Dallesandro" },
+      { id: "qgifLGWfaH8", title: "Women in Revolt (1971) - trailer" },
+      { id: "HBmklYn79i0", title: "Andy Warhol's Bad (1977) - a clip" },
+      { id: "KR7Lv8XZtkk", title: "The Velvet Underground - Venus in Furs" },
+      { id: "PEoYvy0qi6k", title: "The story of Interview magazine" },
+      { id: "aeC76ncf66w", title: "The Andy Warhol Diaries (Netflix) - trailer" },
+      { id: "xSpDX-m2Xz0", title: "Andy Warhol's memorial service (1987)" },
+    ],
+    playlist: "https://www.youtube.com/playlist?list=PLQcyFLKaPBkA",
+    workVideos: {
+      "The Andy Warhol Diaries": "aeC76ncf66w",
+      "Interview magazine": "PEoYvy0qi6k",
+      "Trash": "zEDmwUxndqI",
+      "Women in Revolt": "qgifLGWfaH8",
+      "Bad (Andy Warhol's)": "HBmklYn79i0",
+      "Andy Warhol's Fifteen Minutes": "0aGt8lsTn98",
+      "The Velvet Underground": "KR7Lv8XZtkk",
+    },
     said: [
       { episode: "s05e06", who: "Christopher Makos", time: "00:44:40", quote: "Andy was like this sofa that was in New York City. It was a comfortable place to be, and he would never not be there." },
       { episode: "s05e06", who: "Christopher Makos", time: "00:28:45", quote: "In the end, just like everybody, Andy just wanted to be pretty." },
@@ -138,6 +219,25 @@ export const MEMORIAM: Record<string, Memoriam> = {
     ],
     liftedUp: ["Sex Pistols", "Bow Wow Wow", "Annabella Lwin", "Boy George", "Nick Egan"],
     rooms: ["SEX", "Area"],
+    // On film (Lisa, 13 Dec 2026: "combine 'xxx work' of people with a video box next to it, like we did with marlene. apply
+    // to all"): work beside On film. Embeddable, checked with YouTube oEmbed 13 Dec 2026.
+    videos: [
+      { id: "fa0utLMovg4", title: "The Sex Pistols' first gig in America (1978)" },
+      { id: "zGqV89o0L18", title: "Bow Wow Wow - I Want Candy, live (1983)" },
+      { id: "HCBN7lyLT4w", title: "Buffalo Gals" },
+      { id: "IDL73P6Hess", title: "Duck Rock, the 1984 documentary with Trevor Horn" },
+      { id: "4vRONkwLaDI", title: "Malcolm interviewed in 1984" },
+      { id: "Og3Px_7pL6I", title: "Deep in Vogue" },
+      { id: "1srOHylFkL4", title: "Malcolm McLaren - Renegades of Fashion" },
+    ],
+    playlist: "https://www.youtube.com/playlist?list=PLVtWR5b2jD58",
+    workVideos: {
+      "Sex Pistols": "fa0utLMovg4",
+      "Bow Wow Wow": "zGqV89o0L18",
+      "Buffalo Gals": "HCBN7lyLT4w",
+      "Duck Rock": "IDL73P6Hess",
+      "Deep in Vogue": "Og3Px_7pL6I",
+    },
     said: [
       { episode: "s05e04", who: "Nick Egan", time: "00:17:57", quote: "If you spent any time in London, Malcolm was like a kind of a god. He was a cultural god." },
       { episode: "s05e04", who: "Nick Egan", time: "00:24:55", quote: "Trevor Horn asked him if he had a demo, and Malcolm didn't. He just gave him this Honduran merengue 78 and said, that's the demo." },
@@ -193,6 +293,22 @@ export const MEMORIAM: Record<string, Memoriam> = {
     ],
     liftedUp: ["Joey Arias", "John Sex"],
     rooms: ["New Wave Vaudeville", "Irving Plaza", "Mudd Club", "Fiorucci", "Xenon"],
+    // On film (Lisa, 13 Dec 2026: "combine 'xxx work' of people with a video box next to it, like we did with marlene. apply
+    // to all"): work beside On film. Embeddable, checked with YouTube oEmbed 13 Dec 2026.
+    videos: [
+      { id: "I4sMKzT1uME", title: "His 1978 debut at New Wave Vaudeville, Irving Plaza" },
+      { id: "PdlU8e9wBIE", title: "With David Bowie - The Man Who Sold the World (1979)" },
+      { id: "wZceLGCWwWg", title: "Klaus Nomi interviewed + Total Eclipse on German TV" },
+      { id: "9MhYI1DtCIo", title: "Simple Man (official video)" },
+      { id: "g7ZAXtUfDm4", title: "The Cold Song, live" },
+      { id: "3KiEP5Ctfk0", title: "The Nomi Song - trailer" },
+    ],
+    playlist: "https://www.youtube.com/playlist?list=PLdug_XF1u4DY",
+    workVideos: {
+      "The Nomi Song": "3KiEP5Ctfk0",
+      "Klaus Nomi": "wZceLGCWwWg",
+      "Simple Man": "9MhYI1DtCIo",
+    },
     said: [
       { episode: "s01e10", who: "Joey Arias", context: "Joey on his first week in New York: coffee and cake, Callas and Elvis with his soul brother", time: "00:16:37", quote: "That first week, I met Klaus, who's a baker and an opera singer." },
       { episode: "s04e10", who: "Ann Magnuson", context: "Ann and Peter walk up to a stranger across the bar at Max's", time: "00:21:29", quote: "We went right up to this guy and said, who are you? Because you're the most interesting person here. And it was Klaus Nomi, Klaus Sperber." },
@@ -246,6 +362,13 @@ export const MEMORIAM: Record<string, Memoriam> = {
     ],
     liftedUp: [],
     rooms: ["Women's Wear Daily", "W magazine", "New York Post"],
+    // On film (Lisa, 13 Dec 2026: "combine 'xxx work' of people with a video box next to it, like we did with marlene. apply
+    // to all"): work beside On film. Embeddable, checked with YouTube oEmbed 13 Dec 2026.
+    videos: [
+      { id: "3K7LL6wwIGw", title: "What's My Line? with Suzy Knickerbocker on the panel (1966)" },
+      { id: "D52ks7-G0PA", title: "What's My Line? with Suzy Knickerbocker on the panel (1967)" },
+    ],
+    playlist: "https://www.youtube.com/playlist?list=PLcIuetXjsDFI",
     also: { heading: "On the same beat", names: ["Liz Smith", "Cindy Adams", "William Norwich", "Michael Musto", "Page Six (New York Post)", "Michelangelo Signorile"] },
     said: [
       { episode: "s02e08", who: "Michelangelo Signorile", time: "00:27:01", quote: "Suzy was Aileen Mehle, the columnist who wrote the column in the Daily News that was all high society. She liked celebrities, though, too." },
@@ -274,6 +397,14 @@ export const MEMORIAM: Record<string, Memoriam> = {
     ],
     liftedUp: [],
     rooms: ["Newsday", "Cosmopolitan"],
+    // On film (Lisa, 13 Dec 2026: "combine 'xxx work' of people with a video box next to it, like we did with marlene. apply
+    // to all"): work beside On film. Embeddable, checked with YouTube oEmbed 13 Dec 2026.
+    videos: [
+      { id: "v785nQaFrY0", title: "The scoop on Liz Smith (60 Minutes)" },
+      { id: "-3go0m_zUPU", title: "Elaine Stritch and Liz Smith in conversation" },
+      { id: "triKZZcLuO0", title: "Iris Love and Liz Smith (2011)" },
+    ],
+    playlist: "https://www.youtube.com/playlist?list=PLEH3qjaZzfpE",
     said: [
       { episode: "s01e02", who: "Michael Musto", time: "00:22:30", quote: "He would enlighten me to people like Liz Smith, who was the big syndicated gossip columnist, and how she would closet celebrities." },
       { episode: "s02e08", who: "Michelangelo Signorile", time: "00:12:11", quote: "Sometimes we'd send Liz a whole page of stuff and she'd use all this great gossip and only give us one plug." },
@@ -300,6 +431,22 @@ export const MEMORIAM: Record<string, Memoriam> = {
     ],
     liftedUp: ["RuPaul", "Larry Tee", "Lahoma Van Zandt"],
     rooms: ["Downtown Dukes and Divas", "Pyramid Club", "World of Wonder"],
+    // On film (Lisa, 13 Dec 2026: "combine 'xxx work' of people with a video box next to it, like we did with marlene. apply
+    // to all"): work beside On film. Embeddable, checked with YouTube oEmbed 13 Dec 2026.
+    videos: [
+      { id: "itg0gwvwWD8", title: "Going to the first World of Wonder headquarters (1988)" },
+      { id: "duFc7g7TEzU", title: "Nelson Sullivan's World of Wonder: Pride (WOW Presents)" },
+      { id: "N6HvEQW69BU", title: "Susanne Bartsch and Billy Beyond at the Pyramid Club" },
+      { id: "6Mwl4r7FHKE", title: "The Tunnel in the 1980s" },
+      { id: "sY9LW3Npw-A", title: "Voguing at the Love Ball (1989)" },
+      { id: "SAhZBOh_mHI", title: "Nelson's BBC interview on Avenue A" },
+      { id: "6t0kPyTeZps", title: "Nelson's last tape, 3 July 1989" },
+    ],
+    playlist: "https://www.youtube.com/playlist?list=PLSL8RLnQQf4g",
+    workVideos: {
+      "Nelson Sullivan's World of Wonder": "duFc7g7TEzU",
+      "Nelson Sullivan's video diaries": "6t0kPyTeZps",
+    },
     said: [
       { episode: "s01e02", who: "Michael Musto", time: "00:38:17", quote: "Nelson, of course, is the brilliant late videographer who documented the 1980s. He had access. I would bring him everywhere I went." },
       { episode: "s01e02", who: "Michael Musto", time: "00:38:35", quote: "Lahoma and RuPaul all moved to New York and lived with Nelson. And Lady Bunny was part of that." },
@@ -328,6 +475,21 @@ export const MEMORIAM: Record<string, Memoriam> = {
     ],
     liftedUp: [],
     rooms: ["Mudd Club", "Club 57", "Fun Gallery", "Palladium"],
+    // On film (Lisa, 13 Dec 2026: "combine 'xxx work' of people with a video box next to it, like we did with marlene. apply
+    // to all"): work beside On film. Embeddable, checked with YouTube oEmbed 13 Dec 2026.
+    videos: [
+      { id: "WivuRBy2930", title: "Jean-Michel on graffiti (1983)" },
+      { id: "5k0qMxpeUSI", title: "Jean-Michel interviewed in 1985" },
+      { id: "ED1fL1YpPEs", title: "A rare Jean-Michel Basquiat interview (1986)" },
+      { id: "pZ6qzDnQzGI", title: "Downtown 81 - trailer" },
+      { id: "Z2ytkFDzdbk", title: "Jean-Michel Basquiat (1960-1988) by Paul Tschinkel" },
+      { id: "1FTauL9vn4E", title: "Jeffrey Deitch on Jean-Michel (c. 1988)" },
+      { id: "Ds8kJo25uZQ", title: "Inside King Pleasure, the family's Basquiat show" },
+    ],
+    playlist: "https://www.youtube.com/playlist?list=PLSC51DC86kLk",
+    workVideos: {
+      "Downtown 81": "pZ6qzDnQzGI",
+    },
     said: [
       { episode: "s02e11", who: "Richard Boch", time: "00:24:16", quote: "He was another one of those kids. They were still teenagers then. He was a sweet kid. He was always on the dance floor, always at the DJ booth asking what they were playing." },
       { episode: "s02e11", who: "Richard Boch", time: "00:24:38", quote: "We would bum-rush him out the door because he was spray painting the bathroom. He would come back the next day with a sad face with a little smirk attached to it. We would let him back in." },
@@ -411,6 +573,15 @@ export const MEMORIAM: Record<string, Memoriam> = {
     ],
     liftedUp: ["Johnny Dynell"],
     rooms: ["Mudd Club", "Danceteria", "Palladium"],
+    // On film (Lisa, 13 Dec 2026: "combine 'xxx work' of people with a video box next to it, like we did with marlene. apply
+    // to all"): work beside On film. Embeddable, checked with YouTube oEmbed 13 Dec 2026.
+    videos: [
+      { id: "iWa-hE8KeQk", title: "Haoui Montaug and Anita Sarko's No Entiendes at the Palladium" },
+      { id: "VwQiUHQrth8", title: "Haoui Montaug, Anita Sarko and Kristi Rose" },
+      { id: "Uhq5GqEdKwc", title: "Anita Sarko on being a DJ, a music management class" },
+      { id: "AJ2-5e_N__U", title: "Anita Sarko farewell" },
+    ],
+    playlist: "https://www.youtube.com/playlist?list=PLIUir7TI8EDw",
     said: [
       { episode: "s01e02", who: "Michael Musto", time: "00:42:48", quote: "Anita, of course, was a legendary DJ as well as a writer. I loved her DJing because she wanted to elevate the crowd. She never pandered. She didn't care if they weren't dancing." },
       { episode: "s02e11", who: "Richard Boch", time: "00:35:46", quote: "No one could stop it like Anita. No one could clear a dance floor." },
@@ -438,6 +609,14 @@ export const MEMORIAM: Record<string, Memoriam> = {
     ],
     liftedUp: [],
     rooms: ["Mortimer's", "Metropolitan Museum of Art"],
+    // On film (Lisa, 13 Dec 2026: "combine 'xxx work' of people with a video box next to it, like we did with marlene. apply
+    // to all"): work beside On film. Embeddable, checked with YouTube oEmbed 13 Dec 2026.
+    videos: [
+      { id: "GgtwdrfYwRg", title: "Brooke Astor: her life and jewels" },
+      { id: "8JdUgZd8jHA", title: "The Last Mrs. Astor (Palm Beach Post)" },
+      { id: "EdFjReKIH0U", title: "Mrs. Astor (Rancho Mirage Writers Festival)" },
+    ],
+    playlist: "https://www.youtube.com/playlist?list=PLEXIcg8ThNVY",
     said: [
       { episode: "s06e08", who: "James St. James", time: "00:22:46", quote: "When he died, he left her a hundred million and said, your job is to spread it around and be Glinda the Good Witch of New York City. Which she was." },
       { episode: "s06e08", who: "William Norwich", time: "00:22:05", quote: "The hierarchy, the beehive, has always existed, and there's always been the queen. And Mrs. Astor found herself at the top of it." },
@@ -463,6 +642,20 @@ export const MEMORIAM: Record<string, Memoriam> = {
     ],
     liftedUp: [],
     rooms: ["The Factory", "Max's Kansas City"],
+    // On film (Lisa, 13 Dec 2026: "combine 'xxx work' of people with a video box next to it, like we did with marlene. apply
+    // to all"): work beside On film. Embeddable, checked with YouTube oEmbed 13 Dec 2026.
+    videos: [
+      { id: "OW69K9ZYtys", title: "Edie's Screen Test for Andy Warhol" },
+      { id: "xe1qWteeEhk", title: "Edie Sedgwick interviewed" },
+      { id: "Kd-I4vbz7ps", title: "Edie in the PBS American Masters Andy Warhol documentary" },
+      { id: "ryLkY3bzSCg", title: "Ciao! Manhattan - trailer" },
+      { id: "_ncizrSojkU", title: "Edie: Girl on Fire (2010)" },
+    ],
+    playlist: "https://www.youtube.com/playlist?list=PLT-6Tq-DYj80",
+    workVideos: {
+      "Ciao! Manhattan": "ryLkY3bzSCg",
+      "Edie: An American Biography": "_ncizrSojkU",
+    },
     said: [
       { episode: "s06e01", who: "James St. James", time: "00:03:44", quote: "I was obsessed with Edie Sedgwick. I was obsessed with the idea of It Girls. And I thought, well, why can't there be It Boys?" },
       { episode: "s01e03", who: "James St. James", time: "00:06:30", quote: "I was looking for someone to be Edie to my Andy." },
@@ -489,6 +682,14 @@ export const MEMORIAM: Record<string, Memoriam> = {
     ],
     liftedUp: ["Stephen Saban", "Michael Musto", "Michael Schmidt", "Bill Cunningham"],
     rooms: ["Details", "SoHo Weekly News", "Love Ball"],
+    // On film (Lisa, 13 Dec 2026: "combine 'xxx work' of people with a video box next to it, like we did with marlene. apply
+    // to all"): work beside On film. Embeddable, checked with YouTube oEmbed 13 Dec 2026.
+    videos: [
+      { id: "Bs3gsKkQfxI", title: "The rise and fall of Details magazine" },
+    ],
+    workVideos: {
+      "Details": "Bs3gsKkQfxI",
+    },
     said: [
       { episode: "s02e06", who: "Michael Schmidt", time: "00:08:47", quote: "The crowds part, and Annie saunters in, because Annie was the queen of us all, running Details Magazine." },
       { episode: "s02e06", who: "Michael Schmidt", time: "00:08:27", quote: "It was Annie Flanders. And she said, would you like to come inside? I was 19, 20, something like that. And she grabs me by the hand." },
@@ -545,6 +746,19 @@ export const MEMORIAM: Record<string, Memoriam> = {
     ],
     liftedUp: ["Michael Musto"],
     rooms: ["Studio 54", "Midnight Cowboy"],
+    // On film (Lisa, 13 Dec 2026: "combine 'xxx work' of people with a video box next to it, like we did with marlene. apply
+    // to all"): work beside On film. Embeddable, checked with YouTube oEmbed 13 Dec 2026.
+    videos: [
+      { id: "vS2IdfBkkj0", title: "Midnight Cowboy (1969) - trailer" },
+      { id: "CqSZxCmxc5w", title: "Midnight Cowboy: controversy and acclaim (interviews)" },
+      { id: "O_auMUZ0fxU", title: "Sylvia on Andy Warhol, Joe Dallesandro and Nico" },
+      { id: "6WiIJQojm04", title: "Nelson Sullivan's friend, Sylvia Miles" },
+      { id: "8qZw9CmdCdQ", title: "Wall Street (1987) - trailer" },
+    ],
+    playlist: "https://www.youtube.com/playlist?list=PLHlsZmQl1qak",
+    workVideos: {
+      "Wall Street": "8qZw9CmdCdQ",
+    },
     said: [
       { episode: "s01e02", who: "Michael Musto", time: "00:09:07", quote: "Nobody worked a room like Sylvia, and she knew everyone. She introduced me to Bob Colacello. As a result, I started writing for Interview." },
       { episode: "s01e02", who: "Michael Musto", time: "00:48:57", quote: "She didn't like that he called her a gatecrasher in a review. She never crashed. She was invited to everything." },
@@ -636,6 +850,24 @@ export const MEMORIAM: Record<string, Memoriam> = {
     ],
     liftedUp: [],
     rooms: ["Club 57", "Pyramid Club", "Mudd Club", "Palladium", "Mondo New York"],
+    // On film (Lisa, 13 Dec 2026: "combine 'xxx work' of people with a video box next to it, like we did with marlene. apply
+    // to all"): work beside On film. Embeddable, checked with YouTube oEmbed 13 Dec 2026.
+    videos: [
+      { id: "EZUKkaNsBLI", title: "The amazing John Sex, interviewed in 1986" },
+      { id: "Yw0wBPnjpp8", title: "Hustle with My Muscle (1986)" },
+      { id: "3BEEA2-LSkQ", title: "Rock Your Body" },
+      { id: "KXpJ0bM5zbM", title: "The Cars - Hello Again (John Sex in the video)" },
+      { id: "WBgFK83tysU", title: "Mondo New York - trailer" },
+      { id: "e4zDaWVtdnk", title: "Kestutis Nakas, John Sex and Wendy Wild" },
+      { id: "N4b5fY2-bpU", title: "John Sex, a profile" },
+    ],
+    playlist: "https://www.youtube.com/playlist?list=PLFNgq_nY7KXo",
+    workVideos: {
+      "John Sex – 'Hustle with My Muscle'": "Yw0wBPnjpp8",
+      "John Sex – 'Rock Your Body'": "3BEEA2-LSkQ",
+      "The Cars – 'Hello Again' video": "KXpJ0bM5zbM",
+      "Mondo New York": "WBgFK83tysU",
+    },
     said: [
       { episode: "s04e07", who: "James St. James", time: "00:40:51", quote: "There needs to be a John Sex retrospective or documentary, because he was the king of downtown with that hair, and he was such a nice, friendly, fun guy." },
       { episode: "s04e07", who: "Trey Speegle", time: "00:40:32", quote: "John was really fun and really funny." },
@@ -1396,6 +1628,14 @@ export const MEMORIAM: Record<string, Memoriam> = {
     ],
     liftedUp: ["Connie Fleming", "Zaldy"],
     rooms: ["Boy Bar", "Hot Peaches"],
+    // On film (Lisa, 13 Dec 2026: "combine 'xxx work' of people with a video box next to it, like we did with marlene. apply
+    // to all"): work beside On film. Embeddable, checked with YouTube oEmbed 13 Dec 2026.
+    videos: [
+      { id: "zdGv0iaNO9s", title: "Her nightclub show at Boy Bar" },
+      { id: "6ZFqVySCCVs", title: "At the Wigstock benefit (1987)" },
+      { id: "P5Ju3ZjOk8I", title: "International Chrysis - Rebel Rebel" },
+    ],
+    playlist: "https://www.youtube.com/playlist?list=PLPo7qNIX9620",
     said: [
       { episode: "s02e05", who: "Connie Fleming", time: "00:21:04", quote: "She started to perform and it was a complete lesson. A glamour goddess and a star. At rehearsal, in plain clothes, nothing, and it was still there." },
       { episode: "s02e05", who: "Connie Fleming", time: "00:20:16", quote: "She was a judge for the second Miss Boy Bar. And I didn't know of her. I didn't know who she was." },
@@ -1496,6 +1736,13 @@ export const MEMORIAM: Record<string, Memoriam> = {
     ],
     liftedUp: ["Nikki Haskell"],
     rooms: ["Studio 54", "The Underground", "The Nikki Haskell Show"],
+    // On film (Lisa, 13 Dec 2026: "combine 'xxx work' of people with a video box next to it, like we did with marlene. apply
+    // to all"): work beside On film. Embeddable, checked with YouTube oEmbed 13 Dec 2026.
+    videos: [
+      { id: "5aaiI8osupg", title: "Egon von Furstenberg interviewed in 1996" },
+      { id: "6Uc_lVCd6cc", title: "His haute couture show, Rome, fall 2004" },
+    ],
+    playlist: "https://www.youtube.com/playlist?list=PLIsxHIAbta3A",
     said: [
       { episode: "s02e04", who: "Nikki Haskell", time: "00:08:02", quote: "Egon von Furstenberg came to me and he said, listen, I would like for you to be my co-host of this TV show. They wanted to shoot it in a studio. I said, I want to shoot it at Studio 54. So we shot the first show at Studio 54." },
       { episode: "s02e04", who: "Nikki Haskell", time: "00:23:58", quote: "Egon and I gave a party every Friday night at the Underground, and it would either be for a movie premiere or I gave a party for Erik Estrada." },
@@ -1571,6 +1818,19 @@ export const MEMORIAM: Record<string, Memoriam> = {
     ],
     liftedUp: ["Man Parrish"],
     rooms: ["Max's Kansas City", "CBGB", "New Wave Vaudeville", "Hotel Chelsea"],
+    // On film (Lisa, 13 Dec 2026: "combine 'xxx work' of people with a video box next to it, like we did with marlene. apply
+    // to all"): work beside On film. Embeddable, checked with YouTube oEmbed 13 Dec 2026.
+    videos: [
+      { id: "af5-9sYpdJY", title: "An American Family, episode 1 (PBS, 1973)" },
+      { id: "3958r7GC2ao", title: "Lance Loud with Dick Cavett" },
+      { id: "0AKoeyfjBRQ", title: "The Mumps - Anyone But You" },
+      { id: "NZ6e1fbtp1E", title: "The Mumps live at CBGB" },
+    ],
+    playlist: "https://www.youtube.com/playlist?list=PLRyoaJpYZEvk",
+    workVideos: {
+      "An American Family": "af5-9sYpdJY",
+      "Mumps (band)": "0AKoeyfjBRQ",
+    },
     said: [
       { episode: "s04e10", who: "Ann Magnuson", time: "00:12:44", quote: "You couldn't help but love the guy. He was so charismatic, so much fun." },
       { episode: "s04e10", who: "Ann Magnuson", time: "00:13:10", quote: "Lance seemed like a kindred spirit, as well as his friend Kristian Hoffman." },
@@ -1606,6 +1866,17 @@ export const MEMORIAM: Record<string, Memoriam> = {
     ],
     liftedUp: ["Patti Smith"],
     rooms: ["The Mineshaft", "The Kitchen", "Holly Solomon Gallery", "Nell's"],
+    // On film (Lisa, 13 Dec 2026: "combine 'xxx work' of people with a video box next to it, like we did with marlene. apply
+    // to all"): work beside On film. Embeddable, checked with YouTube oEmbed 13 Dec 2026.
+    videos: [
+      { id: "Gv0kKbfwPpI", title: "Patti Smith on meeting Robert (Louisiana Channel)" },
+      { id: "oh8HMqkgZ0g", title: "Robert Mapplethorpe at the Guggenheim, by Paul Tschinkel" },
+      { id: "KrVYqB0geMo", title: "Mapplethorpe: Look at the Pictures - trailer" },
+    ],
+    playlist: "https://www.youtube.com/playlist?list=PLDYwsp86Fdsc",
+    workVideos: {
+      "Mapplethorpe: Look at the Pictures": "KrVYqB0geMo",
+    },
     said: [
       { episode: "s01e06", who: "Waltpaper", time: "00:15:01", quote: "I was pretty green and pretty dumb when it came to nightlife culture in New York. I knew about Robert Mapplethorpe and I knew about Jean-Michel Basquiat, and I was an artist and I liked dancing and I loved culture." },
       { episode: "s01e06", who: "Waltpaper", time: "00:27:03", quote: "I was 18 years old. My idols were Robert Mapplethorpe and Jean-Michel Basquiat. I was like, I'm 18, I have an art studio in the hottest club in town." },
@@ -1658,6 +1929,14 @@ export const MEMORIAM: Record<string, Memoriam> = {
     ],
     liftedUp: ["Lauren Bacall", "Edie Sedgwick", "André Leon Talley"],
     rooms: ["Harper's Bazaar", "Vogue", "Metropolitan Museum of Art"],
+    // On film (Lisa, 13 Dec 2026: "combine 'xxx work' of people with a video box next to it, like we did with marlene. apply
+    // to all"): work beside On film. Embeddable, checked with YouTube oEmbed 13 Dec 2026.
+    videos: [
+      { id: "AG1DlfEeJCo", title: "Diana Vreeland interviewed by Bill Boggs" },
+      { id: "f4Zxvsnwm_c", title: "Diana Vreeland: The Eye Has to Travel - trailer" },
+      { id: "0pAxljBdL-M", title: "André Leon Talley on Diana Vreeland (The Gospel According to André)" },
+    ],
+    playlist: "https://www.youtube.com/playlist?list=PLIIsX-t0EGcA",
     said: [
       { episode: "s04e07", who: "Trey Speegle", time: "00:05:39", quote: "Kezia told me about working for Mrs. Vreeland at Vogue, and I sort of got the bug in my head. They were like, you have to get out of here, you have to come to New York if you want to work in publishing." },
       { episode: "s06e08", who: "William Norwich", time: "00:38:42", quote: "When I got my column, Diana Vreeland's grandson had her call me. One day I answered the phone, and it was: Is this Mr. Norwich? It's Mrs. Vreeland." },
@@ -1747,6 +2026,13 @@ export const MEMORIAM: Record<string, Memoriam> = {
     ],
     liftedUp: ["Naomi Campbell", "John Galliano"],
     rooms: ["Love Ball", "House of Field ball", "Interview magazine", "Savannah College of Art and Design"],
+    // On film (Lisa, 13 Dec 2026: "combine 'xxx work' of people with a video box next to it, like we did with marlene. apply
+    // to all"): work beside On film. Embeddable, checked with YouTube oEmbed 13 Dec 2026.
+    videos: [
+      { id: "vVlmI3hZAwQ", title: "André on why dressing well is a moral code" },
+      { id: "KzZkVGCY5rY", title: "The Gospel According to André - trailer" },
+      { id: "EFbHZ0fi328", title: "The Gospel According to André - New York society" },
+    ],
     said: [
       { episode: "s02e01", who: "Michelle Visage", time: "00:32:21", quote: "The judges were like Marc Jacobs and people like that, judging this Love Ball. And I remember André Leon Talley and Leigh Bowery." },
       { episode: "s02e03", who: "Susanne Bartsch", time: "00:42:39", quote: "The panel of judges was all celebs: Cindy Crawford, Jean-Paul Gaultier, Iman, André Leon Talley. They were all notable people." },
@@ -1773,6 +2059,12 @@ export const MEMORIAM: Record<string, Memoriam> = {
     ],
     liftedUp: ["Jerry Hall", "Grace Jones", "Pat Cleveland", "Tina Chow", "Jessica Lange"],
     rooms: ["Fiorucci", "Studio 54"],
+    // On film (Lisa, 13 Dec 2026: "combine 'xxx work' of people with a video box next to it, like we did with marlene. apply
+    // to all"): work beside On film. Embeddable, checked with YouTube oEmbed 13 Dec 2026.
+    videos: [
+      { id: "uwq_zQQ2BgU", title: "Antonio Lopez in 1986 (Videofashion)" },
+      { id: "aVd8Kgxy4io", title: "Antonio Lopez 1970: Sex Fashion & Disco - trailer" },
+    ],
     said: [
       { episode: "s01e10", who: "Joey Arias", time: "00:13:13", quote: "It was Antonio Lopez who became the artistic director in '76, '77, and he would put Pat Cleveland, Jerry Hall, in the window to model the look. So that became the first windows of Fiorucci with live mannequins. No one ever saw that before." },
       { episode: "s01e10", who: "Joey Arias", time: "00:57:56", quote: "I remember Antonio Lopez was one of the art directors for the opening. We were in the front, with Fiorucci, all the Italians, squashing with Antonio trying to get in. And when they opened the velvet rope, we were the first ones walking in. It was like the Palace of Versailles." },
@@ -1798,6 +2090,17 @@ export const MEMORIAM: Record<string, Memoriam> = {
     ],
     liftedUp: [],
     rooms: ["Pete's Hotel", "Edith's Shopping Bag"],
+    // On film (Lisa, 13 Dec 2026: "combine 'xxx work' of people with a video box next to it, like we did with marlene. apply
+    // to all"): work beside On film. Embeddable, checked with YouTube oEmbed 13 Dec 2026.
+    videos: [
+      { id: "z1DU0Vs2pq0", title: "Pink Flamingos (1972) - trailer" },
+      { id: "b1f9NXNPwsQ", title: "Polyester (1981) - trailer" },
+      { id: "E-lJjOY48hk", title: "Edith Massey interviewed, and a song" },
+    ],
+    workVideos: {
+      "Pink Flamingos": "z1DU0Vs2pq0",
+      "Polyester": "b1f9NXNPwsQ",
+    },
     said: [
       { episode: "s06e08", who: "William Norwich", time: "00:04:07", quote: "Hurrah, seeing Divine and a pig in the crib. More eggs, more eggs, more eggs! The Egg Lady and Divine herself." },
     ],
@@ -1822,6 +2125,18 @@ export const MEMORIAM: Record<string, Memoriam> = {
     ],
     liftedUp: [],
     rooms: ["The Factory", "Reno Sweeney", "Club 57"],
+    // On film (Lisa, 13 Dec 2026: "combine 'xxx work' of people with a video box next to it, like we did with marlene. apply
+    // to all"): work beside On film. Embeddable, checked with YouTube oEmbed 13 Dec 2026.
+    videos: [
+      { id: "zEDmwUxndqI", title: "Trash (1970) with Joe Dallesandro" },
+      { id: "qgifLGWfaH8", title: "Women in Revolt (1971) - trailer" },
+      { id: "U5wuwngAXGA", title: "Holly Woodlawn interviewed" },
+      { id: "je9_7Mjs4IA", title: "Holly on The Joan Rivers Show (1993)" },
+    ],
+    workVideos: {
+      "Trash": "zEDmwUxndqI",
+      "Women in Revolt": "qgifLGWfaH8",
+    },
     said: [
       { episode: "s01e02", who: "Michael Musto", time: "00:55:24", quote: "I was in A Sound of Muzak by Marc Shaiman and Scott Wittman. Holly Woodlawn was Maria von Trapp at Club 57." },
       { episode: "s01e06", who: "James St. James", time: "00:22:33", quote: "Boy Bar was taking on the idea of self-branding, the drag queen as a personality, in the vein of Divine and Holly Woodlawn. It wasn't just female impersonation." },
@@ -1904,6 +2219,16 @@ export const MEMORIAM: Record<string, Memoriam> = {
     ],
     liftedUp: [],
     rooms: [],
+    // On film (Lisa, 13 Dec 2026: "combine 'xxx work' of people with a video box next to it, like we did with marlene. apply
+    // to all"): work beside On film. Embeddable, checked with YouTube oEmbed 13 Dec 2026.
+    videos: [
+      { id: "PszLxP38Sjc", title: "Grease (1978) - trailer" },
+      { id: "wBqsMnKUP6A", title: "Allan Carr in one of his last interviews" },
+      { id: "6jC7ltHHsek", title: "The Fabulous Allan Carr (2018) - trailer" },
+    ],
+    workVideos: {
+      "Grease": "PszLxP38Sjc",
+    },
     said: [
       { episode: "s02e04", who: "Nikki Haskell", time: "00:42:31", quote: "I very rarely went back to LA. But when I did go back, I was very close to Allan Carr." },
       { episode: "s02e04", who: "James St. James", time: "00:42:41", quote: "He was fun. He was a fun one." },
@@ -1992,6 +2317,16 @@ export const MEMORIAM: Record<string, Memoriam> = {
     ],
     liftedUp: ["Spandau Ballet"],
     rooms: ["Blitz Club", "Billy's", "Camden Palace"],
+    // On film (Lisa, 13 Dec 2026: "combine 'xxx work' of people with a video box next to it, like we did with marlene. apply
+    // to all"): work beside On film. Embeddable, checked with YouTube oEmbed 13 Dec 2026.
+    videos: [
+      { id: "UMPC8QJF6sI", title: "Visage - Fade to Grey" },
+      { id: "uS9hfBF1Gb8", title: "Steve Strange and the Blitz Club (Soul Boys of the Western World)" },
+      { id: "uJZ5iB42o7Y", title: "Steve Strange on Good Morning Britain (1983)" },
+    ],
+    workVideos: {
+      "Fade to Grey": "UMPC8QJF6sI",
+    },
     said: [
       { episode: "s02e03", who: "Susanne Bartsch", time: "00:15:30", quote: "The Blitz was in Covent Garden, on a Monday of all nights. And then Steve took that, it was just incredible. The movement was called the New Romantics. And every week people had a completely new look." },
       { episode: "s02e03", who: "Fenton Bailey", time: "00:16:13", quote: "To this day, Steve Strange's Fade to Grey is one of my favorite singles. It's so good." },
@@ -2017,6 +2352,17 @@ export const MEMORIAM: Record<string, Memoriam> = {
     ],
     liftedUp: [],
     rooms: ["The Factory"],
+    // On film (Lisa, 13 Dec 2026: "combine 'xxx work' of people with a video box next to it, like we did with marlene. apply
+    // to all"): work beside On film. Embeddable, checked with YouTube oEmbed 13 Dec 2026.
+    videos: [
+      { id: "g0g6jEUSxhw", title: "Candy Darling on happiness (1970)" },
+      { id: "OAfgnzGSU-8", title: "Jackie Curtis and Candy Darling rehearse Vain Victory (1971)" },
+      { id: "qgifLGWfaH8", title: "Women in Revolt (1971) - trailer" },
+      { id: "jkSeQ_xCKzU", title: "Beautiful Darling (2010) - trailer" },
+    ],
+    workVideos: {
+      "Women in Revolt": "qgifLGWfaH8",
+    },
     said: [
       { episode: "s04e10", who: "Ann Magnuson", time: "00:13:10", quote: "They went to this play that I think Candy Darling was in. It might have been Vain Victories, that Jackie Curtis wrote. We saw footage of this crazy, exciting, thrilling, very hip and very unsquare world of alternative theater, with these drag performers." },
       { episode: "s04e10", who: "Ann Magnuson", time: "00:19:23", quote: "The first time I saw men in drag, it was one of the pages for a film you could rent: Women in Revolt. With Candy Darling, Jackie Curtis and Holly Woodlawn. And I remember so clearly: what are those?" },
@@ -2042,6 +2388,13 @@ export const MEMORIAM: Record<string, Memoriam> = {
     ],
     liftedUp: [],
     rooms: ["Christopher Street Piers"],
+    // On film (Lisa, 13 Dec 2026: "combine 'xxx work' of people with a video box next to it, like we did with marlene. apply
+    // to all"): work beside On film. Embeddable, checked with YouTube oEmbed 13 Dec 2026.
+    videos: [
+      { id: "18X5dBp06Qs", title: "Art, AIDS and New York in the 80s (VICE, full film)" },
+      { id: "VQQQY-NXkJY", title: "Wojnarowicz (2020) - trailer" },
+      { id: "ZvWBZjOZyio", title: "History Keeps Me Awake at Night, Whitney Museum" },
+    ],
     said: [
       { episode: "s02e07", who: "Jenny Talia", time: "00:13:29", quote: "My mother worked with one of her friends. I think it was Pier 30, I'm going to forget which pier it was, David Wojnarowicz, the pier that he had. Artists kind of just took it over. My mother did a whole project there and created Andy Warhol in a casket with an IV of Campbell Soup." },
       { episode: "s01e10", who: "Fenton Bailey", time: "01:07:41", quote: "Have you seen the Wojnarowicz film? We need to send you the David Wojnarowicz film. I would really like for you to see it." },
@@ -2089,6 +2442,18 @@ export const MEMORIAM: Record<string, Memoriam> = {
     ],
     liftedUp: [],
     rooms: ["Continental Baths", "The World"],
+    // On film (Lisa, 13 Dec 2026: "combine 'xxx work' of people with a video box next to it, like we did with marlene. apply
+    // to all"): work beside On film. Embeddable, checked with YouTube oEmbed 13 Dec 2026.
+    videos: [
+      { id: "jOg4TxWUiQA", title: "Frankie on the Warehouse and Def Mix (Red Bull Music Academy)" },
+      { id: "CAUryfrRtPU", title: "Frankie Knuckles tells it like it is" },
+      { id: "SCE57bwb27M", title: "Frankie Knuckles - Your Love" },
+      { id: "GSkr53xfFwg", title: "Frankie Knuckles - The Whistle Song" },
+    ],
+    workVideos: {
+      "Frankie Knuckles – 'Your Love'": "SCE57bwb27M",
+      "Frankie Knuckles – 'The Whistle Song'": "GSkr53xfFwg",
+    },
     said: [
       { episode: "s03e08", who: "Larry Tee", time: "00:29:32", quote: "I thought since all the DJs went on to make $2 million, I had missed the boat somehow with Frankie Knuckles and David Morales and all that." },
       { episode: "s03e08", who: "James St. James", time: "00:53:15", quote: "The whole idea of being famous for being a DJ as a persona, as opposed to just the beats, because you had Frankie Knuckles, you had Larry Levan, you had David DePino and David Morales." },
@@ -3080,6 +3445,104 @@ export const MEMORIAM: Record<string, Memoriam> = {
   },
   // Lisa, 21 Nov 2026: "i think stephen saban is dead, check". He died on 26 June 2018. Facts: New York Times obituary
   // (Alex Williams, 20 Jul 2018, "Stephen Saban, Chronicler of New York Night Life, Dies at 72"). No Wikipedia article.
+  // Lisa, 13 Dec 2026 (thread "Build a standout Marlene Dietrich page"): "special attention on marlene dietrich - include
+  // elektrocouture marlene dress and add arte documentary to the playlist". Facts: Wikipedia "Marlene Dietrich" (dates, films,
+  // war work, stage years, death and burial); the dress: elektrocouture.com/collections/marlene.html, Google Arts & Culture
+  // "The dress Marlene Dietrich dreamed of" (VDMD with ElektroCouture: the 1958 letters to Jean Louis, 151 LEDs, 2,371
+  // crystals, ARTE film 7 May 2017), fashionweek.berlin "The Marlene Dietrich Dress" (Anja Dragan, Forster Rohner, Osram).
+  // Where the dress was on show (Lisa, 13 Dec 2026: "check where else the marlene dress was on display"): I Heart Berlin
+  // 6 Jul 2017 (ElektroCouture's exhibition at Bikini Berlin, Fashion Week, to 8 Jul 2017); elektrocouture.com press posts
+  // 20 Jan 2019 (Google Berlin office), 12 Feb 2019 (Google Arts & Culture), 16 Jun 2019 (Wired to Wear, MSI Chicago; WTTW
+  // 30 Apr 2019, Blooloop 25 Mar 2019: through May 2020), 11 Nov 2020 (Fashion?!, Landesmuseum Württemberg; ETN: 24 Oct
+  // 2020 - 25 Apr 2021).
+  // Two guest moments, both James St. James (S04E01 Daphne Guinness, S04E11 Elyssa Maxx Goodman). Wikidata Q4612.
+  // Story text never says "Morocco" or "The Blue Angel" on its own: those words link the country and the Blue Angel club.
+  "marlene-dietrich": {
+    born: "1901",
+    died: "1992",
+    diedLine: "Died 6 May 1992 in her flat on Avenue Montaigne in Paris, aged 90",
+    first: "Marlene",
+    story:
+      "The Berlin actress and singer who became Lola Lola in Der blaue Engel, went to Hollywood with Josef von Sternberg and, in her first film there, walked through a nightclub crowd in top hat and tails and kissed a woman on the mouth. She said no to the Nazis, sang for the Allied troops, then spent twenty years on stage from Las Vegas to Broadway. On Night Fever she is James St. James's picture of cool: the tuxedo, the walk, the crowd at her feet.",
+    timeline: [
+      ["1901", "Born Marie Magdalene Dietrich on 27 December in Schöneberg, Berlin"],
+      ["1920s", "On the stage and in films in Berlin, and out at the city's gay bars and drag balls"],
+      ["1930", "Lola Lola in Der blaue Engel sings Falling in Love Again; Paramount takes her to Hollywood"],
+      ["1930", "Her first Hollywood film, with Gary Cooper: she sings in white tie and tails, kisses a woman, and gets her only Oscar nomination"],
+      ["1939", "Destry Rides Again brings her back; she becomes an American citizen"],
+      ["1944", "Sings for the Allied troops with the USO in Italy, France and Germany, and records Lili Marleen"],
+      ["1947", "The Medal of Freedom, and later the French Légion d'honneur, for her war work"],
+      ["1953", "Opens her stage show at the Sahara in Las Vegas in Jean Louis's beaded \"nude\" dress"],
+      ["1957", "Witness for the Prosecution, for Billy Wilder"],
+      ["1958", "Writes to Jean Louis about a dress that should glow, lit from a plate on the sole of her shoe - nobody can make it yet"],
+      ["1968", "A special Tony Award for her Broadway show"],
+      ["1978", "Her last film, Just a Gigolo, with David Bowie"],
+      ["1984", "Maximilian Schell's documentary Marlene: she lets him tape her voice, never her face"],
+      ["1992", "Dies on 6 May in Paris, aged 90, and is buried in Schöneberg, Berlin, near her mother"],
+      ["2017", "ElektroCouture makes the glowing dress from her letters, 25 years after her death"],
+      ["2019", "Her dress goes on show in Chicago, in Wired to Wear at the Museum of Science and Industry"],
+    ],
+    liftedUp: [],
+    rooms: ["Berlin", "Hollywood", "Las Vegas", "Paris"],
+    also: { heading: "Around her on the show", names: ["Daphne Guinness", "David LaChapelle", "Robert Preston", "Gene Malin", "Pansy Craze", "David Bowie"] },
+    said: [
+      { episode: "s04e11", who: "James St. James", time: "00:26:53", context: "Elyssa describes a pansy performance: a tuxedo, catty, elegant and poised, swishing a handkerchief", quote: "Marlene Dietrich in Morocco, where she's working the crowd in her tuxedo." },
+      { episode: "s04e01", who: "James St. James", time: "00:45:05", context: "Fenton calls Daphne Guinness's work bold and full of references", quote: "Well, when you look at Time, the video for it that came out, you see Marlene Dietrich, you see some Morocco, you see also so many things that are going on there." },
+    ],
+    look: {
+      heading: "The dress Marlene dreamed of",
+      text: "In 1958 Marlene wrote to her designer Jean Louis: \"The most important thing is effect. We have to find a way to make the dress glow.\" She wanted lights hidden under the petals and a wire to a plate on the sole of her shoe, so she could switch them on from the stage floor. Nobody could make it then. In 2017, 25 years after her death, the Berlin fashion-tech studio ElektroCouture found the letters in the Deutsche Kinemathek's Marlene Dietrich Collection and built the dress, with the designer Anja Dragan: tulle embroidered with LEDs by Forster Rohner, crystals made for it by Swarovski, and light patterns that change with the mood of her songs. ARTE showed the film of how it was made on 7 May 2017.",
+      facts: [
+        ["Made by", "ElektroCouture, Berlin, 2017"],
+        ["After", "Marlene's letters to Jean Louis, 1958"],
+        ["Light", "151 LEDs, 2,371 crystals, 313 flowers"],
+      ],
+      // Where it was on show. Links checked live 13 Dec 2026 in the browser: MSI's own Wired to Wear page is gone (404), so
+      // Chicago links ElektroCouture's post about it; the Landesmuseum's review page points at its Fashion?! story on Google
+      // Arts & Culture. Sources in the comment above the entry.
+      shows: [
+        { year: "2017", title: "ElektroCouture at Bikini Berlin", venue: "Bikini Berlin", city: "Berlin", dates: "Berlin Fashion Week, until 8 July 2017", note: "ElektroCouture's own exhibition in the concept mall by the Zoo." },
+        { year: "2019", title: "Google Arts & Culture", venue: "Google's Berlin office, then online", city: "Berlin", dates: "January 2019; online since February 2019", note: "Taken into the collection with the story The dress Marlene Dietrich dreamed of.", href: "https://artsandculture.google.com/story/the-dress-marlene-dietrich-dreamed-of/ugJSD_ILhUGPIg" },
+        { year: "2019", title: "Wired to Wear", venue: "Museum of Science and Industry", city: "Chicago", dates: "Spring 2019 – May 2020", note: "The museum's first exhibition of wearable technology.", href: "https://elektrocouture.com/marlene-dress-in-wide-to-wear-msi-chicago/" },
+        { year: "2020", title: "Fashion?! The Elements of Style", venue: "Landesmuseum Württemberg", city: "Stuttgart", dates: "24 October 2020 – 25 April 2021", note: "Baden-Württemberg's big state exhibition on what makes fashion fashion.", href: "https://artsandculture.google.com/story/kAVRnuxkrH3RPw" },
+      ],
+      layout: "c",
+      film: { id: "Icj_PfyvwSU", title: "Das letzte Kleid der Marlene Dietrich", note: "The film of how the dress was made, shown on ARTE on 7 May 2017 (in German; this upload is Deutsche Welle's, 26 minutes)." },
+      pictures: [
+        { file: "marlene-dress-curtain.webp", caption: "The Marlene dress lit from behind, on a stage in front of a curtain", credit: "Andreas Waldschütz for ElektroCouture" },
+        { file: "marlene-dress-glow.webp", caption: "The lights on, in the dark: the LEDs under the petals", credit: "ElektroCouture" },
+        { file: "marlene-dress-full.webp", caption: "The whole dress: tulle, flowers and crystals", credit: "ElektroCouture" },
+        { file: "marlene-dress-flowers.webp", caption: "Close up: the 3D-printed and laser-cut flowers and the crystals", credit: "ElektroCouture" },
+      ],
+    },
+    videos: [
+      { id: "DBbW8WTLgxU", title: "Morocco (1930): the tuxedo scene James talks about" },
+      { id: "GYXg7LlzyO8", title: "Falling in Love Again (Der blaue Engel, 1930)" },
+      { id: "dLlDUhRTTe0", title: "Morocco (1930), her Hollywood debut - the whole film" },
+      { id: "Vu3bd6e815k", title: "Destry Rides Again (1939), trailer" },
+      { id: "zPxEstCY0Ps", title: "Lili Marleen" },
+      { id: "kveooWmqqr8", title: "Where Have All the Flowers Gone? (live TV, 1963)" },
+      { id: "GMlJfiA2u7Y", title: "Witness for the Prosecution (1957), trailer" },
+      { id: "aJXrtpq5OF0", title: "Her London TV show (1972)" },
+      { id: "yyvECYtrhDM", title: "Just a Gigolo (1978) with David Bowie" },
+      { id: "Aka-E16zDvE", title: "Marlene (1984), Maximilian Schell's film, trailer" },
+      { id: "zPcOdXmMNcQ", title: "Marlene on her costumes" },
+      { id: "qrNeTjVvRdA", title: "Marlene on sex symbols (Blank on Blank)" },
+    ],
+    noEpisodeList: true,
+    workVideos: {
+      "Der blaue Engel": "GYXg7LlzyO8",
+      "Marlene Dietrich – 'Falling in Love Again'": "GYXg7LlzyO8",
+      "Morocco (1930 film)": "DBbW8WTLgxU",
+      "Destry Rides Again": "Vu3bd6e815k",
+      "Marlene Dietrich – 'Lili Marleen'": "zPxEstCY0Ps",
+      "Witness for the Prosecution": "GMlJfiA2u7Y",
+      "Just a Gigolo": "yyvECYtrhDM",
+      "Marlene (1984 film)": "Aka-E16zDvE",
+    },
+    playlist: "https://www.youtube.com/playlist?list=PLWNQEz4H5YgQ",
+    wikidata: "https://www.wikidata.org/wiki/Q4612",
+  },
   "stephen-saban": {
     born: "1945",
     died: "2018",
@@ -3111,6 +3574,214 @@ export const MEMORIAM: Record<string, Memoriam> = {
       { episode: "s06e02", who: "Christina Visca", time: "00:14:29", quote: "That VIP room upstairs... You could always find Saban there, and Musto. Sylvia Miles, all of those people were there mixing with the A-listers." },
       { episode: "s01e03", who: "Lisa Edelstein", time: "00:48:08", quote: "Maureen Dowd had called Stephen Saban. She wanted to do a piece about the club scene and who was the it girl, and they had all recommended me." },
     ],
+  },
+  // Story names without a page, batch 1 (13 Dec 2026; Lisa 12 Dec 2026: "story names without pages should be moved to
+  // people list pages to do to be done"). Our own story boxes name them; no guest names them on the show, so no quote
+  // wall (the transcripts of all 63 episodes were searched for each name and nickname, 13 Dec 2026).
+  // Ruth Polsky - Wikipedia (read 13 Dec 2026); the Nelson Sullivan tape is on the Danceteria club night.
+  "ruth-polsky": {
+    born: "1954",
+    died: "1986",
+    diedLine: "Died 7 September 1986 outside the Limelight in New York, hit by a taxi, aged 31",
+    story:
+      "The booker who brought British new wave to New York. At Hurrah and then Danceteria she gave New Order, the Smiths, the Cocteau Twins and Echo & the Bunnymen their first American shows.",
+    timeline: [
+      ["1954", "Born on 5 December in Toms River, New Jersey"],
+      ["1979", "Becomes the talent buyer at Hurrah; books Simple Minds there in October, filmed for The Old Grey Whistle Test"],
+      ["1980", "Books Joy Division's first American tour, called off when Ian Curtis dies in May"],
+      ["1981", "Brings Big Star to New York, and takes New York bands to London for the Taking Liberties show"],
+      ["1980s", "Books the bands at Danceteria and promotes shows at the Ritz: New Order, the Smiths, the Cocteau Twins, the Slits, the Raincoats"],
+      ["1983", "Pays for Sonic Youth's Kill Yr Idols recording session"],
+      ["1986", "Starts her own label, S.U.S.S., to bring British bands to America"],
+      ["1986", "Killed on 7 September outside the Limelight, when a taxi spins out of control after a crash, aged 31"],
+    ],
+    liftedUp: ["Sonic Youth", "The Slits"],
+    rooms: ["Hurrah", "Danceteria", "The Ritz", "Limelight"],
+    also: { heading: "At Danceteria with her", names: ["Jim Fouratt", "Rudolf Piper", "Haoui Montaug", "RuPaul"] },
+    said: [],
+    videos: [{ id: "ILVyrsjequY", title: "RuPaul and Ruth Polsky at Danceteria, filmed by Nelson Sullivan" }],
+  },
+  // John Perona - Wikipedia "El Morocco" (read 13 Dec 2026: born Enrione Giovanni Perona in Chiaverano near Turin, opened
+  // the club 5 October 1931 with Martín de Alzaga, moved it in January 1961, died June 1961; NYT obituary 11 June 1961) and
+  // Jerome Zerbe's 1937 book. No source found gives his birth year.
+  "john-perona": {
+    born: "",
+    died: "1961",
+    diedLine: "Died in June 1961 in New York",
+    story:
+      "The Italian who opened El Morocco as a speakeasy in 1931 and ran it for thirty years as the room for café society: blue zebra-stripe banquettes, and Jerome Zerbe's camera catching who sat on them.",
+    timeline: [
+      ["Early life", "Born Enrione Giovanni Perona in Chiaverano, near Turin; comes to New York"],
+      ["1931", "Opens El Morocco as a speakeasy at 154 East 54th Street on 5 October, with Martín de Alzaga"],
+      ["1930s", "Vernon MacFarlane gives the room its blue zebra stripes; Jerome Zerbe photographs the crowd for the papers"],
+      ["1937", "Jerome Zerbe's book John Perona's El Morocco Family Album comes out"],
+      ["1961", "Moves the club to 307 East 54th Street in January"],
+      ["1961", "Dies in June; his son Edwin takes over, then sells El Morocco to John Mills"],
+    ],
+    liftedUp: ["Jerome Zerbe"],
+    rooms: ["El Morocco"],
+    said: [],
+  },
+  // Michael Brody - Wikipedia "Paradise Garage" and NYC LGBT Historic Sites (read 13 Dec 2026: sole owner, 84 King Street
+  // Garage 1977, renamed 28 January 1978, Mel Cheren's backing, rooftop 1984, last party 26 September 1987, died about two
+  // months later after an AIDS diagnosis). Not the Michael Brody who died in 2014 (EV Grieve). Birth year not found.
+  "michael-brody": {
+    born: "",
+    died: "1987",
+    diedLine: "Died in late 1987, about two months after the Paradise Garage closed, after an AIDS diagnosis",
+    story:
+      "The man who built the Paradise Garage in an old SoHo parking garage around Richard Long's sound system and gave Larry Levan the booth for ten years. Members only, mostly Black and gay, and open to everyone who came to dance.",
+    timeline: [
+      ["1977", "Opens the 84 King Street Garage, with Mel Cheren's backing; construction parties while the work goes on"],
+      ["1978", "Opens it as the Paradise Garage on 28 January"],
+      ["1978", "Grows the room to 1,400 people"],
+      ["1982", "GMHC holds its first fundraiser, Showers, at the Garage in April"],
+      ["1984", "Adds a rooftop lounge modelled on Fire Island Pines, where he has a summer house"],
+      ["1987", "The lease runs out; the last party is on 26 September"],
+      ["1987", "Dies about two months later"],
+    ],
+    liftedUp: ["Larry Levan"],
+    rooms: ["Paradise Garage", "Fire Island"],
+    also: { heading: "At the Garage", names: ["Larry Levan", "Richard Long", "Frankie Knuckles"] },
+    said: [],
+  },
+  // André Levasseur - Monte-Carlo SBM "L'histoire du Jimmy'z" (the 1971 decor, blue night and silver light), Opéra de Paris
+  // and Artcena (born Paris 1927, Dior 1949-56, sets and costumes for more than fifty ballets, over a hundred theatre
+  // sets, revues and galas) and IMDb (died 31 January 2006 in Nanterre), read 13 Dec 2026.
+  "andre-levasseur": {
+    born: "1927",
+    died: "2006",
+    diedLine: "Died 31 January 2006 in Nanterre, near Paris, aged 78",
+    story:
+      "A Paris designer who went from Christian Dior's studio to the stage, drawing sets and costumes for ballets, operas and revues. In 1971 he did the decor of Régine's first Jimmy'z in Monte Carlo, all blue night and silver light.",
+    timeline: [
+      ["1927", "Born on 18 August in Paris; grows up in Toulouse and Cannes"],
+      ["1949", "Joins the house of Christian Dior at 22, first drawing, then cutting patterns"],
+      ["1952", "Costumes for Piège de lumière, the Grand Ballet du Marquis de Cuevas"],
+      ["1955", "Sets and costumes for Les Noces fantastiques at the Paris Opera"],
+      ["1956", "Leaves Dior after running the Boutique Couture line for the opening of the Dior boutique"],
+      ["1971", "Designs the decor of Régine's Jimmy'z in Monte Carlo, blue night and silver light"],
+      ["Later", "More than fifty ballets and a hundred theatre sets, with work at La Scala, Covent Garden and the Met"],
+      ["2006", "Dies on 31 January in Nanterre"],
+    ],
+    liftedUp: [],
+    rooms: ["Jimmy'z", "Monte Carlo", "Paris"],
+    also: { heading: "Who he worked for", names: ["Régine", "Dior"] },
+    said: [],
+  },
+  // Dan Flavin - Wikipedia (read 13 Dec 2026); the red light in Max's back room is from our Max's Kansas City page.
+  "dan-flavin": {
+    born: "1933",
+    died: "1996",
+    diedLine: "Died 29 November 1996 in Riverhead, New York, of complications of diabetes, aged 63",
+    story:
+      "The artist who made art out of shop-bought fluorescent tubes. His red light hung over the back room of Max's Kansas City, where Andy Warhol's crowd sat every night.",
+    timeline: [
+      ["1933", "Born on 1 April in Jamaica, Queens"],
+      ["1950s", "In the Air Force, studies art in Korea; then works at the Guggenheim and MoMA"],
+      ["1963", "The diagonal of May 25, 1963: one yellow fluorescent tube on the wall, his first light work"],
+      ["1964", "First show of fluorescent light, at the Green Gallery"],
+      ["1960s", "His red light fills the back room at Max's Kansas City, Mickey Ruskin's place"],
+      ["1969", "First big retrospective, at the National Gallery of Canada"],
+      ["1983", "The Dan Flavin Art Institute opens in Bridgehampton"],
+      ["1992", "Lights the Guggenheim rotunda"],
+      ["1996", "Finishes his designs for the Menil in Houston and a church in Milan two days before he dies, on 29 November"],
+    ],
+    liftedUp: [],
+    rooms: ["Max's Kansas City"],
+    also: { heading: "In the back room", names: ["Mickey Ruskin", "Andy Warhol"] },
+    said: [],
+  },
+  // Deborah Turbeville - Wikipedia (read 13 Dec 2026); Stephan Lupino's first camera is from his page (our source there),
+  // the 1985 Details party from the Gallery 98 invitation on the Area page.
+  "deborah-turbeville": {
+    born: "1932",
+    died: "2013",
+    diedLine: "Died 24 October 2013 in New York, of lung cancer, aged 81",
+    story:
+      "A fashion editor at Harper's Bazaar who turned photographer and gave fashion pictures their dark, dreamy, faded look. She lent Stephan Lupino his first camera.",
+    timeline: [
+      ["1932", "Born on 6 July in Stoneham, Massachusetts"],
+      ["1960s", "Fashion editor at Harper's Bazaar"],
+      ["1970s", "Turns photographer; her pictures bring a darker mood into fashion"],
+      ["1981", "Unseen Versailles, her book of the palace's forgotten rooms"],
+      ["Early 1980s", "Lends Stephan Lupino his first camera"],
+      ["1985", "Hosts the Details party for Stephan Lupino's work with Annie Flanders at Area, 10 April"],
+      ["2013", "Dies on 24 October in New York"],
+    ],
+    liftedUp: ["Stephan Lupino"],
+    rooms: ["Area", "Harper's Bazaar", "Details"],
+    also: { heading: "Around her", names: ["Annie Flanders"] },
+    said: [],
+  },
+  // Frank Costello - Wikipedia (read 13 Dec 2026); the Copacabana money is from our Copacabana page. Neutral facts only.
+  "frank-costello": {
+    born: "1891",
+    died: "1973",
+    diedLine: "Died 18 February 1973 in New York, after a heart attack, aged 82",
+    first: "Costello",
+    story:
+      "The mob boss the papers called the Prime Minister of the Underworld. His money stood behind the Copacabana when it opened by Central Park in 1940, with Monte Proser out front.",
+    timeline: [
+      ["1891", "Born Francesco Castiglia on 26 January in Calabria"],
+      ["1895", "Comes to East Harlem with his mother and brother"],
+      ["1920s", "In the bootleg business with Lucky Luciano"],
+      ["1934", "Mayor La Guardia has his slot machines dumped in the river"],
+      ["1940", "The Copacabana opens on 10 November at 10 East 60th Street, his money behind it"],
+      ["1951", "Testifies at the Kefauver hearings; the TV cameras show only his hands"],
+      ["1957", "Survives a shooting outside his building on 2 May, and retires"],
+      ["1973", "Dies on 18 February in New York"],
+    ],
+    liftedUp: [],
+    rooms: ["Copacabana"],
+    also: { heading: "At the Copa", names: ["Frank Sinatra", "Martin and Lewis"] },
+    said: [],
+  },
+  // Jerome Zerbe - Wikipedia (read 13 Dec 2026).
+  "jerome-zerbe": {
+    born: "1904",
+    died: "1988",
+    diedLine: "Died 19 August 1988 at home in Manhattan, aged 85",
+    story:
+      "One of the first society photographers: night after night at El Morocco in the 1930s, he shot who sat on the zebra-stripe banquettes, and the papers ran it the next morning.",
+    timeline: [
+      ["1904", "Born on 24 July in Euclid, Ohio; grows up in Cleveland"],
+      ["1928", "Graduates from Yale"],
+      ["Late 1920s", "Paints film stars' portraits in Hollywood, then picks up a camera"],
+      ["1930s", "Art director of Parade in Cleveland; Town & Country sends him to New York"],
+      ["1930s", "Staff photographer at El Morocco and the Rainbow Room; by his own account most nights at El Morocco from 1933 to 1938"],
+      ["1934", "People on Parade, his first book"],
+      ["1937", "John Perona's El Morocco Family Album"],
+      ["1940s", "Navy photographer in the war; then a Sunday column in the Mirror"],
+      ["1949", "Society editor of Town & Country until 1974"],
+      ["1988", "Dies on 19 August at home on Sutton Place"],
+    ],
+    liftedUp: [],
+    rooms: ["El Morocco"],
+    also: { heading: "Behind the camera for", names: ["John Perona"] },
+    said: [],
+  },
+  // Juan Ramos - Wikipedia "Antonio Lopez (illustrator)" (read 13 Dec 2026: close collaborator, partners for some years,
+  // Paris from 1969, found Pat Cleveland, Grace Jones and Tina Chow with Antonio, Antonio's Girls 1982, Antonio 60 70 80
+  // in 1995, died of AIDS in 1995) and the NYT obituary headline "Juan Ramos, 53, Devised Concepts For Fashion Ads".
+  "juan-ramos": {
+    born: "c. 1942",
+    died: "1995",
+    diedLine: "Died in 1995, of AIDS, aged 53",
+    story:
+      "Antonio Lopez's partner in work and for some years in life: the one who thought up the ideas behind Antonio's drawings and fashion ads. Together they found Pat Cleveland, Grace Jones and Tina Chow.",
+    timeline: [
+      ["1960s", "Starts working with Antonio Lopez; the two are a couple for some years"],
+      ["1969", "Moves to Paris with Antonio"],
+      ["1970s", "The two find Pat Cleveland, Grace Jones and Tina Chow"],
+      ["1982", "Antonio's Girls, the book, with Antonio"],
+      ["1987", "Antonio dies"],
+      ["1995", "Antonio 60, 70, 80, the book of Antonio's work, with Juan as co-author; dies the same year, aged 53"],
+    ],
+    liftedUp: ["Grace Jones", "Tina Chow"],
+    rooms: ["Paris"],
+    also: { heading: "With Antonio", names: ["Antonio Lopez", "Jerry Hall", "Karl Lagerfeld"] },
+    said: [],
   },
 };
 

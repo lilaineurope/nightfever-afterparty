@@ -156,6 +156,10 @@ export type ClubProfile = {
    * when it is a theme at a club ... it should be an event"): its A–Z rows are Event, and the page says when and where it
    * ran instead of "club". `slug` = the venue's own page, when it has one. */
   heldAt?: { text: string; slug?: string; name?: string };
+  /** The club, or its room, is open today (Lisa, 13 Dec 2026: "what about clubs? are there concerts, events? are they
+   * still open?" -> an "Open today" box, kept up to date by the weekly tour check, /mnt/project-files/tours/RUNBOOK.md).
+   * `kicker` e.g. "Still open" / "Open again"; `site` = its own website (outside link on purpose, Lisa picked the box). */
+  openNow?: { kicker: string; name: string; note: string; stub: [string, string]; address: string; site: string; source: string };
 };
 
 const CBGB_CREDIT =
@@ -1352,6 +1356,15 @@ export const CLUB_PROFILES: Record<string, ClubProfile> = {
   "jimmy-z": {
     opened: "1971",
     closed: "today",
+    openNow: {
+      kicker: "Still open",
+      name: "Jimmy'z Monte-Carlo",
+      stub: ["Summer", "season"],
+      note: "Open every spring and summer. The 2026 season ran from 20 March to 25 September, with Disco Club nights, rap and electro, and Bob Sinclar on the closing night. The 2027 dates are not out yet.",
+      address: "Monte-Carlo Sporting Club, Avenue Princesse Grace, Monaco",
+      site: "https://www.montecarlosbm.com/en/nightlife/jimmyz-monte-carlo",
+      source: "Monaco Life, April 2026 (2026 season)",
+    },
     address: "Monte-Carlo Sporting Club, Monaco",
     portrait: { photo: jimmyzPhoto, phone: jimmyzPhotoPhone, polaroid: jimmyzPolaroid, focus: "50%", credit: JIMMYZ_CREDIT },
     city: "Monte Carlo",
@@ -1408,6 +1421,15 @@ export const CLUB_PROFILES: Record<string, ClubProfile> = {
   "les-bains-douches": {
     opened: "1978",
     closed: "2010",
+    openNow: {
+      kicker: "Open again",
+      name: "Les Bains",
+      stub: ["Day", "& night"],
+      note: "The old baths reopened in 2015 as Les Bains - a hotel with a restaurant, a bar and a club in the same building, with nights out again.",
+      address: "7 rue du Bourg-l'Abbé, 75003 Paris",
+      site: "https://www.lesbains-paris.com/",
+      source: "Les Bains' own site and Time Out Paris, December 2026",
+    },
     address: "7 rue du Bourg-l'Abbé, Paris",
     city: "Paris",
     country: "FR",
@@ -1433,6 +1455,165 @@ export const CLUB_PROFILES: Record<string, ClubProfile> = {
       { episode: "s02e07", who: "Jenny Talia", time: "00:24:39", quote: "What we think is entertaining, just bringing it up a notch, is actually offensive to some people. I learned that in my older days... You made Gloria Gaynor cry. Oh my God." },
     ],
     portrait: { photo: bainsPhoto, phone: bainsPhotoPhone, polaroid: bainsPolaroid, focus: "50%", credit: BAINS_CREDIT },
+  },
+  // ELYSSA MAXX GOODMAN'S CLUBS (Lisa, 13 Dec 2026: "Club pages"): the early drag and queer venues of her episode (S4 E11),
+  // each with its story, timeline and the guests' words; headers in src/data/club-heads.ts (speakeasy look). Facts: NYC LGBT
+  // Historic Sites Project (nyclgbtsites.org) and Wikipedia, checked 13 Dec 2026.
+  "harry-hansberry-s-clam-house": {
+    opened: "1928",
+    closed: "1930s",
+    address: "146 West 133rd Street",
+    aka: "the Clam House",
+    story:
+      "A speakeasy on 133rd Street, Harlem's Jungle Alley, and one of the most notorious queer spots of the Prohibition years. Gladys Bentley was its star: at the piano in a white tuxedo and top hat, singing her own risqué words to the popular songs of the day. James calls it the lesbian bar of its time, and Elyssa says Bentley's openness made room for everyone who didn't fit, on stage or off.",
+    timeline: [
+      ["1928", "The Clam House opens at 146 West 133rd Street"],
+      ["Late 1920s", "Gladys Bentley headlines in tuxedo and top hat"],
+    ],
+    stage: ["Gladys Bentley"],
+    rooms: ["Lulu Belle's", "Cotton Club"],
+    said: [
+      { episode: "s04e11", who: "James St. James", time: "00:59:15", context: "Gladys Bentley's clubs", quote: "Harry Hansberry's Clam House was the lesbian bar at the time, and also a drag club called Lulu Belle." },
+      { episode: "s04e11", who: "Elyssa Maxx Goodman", time: "00:59:27", context: "Gladys Bentley", quote: "Gladys Bentley was not a male impersonator and she was not a drag king. She was a person who wore gender non-conforming clothes on stage. And that created more space for people who were also gender non-conforming, either on stage or off, to exist as themselves." },
+    ],
+  },
+  "paresis-hall": {
+    opened: "1890s",
+    closed: "c. 1899",
+    address: "392 Bowery",
+    aka: "Columbia Hall",
+    story:
+      "A saloon and dance hall on the Bowery by Cooper Union, run by the gangster James T. Ellison: in the 1890s the best-known place in New York for men who dressed as women, and the men who came to meet them. Upstairs the Cercle Hermaphroditos, one of the first known trans groups, rented a room to keep its clothes, since dressing as a woman in the street was against the law. Its nickname came from a symptom of syphilis, and it was a regular target of the police and the anti-vice crusaders.",
+    timeline: [
+      ["1890s", "Columbia Hall, nicknamed Paresis Hall, is the Bowery's best-known meeting place for 'fairies'"],
+      ["June 1894", "The Evening World draws the crowded hall"],
+      ["1899", "Still open, and still a target of the police and anti-vice campaigners"],
+    ],
+    stage: [],
+    rooms: ["The Slide"],
+    said: [
+      { episode: "s04e11", who: "James St. James", time: "00:05:27", context: "Anthony Comstock's vice society", quote: "There was the Society for the Suppression of Vice, founded by somebody named Anthony Comstock. And that was something that was used to close down places like Paresis Hall and gay clubs." },
+      { episode: "s04e11", who: "James St. James", time: "00:06:00", context: "The name", quote: "Paresis Hall, which was named after syphilis." },
+    ],
+  },
+  slide: {
+    opened: "1880s",
+    closed: "1892",
+    address: "157 Bleecker Street",
+    story:
+      "A dive on Bleecker Street that by 1890 the papers called the worst in New York, famous for its 'fairies': young men dressed as women who met other men there. Police shut it in 1892 and its keeper was convicted of running a disorderly house. The house itself, built in 1835, was the music bar Kenny's Castaways a century later.",
+    timeline: [
+      ["1835", "The house at 157 Bleecker Street is built"],
+      ["May 1890", "A newspaper calls it 'the wickedest place in New York'"],
+      ["1892", "Police close it; its keeper is convicted of keeping a disorderly house"],
+      ["Until 2012", "The house is the music bar Kenny's Castaways"],
+    ],
+    stage: [],
+    rooms: ["Paresis Hall"],
+    said: [
+      { episode: "s04e11", who: "James St. James", time: "00:05:27", context: "Closed by the vice laws", quote: "A place called The Slide, which was the wickedest place in New York City." },
+    ],
+  },
+  "club-181": {
+    opened: "1945",
+    closed: "1951",
+    address: "181 Second Avenue",
+    aka: "the 181 Club",
+    story:
+      "A plush nightclub downstairs in the old Yiddish Art Theatre building on Second Avenue, opened by Vito Genovese's family and run by Anna Genovese and her brothers. Every night a revue of female impersonators with an orchestra, drag kings like Buddy Kent waiting tables and performing, and an uptown crowd paying for it - Elyssa says the family made sure few other places could show drag. The state took its liquor licence in 1951 after undercover police watched it, and the operation moved on to Club 82.",
+    timeline: [
+      ["1941-42", "A first Club 181 at the address"],
+      ["1945", "Club 181 opens downstairs at 181-189 Second Avenue, run by the Genovese family"],
+      ["1948", "Kitt Russell joins the show"],
+      ["1950", "Undercover police watch the club"],
+      ["Apr 1951", "The state revokes its liquor licence"],
+      ["1953", "The operation moves to Club 82"],
+    ],
+    stage: [],
+    rooms: ["Club 82"],
+    said: [
+      { episode: "s04e11", who: "Elyssa Maxx Goodman", time: "00:29:28", context: "Who ran it", quote: "These venues like the Club 82 and the Club 181 before it were run by the Genovese family. And they were making money hand over fist... After a certain time, to continue to exist, drag had to be geared towards straight audiences. And the way that that was done was in these kinds of spaces." },
+    ],
+  },
+  "club-abbey": {
+    opened: "c. 1930",
+    closed: "1931",
+    address: "West 46th Street at Eighth Avenue",
+    story:
+      "A Times Square club owned by Louis Schwartz, where Jean Malin, the star of the Pansy Craze, headlined from spring 1930. In 1931 a mob shooting broke out in the club, and a police raid on a pansy club followed days later. Elyssa says it scared the smart crowd away from clubs like these - the start of drag going underground.",
+    timeline: [
+      ["Spring 1930", "Jean Malin becomes the headline act"],
+      ["1931", "A mob shooting at the club; a police raid on a pansy club follows days later"],
+      ["1930s", "The Pansy Craze ends and drag goes underground"],
+    ],
+    stage: ["Gene Malin"],
+    rooms: ["Cotton Club"],
+    said: [
+      { episode: "s04e11", who: "James St. James", time: "00:35:11", context: "The shooting", quote: "You talk about there was a shooting at the Club Abbey... and a pansy raid five days later. This is the early 1930s. Does that sort of begin the end of the pansy craze?" },
+      { episode: "s04e11", who: "Elyssa Maxx Goodman", time: "00:36:17", context: "Mob, then police", quote: "The first one at Club Abbey was mob related. And then the second one was a raid by police... No matter what the cause was, it scared people from going to venues like these. So that was the beginning of it going underground." },
+    ],
+  },
+  "cotton-club": {
+    opened: "1923",
+    closed: "1940",
+    address: "142nd Street and Lenox Avenue",
+    story:
+      "Owney Madden's Harlem nightclub on the corner where boxer Jack Johnson had run his Club Deluxe. Duke Ellington's orchestra was the house band from 1927, then Cab Calloway's, and the greatest Black entertainers of the day played there - to a whites-only audience. Elyssa says it was a slumming club for the sophisticates, and that now and then a female impersonator was on the bill. It moved to Broadway and 48th Street in 1936 and closed in 1940.",
+    timeline: [
+      ["1920", "Jack Johnson opens Club Deluxe on the corner"],
+      ["1923", "Owney Madden takes it over and renames it the Cotton Club"],
+      ["Dec 1927", "Duke Ellington's orchestra becomes the house band"],
+      ["1931", "Cab Calloway's orchestra takes over"],
+      ["1936", "The club moves to Broadway and 48th Street"],
+      ["1940", "It closes for good"],
+    ],
+    stage: ["Lena Horne"],
+    rooms: ["Harry Hansberry's Clam House", "Lulu Belle's"],
+    said: [
+      { episode: "s04e11", who: "Elyssa Maxx Goodman", time: "00:52:22", context: "Slumming", quote: "Those were the nightclubs that were very much rooted in the slumming phenomenon, where the sophisticate would go to see how the other half lives. But Black people, for example, at the Cotton Club were not allowed as patrons." },
+      { episode: "s04e11", who: "Elyssa Maxx Goodman", time: "00:53:47", context: "On the bill", quote: "At the Cotton Club, you could have a female impersonator or a drag artist from time to time." },
+    ],
+  },
+  "lulu-belle-s": {
+    opened: "Late 1920s",
+    closed: "c. 1928",
+    address: "341 Lenox Avenue",
+    story:
+      "A Harlem club on Lenox Avenue, named after the title character of Lulu Belle, the Broadway hit of 1926-27, and known for its drag crowd. Police raided it twice in early 1928, and nobody knows how long it lasted.",
+    timeline: [
+      ["1926", "Lulu Belle opens on Broadway; the club takes its name"],
+      ["29 Jan 1928", "Police raid the club"],
+      ["11 Feb 1928", "A second raid"],
+    ],
+    stage: [],
+    rooms: ["Harry Hansberry's Clam House", "Cotton Club"],
+    said: [
+      { episode: "s04e11", who: "James St. James", time: "00:59:15", context: "Gladys Bentley's Harlem", quote: "Harry Hansberry's Clam House was the lesbian bar at the time, and also a drag club called Lulu Belle." },
+    ],
+  },
+  "webster-hall": {
+    opened: "1886",
+    closed: "today",
+    address: "125 East 11th Street",
+    story:
+      "Charles Rentz's 1886 hall on East 11th Street, rented out for union meetings and dances, became the Village's masquerade-ball palace in the 1910s and 20s - The Masses called it the Devil's Playhouse. Drag balls ran there under police permit, safe only until the permit's hour ran out, Elyssa says. In the 80s it was the Ritz rock club; reopened as Webster Hall in 1992, it was a 90s Club Kid stop, where Richie Rich roller-skated into Susanne Bartsch's life and Kenny Hash ran a makeup room with Candis Cayne and Amanda Lepore.",
+    timeline: [
+      ["1886", "Webster Hall is built, designed by Charles Rentz"],
+      ["1910s-20s", "Masquerade and drag balls - the 'Devil's Playhouse'"],
+      ["1980", "Jerry Brandt opens the Ritz rock club there"],
+      ["1992", "The Ballinger brothers reopen it as Webster Hall"],
+      ["90s", "Club Kid nights; Richie Rich roller-skates there and Susanne Bartsch hears about him"],
+      ["Aug 2017", "It closes for renovation"],
+      ["Apr 2019", "Webster Hall reopens"],
+    ],
+    stage: ["Richie Rich", "Susanne Bartsch", "Kenneth Hash", "Candis Cayne", "Amanda Lepore", "Kevin Aviance"],
+    rooms: ["Palladium", "Limelight", "Sound Factory", "Disco 2000"],
+    said: [
+      { episode: "s04e11", who: "Elyssa Maxx Goodman", time: "00:50:30", context: "The balls under permit", quote: "When you filed for one of these permits, you received the permit, but you also received police protection. However, once the clock struck, however long they had gotten the permit for, people could be arrested... So it was allowed, but very precarious." },
+      { episode: "s04e08", who: "Richie Rich", time: "00:40:56", context: "How Susanne found him", quote: "I was roller skating probably like the first month I lived in New York at Webster Hall at a party. And somebody saw me, and then Susanne Bartsch called Michael Alig." },
+      { episode: "s06e10", who: "Kenneth Hash", time: "00:26:41", context: "His makeup room", quote: "When everyone was at Limelight I was at Palladium, and then Webster Hall, because Webster Hall had opened." },
+      { episode: "s03e03", who: "James St. James", time: "00:16:08", context: "Kevin's scenes", quote: "You played with the club kids, you came to Disco 2000, you were at Webster Hall, you were at Sound Factory." },
+    ],
   },
 };
 

@@ -1,3 +1,4 @@
+import type { OfficialSite } from "@/data/memoriam-official";
 // The AFTERPARTY guest page redesign (frozen baseline spec v1, 1 Dec 2026 - REDESIGN/Lock baseline): three tabs
 // "Who is <first>" | "Timeline" | "Timestamp" under a polaroid header. Built once as a template (step 2 of the rollout),
 // first behind ?redesign; since Lisa's "publish" (4 Dec 2026) it IS the page for every episode in REDESIGN_EPISODES
@@ -107,6 +108,8 @@ export type Ap2Person = Ap2Name & {
 
 export type Ap2Work = {
   name: string;
+  /** Off-show work that lives online (an article, a newsletter): its name in the open box links there. */
+  url?: string | undefined;
   slug?: string | undefined;
   type: string;
   by?: string | undefined;
@@ -262,6 +265,8 @@ export type Ap2View = {
   library: Ap2Tile[];
   hasLibraryPage: boolean;
   slug: string;
+  /** The guest's own website for the box beside "Who is <first>" (Lisa, 13 Dec 2026, option B); null = the "Know a site?" box. */
+  official: OfficialSite | null;
   cutout?: string | undefined;
   clips: Ap2Clip[];
   episodeVideo?: string | undefined;

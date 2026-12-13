@@ -103,6 +103,10 @@ export const SAME_AS: Record<string, string> = {
   // Beige at B Bar - one man, who spells it Erich (New York magazine's Gay Power list 2001, The Standard 2014). Search pages,
   // 4 Dec 2026: /explore/erich-conrad had its first Google click while his polaroid sat on the other card.
   "eric-conrad": "erich-conrad",
+  // John Sex was born John McLoughlin (Lisa, 13 Dec 2026: "merge John McLaughlin and John Sex page"): one man, one page;
+  // both spellings forward to John Sex.
+  "john-mcloughlin": "john-sex",
+  "john-mclaughlin": "john-sex",
   // People data sheet clean-up (Lisa, 4 Dec 2026: "do it" - Fredrik's "start by cleaning up the data"): one person, two cards.
   "jackie-kennedy": "jacqueline-kennedy-onassis",
   "rudolph-giuliani": "rudy-giuliani",
@@ -209,6 +213,18 @@ for (const w of WRITTEN_BY) add(w.name, "Book");
 // Records, films and nights a person made that no guest has dropped yet, when they get a page of their own (Lisa, 27 Nov
 // 2026, Dean Johnson: "each item needs a page"; src/data/made-by.ts OTHER_WORKS `card`).
 for (const works of Object.values(OTHER_WORKS)) for (const w of works) if (w.card) add(w.title, w.card);
+// People our own story boxes name who no guest names on the show (Lisa, 12 Dec 2026: "story names without pages should be
+// moved to people list pages to do to be done"). Each gets a card and a page - In memoriam (src/data/memoriam.ts) or a
+// living person page (src/data/person-profiles.ts) - built 10 a day from /mnt/project-files/person-profiles/queue.json
+// (source "story-no-page"). The story boxes link to them by themselves (linkStoryNames).
+export const STORY_PEOPLE = [
+  // Batch 1, 13 Dec 2026
+  "Ruth Polsky", "John Perona", "Michael Brody", "Joey Dee", "André Levasseur", "Dan Flavin", "Deborah Turbeville",
+  "Frank Costello", "Jerome Zerbe", "Juan Ramos",
+  // Lisa, 13 Dec 2026 ("do it already"): Jillian Jonas, held for her word as a living contact of hers.
+  "Jillian Jonas",
+];
+for (const n of STORY_PEOPLE) add(n, "Person");
 
 /** For src/data/entities-wiring.test.ts: the name and place rules the wiring below uses. */
 export const wiringRules = { clean, placesOf };

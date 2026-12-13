@@ -5,6 +5,47 @@
 // Facts: Wikipedia (read 20 Nov 2026) and the episodes.
 import type { MemoriamQuote } from "@/data/memoriam";
 
+/** A living performer's tour (Lisa, 13 Dec 2026: "can we add a tour and ticket sales an link to bianca's website box").
+ *  `dates` are [YYYY-MM-DD, city, venue], from the tour announcement named in the profile's sources; shows that have
+ *  passed drop off the page by themselves. The two outside links are on purpose: Lisa asked for them on this box. */
+export type PersonTour = {
+  /** The name the box uses ("Billy on tour", "Billy's website") when the page has no `first`, or a better one ("Boy George & Culture Club"). */
+  who?: string;
+  /** A heading in place of "<who> on tour" (Philip Glass: concerts of his music for his 90th birthday). */
+  heading?: string;
+  name: string;
+  note?: string;
+  tickets: string;
+  /** Their own website; left out when there is none we can vouch for (then no website button). */
+  site?: string;
+  /** Who sells the tickets when it is not their own site (Philip Glass: the concert hall). */
+  seller?: string;
+  dates: [string, string, string][];
+};
+
+/** An organisation page as a zine front page with a family tree (Lisa, 13 Dec 2026, House of Magnifique: "option d but i want
+ *  a family tree", picked "d2"): masthead, the lead photo (a REAL photo of a room or ball the house walked, from that page's
+ *  portrait - never a drawn one), the story with one guest quote pulled out, and the family tree beside it (house mother /
+ *  father on top, the children under them), then the other houses on the floor in a film strip, Headlines (the story
+ *  timeline), the other quotes and Where to find them (rooms, clubs, balls). Every name is an A–Z name. */
+export type OrgHouse = {
+  /** The paper's name across the top, e.g. "The Magnifiques". */
+  masthead: string;
+  /** Dateline: kind, place and years ("Voguing house", "New York", "Late 80s"). */
+  kind: string;
+  where: string;
+  when: string;
+  /** The A–Z slug whose real photo leads the front page (a person portrait or club photo with a credit). */
+  lead: string;
+  /** Which quote in `said` is pulled out on the front page (the rest stay in "What the guests say"). */
+  pull: number;
+  /** The tree: [A–Z name, role]. Parents first (mother, father, founders), then the children of the house. */
+  parents: [string, string][];
+  children: [string, string][];
+  /** The other houses on the floor (sister houses, rivals at the same balls). */
+  houses: string[];
+};
+
 export type PersonProfile = {
   /** "Kim's story" - used when the first name isn't what people call them. */
   first?: string;
@@ -33,6 +74,15 @@ export type PersonProfile = {
   workVideos?: Record<string, string>;
   /** Work groups shown first, in this order (e.g. ["Music"]); the rest keep their usual order (Lisa, 12 Dec 2026, Fenton). */
   workFirst?: string[];
+  /** Works shown in a group of their own (work name -> group heading), e.g. World of Wonder as "Production company". */
+  workGroup?: Record<string, string>;
+  /** No longer needed: since 13 Dec 2026 (Lisa, baseline) no work box on any page has the subtitle line under its
+   *  heading. Was Bianca Del Rio's "just say bianca's work without the subtitle". */
+  workNoNote?: boolean;
+  /** "<first> on tour" box (Lisa, 13 Dec 2026, Bianca Del Rio): coming shows, tickets and the person's own site. */
+  tour?: PersonTour;
+  /** Organisation pages: the zine front page with the family tree (OrgHouse). */
+  house?: OrgHouse;
   /** A Jukebox box (Lisa, 28 Nov 2026, petting zoo party: "add to petting zoo page, the jukebox"): no film of the night
    *  exists, so the page turns on the AFTERPARTY Jukebox of the episode it comes from (/jukebox?afterparty=<id>). */
   jukebox?: string;
@@ -654,7 +704,7 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
       { episode: "s04e04", who: "Zaldy", time: "00:46:40", quote: "I met Ru at Palace de Beauté, and I just remember seeing Ru and being mesmerized by the hair, the makeup, everything, the height. You could feel the power of RuPaul from across [the room]." },
       { episode: "s03e08", who: "Larry Tee", time: "00:11:50", quote: "When RuPaul showed up, I just remember thinking, thank God, because there was the London music scene where it was like these beautiful big characters, and it was gay and it was fabulous." },
       { episode: "s06e06", who: "Lincoln Palsgrove IV", time: "00:31:30", quote: "Ru talks about it on one of the episodes of his podcast, because that was one of those nights I introduced Michelle and RuPaul on the dance floor of Red Zone. And I remember Ru was like, who is that?" },
-      { episode: "s06e06", who: "James St. James", time: "00:54:33", quote: "That's when I knew that Ru was not long for the club kids. He was great, and Ru was about to hit the big time. Because if he knew Suzette Charles from across the room, then there was no stopping RuPaul." },
+      { episode: "s06e06", who: "James St. James", time: "00:54:33", more: true, quote: "That's when I knew that Ru was not long for the club kids. He was great, and Ru was about to hit the big time. Because if he knew Suzette Charles from across the room, then there was no stopping RuPaul." },
       { episode: "s02e03", who: "Susanne Bartsch", time: "00:30:23", quote: "I would have these incredible strippers upstairs. Downstairs I had RuPaul, go-go dance." },
     ],
   },
@@ -724,6 +774,22 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
     ],
   },
   "boy-george": {
+    // Tour dates: Bandsintown artist page + own site/news, 13 Dec 2026. Kept up to date by the weekly tour check (/mnt/project-files/tours/RUNBOOK.md, Lisa 13 Dec 2026).
+    tour: {
+      who: "Boy George & Culture Club",
+      name: "The Singles Tour",
+      note: "UK arenas in December 2026 with ABC and Haircut 100, then Florida in March 2027.",
+      tickets: "http://boygeorgeandcultureclub.net/",
+      site: "http://boygeorgeandcultureclub.net/",
+      dates: [
+        ["2026-12-13", "Newcastle Upon Tyne, UK", "Utilita Arena Newcastle"],
+        ["2026-12-15", "Glasgow, UK", "OVO Hydro"],
+        ["2026-12-17", "Sheffield, UK", "Utilita Arena Sheffield"],
+        ["2026-12-18", "Birmingham, UK", "Utilita Arena Birmingham"],
+        ["2026-12-19", "London, UK", "The O2"],
+        ["2027-03-03", "Hollywood, FL", "Seminole Hard Rock Hotel & Casino"],
+      ],
+    },
     // Living people baseline, run 9 Dec 2026 (daily patch): videos found on YouTube 9 Dec 2026, each description read and
     // embedding checked; `at` = the A–Z places the description (or the record's Wikipedia page) names.
     videos: [
@@ -1103,6 +1169,18 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
     ],
   },
   "grace-jones": {
+    // Tour dates: Bandsintown artist page + own site/news, 13 Dec 2026. Kept up to date by the weekly tour check (/mnt/project-files/tours/RUNBOOK.md, Lisa 13 Dec 2026).
+    tour: {
+      who: "Grace",
+      name: "Summer 2027",
+      note: "One date announced so far: Groene Heuvels in the Netherlands.",
+      tickets: "https://www.bandsintown.com/a/18491-grace-jones",
+      seller: "the venues",
+      site: "https://gracejones.com/",
+      dates: [
+        ["2027-07-01", "Beuningen, Netherlands", "Groene Heuvels"],
+      ],
+    },
     // Living people baseline, run 10 Dec 2026 (daily patch): videos found on YouTube 10 Dec 2026, each description read and
     // embedding checked; `at` = the A–Z places the description names.
     // Lisa's YouTube playlist, same order, PUBLIC (Voting Everyone), made 10 Dec 2026.
@@ -1141,6 +1219,17 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
     ],
   },
   "iggy-pop": {
+    // Tour dates: Bandsintown artist page + own site/news, 13 Dec 2026. Kept up to date by the weekly tour check (/mnt/project-files/tours/RUNBOOK.md, Lisa 13 Dec 2026).
+    tour: {
+      name: "Summer festivals 2027",
+      note: "Rock Werchter in Belgium and Open'er in Poland, summer 2027.",
+      tickets: "https://www.iggypop.com/",
+      site: "https://www.iggypop.com/",
+      dates: [
+        ["2027-06-19", "Werchter, Belgium", "Rock Werchter Parklife 2027"],
+        ["2027-07-02", "Gdynia, Poland", "Open'er Festival 2027"],
+      ],
+    },
     // Living people baseline, run 10 Dec 2026 (daily patch): videos found on YouTube 10 Dec 2026, each description read and
     // embedding checked; `at` = the A–Z places the description names.
     // Lisa's YouTube playlist, same order, PUBLIC (Voting Everyone), made 10 Dec 2026.
@@ -1776,28 +1865,84 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
   },
   "ross-bleckner": {
     story:
-      "Painter who owned 77 White Street, signed the lease that put the Mudd Club in it, and had the studio upstairs where Johnny Dynell lived when he met Chi Chi Valenti.",
+      "Painter of stripes, glowing dots, domes and falling birds, and of paintings for friends lost to AIDS, now in the Museum of Modern Art and the Whitney Museum; the Guggenheim gave him a retrospective at 45. He owned 77 White Street, signed the lease that put the Mudd Club in it, and had the studio upstairs where Johnny Dynell lived when he met Chi Chi Valenti.",
+    // More of his work (Lisa, 13 Dec 2026: "can you find more work from ross"): Wikipedia, his galleries (Mary Boone, Petzel),
+    // SFMOMA, the Guggenheim, Edgewise Press and The East Hampton Star (2014).
     timeline: [
       ["1949", "Born 12 May in Brooklyn"],
+      ["1973", "After New York University, an MFA from CalArts"],
       ["1974", "Buys the building at 77 White Street"],
+      ["1975", "First solo show, at Cunningham Ward Gallery in New York"],
       ["Late 70s", "Signs the lease with Steve Mass, Anya Phillips and Diego Cortez: the Mudd Club opens downstairs"],
       ["1979", "Starts showing with Mary Boone"],
       ["Late 70s", "Johnny Dynell lives in his painting studio, where Johnny meets Chi Chi Valenti"],
       ["Early 80s", "Steve Mass buys the building, then sells it back to him by the end of the Mudd Club"],
-      ["1995", "Retrospective at the Guggenheim"],
+      ["1981", "Paints his first stripe paintings"],
+      ["1986", "Paints 8,122+ As of January 1986, named after the count of Americans dead of AIDS"],
+      ["1988", "New Work: Ross Bleckner at SFMOMA in San Francisco, his first solo museum show"],
+      ["1990", "Second Count No Count: \"count\" stands for a T-cell count, the measure of the immune system in people with HIV (SFMOMA)"],
+      ["1990", "Starts living part of the year in Truman Capote's former house in Sagaponack"],
+      ["1991", "Solo shows at the Moderna Museet in Stockholm and the Kölnischer Kunstverein"],
+      ["1995", "Retrospective at the Guggenheim, then Oslo and Valencia"],
       ["2004", "Sells the building"],
+      ["2009", "First fine artist named a Goodwill Ambassador of the UN Office on Drugs and Crime; works with children in Gulu, Uganda, for the show Welcome to Gulu"],
+      ["2009-11", "Two books: Examined Life, his writings, and My Life in The New York Times"],
+      ["2024-26", "Mashber and Octopus at Petzel in New York, It Used To Be at Capitain Petzel in Berlin"],
     ],
     liftedUp: [],
     rooms: ["Mudd Club"],
-    // Living people baseline, run 11 Dec 2026: videos found on YouTube, each description read; `at` = the A–Z places it names.
-    // Lisa's YouTube playlist of the same videos, PUBLIC (11 Dec 2026), Voting Everyone.
+    // Living people baseline, run 11 Dec 2026 + more work 13 Dec 2026: videos found on YouTube, each description read; `at` =
+    // the A–Z places it names. Lisa's YouTube playlist of the same videos, PUBLIC (11 Dec 2026), Voting Everyone.
     playlist: "https://www.youtube.com/playlist?list=PLIRLn5Yha_tw",
+    workVideos: {
+      "Ross Bleckner: Remember Me": "S8NUp4S8jGc",
+      "Unknown Quantities of Light (Part IV)": "YmZfDgtiHQc",
+      "Double Portrait (Gay Flag)": "Cfz9k8qFGq0",
+      "My Life in The New York Times": "nTAyv1zphHw",
+      "Welcome to Gulu": "0wqJz3Rm-PA",
+      "Mashber, at Petzel": "Q9EohnF4UpI",
+      "It Used To Be, at Capitain Petzel": "--UDZVvQvbs",
+      "Octopus, at Petzel": "YlrSrfwTeSI",
+      "Ross Bleckner at W&K, Vienna": "I4S_f4nA1IY",
+    },
     videos: [
       { id: "S8NUp4S8jGc", title: "Ross Bleckner: Remember Me - trailer (Checkerboard Films)" },
+      { id: "xaB1iuWTkYo", title: "Ross Bleckner remembers New York in the 1970s (Big Think, 2012)" },
       { id: "1kNlZDfiNF4", title: "How Ross Bleckner addresses AIDS in his art (Big Think, 2012)" },
+      { id: "YmZfDgtiHQc", title: "UP CLOSE: Ross Bleckner, Unknown Quantities of Light (Part IV) (The Broad, 2021)" },
+      { id: "Cfz9k8qFGq0", title: "Ross Bleckner, Double Portrait (Gay Flag) (The Jewish Museum)" },
+      { id: "g-Vl1_jxUxg", title: "Eric Marcus with Ross Bleckner and Deborah Kass (The Jewish Museum, 2019)" },
+      { id: "H20nUGbu0dY", title: "Ross Bleckner and Eric Fischl in conversation (The Church, Sag Harbor, 2022)" },
+      { id: "0oEQTNWX154", title: "Ross Bleckner with Keith Mayerson (Pollock-Krasner House, 2026)" },
+      { id: "OtTTqJW9ZX8", title: "Ross Bleckner's Proust Questionnaire (2020)" },
+      { id: "nTAyv1zphHw", title: "Ross Bleckner and Frederic Tuten at the Strand (2012)" },
+      { id: "0wqJz3Rm-PA", title: "Ross Bleckner named UN Goodwill Ambassador (VOA, 2009)" },
+      { id: "zP3zvY8Ecw8", title: "Ross Bleckner on his work in Africa (Big Think, 2012)" },
+      { id: "jnzLLVvfUvE", title: "Ross Bleckner, a film by Howard Silver (2010)" },
       { id: "Pu6Xj9g2KJE", title: "Ross Bleckner on his daily routine in the studio (Big Think, 2012)" },
       { id: "_n-WuUHfYf4", title: "Ross Bleckner on contemporary art (Big Think, 2012)" },
+      { id: "w1mK_llDBoM", title: "John Zinsser on Ross Bleckner (2011)" },
+      { id: "YlrSrfwTeSI", title: "Ross Bleckner: Octopus at Petzel (2026)" },
+      { id: "--UDZVvQvbs", title: "Ross Bleckner: It Used To Be at Capitain Petzel, Berlin (2025)", at: ["Berlin"] },
+      { id: "eqp5RZ9ElyI", title: "Ross Bleckner: Commune at Maruani Mercier, Brussels (2025)" },
+      { id: "Q9EohnF4UpI", title: "Ross Bleckner: Mashber at Petzel (2024)" },
+      { id: "vP7zmcgipU0", title: "Ross Bleckner: Angels in Your Head at Galerie Sevil Dolmacı (2022)" },
+      { id: "WLWr0lT2D88", title: "Ross Bleckner at Vielmetter Los Angeles (2022)", at: ["Los Angeles"] },
+      { id: "BJZKhRI09Yw", title: "Ross Bleckner: Paralipsis (2021)" },
+      { id: "PyAmfUfmuro", title: "Ross Bleckner: Nine Flowers at Petzel (2019)" },
+      { id: "UG503OK90BM", title: "Ross Bleckner: Time of Disquiet (Paris, 2018)", at: ["Paris"] },
+      { id: "I4S_f4nA1IY", title: "Ross Bleckner at W&K, Vienna (2018)" },
+      { id: "JNOpMs0TKoo", title: "Ross Bleckner for Parkett (2016)" },
+      { id: "Pt-Q6VLkx0g", title: "Ross Bleckner in 18 Inches at Sargent's Daughters (2015)", at: ["Lower East Side"] },
+      { id: "NkrfesRTRRY", title: "Ross Bleckner at Mary Boone Gallery (2014)" },
+      { id: "8YkxHskaHL8", title: "Ross Bleckner at Arts in the Woods (2013)" },
       { id: "XrmWKCrLj00", title: "David S. Rubin talks with Ross Bleckner, part 1 (San Antonio Museum of Art, 2012)" },
+      { id: "FBuyYQUvn1U", title: "David S. Rubin talks with Ross Bleckner, part 2 (San Antonio Museum of Art, 2012)" },
+      { id: "F79s_-_-Foo", title: "David S. Rubin talks with Ross Bleckner, part 3 (San Antonio Museum of Art, 2012)" },
+      { id: "2KKivX_TKKI", title: "David S. Rubin talks with Ross Bleckner, part 4 (San Antonio Museum of Art, 2012)" },
+      { id: "O4umcXU5rWQ", title: "David S. Rubin talks with Ross Bleckner, part 5 (San Antonio Museum of Art, 2012)" },
+      { id: "F6pM9_NqJBE", title: "Ross Bleckner at Mary Boone Gallery (2010)" },
+      { id: "EBI2icIVtS4", title: "Ross Bleckner at Mary Boone Gallery (2007)" },
     ],
     said: [
       { episode: "s06e03", who: "Johnny Dynell", time: "00:24:25", quote: "Ross Bleckner, the artist, the painter, he owned the building. And he lived on the top floor and had a studio on the floor below. For a while, I lived in his painting studio. And that's where I was when we met." },
@@ -1905,6 +2050,26 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
     ],
   },
   "cyndi-lauper": {
+    // Tour dates: Bandsintown artist page + own site/news, 13 Dec 2026. Kept up to date by the weekly tour check (/mnt/project-files/tours/RUNBOOK.md, Lisa 13 Dec 2026).
+    tour: {
+      who: "Cyndi",
+      name: "Live in Vegas",
+      note: "Her residency at The Colosseum at Caesars Palace, Las Vegas, back in February and September 2027.",
+      tickets: "https://cyndilauper.com/",
+      site: "https://cyndilauper.com/",
+      dates: [
+        ["2027-02-19", "Las Vegas, NV", "The Colosseum at Caesars Palace"],
+        ["2027-02-20", "Las Vegas, NV", "The Colosseum at Caesars Palace"],
+        ["2027-02-24", "Las Vegas, NV", "The Colosseum at Caesars Palace"],
+        ["2027-02-26", "Las Vegas, NV", "The Colosseum at Caesars Palace"],
+        ["2027-02-27", "Las Vegas, NV", "The Colosseum at Caesars Palace"],
+        ["2027-09-03", "Las Vegas, NV", "The Colosseum at Caesars Palace"],
+        ["2027-09-04", "Las Vegas, NV", "The Colosseum at Caesars Palace"],
+        ["2027-09-08", "Las Vegas, NV", "The Colosseum at Caesars Palace"],
+        ["2027-09-10", "Las Vegas, NV", "The Colosseum at Caesars Palace"],
+        ["2027-09-11", "Las Vegas, NV", "The Colosseum at Caesars Palace"],
+      ],
+    },
     story:
       "Blue Angel's blonde singer who shopped for vintage at Tish and Snooky's store, then took the leap into hair colour that helped launch her career and Manic Panic's.",
     timeline: [
@@ -2505,6 +2670,19 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
     ],
   },
   "diana-ross": {
+    // Tour dates: Bandsintown artist page + own site/news, 13 Dec 2026. Kept up to date by the weekly tour check (/mnt/project-files/tours/RUNBOOK.md, Lisa 13 Dec 2026).
+    tour: {
+      who: "Diana",
+      name: "Freedom in Motion Tour",
+      note: "California in February 2027, then Sydney's Centennial Park in March - more 2027 shows to be announced, her site says.",
+      tickets: "https://www.dianaross.com/",
+      site: "https://www.dianaross.com/",
+      dates: [
+        ["2027-02-13", "Highland, CA", "Yaamava' Theater"],
+        ["2027-02-14", "Highland, CA", "Yaamava' Theater"],
+        ["2027-03-05", "Sydney, Australia", "Centennial Park"],
+      ],
+    },
     story:
       "The diva the room measured itself against. Michael Schmidt came to New York to see her sing in the rain in Central Park, Lauren Ezersky saw her walk by at Studio 54, and she turned down It's Raining Men.",
     timeline: [
@@ -2599,6 +2777,30 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
     ],
   },
   "billy-idol": {
+    // Tour dates: Bandsintown artist page + own site/news, 13 Dec 2026. Kept up to date by the weekly tour check (/mnt/project-files/tours/RUNBOOK.md, Lisa 13 Dec 2026).
+    tour: {
+      who: "Billy",
+      name: "Australia and summer festivals 2027",
+      note: "Melbourne, Brisbane and Sydney in March and April 2027, then summer festivals in Norway, Italy, Bulgaria and Greece.",
+      tickets: "https://billyidol.net/",
+      site: "https://billyidol.net/",
+      dates: [
+        ["2027-03-26", "Melbourne, Australia", "Crown LIVE"],
+        ["2027-03-27", "Melbourne, Australia", "Crown LIVE"],
+        ["2027-03-30", "Melbourne, Australia", "Crown LIVE"],
+        ["2027-04-01", "Melbourne, Australia", "Crown LIVE"],
+        ["2027-04-03", "Melbourne, Australia", "Crown LIVE"],
+        ["2027-04-06", "Brisbane, Australia", "Riverstage Brisbane"],
+        ["2027-04-08", "Sydney, Australia", "Hordern Pavilion"],
+        ["2027-04-10", "Pokolbin, Australia", "Roche Estate"],
+        ["2027-04-11", "Berry, Australia", "Berry Showgrounds"],
+        ["2027-06-17", "Oslo, Norway", "OverOslo"],
+        ["2027-06-27", "Lido di Camaiore, Italy", "La Prima Estate 2027"],
+        ["2027-06-29", "Pordenone, Italy", "Pordenone Blues Festival 2027"],
+        ["2027-07-04", "Sofia, Bulgaria", "Release Sofia Festival 2027"],
+        ["2027-07-06", "Markopoulo Mesogeas, Greece", "Release Athens Festival 2027"],
+      ],
+    },
     story:
       "The punk from London who moved to New York and held court upstairs in the Limelight library. Musto, James and Christina Visca all remember finding him there.",
     timeline: [
@@ -2690,6 +2892,22 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
     ],
   },
   "patti-smith": {
+    // Tour dates: Bandsintown artist page + own site/news, 13 Dec 2026. Kept up to date by the weekly tour check (/mnt/project-files/tours/RUNBOOK.md, Lisa 13 Dec 2026).
+    tour: {
+      who: "Patti",
+      name: "Live 2027",
+      note: "Correspondence with Soundwalk Collective in Bristol and London in February 2027, then concerts and summer festivals in Europe.",
+      tickets: "https://www.pattismith.net/",
+      site: "https://www.pattismith.net/",
+      dates: [
+        ["2027-02-02", "Bristol, UK", "Bristol Beacon"],
+        ["2027-02-04", "London, UK", "Royal Festival Hall"],
+        ["2027-03-17", "Stockholm, Sweden", "Gasometer"],
+        ["2027-06-11", "Dublin, Ireland", "IMMA"],
+        ["2027-06-17", "Gasteiz / Vitoria, Spain", "Recinto Mendizabala"],
+        ["2027-07-06", "Berlin, Germany", "Zitadelle Spandau"],
+      ],
+    },
     story:
       "The poet of CBGB. She was on stage in Jackie Curtis's Femme Fatale with Jayne County, everybody downtown loved her, and Brad Gooch remembers her and Robert Mapplethorpe as two young artists who understood about making it.",
     timeline: [
@@ -2869,6 +3087,21 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
     ],
   },
   "philip-glass": {
+    // Tour dates: Bandsintown artist page + own site/news, 13 Dec 2026. Kept up to date by the weekly tour check (/mnt/project-files/tours/RUNBOOK.md, Lisa 13 Dec 2026).
+    tour: {
+      who: "Philip Glass",
+      heading: "Philip Glass at 90",
+      name: "Glass 90",
+      note: "Concerts of his music for his 90th birthday (31 January 2027) at the Muziekgebouw aan 't IJ in Amsterdam.",
+      tickets: "https://www.muziekgebouw.nl/en/agenda/glass-90-ltn7",
+      seller: "the Muziekgebouw aan 't IJ",
+      site: "https://philipglass.com/",
+      dates: [
+        ["2027-01-27", "Amsterdam, Netherlands", "Muziekgebouw aan 't IJ"],
+        ["2027-02-06", "Amsterdam, Netherlands", "Muziekgebouw aan 't IJ"],
+        ["2027-02-27", "Amsterdam, Netherlands", "Muziekgebouw aan 't IJ"],
+      ],
+    },
     story:
       "The composer played the Mudd Club and kept coming back as a regular, with friends like his sax player Dickie Landry. James had him on his fantasy dinner-party list.",
     timeline: [
@@ -3018,6 +3251,17 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
     ],
   },
   "grandmaster-flash": {
+    // Tour dates: Bandsintown artist page + own site/news, 13 Dec 2026. Kept up to date by the weekly tour check (/mnt/project-files/tours/RUNBOOK.md, Lisa 13 Dec 2026).
+    tour: {
+      who: "Grandmaster Flash",
+      name: "Christmas Eve 2026",
+      note: "A Christmas Eve set at The Chocolate Factory in East New York.",
+      tickets: "https://grandmasterflash.com/",
+      site: "https://grandmasterflash.com/",
+      dates: [
+        ["2026-12-24", "East New York, NY", "The Chocolate Factory"],
+      ],
+    },
     // On film (Lisa, 28 Nov 2026: "grandmaster flash add video box"). All embeddable, checked 28 Nov 2026.
     videos: [
       { id: "PobrSpMwKk4", title: "Grandmaster Flash & the Furious Five - The Message (the 1982 video)" },
@@ -3383,6 +3627,17 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
     ],
   },
   "gloria-gaynor": {
+    // Tour dates: Bandsintown artist page + own site/news, 13 Dec 2026. Kept up to date by the weekly tour check (/mnt/project-files/tours/RUNBOOK.md, Lisa 13 Dec 2026).
+    tour: {
+      name: "Live 2027",
+      note: "Dublin's 3Arena in April 2027 and Bologna in July.",
+      tickets: "https://www.gloriagaynor.com/",
+      site: "https://www.gloriagaynor.com/",
+      dates: [
+        ["2027-04-11", "Dublin, Ireland", "3Arena"],
+        ["2027-07-07", "Bologna, Italy", "Sequoie Music Park - Parco Caserme Rosse"],
+      ],
+    },
     first: "Gloria",
     story:
       "The disco queen of I Will Survive. She came down to sing at Peter Gatien's Florida club, Rum Bottoms, and Man Parrish played all the keyboards on I Am What I Am. At a dinner in Paris, James did poppers while she sang I Will Survive, and she left in tears.",
@@ -3412,6 +3667,41 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
     maxPerGuest: 4,
   },
   "todd-rundgren": {
+    // Tour dates: Bandsintown artist page + own site/news, 13 Dec 2026. Kept up to date by the weekly tour check (/mnt/project-files/tours/RUNBOOK.md, Lisa 13 Dec 2026).
+    tour: {
+      name: "Damned If I Do Tour",
+      note: "Spring 2027 across the US, then UK and Irish arenas in June 2027 with Toto.",
+      tickets: "https://www.tr-i.com/",
+      site: "https://www.tr-i.com/",
+      dates: [
+        ["2027-03-20", "Orlando, FL", "The Plaza Live"],
+        ["2027-03-22", "Ponte Vedra Beach, FL", "Ponte Vedra Concert Hall"],
+        ["2027-03-24", "Annapolis, MD", "Rams Head On Stage"],
+        ["2027-03-25", "New Haven, CT", "Shubert Theatre"],
+        ["2027-03-27", "Bensalem, PA", "Parx Xcite Center"],
+        ["2027-03-30", "New York, NY", "City Winery New York City"],
+        ["2027-03-31", "New York, NY", "City Winery New York City"],
+        ["2027-04-02", "Derry, NH", "Tupelo Music Hall"],
+        ["2027-04-03", "Woodstock, NY", "Bearsville Theater"],
+        ["2027-04-05", "Boston, MA", "The Wilbur"],
+        ["2027-04-07", "Huntington, NY", "The Paramount"],
+        ["2027-04-08", "Easton, PA", "State Theatre Center for the Arts"],
+        ["2027-04-10", "Kent, OH", "The Kent Stage"],
+        ["2027-04-11", "Joliet, IL", "Rialto Square Theatre"],
+        ["2027-04-13", "Waukee, IA", "Vibrant Music Hall"],
+        ["2027-04-14", "Kansas City, MO", "The Midland Theatre"],
+        ["2027-04-16", "Memphis, TN", "Graceland Soundstage"],
+        ["2027-04-18", "Knoxville, TN", "Bijou Theatre"],
+        ["2027-04-19", "Nashville, TN", "Ryman Auditorium"],
+        ["2027-06-16", "Dublin, Ireland", "3Arena"],
+        ["2027-06-17", "Cork, Ireland", "Live At The Marquee"],
+        ["2027-06-19", "Glasgow, UK", "OVO Hydro"],
+        ["2027-06-20", "Manchester, UK", "AO Arena"],
+        ["2027-06-22", "Birmingham, UK", "bp pulse LIVE"],
+        ["2027-06-24", "Cardiff, UK", "Utilita Arena Cardiff"],
+        ["2027-06-25", "London, UK", "OVO Arena Wembley"],
+      ],
+    },
     first: "Todd",
     story:
       "The musician and producer who was Bebe Buell's partner through the 1970s. He took her to dinner at Max's, sat with her in the second row for Ziggy Stardust at Radio City, and jammed with Eric Clapton at Madison Square Garden. Liv was raised as his daughter, and Bebe says her door is always open.",
@@ -3507,7 +3797,7 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
       ["Now", "Co-host of Night Fever with James St. James and Randy Barbato"],
     ],
     liftedUp: ["RuPaul", "Thairin Smothers"],
-    rooms: ["Pyramid Club", "Danceteria", "Mudd Club", "Limelight", "Hippodrome (London)", "New York University"],
+    rooms: ["Pyramid Club", "Danceteria", "Mudd Club", "Limelight", "Hippodrome (London)", "New York University", "Club USA", "New York"],
     also: { heading: "Fenton's crowd", names: ["Randy Barbato", "James St. James", "RuPaul", "Nelson Sullivan", "Michael Musto", "Lady Bunny", "Tish & Snooky", "Gabriel Rotello", "Laurie Pike", "Thairin Smothers", "Lahoma van Zandt", "Trey Speegle"] },
     said: [
       { episode: "s06e01", who: "James St. James", time: "00:52:26", context: "James on Fenton and Randy getting him his book deal", quote: "You hooked me up with the literary agent and you got the book deal. So you have that ability in you to be the connector for people that they need. And I think people recognize that. I think Ru recognized it definitely." },
@@ -3535,8 +3825,12 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
       { id: "usCQ9maUWm4", title: "The WOW Factor: Fenton and Randy in conversation (Sheffield DocFest)" },
     ],
     playlist: "https://www.youtube.com/playlist?list=PLO3fp_itfFlY",
-    workFirst: ["Music"],
+    // World of Wonder in its own row right under Music (Lisa, 13 Dec 2026: "wow tile in works on top after music").
+    workFirst: ["Music", "Production company"],
+    workGroup: { "World of Wonder (WOW)": "Production company" },
     workVideos: {
+      // World of Wonder as work (Lisa, 13 Dec 2026: they co-founded the production company) - the IDA "genesis" talk.
+      "World of Wonder (WOW)": "zFXQ-mgs84g",
       "Graffiti magazine (Canada)": "RalGPEfg-w8",
       "Party Monster": "-KkFVTX5fhs",
       "Mapplethorpe: Look at the Pictures": "idZfwInEOZs",
@@ -3569,7 +3863,7 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
       ["Now", "Co-host of Night Fever with James St. James and Fenton Bailey"],
     ],
     liftedUp: ["RuPaul", "Thairin Smothers"],
-    rooms: ["Pyramid Club", "Danceteria", "Boy Bar", "Limelight", "Hippodrome (London)", "New York University"],
+    rooms: ["Pyramid Club", "Danceteria", "Boy Bar", "Limelight", "Hippodrome (London)", "New York University", "New York"],
     also: { heading: "Randy's crowd", names: ["Fenton Bailey", "James St. James", "RuPaul", "Nelson Sullivan", "Michael Musto", "Lady Bunny", "Tish & Snooky", "Gabriel Rotello", "Sister Dimension", "Laurie Pike", "Thairin Smothers", "Martha Wash"] },
     said: [
       { episode: "s06e01", who: "James St. James", time: "00:02:24", context: "James on the Party Monster red carpet", quote: "Randy came up behind me and whispered in my ear. He said, sound bites, James. They want sound bites, not your life story." },
@@ -3594,8 +3888,11 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
       { id: "usCQ9maUWm4", title: "The WOW Factor: Randy and Fenton in conversation (Sheffield DocFest)" },
     ],
     playlist: "https://www.youtube.com/playlist?list=PLFFWLSObSQuk",
-    workFirst: ["Music"],
+    // World of Wonder in its own row right under Music (Lisa, 13 Dec 2026: "wow tile in works on top after music").
+    workFirst: ["Music", "Production company"],
+    workGroup: { "World of Wonder (WOW)": "Production company" },
     workVideos: {
+      "World of Wonder (WOW)": "zFXQ-mgs84g",
       "Mapplethorpe: Look at the Pictures": "idZfwInEOZs",
       "The Eyes of Tammy Faye": "86k5VkS6PAU",
       "RuPaul's Drag Race": "MyDfDobLYuw",
@@ -3781,6 +4078,19 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
     ],
     liftedUp: ["Luis Xtravaganza Camacho", "Jose Xtravaganza", "Venus Xtravaganza", "David Ian Xtravaganza"],
     rooms: ["Sound Factory", "Love Ball", "Red Zone", "Voguing", "Paris Is Burning"],
+    // The zine front page with the family tree (Lisa, 13 Dec 2026, "d2"): Angie founded it with Hector in 1982 and was its
+    // mother; the children as the story and the episodes name them.
+    house: {
+      masthead: "The Xtravaganzas",
+      kind: "Ballroom house",
+      where: "New York",
+      when: "Since 1982",
+      lead: "sound-factory",
+      pull: 0,
+      parents: [["Angie Xtravaganza", "House mother"], ["Hector Xtravaganza", "House father · founder"]],
+      children: [["Luis Xtravaganza Camacho", "Danced for Madonna"], ["Jose Xtravaganza", "Danced for Madonna"], ["Venus Xtravaganza", "Paris Is Burning"], ["David Ian Xtravaganza", "Child of the house"]],
+      houses: ["House of Magnifique", "House of Ninja", "House of LaBeija", "House of Omni", "House of Dupree"],
+    },
     also: { heading: "The family", names: ["Angie Xtravaganza", "Hector Xtravaganza", "Willi Ninja", "Junior Vasquez", "Madonna", "Chi Chi Valenti & Johnny Dynell", "Nations"] },
     said: [
       { episode: "s01e08", who: "Luis Xtravaganza Camacho", time: "00:09:09", context: "Luis on joining the House of Xtravaganza", quote: "They were mostly Latino house in a world where there was a lot of African-American houses, which is great. We stood out, and for that fact, we had to push harder, work harder, be fiercer to get noticed." },
@@ -3821,6 +4131,19 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
     ],
     liftedUp: ["Michelle Visage"],
     rooms: ["Christopher Street", "Love Ball", "Red Zone", "Sound Factory", "Voguing"],
+    // The zine front page with the family tree (Lisa, 13 Dec 2026, "d2"). Roles as the episodes tell them: Cesar her house
+    // father (S2E1), Michelle walked Fem Queen Vogue at her first ball (S2E1); James remembers Miguel and Frankie at Red Zone (S6E6).
+    house: {
+      masthead: "The Magnifiques",
+      kind: "Voguing house",
+      where: "New York",
+      when: "Late 80s",
+      lead: "voguing",
+      pull: 0,
+      parents: [["Cesar Valentino", "House father"]],
+      children: [["Michelle Visage", "Fem Queen Vogue"], ["Miguel Magnifique", "At Red Zone"], ["Frankie Magnifique", "At Red Zone"]],
+      houses: ["House of Xtravaganza", "House of Ninja", "House of Omni", "House of Adonis", "House of Pendavis"],
+    },
     also: { heading: "The Magnifiques and the other houses", names: ["Cesar Valentino", "Michelle Visage", "Miguel Magnifique", "Frankie Magnifique", "Jerome Pendavis", "House of Xtravaganza", "House of Ninja", "Willi Ninja", "House of Omni", "House of Adonis", "Paris Is Burning"] },
     said: [
       { episode: "s02e01", who: "Michelle Visage", time: "00:13:14", context: "Michelle on the piers, when the Magnifiques saw her", quote: "And I didn't know what it was, but I knew that I wanted to be a part of the house. Everybody wanted to be an Xtravaganza. Xtravaganza paid me no mind, but the Magnifiques saw me and I was like, yeah, I want to do this." },
@@ -3955,6 +4278,243 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
       // All three mentions in quote boxes (Lisa, 28 Nov 2026: "it says there are 3 mentions there - show them all").
       { episode: "s01e04", who: "James St. James", time: "00:36:26", context: "James asks Peter Gatien how Club USA in Times Square began", quote: "Then when you worked with Eric Goode from Area and Serge Becker, and you went to open Club USA in Times Square. How did you find that space? What was the space and how did you go about it?" },
       { episode: "s03e06", who: "Eric Goode", time: "00:07:13", context: "The Mudd Club basement: James asks if it was Serge; Eric says it was Shawn Hausman", quote: "(James: Was that you and Serge or you and Shawn? Who was it?) That was Shawn Hausman, who went on to design all the Standard hotels around the world. My dear high school friend Shawn Hausman that I later collaborated with on Area." },
+    ],
+  },
+  // Story names without a page, batch 1 (13 Dec 2026; Lisa 12 Dec 2026: "story names without pages should be moved to
+  // people list pages to do to be done"). Our Peppermint Lounge story names him; no guest does, so no quote wall (all 63
+  // transcripts searched). Facts: Wikipedia "Joey Dee and the Starliters" (read 13 Dec 2026). Alive: no death reported
+  // (web search 13 Dec 2026). Videos and a playlist still to find (living baseline rule 4, needs the built-in browser).
+  "joey-dee": {
+    story:
+      "The Passaic singer whose Starliters were the house band at the Peppermint Lounge, where the Twist took off in 1961. Peppermint Twist went to number one, and his band passed through the Ronettes, Jimi Hendrix and the future Young Rascals.",
+    timeline: [
+      ["1937", "Born Joseph DiNicola on 11 June in Passaic, New Jersey"],
+      ["1960", "Booked for one weekend at the Peppermint Lounge, the Starliters stay on as its house band for over a year"],
+      ["1961", "Hey, Let's Twist, a film about him and the Peppermint Lounge"],
+      ["1962", "Peppermint Twist, which he wrote with Henry Glover, is number one in America and sells over a million"],
+      ["1963", "The Ronettes sing backup on his album Dance, Dance, Dance"],
+      ["1960s", "Jimi Hendrix and Joe Pesci play guitar in the band at different times"],
+      ["1964", "On tour with Felix Cavaliere, Gene Cornish and Eddie Brigati, soon the Young Rascals"],
+      ["2010", "A street corner in Passaic is named for the band on 19 September"],
+      ["2021", "Peppermint Twist Chronicles, his autobiography"],
+    ],
+    liftedUp: ["Jimi Hendrix"],
+    rooms: ["Peppermint Lounge"],
+    also: { heading: "At the Peppermint Lounge", names: ["Jacqueline Kennedy Onassis", "Greta Garbo", "Frank Sinatra"] },
+    said: [],
+  },
+  // Bianca Del Rio (Lisa, 13 Dec 2026: "we need to do a very good bianca del rio page give special attention to it"), on the
+  // living people baseline. Quotes: the S04E11 Mac transcript (speakers redone 4 Dec 2026); Randy's joke at 00:27:03 ("Bianca
+  // Del Rio is not elegant") is left out under the living-people rule (no put-downs). Facts: Wikipedia "Bianca Del Rio" (born
+  // Roy Haylock, 27 Jun 1975, New Orleans; Big Easy award for Snow Queen at 17; first drag after the play Pageant, 1996, at Oz;
+  // New York after Katrina, 2005, costumes for theatre, ballet and opera, incl. Barbara Matera Ltd.; Drag Race season 6,
+  // crowned 19 May 2014; Wembley 2019; Tartuffe 2025); Resident, 31 Jan 2014 (Lady Bunny her mentor, Hot Mess at XL);
+  // Metro Weekly, 3 Aug 2012; Out, 22 Jun 2015 (Michael Musto: her 40th birthday roast at the Liberty Theater, Lady Bunny
+  // roastmaster, for the Hurricane Bianca film, organised by Brandon Voss); Out, 29 May 2017 (Musto's own roast, Actors
+  // Temple); NPR, 4 Oct 2018 (Wigstock); Out, 15 Aug 2018 (Wigstock on the new rooftop of Pier 17, 1 Sep 2018); The Advocate, 9 Sep 2014 and TheWrap (In Bed with Joan, filmed 2014).
+  "bianca-del-rio": {
+    first: "Bianca",
+    story:
+      "New Orleans costume designer turned drag queen and insult comic. After Hurricane Katrina she came to New York, became Lady Bunny's MC at Hot Mess at XL and in 2014 won RuPaul's Drag Race - on Night Fever, James calls her today's Gene Malin.",
+    timeline: [
+      ["1975", "Born Roy Haylock in New Orleans, 27 June"],
+      ["1993", "Wins a Big Easy award, aged 17, for her costumes for Snow Queen"],
+      ["1996", "First time in drag, after the play Pageant, on stage at a New Orleans gay bar"],
+      ["2005", "Comes to New York after Hurricane Katrina, making costumes for theatre, ballet and opera"],
+      ["2012", "The MC of Lady Bunny's Hot Mess, Wednesdays at XL on 42nd Street"],
+      ["2014", "Wins RuPaul's Drag Race, season 6, on 19 May"],
+      ["2014", "Joan Rivers's guest on In Bed with Joan, one of the last episodes Joan made"],
+      ["2015", "Her 40th birthday roast at the Liberty Theater, Lady Bunny the roastmaster, Michael Musto among the roasters"],
+      ["2016", "Hurricane Bianca, her first film, and Bianca's Rolodex of Hate on Logo"],
+      ["2017", "On the bill at Michael Musto's own roast, the Actors Temple, 22 May"],
+      ["2018", "Opens the revived Wigstock on the roof of Pier 17 with Lady Bunny, Sherry Vine and Jackie Beat"],
+      ["2018", "Her book, Blame It on Bianca Del Rio, and Hurricane Bianca: From Russia with Hate"],
+      ["2019", "It's Jester Joke: the first drag queen to headline Wembley Arena in London; Loco Chanelle in Everybody's Talking About Jamie in the West End"],
+      ["2023", "Judge on Drag Me to Dinner, host of The Pit Stop"],
+      ["2025", "Madame Pernelle in Tartuffe, off-Broadway at New York Theatre Workshop"],
+    ],
+    liftedUp: [],
+    rooms: ["42nd Street", "Pier 17", "West End", "London", "New Orleans"],
+    said: [
+      {
+        episode: "s04e11",
+        who: "James St. James",
+        time: "00:26:24",
+        context: "Gene Malin and the pansy craze",
+        quote: "So Gene Malin is sort of a Bianca Del Rio type, who is out there just reading audiences.",
+      },
+      {
+        episode: "s04e11",
+        who: "Elyssa Maxx Goodman",
+        time: "00:26:33",
+        context: "Is Gene Malin a Bianca Del Rio?",
+        quote: "Yes, but in a different way. The best way I can describe a pansy performance is Robert Preston's performance in Victor/Victoria. He's in a tuxedo and he's sort of being catty, but it's very elegant and poised.",
+      },
+    ],
+    also: {
+      heading: "Her crowd",
+      names: ["Lady Bunny", "Sherry Vine", "Jackie Beat", "Michael Musto", "Rosie O'Donnell", "Joan Rivers", "RuPaul", "Michelle Visage", "Sharon Needles", "Alaska Thunderfuck", "Brandon Voss", "Gene Malin"],
+    },
+    // Videos found on YouTube 13 Dec 2026, each description read and embedding checked (oEmbed + watch page). Left out under
+    // the living-people rule: read/roast clips aimed at other people (Really Queen?, her 40th birthday roast), fan-shot
+    // crowd-work tapes, reaction clips. `at` = the A–Z places the description names.
+    videos: [
+      { id: "JYNgMUIKyUY", title: "Bianca Del Rio, the hardest working costumer in America (Matt Kugelman, 2010)" },
+      { id: "iVcrWS7mWds", title: "Hot Mess at XL with Lady Bunny, Bianca Del Rio, Milan and Jiggly Caliente (2012)" },
+      { id: "1_Evae6RnUA", title: "Bianca Del Rio and Lady Bunny at Hot Mess, XL Nightclub" },
+      { id: "9QELvQD2Y30", title: "Bianca Del Rio in the New Orleans documentary The Sons of Tennessee Williams (2010)" },
+      { id: "tZLsFW2fBhM", title: "Fans react as Bianca Del Rio wins RuPaul's Drag Race season 6 (WOW Presents, 2014)" },
+      { id: "VMhts8qCmww", title: "In Bed with Joan, episode 71: Joan Rivers and Bianca Del Rio (2014)" },
+      { id: "8DEs3rcYtQ8", title: "Bianca Del Rio's Rolodex of Hate, the Logo special (2016)" },
+      { id: "14tCqV4nzYg", title: "Hurricane Bianca - the whole film (Wolfe Video, 2016)" },
+      { id: "2gJh4v1vcYc", title: "Rosie O'Donnell and Bianca Del Rio at Michael Musto's birthday roast, 22 May 2017 (Boy Culture)", at: ["Michael Musto roast"] },
+      { id: "hr6xd9jKaJc", title: "Bianca Del Rio on her book Blame It on Bianca Del Rio (Entertainment Weekly, 2018)" },
+      { id: "Ck8XhBS9WGc", title: "Sherry Vine on the road with Bianca Del Rio's Blame It on Bianca tour (2018)" },
+      { id: "LTxOY-z5ax8", title: "Hurricane Bianca: From Russia with Hate - the whole film (Wolfe Video, 2018)" },
+      { id: "mntYGPxbdfY", title: "Bianca Del Rio and Lady Bunny at Wigstock 2.HO, 1 September 2018", at: ["Wigstock"] },
+      { id: "bshlIE0kMow", title: "Bianca Del Rio as Hugo / Loco Chanelle in Everybody's Talking About Jamie (Mayflower)" },
+      { id: "7dBiHogYWfY", title: "It's Jester Joke behind the scenes: Sherry Vine opens for Bianca, ending at Wembley (2019)" },
+      { id: "DB7anlHe4qw", title: "It's Jester Joke at Wembley Arena, 21 September 2019" },
+      { id: "ppS0og2KxSE", title: "The Pit Stop with Bianca Del Rio, Jinkx Monsoon and BenDeLaCreme (2023)" },
+      { id: "BXOALyobVsA", title: "Drag Me to Dinner, the Hulu trailer (2023)" },
+      { id: "DbkuJ0oXDjA", title: "Tartuffe at New York Theatre Workshop, with Bianca Del Rio (NY1 On Stage, 2026)" },
+    ],
+    workVideos: {
+      "RuPaul's Drag Race": "tZLsFW2fBhM",
+      "Hot Mess at XL": "iVcrWS7mWds",
+      "In Bed with Joan": "VMhts8qCmww",
+      "Bianca's Rolodex of Hate": "8DEs3rcYtQ8",
+      "Hurricane Bianca": "14tCqV4nzYg",
+      "Michael Musto roast": "2gJh4v1vcYc",
+      "Blame It on Bianca Del Rio": "hr6xd9jKaJc",
+      "Hurricane Bianca: From Russia with Hate": "LTxOY-z5ax8",
+      "Wigstock": "mntYGPxbdfY",
+      "Everybody's Talking About Jamie": "bshlIE0kMow",
+      "It's Jester Joke": "DB7anlHe4qw",
+      "The Pit Stop": "ppS0og2KxSE",
+      "Drag Me to Dinner": "BXOALyobVsA",
+      "Tartuffe": "DbkuJ0oXDjA",
+    },
+    // Public playlist, 18 of the 19 videos: the Mayflower Jamie clip (bshlIE0kMow) is set "made for kids" on YouTube, which
+    // can't be saved to a playlist, so it stays on the page only.
+    playlist: "https://www.youtube.com/playlist?list=PLa9bgbke9DuY",
+    workNoNote: true,
+    // Tour: BroadwayWorld, 6 Oct 2026 ("Bianca Del Rio to Launch IT GETS BITTER Tour"), her 7th world tour and 30th year in
+    // drag, North American dates; the UK/European leg (31 Mar-5 May 2027) from her Bandsintown page (checked 13 Dec 2026).
+    // Her own tour page (thebiancadelrio.com/it-gets-bitter-tour) has the tickets. Kept up to date by the weekly tour check
+    // (Lisa, 13 Dec 2026; /mnt/project-files/tours/RUNBOOK.md).
+    tour: {
+      name: "It Gets Bitter",
+      note: "Her seventh world tour, for her 30th year in drag - North America from January 2027, the UK and Europe from 31 March 2027.",
+      tickets: "https://www.thebiancadelrio.com/it-gets-bitter-tour",
+      site: "https://www.thebiancadelrio.com/",
+      dates: [
+        ["2027-01-05", "Palm Springs, CA", "Plaza Theatre"],
+        ["2027-01-06", "Palm Springs, CA", "Plaza Theatre"],
+        ["2027-02-03", "Anaheim, CA", "The Grove"],
+        ["2027-02-04", "San Diego, CA", "Balboa Theatre"],
+        ["2027-02-05", "Phoenix, AZ", "Orpheum Theatre"],
+        ["2027-02-06", "Tucson, AZ", "Rialto Theatre"],
+        ["2027-02-08", "Salt Lake City, UT", "Eccles Theater"],
+        ["2027-02-09", "Denver, CO", "Paramount Theatre"],
+        ["2027-02-11", "Kansas City, MO", "The Midland Theatre"],
+        ["2027-02-12", "Oklahoma City, OK", "Tower Theatre"],
+        ["2027-02-13", "Dallas, TX", "Majestic Theater"],
+        ["2027-02-14", "San Antonio, TX", "Tobin Center for the Performing Arts"],
+        ["2027-02-15", "Houston, TX", "Cullen Performance Hall"],
+        ["2027-02-17", "New Orleans, LA", "Orpheum Theater"],
+        ["2027-02-19", "Nashville, TN", "The Pinnacle"],
+        ["2027-02-20", "Chicago, IL", "The Chicago Theatre"],
+        ["2027-02-21", "Des Moines, IA", "Hoyt Sherman Place"],
+        ["2027-02-22", "St. Louis, MO", "The Factory"],
+        ["2027-02-25", "Milwaukee, WI", "Pabst Theater"],
+        ["2027-02-26", "Royal Oak, MI", "Royal Oak Music Theatre"],
+        ["2027-02-27", "Pittsburgh, PA", "Byham Theater"],
+        ["2027-02-28", "Richmond, VA", "Carpenter Theatre"],
+        ["2027-03-01", "Virginia Beach, VA", "Sandler Center for the Performing Arts"],
+        ["2027-03-03", "Columbus, OH", "Southern Theatre"],
+        ["2027-03-04", "Cleveland, OH", "The Agora"],
+        ["2027-03-05", "Washington, DC", "The Anthem"],
+        ["2027-03-06", "Knoxville, TN", "Tennessee Theatre"],
+        ["2027-03-10", "Birmingham, AL", "Lyric Theatre"],
+        ["2027-03-11", "Durham, NC", "Durham Performing Arts Center"],
+        ["2027-03-12", "North Charleston, SC", "North Charleston Performing Arts Center"],
+        ["2027-03-13", "Charlotte, NC", "Ovens Auditorium"],
+        ["2027-03-14", "Atlanta, GA", "Symphony Hall"],
+        ["2027-03-15", "Jacksonville, FL", "Florida Theatre"],
+        ["2027-03-17", "West Palm Beach, FL", "Kravis Center for the Performing Arts"],
+        ["2027-03-18", "Orlando, FL", "Steinmetz Hall"],
+        ["2027-03-20", "Pensacola, FL", "Saenger Theatre"],
+        ["2027-03-21", "Tampa, FL", "Tampa Theatre"],
+        ["2027-03-23", "Los Angeles, CA", "The United Theater on Broadway"],
+        ["2027-03-31", "Brighton, UK", "Brighton Dome"],
+        ["2027-04-01", "Birmingham, UK", "New Alexandra Theatre"],
+        ["2027-04-02", "Manchester, UK", "O2 Apollo Manchester"],
+        ["2027-04-03", "Nottingham, UK", "Theatre Royal Concert Hall"],
+        ["2027-04-04", "Sheffield, UK", "Sheffield City Hall"],
+        ["2027-04-05", "Southend-on-Sea, UK", "Cliffs Pavilion"],
+        ["2027-04-07", "Bristol, UK", "Bristol Beacon"],
+        ["2027-04-08", "Newcastle, UK", "O2 City Hall Newcastle"],
+        ["2027-04-09", "Glasgow, UK", "Glasgow Royal Concert Hall"],
+        ["2027-04-10", "Edinburgh, UK", "Usher Hall"],
+        ["2027-04-13", "London, UK", "The London Palladium"],
+        ["2027-04-15", "Cardiff, UK", "New Theatre Cardiff"],
+        ["2027-04-16", "London, UK", "The London Palladium"],
+        ["2027-04-19", "Antwerp, Belgium", "Stadsschouwburg Antwerpen"],
+        ["2027-04-20", "Paris, France", "Folies Bergère"],
+        ["2027-04-29", "Zürich, Switzerland", "Volkshaus"],
+        ["2027-05-02", "Malmö, Sweden", "Slagthuset"],
+        ["2027-05-05", "Bergen, Norway", "Forum Scene"],
+        ["2027-05-17", "Halifax, NS", "Casino Nova Scotia"],
+        ["2027-05-18", "Halifax, NS", "Casino Nova Scotia"],
+        ["2027-05-19", "Moncton, NB", "Casino New Brunswick"],
+        ["2027-05-21", "Montreal, QC", "L'Olympia"],
+        ["2027-05-22", "Ottawa, ON", "Hard Rock Casino Ottawa"],
+        ["2027-05-23", "Toronto, ON", "Massey Hall"],
+        ["2027-05-27", "Burlington, VT", "The Flynn"],
+        ["2027-05-28", "Portland, ME", "State Theatre"],
+        ["2027-05-29", "Boston, MA", "Boch Center Shubert Theatre"],
+        ["2027-06-03", "New York City", "The Town Hall"],
+        ["2027-06-04", "Glenside, PA", "Keswick Theatre"],
+        ["2027-06-05", "Red Bank, NJ", "Count Basie Center for the Arts"],
+        ["2027-06-12", "Minneapolis, MN", "Pantages Theatre"],
+        ["2027-06-22", "Seattle, WA", "Moore Theatre"],
+        ["2027-06-23", "Portland, OR", "Arlene Schnitzer Concert Hall"],
+        ["2027-06-26", "San Francisco, CA", "Golden Gate Theatre"],
+        ["2027-06-30", "Vancouver, BC", "Orpheum"],
+        ["2027-07-03", "Kelowna, BC", "Kelowna Community Theatre"],
+      ],
+    },
+  },
+  // Jillian Jonas (Lisa, 13 Dec 2026: "do it already" - a living contact of Lisa's, held until her word). Named in our Boy Bar
+  // story. PUBLIC sources only, nothing from her emails to Lisa: EV Grieve, 26 Jun 2021 (Boy Bar house photographer, thousands
+  // of drag pictures, Pyramid Club, Wigstock, Pride; Village Preservation's "Jillian Jonas Collection - Downtown Drag+Performance
+  // in the 1990s"); Village Preservation image archive (Varla Jean Merman at Wigstock, 4 Sep 1994; Forever in Blue Jeans, Boy
+  // Bar, 11 Nov 1994 - both credited on our Boy Bar page); EV Grieve, Sep 2025 + 5 Sep 2026 (senior producer of WBAI's Living
+  // for the City, former CBGB employee, This Ain't No Disco This Is CBGB for the club's 50th, first wave 1973-78). No guest
+  // names her on the show (all 63 transcripts; "Jillian Rogers" in S4E11 is someone else), so no quote wall. Videos: her
+  // series' own YouTube channel, titles + embedding read from YouTube oEmbed 13 Dec 2026.
+  "jillian-jonas": {
+    story:
+      "Manhattan photographer and radio producer. In the early 1990s she was the house photographer at Boy Bar on St. Marks Place, taking thousands of pictures of its drag shows and of the Pyramid Club, Wigstock and Pride. A former CBGB employee, she now produces WBAI's Living for the City and made This Ain't No Disco: This Is CBGB, an audio documentary on the club's first wave.",
+    timeline: [
+      ["1990s", "House photographer at Boy Bar on St. Marks Place, shooting its drag shows night after night"],
+      ["1994", "Photographs Varla Jean Merman at Wigstock on the Greenwich Village waterfront, 4 September"],
+      ["1994", "Photographs the Forever in Blue Jeans show on the Boy Bar stage, 11 November"],
+      ["2021", "Village Preservation adds the Jillian Jonas Collection, Downtown Drag + Performance in the 1990s, to its image archive"],
+      ["2025", "This Ain't No Disco: This Is CBGB on WBAI, Episode 2, How It Began, on 21 September"],
+      ["2026", "The series goes on for CBGB's 50th: The Club Opens and For Us It Was Oz, in September"],
+    ],
+    liftedUp: [],
+    rooms: ["Boy Bar", "Pyramid Club", "Wigstock", "CBGB", "St. Marks Place"],
+    also: { heading: "In front of her camera", names: ["Varla Jean Merman"] },
+    said: [],
+    videos: [
+      { id: "28lVEEGCEGw", title: "Pilot - This Ain't No Disco: This Is CBGB, Episode 1" },
+      { id: "8EVuxTaYsUU", title: "How It Began - This Ain't No Disco: This Is CBGB, Episode 2" },
+      { id: "J74BM-Y-SuU", title: "The Club Opens - This Ain't No Disco: This Is CBGB, Episode 3 Part 1" },
+      { id: "TkgTwnTI4bk", title: "The Club Opens And Beyond - This Ain't No Disco: This Is CBGB, Episode 3 Part 2" },
+      { id: "VPRBVPBELzE", title: "For Us It Was Oz - This Ain't No Disco: This Is CBGB, Episode 4" },
     ],
   },
 };

@@ -365,8 +365,27 @@ function Head({ v, wide }: { v: ScreenPageView; wide?: boolean }) {
         </h1>
         <p className="art-for">{v.line}</p>
         {v.intro && <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{v.intro}</p>}
+        {/* Streaming now (Lisa, 13 Dec 2026): a WOW link, the one outside link the site shows (src/data/on-wow.ts). */}
+        {v.wow && (
+          <p className="mt-4">
+            <a href={v.wow} target="_blank" rel="noreferrer" className="scr-wow">
+              ▶ Watch {v.name} on WOW Presents Plus ↗
+            </a>
+          </p>
+        )}
       </div>
-      <Facts v={v} />
+      {/* One page per work (Lisa, 13 Dec 2026): the title card from its old Cover art page, top right beside the facts. */}
+      {v.titleCard ? (
+        <div className="scr-head-side">
+          <Facts v={v} />
+          <figure className="scr-titlecard">
+            <img src={v.titleCard.src} alt={`Title card - ${v.name}`} loading="lazy" />
+            <figcaption>{v.titleCard.credit}</figcaption>
+          </figure>
+        </div>
+      ) : (
+        <Facts v={v} />
+      )}
     </div>
   );
 }
@@ -502,6 +521,37 @@ function CameUp({ v }: { v: ScreenPageView }) {
   );
 }
 
+/** One page per work (Lisa, 13 Dec 2026, Behind the Velvet Ropes): the other lines on the show that name it, which its
+ *  A–Z card listed under "Who dropped it" and "Also on the site" - each name to its page, the episode, ▶ time and line. */
+function AlsoNamed({ v, h }: { v: ScreenPageView; h: string }) {
+  if (v.alsoNamed.length === 0) return null;
+  return (
+    <section className="art-box scr-box scr-c-also" aria-labelledby="scr-also">
+      <h2 id="scr-also" className={h}>
+        Also on the show
+      </h2>
+      <ul className="scr-said scr-also">
+        {v.alsoNamed.map((m) => (
+          <li key={m.name + m.episodeId + m.time}>
+            {m.href ? (
+              <a href={m.href} className="art-name">
+                {m.name}
+              </a>
+            ) : (
+              <span>{m.name}</span>
+            )}{" "}
+            <Link to={episodePath(m.episodeId as never)} className="scr-ep">
+              {m.short}
+            </Link>{" "}
+            <Timestamp episodeId={m.episodeId} time={m.time} />
+            <span className="scr-said-ctx">{m.context}</span>
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
+
 function More({ v }: { v: ScreenPageView }) {
   if (v.more.length === 0) return null;
   return (
@@ -570,6 +620,7 @@ function ScreenPage() {
               {v.cast.length === 0 && <SourceNote v={v} />}
             </section>
           </div>
+          <AlsoNamed v={v} h={h} />
           {v.cast.length > 0 && (
             <section className="art-box scr-box scr-c-cast">
               <CastPart v={v} />

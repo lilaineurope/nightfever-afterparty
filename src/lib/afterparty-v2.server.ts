@@ -2,6 +2,8 @@
 // out from the site's own data is worked out here (references, people, work, clubs, places, Library, Jukebox, mentors,
 // Top of the drop, map, Timestamp); what has to be written from the transcripts (intro, short story, guest quotes,
 // Timeline rows) comes from src/data/afterparty-v2-content.ts. Behind the hidden switch in src/lib/afterparty-v2.ts.
+import { PERSON_OFFICIAL } from "@/data/person-official";
+import { NO_PAGE } from "@/data/no-page";
 import { dropNotes } from "@/lib/seo";
 import { isBroadPlace } from "@/lib/place-kind";
 import { smallPic } from "@/lib/small-pic";
@@ -95,6 +97,8 @@ const TYPE: Record<WorkKind, string> = {
   Event: "EVENT",
   Place: "PLACE",
   Play: "PLAY",
+  Photo: "PHOTOGRAPHY",
+  Art: "PAINTING",
 };
 const PODCASTS = /^(night fever|the wow report)$/i;
 
@@ -346,7 +350,7 @@ export async function afterpartyV2(id: string): Promise<Ap2View | null> {
     const slug = r.link ? slugOf(r.name) : slugOf(r.name);
     return {
       name: r.name,
-      slug,
+      slug: slug && NO_PAGE.has(slug) ? undefined : slug,
       face: NO_GANG.has(r.name) ? undefined : faceOf(slug),
       mentions: r.mentions,
       line: short(r.context, 110),
@@ -388,7 +392,10 @@ export async function afterpartyV2(id: string): Promise<Ap2View | null> {
       year: w.year,
       cover: w.cover,
       time: refTime(w.name, w.slug),
-      said: refOf(w.name, w.slug)?.context && dropNotes(refOf(w.name, w.slug)!.context),
+      said:
+        (refOf(w.name, w.slug)?.context && dropNotes(refOf(w.name, w.slug)!.context)) ||
+        (w.url ? `${w.roles.join(" · ")}${w.year ? `, ${w.year}` : ""}` : undefined),
+      url: w.url,
     }));
   const workNames = new Set(worksOf(guest.slug).map((w) => w.name));
 
@@ -657,6 +664,7 @@ export async function afterpartyV2(id: string): Promise<Ap2View | null> {
     library,
     hasLibraryPage: !!gl,
     slug: guest.slug,
+    official: PERSON_OFFICIAL[guest.slug] ?? null,
     cutout: CUTOUTS[`../assets/jukebox-cutouts/${guest.slug}.webp`],
     clips,
     episodeVideo,

@@ -42,6 +42,108 @@ export type ItemStory = {
 // afterparty guests ... and to all future episodes"): scripts/item-stories-auto.py writes item-stories-auto.json from the
 // work's Wikipedia page and Wikidata credits. A story written here by hand always wins.
 const HAND: Record<string, ItemStory> = {
+  // Marlene Dietrich's In memoriam page (Lisa, 13 Dec 2026: "special attention on marlene dietrich"): her films and songs that
+  // had no page. Facts from Wikipedia (The Blue Angel, Falling in Love Again (Can't Help It), Destry Rides Again, Lili Marleen,
+  // Witness for the Prosecution (1957 film), Just a Gigolo (1978 film)).
+  "der-blaue-engel": {
+    intro: "Josef von Sternberg's 1930 film, The Blue Angel in English: a strict schoolteacher falls for Lola Lola, the cabaret singer, and loses everything. It made Marlene Dietrich a star overnight.",
+    search: "The Blue Angel (1930): Marlene Dietrich as Lola Lola",
+    film: { id: "GYXg7LlzyO8", title: "Falling in Love Again - Marlene Dietrich in The Blue Angel", channel: "MsLeCastor" },
+    reviews: [],
+    facts: [
+      { label: "Out", value: "1 April 1930, Berlin" },
+      { label: "Directed by", value: "Josef von Sternberg" },
+      { label: "After", value: "Heinrich Mann's novel Professor Unrat (1905)" },
+      { label: "Songs", value: "Friedrich Hollaender, among them Falling in Love Again" },
+    ],
+    inIt: [{ name: "Marlene Dietrich", note: "Lola Lola" }, { name: "Emil Jannings", note: "Professor Rath" }],
+    since: [],
+    sources: ["Wikipedia: The Blue Angel", "Wikipedia: Marlene Dietrich", "Our Library publications (no reviews or mentions yet)"],
+  },
+  // Marlene (1984): Wikipedia "Marlene (1984 film)" (Bavarian Film Festival 13 January 1984; West Germany 2 March 1984; 94 min;
+  // Oscar nomination, Best Documentary Feature, 57th Academy Awards; NYFCC, NSFC and Boston critics' documentary awards).
+  "marlene": {
+    intro: "Maximilian Schell's 1984 film about Marlene Dietrich. She gave him 40 hours of talk in her Paris flat on the Avenue Montaigne but would not be filmed, so you only hear her voice - over clips from her films, stills and newsreels - arguing with him, dodging his questions and mocking the books about her.",
+    search: "Marlene (1984): Maximilian Schell's film about Marlene Dietrich, her voice only",
+    film: { id: "Aka-E16zDvE", title: "Marlene (1984), official trailer", channel: "Klokline Cinema" },
+    reviews: [],
+    facts: [
+      { label: "Out", value: "13 January 1984, Bavarian Film Festival" },
+      { label: "Directed by", value: "Maximilian Schell" },
+      { label: "Length", value: "94 minutes" },
+      { label: "Awards", value: "Oscar nomination, Best Documentary Feature; New York, National Society and Boston critics' documentary awards" },
+    ],
+    inIt: [{ name: "Marlene Dietrich", note: "her voice" }, { name: "Maximilian Schell", note: "asks the questions" }],
+    since: [],
+    sources: ["Wikipedia: Marlene (1984 film)", "Our Library publications (no reviews or mentions yet)"],
+  },
+  "marlene-dietrich-falling-in-love-again": {
+    intro: "Ich bin von Kopf bis Fuß auf Liebe eingestellt: Lola Lola's song in Der blaue Engel (1930), by Friedrich Hollaender. Marlene sang it in German and English for the rest of her life, and it became her signature song.",
+    film: { id: "GYXg7LlzyO8", title: "Falling in Love Again - Marlene Dietrich in The Blue Angel", channel: "MsLeCastor" },
+    reviews: [],
+    facts: [
+      { label: "Out", value: "1930" },
+      { label: "Written by", value: "Friedrich Hollaender; English words by Sammy Lerner" },
+      { label: "From", value: "Der blaue Engel" },
+    ],
+    inItLabel: "Sung by",
+    inIt: [{ name: "Marlene Dietrich" }],
+    since: [],
+    sources: ["Wikipedia: Falling in Love Again (Can't Help It)", "Wikipedia: Marlene Dietrich", "Our Library publications (no reviews or mentions yet)"],
+  },
+  "destry-rides-again": {
+    intro: "George Marshall's 1939 western comedy: Marlene is Frenchy, the saloon singer, opposite James Stewart's sheriff who won't carry a gun. Her comeback after Hollywood had called her box-office poison.",
+    film: { id: "Vu3bd6e815k", title: "Destry Rides Again - trailer", channel: "UniversalMoviesINTL" },
+    reviews: [],
+    facts: [
+      { label: "Out", value: "1939" },
+      { label: "Directed by", value: "George Marshall" },
+      { label: "She sings", value: "See What the Boys in the Back Room Will Have" },
+    ],
+    inIt: [{ name: "Marlene Dietrich", note: "Frenchy" }, { name: "James Stewart", note: "Tom Destry" }],
+    since: [],
+    sources: ["Wikipedia: Destry Rides Again", "Wikipedia: Marlene Dietrich", "Our Library publications (no reviews or mentions yet)"],
+  },
+  "marlene-dietrich-lili-marleen": {
+    intro: "The German soldiers' song, a 1915 poem by Hans Leip set to music by Norbert Schultze, that both sides of the Second World War sang. Marlene recorded it in English and in German in 1944 and sang it for the Allied troops.",
+    film: { id: "zPxEstCY0Ps", title: "Lili Marlene", channel: "Marlene Dietrich - Topic" },
+    reviews: [],
+    facts: [
+      { label: "Recorded", value: "1944" },
+      { label: "Written by", value: "Hans Leip (words), Norbert Schultze (music)" },
+      { label: "First sung by", value: "Lale Andersen, 1939" },
+    ],
+    inItLabel: "Sung by",
+    inIt: [{ name: "Marlene Dietrich" }],
+    since: [],
+    sources: ["Wikipedia: Lili Marleen", "Wikipedia: Marlene Dietrich", "Our Library publications (no reviews or mentions yet)"],
+  },
+  "witness-for-the-prosecution": {
+    intro: "Billy Wilder's 1957 courtroom film of Agatha Christie's play: Marlene is Christine Vole, the wife whose testimony decides her husband's murder trial. Six Oscar nominations.",
+    film: { id: "GMlJfiA2u7Y", title: "Witness for the Prosecution (1957) - original trailer", channel: "HD Retro Trailers" },
+    reviews: [],
+    facts: [
+      { label: "Out", value: "1957" },
+      { label: "Directed by", value: "Billy Wilder" },
+      { label: "After", value: "Agatha Christie's play" },
+    ],
+    inIt: [{ name: "Marlene Dietrich", note: "Christine Vole" }, { name: "Tyrone Power", note: "Leonard Vole" }, { name: "Charles Laughton", note: "Sir Wilfrid Robarts" }],
+    since: [],
+    sources: ["Wikipedia: Witness for the Prosecution (1957 film)", "Wikipedia: Marlene Dietrich", "Our Library publications (no reviews or mentions yet)"],
+  },
+  "just-a-gigolo": {
+    intro: "David Hemmings's 1978 film about a Prussian officer who comes home from the First World War to Berlin and becomes a gigolo. David Bowie stars; Marlene, in her last time on camera, sings the title song.",
+    film: { id: "yyvECYtrhDM", title: "Marlene Dietrich & David Bowie - Just a Gigolo", channel: "OldHippieChick" },
+    reviews: [],
+    facts: [
+      { label: "Out", value: "1978" },
+      { label: "Directed by", value: "David Hemmings" },
+      { label: "Set in", value: "Berlin after the First World War" },
+    ],
+    inIt: [{ name: "David Bowie", note: "Paul von Przygodski" }, { name: "Marlene Dietrich", note: "Baroness von Semering" }, { name: "Kim Novak" }],
+    since: [],
+    sources: ["Wikipedia: Just a Gigolo (1978 film)", "Wikipedia: Marlene Dietrich", "Our Library publications (no reviews or mentions yet)"],
+  },
   // S06E04 Raja (27 Nov 2026)
   "fashion-photo-ruview": {
     intro: "A weekly WOWPresents show on YouTube where Raja and Raven review the runway looks from RuPaul's Drag Race.",
@@ -709,6 +811,41 @@ const HAND: Record<string, ItemStory> = {
   },
   // Lahoma's film (living people baseline rule 6, Lisa 5 Dec 2026: "if page doesn't exist for the item, create one and use
   // the item's baseline"). Facts: the film's own YouTube description (misterrichardson) and Nelson Sullivan's tapes.
+  // Ross Bleckner's retrospective and the film about him (Lisa, 13 Dec 2026: "can you find more work from ross").
+  "ross-bleckner-at-the-guggenheim": {
+    intro:
+      "Ross Bleckner's retrospective at the Solomon R. Guggenheim Museum in 1995 - two decades of his paintings in Frank Lloyd Wright's spiral. He was 45, one of the youngest artists the museum had given a retrospective.",
+    reviews: [],
+    facts: [
+      { label: "When", value: "1995" },
+      { label: "Where", value: "Solomon R. Guggenheim Museum, 1071 Fifth Avenue, New York" },
+      { label: "Catalogue", value: "Ross Bleckner (Guggenheim Museum, 1995), with essays by Lisa Dennison, Thomas Crow and Simon Watney" },
+      { label: "Also shown in 1995", value: "Astrup Fearnley Museum, Oslo, and IVAM, Valencia" },
+    ],
+    inIt: [{ name: "Ross Bleckner" }],
+    since: [],
+    sources: [
+      "Solomon R. Guggenheim Museum, the catalogue's own credits",
+      "Mary Boone Gallery, Ross Bleckner biography",
+      "The New York Times, Michael Kimmelman, 10 March 1995",
+      "Our Library publications (no reviews or mentions yet)",
+    ],
+  },
+  "ross-bleckner-remember-me": {
+    intro:
+      "Barbara Wolf's documentary about Ross Bleckner: the painter at work in his studio, and his paintings about memory, loss and the AIDS years.",
+    film: { id: "S8NUp4S8jGc", title: "Ross Bleckner: Remember Me - the trailer", channel: "Checkerboard Films" },
+    reviews: [],
+    facts: [
+      { label: "Directed by", value: "Barbara Wolf" },
+      { label: "Made by", value: "Checkerboard Films" },
+      { label: "Year", value: "2000" },
+      { label: "Length", value: "54 minutes" },
+    ],
+    inIt: [{ name: "Ross Bleckner" }],
+    since: [],
+    sources: ["Checkerboard Films, the film's own credits", "Our Library publications (no reviews or mentions yet)"],
+  },
   "police-lady": {
     intro:
       "Wayne Hollowell's camp cop film: Lahoma van Zandt is Police Detective Popper Anderson, out to find the Singing Peek Sisters, kidnapped by the Manson gang - with RuPaul as Gypsy Sanchez.",
@@ -895,6 +1032,179 @@ const HAND: Record<string, ItemStory> = {
     sources: ["Wikipedia: Taboo (musical)", "Playbill: Taboo ends Broadway run Feb. 8 after 100 performances", "Our Library publications (no reviews or mentions yet)"],
   },
   // Living people baseline, run 13 Dec 2026 (rule 6: a work without a page gets one on its kind's baseline).
+  // Bianca Del Rio's work (Lisa, 13 Dec 2026: "a very good bianca del rio page"), each on its kind's baseline (rule 6).
+  "hot-mess-at-xl": {
+    intro:
+      "Lady Bunny's weekly drag revue at XL, the club on West 42nd Street: a rotating cast of New York queens, with Bianca Del Rio as the MC. Bunny, Bianca's mentor, said she would only do the show if Bianca did it too.",
+    film: { id: "iVcrWS7mWds", title: "Hot Mess at XL with Lady Bunny, Bianca Del Rio, Milan and Jiggly Caliente (2012)", channel: "FaceLegend" },
+    reviews: [],
+    facts: [
+      { label: "Where", value: "XL, West 42nd Street" },
+      { label: "When", value: "Wednesdays, around 9 pm (2012)" },
+      { label: "Hosted by", value: "Lady Bunny" },
+    ],
+    inIt: [
+      { name: "Lady Bunny", note: "Her show" },
+      { name: "Bianca Del Rio", note: "The MC" },
+    ],
+    since: [],
+    sources: ["Metro Weekly, 3 Aug 2012 (Lady Bunny on Hot Mess)", "Resident, 31 Jan 2014 (Bianca Del Rio interview)", "Our Library publications (no reviews or mentions yet)"],
+  },
+  "in-bed-with-joan": {
+    intro:
+      "Joan Rivers's talk show on YouTube, filmed in a bedroom. Bianca Del Rio was one of her last guests, a few months after winning Drag Race: 'You were one of the only people on TV who was showcasing drag talent as talent,' she told Joan.",
+    film: { id: "VMhts8qCmww", title: "In Bed with Joan, episode 71: Bianca Del Rio", channel: "Melissa Rivers" },
+    reviews: [],
+    facts: [
+      { label: "Where", value: "YouTube" },
+      { label: "Bianca's episode", value: "September 2014, filmed at Melissa Rivers's home" },
+    ],
+    inIt: [
+      { name: "Joan Rivers", note: "Host" },
+      { name: "Bianca Del Rio", note: "Guest, 2014" },
+    ],
+    since: [],
+    sources: ["The Advocate, 9 Sep 2014", "TheWrap (Bianca Del Rio remembers the interview)", "Our Library publications (no reviews or mentions yet)"],
+  },
+  "bianca-s-rolodex-of-hate": {
+    intro: "Bianca Del Rio's hour of stand-up, named after her 'Rolodex of Hate' - the crowd-work she built hosting in New York clubs.",
+    film: { id: "8DEs3rcYtQ8", title: "Bianca Del Rio's Rolodex of Hate - the Logo trailer", channel: "Logo" },
+    reviews: [],
+    facts: [
+      { label: "On TV", value: "Logo, 9 May 2016" },
+      { label: "Length", value: "60 minutes" },
+    ],
+    inIt: [{ name: "Bianca Del Rio", note: "Her show" }],
+    since: [],
+    sources: ["Wikipedia: Bianca Del Rio", "Resident, 31 Jan 2014", "Our Library publications (no reviews or mentions yet)"],
+  },
+  "hurricane-bianca": {
+    intro:
+      "Bianca Del Rio's first film: Richard, a New York teacher, is outed and fired in a small Texas town and comes back to school as Bianca Del Rio. Her 40th birthday roast in New York, with Lady Bunny as roastmaster, raised money for it.",
+    film: { id: "14tCqV4nzYg", title: "Hurricane Bianca - the whole film", channel: "Wolfe Video" },
+    reviews: [],
+    facts: [
+      { label: "Written and directed by", value: "Matt Kugelman" },
+      { label: "Out", value: "23 September 2016 (Wolfe Video)" },
+      { label: "Filmed in", value: "Garland, Texas" },
+      { label: "Length", value: "84 minutes" },
+    ],
+    inIt: [
+      { name: "Bianca Del Rio", note: "Richard Martinez / Bianca Del Rio" },
+      { name: "Rachel Dratch", note: "Deborah Ward" },
+      { name: "Alan Cumming", note: "Lawrence Taylor" },
+      { name: "Willam Belli", note: "Bailey" },
+      { name: "Shangela", note: "Stephen" },
+      { name: "Alyssa Edwards", note: "Ambrosia Salad" },
+      { name: "RuPaul", note: "RuStorm, the weather reporter" },
+    ],
+    since: [],
+    sources: ["Wikipedia: Hurricane Bianca", "Out, 22 Jun 2015 (Michael Musto on Bianca's roast)", "Our Library publications (no reviews or mentions yet)"],
+  },
+  "hurricane-bianca-from-russia-with-hate": {
+    intro:
+      "The second Hurricane Bianca film: out of prison, Deborah Ward lures Bianca Del Rio to Russia to have her arrested - until both have to rescue their people from a gulag.",
+    film: { id: "LTxOY-z5ax8", title: "Hurricane Bianca: From Russia with Hate - the whole film", channel: "Wolfe Video" },
+    reviews: [],
+    facts: [
+      { label: "Directed by", value: "Matt Kugelman" },
+      { label: "Written by", value: "Derek Hartley, from Matt Kugelman's story" },
+      { label: "Out", value: "18 May 2018 (Wolfe Releasing)" },
+      { label: "Length", value: "85 minutes" },
+    ],
+    inIt: [
+      { name: "Bianca Del Rio", note: "Richard Martinez / Bianca Del Rio" },
+      { name: "Rachel Dratch", note: "Deborah Ward" },
+      { name: "Katya", note: "Dimitri" },
+      { name: "Shangela", note: "Stephen" },
+      { name: "Cheyenne Jackson", note: "Boris" },
+      { name: "Kristen Johnston", note: "Roksana" },
+      { name: "Janeane Garofalo", note: "Magda" },
+      { name: "Wanda Sykes", note: "Prison matron" },
+    ],
+    since: [],
+    sources: ["Wikipedia: Hurricane Bianca: From Russia with Hate", "Our Library publications (no reviews or mentions yet)"],
+  },
+  "it-s-jester-joke": {
+    intro: "Bianca Del Rio's 2019 world tour of insult comedy, which took her into Wembley Arena - the first drag queen to headline it.",
+    film: { id: "DB7anlHe4qw", title: "It's Jester Joke at Wembley Arena, 21 September 2019", channel: "Martin Pearce" },
+    reviews: [],
+    facts: [
+      { label: "Year", value: "2019" },
+      { label: "London", value: "Wembley Arena, September 2019" },
+      { label: "Length", value: "75 minutes" },
+    ],
+    inIt: [{ name: "Bianca Del Rio", note: "Her show" }],
+    since: [],
+    sources: ["Wikipedia: Bianca Del Rio", "BroadwayWorld review, 23 Sep 2019", "Our Library publications (no reviews or mentions yet)"],
+  },
+  "everybody-s-talking-about-jamie": {
+    intro:
+      "The West End musical about a 16-year-old in Sheffield who wants to go to his school prom in a dress, based on the 2011 documentary Jamie: Drag Queen at 16. Bianca Del Rio made her West End debut in it as Hugo, the shop owner who was once Loco Chanelle.",
+    film: { id: "bshlIE0kMow", title: "Bianca Del Rio as Hugo / Loco Chanelle (UK tour, 2022)", channel: "Mayflower" },
+    reviews: [],
+    facts: [
+      { label: "Music", value: "Dan Gillespie Sells" },
+      { label: "Book and lyrics", value: "Tom MacRae" },
+      { label: "Bianca in it", value: "Apollo Theatre, London, 6 May to 29 June 2019" },
+      { label: "Later", value: "The UK tour (2021-22), the Ahmanson Theatre in Los Angeles (2022) and a cameo in the 2021 film" },
+    ],
+    inIt: [{ name: "Bianca Del Rio", note: "Hugo / Loco Chanelle" }],
+    since: [],
+    sources: ["Playbill, 29 Mar 2019", "Wikipedia: Bianca Del Rio", "Our Library publications (no reviews or mentions yet)"],
+  },
+  "drag-me-to-dinner": {
+    intro: "Hulu's drag dinner-party contest: teams of drag artists throw themed parties, scored on food and drink, decor and entertainment.",
+    film: { id: "BXOALyobVsA", title: "Drag Me to Dinner - the trailer", channel: "New Movie Trailers" },
+    reviews: [],
+    facts: [
+      { label: "On", value: "Hulu, from 31 May 2023" },
+      { label: "Host", value: "Murray Hill" },
+      { label: "Judges", value: "Bianca Del Rio, David Burtka, Haneefah Wood, Neil Patrick Harris" },
+    ],
+    inIt: [{ name: "Bianca Del Rio", note: "Judge" }],
+    since: [],
+    sources: ["Wikipedia: Drag Me to Dinner", "Our Library publications (no reviews or mentions yet)"],
+  },
+  "the-pit-stop": {
+    intro:
+      "The official recap show of RuPaul's Drag Race on YouTube: each week the host and a guest go through the new episode. Bianca Del Rio hosted it for season 15 and All Stars 8 in 2023.",
+    film: { id: "ppS0og2KxSE", title: "The Pit Stop, season 15 premiere: Bianca Del Rio, Jinkx Monsoon and BenDeLaCreme", channel: "RuPaul's Drag Race" },
+    reviews: [],
+    facts: [
+      { label: "Where", value: "The RuPaul's Drag Race YouTube channel" },
+      { label: "Bianca hosts", value: "Season 15 (from January 2023), All Stars 8 (2023)" },
+      { label: "Award", value: "Webby Award, Video: Variety & Reality (2024)" },
+    ],
+    inIt: [
+      { name: "Bianca Del Rio", note: "Host, 2023" },
+      { name: "RuPaul's Drag Race", note: "The show it recaps" },
+    ],
+    since: [],
+    sources: ["BroadwayWorld, 20 Dec 2022", "PinkNews, 12 May 2023", "Wikipedia: Bianca Del Rio", "Our Library publications (no reviews or mentions yet)"],
+  },
+  "tartuffe": {
+    intro:
+      "Molière's comedy in a new version by Lucas Hnath, off-Broadway at New York Theatre Workshop, with Matthew Broderick as Tartuffe and Bianca Del Rio as Madame Pernelle, Orgon's mother.",
+    film: { id: "DbkuJ0oXDjA", title: "A star-studded Tartuffe at New York Theatre Workshop (On Stage)", channel: "NY1" },
+    reviews: [],
+    facts: [
+      { label: "Where", value: "New York Theatre Workshop" },
+      { label: "Run", value: "28 November 2025 to 11 January 2026 (opening night 16 December)" },
+      { label: "New version by", value: "Lucas Hnath" },
+      { label: "Directed by", value: "Sarah Benson" },
+    ],
+    inIt: [
+      { name: "Matthew Broderick", note: "Tartuffe" },
+      { name: "David Cross", note: "Orgon" },
+      { name: "Bianca Del Rio", note: "Madame Pernelle" },
+      { name: "Amber Gray", note: "Elmire" },
+      { name: "Lisa Kron", note: "Dorine" },
+      { name: "Francis Jue", note: "Cleante" },
+    ],
+    since: [],
+    sources: ["Playbill (cast announcement)", "BroadwayWorld, 29 Sep 2025 (dates)", "Our Library publications (no reviews or mentions yet)"],
+  },
   "she-s-living-for-this": {
     intro: "Sherry Vine's own comedy and variety show on the gay cable channel here!: sketches, songs and short films, each episode named after its guest, Joey Arias, Lady Bunny and Bianca Del Rio among them.",
     film: { id: "k_LempFehSQ", title: "She's Living For This season 2 trailer", channel: "Sherry Vine" },
@@ -909,6 +1219,7 @@ const HAND: Record<string, ItemStory> = {
       { name: "Sherry Vine", note: "Host" },
       { name: "Joey Arias", note: "Guest, season 1" },
       { name: "Lady Bunny", note: "Guest, season 2" },
+      { name: "Bianca Del Rio", note: "Guest" },
     ],
     since: [],
     sources: ["Wikipedia: She's Living for This", "Our Library publications (no reviews or mentions yet)"],

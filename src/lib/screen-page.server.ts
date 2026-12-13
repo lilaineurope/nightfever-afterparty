@@ -9,9 +9,13 @@ import { neighbours } from "@/lib/neighbours";
 import CREDITS from "@/data/screen-credits.json";
 import PROVIDERS from "@/data/screen-providers.json";
 import { FULL_WATCH, type FullWatch } from "@/data/screen-full";
+import { ON_WOW } from "@/data/on-wow";
+import { ONE_PAGE_WORKS } from "@/data/one-page-works";
+import { namedOn } from "@/lib/name-links";
+import { artByPage } from "@/data/cover-art";
 import { SCREEN_SHELVES, screenBySlug } from "@/data/moving-images";
-import { afterpartyOf, entityFor, isThinCard } from "@/data/entities";
-import { episodeById, stageName } from "@/data/episodes";
+import { afterpartyOf, entityFor, isThinCard, type Entity } from "@/data/entities";
+import { episodeById, episodes, stageName } from "@/data/episodes";
 import { episodeShort } from "@/data/entities";
 import { ITEM_QUOTES } from "@/data/item-quotes";
 import { ITEM_STORIES } from "@/data/item-stories";
@@ -82,6 +86,12 @@ export type ScreenPageView = {
   sources: string[];
   /** The whole film, episode or video, when its owner put it up or it is public domain (src/data/screen-full.ts). */
   full: FullWatch | null;
+  /** Streams on WOW Presents Plus now (src/data/on-wow.ts, Lisa 13 Dec 2026). */
+  wow: string | null;
+  /** One page per work (src/data/one-page-works.ts, Lisa 13 Dec 2026): the lines on the show that name it, from the A–Z
+   *  card, and its title card or poster from the Cover art page. Empty / null for every other work. */
+  alsoNamed: { name: string; href: string; episodeId: string; short: string; time: string; context: string }[];
+  titleCard: { src: string; credit: string } | null;
   /** Where to watch it, country by country (TMDB, data from JustWatch: src/data/screen-providers.json). */
   watch: Watch | null;
 };
@@ -188,6 +198,74 @@ const splitNames = (v: string) =>
 
 const asList = (v: string | string[] | undefined) => (Array.isArray(v) ? v : v ? [v] : []);
 
+// ---- "More <shelf>" (Lisa, 13 Dec 2026, after The Goop Lab showed The Grind's MTV card only because the two sit next to
+// each other A–Z): works tied to this one come first - the same AFTERPARTY (3 a shared episode), the same people (2 for
+// someone with a page on the site, 1 for anyone else on the credits), the same network (1); the A–Z neighbours (the SEO ring
+// of 29 Nov 2026, src/lib/neighbours.ts) fill the places left, so every work is still linked from the pages next to it.
+type Ties = { eps: Set<string>; people: Set<string>; ours: Set<string>; nets: Set<string> };
+let TIES: Map<string, Ties> | null = null;
+function tiesOf(slug: string): Ties {
+  TIES ??= new Map();
+  const have = TIES.get(slug);
+  if (have) return have;
+  const it = screenBySlug[slug]!;
+  const raw = WORKS[it.name];
+  const story = ITEM_STORIES[slug];
+  const names = [
+    ...(raw?.team ?? []).filter((r) => !/^(Based on|Soundtrack)$/.test(r.role)).flatMap((r) => r.people.map((p) => p.name)),
+    ...(MADE_BY[it.name] ?? []).map((m) => m.name),
+    ...(story?.inIt ?? []).map((p) => p.name),
+  ];
+  const people = new Set<string>();
+  const ours = new Set<string>();
+  for (const n of names) {
+    const e = entityFor(n);
+    const key = e?.name ?? n;
+    people.add(key);
+    if (e) ours.add(key);
+  }
+  const storyNet = (story?.facts ?? []).find((f) => f.label === "Network")?.value;
+  const nets = new Set([
+    ...(raw?.support ?? []).filter((r) => r.role === "Original network").flatMap((r) => r.names),
+    ...(storyNet ? splitNames(storyNet) : []),
+  ]);
+  const t = { eps: new Set(it.moments.map((m) => m.episodeId)), people, ours, nets };
+  TIES.set(slug, t);
+  return t;
+}
+function tieScore(a: Ties, b: Ties): number {
+  let n = 0;
+  for (const e of a.eps) if (b.eps.has(e)) n += 3;
+  for (const p of a.people) if (b.people.has(p)) n += a.ours.has(p) ? 2 : 1;
+  for (const w of a.nets) if (b.nets.has(w)) n += 1;
+  return n;
+}
+/** With this many tied works the strip shows only them, no A–Z filler. */
+const ONLY_TIED = 4;
+function relatedFirst(it: (typeof screenBySlug)[string], n: number) {
+  const shelf = Object.values(screenBySlug).filter((x) => x.shelf === it.shelf);
+  const me = tiesOf(it.slug);
+  const tied = shelf
+    .filter((x) => x.slug !== it.slug)
+    .map((x) => ({ x, score: tieScore(me, tiesOf(x.slug)) }))
+    .filter((r) => r.score > 0)
+    .sort((a, b) => b.score - a.score || a.x.name.localeCompare(b.x.name))
+    .slice(0, n)
+    .map((r) => r.x);
+  // The closest A–Z neighbours on either side fill the rest, in shelf order.
+  const taken = new Set(tied.map((x) => x.slug));
+  const at = shelf.findIndex((x) => x.slug === it.slug);
+  const away = (i: number) => Math.min(Math.abs(i - at), shelf.length - Math.abs(i - at));
+  const ring = shelf
+    .map((x, i) => ({ x, i }))
+    .filter((r) => r.x.slug !== it.slug && !taken.has(r.x.slug))
+    .sort((a, b) => away(a.i) - away(b.i) || a.i - b.i)
+    .slice(0, tied.length >= ONLY_TIED ? 0 : n - tied.length)
+    .sort((a, b) => a.i - b.i)
+    .map((r) => r.x);
+  return [...tied, ...ring];
+}
+
 export function screenPageData(slug: string): ScreenPageView | null {
   const it = screenBySlug[slug];
   if (!it) {
@@ -284,11 +362,13 @@ export function screenPageData(slug: string): ScreenPageView | null {
     who: q.who,
     time: q.time,
     quote: q.quote,
-    polaroid: polaroidThumb(q.episode, 240),
+    // A host's quote shows the host's own polaroid (their own AFTERPARTY's), not the episode guest's.
+    polaroid: polaroidThumb(stageName(episodeById(q.episode).guest) === q.who ? q.episode : (episodes.find((x) => stageName(x.guest) === q.who)?.id ?? q.episode), 240),
   }));
   const quoted = new Set(quotes.map((q) => q.episodeId));
+  // A one-page work keeps its guest's own line too (Lisa, 13 Dec 2026): it was the story on its A–Z card.
   const allMoments = it.moments
-    .filter((m) => !quoted.has(m.episodeId) && m.context)
+    .filter((m) => (ONE_PAGE_WORKS.has(slug) || !quoted.has(m.episodeId)) && m.context)
     .slice(0, 12)
     .map((m) => ({
       episodeId: m.episodeId,
@@ -302,11 +382,7 @@ export function screenPageData(slug: string): ScreenPageView | null {
 
   const cover = coverFor(it.name);
   const poster = cover && cover.kind === "book" && !/^Photo:|^Logo/i.test(cover.credit) ? { src: cover.src, credit: cover.credit } : null;
-  const more = neighbours(
-    Object.values(screenBySlug).filter((x) => x.shelf === it.shelf),
-    (x) => x.slug === slug,
-    10,
-  ).map((x) => {
+  const more = relatedFirst(it, 10).map((x) => {
       const c = coverFor(x.name);
       return { slug: x.slug, name: x.name, src: c?.kind === "book" ? c.src : undefined };
     });
@@ -321,8 +397,9 @@ export function screenPageData(slug: string): ScreenPageView | null {
   return {
     slug,
     name: it.name,
-    // No link when the card is a one-episode card: it forwards back here (search pages, 8 Dec 2026).
-    href: e && isThinCard(e) ? "" : e ? cardPath(e.slug) : cardPath(slug),
+    // No link when the card is a one-episode card: it forwards back here (search pages, 8 Dec 2026); nor for a one-page
+    // work (13 Dec 2026).
+    href: (e && isThinCard(e)) || ONE_PAGE_WORKS.has(slug) ? "" : e ? cardPath(e.slug) : cardPath(slug),
     kind,
     shelf: it.shelf,
     group: SCREEN_SHELVES.find((s) => s.key === it.shelf)?.label ?? "Moving Images",
@@ -342,6 +419,8 @@ export function screenPageData(slug: string): ScreenPageView | null {
     more,
     sources,
     full: FULL_WATCH[slug] ?? null,
+    wow: ON_WOW[slug]?.url ?? null,
+    ...onePage(slug, e, [...team.flatMap((r) => r.people), ...cast, ...support.flatMap((r) => r.people)]),
     watch: (PROVIDERS as Record<string, Watch>)[it.name] ?? null,
   };
 }
@@ -451,5 +530,32 @@ function tapePage(t: Tape): ScreenPageView {
     sources: [t.whole ? "The tape itself, as his archive put it online" : "The clip as Kinolibrary lists it", "AFTERPARTY references and playlists"],
     full: t.whole ? { kind: "youtube", id: t.id, title: t.title, channel: t.channel, what: "The whole tape" } : null,
     watch: null,
+    wow: null,
+    alsoNamed: [],
+    titleCard: null,
   };
+}
+
+/** What a one-page work (src/data/one-page-works.ts) takes over from its A–Z card and Cover art page (Lisa, 13 Dec 2026):
+ *  every other card whose line on the show names it - minus the people Who was involved already lists. - and its title card, top right (Lisa, 13 Dec 2026). */
+function onePage(
+  slug: string,
+  e: Entity | undefined,
+  shown: { name: string }[],
+): Pick<ScreenPageView, "alsoNamed" | "titleCard"> {
+  if (!ONE_PAGE_WORKS.has(slug) || !e) return { alsoNamed: [], titleCard: null };
+  const names = new Set(shown.map((p) => p.name));
+  const alsoNamed = namedOn(e)
+    .filter((x) => !names.has(x.entity.name) && x.ref.episode && x.ref.context)
+    .sort((a, b) => a.ref.episode!.localeCompare(b.ref.episode!) || a.ref.time.localeCompare(b.ref.time))
+    .map((x) => ({
+      name: x.entity.name,
+      href: cardPath(x.entity.slug),
+      episodeId: x.ref.episode!,
+      short: episodeShort(x.ref.episode!),
+      time: x.ref.time,
+      context: x.ref.context,
+    }));
+  const art = artByPage[slug]?.art;
+  return { alsoNamed, titleCard: art ? { src: art.src, credit: art.credit } : null };
 }
