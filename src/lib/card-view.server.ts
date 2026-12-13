@@ -1,6 +1,7 @@
 // Server side of the A–Z card page (page weight, 16 Nov 2026): loads the whole A–Z, works out what one card shows and
 // every name -> card answer its links need, and sends just that (CardView, src/lib/card-view.ts). Only the server and
 // the server function in card-view.functions.ts load this file.
+import { NO_PAGE } from "@/data/no-page";
 import { musicPicture, videoThumb } from "@/data/music-media";
 import { clubPhoto, clubPicture } from "@/lib/club-picture";
 import { smallPic } from "@/lib/small-pic";
@@ -566,10 +567,9 @@ function cardView(e: Entity): CardView {
     ? e.refs
         .filter((r, i, all) => r.episode && !profile.said.some((q) => q.episode === r.episode) && all.findIndex((x) => x.episode === r.episode) === i)
         .map(mentionBox)
-        // The hosts are in every episode (Lisa, 12 Dec 2026, hosts' pages): a line that only says they co-host - "Co-host.",
-        // "Co-host and co-founder of World of Wonder", named in the intro, away this week - is left off; what they said stays.
-        .filter((b) => !HOSTS.has(e.slug) || !hostOnly(b.context ?? ""))
-        .map((b) => (HOSTS.has(e.slug) && b.context ? { ...b, context: hostLine(b.context) } : b))
+        // The hosts are in every episode (Lisa, 12 Dec 2026, hosts' pages): every episode keeps its box ("where are the
+        // quotes?"); a line that only says they co-host reads "Co-host of this episode", the rest loses its "Co-host;" start.
+        .map((b) => (!HOSTS.has(e.slug) ? b : { ...b, context: hostOnly(b.context ?? "") ? "Co-host of this episode." : hostLine(b.context!) }))
     : null;
   for (const q of saidMore ?? []) if (q.context) L.text(q.context, e.name);
   const eventLib = e.category === "Event" && !nightPage && !g ? eventLibraryOf(e, mapBand?.pin.slug) : null;
@@ -693,7 +693,7 @@ const hostLine = (t: string): string => {
 const hostOnly = (t: string): boolean => !HOST_WORDS.reduce((x, re) => x.replace(re, ""), t).replace(/\band\b|[\s.,;:'"-]/gi, "");
 
 export function cardPageData(slug: string) {
-  const e = entityBySlug[slug];
+  const e = NO_PAGE.has(slug) ? undefined : entityBySlug[slug];
   if (!e) {
     // /explore/CBGB or /explore/Studio-54 (typed or shared with capitals) finds the card instead of a 404.
     const lower = slug.toLowerCase();

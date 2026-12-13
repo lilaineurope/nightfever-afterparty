@@ -146,6 +146,7 @@ function MapPage() {
   const mapEl = useRef<HTMLDivElement>(null);
   const mapRef = useRef<any>(null);
   const markers = useRef<any[]>([]);
+  const canDrawPins = useRef(true);
   const [ready, setReady] = useState(false);
   // The list starts with the first places and adds more as it is scrolled (or a pin is tapped) - speed, 16 Nov 2026.
   const [limit, setLimit] = useState(LIST_STEP);
@@ -169,7 +170,16 @@ function MapPage() {
     const init = () => {
       if (!mapEl.current || !window.L || mapRef.current) return;
       const L = window.L;
-      mapRef.current = L.map(mapEl.current, { zoomControl: true, worldCopyJump: true }).setView(
+      // Pins are drawn with SVG, or with canvas where the browser says it has no SVG. Without either, Leaflet has nothing to
+      // draw them with and crashed the whole page on the first pin (Lovable monitoring, 13 Dec 2026: 77 of 123 map visits
+      // since 6 Dec, automated Chrome visitors from Singapore and China). Then the map shows its streets and the list works.
+      const renderer = L.Browser.svg ? L.svg() : L.Browser.canvas ? L.canvas() : null;
+      canDrawPins.current = !!renderer;
+      mapRef.current = L.map(mapEl.current, {
+        zoomControl: true,
+        worldCopyJump: true,
+        ...(renderer ? { renderer } : {}),
+      }).setView(
         [40.735, -73.99],
         13,
       );
@@ -237,6 +247,11 @@ function MapPage() {
           epStops.map((s) => [s.lat, s.lng]),
           { padding: [40, 40], maxZoom: 15 },
         );
+      return;
+    }
+    // No SVG or canvas in this browser: no club and place pins (the list beside the map still works).
+    if (!canDrawPins.current) {
+      markers.current = [];
       return;
     }
     // Biggest first, so small pins sit on top and stay clickable; the picked pin last of all.

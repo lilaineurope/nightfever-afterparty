@@ -8,6 +8,7 @@ import { polaroidThumb } from "@/lib/polaroids";
 import { episodeById, episodePath } from "@/data/episodes";
 import type { MusicRecord, PersonProfile } from "@/data/person-profiles";
 import type { SaidBox } from "@/lib/card-view";
+import type { SceneEvent } from "@/data/scene";
 import { QuoteName } from "@/components/quote-name";
 import { ProfileVideos, WORK_PLAY } from "@/components/profile-videos";
 import { LpCover } from "@/components/media-covers";
@@ -46,7 +47,7 @@ function columnsOf<T extends { quote?: string | undefined; context?: string | un
 
 /** Person pages (Lisa, 20 Nov 2026, Kim Hastreiter first): story, "What the guests say" wall, and their story box -
  *  the In memoriam layout for people who are still with us. Sits above the usual A–Z card sections. */
-export function PersonProfileSections({ m, name, faces, more = [], saidOnTop = false, part = "all", read, side, storyInHead = false, filmByWork = false }: { m: PersonProfile; name: string; faces?: Record<string, { src: string; framed?: boolean; mast?: "light" | "dark" }>; more?: SaidBox[]; saidOnTop?: boolean; part?: "all" | "story" | "media"; read?: ReactNode; side?: ReactNode | ReactNode[]; storyInHead?: boolean; filmByWork?: boolean }) {
+export function PersonProfileSections({ m, name, faces, more = [], saidOnTop = false, part = "all", read, side, storyInHead = false, filmByWork = false, events = [] }: { m: PersonProfile; name: string; faces?: Record<string, { src: string; framed?: boolean; mast?: "light" | "dark" }>; more?: SaidBox[]; saidOnTop?: boolean; part?: "all" | "story" | "media"; read?: ReactNode; side?: ReactNode | ReactNode[]; storyInHead?: boolean; filmByWork?: boolean; events?: SceneEvent[] }) {
   const first = m.first ?? name.split(" ")[0];
   // Every episode that talks about them is a box (Lisa, 28 Nov 2026): their quotes first, then each other mention with
   // what was said, labelled "On the show" like the club and event walls.
@@ -142,13 +143,21 @@ export function PersonProfileSections({ m, name, faces, more = [], saidOnTop = f
         {/* LIVING PEOPLE BASELINE (Lisa, 5 Dec 2026, Lahoma's crowd): a person without a polaroid is never a grey chip - it gets the
             usual placeholder box (initials in the white frame, `boxes`), and the missing polaroid is reported to the coordinator.
             Lisa, 9 Dec 2026 (RuPaul): every round chip is a standard box, and the two columns stay level - whole sections move
-            to the shorter side (BalancedColumns). */}
+            to the shorter side (SplitColumns). */}
         <SplitColumns
           blocks={[
             <div key="story">
               <h2 className={h}>{first}'s story</h2>
               <ol className="mt-4 space-y-3 border-l border-gold/40 pl-5">
-                {m.timeline.map(([y, t, url], i) => (
+                {storyWithScene(m.timeline, events).map((row, i) => row.ev ? (
+                  // "On the scene timeline" merged into the story (Lisa, 13 Dec 2026, Fenton: "can't we merge on the scene
+                  // timeline with story?"): each scene moment sits at its year, title + one line, no name chips.
+                  <li key={`ev-${row.ev.id}`} className="text-sm">
+                    <span className="font-semibold text-foreground">{row.ev.when}</span> ·{" "}
+                    <span className="font-semibold text-card-foreground"><EntityText text={row.ev.title} self={name} story /></span>
+                    <span className="block text-card-foreground/70"><EntityText text={row.ev.text} self={name} story /></span>
+                  </li>
+                ) : (() => { const [y, t, url] = row.t!; return (
                   <li key={i} className="text-sm">
                     <span className="font-semibold text-foreground">{y}</span> ·{" "}
                     {url ? (
@@ -159,7 +168,7 @@ export function PersonProfileSections({ m, name, faces, more = [], saidOnTop = f
                       <span className="text-card-foreground/80"><EntityText text={t} self={name} story /></span>
                     )}
                   </li>
-                ))}
+                ); })())}
               </ol>
             </div>,
             m.liftedUp.length > 0 && (
@@ -262,3 +271,33 @@ function ProfileJukebox({ episode, first }: { episode: string; first: string }) 
   );
 }
 
+/** The story timeline with the page's scene moments (SceneTimeline) slotted in at their year (Lisa, 13 Dec 2026). A story
+ *  line's year is its first 4-digit year ("Mid 80s" = 1985); a line without one ("School days", "Oxford") keeps the year
+ *  before it, "Now" sorts last. A scene moment the story already tells (same year, same first three title words) is left out. */
+export function storyWithScene(timeline: PersonProfile["timeline"], events: SceneEvent[]): { t?: PersonProfile["timeline"][number]; ev?: SceneEvent }[] {
+  if (!events.length) return timeline.map((t) => ({ t }));
+  const words = (s: string) => s.toLowerCase().replace(/[^a-z0-9' ]/g, " ").split(/\s+/).filter(Boolean);
+  let prev = -Infinity;
+  const keyed = timeline.map((t) => {
+    const y = t[0];
+    const four = y.match(/\b(1[89]\d\d|20\d\d)\b/);
+    const decade = y.match(/\b(?:early|mid|late)?\s*'?(\d)0s\b/i);
+    let k = four ? +four[1]! : decade ? (+decade[1]! >= 3 ? 1900 : 2000) + +decade[1]! * 10 + (/early/i.test(y) ? 2 : /late/i.test(y) ? 8 : 5) : /^now$/i.test(y.trim()) ? Infinity : prev;
+    if (k < prev && !four) k = prev;
+    prev = k;
+    return { t, k };
+  });
+  const told = (ev: SceneEvent) => {
+    const head = words(ev.title).slice(0, 3).join(" ");
+    return keyed.some(({ t, k }) => k === ev.year && words(t[1]).join(" ").includes(head));
+  };
+  const out: { t?: PersonProfile["timeline"][number]; ev?: SceneEvent }[] = [];
+  const evs = events.filter((ev) => !told(ev)).sort((a, b) => a.year - b.year);
+  let j = 0;
+  for (const { t, k } of keyed) {
+    while (j < evs.length && evs[j]!.year < k) out.push({ ev: evs[j++]! });
+    out.push({ t });
+  }
+  while (j < evs.length) out.push({ ev: evs[j++]! });
+  return out;
+}

@@ -5925,6 +5925,17 @@ export const AP2_CONTENT: Record<string, Ap2Content> = {
   },
   s04e11: {
     pronoun: "her",
+    // Her other work in "Elyssa's work" (Lisa, 13 Dec 2026): made-by.ts OTHER_WORKS.
+    work: [
+      "Miss Manhattan Non-Fiction Reading Series",
+      "Miss Manhattan newsletter",
+      "Her photography: drag, dance, fashion, music",
+      "Drag Herstory",
+      "Overlooked No More: Go-won-go Mohawk",
+      "Huge archive of drag culture takes on new urgency",
+      "This Designer Created Iconic Costumes for 'Bride of Frankenstein'",
+      "Drag King History of the Village and NYC",
+    ],
     intro: [
       "Elyssa Maxx Goodman saw her first drag show in Fort Lauderdale, where an Ann-Margret impersonator, Frank Hill, had taught her mother to do her makeup.",
       "She has written about drag since 2011, and her book Glitter and Concrete tells the history of drag in New York from the 1800s to RuPaul's Drag Race.",
