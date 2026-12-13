@@ -4094,8 +4094,9 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
     playlist: "https://www.youtube.com/playlist?list=PLa9bgbke9DuY",
     workNoNote: true,
     // Tour: BroadwayWorld, 6 Oct 2026 ("Bianca Del Rio to Launch IT GETS BITTER Tour"), her 7th world tour and 30th year in
-    // drag, North American dates; her own tour page (thebiancadelrio.com/it-gets-bitter-tour) has the tickets and the
-    // Latin American and UK/European legs.
+    // drag, North American dates; the UK/European leg (31 Mar-5 May 2027) from her Bandsintown page (checked 13 Dec 2026).
+    // Her own tour page (thebiancadelrio.com/it-gets-bitter-tour) has the tickets. Kept up to date by the weekly tour check
+    // (Lisa, 13 Dec 2026; /mnt/project-files/tours/RUNBOOK.md).
     tour: {
       name: "It Gets Bitter",
       note: "Her seventh world tour, for her 30th year in drag - North America from January 2027, the UK and Europe from 31 March 2027.",
@@ -4140,6 +4141,24 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
         ["2027-03-20", "Pensacola, FL", "Saenger Theatre"],
         ["2027-03-21", "Tampa, FL", "Tampa Theatre"],
         ["2027-03-23", "Los Angeles, CA", "The United Theater on Broadway"],
+        ["2027-03-31", "Brighton, UK", "Brighton Dome"],
+        ["2027-04-01", "Birmingham, UK", "New Alexandra Theatre"],
+        ["2027-04-02", "Manchester, UK", "O2 Apollo Manchester"],
+        ["2027-04-03", "Nottingham, UK", "Theatre Royal Concert Hall"],
+        ["2027-04-04", "Sheffield, UK", "Sheffield City Hall"],
+        ["2027-04-05", "Southend-on-Sea, UK", "Cliffs Pavilion"],
+        ["2027-04-07", "Bristol, UK", "Bristol Beacon"],
+        ["2027-04-08", "Newcastle, UK", "O2 City Hall Newcastle"],
+        ["2027-04-09", "Glasgow, UK", "Glasgow Royal Concert Hall"],
+        ["2027-04-10", "Edinburgh, UK", "Usher Hall"],
+        ["2027-04-13", "London, UK", "The London Palladium"],
+        ["2027-04-15", "Cardiff, UK", "New Theatre Cardiff"],
+        ["2027-04-16", "London, UK", "The London Palladium"],
+        ["2027-04-19", "Antwerp, Belgium", "Stadsschouwburg Antwerpen"],
+        ["2027-04-20", "Paris, France", "Folies Bergère"],
+        ["2027-04-29", "Zürich, Switzerland", "Volkshaus"],
+        ["2027-05-02", "Malmö, Sweden", "Slagthuset"],
+        ["2027-05-05", "Bergen, Norway", "Forum Scene"],
         ["2027-05-17", "Halifax, NS", "Casino Nova Scotia"],
         ["2027-05-18", "Halifax, NS", "Casino Nova Scotia"],
         ["2027-05-19", "Moncton, NB", "Casino New Brunswick"],
