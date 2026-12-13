@@ -520,6 +520,8 @@ export const MADE_BY: Record<string, Maker[]> = {
   "Hedwig and the Angry Inch": [m("John Cameron Mitchell", "Made it", 1998), m("Stephen Trask", "Wrote the songs", 1998)],
   "Jesus Christ Superstar": [m("Andrew Lloyd Webber", "Wrote the music", 1970), m("Sally Randall", "Put on a downtown version"), m("Dean Johnson", "Played Herod")],
   "Flora the Red Menace": [m("Liza Minnelli", "Starred in it", 1965)],
+  // Marlene Dietrich's In memoriam page (Lisa, 13 Dec 2026). Wikipedia "Morocco (1930 film)".
+  "Morocco (1930 film)": [m("Marlene Dietrich", "Starred in it as Amy Jolly", 1930)],
   "Victor/Victoria (Broadway)": [m("Raquel Welch", "Took over the lead", 1997)],
   "The Rocky Horror Show": [m("Richard O'Brien", "Wrote it", 1973), m("Jim Sharman", "Directed it", 1973), m("Nell Campbell", "In it", 1973), m("Tim Curry", "In it", 1973), m("Brian Thomson", "Designed it", 1973), m("Sue Blane", "Costumes", 1973)],
   "'Science Fiction/Double Feature' (Rocky Horror)": [m("Richard O'Brien", "Wrote it", 1973)],
@@ -724,7 +726,7 @@ for (const [who, work, role, year] of RUN_10DEC) (MADE_BY[work] ??= []).push(m(w
  *  same box without a link, marked "not on the show yet". Only works the person's own page already names. */
 export type OtherWork = {
   title: string;
-  kind: "Book" | "Film" | "TV" | "Music" | "Magazine" | "Column" | "Event" | "Play" | "Club" | "Photo";
+  kind: "Book" | "Film" | "TV" | "Music" | "Magazine" | "Column" | "Event" | "Play" | "Club" | "Photo" | "Art";
   role: MadeRole;
   year?: number | undefined;
   /** Gets an A–Z card and page of its own in this category, though no guest has dropped it yet (Lisa, 27 Nov 2026, Dean
@@ -736,6 +738,50 @@ export type OtherWork = {
 };
 
 export const OTHER_WORKS: Record<string, OtherWork[]> = {
+  // Marlene Dietrich's In memoriam page (Lisa, 13 Dec 2026: "special attention on marlene dietrich"): the films and songs her
+  // story names, from Wikipedia (Marlene Dietrich, The Blue Angel, Destry Rides Again, Witness for the Prosecution (1957 film),
+  // Just a Gigolo (1978 film), Falling in Love Again, Lili Marleen, Marlene (1984 film)). The Blue Angel keeps its German title:
+  // "Blue Angel" is already the club card (S02E10). Marlene (1984) gets no card: "Marlene" would link every story line.
+  "Marlene Dietrich": [
+    { title: "Der blaue Engel", kind: "Film", role: "Starred in it as Lola Lola", year: 1930, card: "Film" },
+    { title: "Marlene Dietrich – 'Falling in Love Again'", kind: "Music", role: "Sang it", year: 1930, card: "Music" },
+    { title: "Destry Rides Again", kind: "Film", role: "Starred in it as Frenchy", year: 1939, card: "Film" },
+    { title: "Marlene Dietrich – 'Lili Marleen'", kind: "Music", role: "Sang it", year: 1944, card: "Music" },
+    { title: "Witness for the Prosecution", kind: "Film", role: "Starred in it as Christine Vole", year: 1957, card: "Film" },
+    { title: "Just a Gigolo", kind: "Film", role: "Her last film", year: 1978, card: "Film" },
+    { title: "Marlene (1984 film)", kind: "Film", role: "About her: her voice, never her face", year: 1984 },
+  ],
+  // Ross Bleckner's work (Lisa, 13 Dec 2026: "can you find more work from ross"): his paintings in museum collections, each
+  // linking to the museum's own page for it (no page of our own - Lisa, 13 Dec 2026, Elyssa: "find links to her work so we
+  // don't create extra pages"), his shows and the film about him. Facts: the museums' collection pages (MoMA 278.1994, Whitney
+  // 89.28, SFMOMA 87.93, Jewish Museum 2000-15, National Gallery of Art, The Broad, the Parrish via Google Arts & Culture);
+  // Wikipedia (8,122+ As of January 1986); SFMOMA (New Work, 13 April - 12 June 1988, his first solo museum show); Lehmann
+  // Maupin and UNODC (Welcome to Gulu, May 2009); Petzel and Capitain Petzel (Mashber 2024, It Used To Be 2025, Octopus 2026);
+  // Checkerboard Films (Remember Me, Barbara Wolf, 2000, 54 min). No picture of a painting is free to use (he is a living
+  // painter, the museums don't release them), so every painting wears an AFTERPARTY designed cover.
+  "Ross Bleckner": [
+    { title: "Ross Bleckner at the Guggenheim", kind: "Event", role: "His retrospective, at 45", year: 1995, card: "Event" },
+    { title: "Ross Bleckner: Remember Me", kind: "Film", role: "About him", year: 2000, card: "Film" },
+    { title: "Bed Flower", kind: "Art", role: "Oil on canvas, The Broad", year: 1985, url: "https://www.thebroad.org/art/ross-bleckner" },
+    { title: "8,122+ As of January 1986", kind: "Art", role: "Painted it, for the AIDS dead", year: 1986 },
+    { title: "Knights not Nights", kind: "Art", role: "SFMOMA", year: 1987, url: "https://www.sfmoma.org/artwork/87.93/" },
+    { title: "Unknown Quantities of Light (Part IV)", kind: "Art", role: "The Broad", year: 1988, url: "https://www.thebroad.org/art/ross-bleckner" },
+    { title: "New Work: Ross Bleckner, at SFMOMA", kind: "Event", role: "His first solo museum show", year: 1988, url: "https://www.sfmoma.org/exhibition/new-work-ross-bleckner/" },
+    { title: "Count No Count", kind: "Art", role: "Whitney Museum", year: 1989, url: "https://whitney.org/collection/works/7259" },
+    // SFMOMA wall label (photo on Wikimedia Commons, GualdimG, CC BY-SA 4.0): "count" = T-cell count; Fisher Collection.
+    { title: "Second Count No Count", kind: "Art", role: "SFMOMA, Fisher Collection", year: 1990 },
+    { title: "Architecture of the Sky", kind: "Art", role: "Parrish Art Museum", year: 1990, url: "https://artsandculture.google.com/asset/architecture-of-the-sky/awG95uCSATuyHQ" },
+    { title: "Double Portrait (Gay Flag)", kind: "Art", role: "The Jewish Museum", year: 1993, url: "https://collections.thejewishmuseum.org/collection/27476-double-portrait-gay-flag" },
+    { title: "Blue Dome", kind: "Art", role: "National Gallery of Art", year: 1993, url: "https://www.nga.gov/artworks/171826-blue-dome" },
+    { title: "Memorial II", kind: "Art", role: "Museum of Modern Art", year: 1994, url: "https://www.moma.org/collection/works/79377" },
+    { title: "Birds Falling", kind: "Art", role: "National Gallery of Art", year: 1995, url: "https://www.nga.gov/artworks/108360-birds-falling" },
+    { title: "Welcome to Gulu", kind: "Event", role: "Put it on, for the UN", year: 2009, url: "https://lehmannmaupin.com/exhibitions/welcome-to-gulu/press-release" },
+    // Galerie W&K - Wienerroither & Kohlbacher, Palais Schönborn-Batthyány, Vienna, 29 Nov 2018 - 22 Feb 2019 (Commons photo).
+    { title: "Ross Bleckner at W&K, Vienna", kind: "Event", role: "His show", year: 2018 },
+    { title: "Mashber, at Petzel", kind: "Event", role: "His show", year: 2024, url: "https://www.petzel.com/exhibitions/ross-bleckner3" },
+    { title: "It Used To Be, at Capitain Petzel", kind: "Event", role: "His show, Berlin", year: 2025, url: "https://www.capitainpetzel.de/exhibitions/131-ross-bleckner-it-used-to-be/" },
+    { title: "Octopus, at Petzel", kind: "Event", role: "His show", year: 2026, url: "https://www.petzel.com/exhibitions/ross-bleckner4" },
+  ],
   // Elyssa Maxx Goodman's work beyond Glitter and Concrete (Lisa, 13 Dec 2026, before the outreach email: "does elyssas
   // work show all her work?"): her reading series, newsletter, photography and drag history writing, from her own site
   // elyssamaxxgoodman.com (Writing > Drag, Photography, Reading Series) and missmanhattan.substack.com. Food, travel and

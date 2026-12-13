@@ -209,6 +209,13 @@ const HAND_PLACED: EventPlace[] = [
   { event: "Manila International Film Festival", at: "Manila Film Center" },
   // ...and at well-known venues that have no card of their own yet, on their own coordinates
   {
+    event: "Ross Bleckner at the Guggenheim",
+    at: "Solomon R. Guggenheim Museum",
+    lat: 40.783,
+    lng: -73.959,
+    area: "Upper East Side",
+  },
+  {
     event: "Cannes Film Festival",
     at: "Palais des Festivals, Cannes",
     lat: 43.5509,

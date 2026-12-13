@@ -118,6 +118,9 @@ const STORY_SHORT: Record<string, string> = {
   "Pat Briggs": "patrick-briggs",
   "Arnie Baskin": "arnold-arnie-baskin",
   "Fat Tony": "dj-fat-tony",
+  // Marlene Dietrich's songs (Lisa, 13 Dec 2026): the cards carry her name in front.
+  "Falling in Love Again": "marlene-dietrich-falling-in-love-again",
+  "Lili Marleen": "marlene-dietrich-lili-marleen",
 };
 const linkableText = new Set(linkable.map((l) => l.text));
 const storyLinkable: { text: string; slug: string; lower?: string }[] = (() => {
