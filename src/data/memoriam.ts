@@ -13,6 +13,8 @@ export type MemoriamQuote = {
   quote: string;
   /** What was being talked about, in a few words, shown above the quote (Lisa, 27 Nov 2026: "for quotes give them more context"). */
   context?: string;
+  /** Kept behind the wall's "more quotes" button so the three columns stay even (Lisa, 13 Dec 2026, RuPaul). */
+  more?: boolean;
 };
 
 export type Memoriam = {
