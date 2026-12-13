@@ -13,7 +13,7 @@ import { abs, cardDescription, fitDescription, jsonLd, pageDescription, pageHead
 import { EntityText } from "../components/entity-text";
 import { LpCover, MailCover } from "@/components/media-covers";
 import { SiteFooter } from "@/components/site-footer";
-import { MemoriamSections } from "@/components/memoriam";
+import { MemoriamNote, MemoriamSections } from "@/components/memoriam";
 import { ClubProfileSections } from "@/components/club-profile";
 import { ClubHeadSection, NightHeadSection } from "@/components/club-head";
 import { CLUB_HEADS } from "@/data/club-heads";
@@ -597,7 +597,7 @@ function EntityPage() {
         {memWorkFilm ? null : filmByWork ? (
           <WorkFilm works={e.works} first={profile!.first ?? e.name.split(" ")[0]!} play={profile!.workVideos} groupsFirst={profile!.workFirst} groupOf={profile!.workGroup} noNote={profile!.workNoNote} videos={profile!.videos!} playlist={profile!.playlist} />
         ) : (
-          <TheirWork works={e.works} first={mem || profile ? ((mem ?? profile)!.first ?? e.name.split(" ")[0]!) : e.name.replace(/\s*\(.*\)$/, "")} />
+          <TheirWork works={e.works} first={mem || profile ? ((mem ?? profile)!.first ?? e.name.split(" ")[0]!) : e.name.replace(/\s*\(.*\)$/, "")} play={mem?.workVideos} />
         )}
         {/* "<first> on tour" (Lisa, 13 Dec 2026, Bianca Del Rio): coming shows, tickets and their own site. */}
         {profile?.tour && <OnTour t={profile.tour} first={profile.first ?? e.name.split(" ")[0]!} />}
@@ -619,6 +619,14 @@ function EntityPage() {
         {nightPage && <NightPageOthers v={nightPage} />}
         {/* With its own story box, an event's reading list sits in that box; the foot keeps the venue's Library box. */}
         {e.eventLib && <EventLibrary v={profileOnTop ? { ...e.eventLib, own: e.eventLib.own?.posters.length ? { ...e.eventLib.own, reads: [] } : null } : e.eventLib} name={e.name} />}
+        {mem?.noteAtBottom && (
+          <MemoriamNote
+            m={mem}
+            name={e.name}
+            polaroid={pic?.polaroid}
+            official={MEMORIAM_OFFICIAL[e.slug] ?? (mem.memorial ? { name: mem.memorial.label, href: mem.memorial.href, about: "Their memorial site.", kind: "memorial" } : undefined)}
+          />
+        )}
         {/* The map goes to the bottom of every page (Lisa, 29 Nov 2026, "new rule ... last item above random picks"): the one
             short map box is the page's last box, right above Random night out and the suggestion box in SiteFooter.
             "Around the block" for clubs, events and places, the yellow tape block where there is no pin, a person's rooms.

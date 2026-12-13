@@ -47,7 +47,8 @@ export function Cover({ w }: { w: PersonWork }) {
     );
   return (
     <span className={`lib-cv lib-type ${w.offShow ? "lib-news" : COLOUR[w.kind]}`}>
-      <span className="lib-kind">{LABEL[w.kind]}{w.offShow && <> · not on the show yet</>}</span>
+      {/* Just the kind: no "not on the show yet" (Lisa, 14 Dec 2026, Leigh Bowery: "event boxes not on the show yet?" - "yes", all pages). */}
+      <span className="lib-kind">{LABEL[w.kind]}</span>
       {w.logo ? (
         <>
           <img className="lib-logo" src={w.logo} alt={`${w.name} masthead`} loading="lazy" decoding="async" />

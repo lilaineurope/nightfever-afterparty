@@ -391,7 +391,13 @@ function Source({ piece }: { piece: Piece }) {
         piece.look
       )}
       {" · "}
-      {epLabel(piece.episode)} <Timestamp episodeId={piece.episode} time={piece.time} className={`text-xs ${k.ts}`} />
+      {piece.episode ? (
+        <>
+          {epLabel(piece.episode)} <Timestamp episodeId={piece.episode} time={piece.time} className={`text-xs ${k.ts}`} />
+        </>
+      ) : (
+        piece.from
+      )}
     </p>
   );
 }

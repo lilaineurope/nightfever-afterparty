@@ -5,6 +5,7 @@
 
 import type { MusicPicture } from "@/data/person-profiles";
 import type { LookShow } from "@/components/dress-box";
+import type { Slot } from "@/data/fashion-slots";
 
 export type MemoriamQuote = {
   episode: string; // episode id, e.g. "s04e10"
@@ -15,6 +16,26 @@ export type MemoriamQuote = {
   context?: string;
   /** Kept behind the wall's "more quotes" button so the three columns stay even (Lisa, 13 Dec 2026, RuPaul). */
   more?: boolean;
+};
+
+/** One look on an In memoriam page's lookbook (Lisa, 13 Dec 2026, Leigh Bowery: "collect all looks"): when and what it was,
+ *  who made it and where it was worn, its story, and the film where it can be seen (start at hh:mm:ss). Typed cards only -
+ *  no drawn pictures of a look. */
+export type MemoriamLook = {
+  year: string;
+  name: string;
+  made?: string;
+  where?: string;
+  text: string;
+  video?: { id: string; title: string; start?: string };
+  source?: string;
+  /** The pieces by Wardrobe rail, only what the look's story names (Lisa, 13 Dec 2026, Leigh Bowery: "start building the
+   *  wardrobe"; she picked "pieces per look + Wardrobe"). They show on the open look and dress the Wardrobe (src/data/closet.ts). */
+  pieces?: { slot: Slot; label: string; hex?: string; full?: boolean }[];
+  /** A real photo of the look behind its card (Lisa, 13 Dec 2026: "add pictures of looks in the background of the boxes"):
+   *  a file in src/assets/music-pictures, free to use or used with the photographer's yes, credited on the open look.
+   *  `focus` is the CSS background position (default "center 25%", the face and shoulders). The server fills `src`. */
+  picture?: { file: string; credit: string; alt: string; focus?: string; src?: string | undefined };
 };
 
 export type Memoriam = {
@@ -40,6 +61,8 @@ export type Memoriam = {
   /** A work card's ▶ (a video of On film): the work list sits next to On film under the story box on every In memoriam page
    *  with both (Lisa, 13 Dec 2026, Marlene Dietrich first, then "apply to all"). */
   workVideos?: Record<string, string>;
+  /** "Leave a note" moves to the foot of the page, right above the map (Lisa, 13 Dec 2026, Leigh Bowery: "move message leigh box to the bottom"). */
+  noteAtBottom?: boolean;
   memorial?: { label: string; href: string };
   // "Read more" on the name card instead of the Google search, when there is no Wikipedia article (Lisa, 4 Nov 2026).
   readMore?: { label: string; href: string };
@@ -48,6 +71,8 @@ export type Memoriam = {
   /** A designer look made for them, shown with REAL photos only (Lisa, 13 Dec 2026, Marlene Dietrich: "include elektrocouture
    *  marlene dress"): a heading, a few lines of its story (names link) and the pictures, each a file in src/assets/music-pictures
    *  with its caption and credit - the same prints and big view as "<first> in pictures" on music pages. */
+  /** "<first>'s looks" (Lisa, 13 Dec 2026, Leigh Bowery): the lookbook box, LooksBox in src/components/looks-box.tsx. */
+  looks?: MemoriamLook[];
   look?: {
     heading: string;
     text: string;
@@ -500,29 +525,111 @@ export const MEMORIAM: Record<string, Memoriam> = {
     ],
     wikidata: "https://www.wikidata.org/wiki/Q155407",
   },
+  // Leigh Bowery's special page (Lisa, 13 Dec 2026: "let's make a really good side for leigh bowery, collect all looks,
+  // projects, parties everything you can find"). Facts: Wikipedia (Leigh Bowery); Tate Modern, Leigh Bowery! exhibition guide
+  // and large-print guide (2025); Barbican, Michael Clark gallery guide (2020); Dazed, the Dazed guide to Leigh Bowery (2025)
+  // and "That time Leigh Bowery and Amanda Lepore met Joan Rivers" (1993); Boiler Room 4:3 (Wigstock 1994); 10 Magazine (his
+  // on-screen moments). Quotes from the episode transcripts; max 2 per person.
   "leigh-bowery": {
+    noteAtBottom: true,
+    playlist: "https://www.youtube.com/playlist?list=PLeO2eSFZU5bE",
     born: "1961",
     died: "1994",
-    diedLine: "Died 31 December 1994 in London, of AIDS-related illness, aged 33",
+    diedLine: "Died 31 December 1994 at the Middlesex Hospital in London, of AIDS-related illness, aged 33",
     story:
-      "From the Melbourne suburbs to London's clubs: he ran Taboo, made costumes for the Michael Clark Company, sat for Lucian Freud and turned every look into a performance. Susanne Bartsch brought him to New York.",
+      "From Sunshine, a Melbourne suburb, to London's clubs: he cut and sewed every look himself, ran Taboo in Leicester Square, made costumes for the Michael Clark Company and danced in them, lived for five days behind a two-way mirror at the Anthony d'Offay Gallery and sat for Lucian Freud until the year he died. Susanne Bartsch brought his clothes to New York, and on his trips there he showed the club kids what they could be.",
     timeline: [
-      ["1961", "Born in Melbourne, Australia"],
-      ["1980", "Moves to London"],
-      ["1985", "Opens the club Taboo in Leicester Square"],
-      ["1987", "His costumes for the Michael Clark Company win a Bessie Award"],
-      ["1988", "Meets Lucian Freud and starts sitting for him"],
-      ["1991", "Hosts the second Love Ball in New York for Susanne Bartsch"],
-      ["1994", "Marries Nicola Bateman, and dies of AIDS-related illness at the end of the year, aged 33"],
+      ["1961", "Born on 26 March in Melbourne, and grows up in Sunshine, a suburb in the west of the city"],
+      ["1980", "After a year of fashion at RMIT, arrives in London in October"],
+      ["1981", "Yvette the Conqueror takes him to the Cha Cha Club in the back room of Heaven"],
+      ["1983", "His first collection, Hard Times, made on unemployment benefit; he shows in London, New York and Tokyo"],
+      ["1984", "Starts making costumes for the Michael Clark Company, first for New Puritans"],
+      ["1985", "Opens Taboo with Tony Gordon at Maximus in Leicester Square; Marc Vaultier holds up a mirror at the door: Would you let yourself in?"],
+      ["1986", "Hail the New Puritan, Charles Atlas's film with Michael Clark, shows Leigh and Trojan getting ready to go out"],
+      ["1987", "At the Brooklyn Academy of Music with Michael Clark; his costumes for No Fire Escape in Hell win a Bessie Award"],
+      ["1988", "Two hours a day for five days in October behind a two-way mirror at the Anthony d'Offay Gallery; then the photo sessions with Fergus Greer begin"],
+      ["1988", "Meets Lucian Freud again through Cerith Wyn Evans and starts sitting for him"],
+      ["1989", "Mr. Pearl makes a human bustle for his look at the first Love Ball in New York"],
+      ["1990", "Gives birth on stage for the first time, at Kinky Gerlinky: Nicola Bateman comes out of his costume"],
+      ["1991", "Hosts the second Love Ball in New York for Susanne Bartsch, and Freud paints the portrait now at Tate"],
+      ["1993", "Forms the band Minty with Richard Torry, Nicola Bateman and Matthew Glamorre, and goes on The Joan Rivers Show with the New York club kids"],
+      ["1994", "Marries Nicola Bateman on 13 May, gives birth again at Wigstock in New York, and in November Minty's run at the Freedom Cafe is shut after one night"],
+      ["1994", "Dies on 31 December at the Middlesex Hospital in London, aged 33"],
+      ["2002", "Taboo the Musical opens in London, with Boy George as Leigh, and Charles Atlas makes The Legend of Leigh Bowery"],
+      ["2025", "Leigh Bowery! at Tate Modern, made with Nicola, his widow, who looks after his estate"],
     ],
     liftedUp: ["Trojan", "Nicola Bateman"],
-    rooms: ["Taboo", "Kinky Gerlinky", "Love Ball", "Wigstock"],
+    rooms: ["Taboo", "Heaven (London)", "Kinky Gerlinky", "Brooklyn Academy of Music", "Love Ball", "Limelight", "Desi's 20th birthday at the Limelight", "Bolido", "Wigstock"],
+    also: { heading: "Who made the looks with him", names: ["Mr. Pearl", "Michael Schmidt", "Rachel Auburn", "BodyMap", "Charles Atlas", "Lucian Freud", "Matthew Glamorre", "Boy George"] },
     said: [
       { episode: "s02e03", who: "Susanne Bartsch", time: "00:17:06", quote: "Leigh was just really funny. He was very sarcastic, hysterical. His jokes were so dry." },
       { episode: "s02e03", who: "Susanne Bartsch", time: "00:17:40", quote: "Leigh was outrageous, really outrageous. And the more outrageous he could be, the happier he was." },
-      { episode: "s01e10", who: "Joey Arias", time: "00:54:03", quote: "Leigh Bowery, who's the godfather, the saint to all this world." },
+      { episode: "s01e10", who: "Joey Arias", time: "00:54:03", context: "Leigh was booked for a show and kept waiting in a little side room, so Joey went to find out why", quote: "Leigh Bowery, who's the godfather, the saint to all this world." },
+      { episode: "s06e06", who: "James St. James", time: "00:52:41", context: "Leigh's first trips to New York", quote: "When he would come, he was the shrieking obelisk who gave us all of the knowledge of what club kids could be. When he had the light bulb, it was a light bulb moment for all of us." },
+      { episode: "s06e06", who: "Lincoln Palsgrove IV", time: "00:51:58", context: "Bolido, Jessica Rosenblum's club with the restaurant upstairs", quote: "I just remember very vividly having a dinner party there for Leigh Bowery. When he came to New York, it was like, oh, let's have a dinner party for his arrival." },
+      { episode: "s06e09", who: "Desi Santiago", time: "00:19:40", context: "Desi's 20th birthday party at the Limelight, where Leigh was flown in as the present", quote: "He got up on the bar, he sat in a chair, he screwed in the light bulb, and that was the performance." },
+      { episode: "s04e07", who: "Randy Barbato", time: "00:38:06", context: "Downtown drag that took it all further", quote: "We had Leigh Bowery with a tiny person stuffed up under his dress at Wigstock that gave birth on stage." },
+      { episode: "s02e05", who: "Connie Fleming", time: "00:32:28", context: "Living with Mr. Pearl, Connie saw a gorgeous, incredible thing for Leigh made from a bolt of fabric", quote: "I beaded a couple of those red beads for the cowboy look." },
+      { episode: "s02e06", who: "Michael Schmidt", time: "00:39:35", context: "James asks if there's a shortcut when someone orders a floor-length chain-mail dress", quote: "A month, like it did with Leigh Bowery? It depends. When I first started, I would hand link every link." },
       { episode: "s02e01", who: "Michelle Visage", time: "00:32:21", quote: "I would see Leigh Bowery all the time at Susanne's parties." },
-      { episode: "s05e03", who: "James St. James", time: "00:32:41", quote: "It's hard to imagine this, but you stole the show from Leigh Bowery." },
+      { episode: "s05e03", who: "James St. James", time: "00:32:41", context: "The Joan Rivers Show, with Michael, Ernie Glam, Amanda and Leigh", quote: "It's hard to imagine this, but you stole the show from Leigh Bowery." },
+    ],
+    // His looks, oldest first. Only looks a source dates and describes; the ones the guests remember say so. The films are the
+    // uploads found 13 Dec 2026 (BBC Archive, Tate, the clips 10 Magazine and Boiler Room point to).
+    looks: [
+      { year: "1983", name: "Hard Times", made: "Leigh Bowery", where: "His first collection, shown in London, New York and Tokyo", text: "His first collection, made while he lived on unemployment benefit: the look of having nothing, cut and sewn by hand.", source: "Tate Modern, Leigh Bowery! exhibition guide" },
+      { year: "1984", name: "Sequinned vinyl hats and platform boots", made: "Leigh Bowery", where: "His second collection", text: "A brighter collection: vinyl hats covered in sequins and platform boots, drawing on sci-fi, astrology, glam rock and Hindu gods.", source: "Tate Modern, Leigh Bowery! exhibition guide", pieces: [{ slot: "head", label: "Sequinned vinyl hat" }, { slot: "feet", label: "Platform boots" }] },
+      { year: "1985", name: "Taboo, every week", made: "Leigh Bowery", where: "Taboo", text: "A new look every week at his own club, where the door asked: would you let yourself in? Painted faces, padding and gaffer tape, masks made to match.", source: "Tate Modern; Dazed guide to Leigh Bowery", video: { id: "riqLD6rtcbY", title: "Leigh, Trojan and Rachel Auburn get ready to go out" }, pieces: [{ slot: "head", label: "Painted face" }, { slot: "head", label: "Matching mask" }, { slot: "extra", label: "Padding" }, { slot: "extra", label: "Gaffer tape" }] },
+      { year: "1986", name: "On The Clothes Show", made: "Leigh Bowery", where: "BBC One, The Clothes Show", text: "Leigh shows the BBC what he wears and what he makes.", source: "BBC Archive", video: { id: "jvEqVbNoBwM", title: "1986: Leigh Bowery's outrageous fashion (BBC Archive)" } },
+      { year: "1986", name: "Green pinstripe and sequins", made: "Leigh Bowery", where: "Alternative Miss World, London", text: "A blazer and shorts in green pinstripe wool, the sequins glued and sewn on one by one, made in 1984-5 and worn to the Alternative Miss World in 1986. Tate Modern showed it in 2025.", source: "Tate Modern, Leigh Bowery! exhibition guide", pieces: [{ slot: "top", label: "Green pinstripe blazer with sequins", hex: "#1E8A4C" }, { slot: "bottom", label: "Frilled pinstripe shorts", hex: "#1E8A4C" }], picture: { file: "leigh-bowery-pinstripe-sequins-tate.webp", credit: "jacquemart on Flickr, public domain (CC0), at Tate Modern, May 2025", alt: "Leigh Bowery's green pinstripe blazer covered in round sequins, with frilled shorts, on a mannequin at Tate Modern", focus: "center 35%" } },
+      { year: "1986", name: "The New Puritan jackets", made: "Leigh Bowery", where: "Hail the New Puritan, with Michael Clark", text: "Oversized jackets lifted to show his underwear, in Charles Atlas's film of Michael Clark's company; the dancers' costumes were cut away to bare their bottoms.", source: "Barbican, Michael Clark gallery guide", pieces: [{ slot: "top", label: "Oversized jacket, lifted" }, { slot: "bottom", label: "Underwear on show" }] },
+      { year: "1988", name: "Behind the mirror", made: "Leigh Bowery, remade by Mr. Pearl", where: "Anthony d'Offay Gallery, London", text: "Five days in October, two hours a day, posing on a couch behind a two-way mirror: he only saw himself, the visitors saw him. A new look each day.", source: "Tate Modern, Leigh Bowery! exhibition guide", video: { id: "lfqHoDl638U", title: "Leigh Bowery live exhibition, October 1988, part 1" } },
+      { year: "1988", name: "At Harrods", made: "Leigh Bowery", where: "The Clothes Show, at Harrods", text: "Back on The Clothes Show, this time in Harrods, talking about his designs and wearing them.", source: "10 Magazine", video: { id: "om0MrCOXPcE", title: "Leigh Bowery on The Clothes Show, 1988" } },
+      { year: "1988", name: "The orange shutters", made: "Leigh Bowery", where: "I Am Curious, Orange, Holland Festival, Amsterdam", text: "For Michael Clark's ballet with The Fall: an orange bolero jacket in hand-painted foam, shaped like wooden shutters.", source: "Barbican, Michael Clark gallery guide", pieces: [{ slot: "top", label: "Orange bolero jacket in hand-painted foam", hex: "#E8711C" }] },
+      { year: "1988", name: "Pale green feathers", made: "Leigh Bowery", where: "Shown at Tate Modern, 2025", text: "A pale green satin blazer, its cuffs and skirt thick with ostrich feathers.", source: "Tate Modern, Leigh Bowery! exhibition guide", pieces: [{ slot: "top", label: "Pale green satin blazer", hex: "#B9D8B0" }, { slot: "bottom", label: "Ostrich feather skirt", hex: "#C9C27A" }], picture: { file: "leigh-bowery-green-feathers-tate.webp", credit: "jacquemart on Flickr, public domain (CC0), at Tate Modern, May 2025", alt: "Leigh Bowery's pale green satin blazer with ostrich feather cuffs and skirt on a mannequin at Tate Modern", focus: "center 40%" } },
+      { year: "1988", name: "Crewel and orange sequins", made: "Leigh Bowery", where: "Shown at Tate Modern, 2025", text: "A crewel-embroidered jacket and matching mask over a puffball skirt of big orange sequins. Leigh first used crewel fabrics for Michael Clark's I Am Curious, Orange in 1988.", source: "Tate Modern, Leigh Bowery! exhibition guide", pieces: [{ slot: "head", label: "Crewel mask" }, { slot: "top", label: "Crewel-embroidered jacket", hex: "#EFE6D2" }, { slot: "bottom", label: "Orange sequin puffball skirt", hex: "#D2561E" }], picture: { file: "leigh-bowery-crewel-orange-tate.webp", credit: "jacquemart on Flickr, public domain (CC0), at Tate Modern, May 2025", alt: "Leigh Bowery's crewel-embroidered jacket and mask over an orange sequin puffball skirt on a mannequin at Tate Modern", focus: "center 20%" } },
+      { year: "1989", name: "The human bustle", made: "Mr. Pearl", where: "Love Ball", text: "Mr. Pearl made a human bustle for Leigh's look at Susanne Bartsch's first Love Ball, at Roseland in New York.", source: "Wikipedia, Mr. Pearl", pieces: [{ slot: "extra", label: "Human bustle by Mr. Pearl" }] },
+      { year: "1990", name: "The birth", made: "Leigh Bowery and Nicola Bateman", where: "Kinky Gerlinky, London, and later Wigstock, New York", text: "Leigh as a mother in labour, Nicola hidden in the costume, strapped upside down: at the end she comes out into the world, with fake blood and a string of sausages for a cord.", source: "Wikipedia; Dazed guide to Leigh Bowery; Boiler Room", video: { id: "u3yVBhVrltU", title: "Leigh Bowery at Wigstock, 1994" }, pieces: [{ slot: "top", label: "Mother-in-labour costume, Nicola hidden inside", full: true }, { slot: "extra", label: "String of sausages for a cord" }] },
+      { year: "Early 1990s", name: "The red-beaded cowboy", made: "Mr. Pearl", where: "As Connie Fleming remembers it", text: "Connie Fleming lived with Mr. Pearl and helped bead the red beads of a cowboy look he made for Leigh.", source: "Night Fever S2E5, 00:32:28", pieces: [{ slot: "top", label: "Red-beaded cowboy look by Mr. Pearl", hex: "#B3122E" }] },
+      { year: "Early 1990s", name: "Chain mail", made: "Michael Schmidt", where: "As Michael Schmidt remembers it", text: "Michael Schmidt linked a chain-mail piece for Leigh by hand, ring by ring: it took a month.", source: "Night Fever S2E6, 00:39:35", pieces: [{ slot: "top", label: "Hand-linked chain mail by Michael Schmidt", hex: "#A8A9AD" }] },
+      { year: "1992", name: "The Dentist", made: "Leigh Bowery", where: "Mmm..., with Michael Clark", text: "He made the T-shirt dresses for Michael Clark's Mmm... and wore the slogan The Dentist himself.", source: "Barbican, Michael Clark gallery guide", pieces: [{ slot: "top", label: "T-shirt dress with the slogan The Dentist", full: true }] },
+      { year: "1993", name: "The tulle pompom head", made: "Leigh Bowery", where: "The Joan Rivers Show", text: "First on stage at The Joan Rivers Show: a frilly tulle pompom over his whole head and a breastplate. Joan: \"That's incredible, I wish I'd known you in high school.\"", source: "Dazed, 2018", pieces: [{ slot: "head", label: "Frilly tulle pompom over the whole head" }, { slot: "top", label: "Breastplate" }] },
+      { year: "Early 1990s", name: "The white pear and the light bulb", made: "Leigh Bowery", where: "Desi's 20th birthday at the Limelight", text: "Flown in for Desi Santiago's 20th birthday at the Limelight, he came as a white pear shape, got up on the bar, sat in a chair and screwed in a light bulb. That was the show.", source: "Night Fever S6E9, 00:19:22", pieces: [{ slot: "top", label: "White pear shape", hex: "#F4F2EC", full: true }, { slot: "extra", label: "Light bulb" }] },
+      { year: "1994", name: "Useless Man", made: "Leigh Bowery", where: "Minty", text: "His band's first single, sung by Leigh in the looks of his last year.", source: "Wikipedia", video: { id: "tqAOaNS1tqM", title: "Minty - Useless Man" } },
+      { year: "1994", name: "Session VII, Look 38", made: "Leigh Bowery, photographed by Fergus Greer", where: "Fergus Greer's studio, June 1994", text: "From 1988 to 1994 Fergus Greer photographed his looks, one session at a time; the June 1994 session was one of the last. The photos are the book Leigh Bowery Looks.", source: "Tate Modern, Leigh Bowery! exhibition guide" },
+    ],
+    // The work tiles' ▶ play these in "Leigh on film".
+    workVideos: {
+      "Leigh Bowery at the Anthony d'Offay Gallery": "lfqHoDl638U",
+      "The Fall – 'Cruiser's Creek'": "NyKwbBuEdnw",
+      "Lana Pellay – 'Pistol in My Pocket'": "CkV8kDWPoUs",
+      "Jesus Loves You – 'Generations of Love'": "NL52nAurNdY",
+      "Minty – 'Useless Man'": "tqAOaNS1tqM",
+      "Hail the New Puritan (Charles Atlas)": "SLy4kjM1N4o",
+      "The Legend of Leigh Bowery (Charles Atlas)": "hwGq0U5X8jU",
+      "Taboo the Musical": "pvvAg-tFibs",
+      "Leigh Bowery!, at Tate Modern": "8r4GwWAQN8s",
+      "Leigh Bowery: Tell Them I've Gone to Papua New Guinea": "lDpht6SmeDc",
+    },
+    videos: [
+      { id: "8r4GwWAQN8s", title: "Welcome to Leigh's Lounge: his best bits (Tate)" },
+      { id: "jvEqVbNoBwM", title: "1986: Leigh Bowery's outrageous fashion (BBC Archive)" },
+      { id: "riqLD6rtcbY", title: "Leigh, Trojan and Rachel Auburn get ready to go out" },
+      { id: "SLy4kjM1N4o", title: "Hail the New Puritan (1986), Michael Clark and Charles Atlas" },
+      { id: "NyKwbBuEdnw", title: "The Fall - Cruiser's Creek (1985), with Leigh in the video" },
+      { id: "CkV8kDWPoUs", title: "Lana Pellay - Pistol in My Pocket (1986), filmed at Taboo" },
+      { id: "lfqHoDl638U", title: "Behind the mirror at the Anthony d'Offay Gallery (1988)" },
+      { id: "om0MrCOXPcE", title: "On The Clothes Show at Harrods (1988)" },
+      { id: "NL52nAurNdY", title: "Jesus Loves You - Generations of Love (1990)" },
+      { id: "u3yVBhVrltU", title: "The birth, at Wigstock (1994)" },
+      { id: "Ef1uAOB483s", title: "Leigh talks to Brandy Wine at Wigstock" },
+      { id: "hfAdK2cO61E", title: "Late and Live: Leigh and Minty" },
+      { id: "tqAOaNS1tqM", title: "Minty - Useless Man (1994)" },
+      { id: "hwGq0U5X8jU", title: "The Legend of Leigh Bowery (Charles Atlas, 2002)" },
+      { id: "pvvAg-tFibs", title: "Taboo on Broadway, Boy George as Leigh (promo, 2003)" },
+      { id: "nFw0Vy8F83Q", title: "Sue Tilley on Lucian Freud, Leigh and the portrait" },
+      { id: "lDpht6SmeDc", title: "Tell Them I've Gone to Papua New Guinea, Fitzrovia Chapel (2022)" },
+      { id: "wXBK5VNpHx4", title: "The Life and Death of Leigh Bowery" },
     ],
     wikidata: "https://www.wikidata.org/wiki/Q1024044",
   },

@@ -2,6 +2,7 @@ import { entities, entityFor, type Entity, type Ref } from "./entities";
 import { episodes } from "./episodes";
 import { linkNames } from "../lib/name-links";
 import { DESIGNERS, SLOTS, slotOf, type Slot } from "./fashion-words";
+import { MEMORIAM } from "./memoriam";
 import { COLOUR_MOODS, type Mode, type Option, type WardrobePiece } from "./wardrobe-light";
 
 export { DESIGNERS, SLOTS, type Slot };
@@ -110,6 +111,16 @@ export const PIECES: Piece[] = (() => {
       push({ ...base, label: cap(c), slot: s.slot, full: s.full, hex: own?.hex ?? pal[0]?.hex });
     }
   }
+  // The lookbooks (Lisa, 13 Dec 2026, Leigh Bowery: "start building the wardrobe"): an In memoriam page's looks bring their
+  // pieces, each with the look it comes from and its year instead of an episode.
+  for (const [slug, m] of Object.entries(MEMORIAM))
+    for (const l of m.looks ?? []) {
+      const who = entities.find((e) => e.slug === slug)?.name ?? slug;
+      const first = m.first ?? who.split(" ")[0]!;
+      const palette = (l.pieces ?? []).flatMap((x) => (x.hex ? [x.hex] : []));
+      for (const x of l.pieces ?? [])
+        out.push({ id: `p${out.length}`, label: x.label, slot: x.slot, full: x.full, hex: x.hex, palette, look: l.name, episode: "", time: "", who, from: `${first}'s looks · ${l.year}`, book: slug, tags: [slug], text: `${l.name} ${l.text} ${l.made ?? ""} ${x.label}` });
+    }
   return out;
 })();
 
@@ -123,7 +134,8 @@ const hostSlugs = new Set(["fenton-bailey", "randy-barbato", "james-st-james"]);
 export function options(mode: Mode): Option[] {
   const count = new Map<string, number>();
   const add = (id: string) => count.set(id, (count.get(id) ?? 0) + 1);
-  if (mode === "episode") PIECES.forEach((p) => add(p.episode));
+  if (mode === "episode") PIECES.forEach((p) => p.episode && add(p.episode));
+  else if (mode === "lookbook") PIECES.forEach((p) => p.book && add(p.book));
   else if (mode === "colour") PIECES.forEach((p) => p.hex && COLOUR_MOODS.forEach((m) => m.test(p.hex!) && add(m.id)));
   else if (mode === "designer") PIECES.forEach((p) => DESIGNERS.forEach((d) => d.rx.test(p.text) && add(d.slug)));
   else if (mode === "people")
@@ -146,6 +158,7 @@ export function options(mode: Mode): Option[] {
 export function piecesFor(mode: Mode, id: string): Piece[] {
   if (mode === "all" || !id) return PIECES;
   if (mode === "episode") return PIECES.filter((p) => p.episode === id);
+  if (mode === "lookbook") return PIECES.filter((p) => p.book === id);
   if (mode === "designer") {
     const d = DESIGNERS.find((x) => x.slug === id);
     return d ? PIECES.filter((p) => d.rx.test(p.text)) : PIECES;

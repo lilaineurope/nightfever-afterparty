@@ -15,6 +15,10 @@ export type WardrobePiece = {
   episode: string; // s01e01
   time: string;
   who?: string | undefined; // whose look, when known
+  /** A lookbook piece with no episode (an In memoriam page's looks, Lisa 13 Dec 2026): "Leigh's looks · 1984". */
+  from?: string | undefined;
+  /** The lookbook it comes from (the person's slug), for the "Lookbooks" choice. */
+  book?: string | undefined;
 };
 
 // ---- "Dress me for..." filters -------------------------------------------------------------------------------------
@@ -29,7 +33,8 @@ export type Mode =
   | "Event"
   | "Music"
   | "Screen"
-  | "colour";
+  | "colour"
+  | "lookbook";
 export const MODES: { id: Mode; label: string }[] = [
   { id: "all", label: "Surprise me" },
   { id: "episode", label: "Episode" },
@@ -41,6 +46,7 @@ export const MODES: { id: Mode; label: string }[] = [
   { id: "Music", label: "Music" },
   { id: "Screen", label: "Film & TV" },
   { id: "colour", label: "Colour mood" },
+  { id: "lookbook", label: "Lookbooks" },
 ];
 
 export type Option = { id: string; label: string; count: number };

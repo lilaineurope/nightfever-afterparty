@@ -317,6 +317,8 @@ function cardView(e: Entity): CardView {
   for (const n of [...(club?.also?.names ?? []), ...(mem?.also?.names ?? []), ...(profile?.also?.names ?? [])]) L.name(n);
   // The designer look on an In memoriam page (Lisa, 13 Dec 2026, Marlene Dietrich's dress): its story and captions link names.
   for (const t of [mem?.look?.text, ...(mem?.look?.facts ?? []).map((f) => f[1]), ...(mem?.look?.pictures ?? []).map((x) => x.caption)]) if (t) L.text(t, e.name);
+  // The lookbook (Lisa, 13 Dec 2026, Leigh Bowery): each look's story, maker and where it was worn link their names.
+  for (const l of mem?.looks ?? []) for (const t of [l.text, l.made, l.where]) if (t) L.text(t, e.name);
   mem?.liftedUp.forEach(L.name);
   mem?.rooms.forEach(L.name);
   club?.stage.forEach(L.name);
@@ -403,6 +405,14 @@ function cardView(e: Entity): CardView {
   // "<first>'s work" (Lisa, 22 Nov 2026): every person card lists what they made, linking to each work's own page.
   const works = e.category === "Person" ? worksOf(e.slug, workCover) : [];
   for (const w of works) if (!w.cover && w.slug) w.logo = workLogo(w.coverName ?? w.name);
+  // A work with no cover but with its own video wears a still of that video (Lisa, 14 Dec 2026, Leigh Bowery: "use screenshots
+  // of the video to add background to item box"), hosted in src/assets/yt-thumbs like the YouTube boxes' stills.
+  const playing = mem?.workVideos ?? profile?.workVideos;
+  if (playing) for (const w of works) {
+    const id = w.cover ? undefined : (playing[w.name] ?? (w.coverName ? playing[w.coverName] : undefined));
+    const still = id ? videoThumb(id) : undefined;
+    if (still) w.cover = still;
+  }
   // A work the "<first>'s work" box shows is not repeated in "<first>'s rooms" either (Lisa, 29 Nov 2026, "yes, merge": Lynn
   // Yaeger had the Village Voice in both). The short map still pins every room.
   const workSlugs = new Set(works.flatMap((w) => (w.slug ? [w.slug] : [])));
@@ -604,7 +614,22 @@ function withRecordSleeves(p: PersonProfile | null, band: string): PersonProfile
 /** The pictures of an In memoriam page's designer look (Lisa, 13 Dec 2026, Marlene Dietrich), hosted like the music pages'
  *  gallery (src/data/music-media.ts); a picture whose file is missing is left out. */
 function withLookPictures<T extends Memoriam>(m: T | null): T | null {
-  if (!m?.look) return m;
+  if (!m) return m;
+  // The lookbook's photos behind the look cards (Lisa, 13 Dec 2026); a look whose file is missing keeps its typed card.
+  if (m.looks?.some((l) => l.picture))
+    m = {
+      ...m,
+      looks: m.looks.map((l) => {
+        if (!l.picture) return l;
+        const src = musicPicture(l.picture.file);
+        if (!src) {
+          const { picture: _gone, ...rest } = l;
+          return rest;
+        }
+        return { ...l, picture: { ...l.picture, src } };
+      }),
+    };
+  if (!m.look) return m;
   return {
     ...m,
     look: {
