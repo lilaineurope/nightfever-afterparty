@@ -103,6 +103,10 @@ export const SAME_AS: Record<string, string> = {
   // Beige at B Bar - one man, who spells it Erich (New York magazine's Gay Power list 2001, The Standard 2014). Search pages,
   // 4 Dec 2026: /explore/erich-conrad had its first Google click while his polaroid sat on the other card.
   "eric-conrad": "erich-conrad",
+  // John Sex was born John McLoughlin (Lisa, 13 Dec 2026: "merge John McLaughlin and John Sex page"): one man, one page;
+  // both spellings forward to John Sex.
+  "john-mcloughlin": "john-sex",
+  "john-mclaughlin": "john-sex",
   // People data sheet clean-up (Lisa, 4 Dec 2026: "do it" - Fredrik's "start by cleaning up the data"): one person, two cards.
   "jackie-kennedy": "jacqueline-kennedy-onassis",
   "rudolph-giuliani": "rudy-giuliani",
