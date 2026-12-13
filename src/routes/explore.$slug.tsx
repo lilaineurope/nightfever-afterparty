@@ -344,7 +344,7 @@ function EntityPage() {
           </figure>
         )}
         {/* A book with facts but no picture yet keeps its facts on the paper name card, so they stay readable over the dots. */}
-        <div className={pic || cover || bookHead || placeMap || facts || lpHead ? "card-namecard" : "mx-auto max-w-4xl"}>
+        <div className={pic || cover || bookHead || placeMap || facts || lpHead || storyInHead ? "card-namecard" : "mx-auto max-w-4xl"}>
           {nightPage ? (
             <Link to="/explore/$slug" params={{ slug: nightPage.club }} className="card-back">&larr; {nightPage.clubName}</Link>
           ) : (

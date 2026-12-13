@@ -729,7 +729,7 @@ for (const [who, work, role, year] of RUN_10DEC) (MADE_BY[work] ??= []).push(m(w
  *  same box without a link, marked "not on the show yet". Only works the person's own page already names. */
 export type OtherWork = {
   title: string;
-  kind: "Book" | "Film" | "TV" | "Music" | "Magazine" | "Play" | "Club";
+  kind: "Book" | "Film" | "TV" | "Music" | "Magazine" | "Play" | "Club" | "Event";
   role: MadeRole;
   year?: number | undefined;
   /** Gets an A–Z card and page of its own in this category, though no guest has dropped it yet (Lisa, 27 Nov 2026, Dean
@@ -873,7 +873,7 @@ export const OTHER_WORKS: Record<string, OtherWork[]> = {
   // Bunny: "Hot Mess" at XL, "every Wednesday", "a really hilarious emcee, Bianca del Rio"); The Advocate, 9 Sep 2014 (In Bed
   // with Joan, "one of the last episodes that Joan Rivers shot for her web series").
   "Bianca Del Rio": [
-    { title: "Hot Mess at XL", kind: "Club", role: "The MC, in Lady Bunny's weekly show", year: 2012, card: "Event" },
+    { title: "Hot Mess at XL", kind: "Event", role: "The MC, in Lady Bunny's weekly show", year: 2012, card: "Event" },
     { title: "In Bed with Joan", kind: "TV", role: "Joan Rivers's guest, one of her last episodes", year: 2014, card: "TV" },
     { title: "Bianca's Rolodex of Hate", kind: "TV", role: "Her stand-up special, on Logo", year: 2016, card: "TV" },
     { title: "Hurricane Bianca", kind: "Film", role: "Starred in it, as Richard and Bianca", year: 2016, card: "Film" },

@@ -3924,7 +3924,7 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
   // crowned 19 May 2014; Wembley 2019; Tartuffe 2025); Resident, 31 Jan 2014 (Lady Bunny her mentor, Hot Mess at XL);
   // Metro Weekly, 3 Aug 2012; Out, 22 Jun 2015 (Michael Musto: her 40th birthday roast at the Liberty Theater, Lady Bunny
   // roastmaster, for the Hurricane Bianca film, organised by Brandon Voss); Out, 29 May 2017 (Musto's own roast, Actors
-  // Temple); NPR, 4 Oct 2018 (Wigstock); The Advocate, 9 Sep 2014 and TheWrap (In Bed with Joan, filmed 2014).
+  // Temple); NPR, 4 Oct 2018 (Wigstock); Out, 15 Aug 2018 (Wigstock on the new rooftop of Pier 17, 1 Sep 2018); The Advocate, 9 Sep 2014 and TheWrap (In Bed with Joan, filmed 2014).
   "bianca-del-rio": {
     first: "Bianca",
     story:
@@ -3932,22 +3932,22 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
     timeline: [
       ["1975", "Born Roy Haylock in New Orleans, 27 June"],
       ["1993", "Wins a Big Easy award, aged 17, for her costumes for Snow Queen"],
-      ["1996", "First time in drag, after the play Pageant, on stage at Oz in New Orleans"],
+      ["1996", "First time in drag, after the play Pageant, on stage at a New Orleans gay bar"],
       ["2005", "Comes to New York after Hurricane Katrina, making costumes for theatre, ballet and opera"],
-      ["2012", "The MC of Lady Bunny's Hot Mess, Wednesdays at XL"],
+      ["2012", "The MC of Lady Bunny's Hot Mess, Wednesdays at XL on 42nd Street"],
       ["2014", "Wins RuPaul's Drag Race, season 6, on 19 May"],
       ["2014", "Joan Rivers's guest on In Bed with Joan, one of the last episodes Joan made"],
       ["2015", "Her 40th birthday roast at the Liberty Theater, Lady Bunny the roastmaster, Michael Musto among the roasters"],
       ["2016", "Hurricane Bianca, her first film, and Bianca's Rolodex of Hate on Logo"],
       ["2017", "On the bill at Michael Musto's own roast, the Actors Temple, 22 May"],
-      ["2018", "Opens the revived Wigstock with Lady Bunny, Sherry Vine and Jackie Beat"],
+      ["2018", "Opens the revived Wigstock on the roof of Pier 17 with Lady Bunny, Sherry Vine and Jackie Beat"],
       ["2018", "Her book, Blame It on Bianca Del Rio, and Hurricane Bianca: From Russia with Hate"],
-      ["2019", "It's Jester Joke: the first drag queen to headline Wembley Arena; Loco Chanelle in Everybody's Talking About Jamie"],
+      ["2019", "It's Jester Joke: the first drag queen to headline Wembley Arena in London; Loco Chanelle in Everybody's Talking About Jamie in the West End"],
       ["2023", "Judge on Drag Me to Dinner, host of The Pit Stop"],
       ["2025", "Madame Pernelle in Tartuffe, off-Broadway at New York Theatre Workshop"],
     ],
     liftedUp: [],
-    rooms: ["Wigstock", "Michael Musto roast", "New Orleans"],
+    rooms: ["42nd Street", "Pier 17", "West End", "London", "New Orleans"],
     said: [
       {
         episode: "s04e11",
