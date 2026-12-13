@@ -297,6 +297,9 @@ function cardView(e: Entity): CardView {
     if (t) L.text(t, e.name, true);
   // Music pages: the records' lines and the name-card facts link their names too (Lisa, 11 Dec 2026, Pop Tarts).
   for (const t of [...(profile?.records ?? []).map((r) => r.line), ...(profile?.facts ?? []).map((f) => f[1]), ...(profile?.pictures ?? []).map((x) => x.caption)]) if (t) L.text(t, e.name);
+  // Scene timeline moments sit inside the story on people pages (Lisa, 13 Dec 2026: living since Fenton, In memoriam since Leigh
+  // Bowery), so their names link like story lines.
+  if (mem || profile) for (const ev of e.events) for (const t of [ev.title, ev.text]) L.text(t, e.name, true);
   for (const n of [...(club?.also?.names ?? []), ...(mem?.also?.names ?? []), ...(profile?.also?.names ?? [])]) L.name(n);
   // The designer look on an In memoriam page (Lisa, 13 Dec 2026, Marlene Dietrich's dress): its story and captions link names.
   for (const t of [mem?.look?.text, ...(mem?.look?.facts ?? []).map((f) => f[1]), ...(mem?.look?.pictures ?? []).map((x) => x.caption)]) if (t) L.text(t, e.name);
