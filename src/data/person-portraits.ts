@@ -2075,6 +2075,16 @@ import rosarioDawsonPhoto from "@/assets/people/rosario-dawson-photo.webp";
 import rosarioDawsonPolaroid from "@/assets/people/rosario-dawson-polaroid.webp";
 import rudyGalindoPhoto from "@/assets/people/rudy-galindo-photo.webp";
 import rudyGalindoPolaroid from "@/assets/people/rudy-galindo-polaroid.webp";
+import williamDorseySwannPhoto from "@/assets/people/william-dorsey-swann-photo.webp";
+import williamDorseySwannPolaroid from "@/assets/people/william-dorsey-swann-polaroid.webp";
+import williamDemontEvansPhoto from "@/assets/people/william-demont-evans-photo.webp";
+import williamDemontEvansPolaroid from "@/assets/people/william-demont-evans-polaroid.webp";
+import lottieLabeijaPhoto from "@/assets/people/lottie-labeija-photo.webp";
+import lottieLabeijaPolaroid from "@/assets/people/lottie-labeija-polaroid.webp";
+import boobyTuesdayPhoto from "@/assets/people/booby-tuesday-photo.webp";
+import boobyTuesdayPolaroid from "@/assets/people/booby-tuesday-polaroid.webp";
+import matthewGlamorrePhoto from "@/assets/people/matthew-glamorre-photo.webp";
+import matthewGlamorrePolaroid from "@/assets/people/matthew-glamorre-polaroid.webp";
 import harveyFiersteinPhoto from "@/assets/people/harvey-fierstein-photo.webp";
 import harveyFiersteinPolaroid from "@/assets/people/harvey-fierstein-polaroid.webp";
 import billyPrestonPhoto from "@/assets/people/billy-preston-photo.webp";
@@ -3264,6 +3274,11 @@ export const PERSON_PORTRAITS: Record<string, PersonPortrait> = {
   "roger-taylor": { photo: rogerTaylorPhoto, polaroid: rogerTaylorPolaroid, focus: "30%", credit: "Illustration made with Gemini, not a photo" },
   "rosario-dawson": { photo: rosarioDawsonPhoto, polaroid: rosarioDawsonPolaroid, focus: "30%", credit: "Illustration made with Gemini, not a photo" },
   "rudy-galindo": { photo: rudyGalindoPhoto, polaroid: rudyGalindoPolaroid, focus: "30%", credit: "Illustration made with Gemini, not a photo" },
+  "william-dorsey-swann": { photo: williamDorseySwannPhoto, polaroid: williamDorseySwannPolaroid, focus: "30%", credit: "Imagined portrait made with Gemini - no photograph of him exists" },
+  "william-demont-evans": { photo: williamDemontEvansPhoto, polaroid: williamDemontEvansPolaroid, focus: "30%", credit: "Illustration made with Gemini, not a photo" },
+  "lottie-labeija": { photo: lottieLabeijaPhoto, polaroid: lottieLabeijaPolaroid, focus: "30%", credit: "Illustration made with Gemini, not a photo" },
+  "booby-tuesday": { photo: boobyTuesdayPhoto, polaroid: boobyTuesdayPolaroid, focus: "30%", credit: "Illustration made with Gemini, not a photo" },
+  "matthew-glamorre": { photo: matthewGlamorrePhoto, polaroid: matthewGlamorrePolaroid, focus: "30%", credit: "Illustration made with Gemini, not a photo" },
   "harvey-fierstein": { photo: harveyFiersteinPhoto, polaroid: harveyFiersteinPolaroid, focus: "30%", credit: "Illustration made with Gemini, not a photo" },
   "billy-preston": { photo: billyPrestonPhoto, polaroid: billyPrestonPolaroid, focus: "30%", credit: "Illustration made with Gemini, not a photo" },
   "phyllis-diller": { photo: phyllisDillerPhoto, polaroid: phyllisDillerPolaroid, focus: "30%", credit: "Illustration made with Gemini, not a photo" },
