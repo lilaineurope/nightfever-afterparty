@@ -84,7 +84,7 @@ function playOf(play: Record<string, string> | undefined, w: PersonWork): string
   return play[w.name] ?? (w.coverName ? play[w.coverName] : undefined) ?? play[w.name.replace(/\s*\((?:19|20)\d\d\)$/, "")];
 }
 
-export function TheirWork({ works, first, id = "their-work", play, groupsFirst, foot }: { works: PersonWork[]; first: string; id?: string; play?: Record<string, string> | undefined; groupsFirst?: string[] | undefined; foot?: ReactNode }) {
+export function TheirWork({ works, first, id = "their-work", play, groupsFirst, groupOf, foot }: { works: PersonWork[]; first: string; id?: string; play?: Record<string, string> | undefined; groupsFirst?: string[] | undefined; groupOf?: Record<string, string> | undefined; foot?: ReactNode }) {
   if (!works.length) return null;
   // Works with a ▶ come first in the listing (Lisa, 13 Dec 2026: "work items with a play button the preference in listing").
   const hasPlay = (w: PersonWork) => (playOf(play, w) ? 0 : 1);
@@ -92,7 +92,7 @@ export function TheirWork({ works, first, id = "their-work", play, groupsFirst, 
   const off = works.filter((w) => w.offShow).sort((a, b) => hasPlay(a) - hasPlay(b));
   const groups: [string, PersonWork[]][] = [];
   for (const w of onShow) {
-    const g = GROUP[w.kind];
+    const g = groupOf?.[w.name] ?? GROUP[w.kind];
     const have = groups.find(([k]) => k === g);
     if (have) have[1].push(w);
     else groups.push([g, [w]]);

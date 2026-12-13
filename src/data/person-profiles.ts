@@ -33,6 +33,8 @@ export type PersonProfile = {
   workVideos?: Record<string, string>;
   /** Work groups shown first, in this order (e.g. ["Music"]); the rest keep their usual order (Lisa, 12 Dec 2026, Fenton). */
   workFirst?: string[];
+  /** Works shown in a group of their own (work name -> group heading), e.g. World of Wonder as "Production company". */
+  workGroup?: Record<string, string>;
   /** A Jukebox box (Lisa, 28 Nov 2026, petting zoo party: "add to petting zoo page, the jukebox"): no film of the night
    *  exists, so the page turns on the AFTERPARTY Jukebox of the episode it comes from (/jukebox?afterparty=<id>). */
   jukebox?: string;
@@ -3425,7 +3427,9 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
       { id: "usCQ9maUWm4", title: "The WOW Factor: Fenton and Randy in conversation (Sheffield DocFest)" },
     ],
     playlist: "https://www.youtube.com/playlist?list=PLO3fp_itfFlY",
-    workFirst: ["Music"],
+    // World of Wonder in its own row right under Music (Lisa, 13 Dec 2026: "wow tile in works on top after music").
+    workFirst: ["Music", "Production company"],
+    workGroup: { "World of Wonder (WOW)": "Production company" },
     workVideos: {
       // World of Wonder as work (Lisa, 13 Dec 2026: they co-founded the production company) - the IDA "genesis" talk.
       "World of Wonder (WOW)": "zFXQ-mgs84g",
@@ -3486,7 +3490,9 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
       { id: "usCQ9maUWm4", title: "The WOW Factor: Randy and Fenton in conversation (Sheffield DocFest)" },
     ],
     playlist: "https://www.youtube.com/playlist?list=PLFFWLSObSQuk",
-    workFirst: ["Music"],
+    // World of Wonder in its own row right under Music (Lisa, 13 Dec 2026: "wow tile in works on top after music").
+    workFirst: ["Music", "Production company"],
+    workGroup: { "World of Wonder (WOW)": "Production company" },
     workVideos: {
       "World of Wonder (WOW)": "zFXQ-mgs84g",
       "Mapplethorpe: Look at the Pictures": "idZfwInEOZs",
