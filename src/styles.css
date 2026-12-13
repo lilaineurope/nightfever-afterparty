@@ -2870,3 +2870,7 @@ a.nf-name:focus-visible {
 .on-tour-btn-pink { background: var(--color-pink); border-color: var(--color-pink); color: #fff; }
 .on-tour-btn-pink:hover { background: #fff; border-color: #fff; color: #111; }
 .on-tour-small { margin-top: 12px; font-size: 11px; color: #a9a196; text-align: center; }
+/* "<Club> today" (Lisa, 13 Dec 2026): one wide ticket in the On tour box. */
+.open-today-tix { grid-column: 1 / -1; width: 100%; max-width: 560px; justify-self: center; }
+.open-today-tix { grid-template-columns: 112px 1fr; }
+.open-today-tix .on-tour-day b { font-size: 18px; }
