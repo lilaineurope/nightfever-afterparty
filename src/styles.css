@@ -873,7 +873,6 @@ a.jbx-srckey:hover { background: var(--pink); color: #fff; }
 .place-polaroid:hover { transform: scale(1.04) !important; }
 .place-polaroid img, .place-polaroid-blank { display: block; width: 100%; aspect-ratio: 1; height: auto; background: #ddd; }
 .place-polaroid-name { margin-top: 6px; font: 700 11px/1.25 var(--font-mono-body); }
-.place-polaroid-ep { font: 10px var(--font-type); color: #666; }
 .place-box { background: #efebe4; color: #111; border: 2px solid #111; box-shadow: 6px 6px 0 #111; padding: 22px 24px; }
 .place-near { display: flex; justify-content: space-between; gap: 12px; padding: 7px 0; border-bottom: 1px dashed #bbb; font: 13px var(--font-mono-body); }
 .place-key { display: inline-block; width: 10px; height: 10px; border-radius: 50%; border: 2px solid #111; background: #fff; margin-right: 8px; vertical-align: -1px; }
