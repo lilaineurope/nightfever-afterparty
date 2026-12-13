@@ -579,12 +579,15 @@ function cardView(e: Entity): CardView {
 /** Music pages (Lisa, 11 Dec 2026, Pop Tarts): each record gets its real sleeve when song-sleeves.json has one, keyed
  *  "<band> – '<title>'" like the Jukebox ("The Fabulous Pop Tarts – 'Age of the Thing'"). */
 function withRecordSleeves(p: PersonProfile | null, band: string): PersonProfile | null {
-  if (!p?.records?.length) return p;
+  // A person page can have pictures without records (Justine, Lisa 12 Dec 2026: "pulling as much info and material as possible").
+  if (!p?.records?.length && !p?.pictures?.length) return p;
   return {
     ...p,
-    records: p.records.map((r) => {
-      const s = songSleeve(band, r.title);
-      return s ? { ...r, sleeve: { src: s.src, credit: s.credit } } : r;
+    ...(p.records && {
+      records: p.records.map((r) => {
+        const s = songSleeve(band, r.title);
+        return s ? { ...r, sleeve: { src: s.src, credit: s.credit } } : r;
+      }),
     }),
     // The YouTube box's stills and the picture gallery (Lisa, 12 Dec 2026), hosted here (src/data/music-media.ts).
     ...(p.videos && { videos: p.videos.map((v) => ({ ...v, thumb: videoThumb(v.id) })) }),
