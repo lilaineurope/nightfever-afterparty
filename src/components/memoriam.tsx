@@ -12,11 +12,11 @@ import { polaroidThumb } from "@/lib/polaroids";
 import { episodeById, episodePath } from "@/data/episodes";
 import type { Memoriam } from "@/data/memoriam";
 import type { OfficialSite } from "@/data/memoriam-official";
+import { OfficialSiteBox } from "@/components/official-site";
 
 import { QuoteName } from "@/components/quote-name";
 
 /** "haring.com" from "https://www.haring.com/". */
-const hostOf = (href: string) => new URL(href).host.replace(/^www\./, "");
 
 const h = "text-xs font-semibold uppercase tracking-[0.2em] text-pink";
 
@@ -162,50 +162,7 @@ export function MemoriamSections({ m, name, faces, side, polaroid, official }: {
             <p className="mt-4 font-type text-xs text-[#777]">{m.diedLine}.</p>
           </div>
         </div>
-        <aside className="flex flex-col gap-3 bg-[#111] p-6 text-white shadow-[6px_7px_0_#e6007e]">
-          {official ? (
-            <>
-              <p className="font-[family-name:var(--font-flyer)] text-xs uppercase tracking-[0.2em] text-pink">
-                {first}'s {official.kind === "memorial" ? "memorial" : "official"} site
-              </p>
-              <div className="relative border border-[#111] bg-white px-4 pb-3.5 pt-5 text-[#111]">
-                <span className="absolute inset-x-0 top-0 h-1.5 bg-pink" />
-                <p className="font-[family-name:var(--font-flyer)] text-[19px] uppercase leading-[1.05]">{official.name}</p>
-                <p className="mt-2 font-type text-[15px]">{hostOf(official.href)}</p>
-                <p className="mt-2.5 font-type text-[13px] text-[#555]">{official.about}</p>
-              </div>
-              <p className="mt-1">
-                <a
-                  href={official.href}
-                  target="_blank"
-                  rel="noopener"
-                  className="inline-block rounded-full border-2 border-pink bg-pink px-5 py-2.5 font-type text-[15px] text-white no-underline shadow-[3px_3px_0_#fff] hover:bg-white hover:text-[#111]"
-                >
-                  Visit {hostOf(official.href)} ↗
-                </a>
-              </p>
-              <p className="mt-1.5 font-type text-xs text-[#bbb]">
-                Run another site for {first}? <a href="#suggest" className="text-pink underline">Tell us</a>
-              </p>
-            </>
-          ) : (
-            <>
-              <p className="font-[family-name:var(--font-flyer)] text-xs uppercase tracking-[0.2em] text-pink">{first}'s official site</p>
-              <p className="font-[family-name:var(--font-flyer)] text-[19px] uppercase leading-[1.05]">Know a site for {first}?</p>
-              <p className="font-type text-[14px] text-[#ddd]">
-                A foundation, an estate, a fan archive or a memorial page? Tell us and we'll put it here.
-              </p>
-              <p className="mt-1">
-                <a
-                  href="#suggest"
-                  className="inline-block rounded-full border-2 border-pink bg-pink px-5 py-2.5 font-type text-[15px] text-white no-underline shadow-[3px_3px_0_#fff] hover:bg-white hover:text-[#111]"
-                >
-                  Tell us →
-                </a>
-              </p>
-            </>
-          )}
-        </aside>
+        <OfficialSiteBox site={official} first={first ?? name} ask="A foundation, an estate, a fan archive or a memorial page? Tell us and we'll put it here." />
       </section>
       {/* A designer look made for them, real photos only (Lisa, 13 Dec 2026, Marlene Dietrich's ElektroCouture dress): its story,
           a few facts, then the prints - press one to see it big. Sits right above "On film", where its making-of film plays. */}

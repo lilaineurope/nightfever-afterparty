@@ -13,6 +13,8 @@ export type OfficialSite = {
   about: string;
   /** "memorial" for a memorial site (heading "<first>'s memorial site"), else "<first>'s official site". */
   kind?: "memorial";
+  /** The box's small heading when "<first>'s official site" doesn't fit (a duo's site run by one of them). */
+  heading?: string;
 };
 
 export const MEMORIAM_OFFICIAL: Record<string, OfficialSite> = {

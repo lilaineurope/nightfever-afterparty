@@ -32,6 +32,7 @@ import { toSeconds } from "@/lib/time";
 import type { Ap2Line, Ap2Name, Ap2Quote, Ap2TimeRow, Ap2View } from "@/lib/afterparty-v2";
 import "./afterparty-v2.css";
 import { FilmFrame, LpCover, MailCover } from "@/components/media-covers";
+import { OfficialSiteBox, livingAsk } from "@/components/official-site";
 
 type Tab = "who" | "timeline" | "timestamp";
 
@@ -436,7 +437,8 @@ function Who({ v, toTimeline }: { v: Ap2View; toTimeline: () => void }) {
         </section>
       )}
 
-      <section className={`ap2-sec ${v.under.length || v.took.length ? "ap2-two" : "ap2-solo"}`}>
+      {/* "Who is <first>" with the official site box opening the right column (Lisa, 13 Dec 2026, option B, all living people). */}
+      <section className="ap2-sec ap2-two">
         <div>
           <H>Who is {F}</H>
           <ol className="ap2-story">
@@ -457,8 +459,9 @@ function Who({ v, toTimeline }: { v: Ap2View; toTimeline: () => void }) {
             Read {F}'s whole story · Timeline →
           </button>
         </div>
-        {(v.under.length > 0 || v.took.length > 0) && (
+        {(
           <div>
+            <OfficialSiteBox site={v.official ?? undefined} first={F} ask={livingAsk(F)} className="mb-6" />
             {v.under.length > 0 && (
               <>
                 <h3 className="ap2-h3">Under the wing of</h3>

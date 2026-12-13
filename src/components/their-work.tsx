@@ -94,7 +94,7 @@ function playOf(play: Record<string, string> | undefined, w: PersonWork): string
   return play[w.name] ?? (w.coverName ? play[w.coverName] : undefined) ?? play[w.name.replace(/\s*\((?:19|20)\d\d\)$/, "")];
 }
 
-export function TheirWork({ works, first, id = "their-work", play, groupsFirst, groupOf, foot }: { works: PersonWork[]; first: string; id?: string; play?: Record<string, string> | undefined; groupsFirst?: string[] | undefined; groupOf?: Record<string, string> | undefined; foot?: ReactNode }) {
+export function TheirWork({ works, first, id = "their-work", play, groupsFirst, groupOf, noNote, foot }: { works: PersonWork[]; first: string; id?: string; play?: Record<string, string> | undefined; groupsFirst?: string[] | undefined; groupOf?: Record<string, string> | undefined; noNote?: boolean | undefined; foot?: ReactNode }) {
   if (!works.length) return null;
   // Works with a ▶ come first in the listing (Lisa, 13 Dec 2026: "work items with a play button the preference in listing").
   const hasPlay = (w: PersonWork) => (playOf(play, w) ? 0 : 1);
@@ -122,9 +122,11 @@ export function TheirWork({ works, first, id = "their-work", play, groupsFirst, 
   return (
     <section id={id} aria-labelledby={`${id}-h`} className="their-work">
       <h2 id={`${id}-h`} className={`${h} text-center`}>{first}'s work</h2>
-      <p className="mx-auto mt-2 max-w-xl text-center text-sm text-muted-foreground">
-        What {first} made, wrote, ran or starred in{onShow.length ? " - tap one for its page" : ""}.
-      </p>
+      {!noNote && (
+        <p className="mx-auto mt-2 max-w-xl text-center text-sm text-muted-foreground">
+          What {first} made, wrote, ran or starred in{onShow.length ? " - tap one for its page" : ""}.
+        </p>
+      )}
       {(many ? groups : [["", onShow] as [string, PersonWork[]]]).filter(([, list]) => list.length).map(([g, list], i, all) => (
         <div key={g || "all"}>
           {g && <h3 className="their-work-group">{g}</h3>}

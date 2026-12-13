@@ -2470,7 +2470,7 @@ export const PERSON_PORTRAITS: Record<string, PersonPortrait> = {
   // Living people batch 6 (25 Nov 2026). Gemini refused her as famous, so a free photo.
   "bette-midler": { photo: betteMidlerPhoto, polaroid: betteMidlerPolaroid, focus: "20%", credit: `Portrait after a photo by Alan Light at the 1990 Grammy Awards (CC BY 2.0; our version is CC BY 2.0 too), ${STYLE}` },
   "billy-idol": { photo: billyIdolPhoto, polaroid: billyIdolPolaroid, focus: "25%", credit: `Portrait after a photo by possan at the Peace & Love Festival, 2012 (CC BY 2.0; our version is CC BY 2.0 too), ${STYLE}` },
-  "richard-hell": { photo: richardHellPhoto, polaroid: richardHellPolaroid, focus: "30%", credit: `Portrait after a photo by David Shankbone, 2008 (CC BY 3.0; our version is CC BY 3.0 too), ${STYLE}` },
+  "richard-hell": { photo: richardHellPhoto, polaroid: richardHellPolaroid, focus: "52%", credit: `Portrait after a photo by David Shankbone, 2008 (CC BY 3.0; our version is CC BY 3.0 too), ${STYLE}` },
   "patti-smith": { photo: pattiSmithPhoto, polaroid: pattiSmithPolaroid, focus: "25%", credit: `Portrait after a 1978 photo from UCLA Library Special Collections (CC BY 2.0; our version is CC BY 2.0 too), ${STYLE}` },
   "philip-glass": { photo: philipGlassPhoto, polaroid: philipGlassPolaroid, focus: "30%", credit: `Portrait after a 2008 photo by Lelli e Masotti for MITO SettembreMusica, Milan (CC BY 2.0; our version is CC BY 2.0 too), ${STYLE}` },
   "tony-defries": { photo: tonyDefriesPhoto, polaroid: tonyDefriesPolaroid, focus: "25%", credit: `Portrait after a 2017 photo by Marlene Defries (CC BY-SA 4.0; our version is CC BY-SA 4.0 too), ${STYLE}` },
@@ -3127,7 +3127,7 @@ export const PERSON_PORTRAITS: Record<string, PersonPortrait> = {
   "mitzi-gaynor": { photo: mitziGaynorPhoto, polaroid: mitziGaynorPolaroid, focus: "30%", credit: "Illustration made with Gemini, not a photo" },
   "monique-van-vooren": { photo: moniqueVanVoorenPhoto, polaroid: moniqueVanVoorenPolaroid, focus: "30%", credit: "Illustration made with Gemini, not a photo" },
   "jay-brennan": { photo: jayBrennanPhoto, polaroid: jayBrennanPolaroid, focus: "30%", credit: "Illustration made with Gemini, not a photo" },
-  "bianca-del-rio": { photo: biancaDelRioPhoto, polaroid: biancaDelRioPolaroid, focus: "30%", credit: "Illustration made with Gemini, not a photo" },
+  "bianca-del-rio": { photo: biancaDelRioPhoto, polaroid: biancaDelRioPolaroid, focus: "72%", credit: "Illustration made with Gemini, not a photo" },
   "don-rickles": { photo: donRicklesPhoto, polaroid: donRicklesPolaroid, focus: "30%", credit: "Illustration made with Gemini, not a photo" },
   "bud-coleman": { photo: budColemanPhoto, polaroid: budColemanPolaroid, focus: "30%", credit: "Illustration made with Gemini, not a photo" },
   "sepia-gloria-swanson": { photo: sepiaGloriaSwansonPhoto, polaroid: sepiaGloriaSwansonPolaroid, focus: "30%", credit: "Illustration made with Gemini, not a photo" },
