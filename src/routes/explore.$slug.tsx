@@ -44,6 +44,7 @@ import { getCardPage } from "@/lib/card-view.functions";
 import { ROLE_LINES, SEARCH_DESCRIPTIONS } from "@/data/role-lines";
 import { ALTERNATE_NAMES } from "@/data/alternate-names";
 import { LinkDataProvider } from "@/lib/link-index";
+import { MEMORIAM_OFFICIAL } from "@/data/memoriam-official";
 import "@fontsource/covered-by-your-grace/400.css";
 
 
@@ -494,7 +495,16 @@ function EntityPage() {
         className={`mx-auto ${item ? "max-w-6xl space-y-14 pt-12" : mem || club || nightPage || profile || place || e.mapBand ? "max-w-5xl space-y-14" : diary ? "max-w-4xl space-y-14" : "max-w-4xl space-y-12"} px-6 pb-20 ${boxBgs ? "club-bgs" : ""}`}
         style={boxBgs}
       >
-        {mem && <MemoriamSections m={mem} name={e.name} faces={e.faces} side={connectionBlocks(e)} />}
+        {mem && (
+          <MemoriamSections
+            m={mem}
+            name={e.name}
+            faces={e.faces}
+            side={connectionBlocks(e)}
+            polaroid={pic?.polaroid}
+            official={MEMORIAM_OFFICIAL[e.slug] ?? (mem.memorial ? { name: mem.memorial.label, href: mem.memorial.href, about: "Their memorial site.", kind: "memorial" } : undefined)}
+          />
+        )}
         {club && (
           <ClubProfileSections
             c={club}
