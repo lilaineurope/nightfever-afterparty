@@ -37,9 +37,8 @@ export type Memoriam = {
   /** No "In the episodes" list: the quote wall already shows every moment (Lisa, 13 Dec 2026, Marlene Dietrich: "that is a
    *  double, drop in the episodes, we have the quotes already"). */
   noEpisodeList?: boolean;
-  /** Their work next to On film, right under the story box (Lisa, 13 Dec 2026, Marlene Dietrich: "move marlene work below
-   *  marlene storyline combine it with marlene on film box"); `workVideos` gives a work card its ▶ (a video of On film). */
-  workByFilm?: boolean;
+  /** A work card's ▶ (a video of On film): the work list sits next to On film under the story box on every In memoriam page
+   *  with both (Lisa, 13 Dec 2026, Marlene Dietrich first, then "apply to all"). */
   workVideos?: Record<string, string>;
   memorial?: { label: string; href: string };
   // "Read more" on the name card instead of the Google search, when there is no Wikipedia article (Lisa, 4 Nov 2026).
@@ -3195,7 +3194,6 @@ export const MEMORIAM: Record<string, Memoriam> = {
       { id: "qrNeTjVvRdA", title: "Marlene on sex symbols (Blank on Blank)" },
     ],
     noEpisodeList: true,
-    workByFilm: true,
     workVideos: {
       "Der blaue Engel": "GYXg7LlzyO8",
       "Marlene Dietrich – 'Falling in Love Again'": "GYXg7LlzyO8",
