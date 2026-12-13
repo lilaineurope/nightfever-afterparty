@@ -5,6 +5,7 @@ import { linkPlace, showsReadMore } from "@/lib/link-label";
 import { GuestEpisodeLinks } from "@/components/guest-episode-links";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { CardSections, connectionBlocks, SceneTimeline } from "@/components/card-sections";
+import { WorkFilm } from "@/components/work-film";
 import { abs, cardDescription, fitDescription, jsonLd, pageDescription, pageHead, siteTitle, SITE, SITE_NAME } from "@/lib/seo";
 import { EntityText } from "../components/entity-text";
 import { LpCover, MailCover } from "@/components/media-covers";
@@ -550,14 +551,11 @@ function EntityPage() {
         {profile && (profileOnTop ? (
           <PersonProfileSections m={profile} name={e.name} faces={e.faces} saidOnTop part="media" />
         ) : (
-          <PersonProfileSections m={profile} name={e.name} faces={e.faces} more={e.saidMore ?? []} storyInHead={!!storyInHead} filmByWork={filmByWork} side={connectionBlocks(e)} />
+          <PersonProfileSections m={profile} name={e.name} faces={e.faces} more={e.saidMore ?? []} storyInHead={!!storyInHead} filmByWork={filmByWork} side={connectionBlocks(e)} events={e.events} />
         ))}
         {/* "<first>'s work" (Lisa, 22 Nov 2026): their books, papers, films, TV, podcasts and music, under their story. */}
         {filmByWork ? (
-          <div className="work-film">
-            <TheirWork works={e.works} first={profile!.first ?? e.name.split(" ")[0]!} play={profile!.workVideos} groupsFirst={profile!.workFirst} />
-            <ProfileVideos videos={profile!.videos!} playlist={profile!.playlist} first={profile!.first ?? e.name.split(" ")[0]!} />
-          </div>
+          <WorkFilm works={e.works} first={profile!.first ?? e.name.split(" ")[0]!} play={profile!.workVideos} groupsFirst={profile!.workFirst} videos={profile!.videos!} playlist={profile!.playlist} />
         ) : (
           <TheirWork works={e.works} first={mem || profile ? ((mem ?? profile)!.first ?? e.name.split(" ")[0]!) : e.name.replace(/\s*\(.*\)$/, "")} />
         )}
@@ -575,7 +573,7 @@ function EntityPage() {
             <Story st={e.story} name={e.name} />
           </div>
         )}
-        <CardSections v={e} skipRefs={!!item || !!place || !!nightPage || !!e.wall || (!!profile && e.refs.every((r) => r.episode))} skipEvents={!!place || !!item} skipConnections={!!mem || (!!profile && !profileOnTop)} />
+        <CardSections v={e} skipRefs={!!item || !!place || !!nightPage || !!e.wall || (!!profile && e.refs.every((r) => r.episode))} skipEvents={!!place || !!item || (!!profile && !profileOnTop)} skipConnections={!!mem || (!!profile && !profileOnTop)} />
         {nightPage && <NightPageOthers v={nightPage} />}
         {/* With its own story box, an event's reading list sits in that box; the foot keeps the venue's Library box. */}
         {e.eventLib && <EventLibrary v={profileOnTop ? { ...e.eventLib, own: e.eventLib.own?.posters.length ? { ...e.eventLib.own, reads: [] } : null } : e.eventLib} name={e.name} />}

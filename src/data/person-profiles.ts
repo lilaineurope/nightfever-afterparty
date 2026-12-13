@@ -3427,6 +3427,8 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
     playlist: "https://www.youtube.com/playlist?list=PLO3fp_itfFlY",
     workFirst: ["Music"],
     workVideos: {
+      // World of Wonder as work (Lisa, 13 Dec 2026: they co-founded the production company) - the IDA "genesis" talk.
+      "World of Wonder (WOW)": "zFXQ-mgs84g",
       "Graffiti magazine (Canada)": "RalGPEfg-w8",
       "Party Monster": "-KkFVTX5fhs",
       "Mapplethorpe: Look at the Pictures": "idZfwInEOZs",
@@ -3486,6 +3488,7 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
     playlist: "https://www.youtube.com/playlist?list=PLFFWLSObSQuk",
     workFirst: ["Music"],
     workVideos: {
+      "World of Wonder (WOW)": "zFXQ-mgs84g",
       "Mapplethorpe: Look at the Pictures": "idZfwInEOZs",
       "The Eyes of Tammy Faye": "86k5VkS6PAU",
       "RuPaul's Drag Race": "MyDfDobLYuw",
