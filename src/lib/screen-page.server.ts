@@ -191,6 +191,74 @@ const splitNames = (v: string) =>
 
 const asList = (v: string | string[] | undefined) => (Array.isArray(v) ? v : v ? [v] : []);
 
+// ---- "More <shelf>" (Lisa, 13 Dec 2026, after The Goop Lab showed The Grind's MTV card only because the two sit next to
+// each other A–Z): works tied to this one come first - the same AFTERPARTY (3 a shared episode), the same people (2 for
+// someone with a page on the site, 1 for anyone else on the credits), the same network (1); the A–Z neighbours (the SEO ring
+// of 29 Nov 2026, src/lib/neighbours.ts) fill the places left, so every work is still linked from the pages next to it.
+type Ties = { eps: Set<string>; people: Set<string>; ours: Set<string>; nets: Set<string> };
+let TIES: Map<string, Ties> | null = null;
+function tiesOf(slug: string): Ties {
+  TIES ??= new Map();
+  const have = TIES.get(slug);
+  if (have) return have;
+  const it = screenBySlug[slug]!;
+  const raw = WORKS[it.name];
+  const story = ITEM_STORIES[slug];
+  const names = [
+    ...(raw?.team ?? []).filter((r) => !/^(Based on|Soundtrack)$/.test(r.role)).flatMap((r) => r.people.map((p) => p.name)),
+    ...(MADE_BY[it.name] ?? []).map((m) => m.name),
+    ...(story?.inIt ?? []).map((p) => p.name),
+  ];
+  const people = new Set<string>();
+  const ours = new Set<string>();
+  for (const n of names) {
+    const e = entityFor(n);
+    const key = e?.name ?? n;
+    people.add(key);
+    if (e) ours.add(key);
+  }
+  const storyNet = (story?.facts ?? []).find((f) => f.label === "Network")?.value;
+  const nets = new Set([
+    ...(raw?.support ?? []).filter((r) => r.role === "Original network").flatMap((r) => r.names),
+    ...(storyNet ? splitNames(storyNet) : []),
+  ]);
+  const t = { eps: new Set(it.moments.map((m) => m.episodeId)), people, ours, nets };
+  TIES.set(slug, t);
+  return t;
+}
+function tieScore(a: Ties, b: Ties): number {
+  let n = 0;
+  for (const e of a.eps) if (b.eps.has(e)) n += 3;
+  for (const p of a.people) if (b.people.has(p)) n += a.ours.has(p) ? 2 : 1;
+  for (const w of a.nets) if (b.nets.has(w)) n += 1;
+  return n;
+}
+/** With this many tied works the strip shows only them, no A–Z filler. */
+const ONLY_TIED = 4;
+function relatedFirst(it: (typeof screenBySlug)[string], n: number) {
+  const shelf = Object.values(screenBySlug).filter((x) => x.shelf === it.shelf);
+  const me = tiesOf(it.slug);
+  const tied = shelf
+    .filter((x) => x.slug !== it.slug)
+    .map((x) => ({ x, score: tieScore(me, tiesOf(x.slug)) }))
+    .filter((r) => r.score > 0)
+    .sort((a, b) => b.score - a.score || a.x.name.localeCompare(b.x.name))
+    .slice(0, n)
+    .map((r) => r.x);
+  // The closest A–Z neighbours on either side fill the rest, in shelf order.
+  const taken = new Set(tied.map((x) => x.slug));
+  const at = shelf.findIndex((x) => x.slug === it.slug);
+  const away = (i: number) => Math.min(Math.abs(i - at), shelf.length - Math.abs(i - at));
+  const ring = shelf
+    .map((x, i) => ({ x, i }))
+    .filter((r) => r.x.slug !== it.slug && !taken.has(r.x.slug))
+    .sort((a, b) => away(a.i) - away(b.i) || a.i - b.i)
+    .slice(0, tied.length >= ONLY_TIED ? 0 : n - tied.length)
+    .sort((a, b) => a.i - b.i)
+    .map((r) => r.x);
+  return [...tied, ...ring];
+}
+
 export function screenPageData(slug: string): ScreenPageView | null {
   const it = screenBySlug[slug];
   if (!it) {
@@ -305,11 +373,7 @@ export function screenPageData(slug: string): ScreenPageView | null {
 
   const cover = coverFor(it.name);
   const poster = cover && cover.kind === "book" && !/^Photo:|^Logo/i.test(cover.credit) ? { src: cover.src, credit: cover.credit } : null;
-  const more = neighbours(
-    Object.values(screenBySlug).filter((x) => x.shelf === it.shelf),
-    (x) => x.slug === slug,
-    10,
-  ).map((x) => {
+  const more = relatedFirst(it, 10).map((x) => {
       const c = coverFor(x.name);
       return { slug: x.slug, name: x.name, src: c?.kind === "book" ? c.src : undefined };
     });
