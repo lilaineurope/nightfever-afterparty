@@ -107,6 +107,10 @@ import pyrSlideFrontFeb2011 from "@/assets/club-slides/pyramid-club-front-feb-20
 import mcSlideBuildingMar2008 from "@/assets/club-slides/mudd-club-77-white-street-mar-2008.webp";
 import mcSlidePlaqueMar2008 from "@/assets/club-slides/mudd-club-creative-time-plaque-mar-2008.webp";
 import mcSlideCornerJul2012 from "@/assets/club-slides/mudd-club-corner-jul-2012.webp";
+// Boy Bar (13 Dec 2026): no free photo of no. 15 itself or from inside - the block and next door.
+import bbSlideBlock2018 from "@/assets/club-slides/boy-bar-15-to-25-st-marks-place-mar-2018.webp";
+import bbSlideNeon2005 from "@/assets/club-slides/boy-bar-17-st-marks-place-neon-2005.webp";
+import bbSlideCorner1979 from "@/assets/club-slides/boy-bar-st-marks-and-second-avenue-1979.webp";
 
 export type ClubSlide = {
   src: string;
@@ -121,6 +125,31 @@ export type ClubSlide = {
 };
 
 export const CLUB_SLIDESHOWS: Record<string, ClubSlide[]> = {
+  // Boy Bar (Lisa, 13 Dec 2026, from the contact sheet): no free photo of no. 15 or from inside. No. 15 is worked out from
+  // the house numbers on the 2018 photo (19 and 17 are signed), so the caption says "seems".
+  "boy-bar": [
+    {
+      src: bbSlideBlock2018,
+      alt: "The north side of St. Marks Place under scaffolding: the red-brick old Electric Circus, the pale no. 17 and, at the far left, a slice of no. 15",
+      caption: "Where Boy Bar was: no. 15 seems to be the slice of pink-red brick with white balconies at the far left, 2018",
+      credit: "Jim.henderson, CC BY-SA 4.0",
+      href: "https://commons.wikimedia.org/wiki/File:19-24_SMP_jeh.jpg",
+    },
+    {
+      src: bbSlideNeon2005,
+      alt: "The neon-lit window of a tattoo shop at 17 St. Marks Place at night",
+      caption: "Next door to Boy Bar, 17 St. Marks Place, 2005",
+      credit: "Jorge Royan, CC BY-SA 3.0",
+      href: "https://commons.wikimedia.org/wiki/File:NYC_-_Tattoo_parlor_shop_-_0834.jpg",
+    },
+    {
+      src: bbSlideCorner1979,
+      alt: "Police cars at the corner of St. Marks Place and Second Avenue, September 1979",
+      caption: "St. Marks Place at Second Avenue, 1979 - a few years before Boy Bar",
+      credit: "John Maher, public domain",
+      href: "https://commons.wikimedia.org/wiki/File:NYPD_cars_at_the_corner_of_St._Marks_Place_and_Second_Avenue,_East_Village,_New_York_City,_September_1979.jpg",
+    },
+  ],
   // Area (7 Dec 2026): no free photo from inside the club exists, so the nights are cut from Gallery 98's AREA Retrospective
   // card (its own photos of past themes), then the building at 157 Hudson Street as it is now.
   area: [
