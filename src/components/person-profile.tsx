@@ -47,7 +47,7 @@ function columnsOf<T extends { quote?: string | undefined; context?: string | un
 
 /** Person pages (Lisa, 20 Nov 2026, Kim Hastreiter first): story, "What the guests say" wall, and their story box -
  *  the In memoriam layout for people who are still with us. Sits above the usual A–Z card sections. */
-export function PersonProfileSections({ m, name, faces, more = [], saidOnTop = false, part = "all", read, side, site, storyInHead = false, filmByWork = false, events = [] }: { m: PersonProfile; name: string; faces?: Record<string, { src: string; framed?: boolean; mast?: "light" | "dark" }>; more?: SaidBox[]; saidOnTop?: boolean; part?: "all" | "story" | "media"; read?: ReactNode; side?: ReactNode | ReactNode[]; site?: ReactNode; storyInHead?: boolean; filmByWork?: boolean; events?: SceneEvent[] }) {
+export function PersonProfileSections({ m, name, faces, more = [], saidOnTop = false, part = "all", read, side, site, storyInHead = false, filmByWork = false, events = [], crowd = [] }: { m: PersonProfile; name: string; faces?: Record<string, { src: string; framed?: boolean; mast?: "light" | "dark" }>; more?: SaidBox[]; saidOnTop?: boolean; part?: "all" | "story" | "media"; read?: ReactNode; side?: ReactNode | ReactNode[]; site?: ReactNode; storyInHead?: boolean; filmByWork?: boolean; events?: SceneEvent[]; crowd?: { slug: string; name: string }[] }) {
   const first = m.first ?? name.split(" ")[0];
   // Every episode that talks about them is a box (Lisa, 28 Nov 2026): their quotes first, then each other mention with
   // what was said, labelled "On the show" like the club and event walls.
@@ -98,12 +98,28 @@ export function PersonProfileSections({ m, name, faces, more = [], saidOnTop = f
                 <NamePile names={part} faces={faces} boxes uniform kind="place" />
               </>
             )),
-            m.also && m.also.names.length > 0 && (
-              <div key="also">
-                <h2 className={h}>{m.also.heading}</h2>
-                <NamePile names={m.also.names} faces={faces} boxes uniform />
-              </div>
-            ),
+            // One people box (Lisa, 13 Dec 2026, living person pages: "isn't crowd and people and connections the same"):
+            // Connections' People join "<first>'s crowd". A themed group ("The Tunnel kids", "On the runway") keeps its own
+            // box, and the other people become "<first>'s crowd" next to it.
+            ...(() => {
+              const others = crowd.map((p) => p.name);
+              const generic = !!m.also && /^(?:.+'s crowd|The crowd)$/i.test(m.also.heading);
+              const themed = m.also && !generic && m.also.names.length > 0 ? [
+                <div key="also">
+                  <h2 className={h}>{m.also.heading}</h2>
+                  <NamePile names={m.also.names} faces={faces} boxes uniform />
+                </div>,
+              ] : [];
+              const heading = generic ? m.also!.heading : `${first}'s crowd`;
+              const names = [...new Set([...(generic ? m.also!.names : []), ...others.filter((n) => !m.also?.names.includes(n))])];
+              const box = names.length ? pileChunks("crowd", names, 12, <h2 className={h}>{heading}</h2>, (part, top) => (
+                <>
+                  {top && <h2 className={h}>{heading}</h2>}
+                  <NamePile names={part} faces={faces} boxes uniform />
+                </>
+              )) : [];
+              return [...themed, ...box];
+            })(),
             // The page's Connections, next to the story (Lisa, 29 Nov 2026: Grandmaster Flash, Linda Evangelista), one block per group.
   ].filter(Boolean) as ReactNode[];
   const sideBlocks: ReactNode[] = Array.isArray(side) ? side : side ? [<div key="side">{side}</div>] : [];

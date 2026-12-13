@@ -571,7 +571,7 @@ function EntityPage() {
           <PersonProfileSections m={profile} name={e.name} faces={e.faces} saidOnTop part="media" />
         ) : (
           // The official site box at the top of the story box's right column on living person pages (Lisa, 13 Dec 2026, option B).
-          <PersonProfileSections m={profile} name={e.name} faces={e.faces} more={e.saidMore ?? []} storyInHead={!!storyInHead} filmByWork={filmByWork} side={connectionBlocks(e)} events={e.events}
+          <PersonProfileSections m={profile} name={e.name} faces={e.faces} more={e.saidMore ?? []} storyInHead={!!storyInHead} filmByWork={filmByWork} side={connectionBlocks({ ...e, connections: e.connections.filter((g) => g.heading !== "People") })} crowd={e.connections.find((g) => g.heading === "People")?.items ?? []} events={e.events}
             site={e.category === "Person" ? <OfficialSiteBox site={PERSON_OFFICIAL[e.slug]} first={profile.first ?? e.name.split(" ")[0]!} ask={livingAsk(profile.first ?? e.name.split(" ")[0]!)} /> : undefined} />
         ))}
         {/* "<first>'s work" (Lisa, 22 Nov 2026): their books, papers, films, TV, podcasts and music, under their story. */}
