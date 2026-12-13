@@ -1,4 +1,5 @@
 // The [.] in this file name is TanStack Router's escape for a literal dot, so the route is served at /sitemap.xml.
+import { NO_PAGE } from "@/data/no-page";
 import { createFileRoute } from "@tanstack/react-router";
 import { getRouterInstance } from "@tanstack/react-start";
 import { sitemapPathForLocation, sitemapStaticPaths, sitemapXML, type SitemapEntry } from "@/lib/sitemap";
@@ -54,7 +55,7 @@ export const Route = createFileRoute("/sitemap.xml")({
         });
         // Entity overview cards under /explore/$slug: local collection, all public.
         for (const entity of entities) {
-          if (!inSitemap(entity)) continue; // every indexable card; thin cards (noindex) and guests with an AFTERPARTY stay out
+          if (!inSitemap(entity) || NO_PAGE.has(entity.slug)) continue; // every indexable card; thin cards (noindex) and guests with an AFTERPARTY stay out
           const location = router.buildLocation({
             to: "/explore/$slug",
             params: { slug: entity.slug },
