@@ -28,7 +28,7 @@ const EPISODE_FILES: Record<string, Row[]> = Object.fromEntries(
 // Pairs checked by hand and confirmed as different people/places/things.
 const DISTINCT = new Set(
   [
-    ["baby-rue", "boy-bar"], ["bailey", "bebe-buell"], ["jerry-lee-lewis", "jerry-lewis"], ["bern", "brian-eno"], ["dean-johnson", "don-johnson"], ["dany-johnson", "dean-johnson"], ["dany-johnson", "don-johnson"],
+    ["baby-rue", "boy-bar"], ["marilyn", "marlene"], ["bailey", "bebe-buell"], ["jerry-lee-lewis", "jerry-lewis"], ["bern", "brian-eno"], ["dean-johnson", "don-johnson"], ["dany-johnson", "dean-johnson"], ["dany-johnson", "don-johnson"],
     ["leo", "lila"], ["baby", "boob"], ["devo", "diva"], ["lee", "leo"], ["lee", "lila"], ["maripol", "maury-paul"], ["mk", "mokai"], ["nice", "nico"], ["paper", "pierre"], ["paris", "piers"], ["rome", "romeo"], ["park", "pork"],
     ["valentino", "viva-valentino"], ["soho", "sushi"], ["dean-martin", "dina-martina"], ["gay-usa", "go-go-s"], ["maui", "miami"], ["rebel-soul", "robbie-leslie"], ["tatou", "tea-at-toy"], ["astro-earl", "australia"], ["hawaii", "howie"], ["carlyle", "carol"],
     ["biloxi", "bolex"], ["bitter-end", "bobby-trendy"], ["denny-s", "donnas"], ["rage", "reggae"], // S06E04

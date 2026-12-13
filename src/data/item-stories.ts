@@ -60,6 +60,23 @@ const HAND: Record<string, ItemStory> = {
     since: [],
     sources: ["Wikipedia: The Blue Angel", "Wikipedia: Marlene Dietrich", "Our Library publications (no reviews or mentions yet)"],
   },
+  // Marlene (1984): Wikipedia "Marlene (1984 film)" (Bavarian Film Festival 13 January 1984; West Germany 2 March 1984; 94 min;
+  // Oscar nomination, Best Documentary Feature, 57th Academy Awards; NYFCC, NSFC and Boston critics' documentary awards).
+  "marlene": {
+    intro: "Maximilian Schell's 1984 film about Marlene Dietrich. She gave him 40 hours of talk in her Paris flat on the Avenue Montaigne but would not be filmed, so you only hear her voice - over clips from her films, stills and newsreels - arguing with him, dodging his questions and mocking the books about her.",
+    search: "Marlene (1984): Maximilian Schell's film about Marlene Dietrich, her voice only",
+    film: { id: "Aka-E16zDvE", title: "Marlene (1984), official trailer", channel: "Klokline Cinema" },
+    reviews: [],
+    facts: [
+      { label: "Out", value: "13 January 1984, Bavarian Film Festival" },
+      { label: "Directed by", value: "Maximilian Schell" },
+      { label: "Length", value: "94 minutes" },
+      { label: "Awards", value: "Oscar nomination, Best Documentary Feature; New York, National Society and Boston critics' documentary awards" },
+    ],
+    inIt: [{ name: "Marlene Dietrich", note: "her voice" }, { name: "Maximilian Schell", note: "asks the questions" }],
+    since: [],
+    sources: ["Wikipedia: Marlene (1984 film)", "Our Library publications (no reviews or mentions yet)"],
+  },
   "marlene-dietrich-falling-in-love-again": {
     intro: "Ich bin von Kopf bis Fuß auf Liebe eingestellt: Lola Lola's song in Der blaue Engel (1930), by Friedrich Hollaender. Marlene sang it in German and English for the rest of her life, and it became her signature song.",
     film: { id: "GYXg7LlzyO8", title: "Falling in Love Again - Marlene Dietrich in The Blue Angel", channel: "MsLeCastor" },

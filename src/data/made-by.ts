@@ -752,7 +752,7 @@ export const OTHER_WORKS: Record<string, OtherWork[]> = {
   // Marlene Dietrich's In memoriam page (Lisa, 13 Dec 2026: "special attention on marlene dietrich"): the films and songs her
   // story names, from Wikipedia (Marlene Dietrich, The Blue Angel, Destry Rides Again, Witness for the Prosecution (1957 film),
   // Just a Gigolo (1978 film), Falling in Love Again, Lili Marleen, Marlene (1984 film)). The Blue Angel keeps its German title:
-  // "Blue Angel" is already the club card (S02E10). Marlene (1984) gets no card: "Marlene" would link every story line.
+  // "Blue Angel" is already the club card (S02E10). Marlene (1984) gets its card as "Marlene (1984 film)" (Lisa 13 Dec 2026, 👍 on "give it its own film page").
   "Marlene Dietrich": [
     { title: "Der blaue Engel", kind: "Film", role: "Starred in it as Lola Lola", year: 1930, card: "Film" },
     { title: "Marlene Dietrich – 'Falling in Love Again'", kind: "Music", role: "Sang it", year: 1930, card: "Music" },
@@ -760,7 +760,7 @@ export const OTHER_WORKS: Record<string, OtherWork[]> = {
     { title: "Marlene Dietrich – 'Lili Marleen'", kind: "Music", role: "Sang it", year: 1944, card: "Music" },
     { title: "Witness for the Prosecution", kind: "Film", role: "Starred in it as Christine Vole", year: 1957, card: "Film" },
     { title: "Just a Gigolo", kind: "Film", role: "Her last film", year: 1978, card: "Film" },
-    { title: "Marlene (1984 film)", kind: "Film", role: "About her: her voice, never her face", year: 1984 },
+    { title: "Marlene (1984 film)", kind: "Film", role: "About her: her voice, never her face", year: 1984, card: "Film" },
   ],
   // Ross Bleckner's work (Lisa, 13 Dec 2026: "can you find more work from ross"): his paintings in museum collections, each
   // linking to the museum's own page for it (no page of our own - Lisa, 13 Dec 2026, Elyssa: "find links to her work so we
