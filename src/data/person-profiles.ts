@@ -3968,5 +3968,48 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
       heading: "Her crowd",
       names: ["Lady Bunny", "Sherry Vine", "Jackie Beat", "Michael Musto", "Rosie O'Donnell", "Joan Rivers", "RuPaul", "Michelle Visage", "Sharon Needles", "Alaska Thunderfuck", "Brandon Voss", "Gene Malin"],
     },
+    // Videos found on YouTube 13 Dec 2026, each description read and embedding checked (oEmbed + watch page). Left out under
+    // the living-people rule: read/roast clips aimed at other people (Really Queen?, her 40th birthday roast), fan-shot
+    // crowd-work tapes, reaction clips. `at` = the A–Z places the description names.
+    videos: [
+      { id: "JYNgMUIKyUY", title: "Bianca Del Rio, the hardest working costumer in America (Matt Kugelman, 2010)" },
+      { id: "iVcrWS7mWds", title: "Hot Mess at XL with Lady Bunny, Bianca Del Rio, Milan and Jiggly Caliente (2012)" },
+      { id: "1_Evae6RnUA", title: "Bianca Del Rio and Lady Bunny at Hot Mess, XL Nightclub" },
+      { id: "9QELvQD2Y30", title: "Bianca Del Rio in the New Orleans documentary The Sons of Tennessee Williams (2010)" },
+      { id: "tZLsFW2fBhM", title: "Fans react as Bianca Del Rio wins RuPaul's Drag Race season 6 (WOW Presents, 2014)" },
+      { id: "VMhts8qCmww", title: "In Bed with Joan, episode 71: Joan Rivers and Bianca Del Rio (2014)" },
+      { id: "8DEs3rcYtQ8", title: "Bianca Del Rio's Rolodex of Hate, the Logo special (2016)" },
+      { id: "14tCqV4nzYg", title: "Hurricane Bianca - the whole film (Wolfe Video, 2016)" },
+      { id: "2gJh4v1vcYc", title: "Rosie O'Donnell and Bianca Del Rio at Michael Musto's birthday roast, 22 May 2017 (Boy Culture)", at: ["Michael Musto roast"] },
+      { id: "hr6xd9jKaJc", title: "Bianca Del Rio on her book Blame It on Bianca Del Rio (Entertainment Weekly, 2018)" },
+      { id: "Ck8XhBS9WGc", title: "Sherry Vine on the road with Bianca Del Rio's Blame It on Bianca tour (2018)" },
+      { id: "LTxOY-z5ax8", title: "Hurricane Bianca: From Russia with Hate - the whole film (Wolfe Video, 2018)" },
+      { id: "mntYGPxbdfY", title: "Bianca Del Rio and Lady Bunny at Wigstock 2.HO, 1 September 2018", at: ["Wigstock"] },
+      { id: "bshlIE0kMow", title: "Bianca Del Rio as Hugo / Loco Chanelle in Everybody's Talking About Jamie (Mayflower)" },
+      { id: "7dBiHogYWfY", title: "It's Jester Joke behind the scenes: Sherry Vine opens for Bianca, ending at Wembley (2019)" },
+      { id: "DB7anlHe4qw", title: "It's Jester Joke at Wembley Arena, 21 September 2019" },
+      { id: "ppS0og2KxSE", title: "The Pit Stop with Bianca Del Rio, Jinkx Monsoon and BenDeLaCreme (2023)" },
+      { id: "BXOALyobVsA", title: "Drag Me to Dinner, the Hulu trailer (2023)" },
+      { id: "DbkuJ0oXDjA", title: "Tartuffe at New York Theatre Workshop, with Bianca Del Rio (NY1 On Stage, 2026)" },
+    ],
+    workVideos: {
+      "RuPaul's Drag Race": "tZLsFW2fBhM",
+      "Hot Mess at XL": "iVcrWS7mWds",
+      "In Bed with Joan": "VMhts8qCmww",
+      "Bianca's Rolodex of Hate": "8DEs3rcYtQ8",
+      "Hurricane Bianca": "14tCqV4nzYg",
+      "Michael Musto roast": "2gJh4v1vcYc",
+      "Blame It on Bianca Del Rio": "hr6xd9jKaJc",
+      "Hurricane Bianca: From Russia with Hate": "LTxOY-z5ax8",
+      "Wigstock": "mntYGPxbdfY",
+      "Everybody's Talking About Jamie": "bshlIE0kMow",
+      "It's Jester Joke": "DB7anlHe4qw",
+      "The Pit Stop": "ppS0og2KxSE",
+      "Drag Me to Dinner": "BXOALyobVsA",
+      "Tartuffe": "DbkuJ0oXDjA",
+    },
+    // Public playlist, 18 of the 19 videos: the Mayflower Jamie clip (bshlIE0kMow) is set "made for kids" on YouTube, which
+    // can't be saved to a playlist, so it stays on the page only.
+    playlist: "https://www.youtube.com/playlist?list=PLa9bgbke9DuY",
   },
 };
