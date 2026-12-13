@@ -62,6 +62,7 @@ const HAND: Record<string, ItemStory> = {
   },
   "marlene-dietrich-falling-in-love-again": {
     intro: "Ich bin von Kopf bis Fuß auf Liebe eingestellt: Lola Lola's song in Der blaue Engel (1930), by Friedrich Hollaender. Marlene sang it in German and English for the rest of her life, and it became her signature song.",
+    film: { id: "GYXg7LlzyO8", title: "Falling in Love Again - Marlene Dietrich in The Blue Angel", channel: "MsLeCastor" },
     reviews: [],
     facts: [
       { label: "Out", value: "1930" },
@@ -75,6 +76,7 @@ const HAND: Record<string, ItemStory> = {
   },
   "destry-rides-again": {
     intro: "George Marshall's 1939 western comedy: Marlene is Frenchy, the saloon singer, opposite James Stewart's sheriff who won't carry a gun. Her comeback after Hollywood had called her box-office poison.",
+    film: { id: "Vu3bd6e815k", title: "Destry Rides Again - trailer", channel: "UniversalMoviesINTL" },
     reviews: [],
     facts: [
       { label: "Out", value: "1939" },
@@ -87,6 +89,7 @@ const HAND: Record<string, ItemStory> = {
   },
   "marlene-dietrich-lili-marleen": {
     intro: "The German soldiers' song, a 1915 poem by Hans Leip set to music by Norbert Schultze, that both sides of the Second World War sang. Marlene recorded it in English and in German in 1944 and sang it for the Allied troops.",
+    film: { id: "zPxEstCY0Ps", title: "Lili Marlene", channel: "Marlene Dietrich - Topic" },
     reviews: [],
     facts: [
       { label: "Recorded", value: "1944" },
@@ -100,6 +103,7 @@ const HAND: Record<string, ItemStory> = {
   },
   "witness-for-the-prosecution": {
     intro: "Billy Wilder's 1957 courtroom film of Agatha Christie's play: Marlene is Christine Vole, the wife whose testimony decides her husband's murder trial. Six Oscar nominations.",
+    film: { id: "GMlJfiA2u7Y", title: "Witness for the Prosecution (1957) - original trailer", channel: "HD Retro Trailers" },
     reviews: [],
     facts: [
       { label: "Out", value: "1957" },
@@ -112,6 +116,7 @@ const HAND: Record<string, ItemStory> = {
   },
   "just-a-gigolo": {
     intro: "David Hemmings's 1978 film about a Prussian officer who comes home from the First World War to Berlin and becomes a gigolo. David Bowie stars; Marlene, in her last time on camera, sings the title song.",
+    film: { id: "yyvECYtrhDM", title: "Marlene Dietrich & David Bowie - Just a Gigolo", channel: "OldHippieChick" },
     reviews: [],
     facts: [
       { label: "Out", value: "1978" },
@@ -313,11 +318,6 @@ const HAND: Record<string, ItemStory> = {
   },
   "the-death-of-downtown": {
     search: "Musto's 1987 Village Voice cover story on the scene after Warhol died.",
-    film: { id: "yyvECYtrhDM", title: "Marlene Dietrich & David Bowie - Just a Gigolo", channel: "OldHippieChick" },
-    film: { id: "GMlJfiA2u7Y", title: "Witness for the Prosecution (1957) - original trailer", channel: "HD Retro Trailers" },
-    film: { id: "zPxEstCY0Ps", title: "Lili Marlene", channel: "Marlene Dietrich - Topic" },
-    film: { id: "Vu3bd6e815k", title: "Destry Rides Again - trailer", channel: "UniversalMoviesINTL" },
-    film: { id: "GYXg7LlzyO8", title: "Falling in Love Again - Marlene Dietrich in The Blue Angel", channel: "MsLeCastor" },
     intro:
       "Michael Musto's cover story in the Village Voice, written after Andy Warhol died in February 1987: with the scene's centrepiece gone, the clubs and the excitement were dying.",
     reviews: [],

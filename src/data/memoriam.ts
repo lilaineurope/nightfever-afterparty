@@ -31,6 +31,8 @@ export type Memoriam = {
   /** "On film" (Lisa, 27 Nov 2026): videos about them in the jukebox cabinet, like person pages; `playlist` once public. */
   videos?: { id: string; title: string }[];
   playlist?: string;
+  /** "In the episodes" right under "Remembered by the guests" instead of at the foot (Lisa, 13 Dec 2026, Marlene Dietrich). */
+  episodesUnderQuotes?: boolean;
   memorial?: { label: string; href: string };
   // "Read more" on the name card instead of the Google search, when there is no Wikipedia article (Lisa, 4 Nov 2026).
   readMore?: { label: string; href: string };
@@ -3155,6 +3157,7 @@ export const MEMORIAM: Record<string, Memoriam> = {
       { id: "zPcOdXmMNcQ", title: "Marlene on her costumes" },
       { id: "qrNeTjVvRdA", title: "Marlene on sex symbols (Blank on Blank)" },
     ],
+    episodesUnderQuotes: true,
     playlist: "https://www.youtube.com/playlist?list=PLWNQEz4H5YgQ",
     wikidata: "https://www.wikidata.org/wiki/Q4612",
   },

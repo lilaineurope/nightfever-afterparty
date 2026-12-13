@@ -133,6 +133,40 @@ export function SceneTimeline({ v }: { v: Pick<CardView, "events" | "faces" | "i
 
 const PILE_KIND: Record<string, BlankKind> = { People: "person", "Clubs & places": "place", "Nights & events": "event", "Works & more": "work" };
 
+/** "In the episodes": every episode the card's name comes up in - "S6E3 · Guest" link, yellow ▶ time code, what was said.
+ *  An In memoriam page can show it right under "Remembered by the guests" (Lisa, 13 Dec 2026, Marlene Dietrich: "put in the
+ *  episodes underneath remembered by the guests"); CardSections shows it everywhere else. */
+export function EpisodeRefs({ v, refs = v.refs }: { v: CardView; refs?: CardView["refs"] }) {
+  return (
+    <section>
+      {/* No per-episode count line under the heading (Lisa, 30 Oct 2026): each box below already says its mentions. */}
+      <h2 className={h}>In the episodes</h2>
+      <ul className="mt-4 space-y-3">
+        {refs.map((r) => {
+          const ep = episodeById(r.episode ?? "s06e01");
+          return (
+            <li key={`${r.episode}-${r.rank}`} className="rounded-xl border border-border bg-card p-4">
+              <div className="flex flex-wrap items-baseline justify-between gap-2">
+                <Link to={episodePath(ep.id)} className="font-semibold text-gold hover:text-pink">
+                  S{ep.season}E{ep.episode}{ep.part} · {ep.guest}
+                </Link>
+                <span className="text-xs text-muted-foreground">
+                  {r.time === "On camera" ? "On camera" : <Timestamp episodeId={ep.id} time={r.time} />}
+                  {" · "}{r.mentions === 0 ? "—" : `${r.mentions} mention${r.mentions === 1 ? "" : "s"} in this episode`}
+                </span>
+              </div>
+              <p className="mt-2 text-sm text-muted-foreground"><EntityText text={r.context} self={v.name} episodeId={ep.id} /></p>
+              {r.fashion && (
+                <p className="mt-2 text-sm text-muted-foreground"><span className="mr-2 text-xs font-medium uppercase text-gold">Fashion</span><EntityText text={r.fashion} self={v.name} /></p>
+              )}
+            </li>
+          );
+        })}
+      </ul>
+    </section>
+  );
+}
+
 /** Everything an A–Z card shows under its header (/explore/<slug>). A guest with an AFTERPARTY gets GuestAboutBox on the
  *  episode page instead. */
 export function CardSections({ v, skipRefs = false, skipEvents = false, skipConnections = false }: { v: CardView; skipRefs?: boolean; skipEvents?: boolean; skipConnections?: boolean }) {
@@ -157,34 +191,7 @@ export function CardSections({ v, skipRefs = false, skipEvents = false, skipConn
 
       {/* A diary page shows every moment in full above (src/components/diary.tsx), so the short list would only repeat it -
           and a Library item page shows each moment in its "Who dropped it" box (Lisa, 21 Nov 2026: too messy twice). */}
-      {refs.length > 0 && !v.diary && !skipRefs && (
-        <section>
-          {/* No per-episode count line under the heading (Lisa, 30 Oct 2026): each box below already says its mentions. */}
-          <h2 className={h}>In the episodes</h2>
-          <ul className="mt-4 space-y-3">
-            {refs.map((r) => {
-              const ep = episodeById(r.episode ?? "s06e01");
-              return (
-                <li key={`${r.episode}-${r.rank}`} className="rounded-xl border border-border bg-card p-4">
-                  <div className="flex flex-wrap items-baseline justify-between gap-2">
-                    <Link to={episodePath(ep.id)} className="font-semibold text-gold hover:text-pink">
-                      S{ep.season}E{ep.episode}{ep.part} · {ep.guest}
-                    </Link>
-                    <span className="text-xs text-muted-foreground">
-                      {r.time === "On camera" ? "On camera" : <Timestamp episodeId={ep.id} time={r.time} />}
-                      {" · "}{r.mentions === 0 ? "—" : `${r.mentions} mention${r.mentions === 1 ? "" : "s"} in this episode`}
-                    </span>
-                  </div>
-                  <p className="mt-2 text-sm text-muted-foreground"><EntityText text={r.context} self={v.name} episodeId={ep.id} /></p>
-                  {r.fashion && (
-                    <p className="mt-2 text-sm text-muted-foreground"><span className="mr-2 text-xs font-medium uppercase text-gold">Fashion</span><EntityText text={r.fashion} self={v.name} /></p>
-                  )}
-                </li>
-              );
-            })}
-          </ul>
-        </section>
-      )}
+      {refs.length > 0 && !v.diary && !skipRefs && <EpisodeRefs v={v} refs={refs} />}
 
       {/* A club page drops the old A–Z lists below (Lisa, 27 Nov 2026: "feels outdated"): its story box, quotes and "Who else
           was there" say the same with a face and a reason. */}

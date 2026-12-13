@@ -14,7 +14,7 @@ const h = "text-xs font-semibold uppercase tracking-[0.2em] text-pink";
 
 /** In memoriam (Lisa, 4 Nov 2026, option C): dates, story, "Remembered by the guests" wall, and their story box.
  *  Sits above the usual A–Z card sections. */
-export function MemoriamSections({ m, name, faces, side }: { m: Memoriam; name: string; faces?: Record<string, { src: string; framed?: boolean; mast?: "light" | "dark" }>; side?: ReactNode | ReactNode[] }) {
+export function MemoriamSections({ m, name, faces, side, episodes }: { m: Memoriam; name: string; faces?: Record<string, { src: string; framed?: boolean; mast?: "light" | "dark" }>; side?: ReactNode | ReactNode[]; episodes?: ReactNode }) {
   const first = m.first ?? name.split(" ")[0];
   return (
     <>
@@ -64,6 +64,7 @@ export function MemoriamSections({ m, name, faces, side }: { m: Memoriam; name: 
           </div>
         </section>
       )}
+      {episodes}
 
       <section className="grid gap-8 rounded-2xl border-2 border-[#111] bg-card p-6 shadow-[6px_7px_0_#111] md:grid-cols-2">
         {/* Lisa, 12 Dec 2026 (Haoui Montaug: "put this into the left column of the box"): the story stays top left and the
