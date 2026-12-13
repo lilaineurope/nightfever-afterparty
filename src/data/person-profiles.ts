@@ -4188,6 +4188,29 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
       { episode: "s03e06", who: "Eric Goode", time: "00:07:13", context: "The Mudd Club basement: James asks if it was Serge; Eric says it was Shawn Hausman", quote: "(James: Was that you and Serge or you and Shawn? Who was it?) That was Shawn Hausman, who went on to design all the Standard hotels around the world. My dear high school friend Shawn Hausman that I later collaborated with on Area." },
     ],
   },
+  // Story names without a page, batch 1 (13 Dec 2026; Lisa 12 Dec 2026: "story names without pages should be moved to
+  // people list pages to do to be done"). Our Peppermint Lounge story names him; no guest does, so no quote wall (all 63
+  // transcripts searched). Facts: Wikipedia "Joey Dee and the Starliters" (read 13 Dec 2026). Alive: no death reported
+  // (web search 13 Dec 2026). Videos and a playlist still to find (living baseline rule 4, needs the built-in browser).
+  "joey-dee": {
+    story:
+      "The Passaic singer whose Starliters were the house band at the Peppermint Lounge, where the Twist took off in 1961. Peppermint Twist went to number one, and his band passed through the Ronettes, Jimi Hendrix and the future Young Rascals.",
+    timeline: [
+      ["1937", "Born Joseph DiNicola on 11 June in Passaic, New Jersey"],
+      ["1960", "Booked for one weekend at the Peppermint Lounge, the Starliters stay on as its house band for over a year"],
+      ["1961", "Hey, Let's Twist, a film about him and the Peppermint Lounge"],
+      ["1962", "Peppermint Twist, which he wrote with Henry Glover, is number one in America and sells over a million"],
+      ["1963", "The Ronettes sing backup on his album Dance, Dance, Dance"],
+      ["1960s", "Jimi Hendrix and Joe Pesci play guitar in the band at different times"],
+      ["1964", "On tour with Felix Cavaliere, Gene Cornish and Eddie Brigati, soon the Young Rascals"],
+      ["2010", "A street corner in Passaic is named for the band on 19 September"],
+      ["2021", "Peppermint Twist Chronicles, his autobiography"],
+    ],
+    liftedUp: ["Jimi Hendrix"],
+    rooms: ["Peppermint Lounge"],
+    also: { heading: "At the Peppermint Lounge", names: ["Jacqueline Kennedy Onassis", "Greta Garbo", "Frank Sinatra"] },
+    said: [],
+  },
   // Bianca Del Rio (Lisa, 13 Dec 2026: "we need to do a very good bianca del rio page give special attention to it"), on the
   // living people baseline. Quotes: the S04E11 Mac transcript (speakers redone 4 Dec 2026); Randy's joke at 00:27:03 ("Bianca
   // Del Rio is not elegant") is left out under the living-people rule (no put-downs). Facts: Wikipedia "Bianca Del Rio" (born

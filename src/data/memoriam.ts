@@ -29,7 +29,7 @@ export type MemoriamLook = {
 };
 
 export type Memoriam = {
-  born: string;
+  born: string; // "" when no source gives the year (the page then shows "Died <year>")
   died: string;
   diedLine: string; // "Died 30 January 2019 in New York, aged 62"
   convictedLine?: string; // on the name card between the dates and "died" (Michael Alig, Lisa 21 Nov 2026)
@@ -3321,6 +3321,214 @@ export const MEMORIAM: Record<string, Memoriam> = {
       { episode: "s06e02", who: "Christina Visca", time: "00:14:29", quote: "That VIP room upstairs... You could always find Saban there, and Musto. Sylvia Miles, all of those people were there mixing with the A-listers." },
       { episode: "s01e03", who: "Lisa Edelstein", time: "00:48:08", quote: "Maureen Dowd had called Stephen Saban. She wanted to do a piece about the club scene and who was the it girl, and they had all recommended me." },
     ],
+  },
+  // Story names without a page, batch 1 (13 Dec 2026; Lisa 12 Dec 2026: "story names without pages should be moved to
+  // people list pages to do to be done"). Our own story boxes name them; no guest names them on the show, so no quote
+  // wall (the transcripts of all 63 episodes were searched for each name and nickname, 13 Dec 2026).
+  // Ruth Polsky - Wikipedia (read 13 Dec 2026); the Nelson Sullivan tape is on the Danceteria club night.
+  "ruth-polsky": {
+    born: "1954",
+    died: "1986",
+    diedLine: "Died 7 September 1986 outside the Limelight in New York, hit by a taxi, aged 31",
+    story:
+      "The booker who brought British new wave to New York. At Hurrah and then Danceteria she gave New Order, the Smiths, the Cocteau Twins and Echo & the Bunnymen their first American shows.",
+    timeline: [
+      ["1954", "Born on 5 December in Toms River, New Jersey"],
+      ["1979", "Becomes the talent buyer at Hurrah; books Simple Minds there in October, filmed for The Old Grey Whistle Test"],
+      ["1980", "Books Joy Division's first American tour, called off when Ian Curtis dies in May"],
+      ["1981", "Brings Big Star to New York, and takes New York bands to London for the Taking Liberties show"],
+      ["1980s", "Books the bands at Danceteria and promotes shows at the Ritz: New Order, the Smiths, the Cocteau Twins, the Slits, the Raincoats"],
+      ["1983", "Pays for Sonic Youth's Kill Yr Idols recording session"],
+      ["1986", "Starts her own label, S.U.S.S., to bring British bands to America"],
+      ["1986", "Killed on 7 September outside the Limelight, when a taxi spins out of control after a crash, aged 31"],
+    ],
+    liftedUp: ["Sonic Youth", "The Slits"],
+    rooms: ["Hurrah", "Danceteria", "The Ritz", "Limelight"],
+    also: { heading: "At Danceteria with her", names: ["Jim Fouratt", "Rudolf Piper", "Haoui Montaug", "RuPaul"] },
+    said: [],
+    videos: [{ id: "ILVyrsjequY", title: "RuPaul and Ruth Polsky at Danceteria, filmed by Nelson Sullivan" }],
+  },
+  // John Perona - Wikipedia "El Morocco" (read 13 Dec 2026: born Enrione Giovanni Perona in Chiaverano near Turin, opened
+  // the club 5 October 1931 with Martín de Alzaga, moved it in January 1961, died June 1961; NYT obituary 11 June 1961) and
+  // Jerome Zerbe's 1937 book. No source found gives his birth year.
+  "john-perona": {
+    born: "",
+    died: "1961",
+    diedLine: "Died in June 1961 in New York",
+    story:
+      "The Italian who opened El Morocco as a speakeasy in 1931 and ran it for thirty years as the room for café society: blue zebra-stripe banquettes, and Jerome Zerbe's camera catching who sat on them.",
+    timeline: [
+      ["Early life", "Born Enrione Giovanni Perona in Chiaverano, near Turin; comes to New York"],
+      ["1931", "Opens El Morocco as a speakeasy at 154 East 54th Street on 5 October, with Martín de Alzaga"],
+      ["1930s", "Vernon MacFarlane gives the room its blue zebra stripes; Jerome Zerbe photographs the crowd for the papers"],
+      ["1937", "Jerome Zerbe's book John Perona's El Morocco Family Album comes out"],
+      ["1961", "Moves the club to 307 East 54th Street in January"],
+      ["1961", "Dies in June; his son Edwin takes over, then sells El Morocco to John Mills"],
+    ],
+    liftedUp: ["Jerome Zerbe"],
+    rooms: ["El Morocco"],
+    said: [],
+  },
+  // Michael Brody - Wikipedia "Paradise Garage" and NYC LGBT Historic Sites (read 13 Dec 2026: sole owner, 84 King Street
+  // Garage 1977, renamed 28 January 1978, Mel Cheren's backing, rooftop 1984, last party 26 September 1987, died about two
+  // months later after an AIDS diagnosis). Not the Michael Brody who died in 2014 (EV Grieve). Birth year not found.
+  "michael-brody": {
+    born: "",
+    died: "1987",
+    diedLine: "Died in late 1987, about two months after the Paradise Garage closed, after an AIDS diagnosis",
+    story:
+      "The man who built the Paradise Garage in an old SoHo parking garage around Richard Long's sound system and gave Larry Levan the booth for ten years. Members only, mostly Black and gay, and open to everyone who came to dance.",
+    timeline: [
+      ["1977", "Opens the 84 King Street Garage, with Mel Cheren's backing; construction parties while the work goes on"],
+      ["1978", "Opens it as the Paradise Garage on 28 January"],
+      ["1978", "Grows the room to 1,400 people"],
+      ["1982", "GMHC holds its first fundraiser, Showers, at the Garage in April"],
+      ["1984", "Adds a rooftop lounge modelled on Fire Island Pines, where he has a summer house"],
+      ["1987", "The lease runs out; the last party is on 26 September"],
+      ["1987", "Dies about two months later"],
+    ],
+    liftedUp: ["Larry Levan"],
+    rooms: ["Paradise Garage", "Fire Island"],
+    also: { heading: "At the Garage", names: ["Larry Levan", "Richard Long", "Frankie Knuckles"] },
+    said: [],
+  },
+  // André Levasseur - Monte-Carlo SBM "L'histoire du Jimmy'z" (the 1971 decor, blue night and silver light), Opéra de Paris
+  // and Artcena (born Paris 1927, Dior 1949-56, sets and costumes for more than fifty ballets, over a hundred theatre
+  // sets, revues and galas) and IMDb (died 31 January 2006 in Nanterre), read 13 Dec 2026.
+  "andre-levasseur": {
+    born: "1927",
+    died: "2006",
+    diedLine: "Died 31 January 2006 in Nanterre, near Paris, aged 78",
+    story:
+      "A Paris designer who went from Christian Dior's studio to the stage, drawing sets and costumes for ballets, operas and revues. In 1971 he did the decor of Régine's first Jimmy'z in Monte Carlo, all blue night and silver light.",
+    timeline: [
+      ["1927", "Born on 18 August in Paris; grows up in Toulouse and Cannes"],
+      ["1949", "Joins the house of Christian Dior at 22, first drawing, then cutting patterns"],
+      ["1952", "Costumes for Piège de lumière, the Grand Ballet du Marquis de Cuevas"],
+      ["1955", "Sets and costumes for Les Noces fantastiques at the Paris Opera"],
+      ["1956", "Leaves Dior after running the Boutique Couture line for the opening of the Dior boutique"],
+      ["1971", "Designs the decor of Régine's Jimmy'z in Monte Carlo, blue night and silver light"],
+      ["Later", "More than fifty ballets and a hundred theatre sets, with work at La Scala, Covent Garden and the Met"],
+      ["2006", "Dies on 31 January in Nanterre"],
+    ],
+    liftedUp: [],
+    rooms: ["Jimmy'z", "Monte Carlo", "Paris"],
+    also: { heading: "Who he worked for", names: ["Régine", "Dior"] },
+    said: [],
+  },
+  // Dan Flavin - Wikipedia (read 13 Dec 2026); the red light in Max's back room is from our Max's Kansas City page.
+  "dan-flavin": {
+    born: "1933",
+    died: "1996",
+    diedLine: "Died 29 November 1996 in Riverhead, New York, of complications of diabetes, aged 63",
+    story:
+      "The artist who made art out of shop-bought fluorescent tubes. His red light hung over the back room of Max's Kansas City, where Andy Warhol's crowd sat every night.",
+    timeline: [
+      ["1933", "Born on 1 April in Jamaica, Queens"],
+      ["1950s", "In the Air Force, studies art in Korea; then works at the Guggenheim and MoMA"],
+      ["1963", "The diagonal of May 25, 1963: one yellow fluorescent tube on the wall, his first light work"],
+      ["1964", "First show of fluorescent light, at the Green Gallery"],
+      ["1960s", "His red light fills the back room at Max's Kansas City, Mickey Ruskin's place"],
+      ["1969", "First big retrospective, at the National Gallery of Canada"],
+      ["1983", "The Dan Flavin Art Institute opens in Bridgehampton"],
+      ["1992", "Lights the Guggenheim rotunda"],
+      ["1996", "Finishes his designs for the Menil in Houston and a church in Milan two days before he dies, on 29 November"],
+    ],
+    liftedUp: [],
+    rooms: ["Max's Kansas City"],
+    also: { heading: "In the back room", names: ["Mickey Ruskin", "Andy Warhol"] },
+    said: [],
+  },
+  // Deborah Turbeville - Wikipedia (read 13 Dec 2026); Stephan Lupino's first camera is from his page (our source there),
+  // the 1985 Details party from the Gallery 98 invitation on the Area page.
+  "deborah-turbeville": {
+    born: "1932",
+    died: "2013",
+    diedLine: "Died 24 October 2013 in New York, of lung cancer, aged 81",
+    story:
+      "A fashion editor at Harper's Bazaar who turned photographer and gave fashion pictures their dark, dreamy, faded look. She lent Stephan Lupino his first camera.",
+    timeline: [
+      ["1932", "Born on 6 July in Stoneham, Massachusetts"],
+      ["1960s", "Fashion editor at Harper's Bazaar"],
+      ["1970s", "Turns photographer; her pictures bring a darker mood into fashion"],
+      ["1981", "Unseen Versailles, her book of the palace's forgotten rooms"],
+      ["Early 1980s", "Lends Stephan Lupino his first camera"],
+      ["1985", "Hosts the Details party for Stephan Lupino's work with Annie Flanders at Area, 10 April"],
+      ["2013", "Dies on 24 October in New York"],
+    ],
+    liftedUp: ["Stephan Lupino"],
+    rooms: ["Area", "Harper's Bazaar", "Details"],
+    also: { heading: "Around her", names: ["Annie Flanders"] },
+    said: [],
+  },
+  // Frank Costello - Wikipedia (read 13 Dec 2026); the Copacabana money is from our Copacabana page. Neutral facts only.
+  "frank-costello": {
+    born: "1891",
+    died: "1973",
+    diedLine: "Died 18 February 1973 in New York, after a heart attack, aged 82",
+    first: "Costello",
+    story:
+      "The mob boss the papers called the Prime Minister of the Underworld. His money stood behind the Copacabana when it opened by Central Park in 1940, with Monte Proser out front.",
+    timeline: [
+      ["1891", "Born Francesco Castiglia on 26 January in Calabria"],
+      ["1895", "Comes to East Harlem with his mother and brother"],
+      ["1920s", "In the bootleg business with Lucky Luciano"],
+      ["1934", "Mayor La Guardia has his slot machines dumped in the river"],
+      ["1940", "The Copacabana opens on 10 November at 10 East 60th Street, his money behind it"],
+      ["1951", "Testifies at the Kefauver hearings; the TV cameras show only his hands"],
+      ["1957", "Survives a shooting outside his building on 2 May, and retires"],
+      ["1973", "Dies on 18 February in New York"],
+    ],
+    liftedUp: [],
+    rooms: ["Copacabana"],
+    also: { heading: "At the Copa", names: ["Frank Sinatra", "Martin and Lewis"] },
+    said: [],
+  },
+  // Jerome Zerbe - Wikipedia (read 13 Dec 2026).
+  "jerome-zerbe": {
+    born: "1904",
+    died: "1988",
+    diedLine: "Died 19 August 1988 at home in Manhattan, aged 85",
+    story:
+      "One of the first society photographers: night after night at El Morocco in the 1930s, he shot who sat on the zebra-stripe banquettes, and the papers ran it the next morning.",
+    timeline: [
+      ["1904", "Born on 24 July in Euclid, Ohio; grows up in Cleveland"],
+      ["1928", "Graduates from Yale"],
+      ["Late 1920s", "Paints film stars' portraits in Hollywood, then picks up a camera"],
+      ["1930s", "Art director of Parade in Cleveland; Town & Country sends him to New York"],
+      ["1930s", "Staff photographer at El Morocco and the Rainbow Room; by his own account most nights at El Morocco from 1933 to 1938"],
+      ["1934", "People on Parade, his first book"],
+      ["1937", "John Perona's El Morocco Family Album"],
+      ["1940s", "Navy photographer in the war; then a Sunday column in the Mirror"],
+      ["1949", "Society editor of Town & Country until 1974"],
+      ["1988", "Dies on 19 August at home on Sutton Place"],
+    ],
+    liftedUp: [],
+    rooms: ["El Morocco"],
+    also: { heading: "Behind the camera for", names: ["John Perona"] },
+    said: [],
+  },
+  // Juan Ramos - Wikipedia "Antonio Lopez (illustrator)" (read 13 Dec 2026: close collaborator, partners for some years,
+  // Paris from 1969, found Pat Cleveland, Grace Jones and Tina Chow with Antonio, Antonio's Girls 1982, Antonio 60 70 80
+  // in 1995, died of AIDS in 1995) and the NYT obituary headline "Juan Ramos, 53, Devised Concepts For Fashion Ads".
+  "juan-ramos": {
+    born: "c. 1942",
+    died: "1995",
+    diedLine: "Died in 1995, of AIDS, aged 53",
+    story:
+      "Antonio Lopez's partner in work and for some years in life: the one who thought up the ideas behind Antonio's drawings and fashion ads. Together they found Pat Cleveland, Grace Jones and Tina Chow.",
+    timeline: [
+      ["1960s", "Starts working with Antonio Lopez; the two are a couple for some years"],
+      ["1969", "Moves to Paris with Antonio"],
+      ["1970s", "The two find Pat Cleveland, Grace Jones and Tina Chow"],
+      ["1982", "Antonio's Girls, the book, with Antonio"],
+      ["1987", "Antonio dies"],
+      ["1995", "Antonio 60, 70, 80, the book of Antonio's work, with Juan as co-author; dies the same year, aged 53"],
+    ],
+    liftedUp: ["Grace Jones", "Tina Chow"],
+    rooms: ["Paris"],
+    also: { heading: "With Antonio", names: ["Antonio Lopez", "Jerry Hall", "Karl Lagerfeld"] },
+    said: [],
   },
 };
 

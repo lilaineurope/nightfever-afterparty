@@ -29,7 +29,7 @@ export function MemoriamSections({ m, name, faces, side, polaroid, official, wor
     <>
       <div className="pt-4 text-center">
         <p className="font-[family-name:var(--font-flyer)] text-4xl uppercase tracking-wide text-foreground md:text-5xl">
-          {m.born} – {m.died}
+          {m.born ? <>{m.born} – {m.died}</> : <>Died {m.died}</>}
         </p>
         <p className="mx-auto mt-3 max-w-2xl text-card-foreground/85"><EntityText text={m.story} self={name} story /></p>
       </div>
