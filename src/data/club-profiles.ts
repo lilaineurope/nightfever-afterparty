@@ -156,6 +156,10 @@ export type ClubProfile = {
    * when it is a theme at a club ... it should be an event"): its A–Z rows are Event, and the page says when and where it
    * ran instead of "club". `slug` = the venue's own page, when it has one. */
   heldAt?: { text: string; slug?: string; name?: string };
+  /** The club, or its room, is open today (Lisa, 13 Dec 2026: "what about clubs? are there concerts, events? are they
+   * still open?" -> an "Open today" box, kept up to date by the weekly tour check, /mnt/project-files/tours/RUNBOOK.md).
+   * `kicker` e.g. "Still open" / "Open again"; `site` = its own website (outside link on purpose, Lisa picked the box). */
+  openNow?: { kicker: string; name: string; note: string; stub: [string, string]; address: string; site: string; source: string };
 };
 
 const CBGB_CREDIT =
@@ -1352,6 +1356,15 @@ export const CLUB_PROFILES: Record<string, ClubProfile> = {
   "jimmy-z": {
     opened: "1971",
     closed: "today",
+    openNow: {
+      kicker: "Still open",
+      name: "Jimmy'z Monte-Carlo",
+      stub: ["Summer", "season"],
+      note: "Open every spring and summer. The 2026 season ran from 20 March to 25 September, with Disco Club nights, rap and electro, and Bob Sinclar on the closing night. The 2027 dates are not out yet.",
+      address: "Monte-Carlo Sporting Club, Avenue Princesse Grace, Monaco",
+      site: "https://www.montecarlosbm.com/en/nightlife/jimmyz-monte-carlo",
+      source: "Monaco Life, April 2026 (2026 season)",
+    },
     address: "Monte-Carlo Sporting Club, Monaco",
     portrait: { photo: jimmyzPhoto, phone: jimmyzPhotoPhone, polaroid: jimmyzPolaroid, focus: "50%", credit: JIMMYZ_CREDIT },
     city: "Monte Carlo",
@@ -1408,6 +1421,15 @@ export const CLUB_PROFILES: Record<string, ClubProfile> = {
   "les-bains-douches": {
     opened: "1978",
     closed: "2010",
+    openNow: {
+      kicker: "Open again",
+      name: "Les Bains",
+      stub: ["Day", "& night"],
+      note: "The old baths reopened in 2015 as Les Bains - a hotel with a restaurant, a bar and a club in the same building, with nights out again.",
+      address: "7 rue du Bourg-l'Abbé, 75003 Paris",
+      site: "https://www.lesbains-paris.com/",
+      source: "Les Bains' own site and Time Out Paris, December 2026",
+    },
     address: "7 rue du Bourg-l'Abbé, Paris",
     city: "Paris",
     country: "FR",

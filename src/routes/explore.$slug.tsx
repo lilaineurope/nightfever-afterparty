@@ -7,6 +7,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { CardSections, connectionBlocks, SceneTimeline } from "@/components/card-sections";
 import { WorkFilm } from "@/components/work-film";
 import { OnTour } from "@/components/on-tour";
+import { OpenToday } from "@/components/open-today";
 import { abs, cardDescription, fitDescription, jsonLd, pageDescription, pageHead, siteTitle, SITE, SITE_NAME } from "@/lib/seo";
 import { EntityText } from "../components/entity-text";
 import { LpCover, MailCover } from "@/components/media-covers";
@@ -525,6 +526,7 @@ function EntityPage() {
             faces={e.faces}
           />
         )}
+        {club?.openNow && <OpenToday o={club.openNow} name={e.name} />}
         {/* An event with its own story (Lisa, 28 Nov 2026, petting zoo party: "move to the top"): the story opens the page,
             right above the wall. */}
         {profileOnTop && (

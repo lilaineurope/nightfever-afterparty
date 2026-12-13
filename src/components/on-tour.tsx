@@ -16,14 +16,15 @@ function day(iso: string): { d: string; m: string; y: string } {
  * box"): a living performer's coming shows as door tickets, with a button to the tickets on their own site and one to
  * the site itself. Shows that have passed drop off by themselves; when none are left the box says where to look.
  */
-export function OnTour({ t, first }: { t: PersonTour; first: string }) {
+export function OnTour({ t, first: pageFirst }: { t: PersonTour; first: string }) {
+  const first = t.who ?? pageFirst;
   const [open, setOpen] = useState(false);
   const today = new Date().toISOString().slice(0, 10);
   const coming = t.dates.filter(([date]) => date >= today);
   const shown = open ? coming : coming.slice(0, SHOWN);
   return (
     <section aria-labelledby="on-tour-h" className="on-tour">
-      <h2 id="on-tour-h" className={`${h} text-center`}>{first} on tour</h2>
+      <h2 id="on-tour-h" className={`${h} text-center`}>{t.heading ?? `${first} on tour`}</h2>
       <div className="on-tour-box">
         <div className="on-tour-head">
           <p className="on-tour-kicker">Live on stage</p>
@@ -43,7 +44,7 @@ export function OnTour({ t, first }: { t: PersonTour; first: string }) {
             })}
           </ol>
         ) : (
-          <p className="on-tour-note">No dates announced right now - {first}'s own site has the latest.</p>
+          <p className="on-tour-note">No dates announced right now - {t.site ? `${first}'s own site` : "the ticket link"} has the latest.</p>
         )}
         {coming.length > SHOWN && (
           <p className="wf-more">
@@ -56,11 +57,13 @@ export function OnTour({ t, first }: { t: PersonTour; first: string }) {
           <a href={t.tickets} target="_blank" rel="noopener noreferrer" className="on-tour-btn on-tour-btn-pink">
             Tickets &amp; all dates &#8599;
           </a>
-          <a href={t.site} target="_blank" rel="noopener noreferrer" className="on-tour-btn">
-            {first}'s website &#8599;
-          </a>
+          {t.site && (
+            <a href={t.site} target="_blank" rel="noopener noreferrer" className="on-tour-btn">
+              {first}'s website &#8599;
+            </a>
+          )}
         </p>
-        <p className="on-tour-small">Tickets are sold by {first}'s own site and its ticket partners, not by the AFTERPARTY.</p>
+        <p className="on-tour-small">Tickets are sold by {t.seller ?? (t.site ? `${first}'s own site` : "the venues")} and their ticket partners, not by the AFTERPARTY.</p>
       </div>
     </section>
   );

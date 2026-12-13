@@ -9,10 +9,17 @@ import type { MemoriamQuote } from "@/data/memoriam";
  *  `dates` are [YYYY-MM-DD, city, venue], from the tour announcement named in the profile's sources; shows that have
  *  passed drop off the page by themselves. The two outside links are on purpose: Lisa asked for them on this box. */
 export type PersonTour = {
+  /** The name the box uses ("Billy on tour", "Billy's website") when the page has no `first`, or a better one ("Boy George & Culture Club"). */
+  who?: string;
+  /** A heading in place of "<who> on tour" (Philip Glass: concerts of his music for his 90th birthday). */
+  heading?: string;
   name: string;
   note?: string;
   tickets: string;
-  site: string;
+  /** Their own website; left out when there is none we can vouch for (then no website button). */
+  site?: string;
+  /** Who sells the tickets when it is not their own site (Philip Glass: the concert hall). */
+  seller?: string;
   dates: [string, string, string][];
 };
 
@@ -742,6 +749,22 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
     ],
   },
   "boy-george": {
+    // Tour dates: Bandsintown artist page + own site/news, 13 Dec 2026. Kept up to date by the weekly tour check (/mnt/project-files/tours/RUNBOOK.md, Lisa 13 Dec 2026).
+    tour: {
+      who: "Boy George & Culture Club",
+      name: "The Singles Tour",
+      note: "UK arenas in December 2026 with ABC and Haircut 100, then Florida in March 2027.",
+      tickets: "http://boygeorgeandcultureclub.net/",
+      site: "http://boygeorgeandcultureclub.net/",
+      dates: [
+        ["2026-12-13", "Newcastle Upon Tyne, UK", "Utilita Arena Newcastle"],
+        ["2026-12-15", "Glasgow, UK", "OVO Hydro"],
+        ["2026-12-17", "Sheffield, UK", "Utilita Arena Sheffield"],
+        ["2026-12-18", "Birmingham, UK", "Utilita Arena Birmingham"],
+        ["2026-12-19", "London, UK", "The O2"],
+        ["2027-03-03", "Hollywood, FL", "Seminole Hard Rock Hotel & Casino"],
+      ],
+    },
     // Living people baseline, run 9 Dec 2026 (daily patch): videos found on YouTube 9 Dec 2026, each description read and
     // embedding checked; `at` = the A–Z places the description (or the record's Wikipedia page) names.
     videos: [
@@ -1121,6 +1144,16 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
     ],
   },
   "grace-jones": {
+    // Tour dates: Bandsintown artist page + own site/news, 13 Dec 2026. Kept up to date by the weekly tour check (/mnt/project-files/tours/RUNBOOK.md, Lisa 13 Dec 2026).
+    tour: {
+      who: "Grace",
+      name: "Summer 2027",
+      note: "One date announced so far: Groene Heuvels in the Netherlands.",
+      tickets: "https://www.bandsintown.com/a/18491-grace-jones",
+      dates: [
+        ["2027-07-01", "Beuningen, Netherlands", "Groene Heuvels"],
+      ],
+    },
     // Living people baseline, run 10 Dec 2026 (daily patch): videos found on YouTube 10 Dec 2026, each description read and
     // embedding checked; `at` = the A–Z places the description names.
     // Lisa's YouTube playlist, same order, PUBLIC (Voting Everyone), made 10 Dec 2026.
@@ -1159,6 +1192,17 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
     ],
   },
   "iggy-pop": {
+    // Tour dates: Bandsintown artist page + own site/news, 13 Dec 2026. Kept up to date by the weekly tour check (/mnt/project-files/tours/RUNBOOK.md, Lisa 13 Dec 2026).
+    tour: {
+      name: "Summer festivals 2027",
+      note: "Rock Werchter in Belgium and Open'er in Poland, summer 2027.",
+      tickets: "https://www.iggypop.com/",
+      site: "https://www.iggypop.com/",
+      dates: [
+        ["2027-06-19", "Werchter, Belgium", "Rock Werchter Parklife 2027"],
+        ["2027-07-02", "Gdynia, Poland", "Open'er Festival 2027"],
+      ],
+    },
     // Living people baseline, run 10 Dec 2026 (daily patch): videos found on YouTube 10 Dec 2026, each description read and
     // embedding checked; `at` = the A–Z places the description names.
     // Lisa's YouTube playlist, same order, PUBLIC (Voting Everyone), made 10 Dec 2026.
@@ -1979,6 +2023,26 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
     ],
   },
   "cyndi-lauper": {
+    // Tour dates: Bandsintown artist page + own site/news, 13 Dec 2026. Kept up to date by the weekly tour check (/mnt/project-files/tours/RUNBOOK.md, Lisa 13 Dec 2026).
+    tour: {
+      who: "Cyndi",
+      name: "Live in Vegas",
+      note: "Her residency at The Colosseum at Caesars Palace, Las Vegas, back in February and September 2027.",
+      tickets: "https://cyndilauper.com/",
+      site: "https://cyndilauper.com/",
+      dates: [
+        ["2027-02-19", "Las Vegas, NV", "The Colosseum at Caesars Palace"],
+        ["2027-02-20", "Las Vegas, NV", "The Colosseum at Caesars Palace"],
+        ["2027-02-24", "Las Vegas, NV", "The Colosseum at Caesars Palace"],
+        ["2027-02-26", "Las Vegas, NV", "The Colosseum at Caesars Palace"],
+        ["2027-02-27", "Las Vegas, NV", "The Colosseum at Caesars Palace"],
+        ["2027-09-03", "Las Vegas, NV", "The Colosseum at Caesars Palace"],
+        ["2027-09-04", "Las Vegas, NV", "The Colosseum at Caesars Palace"],
+        ["2027-09-08", "Las Vegas, NV", "The Colosseum at Caesars Palace"],
+        ["2027-09-10", "Las Vegas, NV", "The Colosseum at Caesars Palace"],
+        ["2027-09-11", "Las Vegas, NV", "The Colosseum at Caesars Palace"],
+      ],
+    },
     story:
       "Blue Angel's blonde singer who shopped for vintage at Tish and Snooky's store, then took the leap into hair colour that helped launch her career and Manic Panic's.",
     timeline: [
@@ -2579,6 +2643,19 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
     ],
   },
   "diana-ross": {
+    // Tour dates: Bandsintown artist page + own site/news, 13 Dec 2026. Kept up to date by the weekly tour check (/mnt/project-files/tours/RUNBOOK.md, Lisa 13 Dec 2026).
+    tour: {
+      who: "Diana",
+      name: "Freedom in Motion Tour",
+      note: "California in February 2027, then Sydney's Centennial Park in March - more 2027 shows to be announced, her site says.",
+      tickets: "https://www.dianaross.com/",
+      site: "https://www.dianaross.com/",
+      dates: [
+        ["2027-02-13", "Highland, CA", "Yaamava' Theater"],
+        ["2027-02-14", "Highland, CA", "Yaamava' Theater"],
+        ["2027-03-05", "Sydney, Australia", "Centennial Park"],
+      ],
+    },
     story:
       "The diva the room measured itself against. Michael Schmidt came to New York to see her sing in the rain in Central Park, Lauren Ezersky saw her walk by at Studio 54, and she turned down It's Raining Men.",
     timeline: [
@@ -2673,6 +2750,30 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
     ],
   },
   "billy-idol": {
+    // Tour dates: Bandsintown artist page + own site/news, 13 Dec 2026. Kept up to date by the weekly tour check (/mnt/project-files/tours/RUNBOOK.md, Lisa 13 Dec 2026).
+    tour: {
+      who: "Billy",
+      name: "Australia and summer festivals 2027",
+      note: "Melbourne, Brisbane and Sydney in March and April 2027, then summer festivals in Norway, Italy, Bulgaria and Greece.",
+      tickets: "https://billyidol.net/",
+      site: "https://billyidol.net/",
+      dates: [
+        ["2027-03-26", "Melbourne, Australia", "Crown LIVE"],
+        ["2027-03-27", "Melbourne, Australia", "Crown LIVE"],
+        ["2027-03-30", "Melbourne, Australia", "Crown LIVE"],
+        ["2027-04-01", "Melbourne, Australia", "Crown LIVE"],
+        ["2027-04-03", "Melbourne, Australia", "Crown LIVE"],
+        ["2027-04-06", "Brisbane, Australia", "Riverstage Brisbane"],
+        ["2027-04-08", "Sydney, Australia", "Hordern Pavilion"],
+        ["2027-04-10", "Pokolbin, Australia", "Roche Estate"],
+        ["2027-04-11", "Berry, Australia", "Berry Showgrounds"],
+        ["2027-06-17", "Oslo, Norway", "OverOslo"],
+        ["2027-06-27", "Lido di Camaiore, Italy", "La Prima Estate 2027"],
+        ["2027-06-29", "Pordenone, Italy", "Pordenone Blues Festival 2027"],
+        ["2027-07-04", "Sofia, Bulgaria", "Release Sofia Festival 2027"],
+        ["2027-07-06", "Markopoulo Mesogeas, Greece", "Release Athens Festival 2027"],
+      ],
+    },
     story:
       "The punk from London who moved to New York and held court upstairs in the Limelight library. Musto, James and Christina Visca all remember finding him there.",
     timeline: [
@@ -2764,6 +2865,22 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
     ],
   },
   "patti-smith": {
+    // Tour dates: Bandsintown artist page + own site/news, 13 Dec 2026. Kept up to date by the weekly tour check (/mnt/project-files/tours/RUNBOOK.md, Lisa 13 Dec 2026).
+    tour: {
+      who: "Patti",
+      name: "Live 2027",
+      note: "Correspondence with Soundwalk Collective in Bristol and London in February 2027, then concerts and summer festivals in Europe.",
+      tickets: "https://www.pattismith.net/",
+      site: "https://www.pattismith.net/",
+      dates: [
+        ["2027-02-02", "Bristol, UK", "Bristol Beacon"],
+        ["2027-02-04", "London, UK", "Royal Festival Hall"],
+        ["2027-03-17", "Stockholm, Sweden", "Gasometer"],
+        ["2027-06-11", "Dublin, Ireland", "IMMA"],
+        ["2027-06-17", "Gasteiz / Vitoria, Spain", "Recinto Mendizabala"],
+        ["2027-07-06", "Berlin, Germany", "Zitadelle Spandau"],
+      ],
+    },
     story:
       "The poet of CBGB. She was on stage in Jackie Curtis's Femme Fatale with Jayne County, everybody downtown loved her, and Brad Gooch remembers her and Robert Mapplethorpe as two young artists who understood about making it.",
     timeline: [
@@ -2943,6 +3060,21 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
     ],
   },
   "philip-glass": {
+    // Tour dates: Bandsintown artist page + own site/news, 13 Dec 2026. Kept up to date by the weekly tour check (/mnt/project-files/tours/RUNBOOK.md, Lisa 13 Dec 2026).
+    tour: {
+      who: "Philip Glass",
+      heading: "Philip Glass at 90",
+      name: "Glass 90",
+      note: "Concerts of his music for his 90th birthday (31 January 2027) at the Muziekgebouw aan 't IJ in Amsterdam.",
+      tickets: "https://www.muziekgebouw.nl/en/agenda/glass-90-ltn7",
+      seller: "the Muziekgebouw aan 't IJ",
+      site: "https://philipglass.com/",
+      dates: [
+        ["2027-01-27", "Amsterdam, Netherlands", "Muziekgebouw aan 't IJ"],
+        ["2027-02-06", "Amsterdam, Netherlands", "Muziekgebouw aan 't IJ"],
+        ["2027-02-27", "Amsterdam, Netherlands", "Muziekgebouw aan 't IJ"],
+      ],
+    },
     story:
       "The composer played the Mudd Club and kept coming back as a regular, with friends like his sax player Dickie Landry. James had him on his fantasy dinner-party list.",
     timeline: [
@@ -3092,6 +3224,17 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
     ],
   },
   "grandmaster-flash": {
+    // Tour dates: Bandsintown artist page + own site/news, 13 Dec 2026. Kept up to date by the weekly tour check (/mnt/project-files/tours/RUNBOOK.md, Lisa 13 Dec 2026).
+    tour: {
+      who: "Grandmaster Flash",
+      name: "Christmas Eve 2026",
+      note: "A Christmas Eve set at The Chocolate Factory in East New York.",
+      tickets: "https://grandmasterflash.com/",
+      site: "https://grandmasterflash.com/",
+      dates: [
+        ["2026-12-24", "East New York, NY", "The Chocolate Factory"],
+      ],
+    },
     // On film (Lisa, 28 Nov 2026: "grandmaster flash add video box"). All embeddable, checked 28 Nov 2026.
     videos: [
       { id: "PobrSpMwKk4", title: "Grandmaster Flash & the Furious Five - The Message (the 1982 video)" },
@@ -3457,6 +3600,17 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
     ],
   },
   "gloria-gaynor": {
+    // Tour dates: Bandsintown artist page + own site/news, 13 Dec 2026. Kept up to date by the weekly tour check (/mnt/project-files/tours/RUNBOOK.md, Lisa 13 Dec 2026).
+    tour: {
+      name: "Live 2027",
+      note: "Dublin's 3Arena in April 2027 and Bologna in July.",
+      tickets: "https://www.gloriagaynor.com/",
+      site: "https://www.gloriagaynor.com/",
+      dates: [
+        ["2027-04-11", "Dublin, Ireland", "3Arena"],
+        ["2027-07-07", "Bologna, Italy", "Sequoie Music Park - Parco Caserme Rosse"],
+      ],
+    },
     first: "Gloria",
     story:
       "The disco queen of I Will Survive. She came down to sing at Peter Gatien's Florida club, Rum Bottoms, and Man Parrish played all the keyboards on I Am What I Am. At a dinner in Paris, James did poppers while she sang I Will Survive, and she left in tears.",
@@ -3486,6 +3640,41 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
     maxPerGuest: 4,
   },
   "todd-rundgren": {
+    // Tour dates: Bandsintown artist page + own site/news, 13 Dec 2026. Kept up to date by the weekly tour check (/mnt/project-files/tours/RUNBOOK.md, Lisa 13 Dec 2026).
+    tour: {
+      name: "Damned If I Do Tour",
+      note: "Spring 2027 across the US, then UK and Irish arenas in June 2027 with Toto.",
+      tickets: "https://www.tr-i.com/",
+      site: "https://www.tr-i.com/",
+      dates: [
+        ["2027-03-20", "Orlando, FL", "The Plaza Live"],
+        ["2027-03-22", "Ponte Vedra Beach, FL", "Ponte Vedra Concert Hall"],
+        ["2027-03-24", "Annapolis, MD", "Rams Head On Stage"],
+        ["2027-03-25", "New Haven, CT", "Shubert Theatre"],
+        ["2027-03-27", "Bensalem, PA", "Parx Xcite Center"],
+        ["2027-03-30", "New York, NY", "City Winery New York City"],
+        ["2027-03-31", "New York, NY", "City Winery New York City"],
+        ["2027-04-02", "Derry, NH", "Tupelo Music Hall"],
+        ["2027-04-03", "Woodstock, NY", "Bearsville Theater"],
+        ["2027-04-05", "Boston, MA", "The Wilbur"],
+        ["2027-04-07", "Huntington, NY", "The Paramount"],
+        ["2027-04-08", "Easton, PA", "State Theatre Center for the Arts"],
+        ["2027-04-10", "Kent, OH", "The Kent Stage"],
+        ["2027-04-11", "Joliet, IL", "Rialto Square Theatre"],
+        ["2027-04-13", "Waukee, IA", "Vibrant Music Hall"],
+        ["2027-04-14", "Kansas City, MO", "The Midland Theatre"],
+        ["2027-04-16", "Memphis, TN", "Graceland Soundstage"],
+        ["2027-04-18", "Knoxville, TN", "Bijou Theatre"],
+        ["2027-04-19", "Nashville, TN", "Ryman Auditorium"],
+        ["2027-06-16", "Dublin, Ireland", "3Arena"],
+        ["2027-06-17", "Cork, Ireland", "Live At The Marquee"],
+        ["2027-06-19", "Glasgow, UK", "OVO Hydro"],
+        ["2027-06-20", "Manchester, UK", "AO Arena"],
+        ["2027-06-22", "Birmingham, UK", "bp pulse LIVE"],
+        ["2027-06-24", "Cardiff, UK", "Utilita Arena Cardiff"],
+        ["2027-06-25", "London, UK", "OVO Arena Wembley"],
+      ],
+    },
     first: "Todd",
     story:
       "The musician and producer who was Bebe Buell's partner through the 1970s. He took her to dinner at Max's, sat with her in the second row for Ziggy Stardust at Radio City, and jammed with Eric Clapton at Madison Square Garden. Liv was raised as his daughter, and Bebe says her door is always open.",
