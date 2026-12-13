@@ -60,7 +60,7 @@ export const Route = createFileRoute("/explore/$slug")({
     const mem = d.mem;
     // In memoriam and club pages are full pages, not cards (SEO check, 16 Nov 2026): the name with its years in the title,
     // their own story as the description, and their own share picture (public/og/explore/<slug>.jpg, scripts/og-cards.py).
-    const years = mem ? `${mem.born}–${mem.died}` : club ? `${club.opened}–${club.closed}` : "";
+    const years = mem ? (mem.born ? `${mem.born}–${mem.died}` : `died ${mem.died}`) : club ? `${club.opened}–${club.closed}` : "";
     // Who someone is in the title (Lisa, 27 Nov 2026, "A1"): "Peppo Vanini – co-owner of Xenon nightclub, New York".
     const role = ROLE_LINES[d.slug];
     // Kept within what Google shows (siteTitle, SEO check 29 Nov 2026): the fullest wording that fits, then shorter ones.
@@ -130,7 +130,7 @@ export const Route = createFileRoute("/explore/$slug")({
     const geo = d.view.place?.geo;
     if (geo) thing["geo"] = { "@type": "GeoCoordinates", latitude: geo.lat, longitude: geo.lng };
     if (mem) {
-      thing["birthDate"] = mem.born;
+      if (mem.born) thing["birthDate"] = mem.born;
       thing["deathDate"] = mem.died;
       thing["description"] = mem.story;
       if (mem.wikidata) thing["sameAs"] = thing["sameAs"] ? [thing["sameAs"] as string, mem.wikidata] : mem.wikidata;
@@ -345,7 +345,9 @@ function EntityPage() {
           </figure>
         )}
         {/* A book with facts but no picture yet keeps its facts on the paper name card, so they stay readable over the dots. */}
-        <div className={pic || cover || bookHead || placeMap || facts || lpHead ? "card-namecard" : "mx-auto max-w-4xl"}>
+        {/* A living person page without a polaroid yet keeps its story on the paper name card too (13 Dec 2026, Joey Dee:
+            the story over the dots could not be read). */}
+        <div className={pic || cover || bookHead || placeMap || facts || lpHead || storyInHead ? "card-namecard" : "mx-auto max-w-4xl"}>
           {nightPage ? (
             <Link to="/explore/$slug" params={{ slug: nightPage.club }} className="card-back">&larr; {nightPage.clubName}</Link>
           ) : (
@@ -385,7 +387,7 @@ function EntityPage() {
           {mem && (
             <div className={pic ? undefined : "memoriam-meta"}>
               {mem.aka && <p className="memoriam-aka">aka {mem.aka}</p>}
-              <p className="mt-2 text-sm text-muted-foreground">{mem.born} – {mem.died}{mem.convictedLine && <> · {mem.convictedLine}</>} · {mem.diedLine.replace(/^Died/, "died")}</p>
+              <p className="mt-2 text-sm text-muted-foreground">{mem.born ? `${mem.born} – ` : ""}{mem.died}{mem.convictedLine && <> · {mem.convictedLine}</>} · {mem.diedLine.replace(/^Died/, "died")}</p>
             </div>
           )}
           {nightPage && (
