@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useState, type ReactNode } from "react";
 import { EntityText } from "@/components/entity-text";
 import type { MusicPicture } from "@/data/person-profiles";
 
@@ -7,7 +7,7 @@ const h = "text-xs font-semibold uppercase tracking-[0.2em] text-pink";
 /** "<first> in pictures" on music pages (Lisa, 12 Dec 2026: "add ... a picture gallery to the music page, test with poptarts
  *  page"): real pictures only (sleeves' backs, labels, press sheets, flyers, photos), each a print with a white border and its
  *  caption and source under it; a press opens it big, with ← → to the next one and Esc to close. Nothing tilted. */
-export function PictureGallery({ pictures, first, self }: { pictures: MusicPicture[]; first: string; self: string }) {
+export function PictureGallery({ pictures, first, self, heading, children }: { pictures: MusicPicture[]; first: string; self: string; heading?: string; children?: ReactNode }) {
   const shown = pictures.filter((p) => p.src);
   const [open, setOpen] = useState<number | null>(null);
   const go = useCallback((d: number) => setOpen((i) => (i === null ? i : (i + d + shown.length) % shown.length)), [shown.length]);
@@ -30,7 +30,8 @@ export function PictureGallery({ pictures, first, self }: { pictures: MusicPictu
   const big = open === null ? null : shown[open];
   return (
     <section aria-labelledby="in-pictures">
-      <h2 id="in-pictures" className={`${h} text-center`}>{first} in pictures</h2>
+      <h2 id="in-pictures" className={`${h} text-center`}>{heading ?? `${first} in pictures`}</h2>
+      {children}
       <ul className="pg-grid mt-8">
         {shown.map((p, i) => (
           <li key={p.file}>
