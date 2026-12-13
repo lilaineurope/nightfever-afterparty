@@ -753,12 +753,16 @@ export const OTHER_WORKS: Record<string, OtherWork[]> = {
     { title: "Unknown Quantities of Light (Part IV)", kind: "Art", role: "The Broad", year: 1988, url: "https://www.thebroad.org/art/ross-bleckner" },
     { title: "New Work: Ross Bleckner, at SFMOMA", kind: "Event", role: "His first solo museum show", year: 1988, url: "https://www.sfmoma.org/exhibition/new-work-ross-bleckner/" },
     { title: "Count No Count", kind: "Art", role: "Whitney Museum", year: 1989, url: "https://whitney.org/collection/works/7259" },
+    // SFMOMA wall label (photo on Wikimedia Commons, GualdimG, CC BY-SA 4.0): "count" = T-cell count; Fisher Collection.
+    { title: "Second Count No Count", kind: "Art", role: "SFMOMA, Fisher Collection", year: 1990 },
     { title: "Architecture of the Sky", kind: "Art", role: "Parrish Art Museum", year: 1990, url: "https://artsandculture.google.com/asset/architecture-of-the-sky/awG95uCSATuyHQ" },
     { title: "Double Portrait (Gay Flag)", kind: "Art", role: "The Jewish Museum", year: 1993, url: "https://collections.thejewishmuseum.org/collection/27476-double-portrait-gay-flag" },
     { title: "Blue Dome", kind: "Art", role: "National Gallery of Art", year: 1993, url: "https://www.nga.gov/artworks/171826-blue-dome" },
     { title: "Memorial II", kind: "Art", role: "Museum of Modern Art", year: 1994, url: "https://www.moma.org/collection/works/79377" },
     { title: "Birds Falling", kind: "Art", role: "National Gallery of Art", year: 1995, url: "https://www.nga.gov/artworks/108360-birds-falling" },
     { title: "Welcome to Gulu", kind: "Event", role: "Put it on, for the UN", year: 2009, url: "https://lehmannmaupin.com/exhibitions/welcome-to-gulu/press-release" },
+    // Galerie W&K - Wienerroither & Kohlbacher, Palais Schönborn-Batthyány, Vienna, 29 Nov 2018 - 22 Feb 2019 (Commons photo).
+    { title: "Ross Bleckner at W&K, Vienna", kind: "Event", role: "His show", year: 2018 },
     { title: "Mashber, at Petzel", kind: "Event", role: "His show", year: 2024, url: "https://www.petzel.com/exhibitions/ross-bleckner3" },
     { title: "It Used To Be, at Capitain Petzel", kind: "Event", role: "His show, Berlin", year: 2025, url: "https://www.capitainpetzel.de/exhibitions/131-ross-bleckner-it-used-to-be/" },
     { title: "Octopus, at Petzel", kind: "Event", role: "His show", year: 2026, url: "https://www.petzel.com/exhibitions/ross-bleckner4" },

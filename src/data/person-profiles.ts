@@ -1793,6 +1793,7 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
       ["1981", "Paints his first stripe paintings"],
       ["1986", "Paints 8,122+ As of January 1986, named after the count of Americans dead of AIDS"],
       ["1988", "New Work: Ross Bleckner at SFMOMA in San Francisco, his first solo museum show"],
+      ["1990", "Second Count No Count: \"count\" stands for a T-cell count, the measure of the immune system in people with HIV (SFMOMA)"],
       ["1990", "Starts living part of the year in Truman Capote's former house in Sagaponack"],
       ["1991", "Solo shows at the Moderna Museet in Stockholm and the Kölnischer Kunstverein"],
       ["1995", "Retrospective at the Guggenheim, then Oslo and Valencia"],
@@ -1815,6 +1816,7 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
       "Mashber, at Petzel": "Q9EohnF4UpI",
       "It Used To Be, at Capitain Petzel": "--UDZVvQvbs",
       "Octopus, at Petzel": "YlrSrfwTeSI",
+      "Ross Bleckner at W&K, Vienna": "I4S_f4nA1IY",
     },
     videos: [
       { id: "S8NUp4S8jGc", title: "Ross Bleckner: Remember Me - trailer (Checkerboard Films)" },
