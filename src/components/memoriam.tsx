@@ -4,6 +4,7 @@ import { Timestamp } from "@/components/episode-player";
 import { NamePile } from "@/components/name-pile";
 import { ProfileVideos } from "@/components/profile-videos";
 import { PictureGallery } from "@/components/picture-gallery";
+import { DressBox } from "@/components/dress-box";
 import { EntityText } from "@/components/entity-text";
 import { LINK_CLASS } from "@/components/show-text";
 import { polaroidThumb } from "@/lib/polaroids";
@@ -141,7 +142,21 @@ export function MemoriamSections({ m, name, faces, side }: { m: Memoriam; name: 
       </section>
       {/* A designer look made for them, real photos only (Lisa, 13 Dec 2026, Marlene Dietrich's ElektroCouture dress): its story,
           a few facts, then the prints - press one to see it big. Sits right above "On film", where its making-of film plays. */}
-      {m.look && m.look.pictures.some((p) => p.src) && (
+      {m.look && m.look.pictures.some((p) => p.src) && (m.look.shows && m.look.shows.length > 0 ? (
+        <DressBox heading={m.look.heading} pictures={m.look.pictures} shows={m.look.shows} layout={m.look.layout}>
+          <p className="mx-auto mt-4 max-w-3xl text-center text-card-foreground/85"><OutLinkText text={m.look.text} self={name} links={m.look.links} /></p>
+          {m.look.facts && m.look.facts.length > 0 && (
+            <dl className="mx-auto mt-6 flex max-w-4xl flex-wrap justify-center gap-x-8 gap-y-3 text-sm">
+              {m.look.facts.map(([k, v]) => (
+                <div key={k} className="text-center">
+                  <dt className="font-[family-name:var(--font-mono-body)] text-[11px] uppercase tracking-wide text-[#6b6460]">{k}</dt>
+                  <dd className="text-foreground"><OutLinkText text={v} self={name} links={m.look!.links} /></dd>
+                </div>
+              ))}
+            </dl>
+          )}
+        </DressBox>
+      ) : (
         <PictureGallery pictures={m.look.pictures} first={first!} self={name} heading={m.look.heading}>
           <p className="mx-auto mt-4 max-w-3xl text-center text-card-foreground/85"><OutLinkText text={m.look.text} self={name} links={m.look.links} /></p>
           {m.look.facts && m.look.facts.length > 0 && (
@@ -155,7 +170,7 @@ export function MemoriamSections({ m, name, faces, side }: { m: Memoriam; name: 
             </dl>
           )}
         </PictureGallery>
-      )}
+      ))}
       {m.videos && m.videos.length > 0 && <ProfileVideos videos={m.videos} playlist={m.playlist} first={first!} />}
     </>
   );

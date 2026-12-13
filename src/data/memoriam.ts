@@ -4,6 +4,7 @@
 // Facts: obituaries (Brian: Los Angeles Blade 31 Jan 2019, amNY Feb 2019, Howl! Arts 30 Jan 2019); daily batches: Wikipedia.
 
 import type { MusicPicture } from "@/data/person-profiles";
+import type { LookShow } from "@/components/dress-box";
 
 export type MemoriamQuote = {
   episode: string; // episode id, e.g. "s04e10"
@@ -50,6 +51,10 @@ export type Memoriam = {
     /** Words in the text and facts that link out, e.g. an exhibition to its page (Lisa, 13 Dec 2026, Marlene Dietrich: "set
      *  link to google arts, stuttgart and chicago exhibition"). Only pages that still load; first mention of each link only. */
     links?: [string, string][];
+    /** Every place it was on show, each in its own box (Lisa, 13 Dec 2026: "boxes per exhibition"); with these the look is
+     *  its own box (DressBox) with the prints as a slideshow. */
+    shows?: LookShow[];
+    layout?: "a" | "b" | "c";
   };
 };
 
@@ -3143,23 +3148,22 @@ export const MEMORIAM: Record<string, Memoriam> = {
     ],
     look: {
       heading: "The dress Marlene dreamed of",
-      text: "In 1958 Marlene wrote to her designer Jean Louis: \"The most important thing is effect. We have to find a way to make the dress glow.\" She wanted lights hidden under the petals and a wire to a plate on the sole of her shoe, so she could switch them on from the stage floor. Nobody could make it then. In 2017, 25 years after her death, the Berlin fashion-tech studio ElektroCouture found the letters in the Deutsche Kinemathek's Marlene Dietrich Collection and built the dress, with the designer Anja Dragan: tulle embroidered with LEDs by Forster Rohner, crystals made for it by Swarovski, and light patterns that change with the mood of her songs. ARTE showed the film of how it was made on 7 May 2017. Since then the dress has been on show at ElektroCouture's exhibition in Bikini Berlin during Berlin Fashion Week (2017), at Google's Berlin office when Google Arts & Culture took it into its collection (2019), in Wired to Wear, the first show of wearable technology at the Museum of Science and Industry in Chicago (2019–2020), and in Fashion?! at the Landesmuseum Württemberg in Stuttgart (2020–2021).",
+      text: "In 1958 Marlene wrote to her designer Jean Louis: \"The most important thing is effect. We have to find a way to make the dress glow.\" She wanted lights hidden under the petals and a wire to a plate on the sole of her shoe, so she could switch them on from the stage floor. Nobody could make it then. In 2017, 25 years after her death, the Berlin fashion-tech studio ElektroCouture found the letters in the Deutsche Kinemathek's Marlene Dietrich Collection and built the dress, with the designer Anja Dragan: tulle embroidered with LEDs by Forster Rohner, crystals made for it by Swarovski, and light patterns that change with the mood of her songs. ARTE showed the film of how it was made on 7 May 2017.",
       facts: [
         ["Made by", "ElektroCouture, Berlin, 2017"],
         ["After", "Marlene's letters to Jean Louis, 1958"],
         ["Light", "151 LEDs, 2,371 crystals, 313 flowers"],
-        ["On show", "Bikini Berlin, 2017 · Museum of Science and Industry, Chicago, 2019–2020 · Landesmuseum Württemberg, Stuttgart, 2020–2021"],
-        ["Online", "Google Arts & Culture, since 2019"],
       ],
-      // Checked live 13 Dec 2026 in the browser. MSI's own Wired to Wear page is gone (404), so Chicago links ElektroCouture's
-      // post about it; the Landesmuseum's own review page links its Fashion?! story on Google Arts & Culture.
-      links: [
-        ["Google Arts & Culture", "https://artsandculture.google.com/story/the-dress-marlene-dietrich-dreamed-of/ugJSD_ILhUGPIg"],
-        ["Wired to Wear", "https://elektrocouture.com/marlene-dress-in-wide-to-wear-msi-chicago/"],
-        ["Museum of Science and Industry", "https://elektrocouture.com/marlene-dress-in-wide-to-wear-msi-chicago/"],
-        ["Fashion?!", "https://artsandculture.google.com/story/kAVRnuxkrH3RPw"],
-        ["Landesmuseum Württemberg", "https://artsandculture.google.com/story/kAVRnuxkrH3RPw"],
+      // Where it was on show. Links checked live 13 Dec 2026 in the browser: MSI's own Wired to Wear page is gone (404), so
+      // Chicago links ElektroCouture's post about it; the Landesmuseum's review page points at its Fashion?! story on Google
+      // Arts & Culture. Sources in the comment above the entry.
+      shows: [
+        { year: "2017", title: "ElektroCouture at Bikini Berlin", venue: "Bikini Berlin", city: "Berlin", dates: "Berlin Fashion Week, until 8 July 2017", note: "ElektroCouture's own exhibition in the concept mall by the Zoo." },
+        { year: "2019", title: "Google Arts & Culture", venue: "Google's Berlin office, then online", city: "Berlin", dates: "January 2019; online since February 2019", note: "Taken into the collection with the story The dress Marlene Dietrich dreamed of.", href: "https://artsandculture.google.com/story/the-dress-marlene-dietrich-dreamed-of/ugJSD_ILhUGPIg" },
+        { year: "2019", title: "Wired to Wear", venue: "Museum of Science and Industry", city: "Chicago", dates: "Spring 2019 – May 2020", note: "The museum's first exhibition of wearable technology.", href: "https://elektrocouture.com/marlene-dress-in-wide-to-wear-msi-chicago/" },
+        { year: "2020", title: "Fashion?! The Elements of Style", venue: "Landesmuseum Württemberg", city: "Stuttgart", dates: "24 October 2020 – 25 April 2021", note: "Baden-Württemberg's big state exhibition on what makes fashion fashion.", href: "https://artsandculture.google.com/story/kAVRnuxkrH3RPw" },
       ],
+      layout: "a",
       pictures: [
         { file: "marlene-dress-curtain.webp", caption: "The Marlene dress lit from behind, on a stage in front of a curtain", credit: "Andreas Waldschütz for ElektroCouture" },
         { file: "marlene-dress-glow.webp", caption: "The lights on, in the dark: the LEDs under the petals", credit: "ElektroCouture" },
