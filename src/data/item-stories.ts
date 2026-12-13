@@ -897,6 +897,7 @@ const HAND: Record<string, ItemStory> = {
   // Living people baseline, run 13 Dec 2026 (rule 6: a work without a page gets one on its kind's baseline).
   "she-s-living-for-this": {
     intro: "Sherry Vine's own comedy and variety show on the gay cable channel here!: sketches, songs and short films, each episode named after its guest, Joey Arias, Lady Bunny and Bianca Del Rio among them.",
+    film: { id: "k_LempFehSQ", title: "She's Living For This season 2 trailer", channel: "Sherry Vine" },
     reviews: [],
     facts: [
       { label: "On air", value: "24 February 2012 to 8 August 2013" },
@@ -914,6 +915,7 @@ const HAND: Record<string, ItemStory> = {
   },
   "boys-don-t-cry": {
     intro: "Kimberly Peirce's 1999 film of the true story of Brandon Teena, a young trans man in rural Nebraska. Chloë Sevigny plays Lana Tisdel, the girl he falls for, and was nominated for an Oscar; Hilary Swank won one as Brandon.",
+    film: { id: "Ar9wGSd7KVQ", title: "Boys Don't Cry (1999) Trailer #1", channel: "Rotten Tomatoes Classic Trailers" },
     reviews: [],
     facts: [
       { label: "Out", value: "8 October 1999 (New York Film Festival); in cinemas 22 October 1999" },
@@ -932,6 +934,7 @@ const HAND: Record<string, ItemStory> = {
   },
   "big-love": {
     intro: "HBO's drama about Bill Henrickson, a Utah businessman with three wives. Chloë Sevigny plays Nicki, the second wife, raised on a fundamentalist compound, and won a Golden Globe for the third season.",
+    film: { id: "_snrk9pAmXQ", title: "Big Love Trailer", channel: "Majid Andary" },
     reviews: [],
     facts: [
       { label: "On air", value: "12 March 2006 to 20 March 2011" },
@@ -951,6 +954,7 @@ const HAND: Record<string, ItemStory> = {
   },
   "bette-midler-the-divine-miss-m": {
     intro: "Bette Midler's first album, 1972, made with Barry Manilow, her piano player from the Continental Baths. It went platinum and won her the Grammy for Best New Artist; 'Boogie Woogie Bugle Boy' was its hit.",
+    film: { id: "PPUTtVrfyxE", title: "Bette Midler • Boogie Woogie Bugle Boy • 1973", channel: "ReelinInTheYears66" },
     reviews: [],
     facts: [
       { label: "Out", value: "7 November 1972" },
@@ -968,6 +972,7 @@ const HAND: Record<string, ItemStory> = {
   },
   rose: {
     intro: "Mark Rydell's 1979 film about a self-destructive rock singer at the end of the sixties, loosely based on Janis Joplin. Bette Midler's first starring part: an Oscar nomination and two Golden Globes.",
+    film: { id: "DKir4VZKd4g", title: "The Rose | #TBT Trailer | 20th Century FOX", channel: "20th Century Studios" },
     reviews: [],
     facts: [
       { label: "Out", value: "7 November 1979 (New York)" },
@@ -986,6 +991,7 @@ const HAND: Record<string, ItemStory> = {
   },
   "bette-midler-wind-beneath-my-wings": {
     intro: "Larry Henley and Jeff Silbar's 1982 song, which Bette Midler recorded for her 1988 film Beaches. Her version went to number one in the US in June 1989 and won Record and Song of the Year.",
+    film: { id: "0iAzMRKFX3c", title: "Bette Midler - Wind Beneath My Wings (Official Music Video)", channel: "Rhino" },
     reviews: [],
     facts: [
       { label: "Out", value: "1988 on the Beaches soundtrack; single February 1989" },
@@ -1001,6 +1007,7 @@ const HAND: Record<string, ItemStory> = {
   },
   "late-show-with-david-letterman": {
     intro: "David Letterman's late-night show on CBS after he left NBC, from the Ed Sullivan Theater on Broadway, with Paul Shaffer and the CBS Orchestra. 4,262 episodes in 22 years.",
+    film: { id: "pVQDD2X37uM", title: "Late Show #1, August 30, 1993", channel: "Don Giller" },
     reviews: [],
     facts: [
       { label: "On air", value: "30 August 1993 to 20 May 2015" },
@@ -1015,6 +1022,7 @@ const HAND: Record<string, ItemStory> = {
   },
   "willowbrook-the-last-great-disgrace": {
     intro: "Geraldo Rivera's 1972 report for WABC-TV from inside the Willowbrook State School on Staten Island. It drew national attention, won him a Peabody Award and led to a benefit concert by John Lennon and Yoko Ono; the school closed in 1987.",
+    film: { id: "5F7CrMAwCw4", title: "1972. Willowbrook: The Last Great Disgrace, Geraldo Rivera's original expose", channel: "Geraldo Rivera" },
     reviews: [],
     facts: [
       { label: "On air", value: "Early 1972" },
@@ -1029,6 +1037,7 @@ const HAND: Record<string, ItemStory> = {
   },
   "britney-spears-baby-one-more-time": {
     intro: "Britney Spears's first single, written by Max Martin. Number one in the US and the best-selling single of 1999 in the UK; Nigel Dick's video, in a school hallway and gym, was shot at Venice High School in Los Angeles.",
+    film: { id: "C-u5WLJ9Yk4", title: "Britney Spears - ...Baby One More Time (Official Video)", channel: "Britney Spears" },
     reviews: [],
     facts: [
       { label: "Out", value: "29 September 1998 (US radio)" },
@@ -1045,6 +1054,7 @@ const HAND: Record<string, ItemStory> = {
   },
   "britney-spears-toxic": {
     intro: "The single from Britney Spears's fourth album In the Zone, produced by Bloodshy & Avant. Number one in the UK, and her first Grammy, for Best Dance Recording; Joseph Kahn directed the video.",
+    film: { id: "LOZuxwVk7TU", title: "Britney Spears - Toxic (Official HD Video)", channel: "Britney Spears" },
     reviews: [],
     facts: [
       { label: "Out", value: "13 January 2004" },
@@ -1062,6 +1072,7 @@ const HAND: Record<string, ItemStory> = {
   },
   "lady-sings-the-blues": {
     intro: "Sidney J. Furie's 1972 film of Billie Holiday's life, from her autobiography, made by Motown. Diana Ross's first film part, as Holiday: an Oscar nomination for Best Actress.",
+    film: { id: "wbSg2f7wIjQ", title: "Lady Sings the Blues | Official Trailer", channel: "Paramount Movies" },
     reviews: [],
     facts: [
       { label: "Out", value: "12 October 1972" },
@@ -1081,6 +1092,7 @@ const HAND: Record<string, ItemStory> = {
   },
   "diana-ross-diana": {
     intro: "Diana Ross's 1980 album, written and produced by Nile Rodgers and Bernard Edwards of Chic at the Power Station in New York. Ross remixed it with Russ Terrana before it came out. 'Upside Down' went to number one in the US, and 'I'm Coming Out' was the next single.",
+    film: { id: "Po0BbGMSX4g", title: "Diana Ross - Upside Down (Official Video)", channel: "Diana Ross" },
     reviews: [],
     facts: [
       { label: "Out", value: "22 May 1980" },
