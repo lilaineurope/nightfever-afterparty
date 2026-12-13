@@ -36,8 +36,9 @@ export type EpisodeRef = Ref & {
   namedOn: number;
 };
 
-/** A name chip in a Timeline box: its card, its label, and whether it has a card to open. */
-export type AboutChip = { slug: string; label: string; card: boolean };
+/** A name in a Timeline box: its card, its label, whether it has a card to open, and its box picture (no grey chips, Lisa
+ *  13 Dec 2026). */
+export type AboutChip = { slug: string; label: string; card: boolean; face?: import("@/components/name-pile").PileFace | undefined };
 
 export type GuestAbout = {
   slug: string;

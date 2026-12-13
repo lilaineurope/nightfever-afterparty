@@ -14,6 +14,7 @@ import { AfterpartyPicker } from "@/components/afterparty-picker";
 import { episodeById, episodeIdOf, episodePath, episodes, stageName } from "@/data/episodes";
 import { RemoteEntityBox } from "@/components/remote-entity-box";
 import { plainClick } from "@/components/moments-box";
+import { PILE_ITEM, PILE_ROW, PileBox } from "@/components/name-pile";
 import skyline from "@/assets/timeline-skyline.webp";
 import skylinePhone from "@/assets/timeline-skyline-phone.webp";
 
@@ -44,7 +45,7 @@ export const Route = createFileRoute("/timeline")({
 });
 
 function TimelinePage() {
-  const { events: sorted, figures, people, links } = Route.useLoaderData();
+  const { events: sorted, figures, people, faces, links } = Route.useLoaderData();
   const hasCard = useMemo(() => new Set(people), [people]);
   const [decade, setDecade] = useState<string>("all");
   const ep = Route.useSearch().ep ?? null;
@@ -164,8 +165,9 @@ function TimelinePage() {
                   {e.source.time && e.source.time !== "On camera" ? (<> at <Timestamp episodeId={e.source.episodeId} time={e.source.time} /></>) : ""}
                 </p>
               )}
-              <div className="mt-3 flex flex-wrap gap-2">
-                {e.people.map((slug) => (
+              {/* Every name a standard box by kind, never a grey round chip (Lisa, 13 Dec 2026: "apply all"). */}
+              <div className={PILE_ROW}>
+                {e.people.map((slug, i) => (
                   <Link
                     key={slug}
                     {...cardTo(slug)}
@@ -175,27 +177,21 @@ function TimelinePage() {
                       ev.preventDefault();
                       setOpen((o) => (o === `${e.id}|${slug}` ? null : `${e.id}|${slug}`));
                     }}
-                    className="tl-chip rounded-full border border-gold/40 px-3 py-1 text-xs font-medium text-gold transition hover:border-pink hover:bg-pink hover:text-pink-foreground"
+                    className={PILE_ITEM}
                   >
-                    {guestBySlug[slug]?.name ?? slug}
+                    <PileBox name={guestBySlug[slug]?.name ?? links.cards[slug]?.name ?? slug} face={faces[slug]} i={i} />
                   </Link>
                 ))}
-                {e.figures.map((f) => {
+                {e.figures.map((f, i) => {
+                  const box = <PileBox name={f} face={faces[f]} kind="work" i={e.people.length + i} />;
                   if (f === "World of Wonder")
                     return (
-                      <a
-                        key={f}
-                        href={WOW_URL}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="rounded-full border border-gold/40 bg-secondary px-3 py-1 text-xs text-gold transition hover:border-pink hover:bg-pink hover:text-pink-foreground"
-                      >
-                        {f}
+                      <a key={f} href={WOW_URL} target="_blank" rel="noopener noreferrer" className={PILE_ITEM}>
+                        {box}
                       </a>
                     );
                   const slug = figures[f];
-                  const cls = "tl-chip rounded-full border border-border bg-secondary px-3 py-1 text-xs text-secondary-foreground transition hover:border-pink hover:bg-pink hover:text-pink-foreground";
-                  if (!slug) return <span key={f} className={cls}>{f}</span>;
+                  if (!slug) return <span key={f} className={PILE_ITEM}>{box}</span>;
                   const key = `${e.id}|${slug}`;
                   return (
                     <Link
@@ -207,9 +203,9 @@ function TimelinePage() {
                         ev.preventDefault();
                         setOpen((o) => (o === key ? null : key));
                       }}
-                      className={cls}
+                      className={PILE_ITEM}
                     >
-                      {f}
+                      {box}
                     </Link>
                   );
                 })}
