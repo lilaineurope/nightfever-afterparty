@@ -48,6 +48,7 @@ const HAND: Record<string, ItemStory> = {
   "der-blaue-engel": {
     intro: "Josef von Sternberg's 1930 film, The Blue Angel in English: a strict schoolteacher falls for Lola Lola, the cabaret singer, and loses everything. It made Marlene Dietrich a star overnight.",
     search: "The Blue Angel (1930): Marlene Dietrich as Lola Lola",
+    film: { id: "GYXg7LlzyO8", title: "Falling in Love Again - Marlene Dietrich in The Blue Angel", channel: "MsLeCastor" },
     reviews: [],
     facts: [
       { label: "Out", value: "1 April 1930, Berlin" },
@@ -312,6 +313,11 @@ const HAND: Record<string, ItemStory> = {
   },
   "the-death-of-downtown": {
     search: "Musto's 1987 Village Voice cover story on the scene after Warhol died.",
+    film: { id: "yyvECYtrhDM", title: "Marlene Dietrich & David Bowie - Just a Gigolo", channel: "OldHippieChick" },
+    film: { id: "GMlJfiA2u7Y", title: "Witness for the Prosecution (1957) - original trailer", channel: "HD Retro Trailers" },
+    film: { id: "zPxEstCY0Ps", title: "Lili Marlene", channel: "Marlene Dietrich - Topic" },
+    film: { id: "Vu3bd6e815k", title: "Destry Rides Again - trailer", channel: "UniversalMoviesINTL" },
+    film: { id: "GYXg7LlzyO8", title: "Falling in Love Again - Marlene Dietrich in The Blue Angel", channel: "MsLeCastor" },
     intro:
       "Michael Musto's cover story in the Village Voice, written after Andy Warhol died in February 1987: with the scene's centrepiece gone, the clubs and the excitement were dying.",
     reviews: [],
