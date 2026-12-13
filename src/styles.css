@@ -1459,6 +1459,9 @@ a.scr-ours:hover { color: #111; }
 .scr-c-row .scr-jbx > * { width: 100%; }
 /* Watch it in full + Where to watch (Lisa, 24 Nov 2026) */
 .scr-full-tag { margin-left: 8px; background: var(--color-pink); color: #fff; }
+/* "Watch it on WOW Presents Plus" on a Library film/TV page (Lisa, 13 Dec 2026): the pink pill, paper on hover. */
+.scr-wow { display: inline-block; border: 2px solid var(--color-pink); border-radius: 9999px; background: var(--color-pink); color: #fff; padding: 0.55rem 1.25rem; font-weight: 600; text-decoration: none; }
+.scr-wow:hover, .scr-wow:focus-visible { background: var(--color-card); color: var(--color-cream); border-color: var(--color-cream); }
 .scr-full-k { color: #fff; background: var(--color-pink); padding: 2px 8px; }
 .scr-file { position: absolute; inset: 0; width: 100%; height: 100%; background: #000; }
 .scr-sel b { color: #f2c14e; font-weight: 600; }
@@ -1691,7 +1694,12 @@ main.episode-page a.map-btn:not([class*="bg-"]):not([class~="border"]):not([clas
 .ch-gp-name { font-family: var(--font-type); font-size: 12.5px; line-height: 1.15; margin-top: 6px; text-decoration: underline dotted var(--color-pink); text-underline-offset: 3px; }
 .ch-gp:hover .ch-gp-name { color: var(--color-pink); }
 .ch-gp-line { font-family: var(--font-mono-body); font-size: 10px; color: #555; margin-top: 3px; }
-.ch-more { align-self: center; font-family: var(--font-mono-body); font-size: 13px; line-height: 1.5; }
+.ch-more { align-self: center; font-family: var(--font-mono-body); font-size: 13px; line-height: 1.5; background: none; border: 0; padding: 0; color: inherit; text-align: left; cursor: pointer; }
+.ch-more:hover { text-decoration: underline; text-underline-offset: 3px; }
+/* "+ N more AFTERPARTIES" opens the other guests right under the row (13 Dec 2026, baseline A7); the last column stays empty. */
+.ch-list-rest { margin-top: 16px; grid-template-columns: repeat(6, minmax(0, 1fr)); padding-right: 136px; }
+.ch-list-rest[hidden] { display: none; }
+.ch-gp-blank { display: block; width: 100%; aspect-ratio: 1; background: #d9d6d0; }
 .ch-credit { position: relative; max-width: 1072px; margin: 0 auto; padding: 14px 16px 14px; font-family: var(--font-mono-body); font-size: 10.5px; opacity: .7; }
 
 /* Studio 54: the door at night. */
@@ -1752,6 +1760,7 @@ main.episode-page a.map-btn:not([class*="bg-"]):not([class~="border"]):not([clas
   .ch-s2, .ch-wide { display: none; }
   .ch-list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .ch-more { grid-column: 1 / -1; text-align: center; }
+  .ch-list-rest { padding-right: 0; }
   .ch-studio-54 .ch-bg { background-image: var(--ch-bg-phone); }
   .ch-studio-54 .ch-bg::after { background: linear-gradient(180deg, rgba(9,8,11,.5), #09080b 55%); }
   .ch-studio-54 .ch-side { max-width: 290px; margin: 0 auto; width: 100%; }

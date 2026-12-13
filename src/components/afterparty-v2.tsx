@@ -22,6 +22,7 @@ import {
 import { CoverFace } from "@/components/cover-face";
 import { RoomsMapSection } from "@/components/map-sections";
 import { ShareButton } from "@/components/share-button";
+import { onWowForEpisode } from "@/data/on-wow";
 import { SiteFooter } from "@/components/site-footer";
 import { cardTo } from "@/lib/card-link";
 import { episodeById, episodePath } from "@/data/episodes";
@@ -271,6 +272,16 @@ export function AfterpartyV2Page({ v }: { v: Ap2View }) {
                 className="ap2-share"
               />
             </div>
+            {/* A show the guest made that now streams on WOW Presents Plus (Lisa, 13 Dec 2026: "update it on the velvet
+                ropes and Lauren page that you can watch it on wow now"; src/data/on-wow.ts). */}
+            {onWowForEpisode(v.id).map((w) => (
+              <p key={w.slug} className="ap2-wow">
+                <a href={`/library/moving-images/${w.slug}`}>{w.name}</a> is streaming now:{" "}
+                <a href={w.url} target="_blank" rel="noreferrer">
+                  watch it on WOW Presents Plus ↗
+                </a>
+              </p>
+            ))}
             {v.quote && (
               <div className="ap2-q">
                 <p className="ap2-hw ap2-hq">“{v.quote.quote}”</p>
@@ -533,9 +544,12 @@ function Who({ v, toTimeline }: { v: Ap2View; toTimeline: () => void }) {
           )}
           {(v.places.length > 0 || v.placesAlso.length > 0 || v.events.length > 0) && (
             <div>
-              <H>Places and nights out</H>
-              {/* Baseline v3 (Lisa 4 Dec 2026, option B): spots as street signs ranked by mentions, cities and
-                  neighbourhoods on one "Also" line, nights out as invitation cards. Nothing tilted. */}
+              {(v.places.length > 0 || v.placesAlso.length > 0) && <H>Places</H>}
+              {/* Lisa, 13 Dec 2026: "nights out take away from place and then turn nights out below from black to
+                  pink and same size as places above. apply to all pages". Places and Nights out use the same pink H;
+                  Places only shows when there are places. Baseline v3 (Lisa 4 Dec 2026, option B): spots as street
+                  signs ranked by mentions, cities and neighbourhoods on one "Also" line, nights out as invitation
+                  cards. Nothing tilted. */}
               {v.places.length > 0 && (
                 <>
                   {/* No "Most mentioned" label above the places (baseline, Lisa 8 Dec 2026: "take away. apply to all"). */}
@@ -590,7 +604,7 @@ function Who({ v, toTimeline }: { v: Ap2View; toTimeline: () => void }) {
               )}
               {v.events.length > 0 && (
                 <>
-                  <h3 className="ap2-h3">Nights out</h3>
+                  <H>Nights out</H>
                   <ExpandGrid
                     className="ap2-invs"
                     items={v.events}
@@ -1617,7 +1631,9 @@ function LibraryJukebox({ v }: { v: Ap2View }) {
           )}
           {v.library.length > 0 && (
             <>
-              {/* No subtitle line over the Library (Lisa 5 Dec 2026, 00:06). */}
+              {/* Lisa 13 Dec 2026: "base line for all library make a different between inside and Mentions?"
+                  The Mentions group now has its own heading, in the same style as "<First> inside". */}
+              <h3 className="ap2-h3">Mentions · {v.library.length}</h3>
               <LibTiles v={v} tiles={v.library} />
             </>
           )}
