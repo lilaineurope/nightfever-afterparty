@@ -550,10 +550,9 @@ function cardView(e: Entity): CardView {
     ? e.refs
         .filter((r, i, all) => r.episode && !profile.said.some((q) => q.episode === r.episode) && all.findIndex((x) => x.episode === r.episode) === i)
         .map(mentionBox)
-        // The hosts are in every episode (Lisa, 12 Dec 2026, hosts' pages): a line that only says they co-host - "Co-host.",
-        // "Co-host and co-founder of World of Wonder", named in the intro, away this week - is left off; what they said stays.
-        .filter((b) => !HOSTS.has(e.slug) || !hostOnly(b.context ?? ""))
-        .map((b) => (HOSTS.has(e.slug) && b.context ? { ...b, context: hostLine(b.context) } : b))
+        // The hosts are in every episode (Lisa, 12 Dec 2026, hosts' pages): every episode keeps its box ("where are the
+        // quotes?"); a line that only says they co-host reads "Co-host of this episode", the rest loses its "Co-host;" start.
+        .map((b) => (!HOSTS.has(e.slug) ? b : { ...b, context: hostOnly(b.context ?? "") ? "Co-host of this episode." : hostLine(b.context!) }))
     : null;
   for (const q of saidMore ?? []) if (q.context) L.text(q.context, e.name);
   const eventLib = e.category === "Event" && !nightPage && !g ? eventLibraryOf(e, mapBand?.pin.slug) : null;

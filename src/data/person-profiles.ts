@@ -33,6 +33,8 @@ export type PersonProfile = {
   workVideos?: Record<string, string>;
   /** Work groups shown first, in this order (e.g. ["Music"]); the rest keep their usual order (Lisa, 12 Dec 2026, Fenton). */
   workFirst?: string[];
+  /** Works shown in a group of their own (work name -> group heading), e.g. World of Wonder as "Production company". */
+  workGroup?: Record<string, string>;
   /** A Jukebox box (Lisa, 28 Nov 2026, petting zoo party: "add to petting zoo page, the jukebox"): no film of the night
    *  exists, so the page turns on the AFTERPARTY Jukebox of the episode it comes from (/jukebox?afterparty=<id>). */
   jukebox?: string;
@@ -3507,7 +3509,7 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
       ["Now", "Co-host of Night Fever with James St. James and Randy Barbato"],
     ],
     liftedUp: ["RuPaul", "Thairin Smothers"],
-    rooms: ["Pyramid Club", "Danceteria", "Mudd Club", "Limelight", "Hippodrome (London)", "New York University"],
+    rooms: ["Pyramid Club", "Danceteria", "Mudd Club", "Limelight", "Hippodrome (London)", "New York University", "Club USA", "New York"],
     also: { heading: "Fenton's crowd", names: ["Randy Barbato", "James St. James", "RuPaul", "Nelson Sullivan", "Michael Musto", "Lady Bunny", "Tish & Snooky", "Gabriel Rotello", "Laurie Pike", "Thairin Smothers", "Lahoma van Zandt", "Trey Speegle"] },
     said: [
       { episode: "s06e01", who: "James St. James", time: "00:52:26", context: "James on Fenton and Randy getting him his book deal", quote: "You hooked me up with the literary agent and you got the book deal. So you have that ability in you to be the connector for people that they need. And I think people recognize that. I think Ru recognized it definitely." },
@@ -3535,8 +3537,12 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
       { id: "usCQ9maUWm4", title: "The WOW Factor: Fenton and Randy in conversation (Sheffield DocFest)" },
     ],
     playlist: "https://www.youtube.com/playlist?list=PLO3fp_itfFlY",
-    workFirst: ["Music"],
+    // World of Wonder in its own row right under Music (Lisa, 13 Dec 2026: "wow tile in works on top after music").
+    workFirst: ["Music", "Production company"],
+    workGroup: { "World of Wonder (WOW)": "Production company" },
     workVideos: {
+      // World of Wonder as work (Lisa, 13 Dec 2026: they co-founded the production company) - the IDA "genesis" talk.
+      "World of Wonder (WOW)": "zFXQ-mgs84g",
       "Graffiti magazine (Canada)": "RalGPEfg-w8",
       "Party Monster": "-KkFVTX5fhs",
       "Mapplethorpe: Look at the Pictures": "idZfwInEOZs",
@@ -3569,7 +3575,7 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
       ["Now", "Co-host of Night Fever with James St. James and Fenton Bailey"],
     ],
     liftedUp: ["RuPaul", "Thairin Smothers"],
-    rooms: ["Pyramid Club", "Danceteria", "Boy Bar", "Limelight", "Hippodrome (London)", "New York University"],
+    rooms: ["Pyramid Club", "Danceteria", "Boy Bar", "Limelight", "Hippodrome (London)", "New York University", "New York"],
     also: { heading: "Randy's crowd", names: ["Fenton Bailey", "James St. James", "RuPaul", "Nelson Sullivan", "Michael Musto", "Lady Bunny", "Tish & Snooky", "Gabriel Rotello", "Sister Dimension", "Laurie Pike", "Thairin Smothers", "Martha Wash"] },
     said: [
       { episode: "s06e01", who: "James St. James", time: "00:02:24", context: "James on the Party Monster red carpet", quote: "Randy came up behind me and whispered in my ear. He said, sound bites, James. They want sound bites, not your life story." },
@@ -3594,8 +3600,11 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
       { id: "usCQ9maUWm4", title: "The WOW Factor: Randy and Fenton in conversation (Sheffield DocFest)" },
     ],
     playlist: "https://www.youtube.com/playlist?list=PLFFWLSObSQuk",
-    workFirst: ["Music"],
+    // World of Wonder in its own row right under Music (Lisa, 13 Dec 2026: "wow tile in works on top after music").
+    workFirst: ["Music", "Production company"],
+    workGroup: { "World of Wonder (WOW)": "Production company" },
     workVideos: {
+      "World of Wonder (WOW)": "zFXQ-mgs84g",
       "Mapplethorpe: Look at the Pictures": "idZfwInEOZs",
       "The Eyes of Tammy Faye": "86k5VkS6PAU",
       "RuPaul's Drag Race": "MyDfDobLYuw",

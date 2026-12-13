@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { VideoScreen } from "@/components/video-screen";
 
 const h = "text-xs font-semibold uppercase tracking-[0.2em] text-pink";
@@ -15,7 +15,7 @@ export function withFilmedHere(own: { id: string; title: string }[], here: { id:
 /** "On film" on person pages (Lisa, 27 Nov 2026, Clara the Carefree Chicken: "make a playlist on youtube and put a video
  *  box on the page"): the same jukebox cabinet as the Library's trailer box - screen on the left, the videos on the right,
  *  nothing loads from YouTube until a visitor presses play. Opens our AFTERPARTY playlist on YouTube when there is one. */
-export function ProfileVideos({ videos, playlist, first }: { videos: { id: string; title: string }[]; playlist?: string | undefined; first: string }) {
+export function ProfileVideos({ videos, playlist, first, listFoot }: { videos: { id: string; title: string }[]; playlist?: string | undefined; first: string; listFoot?: ReactNode }) {
   const [now, setNow] = useState<{ id: string; title: string } | null>(null);
   const [failed, setFailed] = useState<string[]>([]);
   const box = useRef<HTMLElement>(null);
@@ -73,6 +73,7 @@ export function ProfileVideos({ videos, playlist, first }: { videos: { id: strin
               ))}
             </ol>
           )}
+          {listFoot}
           {playlist && (
             <a href={playlist} target="_blank" rel="noopener noreferrer" className="lit-jbx-open">
               The whole playlist on YouTube ↗

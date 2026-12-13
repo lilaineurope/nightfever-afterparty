@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import { Link } from "@tanstack/react-router";
 import { FilmFrame, LpCover } from "@/components/media-covers";
 import type { PersonWork, WorkKind } from "@/lib/works";
@@ -87,13 +88,21 @@ function OffCover({ w }: { w: PersonWork }) {
   );
 }
 
-export function TheirWork({ works, first, id = "their-work", play, groupsFirst }: { works: PersonWork[]; first: string; id?: string; play?: Record<string, string> | undefined; groupsFirst?: string[] | undefined }) {
+/** A work's video by its name, its cover name or its name without the year ("Party Monster (2003)" = "Party Monster"). */
+function playOf(play: Record<string, string> | undefined, w: PersonWork): string | undefined {
+  if (!play) return undefined;
+  return play[w.name] ?? (w.coverName ? play[w.coverName] : undefined) ?? play[w.name.replace(/\s*\((?:19|20)\d\d\)$/, "")];
+}
+
+export function TheirWork({ works, first, id = "their-work", play, groupsFirst, groupOf, foot }: { works: PersonWork[]; first: string; id?: string; play?: Record<string, string> | undefined; groupsFirst?: string[] | undefined; groupOf?: Record<string, string> | undefined; foot?: ReactNode }) {
   if (!works.length) return null;
-  const onShow = works.filter((w) => !w.offShow);
-  const off = works.filter((w) => w.offShow);
+  // Works with a ▶ come first in the listing (Lisa, 13 Dec 2026: "work items with a play button the preference in listing").
+  const hasPlay = (w: PersonWork) => (playOf(play, w) ? 0 : 1);
+  const onShow = works.filter((w) => !w.offShow).sort((a, b) => hasPlay(a) - hasPlay(b));
+  const off = works.filter((w) => w.offShow).sort((a, b) => hasPlay(a) - hasPlay(b));
   const groups: [string, PersonWork[]][] = [];
   for (const w of onShow) {
-    const g = GROUP[w.kind];
+    const g = groupOf?.[w.name] ?? GROUP[w.kind];
     const have = groups.find(([k]) => k === g);
     if (have) have[1].push(w);
     else groups.push([g, [w]]);
@@ -102,6 +111,12 @@ export function TheirWork({ works, first, id = "their-work", play, groupsFirst }
   if (groupsFirst?.length) {
     const rank = (g: string) => { const n = groupsFirst.indexOf(g); return n < 0 ? groupsFirst.length : n; };
     groups.sort((a, b) => rank(a[0]) - rank(b[0]));
+  }
+  // Then the groups that hold a ▶ before the ones without (stable, so workFirst still leads).
+  if (play) {
+    const any = (list: PersonWork[]) => (list.some((w) => playOf(play, w)) ? 0 : 1);
+    const pinned = (g: string) => (groupsFirst?.includes(g) ? 0 : 1);
+    groups.sort((a, b) => pinned(a[0]) - pinned(b[0]) || (pinned(a[0]) ? any(a[1]) - any(b[1]) : 0));
   }
   const many = onShow.length > 6 && groups.length > 1;
   return (
@@ -115,18 +130,18 @@ export function TheirWork({ works, first, id = "their-work", play, groupsFirst }
           {g && <h3 className="their-work-group">{g}</h3>}
           <ul className="lib-grid their-work-grid">
             {list.map((w) => (
-              <li key={w.slug ?? w.name} className="lib-item">
+              <li key={w.slug ?? w.name} className="lib-item" data-play={playOf(play, w) ? "1" : undefined}>
                 <Link to="/explore/$slug" params={{ slug: w.slug! }} className="lib-hit">
                   <Cover w={w} />
                 </Link>
-                <PlayWork name={w.name} vid={play?.[w.name]} />
+                <PlayWork name={w.name} vid={playOf(play, w)} />
               </li>
             ))}
             {/* Works no guest has dropped yet: same row when the list is short, dashed, no link. */}
             {!many && i === all.length - 1 && off.map((w) => (
-              <li key={w.name} className="lib-item their-work-off">
+              <li key={w.name} className="lib-item their-work-off" data-play={playOf(play, w) ? "1" : undefined}>
                 <OffCover w={w} />
-                <PlayWork name={w.name} vid={play?.[w.name]} />
+                <PlayWork name={w.name} vid={playOf(play, w)} />
               </li>
             ))}
           </ul>
@@ -135,9 +150,9 @@ export function TheirWork({ works, first, id = "their-work", play, groupsFirst }
       {!many && onShow.length === 0 && off.length > 0 && (
         <ul className="lib-grid their-work-grid">
           {off.map((w) => (
-            <li key={w.name} className="lib-item their-work-off">
+            <li key={w.name} className="lib-item their-work-off" data-play={playOf(play, w) ? "1" : undefined}>
               <OffCover w={w} />
-              <PlayWork name={w.name} vid={play?.[w.name]} />
+              <PlayWork name={w.name} vid={playOf(play, w)} />
             </li>
           ))}
         </ul>
@@ -147,14 +162,15 @@ export function TheirWork({ works, first, id = "their-work", play, groupsFirst }
           <h3 className="their-work-group">Not dropped on the show yet</h3>
           <ul className="lib-grid their-work-grid">
             {off.map((w) => (
-              <li key={w.name} className="lib-item their-work-off">
+              <li key={w.name} className="lib-item their-work-off" data-play={playOf(play, w) ? "1" : undefined}>
                 <OffCover w={w} />
-                <PlayWork name={w.name} vid={play?.[w.name]} />
+                <PlayWork name={w.name} vid={playOf(play, w)} />
               </li>
             ))}
           </ul>
         </>
       )}
+      {foot}
     </section>
   );
 }
