@@ -17,7 +17,7 @@ import { afterpartyOf, entityBySlug, entityFor, SAME_AS, slugify, episodeShort, 
 import { namedOn } from "@/lib/name-links";
 import { clubsMentioned, jukebox } from "@/data/collections";
 import { clubNightFor } from "@/data/club-nights";
-import { MEMORIAM } from "@/data/memoriam";
+import { MEMORIAM, type Memoriam } from "@/data/memoriam";
 import { CLUB_HEADS } from "@/data/club-heads";
 import { CLUB_PROFILES } from "@/data/club-profiles";
 import { ALSO_AT, CLUB_PARTS, NIGHT_PARTS, nightKind, type NightPart } from "@/data/club-parts";
@@ -389,6 +389,8 @@ function cardView(e: Entity): CardView {
   // Music pages: the records' lines and the name-card facts link their names too (Lisa, 11 Dec 2026, Pop Tarts).
   for (const t of [...(profile?.records ?? []).map((r) => r.line), ...(profile?.facts ?? []).map((f) => f[1]), ...(profile?.pictures ?? []).map((x) => x.caption)]) if (t) L.text(t, e.name);
   for (const n of [...(club?.also?.names ?? []), ...(mem?.also?.names ?? []), ...(profile?.also?.names ?? [])]) L.name(n);
+  // The designer look on an In memoriam page (Lisa, 13 Dec 2026, Marlene Dietrich's dress): its story and captions link names.
+  for (const t of [mem?.look?.text, ...(mem?.look?.facts ?? []).map((f) => f[1]), ...(mem?.look?.pictures ?? []).map((x) => x.caption)]) if (t) L.text(t, e.name);
   mem?.liftedUp.forEach(L.name);
   mem?.rooms.forEach(L.name);
   club?.stage.forEach(L.name);
@@ -582,7 +584,7 @@ function cardView(e: Entity): CardView {
     night: withSleeves(clubNightFor(e.slug)) ?? null,
     // A person page with videos of its own (an event like the Love Ball) adds them to its own video box instead.
     filmedHere: e.category === "Person" || profile?.videos?.length ? [] : filmedAt(e.slug),
-    mem: roomsShown(mem),
+    mem: withLookPictures(roomsShown(mem)),
     died: !mem && e.category === "Person" && !g && DIED.has(e.slug),
     club,
     parts,
@@ -648,6 +650,22 @@ function withRecordSleeves(p: PersonProfile | null, band: string): PersonProfile
         return src ? [{ ...x, src }] : [];
       }),
     }),
+  };
+}
+
+/** The pictures of an In memoriam page's designer look (Lisa, 13 Dec 2026, Marlene Dietrich), hosted like the music pages'
+ *  gallery (src/data/music-media.ts); a picture whose file is missing is left out. */
+function withLookPictures<T extends Memoriam>(m: T | null): T | null {
+  if (!m?.look) return m;
+  return {
+    ...m,
+    look: {
+      ...m.look,
+      pictures: m.look.pictures.flatMap((x) => {
+        const src = musicPicture(x.file);
+        return src ? [{ ...x, src }] : [];
+      }),
+    },
   };
 }
 

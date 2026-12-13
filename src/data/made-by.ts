@@ -520,6 +520,8 @@ export const MADE_BY: Record<string, Maker[]> = {
   "Hedwig and the Angry Inch": [m("John Cameron Mitchell", "Made it", 1998), m("Stephen Trask", "Wrote the songs", 1998)],
   "Jesus Christ Superstar": [m("Andrew Lloyd Webber", "Wrote the music", 1970), m("Sally Randall", "Put on a downtown version"), m("Dean Johnson", "Played Herod")],
   "Flora the Red Menace": [m("Liza Minnelli", "Starred in it", 1965)],
+  // Marlene Dietrich's In memoriam page (Lisa, 13 Dec 2026). Wikipedia "Morocco (1930 film)".
+  "Morocco (1930 film)": [m("Marlene Dietrich", "Starred in it as Amy Jolly", 1930)],
   "Victor/Victoria (Broadway)": [m("Raquel Welch", "Took over the lead", 1997)],
   "The Rocky Horror Show": [m("Richard O'Brien", "Wrote it", 1973), m("Jim Sharman", "Directed it", 1973), m("Nell Campbell", "In it", 1973), m("Tim Curry", "In it", 1973), m("Brian Thomson", "Designed it", 1973), m("Sue Blane", "Costumes", 1973)],
   "'Science Fiction/Double Feature' (Rocky Horror)": [m("Richard O'Brien", "Wrote it", 1973)],
@@ -736,6 +738,19 @@ export type OtherWork = {
 };
 
 export const OTHER_WORKS: Record<string, OtherWork[]> = {
+  // Marlene Dietrich's In memoriam page (Lisa, 13 Dec 2026: "special attention on marlene dietrich"): the films and songs her
+  // story names, from Wikipedia (Marlene Dietrich, The Blue Angel, Destry Rides Again, Witness for the Prosecution (1957 film),
+  // Just a Gigolo (1978 film), Falling in Love Again, Lili Marleen, Marlene (1984 film)). The Blue Angel keeps its German title:
+  // "Blue Angel" is already the club card (S02E10). Marlene (1984) gets no card: "Marlene" would link every story line.
+  "Marlene Dietrich": [
+    { title: "Der blaue Engel", kind: "Film", role: "Starred in it as Lola Lola", year: 1930, card: "Film" },
+    { title: "Marlene Dietrich – 'Falling in Love Again'", kind: "Music", role: "Sang it", year: 1930, card: "Music" },
+    { title: "Destry Rides Again", kind: "Film", role: "Starred in it as Frenchy", year: 1939, card: "Film" },
+    { title: "Marlene Dietrich – 'Lili Marleen'", kind: "Music", role: "Sang it", year: 1944, card: "Music" },
+    { title: "Witness for the Prosecution", kind: "Film", role: "Starred in it as Christine Vole", year: 1957, card: "Film" },
+    { title: "Just a Gigolo", kind: "Film", role: "Her last film", year: 1978, card: "Film" },
+    { title: "Marlene (1984 film)", kind: "Film", role: "About her: her voice, never her face", year: 1984 },
+  ],
   // Ross Bleckner's work (Lisa, 13 Dec 2026: "can you find more work from ross"): his paintings in museum collections, each
   // linking to the museum's own page for it (no page of our own - Lisa, 13 Dec 2026, Elyssa: "find links to her work so we
   // don't create extra pages"), his shows and the film about him. Facts: the museums' collection pages (MoMA 278.1994, Whitney

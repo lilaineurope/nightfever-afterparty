@@ -42,6 +42,91 @@ export type ItemStory = {
 // afterparty guests ... and to all future episodes"): scripts/item-stories-auto.py writes item-stories-auto.json from the
 // work's Wikipedia page and Wikidata credits. A story written here by hand always wins.
 const HAND: Record<string, ItemStory> = {
+  // Marlene Dietrich's In memoriam page (Lisa, 13 Dec 2026: "special attention on marlene dietrich"): her films and songs that
+  // had no page. Facts from Wikipedia (The Blue Angel, Falling in Love Again (Can't Help It), Destry Rides Again, Lili Marleen,
+  // Witness for the Prosecution (1957 film), Just a Gigolo (1978 film)).
+  "der-blaue-engel": {
+    intro: "Josef von Sternberg's 1930 film, The Blue Angel in English: a strict schoolteacher falls for Lola Lola, the cabaret singer, and loses everything. It made Marlene Dietrich a star overnight.",
+    search: "The Blue Angel (1930): Marlene Dietrich as Lola Lola",
+    film: { id: "GYXg7LlzyO8", title: "Falling in Love Again - Marlene Dietrich in The Blue Angel", channel: "MsLeCastor" },
+    reviews: [],
+    facts: [
+      { label: "Out", value: "1 April 1930, Berlin" },
+      { label: "Directed by", value: "Josef von Sternberg" },
+      { label: "After", value: "Heinrich Mann's novel Professor Unrat (1905)" },
+      { label: "Songs", value: "Friedrich Hollaender, among them Falling in Love Again" },
+    ],
+    inIt: [{ name: "Marlene Dietrich", note: "Lola Lola" }, { name: "Emil Jannings", note: "Professor Rath" }],
+    since: [],
+    sources: ["Wikipedia: The Blue Angel", "Wikipedia: Marlene Dietrich", "Our Library publications (no reviews or mentions yet)"],
+  },
+  "marlene-dietrich-falling-in-love-again": {
+    intro: "Ich bin von Kopf bis Fuß auf Liebe eingestellt: Lola Lola's song in Der blaue Engel (1930), by Friedrich Hollaender. Marlene sang it in German and English for the rest of her life, and it became her signature song.",
+    film: { id: "GYXg7LlzyO8", title: "Falling in Love Again - Marlene Dietrich in The Blue Angel", channel: "MsLeCastor" },
+    reviews: [],
+    facts: [
+      { label: "Out", value: "1930" },
+      { label: "Written by", value: "Friedrich Hollaender; English words by Sammy Lerner" },
+      { label: "From", value: "Der blaue Engel" },
+    ],
+    inItLabel: "Sung by",
+    inIt: [{ name: "Marlene Dietrich" }],
+    since: [],
+    sources: ["Wikipedia: Falling in Love Again (Can't Help It)", "Wikipedia: Marlene Dietrich", "Our Library publications (no reviews or mentions yet)"],
+  },
+  "destry-rides-again": {
+    intro: "George Marshall's 1939 western comedy: Marlene is Frenchy, the saloon singer, opposite James Stewart's sheriff who won't carry a gun. Her comeback after Hollywood had called her box-office poison.",
+    film: { id: "Vu3bd6e815k", title: "Destry Rides Again - trailer", channel: "UniversalMoviesINTL" },
+    reviews: [],
+    facts: [
+      { label: "Out", value: "1939" },
+      { label: "Directed by", value: "George Marshall" },
+      { label: "She sings", value: "See What the Boys in the Back Room Will Have" },
+    ],
+    inIt: [{ name: "Marlene Dietrich", note: "Frenchy" }, { name: "James Stewart", note: "Tom Destry" }],
+    since: [],
+    sources: ["Wikipedia: Destry Rides Again", "Wikipedia: Marlene Dietrich", "Our Library publications (no reviews or mentions yet)"],
+  },
+  "marlene-dietrich-lili-marleen": {
+    intro: "The German soldiers' song, a 1915 poem by Hans Leip set to music by Norbert Schultze, that both sides of the Second World War sang. Marlene recorded it in English and in German in 1944 and sang it for the Allied troops.",
+    film: { id: "zPxEstCY0Ps", title: "Lili Marlene", channel: "Marlene Dietrich - Topic" },
+    reviews: [],
+    facts: [
+      { label: "Recorded", value: "1944" },
+      { label: "Written by", value: "Hans Leip (words), Norbert Schultze (music)" },
+      { label: "First sung by", value: "Lale Andersen, 1939" },
+    ],
+    inItLabel: "Sung by",
+    inIt: [{ name: "Marlene Dietrich" }],
+    since: [],
+    sources: ["Wikipedia: Lili Marleen", "Wikipedia: Marlene Dietrich", "Our Library publications (no reviews or mentions yet)"],
+  },
+  "witness-for-the-prosecution": {
+    intro: "Billy Wilder's 1957 courtroom film of Agatha Christie's play: Marlene is Christine Vole, the wife whose testimony decides her husband's murder trial. Six Oscar nominations.",
+    film: { id: "GMlJfiA2u7Y", title: "Witness for the Prosecution (1957) - original trailer", channel: "HD Retro Trailers" },
+    reviews: [],
+    facts: [
+      { label: "Out", value: "1957" },
+      { label: "Directed by", value: "Billy Wilder" },
+      { label: "After", value: "Agatha Christie's play" },
+    ],
+    inIt: [{ name: "Marlene Dietrich", note: "Christine Vole" }, { name: "Tyrone Power", note: "Leonard Vole" }, { name: "Charles Laughton", note: "Sir Wilfrid Robarts" }],
+    since: [],
+    sources: ["Wikipedia: Witness for the Prosecution (1957 film)", "Wikipedia: Marlene Dietrich", "Our Library publications (no reviews or mentions yet)"],
+  },
+  "just-a-gigolo": {
+    intro: "David Hemmings's 1978 film about a Prussian officer who comes home from the First World War to Berlin and becomes a gigolo. David Bowie stars; Marlene, in her last time on camera, sings the title song.",
+    film: { id: "yyvECYtrhDM", title: "Marlene Dietrich & David Bowie - Just a Gigolo", channel: "OldHippieChick" },
+    reviews: [],
+    facts: [
+      { label: "Out", value: "1978" },
+      { label: "Directed by", value: "David Hemmings" },
+      { label: "Set in", value: "Berlin after the First World War" },
+    ],
+    inIt: [{ name: "David Bowie", note: "Paul von Przygodski" }, { name: "Marlene Dietrich", note: "Baroness von Semering" }, { name: "Kim Novak" }],
+    since: [],
+    sources: ["Wikipedia: Just a Gigolo (1978 film)", "Wikipedia: Marlene Dietrich", "Our Library publications (no reviews or mentions yet)"],
+  },
   // S06E04 Raja (27 Nov 2026)
   "fashion-photo-ruview": {
     intro: "A weekly WOWPresents show on YouTube where Raja and Raven review the runway looks from RuPaul's Drag Race.",
