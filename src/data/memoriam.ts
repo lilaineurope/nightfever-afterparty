@@ -3163,7 +3163,7 @@ export const MEMORIAM: Record<string, Memoriam> = {
         { year: "2019", title: "Wired to Wear", venue: "Museum of Science and Industry", city: "Chicago", dates: "Spring 2019 – May 2020", note: "The museum's first exhibition of wearable technology.", href: "https://elektrocouture.com/marlene-dress-in-wide-to-wear-msi-chicago/" },
         { year: "2020", title: "Fashion?! The Elements of Style", venue: "Landesmuseum Württemberg", city: "Stuttgart", dates: "24 October 2020 – 25 April 2021", note: "Baden-Württemberg's big state exhibition on what makes fashion fashion.", href: "https://artsandculture.google.com/story/kAVRnuxkrH3RPw" },
       ],
-      layout: "a",
+      layout: "c",
       pictures: [
         { file: "marlene-dress-curtain.webp", caption: "The Marlene dress lit from behind, on a stage in front of a curtain", credit: "Andreas Waldschütz for ElektroCouture" },
         { file: "marlene-dress-glow.webp", caption: "The lights on, in the dark: the LEDs under the petals", credit: "ElektroCouture" },
