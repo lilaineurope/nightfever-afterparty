@@ -14,6 +14,7 @@ import { DROP_HOST, dropRank, dropsOf } from "@/lib/drop-rank";
 import { connectorRank } from "@/lib/connector-rank";
 import { libraryOf } from "@/lib/works";
 import { linkRecorder } from "@/lib/link-recorder.server";
+import { faceOf } from "@/lib/name-face.server";
 import type { EpisodeRef, EpisodeView, GuestAbout, Ref } from "@/lib/guest-about";
 
 /** Rough year for sorting a guest timeline label ("1980s", "late 1970s", "2025"). */
@@ -44,7 +45,7 @@ function guestAbout(e: Entity, episode: string): GuestAbout {
   const toChips = (slugs: string[]) =>
     [...new Set(slugs)]
       .filter((s) => s && s !== e.slug)
-      .map((s) => ({ slug: s, label: entityBySlug[s]?.name ?? s, card: !!entityBySlug[s] }));
+      .map((s) => ({ slug: s, label: entityBySlug[s]?.name ?? s, card: !!entityBySlug[s], face: faceOf(entityBySlug[s]?.name ?? s) }));
 
   // The guest's own timeline lines are already scene events ("guest-<slug>-n"); show them once, then the other moments.
   const rows = [
