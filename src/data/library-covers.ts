@@ -45,6 +45,7 @@ const COVERS: Record<string, Cover> = {
   "Drag Herstory": { kind: "book", file: "work-elyssa-drag-herstory.webp", credit: "Julian Eltinge, c. 1912, studio of Luther S. White (J. Willis Sayre Collection) - Wikimedia Commons, public domain" },
   "Miss Manhattan Non-Fiction Reading Series": { kind: "book", file: "work-elyssa-reading-series-niagara.webp", credit: "Niagara, 112 Avenue A - photo: Kidfly182, Wikimedia Commons (CC BY-SA 4.0)" },
   "Drag King History of the Village and NYC": { kind: "book", file: "work-elyssa-drag-king-history.webp", credit: "Drag king Florence Hines - Wikimedia Commons, public domain" },
+  "Overlooked No More: Go-won-go Mohawk": { kind: "book", file: "work-elyssa-gowongo-mohawk.webp", credit: "Go-won-go Mohawk, signed photo, 1903 - Wikimedia Commons, public domain" },
   // S05E02 Jodie Harsh: Open Library has the book (Faber, 2025) but no cover picture yet (checked 24 Nov 2026)
   "You Had to Be There (Jodie Harsh)": { kind: "book", file: "book-you-had-to-be-there.webp", credit: "Cover via the Amazon listing (Faber & Faber, 2025)" },
   "Just One of the Boys": { kind: "book", file: "book-just-one-of-the-boys.webp", credit: "Cover via Open Library (University of Illinois Press, 2018)" },

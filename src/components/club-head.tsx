@@ -79,9 +79,9 @@ export function ClubHeadSection({
         // No picture of the party or its club yet: a typed pink flyer (styleguide, 4 Dec 2026: events = real flyer or typed
         // pink flyer), until a real one turns up.
         <div className="ch-tix-typed" aria-hidden="true">
-          <span className="ch-tix-typed-kind">★ Event ★</span>
+          <span className="ch-tix-typed-kind">{heldAt ? "★ Event ★" : "★ Club ★"}</span>
           <span className="ch-tix-typed-name">{name}</span>
-          <span className="ch-tix-typed-at">{heldAt?.text}</span>
+          <span className="ch-tix-typed-at">{heldAt?.text ?? address}</span>
         </div>
       )}
       <figcaption>
