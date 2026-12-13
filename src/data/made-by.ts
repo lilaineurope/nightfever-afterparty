@@ -12,7 +12,7 @@
  *  "In the band", "About them" (a film or book about the person)... */
 export type MadeRole = string;
 
-export type Maker = { name: string; role: MadeRole; year?: number | undefined; kind?: "Place" | undefined };
+export type Maker = { name: string; role: MadeRole; year?: number | undefined; kind?: "Place" | "TV" | undefined };
 
 const m = (name: string, role: MadeRole, year?: number): Maker => ({ name, role, year });
 /** A place they made (a hotel, a restaurant): shown as a Place in their work box, not as a book. */
@@ -104,6 +104,12 @@ export const MADE_BY: Record<string, Maker[]> = {
   "Out magazine – 'The Glass Closet'": [m("Michael Musto", "Wrote it", 2007)],
   "Columbia Spectator": [m("Michael Musto", "Theatre critic")],
   "Graffiti magazine (Canada)": [m("Fenton Bailey", "Wrote 'Super Drag'", 1986)],
+  // The hosts' company and the channel that first aired Drag Race go in their work box, not in "Works & more" (Lisa, 12 Dec
+  // 2026, Randy: "works & more merge with randy's work").
+  "World of Wonder (WOW)": [{ ...m("Fenton Bailey", "Co-founded it", 1991), kind: "TV" }, { ...m("Randy Barbato", "Co-founded it", 1991), kind: "TV" },
+    // James: not a founder or officer (CA corp 1746254 + UK 02808234 list only Fenton and Randy) - he hosts and writes for it (Lisa, 13 Dec 2026).
+    { ...m("James St. James", "Hosts and writes for it"), kind: "TV" }],
+  "Logo TV": [{ ...m("Fenton Bailey", "Made RuPaul's Drag Race for it", 2009), kind: "TV" }, { ...m("Randy Barbato", "Made RuPaul's Drag Race for it", 2009), kind: "TV" }],
   "The Seattle Times": [m("Really Denise", "Wrote the Sunday magazine cover story")],
   "xoJane": [m("Jane Pratt", "Founded it", 2011), m("Cat Marnell", "Beauty and party columnist")],
   "Vice": [m("Cat Marnell", "Columnist")],
@@ -720,12 +726,15 @@ for (const [who, work, role, year] of RUN_10DEC) (MADE_BY[work] ??= []).push(m(w
  *  same box without a link, marked "not on the show yet". Only works the person's own page already names. */
 export type OtherWork = {
   title: string;
-  kind: "Book" | "Film" | "TV" | "Music" | "Magazine" | "Play" | "Club";
+  kind: "Book" | "Film" | "TV" | "Music" | "Magazine" | "Column" | "Event" | "Play" | "Club" | "Photo";
   role: MadeRole;
   year?: number | undefined;
   /** Gets an A–Z card and page of its own in this category, though no guest has dropped it yet (Lisa, 27 Nov 2026, Dean
    *  Johnson: "each item needs a page"). Its cover and story go in work-covers.json and item-stories.ts like any work. */
   card?: "Music" | "Film" | "TV" | "Event";
+  /** Where the work itself lives (the article, the newsletter, the talk): a click on its stamp opens it there instead of
+   *  a page of our own (Lisa, 13 Dec 2026, Elyssa Maxx Goodman: "find links to her work so we don't create extra pages"). */
+  url?: string;
 };
 
 export const OTHER_WORKS: Record<string, OtherWork[]> = {
@@ -741,6 +750,21 @@ export const OTHER_WORKS: Record<string, OtherWork[]> = {
     { title: "Witness for the Prosecution", kind: "Film", role: "Starred in it as Christine Vole", year: 1957, card: "Film" },
     { title: "Just a Gigolo", kind: "Film", role: "Her last film", year: 1978, card: "Film" },
     { title: "Marlene (1984 film)", kind: "Film", role: "About her: her voice, never her face", year: 1984 },
+  ],
+  // Elyssa Maxx Goodman's work beyond Glitter and Concrete (Lisa, 13 Dec 2026, before the outreach email: "does elyssas
+  // work show all her work?"): her reading series, newsletter, photography and drag history writing, from her own site
+  // elyssamaxxgoodman.com (Writing > Drag, Photography, Reading Series) and missmanhattan.substack.com. Food, travel and
+  // personal essays left out. Shown on her page through afterparty-v2-content.ts s04e11 `work`. Every link goes to her
+  // own website (Lisa, 13 Dec 2026: "set links to her page"); the newsletter is the Substack her site links to.
+  "Elyssa Maxx Goodman": [
+    { title: "Miss Manhattan Non-Fiction Reading Series", kind: "Event", role: "Founded and hosts it", year: 2014, url: "https://www.elyssamaxxgoodman.com/miss-manhattan-nonfiction-reading-series" },
+    { title: "Miss Manhattan newsletter", kind: "Column", role: "Writes it", url: "https://missmanhattan.substack.com/" },
+    { title: "Her photography: drag, dance, fashion, music", kind: "Photo", role: "Took the pictures", url: "https://www.elyssamaxxgoodman.com/photography" },
+    { title: "Drag Herstory", kind: "Column", role: "Wrote the series (them.)", url: "https://www.elyssamaxxgoodman.com/writing/drag" },
+    { title: "Overlooked No More: Go-won-go Mohawk", kind: "Column", role: "Wrote it (The New York Times)", year: 2024, url: "https://www.elyssamaxxgoodman.com/writing/drag" },
+    { title: "Huge archive of drag culture takes on new urgency", kind: "Column", role: "Wrote it (CNN)", year: 2025, url: "https://www.elyssamaxxgoodman.com/writing/drag" },
+    { title: "This Designer Created Iconic Costumes for 'Bride of Frankenstein'", kind: "Column", role: "Wrote it (Smithsonian)", url: "https://www.elyssamaxxgoodman.com/writing/fashion-art" },
+    { title: "Drag King History of the Village and NYC", kind: "Event", role: "Spoke at it (GVSHP)", year: 2021, url: "https://www.elyssamaxxgoodman.com/writing/drag" },
   ],
   // Living people baseline, run 8 Dec 2026 (daily patch): work their pages now name, sourced from Wikipedia (Rosie
   // O'Donnell: her talk show, The View, Taboo on Broadway; Barbra Streisand: Funny Girl, Live at the Bon Soir, her memoir).

@@ -71,6 +71,7 @@ import underground from "@/assets/club-tickets/underground.webp";
 import blitzClub from "@/assets/club-tickets/blitz-club.webp";
 import elSombrero from "@/assets/club-tickets/el-sombrero.webp";
 import hippodrome from "@/assets/club-tickets/hippodrome.webp";
+import barDO from "@/assets/club-tickets/bar-d-o.webp";
 import regines from "@/assets/club-tickets/re-gine-s.webp";
 import areaJoeDolceCardAreaNightclubMid1980s1 from "@/assets/club-tickets/area-joe-dolce-card-area-nightclub-mid-1980s.webp";
 import areaHalloweenPoster1980s2 from "@/assets/club-tickets/area-halloween-poster-1980s.webp";
@@ -629,6 +630,17 @@ export const CLUB_TICKETS: Record<string, ClubTicket> = {
     alt: "The Hippodrome's corner on Leicester Square in 2007, with the club's neon chariot horses and Hippodrome script sign, unlit",
     credit: "Photo: Andy Roberts, October 2007, CC BY 2.0 (Wikimedia Commons), cropped",
     href: "https://commons.wikimedia.org/wiki/File:London_Hippodrome_2007.jpg",
+  },
+  // Bar d'O, 29 Bedford Street at Downing Street (Joey Arias, Raven O, Sherry Vine; living people run 13 Dec 2026). No free
+  // photo of the bar or its front: the street signs on the corner, across Downing Street from it.
+  "bar-d-o": {
+    src: barDO,
+    w: 600,
+    h: 800,
+    pos: "center 50%",
+    alt: "The Bedford St and One Way signs on the corner of Bedford and Downing Streets in the West Village, where Bar d'O was",
+    credit: "Photo: Kidfly182, September 2022, CC BY-SA 4.0 (Wikimedia Commons), cropped",
+    href: "https://commons.wikimedia.org/wiki/File:Greenwich_Village_September_2022_128.jpg",
   },
   // Régine's (Lisa, 28 Nov 2026, picked "New card drawn with Gemini"): the only real card found is LeRoy Neiman's own member
   // card (LeRoy Neiman Foundation, ask their archivist), so this one is drawn - not a copy of it.

@@ -37,6 +37,11 @@ const COVERS: Record<string, Cover> = {
   // S05E08 April Palmieri - the Barricade Books reissue, with John Waters' introduction
   "My Face for the World to See": { kind: "book", file: "book-my-face-for-the-world-to-see.webp", credit: "Cover via Open Library (Barricade Books reissue)" },
   "Glitter and Concrete": { kind: "book", file: "book-glitter-and-concrete.webp", credit: "Cover via Open Library (Hanover Square Press, 2023)" },
+  // Elyssa's other work (Lisa, 13 Dec 2026: "find background pictures for her work"): free pictures from Wikimedia Commons.
+  "This Designer Created Iconic Costumes for 'Bride of Frankenstein'": { kind: "book", file: "work-elyssa-vera-west-bride-of-frankenstein.webp", credit: "Elsa Lanchester in Vera West's costume, Bride of Frankenstein (Universal, 1935) - Wikimedia Commons, public domain" },
+  "Drag Herstory": { kind: "book", file: "work-elyssa-drag-herstory.webp", credit: "Julian Eltinge, c. 1912, studio of Luther S. White (J. Willis Sayre Collection) - Wikimedia Commons, public domain" },
+  "Miss Manhattan Non-Fiction Reading Series": { kind: "book", file: "work-elyssa-reading-series-niagara.webp", credit: "Niagara, 112 Avenue A - photo: Kidfly182, Wikimedia Commons (CC BY-SA 4.0)" },
+  "Drag King History of the Village and NYC": { kind: "book", file: "work-elyssa-drag-king-history.webp", credit: "Drag king Florence Hines - Wikimedia Commons, public domain" },
   // S05E02 Jodie Harsh: Open Library has the book (Faber, 2025) but no cover picture yet (checked 24 Nov 2026)
   "You Had to Be There (Jodie Harsh)": { kind: "book", file: "book-you-had-to-be-there.webp", credit: "Cover via the Amazon listing (Faber & Faber, 2025)" },
   "Just One of the Boys": { kind: "book", file: "book-just-one-of-the-boys.webp", credit: "Cover via Open Library (University of Illinois Press, 2018)" },

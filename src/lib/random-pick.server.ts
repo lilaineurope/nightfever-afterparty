@@ -82,6 +82,7 @@ export const NOT_ON_A_NIGHT_OUT = new Set([
   "ivanka-trump",
   "freeze-riggs",
   "halston",
+  "adolf-hitler", // polaroid only, no page (Lisa, 13 Dec 2026)
 ]);
 
 function buildPools(): Pools {
