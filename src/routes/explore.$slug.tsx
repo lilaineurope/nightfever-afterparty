@@ -576,7 +576,7 @@ function EntityPage() {
         {filmByWork ? (
           <WorkFilm works={e.works} first={profile!.first ?? e.name.split(" ")[0]!} play={profile!.workVideos} groupsFirst={profile!.workFirst} groupOf={profile!.workGroup} noNote={profile!.workNoNote} videos={profile!.videos!} playlist={profile!.playlist} />
         ) : (
-          <TheirWork works={e.works} first={mem || profile ? ((mem ?? profile)!.first ?? e.name.split(" ")[0]!) : e.name.replace(/\s*\(.*\)$/, "")} />
+          <TheirWork works={e.works} first={mem || profile ? ((mem ?? profile)!.first ?? e.name.split(" ")[0]!) : e.name.replace(/\s*\(.*\)$/, "")} play={mem?.workVideos} />
         )}
         {/* "<first> on tour" (Lisa, 13 Dec 2026, Bianca Del Rio): coming shows, tickets and their own site. */}
         {profile?.tour && <OnTour t={profile.tour} first={profile.first ?? e.name.split(" ")[0]!} />}

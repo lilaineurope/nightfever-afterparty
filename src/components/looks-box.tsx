@@ -1,0 +1,110 @@
+import { useEffect, useState, type ReactNode } from "react";
+import { EntityText } from "@/components/entity-text";
+import { VideoScreen } from "@/components/video-screen";
+import { toSeconds } from "@/lib/time";
+import type { MemoriamLook } from "@/data/memoriam";
+
+const h = "text-xs font-semibold uppercase tracking-[0.2em] text-pink";
+
+/** "<first>'s looks" (Lisa, 13 Dec 2026, Leigh Bowery: "collect all looks, projects, parties, everything you can find"): a
+ *  lookbook of the looks we can date and source, each a typed card - no drawn or made-up pictures of a designer look (the
+ *  real photos belong to their photographers). Click and expand like every box (Lisa, 5 Dec 2026): a look opens under its
+ *  row with its story and, where it was filmed, the film at that moment - nothing loads from YouTube until a visitor
+ *  presses play. */
+export function LooksBox({ looks, first, self }: { looks: MemoriamLook[]; first: string; self: string }) {
+  const [open, setOpen] = useState<number | null>(null);
+  const [playing, setPlaying] = useState(false);
+  // How many cards stand in a row (the grid below: 2, sm 3, lg 4), so an opened look shows under the END of its row.
+  const [cols, setCols] = useState(4);
+  useEffect(() => {
+    const lg = window.matchMedia("(min-width: 1024px)");
+    const sm = window.matchMedia("(min-width: 640px)");
+    const set = () => setCols(lg.matches ? 4 : sm.matches ? 3 : 2);
+    set();
+    lg.addEventListener("change", set);
+    sm.addEventListener("change", set);
+    return () => {
+      lg.removeEventListener("change", set);
+      sm.removeEventListener("change", set);
+    };
+  }, []);
+  if (looks.length === 0) return null;
+  const rowEnd = open === null ? -1 : Math.min(looks.length - 1, Math.floor(open / cols) * cols + cols - 1);
+  const pick = (i: number) => {
+    setPlaying(false);
+    setOpen(open === i ? null : i);
+  };
+  const cur = open === null ? null : looks[open];
+  return (
+    <section aria-labelledby="their-looks" className="border-2 border-[#111] bg-[#fbf8f1] p-6 shadow-[6px_7px_0_#111] max-sm:p-4">
+      <h2 id="their-looks" className={`${h} text-center`}>{first}'s looks</h2>
+      <ol className="mt-6 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
+        {looks.map((l, i) => (
+          <li key={l.name} className="contents">
+            <button
+              type="button"
+              onClick={() => pick(i)}
+              aria-expanded={open === i}
+              className={`group relative flex flex-col border-2 border-[#111] bg-white text-left shadow-[4px_5px_0_#111] transition-transform hover:-translate-y-0.5 ${open === i ? "outline outline-4 outline-pink" : ""}`}
+            >
+              <span className="block h-2 bg-pink" aria-hidden="true" />
+              <span className="flex flex-1 flex-col p-3">
+                <span className="flex items-baseline justify-between gap-2 font-[family-name:var(--font-mono-body)] text-[10px] uppercase tracking-[0.18em] text-[#6b6460]">
+                  <span>Look {String(i + 1).padStart(2, "0")}</span>
+                  {l.video && <span className="text-pink">▶<span className="max-sm:hidden"> on film</span></span>}
+                </span>
+                <span className="mt-1 font-[family-name:var(--font-flyer)] text-2xl leading-none text-[#111]">{l.year}</span>
+                <span className="mt-2 block text-[14px] font-semibold leading-snug text-[#111] group-hover:text-pink">{l.name}</span>
+                {l.made && <span className="mt-auto block pt-2 text-[11px] leading-snug text-[#6b6460]">{l.made}</span>}
+              </span>
+            </button>
+            {i === rowEnd && open !== null && cur && (
+              <div className="col-span-full grid gap-5 border-2 border-[#111] bg-white p-4 shadow-[5px_6px_0_#111] md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
+                <div>
+                  <p className="font-[family-name:var(--font-mono-body)] text-[11px] uppercase tracking-[0.18em] text-[#6b6460]">
+                    Look {String(open + 1).padStart(2, "0")} · {cur.year}
+                  </p>
+                  <h3 className="mt-1 font-[family-name:var(--font-flyer)] text-xl uppercase leading-tight text-[#111]">{cur.name}</h3>
+                  <p className="mt-3 text-sm text-card-foreground/85"><EntityText text={cur.text} self={self} /></p>
+                  <dl className="mt-3 space-y-1 text-sm">
+                    {cur.made && <Fact k="Made by"><EntityText text={cur.made} self={self} /></Fact>}
+                    {cur.where && <Fact k="Worn at"><EntityText text={cur.where} self={self} /></Fact>}
+                  </dl>
+                  {cur.source && <p className="mt-3 font-type text-[11px] text-[#777]">Source: {cur.source}</p>}
+                </div>
+                {cur.video ? (
+                  <div className="nf-35-strip">
+                    <div className="lit-jbx-screen">
+                      {playing ? (
+                        <VideoScreen vid={cur.video.id} title={cur.video.title} start={cur.video.start ? toSeconds(cur.video.start) : undefined} onEnd={() => setPlaying(false)} onFail={() => setPlaying(false)} />
+                      ) : (
+                        <button type="button" className="lit-jbx-press" onClick={() => setPlaying(true)} aria-label={`Play the video: ${cur.video.title}`}>
+                          <span className="lit-jbx-k">See the look</span>
+                          <span className="lit-jbx-play" aria-hidden>▶</span>
+                          <span className="lit-jbx-nm">{cur.video.title}</span>
+                        </button>
+                      )}
+                    </div>
+                  </div>
+                ) : (
+                  <p className="self-center text-center font-type text-sm text-[#777]">
+                    No film of this look that we can show yet. Have a photo you took? Tell us in the suggestion box at the bottom of the page.
+                  </p>
+                )}
+              </div>
+            )}
+          </li>
+        ))}
+      </ol>
+    </section>
+  );
+}
+
+function Fact({ k, children }: { k: string; children: ReactNode }) {
+  return (
+    <div>
+      <dt className="inline font-[family-name:var(--font-mono-body)] text-[11px] uppercase tracking-wide text-[#6b6460]">{k} </dt>
+      <dd className="inline text-foreground">{children}</dd>
+    </div>
+  );
+}

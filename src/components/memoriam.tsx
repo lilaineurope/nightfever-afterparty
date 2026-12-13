@@ -13,6 +13,7 @@ import { episodeById, episodePath } from "@/data/episodes";
 import type { Memoriam } from "@/data/memoriam";
 import type { OfficialSite } from "@/data/memoriam-official";
 import { OfficialSiteBox } from "@/components/official-site";
+import { LooksBox } from "@/components/looks-box";
 
 import { QuoteName } from "@/components/quote-name";
 
@@ -164,6 +165,8 @@ export function MemoriamSections({ m, name, faces, side, polaroid, official }: {
         </div>
         <OfficialSiteBox site={official} first={first ?? name} ask="A foundation, an estate, a fan archive or a memorial page? Tell us and we'll put it here." />
       </section>
+      {/* "<first>'s looks" (Lisa, 13 Dec 2026, Leigh Bowery: "collect all looks"): the lookbook, right under Leave a note. */}
+      {m.looks && m.looks.length > 0 && <LooksBox looks={m.looks} first={first!} self={name} />}
       {/* A designer look made for them, real photos only (Lisa, 13 Dec 2026, Marlene Dietrich's ElektroCouture dress): its story,
           a few facts, then the prints - press one to see it big. Sits right above "On film", where its making-of film plays. */}
       {m.look && m.look.pictures.some((p) => p.src) && (m.look.shows && m.look.shows.length > 0 ? (

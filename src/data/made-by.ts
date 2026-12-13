@@ -602,6 +602,9 @@ const RUN_12DEC: [string, string, MadeRole, number?][] = [
   ["Sarah Jessica Parker", "Footloose", "In it, as Rusty", 1984],
 ];
 for (const [who, work, role, year] of RUN_12DEC) (MADE_BY[work] ??= []).push(m(who, role, year));
+// Leigh Bowery's special page (Lisa, 13 Dec 2026): works with a card of their own (Dazed 2018: The Joan Rivers Show, 1993).
+(MADE_BY["Taboo the Musical"] ??= []).push(m("Leigh Bowery", "About him", 2002));
+(MADE_BY["The Joan Rivers Show"] ??= []).push(m("Leigh Bowery", "On it with the New York club kids", 1993));
 (MADE_BY["Manila Film Center"] ??= []).push(place("Imelda Marcos", "Had it built for the 1982 film festival", 1982));
 
 // Living people baseline, run 11 Dec 2026 (daily patch): the work these pages tell, as tiles in their work box. Sources:
@@ -1061,10 +1064,41 @@ export const OTHER_WORKS: Record<string, OtherWork[]> = {
     { title: "Frankie Knuckles – 'The Whistle Song'", kind: "Music", role: "Made it", year: 1991 },
   ],
   "Larry Levan": [{ title: "Peech Boys – 'Don't Make Me Wait'", kind: "Music", role: "Produced it, in the band", year: 1982 }],
+  // Leigh Bowery's special page (Lisa, 13 Dec 2026: "collect all looks, projects, parties everything you can find"). Facts:
+  // Barbican, Michael Clark gallery guide (2020: New Puritans 1984, Because We Must 1987, I Am Curious, Orange 1988 at the
+  // Holland Festival, Mmm... 1992); Wikipedia (Bessie for No Fire Escape in Hell after BAM 1987; Minty singles; Charles Atlas's
+  // Teach 1992; Look At Me, RMIT Gallery 1999; Take a Bowery, MCA Sydney 2003-04; Sue Tilley's book 1997; Leigh Bowery Looks,
+  // Thames & Hudson 2005); Tate Modern exhibition guide (d'Offay, October 1988; Generations of Love 1990; Freud 1991); 10
+  // Magazine (Cruiser's Creek 1985, Pistol in My Pocket 1986 filmed at Taboo); the Met (Naked Man, Back View, 1991-92, 1993.71);
+  // Tate (Leigh Bowery, 1991, T06834); Kunsthalle Wien (XTRAVAGANZA, 19 Oct 2012 - 3 Feb 2013); UAL (Fitzrovia Chapel, Feb 2022).
+  // Freud's paintings wear AFTERPARTY designed covers: no picture of them is free to use.
   "Leigh Bowery": [
+    { title: "New Puritans (Michael Clark)", kind: "Play", role: "Made the costumes", year: 1984 },
+    { title: "The Fall – 'Cruiser's Creek'", kind: "Music", role: "In the video", year: 1985 },
     { title: "Hail the New Puritan (Charles Atlas)", kind: "Film", role: "In it", year: 1986 },
+    { title: "Lana Pellay – 'Pistol in My Pocket'", kind: "Music", role: "In the video, filmed at Taboo", year: 1986 },
+    { title: "No Fire Escape in Hell (Michael Clark)", kind: "Play", role: "Made the costumes: a Bessie Award", year: 1986 },
+    { title: "Because We Must (Michael Clark)", kind: "Play", role: "Made the costumes and sang on stage", year: 1987 },
+    { title: "I Am Curious, Orange (Michael Clark)", kind: "Play", role: "Made the costumes", year: 1988 },
+    { title: "Leigh Bowery at the Anthony d'Offay Gallery", kind: "Event", role: "Five days behind a two-way mirror", year: 1988 },
+    { title: "Leigh Bowery (Seated)", kind: "Art", role: "Sat for Lucian Freud", year: 1990 },
+    { title: "Jesus Loves You – 'Generations of Love'", kind: "Music", role: "In the video", year: 1990 },
+    { title: "Leigh Bowery (Lucian Freud)", kind: "Art", role: "Sat for Lucian Freud; Tate", year: 1991, url: "https://www.tate.org.uk/art/artworks/freud-leigh-bowery-t06834" },
+    { title: "Naked Man, Back View", kind: "Art", role: "Sat for Lucian Freud; the Met", year: 1992, url: "https://www.metmuseum.org/art/collection/search/486316" },
+    { title: "Mmm... (Michael Clark)", kind: "Play", role: "Made the T-shirt dresses", year: 1992 },
+    { title: "Teach (Charles Atlas)", kind: "Film", role: "In it", year: 1992 },
+    { title: "And the Bridegroom", kind: "Art", role: "Sat for Lucian Freud, with Nicola", year: 1993 },
+    { title: "Minty – 'Useless Man'", kind: "Music", role: "Sang it", year: 1994 },
+    { title: "Leigh under the Skylight", kind: "Art", role: "Sat for Lucian Freud", year: 1994 },
     { title: "Minty – Open Wide", kind: "Music", role: "In the band", year: 1997 },
-    { title: "The Legend of Leigh Bowery (Charles Atlas)", kind: "Film", role: "About them", year: 2002 },
+    { title: "Leigh Bowery: The Life and Times of an Icon (Sue Tilley)", kind: "Book", role: "About him", year: 1997 },
+    { title: "Look At Me, at RMIT Gallery", kind: "Event", role: "His show in Melbourne", year: 1999 },
+    { title: "The Legend of Leigh Bowery (Charles Atlas)", kind: "Film", role: "About him", year: 2002 },
+    { title: "Take a Bowery, at MCA Sydney", kind: "Event", role: "His show in Sydney", year: 2003 },
+    { title: "Leigh Bowery Looks (Fergus Greer)", kind: "Photo", role: "His looks, 1988 to 1994", year: 2005 },
+    { title: "XTRAVAGANZA: Staging Leigh Bowery, at Kunsthalle Wien", kind: "Event", role: "His show in Vienna", year: 2012, url: "https://kunsthallewien.at/en/exhibition/xtravaganza" },
+    { title: "Leigh Bowery: Tell Them I've Gone to Papua New Guinea", kind: "Event", role: "His costumes, at Fitzrovia Chapel", year: 2022, url: "https://www.arts.ac.uk/colleges/london-college-of-fashion/stories/leigh-bowery-tell-them-ive-gone-to-papua-new-guinea" },
+    { title: "Leigh Bowery!, at Tate Modern", kind: "Event", role: "His retrospective, made with Nicola", year: 2025, url: "https://www.tate.org.uk/whats-on/tate-modern/leigh-bowery" },
   ],
   "John Sex": [
     { title: "John Sex – 'Hustle with My Muscle'", kind: "Music", role: "Sang it" },
