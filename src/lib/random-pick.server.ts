@@ -5,6 +5,7 @@
 // real cover (what you take home). Only the server function in random-pick.functions.ts loads this file, so the footer
 // never downloads the A–Z.
 import { clubPicture } from "@/lib/club-picture";
+import { clubYears } from "@/lib/club-years";
 import { smallPic } from "@/lib/small-pic";
 import { afterpartyOf, entityBySlug, type Entity } from "@/data/entities";
 import { episodes, episodePath } from "@/data/episodes";
@@ -132,7 +133,7 @@ function buildPools(): Pools {
         name: e.name,
         href: cardPath(slug),
         pic: pictureOf(e),
-        line: `${where} · ${c.opened}–${c.closed}`,
+        line: `${where} · ${clubYears(c)}`,
         ticket: ticketPrint(c),
       },
     ];

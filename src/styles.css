@@ -2472,6 +2472,26 @@ a.jbx-idle { text-decoration: none; }
 .ch-speakeasy .ch-crowd h2 span { color: #d8c7a4; }
 .ch-speakeasy .ch-more { color: #e2b75a; }
 .ch-speakeasy .ch-pol.ch-tix:has(.ch-tix-typed) figcaption { background: linear-gradient(transparent, rgba(20,16,11,.7) 42%); }
+/* La Palace de Beauté (Lisa, 13 Dec 2026: "turn it into a real club page"): a beauty parlour - black, rose and gold, the
+   name in an italic serif like a salon sign. */
+.ch-palace-de-beaute { background-color: #140b10; color: #f8e9ee; border-bottom: 3px solid #d9b25c; }
+.ch-palace-de-beaute { background-image: radial-gradient(rgba(217,178,92,.10) 1.2px, transparent 1.7px), radial-gradient(ellipse 55% 60% at 78% 0, rgba(255,95,168,.24), transparent 70%); background-size: 9px 9px, 100% 100%; }
+.ch-palace-de-beaute .ch-title { display: flex; gap: 0 16px; flex-wrap: wrap; }
+.ch-palace-de-beaute .ch-title span { font-family: Georgia, "Times New Roman", serif; font-style: italic; font-weight: 400; text-transform: none; font-size: 84px; line-height: 1; color: #ff7ab8; text-shadow: 2px 2px 0 #6b4a12, 0 0 24px rgba(255,95,168,.35); transform: none; }
+.ch-palace-de-beaute .ch-stamp { background: transparent; color: #f8e9ee; border-color: #d9b25c; transform: none; letter-spacing: .14em; font-size: 13px; }
+.ch-palace-de-beaute .ch-label { display: table; background: #d9b25c; color: #140b10; }
+.ch-palace-de-beaute .ch-facts { color: #e2c9d2; }
+.ch-palace-de-beaute .ch-listen { background: #ff5fa8; border-color: #ff5fa8; color: #140b10; }
+.ch-palace-de-beaute .ch-share { color: #f8e9ee; border-color: #f8e9ee; }
+.ch-palace-de-beaute .ch-listen:hover, .ch-palace-de-beaute .ch-share:hover { box-shadow: 0 0 18px #ff5fa8; }
+.ch-palace-de-beaute .ch-q p { font-size: 19px; line-height: 1.42; color: #fff; }
+.ch-palace-de-beaute .ch-q footer { color: #e2c9d2; }
+.ch-palace-de-beaute .ch-ep { color: #ffb3d6; }
+.ch-palace-de-beaute .ch-pol.ch-tix { --tk: #f8e9ee; --ink: #140b10; --acc: #d9b25c; transform: none; box-shadow: 0 0 50px rgba(255,95,168,.22), 0 18px 40px rgba(0,0,0,.75); }
+.ch-palace-de-beaute .ch-tix-adm { color: #b8862a; }
+.ch-palace-de-beaute .ch-crowd h2 { color: #ff7ab8; }
+.ch-palace-de-beaute .ch-crowd h2 span { color: #e2c9d2; }
+.ch-palace-de-beaute .ch-more { color: #ff7ab8; }
 .ch-paradise-garage .ch-fl1 { width: 110px; top: 250px; left: -30px; }
 .ch-paradise-garage .ch-fl2 { width: 220px; top: 380px; }
 .ch-xenon .ch-fl1 { width: 170px; top: 320px; }
@@ -2487,6 +2507,7 @@ a.jbx-idle { text-decoration: none; }
   .ch-peppermint-lounge .ch-title span { font-size: 38px; }
   .ch-hurrah .ch-title span { font-size: 76px; }
   .ch-speakeasy .ch-title span { font-size: 44px; }
+  .ch-palace-de-beaute .ch-title span { font-size: 50px; }
   .ch-sound-factory .ch-wall, .ch-paradise-garage .ch-wall, .ch-roxy .ch-wall, .ch-xenon .ch-wall, .ch-cbgb .ch-wall { height: 430px; }
   .ch-sound-factory .ch-fl1, .ch-roxy .ch-fl1, .ch-xenon .ch-fl1, .ch-cbgb .ch-fl1 { left: -14px; top: 250px; width: 130px; }
   .ch-sound-factory .ch-fl2, .ch-roxy .ch-fl2, .ch-xenon .ch-fl2, .ch-cbgb .ch-fl2 { right: -14px; top: 266px; width: 118px; }
