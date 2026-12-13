@@ -3197,6 +3197,7 @@ export const MEMORIAM: Record<string, Memoriam> = {
     workVideos: {
       "Der blaue Engel": "GYXg7LlzyO8",
       "Marlene Dietrich – 'Falling in Love Again'": "GYXg7LlzyO8",
+      "Morocco (1930 film)": "DBbW8WTLgxU",
       "Destry Rides Again": "Vu3bd6e815k",
       "Marlene Dietrich – 'Lili Marleen'": "zPxEstCY0Ps",
       "Witness for the Prosecution": "GMlJfiA2u7Y",

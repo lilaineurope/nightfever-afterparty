@@ -509,7 +509,7 @@ function EntityPage() {
             side={connectionBlocks(e)}
             polaroid={pic?.polaroid}
             official={MEMORIAM_OFFICIAL[e.slug] ?? (mem.memorial ? { name: mem.memorial.label, href: mem.memorial.href, about: "Their memorial site.", kind: "memorial" } : undefined)}
-            work={memWorkFilm ? <WorkFilm works={e.works} first={mem.first ?? e.name.split(" ")[0]!} play={mem.workVideos} videos={mem.videos!} playlist={mem.playlist} /> : undefined}
+            work={memWorkFilm ? <WorkFilm works={e.works} first={mem.first ?? e.name.split(" ")[0]!} play={mem.workVideos} noNote videos={mem.videos!} playlist={mem.playlist} /> : undefined}
           />
         )}
         {club && (
