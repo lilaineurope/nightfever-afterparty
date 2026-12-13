@@ -84,6 +84,17 @@ export const MEMORIAM: Record<string, Memoriam> = {
     ],
     liftedUp: [],
     rooms: ["House of Xtravaganza", "Sound Factory", "Paris Is Burning"],
+    // On film (Lisa, 13 Dec 2026: "combine 'xxx work' of people with a video box next to it, like we did with marlene. apply
+    // to all"): work beside On film. Embeddable, checked with YouTube oEmbed 13 Dec 2026.
+    videos: [
+      { id: "N4ailV-B1jA", title: "Venus in Paris Is Burning" },
+      { id: "9SqvD1-0odY", title: "Paris Is Burning - trailer" },
+      { id: "Y0vHOIg6K40", title: "I'm Your Venus - trailer" },
+      { id: "sn4l7_sibBc", title: "Honoring the legacy of Venus Xtravaganza (Jersey City Free Public Library)" },
+    ],
+    workVideos: {
+      "Paris Is Burning": "9SqvD1-0odY",
+    },
     said: [
       { episode: "s06e02", who: "James St. James", time: "00:27:03", context: "Talking to Christina Visca about who came to the Sound Factory in the Paris Is Burning years", quote: "You had like Mother Angie Xtravaganza who I would see there every week and Willie Ninja and Venus Xtravaganza." },
       { episode: "s06e02", who: "James St. James", time: "00:27:28", context: "James asks Christina to remember the ballroom legends who have died; she answers that they were family and the Sound Factory held balls too", quote: "I just wonder if you wanted to talk about like maybe Venus or Angie, or just some of those people that we've lost along the way, Willie." },
@@ -108,6 +119,19 @@ export const MEMORIAM: Record<string, Memoriam> = {
     ],
     liftedUp: ["Lypsinka", "Ethyl Eichelberger", "Lady Bunny", "Sister Dimension"],
     rooms: ["Pyramid Club", "Jackie 60", "Wigstock", "Howl! Happening"],
+    // On film (Lisa, 13 Dec 2026: "combine 'xxx work' of people with a video box next to it, like we did with marlene. apply
+    // to all"): work beside On film. Embeddable, checked with YouTube oEmbed 13 Dec 2026.
+    videos: [
+      { id: "gylGhU0j5D8", title: "The Pyramid Club on Night Flight (1983)" },
+      { id: "iSmi0pGxY5o", title: "The history of the Pyramid Club, part 6: Kennan Raines and Brian Butterick" },
+      { id: "qYX_EziH3-I", title: "Hattie Hathaway at the Pyramid Club's 7th birthday, Taboo on percussion" },
+      { id: "tKGyJzJUi3I", title: "\"We Started a Nightclub\": the birth of the Pyramid (Village Preservation)" },
+      { id: "kOyU3fZ5AxI", title: "Hattie Hathaway & Hapi Phace live at the Whitney (2015)" },
+      { id: "i4kKhGn654E", title: "Celebrating Hattie Hathaway (Howl! Arts)" },
+    ],
+    workVideos: {
+      "We Started a Nightclub (Pyramid book)": "tKGyJzJUi3I",
+    },
     said: [
       { episode: "s04e10", who: "Ann Magnuson", time: "00:47:39", quote: "Bobby Bradley and Brian Butterick put it together, and Kestutis Nakas helped a lot." },
       { episode: "s04e07", who: "Trey Speegle", time: "00:17:47", quote: "I was friends with Bobby Bradley and with Brian Butterick. They were the managers and they ran the Pyramid." },
@@ -140,6 +164,31 @@ export const MEMORIAM: Record<string, Memoriam> = {
     ],
     liftedUp: ["Jean-Michel Basquiat", "Christopher Makos", "Benjamin Liu", "Edie Sedgwick"],
     rooms: ["The Factory", "Studio 54", "Area", "Palladium", "Limelight"],
+    // On film (Lisa, 13 Dec 2026: "combine 'xxx work' of people with a video box next to it, like we did with marlene. apply
+    // to all"): work beside On film. Embeddable, checked with YouTube oEmbed 13 Dec 2026.
+    videos: [
+      { id: "n49ucyyTB34", title: "Andy Warhol interviewed in 1964" },
+      { id: "NZkjWW-mENk", title: "Andy on his pets, Thames Television (1976)" },
+      { id: "0aGt8lsTn98", title: "Andy Warhol's Fifteen Minutes on MTV" },
+      { id: "nnEAFshOUxA", title: "Andy with Bianca Jagger, Christopher Reeve and Boy George at the Palladium (1985)" },
+      { id: "xMpJswC4QXM", title: "Andy Warhol interviewed in 1986 (ITN)" },
+      { id: "zEDmwUxndqI", title: "Trash (1970) with Joe Dallesandro" },
+      { id: "qgifLGWfaH8", title: "Women in Revolt (1971) - trailer" },
+      { id: "HBmklYn79i0", title: "Andy Warhol's Bad (1977) - a clip" },
+      { id: "KR7Lv8XZtkk", title: "The Velvet Underground - Venus in Furs" },
+      { id: "PEoYvy0qi6k", title: "The story of Interview magazine" },
+      { id: "aeC76ncf66w", title: "The Andy Warhol Diaries (Netflix) - trailer" },
+      { id: "xSpDX-m2Xz0", title: "Andy Warhol's memorial service (1987)" },
+    ],
+    workVideos: {
+      "The Andy Warhol Diaries": "aeC76ncf66w",
+      "Interview magazine": "PEoYvy0qi6k",
+      "Trash": "zEDmwUxndqI",
+      "Women in Revolt": "qgifLGWfaH8",
+      "Bad (Andy Warhol's)": "HBmklYn79i0",
+      "Andy Warhol's Fifteen Minutes": "0aGt8lsTn98",
+      "The Velvet Underground": "KR7Lv8XZtkk",
+    },
     said: [
       { episode: "s05e06", who: "Christopher Makos", time: "00:44:40", quote: "Andy was like this sofa that was in New York City. It was a comfortable place to be, and he would never not be there." },
       { episode: "s05e06", who: "Christopher Makos", time: "00:28:45", quote: "In the end, just like everybody, Andy just wanted to be pretty." },
@@ -167,6 +216,24 @@ export const MEMORIAM: Record<string, Memoriam> = {
     ],
     liftedUp: ["Sex Pistols", "Bow Wow Wow", "Annabella Lwin", "Boy George", "Nick Egan"],
     rooms: ["SEX", "Area"],
+    // On film (Lisa, 13 Dec 2026: "combine 'xxx work' of people with a video box next to it, like we did with marlene. apply
+    // to all"): work beside On film. Embeddable, checked with YouTube oEmbed 13 Dec 2026.
+    videos: [
+      { id: "fa0utLMovg4", title: "The Sex Pistols' first gig in America (1978)" },
+      { id: "zGqV89o0L18", title: "Bow Wow Wow - I Want Candy, live (1983)" },
+      { id: "HCBN7lyLT4w", title: "Buffalo Gals" },
+      { id: "IDL73P6Hess", title: "Duck Rock, the 1984 documentary with Trevor Horn" },
+      { id: "4vRONkwLaDI", title: "Malcolm interviewed in 1984" },
+      { id: "Og3Px_7pL6I", title: "Deep in Vogue" },
+      { id: "1srOHylFkL4", title: "Malcolm McLaren - Renegades of Fashion" },
+    ],
+    workVideos: {
+      "Sex Pistols": "fa0utLMovg4",
+      "Bow Wow Wow": "zGqV89o0L18",
+      "Buffalo Gals": "HCBN7lyLT4w",
+      "Duck Rock": "IDL73P6Hess",
+      "Deep in Vogue": "Og3Px_7pL6I",
+    },
     said: [
       { episode: "s05e04", who: "Nick Egan", time: "00:17:57", quote: "If you spent any time in London, Malcolm was like a kind of a god. He was a cultural god." },
       { episode: "s05e04", who: "Nick Egan", time: "00:24:55", quote: "Trevor Horn asked him if he had a demo, and Malcolm didn't. He just gave him this Honduran merengue 78 and said, that's the demo." },
@@ -222,6 +289,21 @@ export const MEMORIAM: Record<string, Memoriam> = {
     ],
     liftedUp: ["Joey Arias", "John Sex"],
     rooms: ["New Wave Vaudeville", "Irving Plaza", "Mudd Club", "Fiorucci", "Xenon"],
+    // On film (Lisa, 13 Dec 2026: "combine 'xxx work' of people with a video box next to it, like we did with marlene. apply
+    // to all"): work beside On film. Embeddable, checked with YouTube oEmbed 13 Dec 2026.
+    videos: [
+      { id: "I4sMKzT1uME", title: "His 1978 debut at New Wave Vaudeville, Irving Plaza" },
+      { id: "PdlU8e9wBIE", title: "With David Bowie - The Man Who Sold the World (1979)" },
+      { id: "wZceLGCWwWg", title: "Klaus Nomi interviewed + Total Eclipse on German TV" },
+      { id: "9MhYI1DtCIo", title: "Simple Man (official video)" },
+      { id: "g7ZAXtUfDm4", title: "The Cold Song, live" },
+      { id: "3KiEP5Ctfk0", title: "The Nomi Song - trailer" },
+    ],
+    workVideos: {
+      "The Nomi Song": "3KiEP5Ctfk0",
+      "Klaus Nomi": "wZceLGCWwWg",
+      "Simple Man": "9MhYI1DtCIo",
+    },
     said: [
       { episode: "s01e10", who: "Joey Arias", context: "Joey on his first week in New York: coffee and cake, Callas and Elvis with his soul brother", time: "00:16:37", quote: "That first week, I met Klaus, who's a baker and an opera singer." },
       { episode: "s04e10", who: "Ann Magnuson", context: "Ann and Peter walk up to a stranger across the bar at Max's", time: "00:21:29", quote: "We went right up to this guy and said, who are you? Because you're the most interesting person here. And it was Klaus Nomi, Klaus Sperber." },
@@ -275,6 +357,12 @@ export const MEMORIAM: Record<string, Memoriam> = {
     ],
     liftedUp: [],
     rooms: ["Women's Wear Daily", "W magazine", "New York Post"],
+    // On film (Lisa, 13 Dec 2026: "combine 'xxx work' of people with a video box next to it, like we did with marlene. apply
+    // to all"): work beside On film. Embeddable, checked with YouTube oEmbed 13 Dec 2026.
+    videos: [
+      { id: "3K7LL6wwIGw", title: "What's My Line? with Suzy Knickerbocker on the panel (1966)" },
+      { id: "D52ks7-G0PA", title: "What's My Line? with Suzy Knickerbocker on the panel (1967)" },
+    ],
     also: { heading: "On the same beat", names: ["Liz Smith", "Cindy Adams", "William Norwich", "Michael Musto", "Page Six (New York Post)", "Michelangelo Signorile"] },
     said: [
       { episode: "s02e08", who: "Michelangelo Signorile", time: "00:27:01", quote: "Suzy was Aileen Mehle, the columnist who wrote the column in the Daily News that was all high society. She liked celebrities, though, too." },
@@ -303,6 +391,13 @@ export const MEMORIAM: Record<string, Memoriam> = {
     ],
     liftedUp: [],
     rooms: ["Newsday", "Cosmopolitan"],
+    // On film (Lisa, 13 Dec 2026: "combine 'xxx work' of people with a video box next to it, like we did with marlene. apply
+    // to all"): work beside On film. Embeddable, checked with YouTube oEmbed 13 Dec 2026.
+    videos: [
+      { id: "v785nQaFrY0", title: "The scoop on Liz Smith (60 Minutes)" },
+      { id: "-3go0m_zUPU", title: "Elaine Stritch and Liz Smith in conversation" },
+      { id: "triKZZcLuO0", title: "Iris Love and Liz Smith (2011)" },
+    ],
     said: [
       { episode: "s01e02", who: "Michael Musto", time: "00:22:30", quote: "He would enlighten me to people like Liz Smith, who was the big syndicated gossip columnist, and how she would closet celebrities." },
       { episode: "s02e08", who: "Michelangelo Signorile", time: "00:12:11", quote: "Sometimes we'd send Liz a whole page of stuff and she'd use all this great gossip and only give us one plug." },
@@ -329,6 +424,21 @@ export const MEMORIAM: Record<string, Memoriam> = {
     ],
     liftedUp: ["RuPaul", "Larry Tee", "Lahoma Van Zandt"],
     rooms: ["Downtown Dukes and Divas", "Pyramid Club", "World of Wonder"],
+    // On film (Lisa, 13 Dec 2026: "combine 'xxx work' of people with a video box next to it, like we did with marlene. apply
+    // to all"): work beside On film. Embeddable, checked with YouTube oEmbed 13 Dec 2026.
+    videos: [
+      { id: "itg0gwvwWD8", title: "Going to the first World of Wonder headquarters (1988)" },
+      { id: "duFc7g7TEzU", title: "Nelson Sullivan's World of Wonder: Pride (WOW Presents)" },
+      { id: "N6HvEQW69BU", title: "Susanne Bartsch and Billy Beyond at the Pyramid Club" },
+      { id: "6Mwl4r7FHKE", title: "The Tunnel in the 1980s" },
+      { id: "sY9LW3Npw-A", title: "Voguing at the Love Ball (1989)" },
+      { id: "SAhZBOh_mHI", title: "Nelson's BBC interview on Avenue A" },
+      { id: "6t0kPyTeZps", title: "Nelson's last tape, 3 July 1989" },
+    ],
+    workVideos: {
+      "Nelson Sullivan's World of Wonder": "duFc7g7TEzU",
+      "Nelson Sullivan's video diaries": "6t0kPyTeZps",
+    },
     said: [
       { episode: "s01e02", who: "Michael Musto", time: "00:38:17", quote: "Nelson, of course, is the brilliant late videographer who documented the 1980s. He had access. I would bring him everywhere I went." },
       { episode: "s01e02", who: "Michael Musto", time: "00:38:35", quote: "Lahoma and RuPaul all moved to New York and lived with Nelson. And Lady Bunny was part of that." },
@@ -357,6 +467,20 @@ export const MEMORIAM: Record<string, Memoriam> = {
     ],
     liftedUp: [],
     rooms: ["Mudd Club", "Club 57", "Fun Gallery", "Palladium"],
+    // On film (Lisa, 13 Dec 2026: "combine 'xxx work' of people with a video box next to it, like we did with marlene. apply
+    // to all"): work beside On film. Embeddable, checked with YouTube oEmbed 13 Dec 2026.
+    videos: [
+      { id: "WivuRBy2930", title: "Jean-Michel on graffiti (1983)" },
+      { id: "5k0qMxpeUSI", title: "Jean-Michel interviewed in 1985" },
+      { id: "ED1fL1YpPEs", title: "A rare Jean-Michel Basquiat interview (1986)" },
+      { id: "pZ6qzDnQzGI", title: "Downtown 81 - trailer" },
+      { id: "Z2ytkFDzdbk", title: "Jean-Michel Basquiat (1960-1988) by Paul Tschinkel" },
+      { id: "1FTauL9vn4E", title: "Jeffrey Deitch on Jean-Michel (c. 1988)" },
+      { id: "Ds8kJo25uZQ", title: "Inside King Pleasure, the family's Basquiat show" },
+    ],
+    workVideos: {
+      "Downtown 81": "pZ6qzDnQzGI",
+    },
     said: [
       { episode: "s02e11", who: "Richard Boch", time: "00:24:16", quote: "He was another one of those kids. They were still teenagers then. He was a sweet kid. He was always on the dance floor, always at the DJ booth asking what they were playing." },
       { episode: "s02e11", who: "Richard Boch", time: "00:24:38", quote: "We would bum-rush him out the door because he was spray painting the bathroom. He would come back the next day with a sad face with a little smirk attached to it. We would let him back in." },
@@ -440,6 +564,14 @@ export const MEMORIAM: Record<string, Memoriam> = {
     ],
     liftedUp: ["Johnny Dynell"],
     rooms: ["Mudd Club", "Danceteria", "Palladium"],
+    // On film (Lisa, 13 Dec 2026: "combine 'xxx work' of people with a video box next to it, like we did with marlene. apply
+    // to all"): work beside On film. Embeddable, checked with YouTube oEmbed 13 Dec 2026.
+    videos: [
+      { id: "iWa-hE8KeQk", title: "Haoui Montaug and Anita Sarko's No Entiendes at the Palladium" },
+      { id: "VwQiUHQrth8", title: "Haoui Montaug, Anita Sarko and Kristi Rose" },
+      { id: "Uhq5GqEdKwc", title: "Anita Sarko on being a DJ, a music management class" },
+      { id: "AJ2-5e_N__U", title: "Anita Sarko farewell" },
+    ],
     said: [
       { episode: "s01e02", who: "Michael Musto", time: "00:42:48", quote: "Anita, of course, was a legendary DJ as well as a writer. I loved her DJing because she wanted to elevate the crowd. She never pandered. She didn't care if they weren't dancing." },
       { episode: "s02e11", who: "Richard Boch", time: "00:35:46", quote: "No one could stop it like Anita. No one could clear a dance floor." },
@@ -467,6 +599,13 @@ export const MEMORIAM: Record<string, Memoriam> = {
     ],
     liftedUp: [],
     rooms: ["Mortimer's", "Metropolitan Museum of Art"],
+    // On film (Lisa, 13 Dec 2026: "combine 'xxx work' of people with a video box next to it, like we did with marlene. apply
+    // to all"): work beside On film. Embeddable, checked with YouTube oEmbed 13 Dec 2026.
+    videos: [
+      { id: "GgtwdrfYwRg", title: "Brooke Astor: her life and jewels" },
+      { id: "8JdUgZd8jHA", title: "The Last Mrs. Astor (Palm Beach Post)" },
+      { id: "EdFjReKIH0U", title: "Mrs. Astor (Rancho Mirage Writers Festival)" },
+    ],
     said: [
       { episode: "s06e08", who: "James St. James", time: "00:22:46", quote: "When he died, he left her a hundred million and said, your job is to spread it around and be Glinda the Good Witch of New York City. Which she was." },
       { episode: "s06e08", who: "William Norwich", time: "00:22:05", quote: "The hierarchy, the beehive, has always existed, and there's always been the queen. And Mrs. Astor found herself at the top of it." },
@@ -492,6 +631,19 @@ export const MEMORIAM: Record<string, Memoriam> = {
     ],
     liftedUp: [],
     rooms: ["The Factory", "Max's Kansas City"],
+    // On film (Lisa, 13 Dec 2026: "combine 'xxx work' of people with a video box next to it, like we did with marlene. apply
+    // to all"): work beside On film. Embeddable, checked with YouTube oEmbed 13 Dec 2026.
+    videos: [
+      { id: "OW69K9ZYtys", title: "Edie's Screen Test for Andy Warhol" },
+      { id: "xe1qWteeEhk", title: "Edie Sedgwick interviewed" },
+      { id: "Kd-I4vbz7ps", title: "Edie in the PBS American Masters Andy Warhol documentary" },
+      { id: "ryLkY3bzSCg", title: "Ciao! Manhattan - trailer" },
+      { id: "_ncizrSojkU", title: "Edie: Girl on Fire (2010)" },
+    ],
+    workVideos: {
+      "Ciao! Manhattan": "ryLkY3bzSCg",
+      "Edie: An American Biography": "_ncizrSojkU",
+    },
     said: [
       { episode: "s06e01", who: "James St. James", time: "00:03:44", quote: "I was obsessed with Edie Sedgwick. I was obsessed with the idea of It Girls. And I thought, well, why can't there be It Boys?" },
       { episode: "s01e03", who: "James St. James", time: "00:06:30", quote: "I was looking for someone to be Edie to my Andy." },
@@ -518,6 +670,14 @@ export const MEMORIAM: Record<string, Memoriam> = {
     ],
     liftedUp: ["Stephen Saban", "Michael Musto", "Michael Schmidt", "Bill Cunningham"],
     rooms: ["Details", "SoHo Weekly News", "Love Ball"],
+    // On film (Lisa, 13 Dec 2026: "combine 'xxx work' of people with a video box next to it, like we did with marlene. apply
+    // to all"): work beside On film. Embeddable, checked with YouTube oEmbed 13 Dec 2026.
+    videos: [
+      { id: "Bs3gsKkQfxI", title: "The rise and fall of Details magazine" },
+    ],
+    workVideos: {
+      "Details": "Bs3gsKkQfxI",
+    },
     said: [
       { episode: "s02e06", who: "Michael Schmidt", time: "00:08:47", quote: "The crowds part, and Annie saunters in, because Annie was the queen of us all, running Details Magazine." },
       { episode: "s02e06", who: "Michael Schmidt", time: "00:08:27", quote: "It was Annie Flanders. And she said, would you like to come inside? I was 19, 20, something like that. And she grabs me by the hand." },
@@ -574,6 +734,18 @@ export const MEMORIAM: Record<string, Memoriam> = {
     ],
     liftedUp: ["Michael Musto"],
     rooms: ["Studio 54", "Midnight Cowboy"],
+    // On film (Lisa, 13 Dec 2026: "combine 'xxx work' of people with a video box next to it, like we did with marlene. apply
+    // to all"): work beside On film. Embeddable, checked with YouTube oEmbed 13 Dec 2026.
+    videos: [
+      { id: "vS2IdfBkkj0", title: "Midnight Cowboy (1969) - trailer" },
+      { id: "CqSZxCmxc5w", title: "Midnight Cowboy: controversy and acclaim (interviews)" },
+      { id: "O_auMUZ0fxU", title: "Sylvia on Andy Warhol, Joe Dallesandro and Nico" },
+      { id: "6WiIJQojm04", title: "Nelson Sullivan's friend, Sylvia Miles" },
+      { id: "8qZw9CmdCdQ", title: "Wall Street (1987) - trailer" },
+    ],
+    workVideos: {
+      "Wall Street": "8qZw9CmdCdQ",
+    },
     said: [
       { episode: "s01e02", who: "Michael Musto", time: "00:09:07", quote: "Nobody worked a room like Sylvia, and she knew everyone. She introduced me to Bob Colacello. As a result, I started writing for Interview." },
       { episode: "s01e02", who: "Michael Musto", time: "00:48:57", quote: "She didn't like that he called her a gatecrasher in a review. She never crashed. She was invited to everything." },
@@ -665,6 +837,23 @@ export const MEMORIAM: Record<string, Memoriam> = {
     ],
     liftedUp: [],
     rooms: ["Club 57", "Pyramid Club", "Mudd Club", "Palladium", "Mondo New York"],
+    // On film (Lisa, 13 Dec 2026: "combine 'xxx work' of people with a video box next to it, like we did with marlene. apply
+    // to all"): work beside On film. Embeddable, checked with YouTube oEmbed 13 Dec 2026.
+    videos: [
+      { id: "EZUKkaNsBLI", title: "The amazing John Sex, interviewed in 1986" },
+      { id: "Yw0wBPnjpp8", title: "Hustle with My Muscle (1986)" },
+      { id: "3BEEA2-LSkQ", title: "Rock Your Body" },
+      { id: "KXpJ0bM5zbM", title: "The Cars - Hello Again (John Sex in the video)" },
+      { id: "WBgFK83tysU", title: "Mondo New York - trailer" },
+      { id: "e4zDaWVtdnk", title: "Kestutis Nakas, John Sex and Wendy Wild" },
+      { id: "N4b5fY2-bpU", title: "John Sex, a profile" },
+    ],
+    workVideos: {
+      "John Sex – 'Hustle with My Muscle'": "Yw0wBPnjpp8",
+      "John Sex – 'Rock Your Body'": "3BEEA2-LSkQ",
+      "The Cars – 'Hello Again' video": "KXpJ0bM5zbM",
+      "Mondo New York": "WBgFK83tysU",
+    },
     said: [
       { episode: "s04e07", who: "James St. James", time: "00:40:51", quote: "There needs to be a John Sex retrospective or documentary, because he was the king of downtown with that hair, and he was such a nice, friendly, fun guy." },
       { episode: "s04e07", who: "Trey Speegle", time: "00:40:32", quote: "John was really fun and really funny." },
