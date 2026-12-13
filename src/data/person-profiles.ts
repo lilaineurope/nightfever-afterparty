@@ -53,8 +53,8 @@ export type PersonProfile = {
   workFirst?: string[];
   /** Works shown in a group of their own (work name -> group heading), e.g. World of Wonder as "Production company". */
   workGroup?: Record<string, string>;
-  /** The work box shows only its heading "<first>'s work", without the "What <first> made, wrote..." line under it (Lisa,
-   *  13 Dec 2026, Bianca Del Rio: "just say bianca's work without the subtitle"). */
+  /** No longer needed: since 13 Dec 2026 (Lisa, baseline) no work box on any page has the subtitle line under its
+   *  heading. Was Bianca Del Rio's "just say bianca's work without the subtitle". */
   workNoNote?: boolean;
   /** "<first> on tour" box (Lisa, 13 Dec 2026, Bianca Del Rio): coming shows, tickets and the person's own site. */
   tour?: PersonTour;
