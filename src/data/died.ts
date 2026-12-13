@@ -2,6 +2,7 @@
 // isn't he? run a full check for all people"). Their polaroid outline is black like In memoriam people, and Hall of
 // Fame frames follow. Checked against Wikidata date of death (P570), 3 Dec 2026; scene people from obituaries and our own sources (Mac web check, 3 Dec 2026).
 export const DIED: ReadonlySet<string> = new Set([
+  "adolf-hitler",
   "afrika-bambaataa",
   "ahmet-ertegun",
   "akira-kurosawa",

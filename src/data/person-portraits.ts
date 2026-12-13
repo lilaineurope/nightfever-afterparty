@@ -1999,6 +1999,8 @@ import sugarRayRobinsonPhoto from "@/assets/people/sugar-ray-robinson-photo.webp
 import sugarRayRobinsonPolaroid from "@/assets/people/sugar-ray-robinson-polaroid.webp";
 import geneKellyPhoto from "@/assets/people/gene-kelly-photo.webp";
 import geneKellyPolaroid from "@/assets/people/gene-kelly-polaroid.webp";
+import adolfHitlerPhoto from "@/assets/people/adolf-hitler-photo.webp";
+import adolfHitlerPolaroid from "@/assets/people/adolf-hitler-polaroid.webp";
 import harveyFiersteinPhoto from "@/assets/people/harvey-fierstein-photo.webp";
 import harveyFiersteinPolaroid from "@/assets/people/harvey-fierstein-polaroid.webp";
 import billyPrestonPhoto from "@/assets/people/billy-preston-photo.webp";
@@ -3150,6 +3152,7 @@ export const PERSON_PORTRAITS: Record<string, PersonPortrait> = {
   "josephine-baker": { photo: josephineBakerPhoto, polaroid: josephineBakerPolaroid, focus: "30%", credit: "Illustration made with Gemini, not a photo" },
   "sugar-ray-robinson": { photo: sugarRayRobinsonPhoto, polaroid: sugarRayRobinsonPolaroid, focus: "30%", credit: "Illustration made with Gemini, not a photo" },
   "gene-kelly": { photo: geneKellyPhoto, polaroid: geneKellyPolaroid, focus: "30%", credit: "Illustration made with Gemini, not a photo" },
+  "adolf-hitler": { photo: adolfHitlerPhoto, polaroid: adolfHitlerPolaroid, focus: "30%", credit: "Photo: Walter H. Kanzler Guns & Militaria (dealer listing). Nazi-era glass Christmas ornament in the shape of his head" },
   "harvey-fierstein": { photo: harveyFiersteinPhoto, polaroid: harveyFiersteinPolaroid, focus: "30%", credit: "Illustration made with Gemini, not a photo" },
   "billy-preston": { photo: billyPrestonPhoto, polaroid: billyPrestonPolaroid, focus: "30%", credit: "Illustration made with Gemini, not a photo" },
   "phyllis-diller": { photo: phyllisDillerPhoto, polaroid: phyllisDillerPolaroid, focus: "30%", credit: "Illustration made with Gemini, not a photo" },
