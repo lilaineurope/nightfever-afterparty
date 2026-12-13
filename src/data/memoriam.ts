@@ -35,6 +35,10 @@ export type Memoriam = {
   /** No "In the episodes" list: the quote wall already shows every moment (Lisa, 13 Dec 2026, Marlene Dietrich: "that is a
    *  double, drop in the episodes, we have the quotes already"). */
   noEpisodeList?: boolean;
+  /** Their work next to On film, right under the story box (Lisa, 13 Dec 2026, Marlene Dietrich: "move marlene work below
+   *  marlene storyline combine it with marlene on film box"); `workVideos` gives a work card its ▶ (a video of On film). */
+  workByFilm?: boolean;
+  workVideos?: Record<string, string>;
   memorial?: { label: string; href: string };
   // "Read more" on the name card instead of the Google search, when there is no Wikipedia article (Lisa, 4 Nov 2026).
   readMore?: { label: string; href: string };
@@ -3189,6 +3193,16 @@ export const MEMORIAM: Record<string, Memoriam> = {
       { id: "qrNeTjVvRdA", title: "Marlene on sex symbols (Blank on Blank)" },
     ],
     noEpisodeList: true,
+    workByFilm: true,
+    workVideos: {
+      "Der blaue Engel": "GYXg7LlzyO8",
+      "Marlene Dietrich – 'Falling in Love Again'": "GYXg7LlzyO8",
+      "Destry Rides Again": "Vu3bd6e815k",
+      "Marlene Dietrich – 'Lili Marleen'": "zPxEstCY0Ps",
+      "Witness for the Prosecution": "GMlJfiA2u7Y",
+      "Just a Gigolo": "yyvECYtrhDM",
+      "Marlene (1984 film)": "Aka-E16zDvE",
+    },
     playlist: "https://www.youtube.com/playlist?list=PLWNQEz4H5YgQ",
     wikidata: "https://www.wikidata.org/wiki/Q4612",
   },
