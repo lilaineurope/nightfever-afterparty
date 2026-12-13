@@ -74,3 +74,33 @@ test("cleanStory leaves out 'covered on the ... page' notes", async () => {
   const { cleanStory } = await import("../lib/seo");
   assert.equal(cleanStory("Fenton and Randy's band. No page of their own; covered on the WOW page"), "Fenton and Randy's band.");
 });
+
+// Search pages, 13 Dec 2026: Library poster titles never lose a name to "…" - the kind of piece goes first, then the
+// title stays whole.
+test("long poster titles keep every name, dropping the kind of piece first", async () => {
+  const { pieceTitles, siteTitle } = await import("../lib/seo");
+  assert.equal(
+    siteTitle(pieceTitles('Benefit for "The Long Island Four" starring Klaus Nomi, flyer, 1980')),
+    'Benefit for "The Long Island Four" starring Klaus Nomi, 1980',
+  );
+  const pride = siteTitle(pieceTitles("Dancing into Pride Weekend, with the One Nation Under God screening, card, Limelight, 1991"));
+  assert.equal(pride, "Dancing into Pride Weekend, with the One Nation Under God screening, Limelight, 1991");
+  assert.equal(
+    siteTitle(pieceTitles("Strange Party, with Klaus Nomi and Tseng Kwong Chi, tri-fold card, Danceteria, 1982")),
+    "Strange Party, with Klaus Nomi and Tseng Kwong Chi, Danceteria, 1982",
+  );
+  // A title that fitted before stays as it was.
+  assert.equal(siteTitle(pieceTitles("Club She card, Tunnel, 1987")), "Club She card, Tunnel, 1987 | Night Fever AFTERPARTY");
+});
+
+// Search pages, 13 Dec 2026: the guest's own Wikipedia/Wikidata pages in the episode page markup.
+test("guest sameAs pages belong to an episode and are Wikipedia or Wikidata", async () => {
+  const { GUEST_SAME_AS, episodeHead } = await import("../lib/seo");
+  const ids = new Set(episodes.map((e) => e.id));
+  for (const [id, urls] of Object.entries(GUEST_SAME_AS)) {
+    assert.ok(ids.has(id), `${id} is not an episode`);
+    for (const u of urls) assert.match(u, /^https:\/\/(en\.wikipedia\.org\/wiki\/|www\.wikidata\.org\/wiki\/Q\d+$)/, u);
+  }
+  const ld = JSON.stringify(episodeHead("s04e06", 300));
+  assert.ok(ld.includes("Lauren_Ezersky") && ld.includes("Q6500208"), "Lauren's sameAs missing from the page markup");
+});
