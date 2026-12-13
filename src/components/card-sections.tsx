@@ -58,7 +58,7 @@ function GuestBox({ g, faces }: { g: Guest | undefined; faces: CardView["faces"]
   );
 }
 
-/** "Connections (aka the gang)": its own box at the foot of the card, or (inside) the right half of a person's or In
+/** "Connections" (no "(aka the gang)" since Lisa, 13 Dec 2026: "drop (aka the gang) just keep connections"): its own box at the foot of the card, or (inside) the right half of a person's or In
  *  memoriam story box, next to the story (Lisa, 29 Nov 2026: "move connections next to grandmaster box", "move connection
  *  next to story" on Linda Evangelista). */
 export function ConnectionsBox({ v, inside = false }: { v: Pick<CardView, "connections" | "faces">; inside?: boolean }) {
@@ -75,10 +75,10 @@ export function ConnectionsBox({ v, inside = false }: { v: Pick<CardView, "conne
       ))}
     </div>
   );
-  if (inside) return <div className="[&:not(:first-child)]:mt-6"><h2 className={h}>Connections (aka the gang)</h2>{groups}</div>;
+  if (inside) return <div className="[&:not(:first-child)]:mt-6"><h2 className={h}>Connections</h2>{groups}</div>;
   return (
     <section className="rounded-2xl border border-border bg-card p-6">
-      <h2 className={h}>Connections (aka the gang)</h2>
+      <h2 className={h}>Connections</h2>
       {groups}
     </section>
   );
@@ -86,11 +86,11 @@ export function ConnectionsBox({ v, inside = false }: { v: Pick<CardView, "conne
 
 /** The Connections groups as separate blocks for a living person's story box, so the box can move whole groups to the
  *  shorter column (living people baseline, Lisa 9 Dec 2026: "make sure the two columns are balanced, if one is longer than
- *  the other, then move a section to the other side"). The first block carries the "Connections (aka the gang)" heading. */
+ *  the other, then move a section to the other side"). The first block carries the "Connections" heading. */
 export function connectionBlocks(v: Pick<CardView, "connections" | "faces">): ReactNode[] {
   return v.connections.map((g, i) => (
     <div key={g.heading}>
-      {i === 0 && <h2 className={`${h} mb-2`}>Connections (aka the gang)</h2>}
+      {i === 0 && <h2 className={`${h} mb-2`}>Connections</h2>}
       <h3 className="text-[11px] font-semibold uppercase tracking-[0.18em] text-muted-foreground">{g.heading}</h3>
       <SlugPile items={g.items} faces={v.faces} boxes uniform kind={PILE_KIND[g.heading] ?? "work"} />
     </div>
