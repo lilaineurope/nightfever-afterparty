@@ -717,6 +717,25 @@ const bb: ClubNight = {
   footage: [
     { id: "1jwBImEgilQ", title: "Lypsinka at \"Boybar\" in NYC, 1993" },
   ],
+  // Boy Bar's stage on tape (Lisa, 13 Dec 2026, contact sheet 2): 15 of the 17 clips found, embedded only. C6 and C16 left
+  // out (flagged on the sheet); Lypsinka stays in On film above.
+  stageClips: [
+    { id: "zdGv0iaNO9s", title: "International Chrysis - nightclub show at Boy Bar", who: ["International Chrysis"] },
+    { id: "i4_aBFBOQss", title: "Lady Bunny & Lahoma at Boy Bar", who: ["Lady Bunny", "Lahoma Van Zandt"] },
+    { id: "R7mCRMCLjNU", title: "Glamamore as Leona Helmsley, Boy Bar 1989", who: ["Matthew Glamorre"], start: 14 },
+    { id: "pWPJwk6H0yI", title: "Afrodite - Ain't No Way", start: 8 },
+    { id: "42TYoB9sNd0", title: "Sister Cody Ravioli - I Honestly Love You, Boy Bar 1993", who: ["Cody Ravioli"], start: 20 },
+    { id: "URxxI7LD8YM", title: "Miss Guy - You Make Me Feel Like Dancing, Boy Bar 1993", who: ["Miss Guy"] },
+    { id: "dJ52tHANb44", title: "Flotilla DeBarge at Boy Bar, 1993" },
+    { id: "rHr6ey86LjU", title: "Sweetie at Boy Bar, 1993" },
+    { id: "lZAUtQD3Ltg", title: "Lina - U Got Me Up, Boy Bar 1993" },
+    { id: "fEyHpJfkk7E", title: "Varla Jean Merman - Mayonnaise, Mayonnaise, Boy Bar 1993", who: ["Varla Jean Merman"] },
+    { id: "5VFALzlsDbU", title: "Varla Jean Merman show at Boy Bar, 1993 (part 1)", who: ["Varla Jean Merman"] },
+    { id: "5Bzw98lknPQ", title: "Varla Jean Merman show at Boy Bar, 1993 (part 3)", who: ["Varla Jean Merman"] },
+    { id: "ifzc7JusFEM", title: "Varla Jean Merman show at Boy Bar, 1993 (part 4) - Cry Me a River", who: ["Varla Jean Merman"] },
+    { id: "eYTOjeDRtWw", title: "Club Kid fashion show at Boy Bar, early 90s", start: 5 },
+    { id: "RMB-yh7pNok", title: "International Chrysis describes \"Kai Kai\"", who: ["International Chrysis"] },
+  ],
   sources: [
     { key: "A", label: "Night Fever S03E10 - Miss Guy (her first night at Boy Bar, her first shows)", href: "https://nightfever-afterparty.com/episodes/s03e10" },
     { key: "B", label: "Night Fever S06E03 - Chi Chi Valenti & Johnny Dynell (Johnny: 'I was the DJ at the Boy Bar')", href: "https://nightfever-afterparty.com/episodes/s06e03" },

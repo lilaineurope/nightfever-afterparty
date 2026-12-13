@@ -609,7 +609,7 @@ export const CLUB_PROFILES: Record<string, ClubProfile> = {
       ["1990s", "Miss Boy Bar crowns go to Shannon, Perfidia, Zaldy and more"],
       ["15 Sep 1994", "Boy Bar reopens; Jillian Jonas photographs its shows all year"],
     ],
-    stage: ["Connie Fleming", "Miss Guy", "Zaldy", "Lady Bunny", "Lypsinka", "Sherry Vine", "Raven O", "Varla Jean Merman", "Coco Peru", "International Chrysis", "Kevin Aviance", "Chi Chi Valenti & Johnny Dynell", "Ernie Glam", "Nora Burns"],
+    stage: ["Connie Fleming", "Miss Guy", "Zaldy", "Lady Bunny", "Lypsinka", "Sherry Vine", "Raven O", "Varla Jean Merman", "Coco Peru", "International Chrysis", "Kevin Aviance", "Chi Chi Valenti & Johnny Dynell", "Ernie Glam", "Nora Burns", "Lahoma Van Zandt", "Matthew Glamorre", "Cody Ravioli"],
     rooms: ["Pyramid Club", "Club 57", "Wigstock", "Limelight", "The Tunnel"],
     said: [
       { episode: "s02e05", who: "Connie Fleming", time: "00:13:19", quote: "'But you're going to be in the shows.' And the train pulled off... I went to the first rehearsal. I was super, super, super nervous and ran downstairs, threw up a little bit, I think, and then ran back up." },
