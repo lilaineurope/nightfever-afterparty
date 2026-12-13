@@ -23,6 +23,29 @@ export type PersonTour = {
   dates: [string, string, string][];
 };
 
+/** An organisation page as a zine front page with a family tree (Lisa, 13 Dec 2026, House of Magnifique: "option d but i want
+ *  a family tree", picked "d2"): masthead, the lead photo (a REAL photo of a room or ball the house walked, from that page's
+ *  portrait - never a drawn one), the story with one guest quote pulled out, and the family tree beside it (house mother /
+ *  father on top, the children under them), then the other houses on the floor in a film strip, Headlines (the story
+ *  timeline), the other quotes and Where to find them (rooms, clubs, balls). Every name is an A–Z name. */
+export type OrgHouse = {
+  /** The paper's name across the top, e.g. "The Magnifiques". */
+  masthead: string;
+  /** Dateline: kind, place and years ("Voguing house", "New York", "Late 80s"). */
+  kind: string;
+  where: string;
+  when: string;
+  /** The A–Z slug whose real photo leads the front page (a person portrait or club photo with a credit). */
+  lead: string;
+  /** Which quote in `said` is pulled out on the front page (the rest stay in "What the guests say"). */
+  pull: number;
+  /** The tree: [A–Z name, role]. Parents first (mother, father, founders), then the children of the house. */
+  parents: [string, string][];
+  children: [string, string][];
+  /** The other houses on the floor (sister houses, rivals at the same balls). */
+  houses: string[];
+};
+
 export type PersonProfile = {
   /** "Kim's story" - used when the first name isn't what people call them. */
   first?: string;
@@ -58,6 +81,8 @@ export type PersonProfile = {
   workNoNote?: boolean;
   /** "<first> on tour" box (Lisa, 13 Dec 2026, Bianca Del Rio): coming shows, tickets and the person's own site. */
   tour?: PersonTour;
+  /** Organisation pages: the zine front page with the family tree (OrgHouse). */
+  house?: OrgHouse;
   /** A Jukebox box (Lisa, 28 Nov 2026, petting zoo party: "add to petting zoo page, the jukebox"): no film of the night
    *  exists, so the page turns on the AFTERPARTY Jukebox of the episode it comes from (/jukebox?afterparty=<id>). */
   jukebox?: string;
@@ -4012,6 +4037,19 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
     ],
     liftedUp: ["Luis Xtravaganza Camacho", "Jose Xtravaganza", "Venus Xtravaganza", "David Ian Xtravaganza"],
     rooms: ["Sound Factory", "Love Ball", "Red Zone", "Voguing", "Paris Is Burning"],
+    // The zine front page with the family tree (Lisa, 13 Dec 2026, "d2"): Angie founded it with Hector in 1982 and was its
+    // mother; the children as the story and the episodes name them.
+    house: {
+      masthead: "The Xtravaganzas",
+      kind: "Ballroom house",
+      where: "New York",
+      when: "Since 1982",
+      lead: "sound-factory",
+      pull: 0,
+      parents: [["Angie Xtravaganza", "House mother"], ["Hector Xtravaganza", "House father · founder"]],
+      children: [["Luis Xtravaganza Camacho", "Danced for Madonna"], ["Jose Xtravaganza", "Danced for Madonna"], ["Venus Xtravaganza", "Paris Is Burning"], ["David Ian Xtravaganza", "Child of the house"]],
+      houses: ["House of Magnifique", "House of Ninja", "House of LaBeija", "House of Omni", "House of Dupree"],
+    },
     also: { heading: "The family", names: ["Angie Xtravaganza", "Hector Xtravaganza", "Willi Ninja", "Junior Vasquez", "Madonna", "Chi Chi Valenti & Johnny Dynell", "Nations"] },
     said: [
       { episode: "s01e08", who: "Luis Xtravaganza Camacho", time: "00:09:09", context: "Luis on joining the House of Xtravaganza", quote: "They were mostly Latino house in a world where there was a lot of African-American houses, which is great. We stood out, and for that fact, we had to push harder, work harder, be fiercer to get noticed." },
@@ -4052,6 +4090,19 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
     ],
     liftedUp: ["Michelle Visage"],
     rooms: ["Christopher Street", "Love Ball", "Red Zone", "Sound Factory", "Voguing"],
+    // The zine front page with the family tree (Lisa, 13 Dec 2026, "d2"). Roles as the episodes tell them: Cesar her house
+    // father (S2E1), Michelle walked Fem Queen Vogue at her first ball (S2E1); James remembers Miguel and Frankie at Red Zone (S6E6).
+    house: {
+      masthead: "The Magnifiques",
+      kind: "Voguing house",
+      where: "New York",
+      when: "Late 80s",
+      lead: "voguing",
+      pull: 0,
+      parents: [["Cesar Valentino", "House father"]],
+      children: [["Michelle Visage", "Fem Queen Vogue"], ["Miguel Magnifique", "At Red Zone"], ["Frankie Magnifique", "At Red Zone"]],
+      houses: ["House of Xtravaganza", "House of Ninja", "House of Omni", "House of Adonis", "House of Pendavis"],
+    },
     also: { heading: "The Magnifiques and the other houses", names: ["Cesar Valentino", "Michelle Visage", "Miguel Magnifique", "Frankie Magnifique", "Jerome Pendavis", "House of Xtravaganza", "House of Ninja", "Willi Ninja", "House of Omni", "House of Adonis", "Paris Is Burning"] },
     said: [
       { episode: "s02e01", who: "Michelle Visage", time: "00:13:14", context: "Michelle on the piers, when the Magnifiques saw her", quote: "And I didn't know what it was, but I knew that I wanted to be a part of the house. Everybody wanted to be an Xtravaganza. Xtravaganza paid me no mind, but the Magnifiques saw me and I was like, yeah, I want to do this." },

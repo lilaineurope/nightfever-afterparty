@@ -28,6 +28,7 @@ import { ClubLibrary, EventLibrary } from "@/components/club-library";
 import { ClubCrowd } from "@/components/club-crowd";
 import { SaidWall } from "@/components/said-wall";
 import { PersonProfileSections } from "@/components/person-profile";
+import { OrgZine } from "@/components/org-zine";
 import { DiarySections } from "@/components/diary";
 import { ColumnIndex } from "@/components/column-index";
 import { TheirTapes, TheirWork } from "@/components/their-work";
@@ -253,6 +254,9 @@ function EntityPage() {
   // MUSIC PAGES (Lisa, 11 Dec 2026, The Fabulous Pop Tarts: "we need to build poptarts properly first"): a band with its
   // records on file gets its LP sleeve taped into the header (styleguide: music = LP), its facts and story on the name card.
   const lpHead = !pic && !cover && e.category === "Music" && profile?.records?.length ? (profile.records.find((r) => r.head) ?? profile.records[0]) : undefined;
+  // ORGANISATION PAGES (Lisa, 13 Dec 2026, option D2): a house with its family on file is a zine front page with its
+  // family tree, in place of the A–Z header and the story box.
+  const zine = profile?.house && e.house && !profileOnTop && !club ? { m: profile as typeof profile & { house: NonNullable<typeof profile.house> }, v: e.house } : undefined;
   const storyInHead = profile && !profileOnTop && !mem && !club && (e.category === "Person" || !!lpHead) ? profile.story : undefined;
   // LIVING PEOPLE BASELINE, rule 4 (Lisa, 5 Dec 2026, Lahoma: "add a youtube video box next to it [the work box] ... and add
   // that little pink play button to the work box item"): "<first> on film" stands beside the work box, the tiles' ▶ play in it.
@@ -315,7 +319,7 @@ function EntityPage() {
           years={nightPage.years}
         />
       )}
-      {!clubHead && !nightHead && !eventHead && <section
+      {!clubHead && !nightHead && !eventHead && !zine && <section
         className={`${pic ? "card-head card-head-photo px-4" : cover || lpHead || bookHead ? "card-head card-head-cover px-4" : placeMap ? "card-head card-head-place px-4" : "card-head px-4"}`}
         style={
           placeMap ? undefined : (pic
@@ -572,7 +576,9 @@ function EntityPage() {
             read={e.eventLib?.own?.reads.length ? <ClubLibrary v={{ posters: [], reads: e.eventLib.own.reads }} name={e.name} /> : undefined}
           />
         )}
-        {profile && (profileOnTop ? (
+        {zine ? (
+          <OrgZine m={zine.m} v={zine.v} name={e.name} faces={e.faces} more={e.saidMore ?? []} events={e.events} crowd={e.connections.find((g) => g.heading === "People")?.items ?? []} side={connectionBlocks({ ...e, connections: e.connections.filter((g) => g.heading !== "People") })} />
+        ) : profile && (profileOnTop ? (
           <PersonProfileSections m={profile} name={e.name} faces={e.faces} saidOnTop part="media" />
         ) : (
           // The official site box at the top of the story box's right column on living person pages (Lisa, 13 Dec 2026, option B).
