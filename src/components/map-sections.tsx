@@ -167,7 +167,14 @@ export function BringUsHome({ m }: { m: MapHome }) {
  *  map box of its own. */
 const useFitIso = typeof window === "undefined" ? useEffect : useLayoutEffect;
 
-export function RoomsMapSection({
+/** No box when nothing in it is in New York (Lisa, 13 Dec 2026, Marlene Dietrich: "drop this" - "<first>'s New York" held
+ *  only "Further away: Berlin (Berlin), Hollywood (Los Angeles)..."). Nine pages had such a box. */
+export function RoomsMapSection(props: Parameters<typeof RoomsMapBox>[0]) {
+  if (!props.r.stops.length && !props.r.home.length) return null;
+  return <RoomsMapBox {...props} />;
+}
+
+function RoomsMapBox({
   r,
   first,
   title,
@@ -399,7 +406,7 @@ export function RoomsMapSection({
                   >
                     {x.name}
                   </Link>
-                  <span className="text-muted-foreground"> ({x.area})</span>
+                  {x.area && x.area !== x.name && <span className="text-muted-foreground"> ({x.area})</span>}
                 </span>
               ))}
             </p>
