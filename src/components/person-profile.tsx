@@ -1,4 +1,5 @@
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useState, type ReactNode } from "react";
+import { pileChunks, SplitColumns } from "@/components/split-columns";
 import { Link } from "@tanstack/react-router";
 import { Timestamp } from "@/components/episode-player";
 import { NamePile } from "@/components/name-pile";
@@ -142,7 +143,7 @@ export function PersonProfileSections({ m, name, faces, more = [], saidOnTop = f
             usual placeholder box (initials in the white frame, `boxes`), and the missing polaroid is reported to the coordinator.
             Lisa, 9 Dec 2026 (RuPaul): every round chip is a standard box, and the two columns stay level - whole sections move
             to the shorter side (BalancedColumns). */}
-        <BalancedColumns
+        <SplitColumns
           blocks={[
             <div key="story">
               <h2 className={h}>{first}'s story</h2>
@@ -167,12 +168,14 @@ export function PersonProfileSections({ m, name, faces, more = [], saidOnTop = f
                 <NamePile names={m.liftedUp} faces={faces} boxes uniform />
               </div>
             ),
-            m.rooms.length > 0 && (
-              <div key="rooms">
-                <h2 className={h}>{first}'s rooms &amp; nights</h2>
-                <NamePile names={m.rooms} faces={faces} boxes uniform kind="place" />
-              </div>
-            ),
+            // "<first>'s rooms & nights" (Lisa, 13 Dec 2026): one box for rooms, clubs, places and nights, in pieces of 12 so
+            // part of a long pile can move to the other column.
+            ...pileChunks("rooms", m.rooms, 12, <h2 className={h}>{first}'s rooms &amp; nights</h2>, (part, top) => (
+              <>
+                {top && <h2 className={h}>{first}'s rooms &amp; nights</h2>}
+                <NamePile names={part} faces={faces} boxes uniform kind="place" />
+              </>
+            )),
             m.also && m.also.names.length > 0 && (
               <div key="also">
                 <h2 className={h}>{m.also.heading}</h2>
@@ -259,38 +262,3 @@ function ProfileJukebox({ episode, first }: { episode: string; first: string }) 
   );
 }
 
-/** The story box's two columns, level (living people baseline, Lisa 9 Dec 2026: "make sure the two columns are balanced, if
- *  one is longer than the other, then move a section to the other side"). The sections stay in reading order - the story
- *  first, top to bottom, left column then right - and the cut between the columns goes where they come out most even.
- *  The server guesses the cut from the section sizes; the browser measures the real heights and moves it if needed. Below md
- *  the columns are display: contents, so a phone reads one column in order. */
-function BalancedColumns({ blocks }: { blocks: ReactNode[] }) {
-  const refs = useRef<(HTMLDivElement | null)[]>([]);
-  const [cut, setCut] = useState(() => Math.max(1, Math.min(blocks.length - 1, Math.ceil(blocks.length / 2))));
-  useEffect(() => {
-    const measure = () => {
-      if (window.innerWidth < 768 || blocks.length < 2) return;
-      const hs = refs.current.slice(0, blocks.length).map((el) => el?.offsetHeight ?? 0);
-      const gap = 24;
-      const sum = (a: number[]) => a.reduce((x, y) => x + y, 0) + gap * Math.max(0, a.length - 1);
-      let best = cut, bestMax = Infinity;
-      for (let k = 1; k < blocks.length; k++) {
-        const max = Math.max(sum(hs.slice(0, k)), sum(hs.slice(k)));
-        if (max < bestMax - 1) { bestMax = max; best = k; }
-      }
-      if (best !== cut) setCut(best);
-    };
-    measure();
-    window.addEventListener("resize", measure);
-    return () => window.removeEventListener("resize", measure);
-  }, [blocks.length, cut]);
-  const col = (from: number, to: number) => blocks.slice(from, to).map((b, j) => (
-    <div key={from + j} ref={(el) => { refs.current[from + j] = el; }}>{b}</div>
-  ));
-  return (
-    <>
-      <div className="flex flex-col gap-6 max-md:contents">{col(0, cut)}</div>
-      {cut < blocks.length && <div className="flex flex-col gap-6 max-md:contents">{col(cut, blocks.length)}</div>}
-    </>
-  );
-}

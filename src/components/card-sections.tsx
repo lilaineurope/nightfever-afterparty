@@ -11,6 +11,7 @@ import { EntityText } from "@/components/entity-text";
 import { EntityLink } from "@/components/entity-link";
 import { NamePile, SlugPile, type BlankKind } from "@/components/name-pile";
 import type { ReactNode } from "react";
+import { pileChunks } from "@/components/split-columns";
 
 // The A–Z card's sections, drawn from the CardView the server sends with the page (src/lib/card-view.server.ts) - the card
 // page never loads the whole A–Z (page weight, 16 Nov 2026). The episode header's About box lives in guest-about.tsx.
@@ -91,13 +92,17 @@ export function ConnectionsBox({ v, inside = false }: { v: Pick<CardView, "conne
  *  shorter column (living people baseline, Lisa 9 Dec 2026: "make sure the two columns are balanced, if one is longer than
  *  the other, then move a section to the other side"). The first block carries the "Connections (aka the gang)" heading. */
 export function connectionBlocks(v: Pick<CardView, "connections" | "faces">): ReactNode[] {
-  return v.connections.map((g, i) => (
-    <div key={g.heading}>
-      {i === 0 && <h2 className={`${h} mb-2`}>Connections (aka the gang)</h2>}
-      <h3 className="text-[11px] font-semibold uppercase tracking-[0.18em] text-muted-foreground">{g.heading}</h3>
-      <SlugPile items={g.items} faces={v.faces} boxes uniform kind={PILE_KIND[g.heading] ?? "work"} />
-    </div>
-  ));
+  // Long groups come in pieces of 12 (pileChunks) so the box can move part of a pile to the other column (Lisa, 13 Dec 2026).
+  return v.connections.flatMap((g, gi) => {
+    const sub = <h3 className="text-[11px] font-semibold uppercase tracking-[0.18em] text-muted-foreground">{g.heading}</h3>;
+    return pileChunks(g.heading, g.items, 12, sub, (part, first) => (
+      <>
+        {first && gi === 0 && <h2 className={`${h} mb-2`}>Connections (aka the gang)</h2>}
+        {first && sub}
+        <SlugPile items={part} faces={v.faces} boxes uniform kind={PILE_KIND[g.heading] ?? "work"} />
+      </>
+    ));
+  });
 }
 /** "On the scene timeline": the Timeline moments that name this card. A Library page shows it right under Who dropped it
  *  (Lisa, 12 Dec 2026, Pop Tart: "this should be underneath who dropped it"), with every name as a standard box. */
