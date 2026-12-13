@@ -62,7 +62,7 @@ function GuestBox({ g, faces }: { g: Guest | undefined; faces: CardView["faces"]
 /** "Connections" (no "(aka the gang)" since Lisa, 13 Dec 2026: "drop (aka the gang) just keep connections"): its own box at the foot of the card, or (inside) the right half of a person's or In
  *  memoriam story box, next to the story (Lisa, 29 Nov 2026: "move connections next to grandmaster box", "move connection
  *  next to story" on Linda Evangelista). */
-export function ConnectionsBox({ v, inside = false }: { v: Pick<CardView, "connections" | "faces">; inside?: boolean }) {
+export function ConnectionsBox({ v, inside = false, first }: { v: Pick<CardView, "connections" | "faces">; inside?: boolean; first: string }) {
   if (v.connections.length === 0) return null;
   const groups = (
     <div className={`mt-2 grid gap-x-10 gap-y-6 ${v.connections.length > 1 && !inside ? "md:grid-cols-2" : ""}`}>
@@ -71,7 +71,7 @@ export function ConnectionsBox({ v, inside = false }: { v: Pick<CardView, "conne
           {/* "Connections" only, no subtitle (Lisa, 13 Dec 2026, baseline for all pages: "connections only - no subtitle"):
               the first group's "People" label is left out; later groups keep theirs. */}
           {!(gi === 0 && g.heading === "People") && (
-            <h3 className="mt-4 text-[11px] font-semibold uppercase tracking-[0.18em] text-muted-foreground">{g.heading}</h3>
+            <h3 className="mt-4 text-[11px] font-semibold uppercase tracking-[0.18em] text-muted-foreground">{groupLabel(g.heading, first)}</h3>
           )}
           {/* Every name a standard box by kind, never a grey round chip (Lisa, 13 Dec 2026, Jean Godfrey-June: "we need to turn
               the grey round items into items"): place = map tag with pink pin, work = typed cover, night out = pink flyer. */}
@@ -92,10 +92,10 @@ export function ConnectionsBox({ v, inside = false }: { v: Pick<CardView, "conne
 /** The Connections groups as separate blocks for a living person's story box, so the box can move whole groups to the
  *  shorter column (living people baseline, Lisa 9 Dec 2026: "make sure the two columns are balanced, if one is longer than
  *  the other, then move a section to the other side"). The first block carries the "Connections" heading. */
-export function connectionBlocks(v: Pick<CardView, "connections" | "faces">): ReactNode[] {
+export function connectionBlocks(v: Pick<CardView, "connections" | "faces">, first: string): ReactNode[] {
   // Long groups come in pieces of 12 (pileChunks) so the box can move part of a pile to the other column (Lisa, 13 Dec 2026).
   return v.connections.flatMap((g, gi) => {
-    const sub = <h3 className="text-[11px] font-semibold uppercase tracking-[0.18em] text-muted-foreground">{g.heading}</h3>;
+    const sub = <h3 className="text-[11px] font-semibold uppercase tracking-[0.18em] text-muted-foreground">{groupLabel(g.heading, first)}</h3>;
     return pileChunks(g.heading, g.items, 12, sub, (part, first) => (
       <>
         {first && gi === 0 && <h2 className={`${h} mb-2`}>Connections</h2>}
@@ -131,6 +131,10 @@ export function SceneTimeline({ v }: { v: Pick<CardView, "events" | "faces" | "i
     </section>
   );
 }
+
+/** The label a Connections group shows: the works, brands and things group reads "Linked to <first>" (Lisa, 13 Dec 2026, all
+ *  pages: "rephrase that not to confuse 'xxxx work'" - it was "Works & more", too close to "<first>'s work"). */
+export const groupLabel = (heading: string, first: string) => (heading === "Works & more" ? `Linked to ${first}` : heading);
 
 const PILE_KIND: Record<string, BlankKind> = { People: "person", "Clubs & places": "place", "Nights & events": "event", "Works & more": "work" };
 
@@ -196,7 +200,7 @@ export function CardSections({ v, skipRefs = false, skipEvents = false, skipConn
           "Pops up in the guests' stories" and "In the same rooms", each name once, by kind. A Library item page keeps its own
           "Also on the site" box (library-item.tsx). A person or In memoriam page shows it in its story box, next to the story,
           instead (skipConnections, Lisa 29 Nov 2026: Grandmaster Flash, Linda Evangelista). */}
-      {!lean && !skipConnections && <ConnectionsBox v={v} />}
+      {!lean && !skipConnections && <ConnectionsBox v={v} first={v.category === "Person" ? v.name.split(" ")[0]! : v.name.replace(/\s*\(.*\)$/, "")} />}
     </>
   );
 }
