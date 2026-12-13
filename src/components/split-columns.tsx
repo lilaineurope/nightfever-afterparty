@@ -37,9 +37,12 @@ const contHead = (b: ReactNode): ReactNode | null =>
  *  pieces (pileChunks): its first part may stay left and the rest go right (never back), and a piece that starts a column
  *  away from its pile repeats the pile's heading. The browser measures the real heights and picks the split where the
  *  longer column is shortest. Below md the columns are display: contents and every section keeps its reading order (CSS
- *  order), so a phone reads one column top to bottom. */
-export function SplitColumns({ blocks }: { blocks: ReactNode[] }) {
+ *  order), so a phone reads one column top to bottom.
+ *  `pinRight` (a block index) always opens the right column on desktop - the official site box on living person pages (Lisa,
+ *  13 Dec 2026, option B: "top of the story box's right column") - and keeps its reading-order place on phones. */
+export function SplitColumns({ blocks, pinRight }: { blocks: ReactNode[]; pinRight?: number | undefined }) {
   const n = Math.min(blocks.length, 16);
+  const pin = pinRight !== undefined && pinRight > 0 && pinRight < n ? pinRight : -1;
   const refs = useRef<(HTMLDivElement | null)[]>([]);
   const heads = blocks.map(contHead);
   const headMask = heads.reduce<number>((m, h, i) => (h && i < 31 ? m | (1 << i) : m), 0);
@@ -47,6 +50,7 @@ export function SplitColumns({ blocks }: { blocks: ReactNode[] }) {
   const [right, setRight] = useState(() => {
     let m = 0;
     for (let i = Math.max(1, Math.ceil(n / 2)); i < n; i++) m |= 1 << i;
+    if (pin > 0) m |= 1 << pin;
     return m;
   });
   useEffect(() => {
@@ -60,6 +64,7 @@ export function SplitColumns({ blocks }: { blocks: ReactNode[] }) {
       let bestDiff = Infinity;
       // Block 0 (the story) stays left, so only the other blocks are switched.
       for (let mask = 0; mask < 1 << n; mask += 2) {
+        if (pin > 0 && !(mask & (1 << pin))) continue;
         let ok = true;
         let splits = 0;
         let l = 0, r = 0, nl = 0, nr = 0;
@@ -99,7 +104,7 @@ export function SplitColumns({ blocks }: { blocks: ReactNode[] }) {
       ro?.disconnect();
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [n, right, headMask]);
+  }, [n, right, headMask, pin]);
   const idx = Array.from({ length: blocks.length }, (_, i) => i);
   const isRight = (i: number) => i < n && !!(right & (1 << i));
   const cell = (i: number) => (
@@ -124,6 +129,7 @@ export function SplitColumns({ blocks }: { blocks: ReactNode[] }) {
   );
   const leftCol = idx.filter((i) => !isRight(i));
   const rightCol = idx.filter((i) => isRight(i));
+  if (pin > 0 && isRight(pin)) rightCol.sort((a, b) => (a === pin ? -1 : b === pin ? 1 : a - b));
   return (
     <>
       <div className="flex flex-col gap-6 max-md:contents">{leftCol.map(cell)}</div>

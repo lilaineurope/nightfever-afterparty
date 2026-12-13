@@ -43,6 +43,8 @@ import { ROLE_LINES, SEARCH_DESCRIPTIONS } from "@/data/role-lines";
 import { ALTERNATE_NAMES } from "@/data/alternate-names";
 import { LinkDataProvider } from "@/lib/link-index";
 import { MEMORIAM_OFFICIAL } from "@/data/memoriam-official";
+import { PERSON_OFFICIAL } from "@/data/person-official";
+import { OfficialSiteBox, livingAsk } from "@/components/official-site";
 import "@fontsource/covered-by-your-grace/400.css";
 
 
@@ -563,7 +565,9 @@ function EntityPage() {
         {profile && (profileOnTop ? (
           <PersonProfileSections m={profile} name={e.name} faces={e.faces} saidOnTop part="media" />
         ) : (
-          <PersonProfileSections m={profile} name={e.name} faces={e.faces} more={e.saidMore ?? []} storyInHead={!!storyInHead} filmByWork={filmByWork} side={connectionBlocks(e)} events={e.events} />
+          // The official site box at the top of the story box's right column on living person pages (Lisa, 13 Dec 2026, option B).
+          <PersonProfileSections m={profile} name={e.name} faces={e.faces} more={e.saidMore ?? []} storyInHead={!!storyInHead} filmByWork={filmByWork} side={connectionBlocks(e)} events={e.events}
+            site={e.category === "Person" ? <OfficialSiteBox site={PERSON_OFFICIAL[e.slug]} first={profile.first ?? e.name.split(" ")[0]!} ask={livingAsk(profile.first ?? e.name.split(" ")[0]!)} /> : undefined} />
         ))}
         {/* "<first>'s work" (Lisa, 22 Nov 2026): their books, papers, films, TV, podcasts and music, under their story. */}
         {filmByWork ? (
