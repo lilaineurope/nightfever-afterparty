@@ -42,7 +42,15 @@ export type Memoriam = {
   /** A designer look made for them, shown with REAL photos only (Lisa, 13 Dec 2026, Marlene Dietrich: "include elektrocouture
    *  marlene dress"): a heading, a few lines of its story (names link) and the pictures, each a file in src/assets/music-pictures
    *  with its caption and credit - the same prints and big view as "<first> in pictures" on music pages. */
-  look?: { heading: string; text: string; facts?: [string, string][]; pictures: MusicPicture[] };
+  look?: {
+    heading: string;
+    text: string;
+    facts?: [string, string][];
+    pictures: MusicPicture[];
+    /** Words in the text and facts that link out, e.g. an exhibition to its page (Lisa, 13 Dec 2026, Marlene Dietrich: "set
+     *  link to google arts, stuttgart and chicago exhibition"). Only pages that still load; first mention of each link only. */
+    links?: [string, string][];
+  };
 };
 
 export const MEMORIAM: Record<string, Memoriam> = {
@@ -3142,6 +3150,15 @@ export const MEMORIAM: Record<string, Memoriam> = {
         ["Light", "151 LEDs, 2,371 crystals, 313 flowers"],
         ["On show", "Bikini Berlin, 2017 · Museum of Science and Industry, Chicago, 2019–2020 · Landesmuseum Württemberg, Stuttgart, 2020–2021"],
         ["Online", "Google Arts & Culture, since 2019"],
+      ],
+      // Checked live 13 Dec 2026 in the browser. MSI's own Wired to Wear page is gone (404), so Chicago links ElektroCouture's
+      // post about it; the Landesmuseum's own review page links its Fashion?! story on Google Arts & Culture.
+      links: [
+        ["Google Arts & Culture", "https://artsandculture.google.com/story/the-dress-marlene-dietrich-dreamed-of/ugJSD_ILhUGPIg"],
+        ["Wired to Wear", "https://elektrocouture.com/marlene-dress-in-wide-to-wear-msi-chicago/"],
+        ["Museum of Science and Industry", "https://elektrocouture.com/marlene-dress-in-wide-to-wear-msi-chicago/"],
+        ["Fashion?!", "https://artsandculture.google.com/story/kAVRnuxkrH3RPw"],
+        ["Landesmuseum Württemberg", "https://artsandculture.google.com/story/kAVRnuxkrH3RPw"],
       ],
       pictures: [
         { file: "marlene-dress-curtain.webp", caption: "The Marlene dress lit from behind, on a stage in front of a curtain", credit: "Andreas Waldschütz for ElektroCouture" },
