@@ -2,6 +2,7 @@
 // every name -> card answer its links need, and sends just that (CardView, src/lib/card-view.ts). Only the server and
 // the server function in card-view.functions.ts load this file.
 import { NO_PAGE } from "@/data/no-page";
+import { clubYears } from "@/lib/club-years";
 import { musicPicture, videoThumb } from "@/data/music-media";
 import { clubPhoto } from "@/lib/club-picture";
 import { EVENT_HELD_AT, PARTY_EVENTS } from "@/data/party-events";
@@ -255,7 +256,7 @@ function nightPageOf(e: Entity): NightPageView | null {
     club: n.club,
     clubName: clubE.name,
     address: c.address,
-    years: `${c.opened}–${c.closed}`,
+    years: clubYears(c),
     kind: nightKind(n.heading, n.title),
     title: n.title,
     said,

@@ -1615,6 +1615,37 @@ export const CLUB_PROFILES: Record<string, ClubProfile> = {
       { episode: "s03e03", who: "James St. James", time: "00:16:08", context: "Kevin's scenes", quote: "You played with the club kids, you came to Disco 2000, you were at Webster Hall, you were at Sound Factory." },
     ],
   },
+  // LA PALACE DE BEAUTÉ (Lisa, 13 Dec 2026: "do we have pictures, videos? turn it into a real club page"). Facts: Project X
+  // issues 14, 15, 16 and 19 (projectxarchive.com), Larry Tee in DJ Mag ("Take 10", 2014), Wikipedia "860 Broadway", the
+  // title card of Nelson Sullivan's Love Machine tape; worked through on the Mac, /mnt/project-files/clubs/daily-buildout/
+  // la-palace-de-beaute/facts.md. The opening year is "1990" as Project X prints it (one later source says 1989). Larry Tee
+  // was host and music director, not the owner (Maurice Brahms). Quotes from the S3E8, S4E4, S1E9 and S6E9 transcripts.
+  "la-palace-de-beaute": {
+    opened: "1990",
+    closed: "1990",
+    address: "860 Broadway, Union Square",
+    aka: "the Palace",
+    story:
+      "Maurice Brahms reopened the Underground's rooms at 860 Broadway, on the north side of Union Square, as La Palace de Beauté in 1990. The name came from Larry Tee's group with RuPaul and Lahoma Van Zandt, and Larry was the club's host and music director, with Steve Lewis as director and Anita Sarko on the decks upstairs. Tuesdays were Larry's Love Machine with RuPaul at the mic - the night that had already brought Liza Minnelli, Tom Hanks and the supermodels to the Underground - and Thursdays were John 'Jellybean' Benitez's, full of models. James places one of Moby's first solo shows there: 30 people came, two of them Madonna and O.J. Simpson. Zaldy met RuPaul there, and Desi Santiago, in a dorm across the square, started going. The club lost its liquor licence at the end of the year and never clearly reopened.",
+    timeline: [
+      ["28 Feb 1980", "The Underground opens at 860 Broadway"],
+      ["27 Jun 1989", "Larry Tee's Love Machine opens at the Underground on a Tuesday - Nelson Sullivan films the night"],
+      ["1990", "The rooms reopen as La Palace de Beauté: Maurice Brahms owns it, Steve Lewis directs, Larry Tee hosts"],
+      ["1990", "Tuesdays are Love Machine with RuPaul; Thursdays are John 'Jellybean' Benitez's night"],
+      ["Late 1990", "The liquor licence is suspended; the club tries to go on without alcohol, then shuts"],
+      ["1991", "Maurice Brahms won't say when it will reopen - it never clearly does"],
+    ],
+    stage: ["Larry Tee", "RuPaul", "John 'Jellybean' Benitez", "Anita Sarko", "Moby"],
+    rooms: ["The Underground", "Love Machine", "Celebrity Club", "Red Zone", "Pyramid Club", "Limelight"],
+    said: [
+      { episode: "s03e08", who: "James St. James", time: "00:21:09", context: "After Celebrity Club", quote: "So after Celebrity Club, there was Love Machine at the Underground, and that was your club La Palace de Beauté." },
+      { episode: "s03e08", who: "Larry Tee", time: "00:21:33", context: "Why the new name", quote: "La Palace de Beauté, because Love Machine had become such a magnet for, you know, the Liza Minnellis and the Tom Hanks and the supermodel trilogy." },
+      { episode: "s03e08", who: "James St. James", time: "00:21:45", context: "Liza in the DJ booth", quote: "Liza Minnelli came and she ran up to the booth... she was dancing in the booth with you. That was just so fabulous." },
+      { episode: "s04e04", who: "Zaldy", time: "00:46:40", context: "Where he met RuPaul", quote: "I met Ru at Palace de Beauté. And I just remember seeing Ru and being like mesmerized by the hair, the makeup, everything." },
+      { episode: "s01e09", who: "Moby", time: "00:52:53", context: "His second solo show", quote: "We promoted it so much, and I think 30 people showed up, but two of the 30 people in the audience were OJ Simpson and Madonna." },
+      { episode: "s06e09", who: "Desi Santiago", time: "00:10:22", context: "Across the square", quote: "My dorm was on Union Square, across the street from La Palace de Beauté, and so I started going there... I saw RuPaul walking in, and then it was also simultaneous with the birth of Disco 2000." },
+    ],
+  },
 };
 
 // Quote walls (Lisa, 21 Nov 2026): the first 9 boxes hold as many different guests as possible, max 2 per guest.

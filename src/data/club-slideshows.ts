@@ -107,6 +107,10 @@ import pyrSlideFrontFeb2011 from "@/assets/club-slides/pyramid-club-front-feb-20
 import mcSlideBuildingMar2008 from "@/assets/club-slides/mudd-club-77-white-street-mar-2008.webp";
 import mcSlidePlaqueMar2008 from "@/assets/club-slides/mudd-club-creative-time-plaque-mar-2008.webp";
 import mcSlideCornerJul2012 from "@/assets/club-slides/mudd-club-corner-jul-2012.webp";
+// La Palace de Beauté (13 Dec 2026): no free photo from inside the club exists - the building, 860 Broadway, over the years.
+import palSlideNov2026 from "@/assets/club-slides/la-palace-de-beaute-860-broadway-nov-2026.webp";
+import palSlideStreet2017 from "@/assets/club-slides/la-palace-de-beaute-street-level-oct-2017.webp";
+import palSlideTax1940 from "@/assets/club-slides/la-palace-de-beaute-tax-photo-c-1940.webp";
 
 export type ClubSlide = {
   src: string;
@@ -121,6 +125,31 @@ export type ClubSlide = {
 };
 
 export const CLUB_SLIDESHOWS: Record<string, ClubSlide[]> = {
+  // La Palace de Beauté (Lisa, 13 Dec 2026: "turn it into a real club page"): the building that held it, today, at street
+  // level, and fifty years before the club. The mid-1980s tax photo is the Underground's ticket, so it stays out.
+  "la-palace-de-beaute": [
+    {
+      src: palSlideNov2026,
+      alt: "860 Broadway on the corner of East 17th Street in evening sun, November 2026",
+      caption: "860 Broadway today, November 2026",
+      credit: "ajay_suresh, CC BY 4.0",
+      href: "https://commons.wikimedia.org/wiki/File:860_Broadway_(55634024986).jpg",
+    },
+    {
+      src: palSlideStreet2017,
+      alt: "The ground floor of 860 Broadway at East 17th Street, a pet shop in it, October 2017",
+      caption: "The street level, October 2017 - which door was the club's is not known",
+      credit: "Tdorante10, CC BY-SA 4.0",
+      href: "https://commons.wikimedia.org/wiki/File:Union_Square_td_12_-_Petco.jpg",
+    },
+    {
+      src: palSlideTax1940,
+      alt: "860 Broadway as the Butler Brothers building in the city's tax photo, around 1940",
+      caption: "The building fifty years before the club, c. 1940",
+      credit: "New York City Department of Finance, public domain",
+      href: "https://commons.wikimedia.org/wiki/File:Butler-Building-NY-Tax-Photo.jpg",
+    },
+  ],
   // Area (7 Dec 2026): no free photo from inside the club exists, so the nights are cut from Gallery 98's AREA Retrospective
   // card (its own photos of past themes), then the building at 157 Hudson Street as it is now.
   area: [

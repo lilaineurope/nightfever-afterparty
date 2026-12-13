@@ -1,4 +1,5 @@
 import { Fragment, type CSSProperties } from "react";
+import { clubYears } from "@/lib/club-years";
 import cardSky from "@/assets/card-pink.webp";
 import cardSkyPhone from "@/assets/card-pink-phone.webp";
 import { linkPlace, showsReadMore } from "@/lib/link-label";
@@ -16,6 +17,7 @@ import { MemoriamSections } from "@/components/memoriam";
 import { ClubProfileSections } from "@/components/club-profile";
 import { ClubHeadSection, NightHeadSection } from "@/components/club-head";
 import { CLUB_HEADS } from "@/data/club-heads";
+import { CLUB_FILMS } from "@/data/club-films";
 import { CLUB_SLIDESHOWS } from "@/data/club-slideshows";
 import { ClubSlideshow } from "@/components/club-slideshow";
 import { CLUB_BOX_CREDITS, clubBoxStyle } from "@/data/club-box-bgs";
@@ -65,7 +67,7 @@ export const Route = createFileRoute("/explore/$slug")({
     const mem = d.mem;
     // In memoriam and club pages are full pages, not cards (SEO check, 16 Nov 2026): the name with its years in the title,
     // their own story as the description, and their own share picture (public/og/explore/<slug>.jpg, scripts/og-cards.py).
-    const years = mem ? (mem.born ? `${mem.born}–${mem.died}` : `died ${mem.died}`) : club ? `${club.opened}–${club.closed}` : "";
+    const years = mem ? (mem.born ? `${mem.born}–${mem.died}` : `died ${mem.died}`) : club ? clubYears(club) : "";
     // Who someone is in the title (Lisa, 27 Nov 2026, "A1"): "Peppo Vanini – co-owner of Xenon nightclub, New York".
     const role = ROLE_LINES[d.slug];
     // Kept within what Google shows (siteTitle, SEO check 29 Nov 2026): the fullest wording that fits, then shorter ones.
@@ -256,7 +258,9 @@ function EntityPage() {
   const storyInHead = profile && !profileOnTop && !mem && !club && (e.category === "Person" || !!lpHead) ? profile.story : undefined;
   // LIVING PEOPLE BASELINE, rule 4 (Lisa, 5 Dec 2026, Lahoma: "add a youtube video box next to it [the work box] ... and add
   // that little pink play button to the work box item"): "<first> on film" stands beside the work box, the tiles' ▶ play in it.
-  const clubFilms = withFilmedHere(e.night?.footage ?? [], e.filmedHere);
+  // A club with no Jukebox night can still have its own videos (src/data/club-films.ts, La Palace de Beauté 13 Dec 2026).
+  const ownFilms = CLUB_FILMS[e.slug];
+  const clubFilms = withFilmedHere([...(e.night?.footage ?? []), ...(ownFilms?.footage ?? [])], e.filmedHere);
   // In memoriam pages: their work next to On film, right under the story box (Lisa, 13 Dec 2026, Marlene Dietrich first,
   // then "combine 'xxx work' of people with a video box next to it, like we did with marlene. apply to all").
   const memWorkFilm = !!mem?.videos?.length && e.works.length > 0;
@@ -282,7 +286,7 @@ function EntityPage() {
           h={clubHead}
           slug={e.slug}
           name={e.name}
-          years={`${club.opened} – ${club.closed}`}
+          years={clubYears(club, " – ")}
           address={club.address}
           area={e.mapBand?.pin?.area}
           rank={e.clubRank}
@@ -407,7 +411,7 @@ function EntityPage() {
           {club && (
             <div className={pic ? undefined : "memoriam-meta"}>
               {club.aka && <p className="memoriam-aka">{club.aka}</p>}
-              <p className="mt-2 text-sm text-muted-foreground">{club.address} · {club.opened} – {club.closed}</p>
+              <p className="mt-2 text-sm text-muted-foreground">{club.address} · {clubYears(club, " – ")}</p>
             </div>
           )}
           {place && (
@@ -539,8 +543,12 @@ function EntityPage() {
             // a diary's whole entry stays beside the posters in the Library box.
             read={clubReads.fit.length ? <ClubLibrary v={{ posters: [], reads: clubReads.fit }} name={e.name} /> : null}
             library={e.clubLib && (e.clubLib.posters.length || clubReads.stay.length) ? <ClubLibrary v={{ posters: e.clubLib.posters, reads: clubReads.stay }} name={e.name} slug={e.slug} /> : null}
-            stageSide={e.night?.stageClips?.length ? <StageClips night={e.night} /> : e.night ? <ClubNightPlaylist night={e.night} side={club.stage.length > 0} /> : null}
-            stagePlay={Object.fromEntries((e.night?.stageClips ?? []).flatMap((v) => (v.who ?? []).map((n) => [n, v.id] as const)).reverse())}
+            stageSide={
+              e.night?.stageClips?.length ? <StageClips night={e.night} /> : e.night ? <ClubNightPlaylist night={e.night} side={club.stage.length > 0} /> : ownFilms?.group ? (
+                <StageClips night={{ club: e.name, stageClips: ownFilms.group.clips }} heading={ownFilms.group.heading} note={ownFilms.group.note} sub={`${ownFilms.group.clips.length} clips of the group`} />
+              ) : null
+            }
+            stagePlay={Object.fromEntries((e.night?.stageClips ?? ownFilms?.group?.clips ?? []).flatMap((v) => (v.who ?? []).map((n) => [n, v.id] as const)).reverse())}
             faces={e.faces}
           />
         )}

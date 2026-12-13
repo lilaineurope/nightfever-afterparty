@@ -1,3 +1,4 @@
+import { clubYears } from "@/lib/club-years";
 // What the styleguide objects print on themselves (Lisa, 4 Dec 2026, AFTERPARTY styleguide): a club's door ticket carries
 // "address · years" and a ticket number on its tear-off stub; a book or magazine carries a typed mailing label that says
 // what it is. Plain data, worked out on the server and sent to the page.
@@ -9,7 +10,7 @@ export function ticketPrint(c: { address: string; opened: string; closed: string
   const house = c.address.match(/^\s*(\d+)/)?.[1];
   const opened = c.opened.match(/\d{4}/)?.[0] ?? c.opened;
   return {
-    line: [c.address, `${c.opened}–${c.closed}`].filter(Boolean).join(" · "),
+    line: [c.address, clubYears(c)].filter(Boolean).join(" · "),
     no: `Nº ${house ? `${house}-` : ""}${opened}`,
   };
 }
