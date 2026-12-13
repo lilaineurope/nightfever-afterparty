@@ -8,6 +8,8 @@ export const ALTERNATE_NAMES: Record<string, string[]> = {
   // Search pages, 11 Dec 2026: his full name (Wikipedia "Zaldy"), next to the "zaldy" searches.
   s04e04: ["Zaldy Goco"],
   // A–Z pages
+  // Joey Arias's first drag persona (S01E10), Lisa 12 Dec 2026: the posters bill her "Justine / Joey Arias".
+  justine: ["Justine (Joey Arias)", "Joey Arias as Justine"],
   "jacqueline-kennedy-onassis": ["Jackie Kennedy"],
   "rudy-giuliani": ["Rudolph Giuliani"],
   "frank-roccio": ["Frank Rocchio"],

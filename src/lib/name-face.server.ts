@@ -14,7 +14,8 @@ import { DIARY_PAGES } from "@/data/diaries";
 import { polaroidThumb } from "@/lib/polaroids";
 import { clubPhoto, clubPicture } from "@/lib/club-picture";
 import { smallPic } from "@/lib/small-pic";
-import type { BlankKind } from "@/components/name-pile";
+import type { BlankKind, PileFace } from "@/components/name-pile";
+import { PLACE_MAPS } from "@/data/place-maps";
 
 /** The picture on a work in "<first>'s work": the Library cover of a book, else - for a club they opened or ran (Lisa,
  *  27 Nov 2026: "cover for xenon") - the club's period ticket or poster, else its polaroid from the club page. */
@@ -58,7 +59,7 @@ const EVENT_PIECE: Record<string, [string, string]> = {
 /** The picture for a name in a story box (Lisa, 27 Nov 2026: make the pages "sticky"): the person's polaroid, their
  *  AFTERPARTY polaroid, the club's polaroid or ticket, the diary keeper's polaroid, else a Library cover. Names without
  *  one get a placeholder box for their kind (never a chip, Lisa 13 Dec 2026). */
-export type Face = { src: string; framed?: boolean; ticket?: boolean; mast?: "light" | "dark"; kind?: BlankKind };
+export type Face = PileFace;
 /** What a name without a picture is, so its placeholder box looks like its kind (name-pile.tsx, Lisa 9 Dec 2026). */
 const blankKind = (category: string | undefined): BlankKind =>
   category === "Person" ? "person" : category === "Club" ? "club" : category === "Location" ? "place" : category === "Event" ? "event" : "work";
@@ -86,10 +87,14 @@ export const faceOf = (n: string): Face | undefined => {
   if (cover) return cover.kind === "mast" ? { src: cover.src, mast: cover.light ? "dark" : "light" } : { src: cover.src };
   // The same picture its work tile wears (living people baseline rule 6): a club's photo, the club a night ran inside, an
   // event's own picture, a restaurant's photo. A club stays a ticket.
+  // A place (Lisa, 13 Dec 2026, "B Real map of the spot"): its photo with the small map in the corner, else the map tag itself -
+  // the real outline of its country, state or New York borough with the pink pin on the spot (scripts/place-maps/make.mjs).
+  const map = e?.category === "Location" && s in PLACE_MAPS ? `/place-maps/${s}.svg` : undefined;
   if (e?.category !== "Person") {
     const w = workCover(n);
-    if (w) return e?.category === "Club" ? { src: w, ticket: true } : { src: w };
+    if (w) return e?.category === "Club" ? { src: w, ticket: true } : map ? { src: w, inset: map } : { src: w };
   }
+  if (map) return { src: map, map: PLACE_MAPS[s] ?? "" };
   // No picture: an empty face that says what it is, for the placeholder box (src "" = no picture).
   return { src: "", kind: blankKind(e?.category) };
 };

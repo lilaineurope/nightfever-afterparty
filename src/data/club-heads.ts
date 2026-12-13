@@ -81,6 +81,8 @@ import c181Ticket from "@/assets/club-heads/club-181-ticket.webp";
 import cottonTicket from "@/assets/club-heads/cotton-club-ticket.webp";
 import websterTicket from "@/assets/club-heads/webster-hall-ticket.webp";
 import c82Ticket from "@/assets/club-heads/club-82-ticket.webp";
+// La Palace de Beauté (Lisa, 13 Dec 2026: "turn it into a real club page"): its own look, the building as the ticket.
+import palaceTicket from "@/assets/club-heads/la-palace-de-beaute-ticket.webp";
 
 export type ClubHeadQuote = {
   who: string;
@@ -120,7 +122,9 @@ export type ClubHead = {
     | "peppermint-lounge"
     | "hurrah"
     // Elyssa Maxx Goodman's clubs (13 Dec 2026): one look for the early drag and queer venues, 1890s-1950s.
-    | "speakeasy";
+    | "speakeasy"
+    // La Palace de Beauté (13 Dec 2026): a beauty parlour in black, rose and gold.
+    | "palace-de-beaute";
   /** Real photo behind the header (desktop and phone), when the look has one. */
   bg?: { photo: string; phone: string };
   /** The polaroid: a real square photo; the name and its line are written in the white frame. An event with no picture
@@ -1195,5 +1199,27 @@ export const CLUB_HEADS: Record<string, ClubHead> = {
     crowdHeading: "Who went downstairs",
     stamp: "82 EAST 4TH STREET · EAST VILLAGE",
     credit: "A Club 82 night, drawn for the AFTERPARTY.",
+  },
+  // La Palace de Beauté (Lisa, 13 Dec 2026: "do we have pictures, videos? turn it into a real club page"). No free photo from
+  // inside the club and no flyer of its own exist, so the ticket is the building, 860 Broadway, in 2012.
+  "la-palace-de-beaute": {
+    look: "palace-de-beaute",
+    polaroid: { src: palaceTicket, alt: "860 Broadway on Union Square, the building that held La Palace de Beauté, in 2012", w: 760, h: 646, line: "860 Broadway, Union Square" },
+    pieces: [],
+    intro: [
+      "Maurice Brahms's club of 1990 in the rooms of the Underground, named after Larry Tee's group with RuPaul and Lahoma Van Zandt - Larry was its host and music director.",
+      "Tuesdays were Larry's Love Machine with RuPaul at the mic; Thursdays were John 'Jellybean' Benitez's night, full of models.",
+    ],
+    quote: {
+      who: "Larry Tee",
+      episode: "s03e08",
+      code: "S3 E8",
+      time: "00:21:33",
+      quote: "Love Machine had become such a magnet for, you know, the Liza Minnellis and the Tom Hanks and the supermodel trilogy.",
+      on: "on why the rooms got a new name",
+    },
+    crowdHeading: "Who went to the Palace",
+    stamp: "860 BROADWAY · UNION SQUARE",
+    credit: "Photo: Beyond My Ken, 860 Broadway in 2012, CC BY-SA 4.0 (Wikimedia Commons); our version is CC BY-SA 4.0 too.",
   },
 };

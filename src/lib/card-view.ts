@@ -90,7 +90,7 @@ export type CardView = {
   refs: Ref[];
   events: SceneEvent[];
   /** Pictures for the names in the story box (rooms, lifted up, stage, also): name -> polaroid or cover. */
-  faces: Record<string, { src: string; framed?: boolean; ticket?: boolean; mast?: "light" | "dark"; kind?: import("@/components/name-pile").BlankKind }>;
+  faces: Record<string, import("@/components/name-pile").PileFace>;
   /** The one Connections box (28 Nov 2026): also named on these cards, story pages that name it (two-way story links),
    *  guests' stories and "in the same rooms", merged, each name once, grouped (card-view.server.ts connectionsOf). */
   connections: { heading: string; items: { slug: string; name: string; sub?: string }[] }[];
@@ -124,6 +124,8 @@ export type CardView = {
   pic: PersonPortrait | null;
   /** Person page (story, guest quotes, timeline) for living people the guests talk about - Lisa, 20 Nov 2026. */
   profile: PersonProfile | null;
+  /** Organisation pages with a family tree (PersonProfile.house): the front page's lead photo and dateline counts. */
+  house?: { lead: { src: string; phone: string | null; credit: string } | null; quotes: number; episodes: number } | null;
   /** Diary page (Lisa, 21 Nov 2026): every moment the diary comes up, readings highlighted; polaroid = the keeper's. */
   diary: (DiaryPage & { polaroid?: string | undefined }) | null;
   /** Column page (Lisa, 21 Nov 2026): every piece that ran under the column, each linking to where it can be read. */

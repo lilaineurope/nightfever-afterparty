@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { clubYears } from "@/lib/club-years";
 import { Link } from "@tanstack/react-router";
 import { NamePile } from "@/components/name-pile";
 import { EntityText } from "@/components/entity-text";
@@ -66,7 +67,7 @@ export function ClubProfileSections({ c, name, slug, night, storyInHead, wall, s
       {!storyInHead && (
       <div className="pt-4 text-center">
         <p className="font-[family-name:var(--font-flyer)] text-4xl uppercase tracking-wide text-foreground md:text-5xl">
-          {c.opened} – {c.closed}
+          {clubYears(c, " – ")}
         </p>
         <p className="mt-2 text-sm text-muted-foreground">{c.address}</p>
         <p className="mx-auto mt-3 max-w-2xl text-card-foreground/85"><EntityText text={c.story} self={name} story /></p>

@@ -2472,6 +2472,26 @@ a.jbx-idle { text-decoration: none; }
 .ch-speakeasy .ch-crowd h2 span { color: #d8c7a4; }
 .ch-speakeasy .ch-more { color: #e2b75a; }
 .ch-speakeasy .ch-pol.ch-tix:has(.ch-tix-typed) figcaption { background: linear-gradient(transparent, rgba(20,16,11,.7) 42%); }
+/* La Palace de Beauté (Lisa, 13 Dec 2026: "turn it into a real club page"): a beauty parlour - black, rose and gold, the
+   name in an italic serif like a salon sign. */
+.ch-palace-de-beaute { background-color: #140b10; color: #f8e9ee; border-bottom: 3px solid #d9b25c; }
+.ch-palace-de-beaute { background-image: radial-gradient(rgba(217,178,92,.10) 1.2px, transparent 1.7px), radial-gradient(ellipse 55% 60% at 78% 0, rgba(255,95,168,.24), transparent 70%); background-size: 9px 9px, 100% 100%; }
+.ch-palace-de-beaute .ch-title { display: flex; gap: 0 16px; flex-wrap: wrap; }
+.ch-palace-de-beaute .ch-title span { font-family: Georgia, "Times New Roman", serif; font-style: italic; font-weight: 400; text-transform: none; font-size: 84px; line-height: 1; color: #ff7ab8; text-shadow: 2px 2px 0 #6b4a12, 0 0 24px rgba(255,95,168,.35); transform: none; }
+.ch-palace-de-beaute .ch-stamp { background: transparent; color: #f8e9ee; border-color: #d9b25c; transform: none; letter-spacing: .14em; font-size: 13px; }
+.ch-palace-de-beaute .ch-label { display: table; background: #d9b25c; color: #140b10; }
+.ch-palace-de-beaute .ch-facts { color: #e2c9d2; }
+.ch-palace-de-beaute .ch-listen { background: #ff5fa8; border-color: #ff5fa8; color: #140b10; }
+.ch-palace-de-beaute .ch-share { color: #f8e9ee; border-color: #f8e9ee; }
+.ch-palace-de-beaute .ch-listen:hover, .ch-palace-de-beaute .ch-share:hover { box-shadow: 0 0 18px #ff5fa8; }
+.ch-palace-de-beaute .ch-q p { font-size: 19px; line-height: 1.42; color: #fff; }
+.ch-palace-de-beaute .ch-q footer { color: #e2c9d2; }
+.ch-palace-de-beaute .ch-ep { color: #ffb3d6; }
+.ch-palace-de-beaute .ch-pol.ch-tix { --tk: #f8e9ee; --ink: #140b10; --acc: #d9b25c; transform: none; box-shadow: 0 0 50px rgba(255,95,168,.22), 0 18px 40px rgba(0,0,0,.75); }
+.ch-palace-de-beaute .ch-tix-adm { color: #b8862a; }
+.ch-palace-de-beaute .ch-crowd h2 { color: #ff7ab8; }
+.ch-palace-de-beaute .ch-crowd h2 span { color: #e2c9d2; }
+.ch-palace-de-beaute .ch-more { color: #ff7ab8; }
 .ch-paradise-garage .ch-fl1 { width: 110px; top: 250px; left: -30px; }
 .ch-paradise-garage .ch-fl2 { width: 220px; top: 380px; }
 .ch-xenon .ch-fl1 { width: 170px; top: 320px; }
@@ -2487,6 +2507,7 @@ a.jbx-idle { text-decoration: none; }
   .ch-peppermint-lounge .ch-title span { font-size: 38px; }
   .ch-hurrah .ch-title span { font-size: 76px; }
   .ch-speakeasy .ch-title span { font-size: 44px; }
+  .ch-palace-de-beaute .ch-title span { font-size: 50px; }
   .ch-sound-factory .ch-wall, .ch-paradise-garage .ch-wall, .ch-roxy .ch-wall, .ch-xenon .ch-wall, .ch-cbgb .ch-wall { height: 430px; }
   .ch-sound-factory .ch-fl1, .ch-roxy .ch-fl1, .ch-xenon .ch-fl1, .ch-cbgb .ch-fl1 { left: -14px; top: 250px; width: 130px; }
   .ch-sound-factory .ch-fl2, .ch-roxy .ch-fl2, .ch-xenon .ch-fl2, .ch-cbgb .ch-fl2 { right: -14px; top: 266px; width: 118px; }
@@ -2895,3 +2916,60 @@ a.nf-name:focus-visible {
 .open-today-tix { grid-column: 1 / -1; width: 100%; max-width: 560px; justify-self: center; }
 .open-today-tix { grid-template-columns: 112px 1fr; }
 .open-today-tix .on-tour-day b { font-size: 18px; }
+
+/* ORGANISATION PAGES (Lisa, 13 Dec 2026, House of Magnifique, option D2): a photocopied zine front page - masthead and
+   dateline, the lead photo | the story with a pulled quote | the family tree down the right edge, then the other houses
+   in a film strip and Headlines | quotes | Where to find them. Square corners, nothing tilted, ink + one pink. */
+.zine { width: min(1180px, calc(100vw - 32px)); margin-top: 34px; margin-left: calc(50% - min(590px, 50vw - 16px)); background: #fbfaf6; color: #111; border: 2px solid #111; box-shadow: 8px 9px 0 #111; padding: 26px 30px 30px; }
+.zine-mast { border-bottom: 5px double #111; text-align: center; padding-bottom: 10px; }
+.zine-kicker { font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: #6b6460; margin: 0; }
+.zine-title { font-family: var(--font-flyer); text-transform: uppercase; font-size: clamp(34px, 7.2vw, 92px); line-height: 1; letter-spacing: -.01em; margin: 6px 0 0; overflow-wrap: anywhere; }
+.zine-dateline { display: flex; justify-content: space-between; gap: 6px 18px; flex-wrap: wrap; border-bottom: 2px solid #111; padding: 6px 0; margin: 0 0 22px; font-size: 12px; text-transform: uppercase; letter-spacing: .06em; }
+.zine-front { display: grid; grid-template-columns: 1.1fr 1fr 290px; gap: 26px; align-items: start; }
+.zine-lead { margin: 0; }
+.zine-lead img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border: 2px solid #111; filter: grayscale(1) contrast(1.15); }
+.zine-lead figcaption { font-size: 10px; line-height: 1.4; color: #6b6460; margin-top: 6px; }
+.zine-drop { font-size: 15px; line-height: 1.6; margin: 0; }
+.zine-drop::first-letter { font-family: var(--font-flyer); float: left; font-size: 54px; line-height: .85; padding: 4px 8px 0 0; color: var(--pink); }
+.zine-pull { border-top: 3px solid #111; border-bottom: 3px solid #111; padding: 14px 0; margin: 18px 0 0; }
+.zine-pull > p { font-size: 21px; line-height: 1.35; margin: 0; }
+.zine-pull footer { display: flex; justify-content: space-between; align-items: center; gap: 10px; font-size: 12px; margin-top: 10px; }
+.zine-tree { border-left: 2px solid #111; padding-left: 18px; }
+.zine-tree ul { list-style: none; margin: 16px 0 0; padding: 0; }
+.zine-tree li { display: flex; gap: 12px; align-items: center; margin-bottom: 12px; position: relative; }
+.zine-tree li > div { margin-top: 0; flex: 0 0 auto; }
+.zine-parents li::before, .zine-kids li::before { content: ""; position: absolute; left: -18px; top: 50%; width: 14px; border-top: 2px solid #111; }
+.zine-down { display: block; border-left: 3px double #111; margin: 2px 0 12px 42px; height: 26px; }
+.zine-tree ul.zine-kids { margin: 0 0 0 42px; border-left: 2px solid var(--pink); padding-left: 16px; }
+.zine-kids li::before { left: -16px; border-color: var(--pink); }
+.zine-role { display: flex; flex-direction: column; font-size: 14px; line-height: 1.3; min-width: 0; }
+.zine-role > span { font-size: 10px; text-transform: uppercase; letter-spacing: .05em; color: #6b6460; margin-top: 3px; }
+.zine-role-name { font-family: var(--font-flyer); text-decoration: none; }
+.zine-role-name:hover { color: var(--pink); }
+.zine-film { margin-top: 16px; background: #111; padding: 16px 12px 22px; overflow-x: auto;
+  background-image: repeating-linear-gradient(90deg, #f3efe6 0 8px, transparent 8px 18px), repeating-linear-gradient(90deg, #f3efe6 0 8px, transparent 8px 18px);
+  background-size: 100% 6px; background-position: 0 4px, 0 calc(100% - 4px); background-repeat: no-repeat; }
+.zine-film > div { flex-wrap: nowrap; justify-content: safe center; margin-top: 4px; }
+.zine-film > div > div { flex: 0 0 auto; }
+.zine-film a { color: #f3efe6; }
+.zine-lower { display: grid; grid-template-columns: 1fr 1fr 300px; gap: 30px; margin-top: 40px; align-items: start; }
+.zine-headlines { list-style: none; margin: 16px 0 0; padding: 0; }
+.zine-headlines li { border-bottom: 1px solid #bbb; padding: 8px 0; font-size: 14px; line-height: 1.5; }
+.zine-yr { display: block; font-family: var(--font-flyer); text-transform: uppercase; font-size: 13px; color: var(--pink); }
+.zine-side { border-left: 2px solid #111; padding-left: 20px; }
+@media (max-width: 1023px) {
+  .zine-front { grid-template-columns: 1fr 1fr; }
+  .zine-tree { grid-column: 1 / -1; }
+  .zine-lower { grid-template-columns: 1fr 1fr; }
+  .zine-side { grid-column: 1 / -1; border-left: 0; padding-left: 0; border-top: 2px solid #111; padding-top: 20px; }
+}
+@media (max-width: 640px) {
+  .zine { width: calc(100vw - 20px); margin-top: 16px; margin-left: calc(50% - 50vw + 10px); padding: 16px; box-shadow: 5px 6px 0 #111; }
+  .zine-front, .zine-lower { grid-template-columns: 1fr; }
+  .zine-tree { border-left: 0; padding-left: 0; }
+  .zine-parents li::before { display: none; }
+  .zine-pull > p { font-size: 18px; }
+}
+/* The page's h1 is the house's own name on the dateline (search pages), the masthead its nickname. */
+.zine .zine-name { font: inherit; letter-spacing: inherit; margin: 0; }
+.zine-conn-more h2 { display: none; }

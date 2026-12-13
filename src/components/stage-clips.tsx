@@ -4,13 +4,16 @@ import { Link } from "@tanstack/react-router";
 import { VideoScreen } from "@/components/video-screen";
 import { playlistUrl } from "@/data/club-night-labels";
 import type { ClubNight } from "@/data/club-nights";
+import { EntityText } from "@/components/entity-text";
 
 const h = "text-xs font-semibold uppercase tracking-[0.2em] text-pink";
 
 /** Clips filmed on a club's own stage, in a box beside "On <club>'s stage" (Lisa, 4 Dec 2026, Palladium: "add a youtube box
  *  next to on stage box and show clips from palladium on stage. remove the palladium sounded like this box itself and add
  *  that link to the 'on stage' youtube box"). Nothing loads from YouTube until a visitor presses play. */
-export function StageClips({ night }: { night: ClubNight }) {
+/*  A club with no Jukebox night passes only its name and clips, with its own heading, note and count line (src/data/
+ *  club-films.ts, La Palace de Beauté's "The group behind the name", 13 Dec 2026); the "sounded like this" part then stays out. */
+export function StageClips({ night, heading, note, sub }: { night: Pick<ClubNight, "club" | "stageClips"> & Partial<ClubNight>; heading?: string; note?: string; sub?: string }) {
   const clips = night.stageClips ?? [];
   const [now, setNow] = useState<{ id: string; title: string; start?: number | undefined } | null>(null);
   const box = useRef<HTMLElement>(null);
@@ -35,7 +38,8 @@ export function StageClips({ night }: { night: ClubNight }) {
   const pick = list[0];
   return (
     <section ref={box} aria-labelledby="stage-clips" className="rounded-2xl border-2 border-[#111] bg-card p-6 shadow-[6px_7px_0_#111]">
-      <h2 id="stage-clips" className={h}>On stage, on film</h2>
+      <h2 id="stage-clips" className={h}>{heading ?? "On stage, on film"}</h2>
+      {note && <p className="mt-3 text-sm text-[#333]"><EntityText text={note} /></p>}
       {pick && (
         <>
           <div className="lit-jbx-screen mt-4">
@@ -59,7 +63,7 @@ export function StageClips({ night }: { night: ClubNight }) {
                 </span>
                 <span className="lit-jbx-nm">{pick.title.split(" - ")[0]}</span>
                 <span className="lit-jbx-sm">
-                  {list.length} clips from {night.club}'s stage
+                  {sub ?? `${list.length} clips from ${night.club}'s stage`}
                 </span>
               </button>
             )}
@@ -85,6 +89,7 @@ export function StageClips({ night }: { night: ClubNight }) {
         </>
       )}
       {/* The club night's playlist, which had its own "sounded like this" box before. */}
+      {night.songs && night.slug && (
       <div className="mt-5 border-t border-[#111]/20 pt-4">
         <p className="font-sans text-sm font-semibold text-[#111]">
           A night at {night.club} sounded like this · {night.songs.length} songs
@@ -119,6 +124,7 @@ export function StageClips({ night }: { night: ClubNight }) {
           )}
         </div>
       </div>
+      )}
     </section>
   );
 }

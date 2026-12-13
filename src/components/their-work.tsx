@@ -125,9 +125,10 @@ export function TheirWork({ works, first, id = "their-work", play, groupsFirst, 
       <h2 id={`${id}-h`} className={`${h} text-center`}>{first}'s work</h2>
       {/* No subtitle under the heading on any page (Lisa, 13 Dec 2026, baseline: "take the subtitle of 'xxx work' away
           from all pages"). `noNote` is kept only so older callers still compile. */}
-      {(many ? groups : [["", onShow] as [string, PersonWork[]]]).filter(([, list]) => list.length).map(([g, list], i, all) => (
+      {/* No group label ("Films", "Books"...) under the heading either (Lisa, 13 Dec 2026, "is the subtitle under work still
+          showing on pages?"): the groups keep their order in one grid, and each tile already says its kind. */}
+      {[["", many ? groups.flatMap(([, list]) => list) : onShow] as [string, PersonWork[]]].filter(([, list]) => list.length).map(([g, list], i, all) => (
         <div key={g || "all"}>
-          {g && <h3 className="their-work-group">{g}</h3>}
           <ul className="lib-grid their-work-grid">
             {list.map((w) => (
               <li key={w.slug ?? w.name} className="lib-item" data-play={playOf(play, w) ? "1" : undefined}>

@@ -2,6 +2,7 @@
 // every name -> card answer its links need, and sends just that (CardView, src/lib/card-view.ts). Only the server and
 // the server function in card-view.functions.ts load this file.
 import { NO_PAGE } from "@/data/no-page";
+import { clubYears } from "@/lib/club-years";
 import { musicPicture, videoThumb } from "@/data/music-media";
 import { clubPhoto } from "@/lib/club-picture";
 import { EVENT_HELD_AT, PARTY_EVENTS } from "@/data/party-events";
@@ -255,7 +256,7 @@ function nightPageOf(e: Entity): NightPageView | null {
     club: n.club,
     clubName: clubE.name,
     address: c.address,
-    years: `${c.opened}–${c.closed}`,
+    years: clubYears(c),
     kind: nightKind(n.heading, n.title),
     title: n.title,
     said,
@@ -265,6 +266,19 @@ function nightPageOf(e: Entity): NightPageView | null {
     playlist: cn?.youtubePlaylist,
     others,
   };
+}
+
+/** The names an organisation's zine page shows in its family tree and film strip (OrgHouse). */
+const houseNames = (p: PersonProfile | null | undefined): string[] =>
+  p?.house ? [...p.house.parents.map((x) => x[0]), ...p.house.children.map((x) => x[0]), ...p.house.houses] : [];
+
+/** The zine front page's lead photo (a real photo with its credit, from the lead page's portrait or club photo) and the
+ *  dateline counts (Lisa, 13 Dec 2026, organisation pages "d2"). */
+function houseView(p: PersonProfile | null | undefined, e: Entity): NonNullable<CardView["house"]> | null {
+  if (!p?.house) return null;
+  const pic = PERSON_PORTRAITS[p.house.lead] ?? CLUB_PROFILES[p.house.lead]?.portrait;
+  const episodes = new Set(e.refs.map((r) => r.episode).filter(Boolean)).size;
+  return { lead: pic ? { src: pic.photo, phone: pic.phone ?? null, credit: pic.credit } : null, quotes: p.said.length, episodes };
 }
 
 /** What the card page shows (mirrors src/components/card-sections.tsx, memoriam.tsx and club-profile.tsx). */
@@ -346,6 +360,7 @@ function cardView(e: Entity): CardView {
   }
   parts?.looks.forEach(L.name);
   profile?.liftedUp.forEach(L.name);
+  houseNames(profile).forEach(L.name);
   profile?.rooms.forEach(L.name);
   if (g) {
     g.scenes.forEach(L.name);
@@ -404,7 +419,7 @@ function cardView(e: Entity): CardView {
   const roomsShown = <T extends { rooms: string[] }>(p: T | null): T | null =>
     p && workSlugs.size ? { ...p, rooms: p.rooms.filter((n) => !workSlugs.has(entityFor(n)?.slug ?? slugify(n))) } : p;
   const allConnections = item || club ? [] : connectionsOf(e, [named, onPages, inGuestStories, related], [
-    ...(profile ? [...profile.liftedUp, ...profile.rooms, ...(profile.also?.names ?? [])] : []),
+    ...(profile ? [...profile.liftedUp, ...profile.rooms, ...(profile.also?.names ?? []), ...houseNames(profile)] : []),
     ...(mem ? [...mem.liftedUp, ...mem.rooms, ...(mem.also?.names ?? [])] : []),
   ], [...workSlugs]);
   // ROOMS & NIGHTS (Lisa, 13 Dec 2026, baseline: "we should merge rooms and nights and events on all pages"): on living and
@@ -552,8 +567,9 @@ function cardView(e: Entity): CardView {
     rooms,
     works,
     tapes,
+    house: houseView(profile, e),
     faces: facesOf([
-      ...(profile ? [...profile.liftedUp, ...profile.rooms, ...(profile.also?.names ?? [])] : []),
+      ...(profile ? [...profile.liftedUp, ...profile.rooms, ...(profile.also?.names ?? []), ...houseNames(profile)] : []),
       ...(mem ? [...mem.liftedUp, ...mem.rooms, ...(mem.also?.names ?? [])] : []),
       ...(club ? [...club.stage, ...club.rooms, ...(club.also?.names ?? [])] : []),
       ...(crowd ? [...crowd.regulars, ...crowd.posters.map((p) => p.name)] : []),
@@ -574,12 +590,15 @@ function cardView(e: Entity): CardView {
 /** Music pages (Lisa, 11 Dec 2026, Pop Tarts): each record gets its real sleeve when song-sleeves.json has one, keyed
  *  "<band> – '<title>'" like the Jukebox ("The Fabulous Pop Tarts – 'Age of the Thing'"). */
 function withRecordSleeves(p: PersonProfile | null, band: string): PersonProfile | null {
-  if (!p?.records?.length) return p;
+  // A person page can have pictures without records (Justine, Lisa 12 Dec 2026: "pulling as much info and material as possible").
+  if (!p?.records?.length && !p?.pictures?.length) return p;
   return {
     ...p,
-    records: p.records.map((r) => {
-      const s = songSleeve(band, r.title);
-      return s ? { ...r, sleeve: { src: s.src, credit: s.credit } } : r;
+    ...(p.records && {
+      records: p.records.map((r) => {
+        const s = songSleeve(band, r.title);
+        return s ? { ...r, sleeve: { src: s.src, credit: s.credit } } : r;
+      }),
     }),
     // The YouTube box's stills and the picture gallery (Lisa, 12 Dec 2026), hosted here (src/data/music-media.ts).
     ...(p.videos && { videos: p.videos.map((v) => ({ ...v, thumb: videoThumb(v.id) })) }),
