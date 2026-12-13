@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState, type ReactNode } from "react";
 import { EntityText } from "@/components/entity-text";
+import { ShowText } from "@/components/show-text";
 import type { MusicPicture } from "@/data/person-profiles";
 
 const h = "text-xs font-semibold uppercase tracking-[0.2em] text-pink";
@@ -41,7 +42,7 @@ export function PictureGallery({ pictures, first, self, heading, children }: { p
               </button>
               <figcaption>
                 <span className="pg-cap">{p.record && <b className="pg-rec">{p.record}</b>}<EntityText text={p.caption} self={self} /></span>
-                <span className="pg-credit">Picture: {p.credit}</span>
+                <span className="pg-credit">Picture: <ShowText text={p.credit} /></span>
               </figcaption>
             </figure>
           </li>
@@ -53,7 +54,7 @@ export function PictureGallery({ pictures, first, self, heading, children }: { p
             <img src={big.src} alt={big.caption} />
             <figcaption>
               <span className="pg-cap">{big.record && <b className="pg-rec">{big.record}</b>}<EntityText text={big.caption} self={self} /></span>
-              <span className="pg-credit">Picture: {big.credit} · {open! + 1} of {shown.length}</span>
+              <span className="pg-credit">Picture: <ShowText text={big.credit} /> · {open! + 1} of {shown.length}</span>
             </figcaption>
             {shown.length > 1 && (
               <>

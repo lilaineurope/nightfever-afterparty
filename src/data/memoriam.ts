@@ -31,8 +31,9 @@ export type Memoriam = {
   /** "On film" (Lisa, 27 Nov 2026): videos about them in the jukebox cabinet, like person pages; `playlist` once public. */
   videos?: { id: string; title: string }[];
   playlist?: string;
-  /** "In the episodes" right under "Remembered by the guests" instead of at the foot (Lisa, 13 Dec 2026, Marlene Dietrich). */
-  episodesUnderQuotes?: boolean;
+  /** No "In the episodes" list: the quote wall already shows every moment (Lisa, 13 Dec 2026, Marlene Dietrich: "that is a
+   *  double, drop in the episodes, we have the quotes already"). */
+  noEpisodeList?: boolean;
   memorial?: { label: string; href: string };
   // "Read more" on the name card instead of the Google search, when there is no Wikipedia article (Lisa, 4 Nov 2026).
   readMore?: { label: string; href: string };
@@ -3093,6 +3094,11 @@ export const MEMORIAM: Record<string, Memoriam> = {
   // war work, stage years, death and burial); the dress: elektrocouture.com/collections/marlene.html, Google Arts & Culture
   // "The dress Marlene Dietrich dreamed of" (VDMD with ElektroCouture: the 1958 letters to Jean Louis, 151 LEDs, 2,371
   // crystals, ARTE film 7 May 2017), fashionweek.berlin "The Marlene Dietrich Dress" (Anja Dragan, Forster Rohner, Osram).
+  // Where the dress was on show (Lisa, 13 Dec 2026: "check where else the marlene dress was on display"): I Heart Berlin
+  // 6 Jul 2017 (ElektroCouture's exhibition at Bikini Berlin, Fashion Week, to 8 Jul 2017); elektrocouture.com press posts
+  // 20 Jan 2019 (Google Berlin office), 12 Feb 2019 (Google Arts & Culture), 16 Jun 2019 (Wired to Wear, MSI Chicago; WTTW
+  // 30 Apr 2019, Blooloop 25 Mar 2019: through May 2020), 11 Nov 2020 (Fashion?!, Landesmuseum Württemberg; ETN: 24 Oct
+  // 2020 - 25 Apr 2021).
   // Two guest moments, both James St. James (S04E01 Daphne Guinness, S04E11 Elyssa Maxx Goodman). Wikidata Q4612.
   // Story text never says "Morocco" or "The Blue Angel" on its own: those words link the country and the Blue Angel club.
   "marlene-dietrich": {
@@ -3118,6 +3124,7 @@ export const MEMORIAM: Record<string, Memoriam> = {
       ["1984", "Maximilian Schell's documentary Marlene: she lets him tape her voice, never her face"],
       ["1992", "Dies on 6 May in Paris, aged 90, and is buried in Schöneberg, Berlin, near her mother"],
       ["2017", "ElektroCouture makes the glowing dress from her letters, 25 years after her death"],
+      ["2019", "Her dress goes on show in Chicago, in Wired to Wear at the Museum of Science and Industry"],
     ],
     liftedUp: [],
     rooms: ["Berlin", "Hollywood", "Las Vegas", "Paris"],
@@ -3128,12 +3135,13 @@ export const MEMORIAM: Record<string, Memoriam> = {
     ],
     look: {
       heading: "The dress Marlene dreamed of",
-      text: "In 1958 Marlene wrote to her designer Jean Louis: \"The most important thing is effect. We have to find a way to make the dress glow.\" She wanted lights hidden under the petals and a wire to a plate on the sole of her shoe, so she could switch them on from the stage floor. Nobody could make it then. In 2017, 25 years after her death, the Berlin fashion-tech studio ElektroCouture found the letters in the Deutsche Kinemathek's Marlene Dietrich Collection and built the dress, with the designer Anja Dragan: tulle embroidered with LEDs by Forster Rohner, crystals made for it by Swarovski, and light patterns that change with the mood of her songs. ARTE showed the film of how it was made on 7 May 2017; in 2020 the dress went on show in Fashion?! at the Landesmuseum Württemberg in Stuttgart.",
+      text: "In 1958 Marlene wrote to her designer Jean Louis: \"The most important thing is effect. We have to find a way to make the dress glow.\" She wanted lights hidden under the petals and a wire to a plate on the sole of her shoe, so she could switch them on from the stage floor. Nobody could make it then. In 2017, 25 years after her death, the Berlin fashion-tech studio ElektroCouture found the letters in the Deutsche Kinemathek's Marlene Dietrich Collection and built the dress, with the designer Anja Dragan: tulle embroidered with LEDs by Forster Rohner, crystals made for it by Swarovski, and light patterns that change with the mood of her songs. ARTE showed the film of how it was made on 7 May 2017. Since then the dress has been on show at ElektroCouture's exhibition in Bikini Berlin during Berlin Fashion Week (2017), at Google's Berlin office when Google Arts & Culture took it into its collection (2019), in Wired to Wear, the first show of wearable technology at the Museum of Science and Industry in Chicago (2019–2020), and in Fashion?! at the Landesmuseum Württemberg in Stuttgart (2020–2021).",
       facts: [
         ["Made by", "ElektroCouture, Berlin, 2017"],
         ["After", "Marlene's letters to Jean Louis, 1958"],
         ["Light", "151 LEDs, 2,371 crystals, 313 flowers"],
-        ["On show", "Fashion?!, Landesmuseum Württemberg, 2020"],
+        ["On show", "Bikini Berlin, 2017 · Museum of Science and Industry, Chicago, 2019–2020 · Landesmuseum Württemberg, Stuttgart, 2020–2021"],
+        ["Online", "Google Arts & Culture, since 2019"],
       ],
       pictures: [
         { file: "marlene-dress-curtain.webp", caption: "The Marlene dress lit from behind, on a stage in front of a curtain", credit: "Andreas Waldschütz for ElektroCouture" },
@@ -3157,7 +3165,7 @@ export const MEMORIAM: Record<string, Memoriam> = {
       { id: "zPcOdXmMNcQ", title: "Marlene on her costumes" },
       { id: "qrNeTjVvRdA", title: "Marlene on sex symbols (Blank on Blank)" },
     ],
-    episodesUnderQuotes: true,
+    noEpisodeList: true,
     playlist: "https://www.youtube.com/playlist?list=PLWNQEz4H5YgQ",
     wikidata: "https://www.wikidata.org/wiki/Q4612",
   },

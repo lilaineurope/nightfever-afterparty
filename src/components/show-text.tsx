@@ -8,7 +8,11 @@ export const LINK_CLASS =
  *  the A–Z data (page weight, 16 Nov 2026) - the footer and the About, Terms and Privacy pages use it. EntityText with
  *  `self` also links every other known name to its card. */
 /** The text cut around the show's names - EntityText links names inside each plain part (the server cuts it the same way). */
-export const showParts = (text: string) => text.split(/(Night Fever|World of Wonder)/g);
+export const showParts = (text: string) => text.split(/(Night Fever|World of Wonder|ElektroCouture)/g);
+
+/** ElektroCouture links to its own site wherever the word shows (Lisa, 13 Dec 2026, Marlene Dietrich's dress: "set a link to
+ *  elektrocouture website when the word elektrocouture"). */
+export const ELEKTROCOUTURE_URL = "https://elektrocouture.com/";
 
 export function ShowText({ text, className = LINK_CLASS, episodeId }: { text: string; className?: string; episodeId?: string | undefined }) {
   const parts = showParts(text);
@@ -28,6 +32,10 @@ export function ShowText({ text, className = LINK_CLASS, episodeId }: { text: st
         ) : part === "World of Wonder" ? (
           <a key={i} href={WOW_URL} target="_blank" rel="noopener noreferrer" className={className}>
             World of Wonder
+          </a>
+        ) : part === "ElektroCouture" ? (
+          <a key={i} href={ELEKTROCOUTURE_URL} target="_blank" rel="noopener noreferrer" className={className}>
+            ElektroCouture
           </a>
         ) : (
           <TimeText key={i} text={part} episodeId={episodeId} />
