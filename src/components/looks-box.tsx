@@ -3,6 +3,7 @@ import { EntityText } from "@/components/entity-text";
 import { VideoScreen } from "@/components/video-screen";
 import { toSeconds } from "@/lib/time";
 import type { MemoriamLook } from "@/data/memoriam";
+import { SLOTS } from "@/data/fashion-slots";
 
 const h = "text-xs font-semibold uppercase tracking-[0.2em] text-pink";
 
@@ -70,6 +71,21 @@ export function LooksBox({ looks, first, self }: { looks: MemoriamLook[]; first:
                     {cur.made && <Fact k="Made by"><EntityText text={cur.made} self={self} /></Fact>}
                     {cur.where && <Fact k="Worn at"><EntityText text={cur.where} self={self} /></Fact>}
                   </dl>
+                  {/* The pieces, rail by rail as the Wardrobe hangs them (Lisa, 13 Dec 2026: "start building the wardrobe"). */}
+                  {cur.pieces && cur.pieces.length > 0 && (
+                    <div className="mt-4">
+                      <p className="font-[family-name:var(--font-mono-body)] text-[11px] uppercase tracking-[0.18em] text-[#6b6460]">The pieces</p>
+                      <ul className="mt-2 space-y-1.5 text-sm">
+                        {SLOTS.flatMap((sl) => cur.pieces!.filter((x) => x.slot === sl.id).map((x) => (
+                          <li key={`${sl.id}-${x.label}`} className="flex items-baseline gap-2">
+                            <span aria-hidden="true" className="inline-block h-3 w-3 flex-none translate-y-0.5 border border-[#111]" style={{ background: x.hex ?? "repeating-linear-gradient(45deg,#fff 0 3px,#ddd 3px 6px)" }} />
+                            <span className="text-card-foreground">{x.label}</span>
+                            <span className="font-type text-[11px] text-[#777]">· {sl.label}</span>
+                          </li>
+                        )))}
+                      </ul>
+                    </div>
+                  )}
                   {cur.source && <p className="mt-3 font-type text-[11px] text-[#777]">Source: {cur.source}</p>}
                 </div>
                 {cur.video ? (
