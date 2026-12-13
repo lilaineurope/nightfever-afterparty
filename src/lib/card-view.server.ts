@@ -108,7 +108,7 @@ const workLogo = (n: string): string | undefined => {
 
 /** The picture for a name in a story box (Lisa, 27 Nov 2026: make the pages "sticky"): the person's polaroid, their
  *  AFTERPARTY polaroid, the club's polaroid or ticket, the diary keeper's polaroid, else a Library cover. Names without
- *  one stay plain chips. */
+ *  one get a placeholder box for their kind (never a chip, Lisa 13 Dec 2026). */
 type Face = { src: string; framed?: boolean; ticket?: boolean; mast?: "light" | "dark"; kind?: BlankKind };
 /** What a name without a picture is, so its placeholder box looks like its kind (name-pile.tsx, Lisa 9 Dec 2026). */
 const blankKind = (category: string | undefined): BlankKind =>

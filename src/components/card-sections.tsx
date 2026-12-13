@@ -16,10 +16,9 @@ import type { ReactNode } from "react";
 // page never loads the whole A–Z (page weight, 16 Nov 2026). The episode header's About box lives in guest-about.tsx.
 
 const h = "text-xs font-semibold uppercase tracking-[0.2em] text-pink";
-const chip = "rounded-full border border-border bg-secondary px-3 py-1 text-xs text-secondary-foreground transition hover:border-pink hover:bg-pink hover:text-pink-foreground";
 
 /** The guest's own box: their timeline, what they are doing now, scenes and connections. */
-function GuestBox({ g }: { g: Guest | undefined }) {
+function GuestBox({ g, faces }: { g: Guest | undefined; faces: CardView["faces"] }) {
   const links = useLinks();
   if (!g) return null;
   return (
@@ -45,17 +44,13 @@ function GuestBox({ g }: { g: Guest | undefined }) {
         {g.scenes.length > 0 && (
         <div>
           <h2 className={h}>Scenes &amp; rooms</h2>
-          <div className="mt-3 flex flex-wrap gap-2">
-            {g.scenes.map((s) => <EntityLink key={s} name={s} className={chip} />)}
-          </div>
+          <NamePile names={g.scenes} faces={faces} boxes uniform kind="place" />
         </div>
         )}
         {g.linkedTo.length > 0 && (
         <div>
           <h2 className={h}>Connected to</h2>
-          <div className="mt-3 flex flex-wrap gap-2">
-            {g.linkedTo.map((s) => <EntityLink key={s} name={s} className={chip}>{links.cardForSlug(s)?.name ?? s}</EntityLink>)}
-          </div>
+          <NamePile names={g.linkedTo.map((s) => links.cardForSlug(s)?.name ?? s)} faces={faces} boxes uniform />
         </div>
         )}
       </div>
@@ -63,7 +58,7 @@ function GuestBox({ g }: { g: Guest | undefined }) {
   );
 }
 
-/** "Connections (aka the gang)": its own box at the foot of the card, or (inside) the right half of a person's or In
+/** "Connections" (no "(aka the gang)" since Lisa, 13 Dec 2026: "drop (aka the gang) just keep connections"): its own box at the foot of the card, or (inside) the right half of a person's or In
  *  memoriam story box, next to the story (Lisa, 29 Nov 2026: "move connections next to grandmaster box", "move connection
  *  next to story" on Linda Evangelista). */
 export function ConnectionsBox({ v, inside = false }: { v: Pick<CardView, "connections" | "faces">; inside?: boolean }) {
@@ -73,15 +68,17 @@ export function ConnectionsBox({ v, inside = false }: { v: Pick<CardView, "conne
       {v.connections.map((g) => (
         <div key={g.heading}>
           <h3 className="mt-4 text-[11px] font-semibold uppercase tracking-[0.18em] text-muted-foreground">{g.heading}</h3>
-          <SlugPile items={g.items} faces={v.faces} boxes={g.heading === "People"} />
+          {/* Every name a standard box by kind, never a grey round chip (Lisa, 13 Dec 2026, Jean Godfrey-June: "we need to turn
+              the grey round items into items"): place = map tag with pink pin, work = typed cover, night out = pink flyer. */}
+          <SlugPile items={g.items} faces={v.faces} boxes uniform kind={PILE_KIND[g.heading] ?? "work"} />
         </div>
       ))}
     </div>
   );
-  if (inside) return <div className="[&:not(:first-child)]:mt-6"><h2 className={h}>Connections (aka the gang)</h2>{groups}</div>;
+  if (inside) return <div className="[&:not(:first-child)]:mt-6"><h2 className={h}>Connections</h2>{groups}</div>;
   return (
     <section className="rounded-2xl border border-border bg-card p-6">
-      <h2 className={h}>Connections (aka the gang)</h2>
+      <h2 className={h}>Connections</h2>
       {groups}
     </section>
   );
@@ -89,11 +86,11 @@ export function ConnectionsBox({ v, inside = false }: { v: Pick<CardView, "conne
 
 /** The Connections groups as separate blocks for a living person's story box, so the box can move whole groups to the
  *  shorter column (living people baseline, Lisa 9 Dec 2026: "make sure the two columns are balanced, if one is longer than
- *  the other, then move a section to the other side"). The first block carries the "Connections (aka the gang)" heading. */
+ *  the other, then move a section to the other side"). The first block carries the "Connections" heading. */
 export function connectionBlocks(v: Pick<CardView, "connections" | "faces">): ReactNode[] {
   return v.connections.map((g, i) => (
     <div key={g.heading}>
-      {i === 0 && <h2 className={`${h} mb-2`}>Connections (aka the gang)</h2>}
+      {i === 0 && <h2 className={`${h} mb-2`}>Connections</h2>}
       <h3 className="text-[11px] font-semibold uppercase tracking-[0.18em] text-muted-foreground">{g.heading}</h3>
       <SlugPile items={g.items} faces={v.faces} boxes uniform kind={PILE_KIND[g.heading] ?? "work"} />
     </div>
@@ -101,7 +98,7 @@ export function connectionBlocks(v: Pick<CardView, "connections" | "faces">): Re
 }
 /** "On the scene timeline": the Timeline moments that name this card. A Library page shows it right under Who dropped it
  *  (Lisa, 12 Dec 2026, Pop Tart: "this should be underneath who dropped it"), with every name as a standard box. */
-export function SceneTimeline({ v }: { v: Pick<CardView, "events" | "faces" | "item"> }) {
+export function SceneTimeline({ v }: { v: Pick<CardView, "events" | "faces" | "item" | "name"> }) {
   const links = useLinks();
   if (v.events.length === 0) return null;
   return (
@@ -115,15 +112,8 @@ export function SceneTimeline({ v }: { v: Pick<CardView, "events" | "faces" | "i
             </p>
             <h3 className="mt-1 font-semibold text-gold">{ev.title}</h3>
             <p className="mt-1 text-sm text-muted-foreground"><EntityText text={ev.text} /></p>
-            {v.item ? (
-              // Book baseline rule 7 (Lisa, 12 Dec 2026): on Library pages every name is a standard box by kind, no round chips.
-              <NamePile names={[...ev.people.map((p) => links.cardForSlug(p)?.name ?? p), ...ev.figures]} faces={v.faces} boxes uniform />
-            ) : (
-              <div className="mt-2 flex flex-wrap gap-2">
-                {ev.people.map((p) => <EntityLink key={p} name={p} className={chip}>{links.cardForSlug(p)?.name ?? p}</EntityLink>)}
-                {ev.figures.map((f) => <EntityLink key={f} name={f} className={chip} />)}
-              </div>
-            )}
+            {/* Every name a standard box by kind, no round chips (book baseline rule 7, 12 Dec 2026; all pages, Lisa 13 Dec 2026). */}
+            <NamePile names={[...ev.people.map((p) => links.cardForSlug(p)?.name ?? p), ...ev.figures].filter((n) => n !== v.name)} faces={v.faces} boxes uniform />
           </li>
         ))}
       </ol>
@@ -153,7 +143,7 @@ export function CardSections({ v, skipRefs = false, skipEvents = false, skipConn
       {/* + the videos filmed here that person pages tag (living people baseline rule 5, Lisa 5 Dec 2026). */}
       {!v.club && onFilm.length > 0 && <ProfileVideos videos={onFilm} playlist={v.night?.youtubePlaylist} first={v.night?.club ?? v.name} />}
       {v.night && !v.club && <ClubNightPlaylist night={v.night} />}
-      <GuestBox g={v.guest ? guestBySlug[v.guest] : undefined} />
+      <GuestBox g={v.guest ? guestBySlug[v.guest] : undefined} faces={v.faces} />
 
       {/* A diary page shows every moment in full above (src/components/diary.tsx), so the short list would only repeat it -
           and a Library item page shows each moment in its "Who dropped it" box (Lisa, 21 Nov 2026: too messy twice). */}
