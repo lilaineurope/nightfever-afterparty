@@ -124,6 +124,8 @@ export type CardView = {
   pic: PersonPortrait | null;
   /** Person page (story, guest quotes, timeline) for living people the guests talk about - Lisa, 20 Nov 2026. */
   profile: PersonProfile | null;
+  /** Organisation pages with a family tree (PersonProfile.house): the front page's lead photo and dateline counts. */
+  house?: { lead: { src: string; phone: string | null; credit: string } | null; quotes: number; episodes: number } | null;
   /** Diary page (Lisa, 21 Nov 2026): every moment the diary comes up, readings highlighted; polaroid = the keeper's. */
   diary: (DiaryPage & { polaroid?: string | undefined }) | null;
   /** Column page (Lisa, 21 Nov 2026): every piece that ran under the column, each linking to where it can be read. */
