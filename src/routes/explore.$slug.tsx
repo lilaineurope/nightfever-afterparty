@@ -504,6 +504,7 @@ function EntityPage() {
             faces={e.faces}
             side={connectionBlocks(e)}
             polaroid={pic?.polaroid}
+            work={mem.workAboveNote ? <TheirWork works={e.works} first={mem.first ?? e.name.split(" ")[0]!} play={mem.workVideos} /> : undefined}
             official={MEMORIAM_OFFICIAL[e.slug] ?? (mem.memorial ? { name: mem.memorial.label, href: mem.memorial.href, about: "Their memorial site.", kind: "memorial" } : undefined)}
           />
         )}
@@ -575,7 +576,7 @@ function EntityPage() {
         {/* "<first>'s work" (Lisa, 22 Nov 2026): their books, papers, films, TV, podcasts and music, under their story. */}
         {filmByWork ? (
           <WorkFilm works={e.works} first={profile!.first ?? e.name.split(" ")[0]!} play={profile!.workVideos} groupsFirst={profile!.workFirst} groupOf={profile!.workGroup} noNote={profile!.workNoNote} videos={profile!.videos!} playlist={profile!.playlist} />
-        ) : (
+        ) : mem?.workAboveNote ? null : (
           <TheirWork works={e.works} first={mem || profile ? ((mem ?? profile)!.first ?? e.name.split(" ")[0]!) : e.name.replace(/\s*\(.*\)$/, "")} play={mem?.workVideos} />
         )}
         {/* "<first> on tour" (Lisa, 13 Dec 2026, Bianca Del Rio): coming shows, tickets and their own site. */}

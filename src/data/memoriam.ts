@@ -48,6 +48,8 @@ export type Memoriam = {
   /** No "In the episodes" list: the quote wall already shows every moment (Lisa, 13 Dec 2026, Marlene Dietrich: "that is a
    *  double, drop in the episodes, we have the quotes already"). */
   noEpisodeList?: boolean;
+  /** "<first>'s work" sits between the story box and Leave a note (Lisa, 13 Dec 2026, Leigh Bowery: "move leigh's work above note to leigh"). */
+  workAboveNote?: boolean;
   memorial?: { label: string; href: string };
   // "Read more" on the name card instead of the Google search, when there is no Wikipedia article (Lisa, 4 Nov 2026).
   readMore?: { label: string; href: string };
@@ -385,6 +387,7 @@ export const MEMORIAM: Record<string, Memoriam> = {
   // and "That time Leigh Bowery and Amanda Lepore met Joan Rivers" (1993); Boiler Room 4:3 (Wigstock 1994); 10 Magazine (his
   // on-screen moments). Quotes from the episode transcripts; max 2 per person.
   "leigh-bowery": {
+    workAboveNote: true,
     born: "1961",
     died: "1994",
     diedLine: "Died 31 December 1994 at the Middlesex Hospital in London, of AIDS-related illness, aged 33",

@@ -23,7 +23,7 @@ const h = "text-xs font-semibold uppercase tracking-[0.2em] text-pink";
 
 /** In memoriam (Lisa, 4 Nov 2026, option C): dates, story, "Remembered by the guests" wall, and their story box.
  *  Sits above the usual A–Z card sections. */
-export function MemoriamSections({ m, name, faces, side, polaroid, official }: { m: Memoriam; name: string; faces?: Record<string, { src: string; framed?: boolean; mast?: "light" | "dark" }>; side?: ReactNode | ReactNode[]; polaroid?: string | undefined; official?: OfficialSite | undefined }) {
+export function MemoriamSections({ m, name, faces, side, polaroid, official, work }: { m: Memoriam; name: string; faces?: Record<string, { src: string; framed?: boolean; mast?: "light" | "dark" }>; side?: ReactNode | ReactNode[]; polaroid?: string | undefined; official?: OfficialSite | undefined; work?: ReactNode }) {
   const first = m.first ?? name.split(" ")[0];
   return (
     <>
@@ -132,6 +132,8 @@ export function MemoriamSections({ m, name, faces, side, polaroid, official }: {
           ].filter(Boolean) as ReactNode[]}
         />
       </section>
+      {/* "<first>'s work" above Leave a note where the page asks for it (m.workAboveNote, Lisa 13 Dec 2026, Leigh Bowery). */}
+      {m.workAboveNote && work}
       {/* "Leave a note" is a box of its own under the story box on every In memoriam page (Lisa, 13 Dec 2026: "we should make
           leave a note as a seperate box for all in memorian pages"), version A "Guestbook page" with the official site box beside it
           (Lisa, 13 Dec 2026: "version a", "apply to all in memorian and thereafter"). The official site is an outside link on purpose
