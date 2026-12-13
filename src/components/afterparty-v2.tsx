@@ -1631,7 +1631,9 @@ function LibraryJukebox({ v }: { v: Ap2View }) {
           )}
           {v.library.length > 0 && (
             <>
-              {/* No subtitle line over the Library (Lisa 5 Dec 2026, 00:06). */}
+              {/* Lisa 13 Dec 2026: "base line for all library make a different between inside and Mentions?"
+                  The Mentions group now has its own heading, in the same style as "<First> inside". */}
+              <h3 className="ap2-h3">Mentions · {v.library.length}</h3>
               <LibTiles v={v} tiles={v.library} />
             </>
           )}
