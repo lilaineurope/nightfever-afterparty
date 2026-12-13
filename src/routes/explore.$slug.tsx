@@ -257,6 +257,9 @@ function EntityPage() {
   // LIVING PEOPLE BASELINE, rule 4 (Lisa, 5 Dec 2026, Lahoma: "add a youtube video box next to it [the work box] ... and add
   // that little pink play button to the work box item"): "<first> on film" stands beside the work box, the tiles' ▶ play in it.
   const clubFilms = withFilmedHere(e.night?.footage ?? [], e.filmedHere);
+  // In memoriam pages: their work next to On film, right under the story box (Lisa, 13 Dec 2026, Marlene Dietrich first,
+  // then "combine 'xxx work' of people with a video box next to it, like we did with marlene. apply to all").
+  const memWorkFilm = !!mem?.videos?.length && e.works.length > 0;
   const filmByWork = !!storyInHead && !!profile?.videos?.length && e.works.length > 0;
   const clubHead = club ? CLUB_HEADS[e.slug] : undefined;
   const boxBgs = club ? (clubBoxStyle(e.slug) as CSSProperties | undefined) : undefined;
@@ -507,8 +510,8 @@ function EntityPage() {
             side={connectionBlocks(e)}
             polaroid={pic?.polaroid}
             scene={mem.sceneInStory ? e.events : undefined}
-            work={mem.workAboveNote ? <TheirWork works={e.works} first={mem.first ?? e.name.split(" ")[0]!} play={mem.workVideos} /> : undefined}
             official={MEMORIAM_OFFICIAL[e.slug] ?? (mem.memorial ? { name: mem.memorial.label, href: mem.memorial.href, about: "Their memorial site.", kind: "memorial" } : undefined)}
+            work={memWorkFilm ? <WorkFilm works={e.works} first={mem.first ?? e.name.split(" ")[0]!} play={mem.workVideos} noNote videos={mem.videos!} playlist={mem.playlist} /> : undefined}
           />
         )}
         {club && (
@@ -573,13 +576,13 @@ function EntityPage() {
           <PersonProfileSections m={profile} name={e.name} faces={e.faces} saidOnTop part="media" />
         ) : (
           // The official site box at the top of the story box's right column on living person pages (Lisa, 13 Dec 2026, option B).
-          <PersonProfileSections m={profile} name={e.name} faces={e.faces} more={e.saidMore ?? []} storyInHead={!!storyInHead} filmByWork={filmByWork} side={connectionBlocks(e)} events={e.events}
+          <PersonProfileSections m={profile} name={e.name} faces={e.faces} more={e.saidMore ?? []} storyInHead={!!storyInHead} filmByWork={filmByWork} side={connectionBlocks({ ...e, connections: e.connections.filter((g) => g.heading !== "People") })} crowd={e.connections.find((g) => g.heading === "People")?.items ?? []} events={e.events}
             site={e.category === "Person" ? <OfficialSiteBox site={PERSON_OFFICIAL[e.slug]} first={profile.first ?? e.name.split(" ")[0]!} ask={livingAsk(profile.first ?? e.name.split(" ")[0]!)} /> : undefined} />
         ))}
         {/* "<first>'s work" (Lisa, 22 Nov 2026): their books, papers, films, TV, podcasts and music, under their story. */}
-        {filmByWork ? (
+        {memWorkFilm ? null : filmByWork ? (
           <WorkFilm works={e.works} first={profile!.first ?? e.name.split(" ")[0]!} play={profile!.workVideos} groupsFirst={profile!.workFirst} groupOf={profile!.workGroup} noNote={profile!.workNoNote} videos={profile!.videos!} playlist={profile!.playlist} />
-        ) : mem?.workAboveNote ? null : (
+        ) : (
           <TheirWork works={e.works} first={mem || profile ? ((mem ?? profile)!.first ?? e.name.split(" ")[0]!) : e.name.replace(/\s*\(.*\)$/, "")} play={mem?.workVideos} />
         )}
         {/* "<first> on tour" (Lisa, 13 Dec 2026, Bianca Del Rio): coming shows, tickets and their own site. */}

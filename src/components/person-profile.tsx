@@ -47,16 +47,19 @@ function columnsOf<T extends { quote?: string | undefined; context?: string | un
 
 /** Person pages (Lisa, 20 Nov 2026, Kim Hastreiter first): story, "What the guests say" wall, and their story box -
  *  the In memoriam layout for people who are still with us. Sits above the usual A–Z card sections. */
-export function PersonProfileSections({ m, name, faces, more = [], saidOnTop = false, part = "all", read, side, site, storyInHead = false, filmByWork = false, events = [] }: { m: PersonProfile; name: string; faces?: Record<string, { src: string; framed?: boolean; mast?: "light" | "dark" }>; more?: SaidBox[]; saidOnTop?: boolean; part?: "all" | "story" | "media"; read?: ReactNode; side?: ReactNode | ReactNode[]; site?: ReactNode; storyInHead?: boolean; filmByWork?: boolean; events?: SceneEvent[] }) {
+export function PersonProfileSections({ m, name, faces, more = [], saidOnTop = false, part = "all", read, side, site, storyInHead = false, filmByWork = false, events = [], crowd = [] }: { m: PersonProfile; name: string; faces?: Record<string, { src: string; framed?: boolean; mast?: "light" | "dark" }>; more?: SaidBox[]; saidOnTop?: boolean; part?: "all" | "story" | "media"; read?: ReactNode; side?: ReactNode | ReactNode[]; site?: ReactNode; storyInHead?: boolean; filmByWork?: boolean; events?: SceneEvent[]; crowd?: { slug: string; name: string }[] }) {
   const first = m.first ?? name.split(" ")[0];
   // Every episode that talks about them is a box (Lisa, 28 Nov 2026): their quotes first, then each other mention with
   // what was said, labelled "On the show" like the club and event walls.
   // An event or night page shows its quotes on the one wall at the top instead (saidOnTop, Lisa 28 Nov 2026, petting zoo party).
   // Only real quotes go on the wall (Lisa, 8 Dec 2026): the other mentions are lines in "Also on the show" under it.
-  const said: { episode: string; who: string; time: string; quote?: string | undefined; context?: string | undefined; mentions?: number | undefined; onShow?: boolean }[] = saidOnTop ? [] : [...m.said];
+  const said: { episode: string; who: string; time: string; quote?: string | undefined; context?: string | undefined; mentions?: number | undefined; onShow?: boolean; more?: boolean | undefined }[] = saidOnTop ? [] : [...m.said];
   const notes = saidOnTop ? [] : more.filter((b) => !b.quote);
   const [all, setAll] = useState(false);
-  const shown = all ? said : said.slice(0, SHOW);
+  // A quote marked `more` waits behind the button so the wall stays even (Lisa, 13 Dec 2026, RuPaul).
+  const first9 = said.filter((s) => !s.more).slice(0, SHOW);
+  const shown = all ? said : first9;
+  const hidden = said.length - first9.length;
   // The story box's sections (story first), the official site box and the Connections blocks after it.
   const storyBlocks = [
             <div key="story">
@@ -98,12 +101,28 @@ export function PersonProfileSections({ m, name, faces, more = [], saidOnTop = f
                 <NamePile names={part} faces={faces} boxes uniform kind="place" />
               </>
             )),
-            m.also && m.also.names.length > 0 && (
-              <div key="also">
-                <h2 className={h}>{m.also.heading}</h2>
-                <NamePile names={m.also.names} faces={faces} boxes uniform />
-              </div>
-            ),
+            // One people box (Lisa, 13 Dec 2026, living person pages: "isn't crowd and people and connections the same"):
+            // Connections' People join "<first>'s crowd". A themed group ("The Tunnel kids", "On the runway") keeps its own
+            // box, and the other people become "<first>'s crowd" next to it.
+            ...(() => {
+              const others = crowd.map((p) => p.name);
+              const generic = !!m.also && /^(?:.+'s crowd|The crowd)$/i.test(m.also.heading);
+              const themed = m.also && !generic && m.also.names.length > 0 ? [
+                <div key="also">
+                  <h2 className={h}>{m.also.heading}</h2>
+                  <NamePile names={m.also.names} faces={faces} boxes uniform />
+                </div>,
+              ] : [];
+              const heading = generic ? m.also!.heading : `${first}'s crowd`;
+              const names = [...new Set([...(generic ? m.also!.names : []), ...others.filter((n) => !m.also?.names.includes(n))])];
+              const box = names.length ? pileChunks("crowd", names, 12, <h2 className={h}>{heading}</h2>, (part, top) => (
+                <>
+                  {top && <h2 className={h}>{heading}</h2>}
+                  <NamePile names={part} faces={faces} boxes uniform />
+                </>
+              )) : [];
+              return [...themed, ...box];
+            })(),
             // The page's Connections, next to the story (Lisa, 29 Nov 2026: Grandmaster Flash, Linda Evangelista), one block per group.
   ].filter(Boolean) as ReactNode[];
   const sideBlocks: ReactNode[] = Array.isArray(side) ? side : side ? [<div key="side">{side}</div>] : [];
@@ -168,11 +187,11 @@ export function PersonProfileSections({ m, name, faces, more = [], saidOnTop = f
             </div>
             ))}
           </div>
-          {said.length > SHOW && (
+          {hidden > 0 && (
             // More than 9 (Xenon as the blueprint, Lisa 28 Nov 2026): a More button under the wall opens the rest as boxes.
             <p className="mt-12 text-center">
               <button type="button" className="map-btn" aria-expanded={all} onClick={() => setAll(!all)}>
-                {all ? "Fewer quotes \u2191" : `${said.length - SHOW} more quotes \u2193`}
+                {all ? "Fewer quotes \u2191" : hidden === 1 ? "1 more quote \u2193" : `${hidden} more quotes \u2193`}
               </button>
             </p>
           )}

@@ -495,10 +495,8 @@ function Who({ v, toTimeline }: { v: Ap2View; toTimeline: () => void }) {
 
       {v.peopleTotal > 0 && (
         <section className="ap2-sec">
+          {/* No subtitle under the heading (baseline, Lisa 13 Dec 2026: "remove subtitle. add to baseline") - the polaroids speak for themselves. */}
           <H>The people {F} talks about</H>
-          <p className="ap2-sub">
-            {v.peopleTotal} {v.peopleTotal === 1 ? "person" : "people"}, most mentioned first
-          </p>
           <PolaroidGrid
             items={v.peopleAll.map((p) => ({
               key: p.name,

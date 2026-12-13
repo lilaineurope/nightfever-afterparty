@@ -142,8 +142,9 @@ export function MemoriamSections({ m, name, faces, side, polaroid, official, wor
           ].filter(Boolean) as ReactNode[]}
         />
       </section>
-      {/* "<first>'s work" above Leave a note where the page asks for it (m.workAboveNote, Lisa 13 Dec 2026, Leigh Bowery). */}
-      {m.workAboveNote && work}
+      {/* "<first>'s work" next to "<first> on film", right under the story box (Lisa, 13 Dec 2026, Marlene Dietrich: "move
+          marlene work below marlene storyline combine it with marlene on film box"): the living people's WorkFilm pair, no line under the heading (Lisa: "take the subtitle away under marlen's work"). */}
+      {work}
       {!m.noteAtBottom && <MemoriamNote m={m} name={name} polaroid={polaroid} official={official} />}
       {/* "<first>'s looks" (Lisa, 13 Dec 2026, Leigh Bowery: "collect all looks"): the lookbook, right under Leave a note. */}
       {m.looks && m.looks.length > 0 && <LooksBox looks={m.looks} first={first!} self={name} />}
@@ -179,7 +180,7 @@ export function MemoriamSections({ m, name, faces, side, polaroid, official, wor
         </PictureGallery>
       ))}
       {m.look?.film && <LookFilm film={m.look.film} />}
-      {m.videos && m.videos.length > 0 && <ProfileVideos videos={m.videos} playlist={m.playlist} first={first!} />}
+      {!work && m.videos && m.videos.length > 0 && <ProfileVideos videos={m.videos} playlist={m.playlist} first={first!} />}
     </>
   );
 }

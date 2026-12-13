@@ -6,6 +6,7 @@ import { EntityLink } from "./entity-link";
 import { EntityText } from "./entity-text";
 import { GuestEpisodeLinks } from "./guest-episode-links";
 import { SEASONS } from "@/data/episodes";
+import { PILE_ITEM, PILE_ROW, PileBox, type PileFace } from "./name-pile";
 import "@/lib/full-links"; // EntityLink / EntityText link every name here (src/lib/link-index.tsx)
 
 /**
@@ -14,7 +15,7 @@ import "@/lib/full-links"; // EntityLink / EntityText link every name here (src/
  */
 const seasonOf = (episode: string) => Number(episode.match(/Season (\d+)/)?.[1] ?? 0);
 
-export function GuestsSection() {
+export function GuestsSection({ faces = {} }: { faces?: Record<string, PileFace> }) {
   const [active, setActive] = useState<string | null>(null);
   const [season, setSeason] = useState<number | null>(null);
 
@@ -114,24 +115,17 @@ export function GuestsSection() {
                           <h3 className="text-xs font-semibold uppercase tracking-[0.2em] text-pink">
                             Scenes &amp; rooms
                           </h3>
-                          <div className="mt-3 flex flex-wrap gap-2">
-                            {guest.scenes.map((scene) =>
+                          {/* Boxes by kind, never grey round chips (Lisa, 13 Dec 2026: "apply all"). */}
+                          <div className={PILE_ROW}>
+                            {guest.scenes.map((scene, i) =>
                               scene === "World of Wonder" ? (
-                                <a
-                                  key={scene}
-                                  href={WOW_URL}
-                                  target="_blank"
-                                  rel="noopener noreferrer"
-                                  className="rounded-full border border-gold/40 bg-secondary px-3 py-1 text-xs text-gold transition hover:border-pink hover:bg-pink hover:text-pink-foreground"
-                                >
-                                  {scene}
+                                <a key={scene} href={WOW_URL} target="_blank" rel="noopener noreferrer" className={PILE_ITEM}>
+                                  <PileBox name={scene} face={faces[scene]} kind="work" i={i} />
                                 </a>
                               ) : (
-                                <EntityLink
-                                  key={scene}
-                                  name={scene}
-                                  className="rounded-full border border-border bg-secondary px-3 py-1 text-xs text-secondary-foreground transition hover:border-pink hover:bg-pink hover:text-pink-foreground"
-                                />
+                                <EntityLink key={scene} name={scene} className={PILE_ITEM}>
+                                  <PileBox name={scene} face={faces[scene]} kind="place" i={i} />
+                                </EntityLink>
                               ),
                             )}
                           </div>
@@ -141,15 +135,10 @@ export function GuestsSection() {
                           <h3 className="text-xs font-semibold uppercase tracking-[0.2em] text-pink">
                             Connected to
                           </h3>
-                          <div className="mt-3 flex flex-wrap gap-2">
-                            {guest.linkedTo.map((slug) => (
-                              <a
-                                key={slug}
-                                href={`#${slug}`}
-                                onClick={() => setActive(slug)}
-                                className="rounded-full border border-gold/30 px-3 py-1 text-xs font-medium text-gold transition hover:border-pink hover:bg-pink hover:text-pink-foreground"
-                              >
-                                {guestBySlug[slug]?.name}
+                          <div className={PILE_ROW}>
+                            {guest.linkedTo.map((slug, i) => (
+                              <a key={slug} href={`#${slug}`} onClick={() => setActive(slug)} className={PILE_ITEM}>
+                                <PileBox name={guestBySlug[slug]?.name ?? slug} face={faces[slug]} i={i} />
                               </a>
                             ))}
                           </div>

@@ -350,6 +350,8 @@ export const DIED: ReadonlySet<string> = new Set([
   "wilford-brimley",
   "wilhelmina-ross",
   "william-a-henry-iii",
+  "william-demont-evans",
+  "william-dorsey-swann",
   "william-f-buckley-jr",
   "william-s-burroughs",
   "yul-brynner",

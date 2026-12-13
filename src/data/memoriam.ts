@@ -14,6 +14,8 @@ export type MemoriamQuote = {
   quote: string;
   /** What was being talked about, in a few words, shown above the quote (Lisa, 27 Nov 2026: "for quotes give them more context"). */
   context?: string;
+  /** Kept behind the wall's "more quotes" button so the three columns stay even (Lisa, 13 Dec 2026, RuPaul). */
+  more?: boolean;
 };
 
 /** One look on an In memoriam page's lookbook (Lisa, 13 Dec 2026, Leigh Bowery: "collect all looks"): when and what it was,
@@ -52,8 +54,9 @@ export type Memoriam = {
   /** No "In the episodes" list: the quote wall already shows every moment (Lisa, 13 Dec 2026, Marlene Dietrich: "that is a
    *  double, drop in the episodes, we have the quotes already"). */
   noEpisodeList?: boolean;
-  /** "<first>'s work" sits between the story box and Leave a note (Lisa, 13 Dec 2026, Leigh Bowery: "move leigh's work above note to leigh"). */
-  workAboveNote?: boolean;
+  /** A work card's ▶ (a video of On film): the work list sits next to On film under the story box on every In memoriam page
+   *  with both (Lisa, 13 Dec 2026, Marlene Dietrich first, then "apply to all"). */
+  workVideos?: Record<string, string>;
   /** The "On the scene timeline" moments go into "<first>'s story" by year (Lisa, 13 Dec 2026, Leigh Bowery: "combine On the scene timeline with leigh story"). */
   sceneInStory?: boolean;
   /** "Leave a note" moves to the foot of the page, right above the map (Lisa, 13 Dec 2026, Leigh Bowery: "move message leigh box to the bottom"). */
@@ -68,8 +71,6 @@ export type Memoriam = {
    *  with its caption and credit - the same prints and big view as "<first> in pictures" on music pages. */
   /** "<first>'s looks" (Lisa, 13 Dec 2026, Leigh Bowery): the lookbook box, LooksBox in src/components/looks-box.tsx. */
   looks?: MemoriamLook[];
-  /** A work tile's pink ▶ (their-work.tsx): work name -> the video id it plays in "<first> on film". */
-  workVideos?: Record<string, string>;
   look?: {
     heading: string;
     text: string;
@@ -395,7 +396,6 @@ export const MEMORIAM: Record<string, Memoriam> = {
   // and "That time Leigh Bowery and Amanda Lepore met Joan Rivers" (1993); Boiler Room 4:3 (Wigstock 1994); 10 Magazine (his
   // on-screen moments). Quotes from the episode transcripts; max 2 per person.
   "leigh-bowery": {
-    workAboveNote: true,
     sceneInStory: true,
     noteAtBottom: true,
     playlist: "https://www.youtube.com/playlist?list=PLeO2eSFZU5bE",
@@ -3297,6 +3297,16 @@ export const MEMORIAM: Record<string, Memoriam> = {
       { id: "qrNeTjVvRdA", title: "Marlene on sex symbols (Blank on Blank)" },
     ],
     noEpisodeList: true,
+    workVideos: {
+      "Der blaue Engel": "GYXg7LlzyO8",
+      "Marlene Dietrich – 'Falling in Love Again'": "GYXg7LlzyO8",
+      "Morocco (1930 film)": "DBbW8WTLgxU",
+      "Destry Rides Again": "Vu3bd6e815k",
+      "Marlene Dietrich – 'Lili Marleen'": "zPxEstCY0Ps",
+      "Witness for the Prosecution": "GMlJfiA2u7Y",
+      "Just a Gigolo": "yyvECYtrhDM",
+      "Marlene (1984 film)": "Aka-E16zDvE",
+    },
     playlist: "https://www.youtube.com/playlist?list=PLWNQEz4H5YgQ",
     wikidata: "https://www.wikidata.org/wiki/Q4612",
   },

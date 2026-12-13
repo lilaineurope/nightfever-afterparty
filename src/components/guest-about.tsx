@@ -11,16 +11,16 @@ import { cardTo } from "@/lib/card-link";
 import { EntityText } from "@/components/entity-text";
 import { EntityLink } from "@/components/entity-link";
 import type { AboutChip, AboutPart, GuestAbout } from "@/lib/guest-about";
+import { PILE_ITEM, PILE_ROW, PileBox } from "@/components/name-pile";
 
 // The guest's About box in the episode page header (GuestAboutBox, headerColumns) - split from card-sections.tsx so the
 // A–Z card page doesn't load the whole A–Z with it (page weight, 16 Nov 2026). Since 28 Nov 2026 the server works out what
 // the parts show (src/lib/episode-view.server.ts) and the episode page passes it in with the name -> card answers.
 
 const h = "text-xs font-semibold uppercase tracking-[0.2em] text-pink";
-const chipOn = "rounded-full border border-pink bg-pink px-3 py-1 text-xs text-pink-foreground transition";
-const chip = "rounded-full border border-border bg-secondary px-3 py-1 text-xs text-secondary-foreground transition hover:border-pink hover:bg-pink hover:text-pink-foreground";
 
-/** A row of name chips where a plain tap opens the Library-style box underneath (cmd/ctrl-click still follows the link). */
+/** A row of name boxes where a plain tap opens the Library-style box underneath (cmd/ctrl-click still follows the link).
+ *  Standard boxes by kind, never grey round chips (Lisa, 13 Dec 2026: "apply all"). */
 function TapChips({ items, group, open, setOpen }: {
   items: AboutChip[];
   group: string;
@@ -30,17 +30,17 @@ function TapChips({ items, group, open, setOpen }: {
   const opened = items.find((x) => x.card && open === `${group}:${x.slug}`);
   return (
     <>
-      <div className="mt-3 flex flex-wrap gap-2">
-        {items.map((x) => {
+      <div className={PILE_ROW}>
+        {items.map((x, i) => {
           const key = `${group}:${x.slug}`;
           return x.card ? (
             <Link key={key} {...cardTo(x.slug)} aria-expanded={open === key}
               onClick={(ev) => { if (!plainClick(ev)) return; ev.preventDefault(); setOpen(open === key ? null : key); }}
-              className={open === key ? chipOn : chip}>
-              {x.label}
+              className={PILE_ITEM}>
+              <PileBox name={x.label} face={x.face} i={i} />
             </Link>
           ) : (
-            <span key={key} className={chip}>{x.label}</span>
+            <span key={key} className={PILE_ITEM}><PileBox name={x.label} face={x.face} i={i} /></span>
           );
         })}
       </div>

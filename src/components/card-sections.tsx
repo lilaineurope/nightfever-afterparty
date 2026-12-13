@@ -66,9 +66,13 @@ export function ConnectionsBox({ v, inside = false }: { v: Pick<CardView, "conne
   if (v.connections.length === 0) return null;
   const groups = (
     <div className={`mt-2 grid gap-x-10 gap-y-6 ${v.connections.length > 1 && !inside ? "md:grid-cols-2" : ""}`}>
-      {v.connections.map((g) => (
+      {v.connections.map((g, gi) => (
         <div key={g.heading}>
-          <h3 className="mt-4 text-[11px] font-semibold uppercase tracking-[0.18em] text-muted-foreground">{g.heading}</h3>
+          {/* "Connections" only, no subtitle (Lisa, 13 Dec 2026, baseline for all pages: "connections only - no subtitle"):
+              the first group's "People" label is left out; later groups keep theirs. */}
+          {!(gi === 0 && g.heading === "People") && (
+            <h3 className="mt-4 text-[11px] font-semibold uppercase tracking-[0.18em] text-muted-foreground">{g.heading}</h3>
+          )}
           {/* Every name a standard box by kind, never a grey round chip (Lisa, 13 Dec 2026, Jean Godfrey-June: "we need to turn
               the grey round items into items"): place = map tag with pink pin, work = typed cover, night out = pink flyer. */}
           <SlugPile items={g.items} faces={v.faces} boxes uniform kind={PILE_KIND[g.heading] ?? "work"} />
@@ -95,8 +99,8 @@ export function connectionBlocks(v: Pick<CardView, "connections" | "faces">): Re
     return pileChunks(g.heading, g.items, 12, sub, (part, first) => (
       <>
         {first && gi === 0 && <h2 className={`${h} mb-2`}>Connections</h2>}
-        {/* No "People" word right under the "Connections" heading (Lisa, 13 Dec 2026, Leigh Bowery: "remove 'people' word
-            underneath connections"); the groups after it keep their labels. */}
+        {/* "Connections" only, no "People" subtitle under it (Lisa, 13 Dec 2026, baseline for all pages: "connections only - no
+            subtitle"); the groups after it keep their labels. */}
         {first && !(gi === 0 && g.heading === "People") && sub}
         <SlugPile items={part} faces={v.faces} boxes uniform kind={PILE_KIND[g.heading] ?? "work"} />
       </>
