@@ -92,6 +92,7 @@ export const MEMORIAM: Record<string, Memoriam> = {
       { id: "Y0vHOIg6K40", title: "I'm Your Venus - trailer" },
       { id: "sn4l7_sibBc", title: "Honoring the legacy of Venus Xtravaganza (Jersey City Free Public Library)" },
     ],
+    playlist: "https://www.youtube.com/playlist?list=PLWzWgS5PMGac",
     workVideos: {
       "Paris Is Burning": "9SqvD1-0odY",
     },
@@ -129,6 +130,7 @@ export const MEMORIAM: Record<string, Memoriam> = {
       { id: "kOyU3fZ5AxI", title: "Hattie Hathaway & Hapi Phace live at the Whitney (2015)" },
       { id: "i4kKhGn654E", title: "Celebrating Hattie Hathaway (Howl! Arts)" },
     ],
+    playlist: "https://www.youtube.com/playlist?list=PLB7QIF-XVB50",
     workVideos: {
       "We Started a Nightclub (Pyramid book)": "tKGyJzJUi3I",
     },
@@ -180,6 +182,7 @@ export const MEMORIAM: Record<string, Memoriam> = {
       { id: "aeC76ncf66w", title: "The Andy Warhol Diaries (Netflix) - trailer" },
       { id: "xSpDX-m2Xz0", title: "Andy Warhol's memorial service (1987)" },
     ],
+    playlist: "https://www.youtube.com/playlist?list=PLQcyFLKaPBkA",
     workVideos: {
       "The Andy Warhol Diaries": "aeC76ncf66w",
       "Interview magazine": "PEoYvy0qi6k",
@@ -227,6 +230,7 @@ export const MEMORIAM: Record<string, Memoriam> = {
       { id: "Og3Px_7pL6I", title: "Deep in Vogue" },
       { id: "1srOHylFkL4", title: "Malcolm McLaren - Renegades of Fashion" },
     ],
+    playlist: "https://www.youtube.com/playlist?list=PLVtWR5b2jD58",
     workVideos: {
       "Sex Pistols": "fa0utLMovg4",
       "Bow Wow Wow": "zGqV89o0L18",
@@ -299,6 +303,7 @@ export const MEMORIAM: Record<string, Memoriam> = {
       { id: "g7ZAXtUfDm4", title: "The Cold Song, live" },
       { id: "3KiEP5Ctfk0", title: "The Nomi Song - trailer" },
     ],
+    playlist: "https://www.youtube.com/playlist?list=PLdug_XF1u4DY",
     workVideos: {
       "The Nomi Song": "3KiEP5Ctfk0",
       "Klaus Nomi": "wZceLGCWwWg",
@@ -363,6 +368,7 @@ export const MEMORIAM: Record<string, Memoriam> = {
       { id: "3K7LL6wwIGw", title: "What's My Line? with Suzy Knickerbocker on the panel (1966)" },
       { id: "D52ks7-G0PA", title: "What's My Line? with Suzy Knickerbocker on the panel (1967)" },
     ],
+    playlist: "https://www.youtube.com/playlist?list=PLcIuetXjsDFI",
     also: { heading: "On the same beat", names: ["Liz Smith", "Cindy Adams", "William Norwich", "Michael Musto", "Page Six (New York Post)", "Michelangelo Signorile"] },
     said: [
       { episode: "s02e08", who: "Michelangelo Signorile", time: "00:27:01", quote: "Suzy was Aileen Mehle, the columnist who wrote the column in the Daily News that was all high society. She liked celebrities, though, too." },
@@ -398,6 +404,7 @@ export const MEMORIAM: Record<string, Memoriam> = {
       { id: "-3go0m_zUPU", title: "Elaine Stritch and Liz Smith in conversation" },
       { id: "triKZZcLuO0", title: "Iris Love and Liz Smith (2011)" },
     ],
+    playlist: "https://www.youtube.com/playlist?list=PLEH3qjaZzfpE",
     said: [
       { episode: "s01e02", who: "Michael Musto", time: "00:22:30", quote: "He would enlighten me to people like Liz Smith, who was the big syndicated gossip columnist, and how she would closet celebrities." },
       { episode: "s02e08", who: "Michelangelo Signorile", time: "00:12:11", quote: "Sometimes we'd send Liz a whole page of stuff and she'd use all this great gossip and only give us one plug." },
@@ -435,6 +442,7 @@ export const MEMORIAM: Record<string, Memoriam> = {
       { id: "SAhZBOh_mHI", title: "Nelson's BBC interview on Avenue A" },
       { id: "6t0kPyTeZps", title: "Nelson's last tape, 3 July 1989" },
     ],
+    playlist: "https://www.youtube.com/playlist?list=PLSL8RLnQQf4g",
     workVideos: {
       "Nelson Sullivan's World of Wonder": "duFc7g7TEzU",
       "Nelson Sullivan's video diaries": "6t0kPyTeZps",
@@ -478,6 +486,7 @@ export const MEMORIAM: Record<string, Memoriam> = {
       { id: "1FTauL9vn4E", title: "Jeffrey Deitch on Jean-Michel (c. 1988)" },
       { id: "Ds8kJo25uZQ", title: "Inside King Pleasure, the family's Basquiat show" },
     ],
+    playlist: "https://www.youtube.com/playlist?list=PLSC51DC86kLk",
     workVideos: {
       "Downtown 81": "pZ6qzDnQzGI",
     },
@@ -572,6 +581,7 @@ export const MEMORIAM: Record<string, Memoriam> = {
       { id: "Uhq5GqEdKwc", title: "Anita Sarko on being a DJ, a music management class" },
       { id: "AJ2-5e_N__U", title: "Anita Sarko farewell" },
     ],
+    playlist: "https://www.youtube.com/playlist?list=PLIUir7TI8EDw",
     said: [
       { episode: "s01e02", who: "Michael Musto", time: "00:42:48", quote: "Anita, of course, was a legendary DJ as well as a writer. I loved her DJing because she wanted to elevate the crowd. She never pandered. She didn't care if they weren't dancing." },
       { episode: "s02e11", who: "Richard Boch", time: "00:35:46", quote: "No one could stop it like Anita. No one could clear a dance floor." },
@@ -606,6 +616,7 @@ export const MEMORIAM: Record<string, Memoriam> = {
       { id: "8JdUgZd8jHA", title: "The Last Mrs. Astor (Palm Beach Post)" },
       { id: "EdFjReKIH0U", title: "Mrs. Astor (Rancho Mirage Writers Festival)" },
     ],
+    playlist: "https://www.youtube.com/playlist?list=PLEXIcg8ThNVY",
     said: [
       { episode: "s06e08", who: "James St. James", time: "00:22:46", quote: "When he died, he left her a hundred million and said, your job is to spread it around and be Glinda the Good Witch of New York City. Which she was." },
       { episode: "s06e08", who: "William Norwich", time: "00:22:05", quote: "The hierarchy, the beehive, has always existed, and there's always been the queen. And Mrs. Astor found herself at the top of it." },
@@ -640,6 +651,7 @@ export const MEMORIAM: Record<string, Memoriam> = {
       { id: "ryLkY3bzSCg", title: "Ciao! Manhattan - trailer" },
       { id: "_ncizrSojkU", title: "Edie: Girl on Fire (2010)" },
     ],
+    playlist: "https://www.youtube.com/playlist?list=PLT-6Tq-DYj80",
     workVideos: {
       "Ciao! Manhattan": "ryLkY3bzSCg",
       "Edie: An American Biography": "_ncizrSojkU",
@@ -743,6 +755,7 @@ export const MEMORIAM: Record<string, Memoriam> = {
       { id: "6WiIJQojm04", title: "Nelson Sullivan's friend, Sylvia Miles" },
       { id: "8qZw9CmdCdQ", title: "Wall Street (1987) - trailer" },
     ],
+    playlist: "https://www.youtube.com/playlist?list=PLHlsZmQl1qak",
     workVideos: {
       "Wall Street": "8qZw9CmdCdQ",
     },
@@ -848,6 +861,7 @@ export const MEMORIAM: Record<string, Memoriam> = {
       { id: "e4zDaWVtdnk", title: "Kestutis Nakas, John Sex and Wendy Wild" },
       { id: "N4b5fY2-bpU", title: "John Sex, a profile" },
     ],
+    playlist: "https://www.youtube.com/playlist?list=PLFNgq_nY7KXo",
     workVideos: {
       "John Sex – 'Hustle with My Muscle'": "Yw0wBPnjpp8",
       "John Sex – 'Rock Your Body'": "3BEEA2-LSkQ",
@@ -1621,6 +1635,7 @@ export const MEMORIAM: Record<string, Memoriam> = {
       { id: "6ZFqVySCCVs", title: "At the Wigstock benefit (1987)" },
       { id: "P5Ju3ZjOk8I", title: "International Chrysis - Rebel Rebel" },
     ],
+    playlist: "https://www.youtube.com/playlist?list=PLPo7qNIX9620",
     said: [
       { episode: "s02e05", who: "Connie Fleming", time: "00:21:04", quote: "She started to perform and it was a complete lesson. A glamour goddess and a star. At rehearsal, in plain clothes, nothing, and it was still there." },
       { episode: "s02e05", who: "Connie Fleming", time: "00:20:16", quote: "She was a judge for the second Miss Boy Bar. And I didn't know of her. I didn't know who she was." },
@@ -1727,6 +1742,7 @@ export const MEMORIAM: Record<string, Memoriam> = {
       { id: "5aaiI8osupg", title: "Egon von Furstenberg interviewed in 1996" },
       { id: "6Uc_lVCd6cc", title: "His haute couture show, Rome, fall 2004" },
     ],
+    playlist: "https://www.youtube.com/playlist?list=PLIsxHIAbta3A",
     said: [
       { episode: "s02e04", who: "Nikki Haskell", time: "00:08:02", quote: "Egon von Furstenberg came to me and he said, listen, I would like for you to be my co-host of this TV show. They wanted to shoot it in a studio. I said, I want to shoot it at Studio 54. So we shot the first show at Studio 54." },
       { episode: "s02e04", who: "Nikki Haskell", time: "00:23:58", quote: "Egon and I gave a party every Friday night at the Underground, and it would either be for a movie premiere or I gave a party for Erik Estrada." },
@@ -1810,6 +1826,7 @@ export const MEMORIAM: Record<string, Memoriam> = {
       { id: "0AKoeyfjBRQ", title: "The Mumps - Anyone But You" },
       { id: "NZ6e1fbtp1E", title: "The Mumps live at CBGB" },
     ],
+    playlist: "https://www.youtube.com/playlist?list=PLRyoaJpYZEvk",
     workVideos: {
       "An American Family": "af5-9sYpdJY",
       "Mumps (band)": "0AKoeyfjBRQ",
@@ -1856,6 +1873,7 @@ export const MEMORIAM: Record<string, Memoriam> = {
       { id: "oh8HMqkgZ0g", title: "Robert Mapplethorpe at the Guggenheim, by Paul Tschinkel" },
       { id: "KrVYqB0geMo", title: "Mapplethorpe: Look at the Pictures - trailer" },
     ],
+    playlist: "https://www.youtube.com/playlist?list=PLDYwsp86Fdsc",
     workVideos: {
       "Mapplethorpe: Look at the Pictures": "KrVYqB0geMo",
     },
@@ -1918,6 +1936,7 @@ export const MEMORIAM: Record<string, Memoriam> = {
       { id: "f4Zxvsnwm_c", title: "Diana Vreeland: The Eye Has to Travel - trailer" },
       { id: "0pAxljBdL-M", title: "André Leon Talley on Diana Vreeland (The Gospel According to André)" },
     ],
+    playlist: "https://www.youtube.com/playlist?list=PLIIsX-t0EGcA",
     said: [
       { episode: "s04e07", who: "Trey Speegle", time: "00:05:39", quote: "Kezia told me about working for Mrs. Vreeland at Vogue, and I sort of got the bug in my head. They were like, you have to get out of here, you have to come to New York if you want to work in publishing." },
       { episode: "s06e08", who: "William Norwich", time: "00:38:42", quote: "When I got my column, Diana Vreeland's grandson had her call me. One day I answered the phone, and it was: Is this Mr. Norwich? It's Mrs. Vreeland." },
