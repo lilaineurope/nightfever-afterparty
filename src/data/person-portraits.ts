@@ -1951,6 +1951,8 @@ import jayBrennanPhoto from "@/assets/people/jay-brennan-photo.webp";
 import jayBrennanPolaroid from "@/assets/people/jay-brennan-polaroid.webp";
 import biancaDelRioPhoto from "@/assets/people/bianca-del-rio-photo.webp";
 import biancaDelRioPolaroid from "@/assets/people/bianca-del-rio-polaroid.webp";
+import justinePhoto from "@/assets/people/justine-photo.webp";
+import justinePolaroid from "@/assets/people/justine-polaroid.webp";
 import donRicklesPhoto from "@/assets/people/don-rickles-photo.webp";
 import donRicklesPolaroid from "@/assets/people/don-rickles-polaroid.webp";
 import budColemanPhoto from "@/assets/people/bud-coleman-photo.webp";
@@ -3126,6 +3128,9 @@ export const PERSON_PORTRAITS: Record<string, PersonPortrait> = {
   "monique-van-vooren": { photo: moniqueVanVoorenPhoto, polaroid: moniqueVanVoorenPolaroid, focus: "30%", credit: "Illustration made with Gemini, not a photo" },
   "jay-brennan": { photo: jayBrennanPhoto, polaroid: jayBrennanPolaroid, focus: "30%", credit: "Illustration made with Gemini, not a photo" },
   "bianca-del-rio": { photo: biancaDelRioPhoto, polaroid: biancaDelRioPolaroid, focus: "30%", credit: "Illustration made with Gemini, not a photo" },
+  // Justine = Joey Arias's first drag persona (Lisa 13 Dec 2026: "draw her from Joey's own photos"). Gemini, Joey's face from his
+  // own AFTERPARTY portrait as the only reference (no Nelson Sullivan stills). PINK edge: Justine is Joey, a guest.
+  "justine": { photo: justinePhoto, polaroid: justinePolaroid, focus: "30%", credit: "Illustration made with Gemini after Joey Arias's own AFTERPARTY portrait, not a photo" },
   "don-rickles": { photo: donRicklesPhoto, polaroid: donRicklesPolaroid, focus: "30%", credit: "Illustration made with Gemini, not a photo" },
   "bud-coleman": { photo: budColemanPhoto, polaroid: budColemanPolaroid, focus: "30%", credit: "Illustration made with Gemini, not a photo" },
   "sepia-gloria-swanson": { photo: sepiaGloriaSwansonPhoto, polaroid: sepiaGloriaSwansonPolaroid, focus: "30%", credit: "Illustration made with Gemini, not a photo" },
