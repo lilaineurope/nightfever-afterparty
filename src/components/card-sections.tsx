@@ -95,7 +95,9 @@ export function connectionBlocks(v: Pick<CardView, "connections" | "faces">): Re
     return pileChunks(g.heading, g.items, 12, sub, (part, first) => (
       <>
         {first && gi === 0 && <h2 className={`${h} mb-2`}>Connections</h2>}
-        {first && sub}
+        {/* No "People" word right under the "Connections" heading (Lisa, 13 Dec 2026, Leigh Bowery: "remove 'people' word
+            underneath connections"); the groups after it keep their labels. */}
+        {first && !(gi === 0 && g.heading === "People") && sub}
         <SlugPile items={part} faces={v.faces} boxes uniform kind={PILE_KIND[g.heading] ?? "work"} />
       </>
     ));
