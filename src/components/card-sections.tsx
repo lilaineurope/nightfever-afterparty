@@ -132,6 +132,23 @@ export function SceneTimeline({ v }: { v: Pick<CardView, "events" | "faces" | "i
   );
 }
 
+/** Connections without the people the "On the scene timeline" above already shows as polaroids (Lisa, 13 Dec 2026, Valerie
+ *  Steele: "this doesn't make sense - we can drop connections here"): each person shows once. A group left empty goes, and
+ *  the box goes when nothing is left; Clubs & places, Nights & events and Linked to keep their boxes (the timeline names
+ *  places only in its date line). */
+export function withoutScenePeople<T extends Pick<CardView, "connections" | "events" | "name">>(v: T, links: ReturnType<typeof useLinks>): T {
+  const onScene = new Set<string>();
+  for (const ev of v.events) {
+    for (const p of ev.people) onScene.add(p);
+    for (const f of ev.figures) onScene.add(links.cardForName(f)?.slug ?? f);
+  }
+  if (onScene.size === 0) return v;
+  const connections = v.connections
+    .map((g) => (g.heading === "People" ? { ...g, items: g.items.filter((x) => !onScene.has(x.slug)) } : g))
+    .filter((g) => g.items.length > 0);
+  return { ...v, connections };
+}
+
 const PILE_KIND: Record<string, BlankKind> = { People: "person", "Clubs & places": "place", "Nights & events": "event", "Works & more": "work" };
 
 /** Everything an A–Z card shows under its header (/explore/<slug>). A guest with an AFTERPARTY gets GuestAboutBox on the
@@ -143,6 +160,7 @@ export function CardSections({ v, skipRefs = false, skipEvents = false, skipConn
   // A club page shows its theme nights and parties in their own boxes above (club-parts.tsx), not again here.
   const refs = v.parts ? v.refs.filter((r) => !v.parts!.names.includes(r.name)) : v.refs;
   const onFilm = withFilmedHere(v.night?.footage ?? [], v.filmedHere);
+  const showScene = v.events.length > 0 && !skipEvents && !lean;
 
 
   return (
@@ -189,14 +207,14 @@ export function CardSections({ v, skipRefs = false, skipEvents = false, skipConn
 
       {/* A club page drops the old A–Z lists below (Lisa, 27 Nov 2026: "feels outdated"): its story box, quotes and "Who else
           was there" say the same with a face and a reason. */}
-      {v.events.length > 0 && !skipEvents && !lean && <SceneTimeline v={v} />}
+      {showScene && <SceneTimeline v={v} />}
 
       {/* One Connections box (Lisa, 28 Nov 2026: "it feels like we are doubling up here and mixing up databases - how can we
           combine that also with our page standard"): what used to be "Also named on these cards", "On these AFTERPARTY pages",
           "Pops up in the guests' stories" and "In the same rooms", each name once, by kind. A Library item page keeps its own
           "Also on the site" box (library-item.tsx). A person or In memoriam page shows it in its story box, next to the story,
           instead (skipConnections, Lisa 29 Nov 2026: Grandmaster Flash, Linda Evangelista). */}
-      {!lean && !skipConnections && <ConnectionsBox v={v} />}
+      {!lean && !skipConnections && <ConnectionsBox v={showScene ? withoutScenePeople(v, links) : v} />}
     </>
   );
 }
