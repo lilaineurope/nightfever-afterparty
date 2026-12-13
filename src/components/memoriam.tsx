@@ -4,7 +4,7 @@ import { Timestamp } from "@/components/episode-player";
 import { NamePile } from "@/components/name-pile";
 import { ProfileVideos } from "@/components/profile-videos";
 import { PictureGallery } from "@/components/picture-gallery";
-import { DressBox } from "@/components/dress-box";
+import { DressBox, LookFilm } from "@/components/dress-box";
 import { EntityText } from "@/components/entity-text";
 import { LINK_CLASS } from "@/components/show-text";
 import { polaroidThumb } from "@/lib/polaroids";
@@ -171,6 +171,7 @@ export function MemoriamSections({ m, name, faces, side }: { m: Memoriam; name: 
           )}
         </PictureGallery>
       ))}
+      {m.look?.film && <LookFilm film={m.look.film} />}
       {m.videos && m.videos.length > 0 && <ProfileVideos videos={m.videos} playlist={m.playlist} first={first!} />}
     </>
   );

@@ -55,6 +55,8 @@ export type Memoriam = {
      *  its own box (DressBox) with the prints as a slideshow. */
     shows?: LookShow[];
     layout?: "a" | "b" | "c";
+    /** The film about it, in its own video box under the look (Lisa, 13 Dec 2026). Not repeated in On film. */
+    film?: { id: string; title: string; note?: string };
   };
 };
 
@@ -3164,6 +3166,7 @@ export const MEMORIAM: Record<string, Memoriam> = {
         { year: "2020", title: "Fashion?! The Elements of Style", venue: "Landesmuseum Württemberg", city: "Stuttgart", dates: "24 October 2020 – 25 April 2021", note: "Baden-Württemberg's big state exhibition on what makes fashion fashion.", href: "https://artsandculture.google.com/story/kAVRnuxkrH3RPw" },
       ],
       layout: "c",
+      film: { id: "Icj_PfyvwSU", title: "Das letzte Kleid der Marlene Dietrich", note: "The film of how the dress was made, shown on ARTE on 7 May 2017 (in German; this upload is Deutsche Welle's, 26 minutes)." },
       pictures: [
         { file: "marlene-dress-curtain.webp", caption: "The Marlene dress lit from behind, on a stage in front of a curtain", credit: "Andreas Waldschütz for ElektroCouture" },
         { file: "marlene-dress-glow.webp", caption: "The lights on, in the dark: the LEDs under the petals", credit: "ElektroCouture" },
@@ -3172,7 +3175,6 @@ export const MEMORIAM: Record<string, Memoriam> = {
       ],
     },
     videos: [
-      { id: "Icj_PfyvwSU", title: "Das letzte Kleid der Marlene Dietrich, the ARTE film about the dress (DW, 2017)" },
       { id: "DBbW8WTLgxU", title: "Morocco (1930): the tuxedo scene James talks about" },
       { id: "GYXg7LlzyO8", title: "Falling in Love Again (Der blaue Engel, 1930)" },
       { id: "dLlDUhRTTe0", title: "Morocco (1930), her Hollywood debut - the whole film" },

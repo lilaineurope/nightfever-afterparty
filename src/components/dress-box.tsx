@@ -1,6 +1,7 @@
 import { useState, type ReactNode } from "react";
 import type { MusicPicture } from "@/data/person-profiles";
 import { ShowText } from "@/components/show-text";
+import { VideoScreen } from "@/components/video-screen";
 
 /** One place a designer look was on show (Lisa, 13 Dec 2026, Marlene Dietrich's dress: "boxes per exhibition"). */
 export type LookShow = { year: string; title: string; venue: string; city: string; dates: string; note?: string; href?: string };
@@ -58,6 +59,37 @@ export function DressBox({ heading, pictures, shows, layout = "a", children }: {
       <p className="mt-10 text-center font-[family-name:var(--font-mono-body)] text-xs uppercase tracking-[0.2em] text-pink">Where the dress has been</p>
       <div className="mt-4 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
         {shows.map((s) => <ShowCard key={s.title} s={s} kind="ticket" />)}
+      </div>
+    </section>
+  );
+}
+
+/** The film about the look in its own video box under the look's box (Lisa, 13 Dec 2026, Marlene Dietrich: "put a video box
+ *  with the arte documentary underneath"). Nothing loads from YouTube until a visitor presses play. */
+export function LookFilm({ film }: { film: { id: string; title: string; note?: string } }) {
+  const [on, setOn] = useState(false);
+  const [gone, setGone] = useState(false);
+  if (gone) return null;
+  return (
+    <section aria-label={film.title} className="dress-film rounded-2xl border-2 border-[#111] bg-[#111] p-5 shadow-[6px_7px_0_#e6007e] md:p-8">
+      <p className="text-center font-[family-name:var(--font-mono-body)] text-xs uppercase tracking-[0.2em] text-pink">The film</p>
+      <h2 className="mt-2 text-center font-[family-name:var(--font-flyer)] text-xl uppercase tracking-wide text-[#f5f1ea] md:text-2xl">{film.title}</h2>
+      {film.note && <p className="mx-auto mt-3 max-w-2xl text-center text-sm text-[#d9d3cb]">{film.note}</p>}
+      <div className="mx-auto mt-6 max-w-3xl">
+        <div className="nf-35-strip">
+          <div className="lit-jbx-screen">
+            {on ? (
+              <VideoScreen vid={film.id} title={film.title} onEnd={() => setOn(false)} onFail={() => setGone(true)} />
+            ) : (
+              <button type="button" className="lit-jbx-press" onClick={() => setOn(true)} aria-label={`Play the film: ${film.title}`}>
+                <span className="lit-jbx-k">Watch the film</span>
+                <span className="lit-jbx-play" aria-hidden>▶</span>
+                <span className="lit-jbx-nm">{film.title}</span>
+              </button>
+            )}
+          </div>
+          <span className="nf-35-edge" aria-hidden="true"><span>▸ 12A</span><span>NIGHT FEVER 400</span><span>▸ 13</span></span>
+        </div>
       </div>
     </section>
   );
