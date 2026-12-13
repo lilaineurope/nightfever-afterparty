@@ -5,6 +5,8 @@ import { sceneEvents, type SceneEvent } from "@/data/scene";
 import { entityBySlug, entityFor } from "@/data/entities";
 import { linkRecorder } from "@/lib/link-recorder.server";
 import type { LinkData } from "@/lib/link-index";
+import type { PileFace } from "@/components/name-pile";
+import { faceOf } from "@/lib/name-face.server";
 
 export type TimelinePage = {
   events: SceneEvent[];
@@ -12,6 +14,8 @@ export type TimelinePage = {
   figures: Record<string, string | null>;
   /** The guest chips that have a card to open. */
   people: string[];
+  /** Every person and figure's box picture, by slug (people) or name (figures) - boxes, never grey chips (Lisa, 13 Dec 2026). */
+  faces: Record<string, PileFace>;
   links: LinkData;
 };
 
@@ -22,11 +26,18 @@ export function timelinePage(): TimelinePage {
   const L = linkRecorder();
   const figures: Record<string, string | null> = {};
   const people = new Set<string>();
+  const faces: Record<string, PileFace> = {};
   for (const e of sceneEvents) {
     if (e.place) L.name(e.place.split(",")[0] ?? e.place);
-    for (const f of e.figures) if (!(f in figures)) figures[f] = entityFor(f)?.slug ?? null;
-    for (const p of e.people) if (entityBySlug[p]) people.add(p);
+    for (const f of e.figures) {
+      if (!(f in figures)) figures[f] = entityFor(f)?.slug ?? null;
+      faces[f] ??= faceOf(f) ?? { src: "", kind: "work" };
+    }
+    for (const p of e.people) {
+      if (entityBySlug[p]) people.add(p);
+      faces[p] ??= faceOf(entityBySlug[p]?.name ?? p) ?? { src: "", kind: "person" };
+    }
   }
-  cached = { events: [...sceneEvents].sort((a, b) => a.year - b.year), figures, people: [...people], links: L.data };
+  cached = { events: [...sceneEvents].sort((a, b) => a.year - b.year), figures, people: [...people], faces, links: L.data };
   return cached;
 }

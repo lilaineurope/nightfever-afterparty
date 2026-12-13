@@ -73,6 +73,26 @@ export function NamePile({
   );
 }
 
+/** What a box needs to draw a name: its picture, or (src "") the kind of placeholder (card-view / name-face.server.ts). */
+export type PileFace = { src: string; framed?: boolean; ticket?: boolean; mast?: "light" | "dark"; kind?: BlankKind };
+/** The link or button around one box, so pages that open a box underneath (the episode header timeline, /timeline, /guests)
+ *  look like every story-box pile (Lisa, 13 Dec 2026: "apply all"). An open one gets a pink ring. */
+export const PILE_ITEM = "group flex w-[84px] flex-col text-center aria-expanded:[&>span]:shadow-[3px_4px_0_var(--pink,#e0007a)] aria-expanded:[&>span]:outline aria-expanded:[&>span]:outline-2 aria-expanded:[&>span]:outline-pink";
+/** One standard box on its own: the picture in its frame (polaroid, ticket, cover) or the placeholder for its kind, with the
+ *  name (and an optional small line) inside the frame. Always the uniform shape. */
+export function PileBox({ name, face, kind = "person", sub, i = 0 }: { name: string; face?: PileFace | undefined; kind?: BlankKind; sub?: string | undefined; i?: number }) {
+  return face?.src ? (
+    <Face face={face} i={i} uniform>
+      <span className={NAME}>{name}</span>
+      {sub && <span className="mt-0.5 block text-[10px] leading-tight text-[#555]">{sub}</span>}
+    </Face>
+  ) : (
+    <Blank name={name} i={i} sub={sub} kind={face?.kind ?? kind} uniform />
+  );
+}
+/** The row the boxes sit in. */
+export const PILE_ROW = "mt-4 flex flex-wrap gap-x-3 gap-y-4";
+
 /** The event a stage polaroid's ▶ sends with a clip id; the stage clips box (src/components/stage-clips.tsx) plays it. */
 export const STAGE_PLAY = "afterparty:stage-play";
 
