@@ -595,6 +595,7 @@ function Who({ v, toTimeline }: { v: Ap2View; toTimeline: () => void }) {
                     className="ap2-invs"
                     items={v.events}
                     oneRow={NIGHTS_ONE_ROW.has(v.id)}
+                    fitToClubs={NIGHTS_FIT_CLUBS.has(v.id)}
                     keyOf={(p) => p.name}
                     fallbackCols={2}
                     cell={(p, i, isOpen, toggle) => (
@@ -881,6 +882,11 @@ function useClubsFit(ref: RefObject<HTMLDivElement | null>, fallback: number) {
     const other = col?.nextElementSibling as HTMLElement | null | undefined;
     if (!grid || !col || !other) return;
     const measure = () => {
+      // The nights out on the right were cut to end level with the clubs (NIGHTS_FIT_CLUBS): show every club.
+      if (other.dataset["nightsCut"] === "1") {
+        setFit(Number.POSITIVE_INFINITY);
+        return;
+      }
       const first = grid.querySelector<HTMLElement>(".ap2-tk");
       const otherEnd = other.lastElementChild?.getBoundingClientRect().bottom;
       const colEnd = col.lastElementChild?.getBoundingClientRect().bottom;
@@ -902,9 +908,93 @@ function useClubsFit(ref: RefObject<HTMLDivElement | null>, fallback: number) {
     measure();
     void document.fonts?.ready.then(measure);
     window.addEventListener("resize", measure);
-    return () => window.removeEventListener("resize", measure);
+    other.addEventListener("ap2-level", measure);
+    return () => {
+      window.removeEventListener("resize", measure);
+      other.removeEventListener("ap2-level", measure);
+    };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [fallback]);
+  return fit;
+}
+
+/** How many nights out fit beside the Clubs column with ALL its clubs shown, in whole rows, leaving room for the "more"
+ *  button (NIGHTS_FIT_CLUBS). undefined = show them all: the page is stacked (phones), or the nights out already end
+ *  above the clubs (then the clubs are cut to them as before). Measured with every flyer on the page, once it has laid
+ *  out and again when the window changes size; it then tells the Clubs column (event "ap2-level") so the two never
+ *  chase each other. */
+function useNightsFit(
+  ref: RefObject<HTMLDivElement | null>,
+  enabled: boolean,
+  count: number,
+): number | undefined {
+  const [fit, setFit] = useState<number | undefined>(undefined);
+  const [pass, setPass] = useState(0);
+  useIso(() => {
+    const grid = ref.current;
+    const col = grid?.parentElement;
+    if (!enabled || !grid || !col || fit !== undefined) return;
+    const left = col.previousElementSibling as HTMLElement | null;
+    const tix = left?.querySelector<HTMLElement>(".ap2-tix");
+    const tell = (cut: boolean) => {
+      col.dataset["nightsCut"] = cut ? "1" : "";
+      col.dispatchEvent(new Event("ap2-level"));
+    };
+    const first = tix?.querySelector<HTMLElement>(".ap2-tk");
+    if (
+      !left ||
+      !tix ||
+      !first ||
+      Math.abs(left.getBoundingClientRect().top - col.getBoundingClientRect().top) > 4
+    )
+      return tell(false);
+    // Where the Clubs column ends with every club shown: whole rows of tickets, then the small note under them.
+    const ts = getComputedStyle(tix);
+    const tCols = Math.max(1, ts.gridTemplateColumns.split(" ").filter(Boolean).length);
+    const tGap = parseFloat(ts.rowGap) || 0;
+    const total = Number(tix.dataset["total"]) || tix.querySelectorAll(".ap2-tk").length;
+    const rows = Math.ceil(total / tCols);
+    const tixTop = tix.getBoundingClientRect().top;
+    const clubsMore = left.querySelector<HTMLElement>(":scope > .ap2-more");
+    const moreH = (b: HTMLElement | null) =>
+      b ? b.offsetHeight + (parseFloat(getComputedStyle(b).marginTop) || 0) : 0;
+    const note =
+      (left.lastElementChild?.getBoundingClientRect().bottom ?? 0) -
+      tix.getBoundingClientRect().bottom -
+      moreH(clubsMore);
+    const leftEnd = tixTop + rows * (first.offsetHeight + tGap) - tGap + Math.max(0, note);
+    const rightEnd = col.lastElementChild?.getBoundingClientRect().bottom ?? 0;
+    if (rightEnd <= leftEnd + 2) return tell(false);
+    // Whole rows of flyers that end above the clubs' end, minus room for this list's own "more" button.
+    const gs = getComputedStyle(grid);
+    const cols = Math.max(1, gs.gridTemplateColumns.split(" ").filter(Boolean).length);
+    const room = leftEnd - (moreH(col.querySelector<HTMLElement>(".ap2-more")) || 34);
+    const cells = [...grid.children].filter((c) => c.classList.contains("ap2-inv"));
+    let fitRows = 0;
+    for (let r = 0; r * cols < cells.length; r++) {
+      const bottom = Math.max(
+        ...cells.slice(r * cols, r * cols + cols).map((c) => c.getBoundingClientRect().bottom),
+      );
+      if (bottom > room) break;
+      fitRows = r + 1;
+    }
+    const n = Math.max(1, fitRows) * cols;
+    if (n >= count) return tell(false);
+    setFit(n);
+    tell(true);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [enabled, pass, fit, count]);
+  useEffect(() => {
+    if (!enabled) return;
+    // Measure again with every flyer shown once the fonts are in and whenever the window changes size.
+    const again = () => {
+      setFit(undefined);
+      setPass((p) => p + 1);
+    };
+    void document.fonts?.ready.then(again);
+    window.addEventListener("resize", again);
+    return () => window.removeEventListener("resize", again);
+  }, [enabled]);
   return fit;
 }
 
@@ -986,11 +1076,17 @@ function ExpandHit({
  *  first row do a 'more' click and expand"). */
 const NIGHTS_ONE_ROW = new Set(["s06e01"]);
 
+/** Pages whose nights out stop where the Clubs column on the left ends, the rest behind "more" that opens in place
+ *  (Lisa, 13 Dec 2026, Elyssa Maxx Goodman: "shorten nights out list on the height of the left row, do a more and then
+ *  click and expand"). Elsewhere the clubs still run down as far as the nights out (Lisa, 8 Dec 2026). */
+const NIGHTS_FIT_CLUBS = new Set(["s04e11"]);
+
 function ExpandGrid<X>({
   className,
   items,
   fit,
   oneRow,
+  fitToClubs,
   keyOf,
   fallbackCols,
   cell,
@@ -1002,6 +1098,8 @@ function ExpandGrid<X>({
   fit?: number;
   /** Show only the first row (as many as the grid has columns right now), the rest behind "more". */
   oneRow?: boolean;
+  /** Show the rows that fit beside the Clubs column on the left (all its clubs shown), the rest behind "more". */
+  fitToClubs?: boolean;
   keyOf: (x: X) => string;
   fallbackCols: number;
   cell: (x: X, i: number, open: boolean, toggle: () => void) => ReactNode;
@@ -1009,7 +1107,8 @@ function ExpandGrid<X>({
 }) {
   const [ref, cols] = useCols(fallbackCols);
   const [open, setOpen] = useState<string | null>(null);
-  const [list, more] = useMore(items, oneRow ? cols : fit);
+  const clubsFit = useNightsFit(ref, !!fitToClubs && !oneRow, items.length);
+  const [list, more] = useMore(items, oneRow ? cols : (clubsFit ?? fit));
   const idx = list.findIndex((x) => keyOf(x) === open);
   return (
     <>
@@ -1076,7 +1175,7 @@ function ClubTickets({ v }: { v: Ap2View }) {
   const said = shown ? momentsOf(v, shown, { time: shown.time, text: shown.line }) : [];
   return (
     <>
-      <div className="ap2-tix" ref={ref}>
+      <div className="ap2-tix" ref={ref} data-total={v.clubs.length}>
         {withBoxUnderRow(
           list.map((c, i) => {
             const isOpen = open === c.name;
@@ -1851,7 +1950,9 @@ function TimestampTab({
               <p>
                 <span className="ap2-cat">{r.chip}</span> <Nm n={r} className="ap2-tsn" />
               </p>
-              <p className="ap2-small"><TimeText text={r.context} episodeId={v.id} /></p>
+              <p className="ap2-small">
+                <TimeText text={r.context} episodeId={v.id} />
+              </p>
               {r.heard && <p className="ap2-small">heard as “{r.heard}”</p>}
             </div>
             <span className="ap2-x2">{r.mentions}× here</span>
