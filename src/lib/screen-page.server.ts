@@ -12,9 +12,10 @@ import { FULL_WATCH, type FullWatch } from "@/data/screen-full";
 import { ON_WOW } from "@/data/on-wow";
 import { ONE_PAGE_WORKS } from "@/data/one-page-works";
 import { namedOn } from "@/lib/name-links";
+import { artByPage } from "@/data/cover-art";
 import { SCREEN_SHELVES, screenBySlug } from "@/data/moving-images";
 import { afterpartyOf, entityFor, isThinCard, type Entity } from "@/data/entities";
-import { episodeById, stageName } from "@/data/episodes";
+import { episodeById, episodes, stageName } from "@/data/episodes";
 import { episodeShort } from "@/data/entities";
 import { ITEM_QUOTES } from "@/data/item-quotes";
 import { ITEM_STORIES } from "@/data/item-stories";
@@ -90,6 +91,7 @@ export type ScreenPageView = {
   /** One page per work (src/data/one-page-works.ts, Lisa 13 Dec 2026): the lines on the show that name it, from the A–Z
    *  card, and its title card or poster from the Cover art page. Empty / null for every other work. */
   alsoNamed: { name: string; href: string; episodeId: string; short: string; time: string; context: string }[];
+  titleCard: { src: string; credit: string } | null;
   /** Where to watch it, country by country (TMDB, data from JustWatch: src/data/screen-providers.json). */
   watch: Watch | null;
 };
@@ -292,7 +294,8 @@ export function screenPageData(slug: string): ScreenPageView | null {
     who: q.who,
     time: q.time,
     quote: q.quote,
-    polaroid: polaroidThumb(q.episode, 240),
+    // A host's quote shows the host's own polaroid (their own AFTERPARTY's), not the episode guest's.
+    polaroid: polaroidThumb(stageName(episodeById(q.episode).guest) === q.who ? q.episode : (episodes.find((x) => stageName(x.guest) === q.who)?.id ?? q.episode), 240),
   }));
   const quoted = new Set(quotes.map((q) => q.episodeId));
   // A one-page work keeps its guest's own line too (Lisa, 13 Dec 2026): it was the story on its A–Z card.
@@ -465,17 +468,18 @@ function tapePage(t: Tape): ScreenPageView {
     watch: null,
     wow: null,
     alsoNamed: [],
+    titleCard: null,
   };
 }
 
 /** What a one-page work (src/data/one-page-works.ts) takes over from its A–Z card and Cover art page (Lisa, 13 Dec 2026):
- *  every other card whose line on the show names it - minus the people Who was involved already lists. (Its title card is already the video poster.) */
+ *  every other card whose line on the show names it - minus the people Who was involved already lists. - and its title card, top right (Lisa, 13 Dec 2026). */
 function onePage(
   slug: string,
   e: Entity | undefined,
   shown: { name: string }[],
-): Pick<ScreenPageView, "alsoNamed"> {
-  if (!ONE_PAGE_WORKS.has(slug) || !e) return { alsoNamed: [] };
+): Pick<ScreenPageView, "alsoNamed" | "titleCard"> {
+  if (!ONE_PAGE_WORKS.has(slug) || !e) return { alsoNamed: [], titleCard: null };
   const names = new Set(shown.map((p) => p.name));
   const alsoNamed = namedOn(e)
     .filter((x) => !names.has(x.entity.name) && x.ref.episode && x.ref.context)
@@ -488,5 +492,6 @@ function onePage(
       time: x.ref.time,
       context: x.ref.context,
     }));
-  return { alsoNamed };
+  const art = artByPage[slug]?.art;
+  return { alsoNamed, titleCard: art ? { src: art.src, credit: art.credit } : null };
 }

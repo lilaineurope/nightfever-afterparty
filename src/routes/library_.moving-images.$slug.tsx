@@ -374,7 +374,18 @@ function Head({ v, wide }: { v: ScreenPageView; wide?: boolean }) {
           </p>
         )}
       </div>
-      <Facts v={v} />
+      {/* One page per work (Lisa, 13 Dec 2026): the title card from its old Cover art page, top right beside the facts. */}
+      {v.titleCard ? (
+        <div className="scr-head-side">
+          <Facts v={v} />
+          <figure className="scr-titlecard">
+            <img src={v.titleCard.src} alt={`Title card - ${v.name}`} loading="lazy" />
+            <figcaption>{v.titleCard.credit}</figcaption>
+          </figure>
+        </div>
+      ) : (
+        <Facts v={v} />
+      )}
     </div>
   );
 }
