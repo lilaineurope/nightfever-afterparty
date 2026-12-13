@@ -88,7 +88,7 @@ export function MemoriamSections({ m, name, faces, side }: { m: Memoriam; name: 
             ),
             m.rooms.length > 0 && (
               <div key="rooms">
-                <h2 className={h}>{first}'s rooms</h2>
+                <h2 className={h}>{first}'s rooms &amp; nights</h2>
                 <NamePile names={m.rooms} faces={faces} boxes uniform kind="place" />
               </div>
             ),
