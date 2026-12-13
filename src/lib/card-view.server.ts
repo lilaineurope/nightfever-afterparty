@@ -394,6 +394,8 @@ function cardView(e: Entity): CardView {
   for (const t of [mem?.look?.text, ...(mem?.look?.facts ?? []).map((f) => f[1]), ...(mem?.look?.pictures ?? []).map((x) => x.caption)]) if (t) L.text(t, e.name);
   // The lookbook (Lisa, 13 Dec 2026, Leigh Bowery): each look's story, maker and where it was worn link their names.
   for (const l of mem?.looks ?? []) for (const t of [l.text, l.made, l.where]) if (t) L.text(t, e.name);
+  // Scene timeline moments folded into the story (m.sceneInStory, Lisa 13 Dec 2026, Leigh Bowery) link like story lines.
+  if (mem?.sceneInStory) for (const ev of e.events) for (const t of [ev.title, ev.text]) L.text(t, e.name, true);
   mem?.liftedUp.forEach(L.name);
   mem?.rooms.forEach(L.name);
   club?.stage.forEach(L.name);

@@ -12,7 +12,7 @@ import { abs, cardDescription, fitDescription, jsonLd, pageDescription, pageHead
 import { EntityText } from "../components/entity-text";
 import { LpCover, MailCover } from "@/components/media-covers";
 import { SiteFooter } from "@/components/site-footer";
-import { MemoriamSections } from "@/components/memoriam";
+import { MemoriamNote, MemoriamSections } from "@/components/memoriam";
 import { ClubProfileSections } from "@/components/club-profile";
 import { ClubHeadSection, NightHeadSection } from "@/components/club-head";
 import { CLUB_HEADS } from "@/data/club-heads";
@@ -506,6 +506,7 @@ function EntityPage() {
             faces={e.faces}
             side={connectionBlocks(e)}
             polaroid={pic?.polaroid}
+            scene={mem.sceneInStory ? e.events : undefined}
             work={mem.workAboveNote ? <TheirWork works={e.works} first={mem.first ?? e.name.split(" ")[0]!} play={mem.workVideos} /> : undefined}
             official={MEMORIAM_OFFICIAL[e.slug] ?? (mem.memorial ? { name: mem.memorial.label, href: mem.memorial.href, about: "Their memorial site.", kind: "memorial" } : undefined)}
           />
@@ -597,10 +598,18 @@ function EntityPage() {
             <Story st={e.story} name={e.name} />
           </div>
         )}
-        <CardSections v={e} skipRefs={!!mem?.noEpisodeList || !!item || !!place || !!nightPage || !!e.wall || (!!profile && e.refs.every((r) => r.episode))} skipEvents={!!place || !!item || (!!profile && !profileOnTop)} skipConnections={!!mem || (!!profile && !profileOnTop)} />
+        <CardSections v={e} skipRefs={!!mem?.noEpisodeList || !!item || !!place || !!nightPage || !!e.wall || (!!profile && e.refs.every((r) => r.episode))} skipEvents={!!mem?.sceneInStory || !!place || !!item || (!!profile && !profileOnTop)} skipConnections={!!mem || (!!profile && !profileOnTop)} />
         {nightPage && <NightPageOthers v={nightPage} />}
         {/* With its own story box, an event's reading list sits in that box; the foot keeps the venue's Library box. */}
         {e.eventLib && <EventLibrary v={profileOnTop ? { ...e.eventLib, own: e.eventLib.own?.posters.length ? { ...e.eventLib.own, reads: [] } : null } : e.eventLib} name={e.name} />}
+        {mem?.noteAtBottom && (
+          <MemoriamNote
+            m={mem}
+            name={e.name}
+            polaroid={pic?.polaroid}
+            official={MEMORIAM_OFFICIAL[e.slug] ?? (mem.memorial ? { name: mem.memorial.label, href: mem.memorial.href, about: "Their memorial site.", kind: "memorial" } : undefined)}
+          />
+        )}
         {/* The map goes to the bottom of every page (Lisa, 29 Nov 2026, "new rule ... last item above random picks"): the one
             short map box is the page's last box, right above Random night out and the suggestion box in SiteFooter.
             "Around the block" for clubs, events and places, the yellow tape block where there is no pin, a person's rooms.

@@ -50,6 +50,10 @@ export type Memoriam = {
   noEpisodeList?: boolean;
   /** "<first>'s work" sits between the story box and Leave a note (Lisa, 13 Dec 2026, Leigh Bowery: "move leigh's work above note to leigh"). */
   workAboveNote?: boolean;
+  /** The "On the scene timeline" moments go into "<first>'s story" by year (Lisa, 13 Dec 2026, Leigh Bowery: "combine On the scene timeline with leigh story"). */
+  sceneInStory?: boolean;
+  /** "Leave a note" moves to the foot of the page, right above the map (Lisa, 13 Dec 2026, Leigh Bowery: "move message leigh box to the bottom"). */
+  noteAtBottom?: boolean;
   memorial?: { label: string; href: string };
   // "Read more" on the name card instead of the Google search, when there is no Wikipedia article (Lisa, 4 Nov 2026).
   readMore?: { label: string; href: string };
@@ -388,6 +392,8 @@ export const MEMORIAM: Record<string, Memoriam> = {
   // on-screen moments). Quotes from the episode transcripts; max 2 per person.
   "leigh-bowery": {
     workAboveNote: true,
+    sceneInStory: true,
+    noteAtBottom: true,
     playlist: "https://www.youtube.com/playlist?list=PLeO2eSFZU5bE",
     born: "1961",
     died: "1994",

@@ -11,6 +11,7 @@ import { LINK_CLASS } from "@/components/show-text";
 import { polaroidThumb } from "@/lib/polaroids";
 import { episodeById, episodePath } from "@/data/episodes";
 import type { Memoriam } from "@/data/memoriam";
+import type { SceneEvent } from "@/data/scene";
 import type { OfficialSite } from "@/data/memoriam-official";
 import { OfficialSiteBox } from "@/components/official-site";
 import { LooksBox } from "@/components/looks-box";
@@ -23,7 +24,7 @@ const h = "text-xs font-semibold uppercase tracking-[0.2em] text-pink";
 
 /** In memoriam (Lisa, 4 Nov 2026, option C): dates, story, "Remembered by the guests" wall, and their story box.
  *  Sits above the usual A–Z card sections. */
-export function MemoriamSections({ m, name, faces, side, polaroid, official, work }: { m: Memoriam; name: string; faces?: Record<string, { src: string; framed?: boolean; mast?: "light" | "dark" }>; side?: ReactNode | ReactNode[]; polaroid?: string | undefined; official?: OfficialSite | undefined; work?: ReactNode }) {
+export function MemoriamSections({ m, name, faces, side, polaroid, official, work, scene }: { m: Memoriam; name: string; faces?: Record<string, { src: string; framed?: boolean; mast?: "light" | "dark" }>; side?: ReactNode | ReactNode[]; polaroid?: string | undefined; official?: OfficialSite | undefined; work?: ReactNode; scene?: SceneEvent[] | undefined }) {
   const first = m.first ?? name.split(" ")[0];
   return (
     <>
@@ -82,11 +83,20 @@ export function MemoriamSections({ m, name, faces, side, polaroid, official, wor
             <div key="story">
               <h2 className={h}>{first}'s story</h2>
               <ol className="mt-4 space-y-3 border-l border-gold/40 pl-5">
-                {m.timeline.map(([y, t], i) => (
-                  <li key={i} className="text-sm">
-                    <span className="font-semibold text-foreground">{y}</span> · <span className="text-card-foreground/80"><EntityText text={t} self={name} story /></span>
-                  </li>
-                ))}
+                {storyLines(m, scene).map((l, i) =>
+                  l.ev ? (
+                    // A scene timeline moment inside the story (m.sceneInStory): its date, headline and place, then what happened.
+                    <li key={i} className="text-sm">
+                      <span className="font-semibold text-foreground">{l.ev.when}</span> · <span className="font-semibold text-card-foreground"><EntityText text={l.ev.title} self={name} story /></span>
+                      {!l.ev.title.includes(l.ev.place.split(",")[0]!) && <span className="text-card-foreground/60"> ({l.ev.place})</span>}
+                      <span className="mt-0.5 block text-card-foreground/80"><EntityText text={l.ev.text} self={name} story /></span>
+                    </li>
+                  ) : (
+                    <li key={i} className="text-sm">
+                      <span className="font-semibold text-foreground">{l.y}</span> · <span className="text-card-foreground/80"><EntityText text={l.t!} self={name} story /></span>
+                    </li>
+                  ),
+                )}
               </ol>
             </div>,
             m.liftedUp.length > 0 && (
@@ -134,39 +144,7 @@ export function MemoriamSections({ m, name, faces, side, polaroid, official, wor
       </section>
       {/* "<first>'s work" above Leave a note where the page asks for it (m.workAboveNote, Lisa 13 Dec 2026, Leigh Bowery). */}
       {m.workAboveNote && work}
-      {/* "Leave a note" is a box of its own under the story box on every In memoriam page (Lisa, 13 Dec 2026: "we should make
-          leave a note as a seperate box for all in memorian pages"), version A "Guestbook page" with the official site box beside it
-          (Lisa, 13 Dec 2026: "version a", "apply to all in memorian and thereafter"). The official site is an outside link on purpose
-          (MEMORIAM_OFFICIAL, like the memorial link); without one the box asks visitors to tell us about one. */}
-      <section aria-label={`Leave a note for ${first}`} className="grid gap-7 md:grid-cols-[2fr_1fr]">
-        <div className="flex flex-wrap items-start gap-6 border-2 border-[#111] bg-[#fbf8f1] p-6 shadow-[6px_7px_0_#111]">
-          {polaroid && <img src={polaroid} alt="" width={720} height={893} loading="lazy" className="block h-auto w-[150px] flex-none max-sm:w-[120px]" />}
-          <div className="min-w-[220px] flex-1">
-            <h2 className="font-[family-name:var(--font-flyer)] text-[28px] uppercase leading-[1.02] text-card-foreground max-sm:text-[24px]">
-              Leave a note
-              <br />
-              <span className="text-pink">for {first}</span>
-            </h2>
-            <div className="relative mt-4 border border-[#d6d6d6] bg-white py-2 pl-12 pr-4" aria-hidden="true">
-              <span className="absolute inset-y-0 left-[34px] border-l-2 border-[#f3a3c8]" />
-              <p className="mt-1.5 font-type text-base text-[#777]">Dear {first},</p>
-              <div className="h-8 border-b border-[#9ab3d6]" />
-              <div className="h-8 border-b border-[#9ab3d6]" />
-              <div className="h-8 border-b border-[#9ab3d6]" />
-            </div>
-            <p className="mt-5">
-              <Link
-                to="/guestbook"
-                className="inline-block rounded-full border-2 border-pink bg-pink px-5 py-2.5 font-type text-[15px] text-white no-underline shadow-[3px_3px_0_#111] hover:bg-white hover:text-[#111]"
-              >
-                Write in the AFTERPARTY Guestbook →
-              </Link>
-            </p>
-            <p className="mt-4 font-type text-xs text-[#777]">{m.diedLine}.</p>
-          </div>
-        </div>
-        <OfficialSiteBox site={official} first={first ?? name} ask="A foundation, an estate, a fan archive or a memorial page? Tell us and we'll put it here." />
-      </section>
+      {!m.noteAtBottom && <MemoriamNote m={m} name={name} polaroid={polaroid} official={official} />}
       {/* "<first>'s looks" (Lisa, 13 Dec 2026, Leigh Bowery: "collect all looks"): the lookbook, right under Leave a note. */}
       {m.looks && m.looks.length > 0 && <LooksBox looks={m.looks} first={first!} self={name} />}
       {/* A designer look made for them, real photos only (Lisa, 13 Dec 2026, Marlene Dietrich's ElektroCouture dress): its story,
@@ -229,3 +207,59 @@ function OutLinkText({ text, self, links }: { text: string; self: string; links?
   );
 }
 
+/** "<first>'s story" lines: the timeline, with the scene timeline moments folded in by year when the page asks (m.sceneInStory);
+ *  a story line comes before a scene moment of the same year. */
+function storyLines(m: Memoriam, scene?: SceneEvent[] | undefined): { y?: string; t?: string; ev?: SceneEvent }[] {
+  const lines: { key: number; y?: string; t?: string; ev?: SceneEvent }[] = m.timeline.map(([y, t]) => ({ key: parseInt(y.match(/\d{4}/)?.[0] ?? "0", 10), y, t }));
+  if (!m.sceneInStory || !scene?.length) return lines;
+  const out = [...lines];
+  for (const ev of [...scene].sort((a, b) => a.year - b.year)) {
+    let at = out.findIndex((l) => l.key > ev.year);
+    if (at < 0) at = out.length;
+    out.splice(at, 0, { key: ev.year, ev });
+  }
+  return out;
+}
+
+/** "Leave a note for <first>" with the official site box beside it: under the story box, or at the foot of the page above the
+ *  map when the page asks (m.noteAtBottom, rendered from explore.$slug.tsx). */
+export function MemoriamNote({ m, name, polaroid, official }: { m: Memoriam; name: string; polaroid?: string | undefined; official?: OfficialSite | undefined }) {
+  const first = m.first ?? name.split(" ")[0];
+  return (
+    <>
+    {/* "Leave a note" is a box of its own under the story box on every In memoriam page (Lisa, 13 Dec 2026: "we should make
+        leave a note as a seperate box for all in memorian pages"), version A "Guestbook page" with the official site box beside it
+        (Lisa, 13 Dec 2026: "version a", "apply to all in memorian and thereafter"). The official site is an outside link on purpose
+        (MEMORIAM_OFFICIAL, like the memorial link); without one the box asks visitors to tell us about one. */}
+    <section aria-label={`Leave a note for ${first}`} className="grid gap-7 md:grid-cols-[2fr_1fr]">
+      <div className="flex flex-wrap items-start gap-6 border-2 border-[#111] bg-[#fbf8f1] p-6 shadow-[6px_7px_0_#111]">
+        {polaroid && <img src={polaroid} alt="" width={720} height={893} loading="lazy" className="block h-auto w-[150px] flex-none max-sm:w-[120px]" />}
+        <div className="min-w-[220px] flex-1">
+          <h2 className="font-[family-name:var(--font-flyer)] text-[28px] uppercase leading-[1.02] text-card-foreground max-sm:text-[24px]">
+            Leave a note
+            <br />
+            <span className="text-pink">for {first}</span>
+          </h2>
+          <div className="relative mt-4 border border-[#d6d6d6] bg-white py-2 pl-12 pr-4" aria-hidden="true">
+            <span className="absolute inset-y-0 left-[34px] border-l-2 border-[#f3a3c8]" />
+            <p className="mt-1.5 font-type text-base text-[#777]">Dear {first},</p>
+            <div className="h-8 border-b border-[#9ab3d6]" />
+            <div className="h-8 border-b border-[#9ab3d6]" />
+            <div className="h-8 border-b border-[#9ab3d6]" />
+          </div>
+          <p className="mt-5">
+            <Link
+              to="/guestbook"
+              className="inline-block rounded-full border-2 border-pink bg-pink px-5 py-2.5 font-type text-[15px] text-white no-underline shadow-[3px_3px_0_#111] hover:bg-white hover:text-[#111]"
+            >
+              Write in the AFTERPARTY Guestbook →
+            </Link>
+          </p>
+          <p className="mt-4 font-type text-xs text-[#777]">{m.diedLine}.</p>
+        </div>
+      </div>
+      <OfficialSiteBox site={official} first={first ?? name} ask="A foundation, an estate, a fan archive or a memorial page? Tell us and we'll put it here." />
+    </section>
+    </>
+  );
+}
