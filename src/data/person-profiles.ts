@@ -2209,6 +2209,8 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
     ],
     liftedUp: ["Luis Xtravaganza Camacho"],
     rooms: ["Vogue balls / ballroom scene"],
+    // Lisa's YouTube playlist of these videos, PUBLIC (13 Dec 2026), Voting Everyone.
+    playlist: "https://www.youtube.com/playlist?list=PLaqfVTLCJJ_g",
     // Living people baseline, run 13 Dec 2026: videos found on YouTube, each description read; `at` = the A–Z places it names.
     videos: [
       { id: "N9DCklTEliI", title: "Paris Is Burning Q&A with Jennie, Sol Williams, Freddie Pendavis and Peppermint (UCLA Film & Television Archive, 2022)" },
@@ -2237,6 +2239,8 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
     ],
     liftedUp: [],
     rooms: ["Bar d'O", "Boy Bar"],
+    // Lisa's YouTube playlist of these videos, PUBLIC (13 Dec 2026), Voting Everyone.
+    playlist: "https://www.youtube.com/playlist?list=PLP_GRPhj5N3U",
     // Living people baseline, run 13 Dec 2026: videos found on YouTube, each description read; `at` = the A–Z places it names.
     videos: [
       { id: "z38a2N_TfM4", title: "Sherry Vine and James St. James on New York, YouTube, Lady Gaga and RuPaul (WOW Presents, 2016)" },
@@ -2267,6 +2271,8 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
     ],
     liftedUp: [],
     rooms: ["Sugar Kane", "Peaches at the Jewish Center"],
+    // Lisa's YouTube playlist of these videos, PUBLIC (13 Dec 2026), Voting Everyone.
+    playlist: "https://www.youtube.com/playlist?list=PLKMu89a5Dn2Q",
     // Living people baseline, run 13 Dec 2026: videos found on YouTube, each description read; `at` = the A–Z places it names.
     videos: [
       { id: "RIIEbrMXs20", title: "Sonic Youth – 'Sugar Kane', directed by Nick Egan: Chloë's first time on camera (1993)" },
@@ -2296,6 +2302,8 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
     ],
     liftedUp: ["Barry Manilow"],
     rooms: ["Continental Baths", "Max's Kansas City"],
+    // Lisa's YouTube playlist of these videos, PUBLIC (13 Dec 2026), Voting Everyone.
+    playlist: "https://www.youtube.com/playlist?list=PLTI86FNNS3bY",
     // Living people baseline, run 13 Dec 2026: videos found on YouTube, each description read; `at` = the A–Z places it names.
     videos: [
       { id: "WWpzwsg2f6M", title: "Bette sings 'Friends' at the Continental Baths, 1971", at: ["Continental Baths"] },
@@ -2352,6 +2360,8 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
     ],
     liftedUp: [],
     rooms: ["Late Night with David Letterman"],
+    // Lisa's YouTube playlist of these videos, PUBLIC (13 Dec 2026), Voting Everyone.
+    playlist: "https://www.youtube.com/playlist?list=PLa7f95qBKIvA",
     // Living people baseline, run 13 Dec 2026: videos found on YouTube, each description read; `at` = the A–Z places it names.
     videos: [
       { id: "MYuhJ_F1wCw", title: "The first Late Night with David Letterman, 1 February 1982 (NBC)" },
@@ -2380,6 +2390,8 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
     ],
     liftedUp: [],
     rooms: ["Palladium", "Mike Todd Room", "Club USA"],
+    // Lisa's YouTube playlist of these videos, PUBLIC (13 Dec 2026), Voting Everyone.
+    playlist: "https://www.youtube.com/playlist?list=PLOQlKMCx1icc",
     // Living people baseline, run 13 Dec 2026: videos found on YouTube, each description read; `at` = the A–Z places it names.
     videos: [
       { id: "8eLejTR9EWw", title: "Pauley says goodbye to Abby on NCIS (CBS Sunday Morning, 2018)" },
@@ -2420,6 +2432,8 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
     ],
     liftedUp: [],
     rooms: ["Geraldo"],
+    // Lisa's YouTube playlist of these videos, PUBLIC (13 Dec 2026), Voting Everyone.
+    playlist: "https://www.youtube.com/playlist?list=PLBrUx4D01zDU",
     // Living people baseline, run 13 Dec 2026: videos found on YouTube, each description read; `at` = the A–Z places it names.
     videos: [
       { id: "xyBrkUV-tFI", title: "Geraldo, the premiere promo, 1 September 1987 (WFSB)" },
@@ -2472,6 +2486,8 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
     ],
     liftedUp: [],
     rooms: ["Las Vegas"],
+    // Lisa's YouTube playlist of these videos, PUBLIC (13 Dec 2026), Voting Everyone.
+    playlist: "https://www.youtube.com/playlist?list=PLF6SprZ0rQnY",
     // Living people baseline, run 13 Dec 2026: videos found on YouTube, each description read; `at` = the A–Z places it names.
     videos: [
       { id: "C-u5WLJ9Yk4", title: "Britney Spears – '...Baby One More Time' (official video, 1998)" },
@@ -2503,6 +2519,8 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
     ],
     liftedUp: [],
     rooms: ["Studio 54", "Central Park", "Sound Factory"],
+    // Lisa's YouTube playlist of these videos, PUBLIC (13 Dec 2026), Voting Everyone.
+    playlist: "https://www.youtube.com/playlist?list=PLAGvk7j-I2Bg",
     // Living people baseline, run 13 Dec 2026: videos found on YouTube, each description read; `at` = the A–Z places it names.
     videos: [
       { id: "3cK--Ha9fSI", title: "Diana sings 'Endless Love' in Central Park, day one, 21 July 1983", at: ["Central Park"] },
