@@ -1425,6 +1425,13 @@ export const MEMORIAM: Record<string, Memoriam> = {
     ],
     liftedUp: ["Connie Fleming", "Zaldy"],
     rooms: ["Boy Bar", "Hot Peaches"],
+    // On film (Lisa, 13 Dec 2026: "combine 'xxx work' of people with a video box next to it, like we did with marlene. apply
+    // to all"): work beside On film. Embeddable, checked with YouTube oEmbed 13 Dec 2026.
+    videos: [
+      { id: "zdGv0iaNO9s", title: "Her nightclub show at Boy Bar" },
+      { id: "6ZFqVySCCVs", title: "At the Wigstock benefit (1987)" },
+      { id: "P5Ju3ZjOk8I", title: "International Chrysis - Rebel Rebel" },
+    ],
     said: [
       { episode: "s02e05", who: "Connie Fleming", time: "00:21:04", quote: "She started to perform and it was a complete lesson. A glamour goddess and a star. At rehearsal, in plain clothes, nothing, and it was still there." },
       { episode: "s02e05", who: "Connie Fleming", time: "00:20:16", quote: "She was a judge for the second Miss Boy Bar. And I didn't know of her. I didn't know who she was." },
@@ -1525,6 +1532,12 @@ export const MEMORIAM: Record<string, Memoriam> = {
     ],
     liftedUp: ["Nikki Haskell"],
     rooms: ["Studio 54", "The Underground", "The Nikki Haskell Show"],
+    // On film (Lisa, 13 Dec 2026: "combine 'xxx work' of people with a video box next to it, like we did with marlene. apply
+    // to all"): work beside On film. Embeddable, checked with YouTube oEmbed 13 Dec 2026.
+    videos: [
+      { id: "5aaiI8osupg", title: "Egon von Furstenberg interviewed in 1996" },
+      { id: "6Uc_lVCd6cc", title: "His haute couture show, Rome, fall 2004" },
+    ],
     said: [
       { episode: "s02e04", who: "Nikki Haskell", time: "00:08:02", quote: "Egon von Furstenberg came to me and he said, listen, I would like for you to be my co-host of this TV show. They wanted to shoot it in a studio. I said, I want to shoot it at Studio 54. So we shot the first show at Studio 54." },
       { episode: "s02e04", who: "Nikki Haskell", time: "00:23:58", quote: "Egon and I gave a party every Friday night at the Underground, and it would either be for a movie premiere or I gave a party for Erik Estrada." },
@@ -1600,6 +1613,18 @@ export const MEMORIAM: Record<string, Memoriam> = {
     ],
     liftedUp: ["Man Parrish"],
     rooms: ["Max's Kansas City", "CBGB", "New Wave Vaudeville", "Hotel Chelsea"],
+    // On film (Lisa, 13 Dec 2026: "combine 'xxx work' of people with a video box next to it, like we did with marlene. apply
+    // to all"): work beside On film. Embeddable, checked with YouTube oEmbed 13 Dec 2026.
+    videos: [
+      { id: "af5-9sYpdJY", title: "An American Family, episode 1 (PBS, 1973)" },
+      { id: "3958r7GC2ao", title: "Lance Loud with Dick Cavett" },
+      { id: "0AKoeyfjBRQ", title: "The Mumps - Anyone But You" },
+      { id: "NZ6e1fbtp1E", title: "The Mumps live at CBGB" },
+    ],
+    workVideos: {
+      "An American Family": "af5-9sYpdJY",
+      "Mumps (band)": "0AKoeyfjBRQ",
+    },
     said: [
       { episode: "s04e10", who: "Ann Magnuson", time: "00:12:44", quote: "You couldn't help but love the guy. He was so charismatic, so much fun." },
       { episode: "s04e10", who: "Ann Magnuson", time: "00:13:10", quote: "Lance seemed like a kindred spirit, as well as his friend Kristian Hoffman." },
@@ -1635,6 +1660,16 @@ export const MEMORIAM: Record<string, Memoriam> = {
     ],
     liftedUp: ["Patti Smith"],
     rooms: ["The Mineshaft", "The Kitchen", "Holly Solomon Gallery", "Nell's"],
+    // On film (Lisa, 13 Dec 2026: "combine 'xxx work' of people with a video box next to it, like we did with marlene. apply
+    // to all"): work beside On film. Embeddable, checked with YouTube oEmbed 13 Dec 2026.
+    videos: [
+      { id: "Gv0kKbfwPpI", title: "Patti Smith on meeting Robert (Louisiana Channel)" },
+      { id: "oh8HMqkgZ0g", title: "Robert Mapplethorpe at the Guggenheim, by Paul Tschinkel" },
+      { id: "KrVYqB0geMo", title: "Mapplethorpe: Look at the Pictures - trailer" },
+    ],
+    workVideos: {
+      "Mapplethorpe: Look at the Pictures": "KrVYqB0geMo",
+    },
     said: [
       { episode: "s01e06", who: "Waltpaper", time: "00:15:01", quote: "I was pretty green and pretty dumb when it came to nightlife culture in New York. I knew about Robert Mapplethorpe and I knew about Jean-Michel Basquiat, and I was an artist and I liked dancing and I loved culture." },
       { episode: "s01e06", who: "Waltpaper", time: "00:27:03", quote: "I was 18 years old. My idols were Robert Mapplethorpe and Jean-Michel Basquiat. I was like, I'm 18, I have an art studio in the hottest club in town." },
@@ -1687,6 +1722,13 @@ export const MEMORIAM: Record<string, Memoriam> = {
     ],
     liftedUp: ["Lauren Bacall", "Edie Sedgwick", "André Leon Talley"],
     rooms: ["Harper's Bazaar", "Vogue", "Metropolitan Museum of Art"],
+    // On film (Lisa, 13 Dec 2026: "combine 'xxx work' of people with a video box next to it, like we did with marlene. apply
+    // to all"): work beside On film. Embeddable, checked with YouTube oEmbed 13 Dec 2026.
+    videos: [
+      { id: "AG1DlfEeJCo", title: "Diana Vreeland interviewed by Bill Boggs" },
+      { id: "f4Zxvsnwm_c", title: "Diana Vreeland: The Eye Has to Travel - trailer" },
+      { id: "0pAxljBdL-M", title: "André Leon Talley on Diana Vreeland (The Gospel According to André)" },
+    ],
     said: [
       { episode: "s04e07", who: "Trey Speegle", time: "00:05:39", quote: "Kezia told me about working for Mrs. Vreeland at Vogue, and I sort of got the bug in my head. They were like, you have to get out of here, you have to come to New York if you want to work in publishing." },
       { episode: "s06e08", who: "William Norwich", time: "00:38:42", quote: "When I got my column, Diana Vreeland's grandson had her call me. One day I answered the phone, and it was: Is this Mr. Norwich? It's Mrs. Vreeland." },
@@ -1776,6 +1818,13 @@ export const MEMORIAM: Record<string, Memoriam> = {
     ],
     liftedUp: ["Naomi Campbell", "John Galliano"],
     rooms: ["Love Ball", "House of Field ball", "Interview magazine", "Savannah College of Art and Design"],
+    // On film (Lisa, 13 Dec 2026: "combine 'xxx work' of people with a video box next to it, like we did with marlene. apply
+    // to all"): work beside On film. Embeddable, checked with YouTube oEmbed 13 Dec 2026.
+    videos: [
+      { id: "vVlmI3hZAwQ", title: "André on why dressing well is a moral code" },
+      { id: "KzZkVGCY5rY", title: "The Gospel According to André - trailer" },
+      { id: "EFbHZ0fi328", title: "The Gospel According to André - New York society" },
+    ],
     said: [
       { episode: "s02e01", who: "Michelle Visage", time: "00:32:21", quote: "The judges were like Marc Jacobs and people like that, judging this Love Ball. And I remember André Leon Talley and Leigh Bowery." },
       { episode: "s02e03", who: "Susanne Bartsch", time: "00:42:39", quote: "The panel of judges was all celebs: Cindy Crawford, Jean-Paul Gaultier, Iman, André Leon Talley. They were all notable people." },
@@ -1802,6 +1851,12 @@ export const MEMORIAM: Record<string, Memoriam> = {
     ],
     liftedUp: ["Jerry Hall", "Grace Jones", "Pat Cleveland", "Tina Chow", "Jessica Lange"],
     rooms: ["Fiorucci", "Studio 54"],
+    // On film (Lisa, 13 Dec 2026: "combine 'xxx work' of people with a video box next to it, like we did with marlene. apply
+    // to all"): work beside On film. Embeddable, checked with YouTube oEmbed 13 Dec 2026.
+    videos: [
+      { id: "uwq_zQQ2BgU", title: "Antonio Lopez in 1986 (Videofashion)" },
+      { id: "aVd8Kgxy4io", title: "Antonio Lopez 1970: Sex Fashion & Disco - trailer" },
+    ],
     said: [
       { episode: "s01e10", who: "Joey Arias", time: "00:13:13", quote: "It was Antonio Lopez who became the artistic director in '76, '77, and he would put Pat Cleveland, Jerry Hall, in the window to model the look. So that became the first windows of Fiorucci with live mannequins. No one ever saw that before." },
       { episode: "s01e10", who: "Joey Arias", time: "00:57:56", quote: "I remember Antonio Lopez was one of the art directors for the opening. We were in the front, with Fiorucci, all the Italians, squashing with Antonio trying to get in. And when they opened the velvet rope, we were the first ones walking in. It was like the Palace of Versailles." },
@@ -1827,6 +1882,17 @@ export const MEMORIAM: Record<string, Memoriam> = {
     ],
     liftedUp: [],
     rooms: ["Pete's Hotel", "Edith's Shopping Bag"],
+    // On film (Lisa, 13 Dec 2026: "combine 'xxx work' of people with a video box next to it, like we did with marlene. apply
+    // to all"): work beside On film. Embeddable, checked with YouTube oEmbed 13 Dec 2026.
+    videos: [
+      { id: "z1DU0Vs2pq0", title: "Pink Flamingos (1972) - trailer" },
+      { id: "b1f9NXNPwsQ", title: "Polyester (1981) - trailer" },
+      { id: "E-lJjOY48hk", title: "Edith Massey interviewed, and a song" },
+    ],
+    workVideos: {
+      "Pink Flamingos": "z1DU0Vs2pq0",
+      "Polyester": "b1f9NXNPwsQ",
+    },
     said: [
       { episode: "s06e08", who: "William Norwich", time: "00:04:07", quote: "Hurrah, seeing Divine and a pig in the crib. More eggs, more eggs, more eggs! The Egg Lady and Divine herself." },
     ],
@@ -1851,6 +1917,18 @@ export const MEMORIAM: Record<string, Memoriam> = {
     ],
     liftedUp: [],
     rooms: ["The Factory", "Reno Sweeney", "Club 57"],
+    // On film (Lisa, 13 Dec 2026: "combine 'xxx work' of people with a video box next to it, like we did with marlene. apply
+    // to all"): work beside On film. Embeddable, checked with YouTube oEmbed 13 Dec 2026.
+    videos: [
+      { id: "zEDmwUxndqI", title: "Trash (1970) with Joe Dallesandro" },
+      { id: "qgifLGWfaH8", title: "Women in Revolt (1971) - trailer" },
+      { id: "U5wuwngAXGA", title: "Holly Woodlawn interviewed" },
+      { id: "je9_7Mjs4IA", title: "Holly on The Joan Rivers Show (1993)" },
+    ],
+    workVideos: {
+      "Trash": "zEDmwUxndqI",
+      "Women in Revolt": "qgifLGWfaH8",
+    },
     said: [
       { episode: "s01e02", who: "Michael Musto", time: "00:55:24", quote: "I was in A Sound of Muzak by Marc Shaiman and Scott Wittman. Holly Woodlawn was Maria von Trapp at Club 57." },
       { episode: "s01e06", who: "James St. James", time: "00:22:33", quote: "Boy Bar was taking on the idea of self-branding, the drag queen as a personality, in the vein of Divine and Holly Woodlawn. It wasn't just female impersonation." },
@@ -1933,6 +2011,16 @@ export const MEMORIAM: Record<string, Memoriam> = {
     ],
     liftedUp: [],
     rooms: [],
+    // On film (Lisa, 13 Dec 2026: "combine 'xxx work' of people with a video box next to it, like we did with marlene. apply
+    // to all"): work beside On film. Embeddable, checked with YouTube oEmbed 13 Dec 2026.
+    videos: [
+      { id: "PszLxP38Sjc", title: "Grease (1978) - trailer" },
+      { id: "wBqsMnKUP6A", title: "Allan Carr in one of his last interviews" },
+      { id: "6jC7ltHHsek", title: "The Fabulous Allan Carr (2018) - trailer" },
+    ],
+    workVideos: {
+      "Grease": "PszLxP38Sjc",
+    },
     said: [
       { episode: "s02e04", who: "Nikki Haskell", time: "00:42:31", quote: "I very rarely went back to LA. But when I did go back, I was very close to Allan Carr." },
       { episode: "s02e04", who: "James St. James", time: "00:42:41", quote: "He was fun. He was a fun one." },
@@ -2021,6 +2109,16 @@ export const MEMORIAM: Record<string, Memoriam> = {
     ],
     liftedUp: ["Spandau Ballet"],
     rooms: ["Blitz Club", "Billy's", "Camden Palace"],
+    // On film (Lisa, 13 Dec 2026: "combine 'xxx work' of people with a video box next to it, like we did with marlene. apply
+    // to all"): work beside On film. Embeddable, checked with YouTube oEmbed 13 Dec 2026.
+    videos: [
+      { id: "UMPC8QJF6sI", title: "Visage - Fade to Grey" },
+      { id: "uS9hfBF1Gb8", title: "Steve Strange and the Blitz Club (Soul Boys of the Western World)" },
+      { id: "uJZ5iB42o7Y", title: "Steve Strange on Good Morning Britain (1983)" },
+    ],
+    workVideos: {
+      "Fade to Grey": "UMPC8QJF6sI",
+    },
     said: [
       { episode: "s02e03", who: "Susanne Bartsch", time: "00:15:30", quote: "The Blitz was in Covent Garden, on a Monday of all nights. And then Steve took that, it was just incredible. The movement was called the New Romantics. And every week people had a completely new look." },
       { episode: "s02e03", who: "Fenton Bailey", time: "00:16:13", quote: "To this day, Steve Strange's Fade to Grey is one of my favorite singles. It's so good." },
@@ -2046,6 +2144,17 @@ export const MEMORIAM: Record<string, Memoriam> = {
     ],
     liftedUp: [],
     rooms: ["The Factory"],
+    // On film (Lisa, 13 Dec 2026: "combine 'xxx work' of people with a video box next to it, like we did with marlene. apply
+    // to all"): work beside On film. Embeddable, checked with YouTube oEmbed 13 Dec 2026.
+    videos: [
+      { id: "g0g6jEUSxhw", title: "Candy Darling on happiness (1970)" },
+      { id: "OAfgnzGSU-8", title: "Jackie Curtis and Candy Darling rehearse Vain Victory (1971)" },
+      { id: "qgifLGWfaH8", title: "Women in Revolt (1971) - trailer" },
+      { id: "jkSeQ_xCKzU", title: "Beautiful Darling (2010) - trailer" },
+    ],
+    workVideos: {
+      "Women in Revolt": "qgifLGWfaH8",
+    },
     said: [
       { episode: "s04e10", who: "Ann Magnuson", time: "00:13:10", quote: "They went to this play that I think Candy Darling was in. It might have been Vain Victories, that Jackie Curtis wrote. We saw footage of this crazy, exciting, thrilling, very hip and very unsquare world of alternative theater, with these drag performers." },
       { episode: "s04e10", who: "Ann Magnuson", time: "00:19:23", quote: "The first time I saw men in drag, it was one of the pages for a film you could rent: Women in Revolt. With Candy Darling, Jackie Curtis and Holly Woodlawn. And I remember so clearly: what are those?" },
@@ -2071,6 +2180,13 @@ export const MEMORIAM: Record<string, Memoriam> = {
     ],
     liftedUp: [],
     rooms: ["Christopher Street Piers"],
+    // On film (Lisa, 13 Dec 2026: "combine 'xxx work' of people with a video box next to it, like we did with marlene. apply
+    // to all"): work beside On film. Embeddable, checked with YouTube oEmbed 13 Dec 2026.
+    videos: [
+      { id: "18X5dBp06Qs", title: "Art, AIDS and New York in the 80s (VICE, full film)" },
+      { id: "VQQQY-NXkJY", title: "Wojnarowicz (2020) - trailer" },
+      { id: "ZvWBZjOZyio", title: "History Keeps Me Awake at Night, Whitney Museum" },
+    ],
     said: [
       { episode: "s02e07", who: "Jenny Talia", time: "00:13:29", quote: "My mother worked with one of her friends. I think it was Pier 30, I'm going to forget which pier it was, David Wojnarowicz, the pier that he had. Artists kind of just took it over. My mother did a whole project there and created Andy Warhol in a casket with an IV of Campbell Soup." },
       { episode: "s01e10", who: "Fenton Bailey", time: "01:07:41", quote: "Have you seen the Wojnarowicz film? We need to send you the David Wojnarowicz film. I would really like for you to see it." },
@@ -2118,6 +2234,18 @@ export const MEMORIAM: Record<string, Memoriam> = {
     ],
     liftedUp: [],
     rooms: ["Continental Baths", "The World"],
+    // On film (Lisa, 13 Dec 2026: "combine 'xxx work' of people with a video box next to it, like we did with marlene. apply
+    // to all"): work beside On film. Embeddable, checked with YouTube oEmbed 13 Dec 2026.
+    videos: [
+      { id: "jOg4TxWUiQA", title: "Frankie on the Warehouse and Def Mix (Red Bull Music Academy)" },
+      { id: "CAUryfrRtPU", title: "Frankie Knuckles tells it like it is" },
+      { id: "SCE57bwb27M", title: "Frankie Knuckles - Your Love" },
+      { id: "GSkr53xfFwg", title: "Frankie Knuckles - The Whistle Song" },
+    ],
+    workVideos: {
+      "Frankie Knuckles – 'Your Love'": "SCE57bwb27M",
+      "Frankie Knuckles – 'The Whistle Song'": "GSkr53xfFwg",
+    },
     said: [
       { episode: "s03e08", who: "Larry Tee", time: "00:29:32", quote: "I thought since all the DJs went on to make $2 million, I had missed the boat somehow with Frankie Knuckles and David Morales and all that." },
       { episode: "s03e08", who: "James St. James", time: "00:53:15", quote: "The whole idea of being famous for being a DJ as a persona, as opposed to just the beats, because you had Frankie Knuckles, you had Larry Levan, you had David DePino and David Morales." },
