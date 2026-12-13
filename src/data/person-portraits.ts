@@ -3127,7 +3127,7 @@ export const PERSON_PORTRAITS: Record<string, PersonPortrait> = {
   "mitzi-gaynor": { photo: mitziGaynorPhoto, polaroid: mitziGaynorPolaroid, focus: "30%", credit: "Illustration made with Gemini, not a photo" },
   "monique-van-vooren": { photo: moniqueVanVoorenPhoto, polaroid: moniqueVanVoorenPolaroid, focus: "30%", credit: "Illustration made with Gemini, not a photo" },
   "jay-brennan": { photo: jayBrennanPhoto, polaroid: jayBrennanPolaroid, focus: "30%", credit: "Illustration made with Gemini, not a photo" },
-  "bianca-del-rio": { photo: biancaDelRioPhoto, polaroid: biancaDelRioPolaroid, focus: "30%", credit: "Illustration made with Gemini, not a photo" },
+  "bianca-del-rio": { photo: biancaDelRioPhoto, polaroid: biancaDelRioPolaroid, focus: "72%", credit: "Illustration made with Gemini, not a photo" },
   "don-rickles": { photo: donRicklesPhoto, polaroid: donRicklesPolaroid, focus: "30%", credit: "Illustration made with Gemini, not a photo" },
   "bud-coleman": { photo: budColemanPhoto, polaroid: budColemanPolaroid, focus: "30%", credit: "Illustration made with Gemini, not a photo" },
   "sepia-gloria-swanson": { photo: sepiaGloriaSwansonPhoto, polaroid: sepiaGloriaSwansonPolaroid, focus: "30%", credit: "Illustration made with Gemini, not a photo" },

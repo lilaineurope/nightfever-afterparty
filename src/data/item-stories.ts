@@ -1015,6 +1015,179 @@ const HAND: Record<string, ItemStory> = {
     sources: ["Wikipedia: Taboo (musical)", "Playbill: Taboo ends Broadway run Feb. 8 after 100 performances", "Our Library publications (no reviews or mentions yet)"],
   },
   // Living people baseline, run 13 Dec 2026 (rule 6: a work without a page gets one on its kind's baseline).
+  // Bianca Del Rio's work (Lisa, 13 Dec 2026: "a very good bianca del rio page"), each on its kind's baseline (rule 6).
+  "hot-mess-at-xl": {
+    intro:
+      "Lady Bunny's weekly drag revue at XL, the club on West 42nd Street: a rotating cast of New York queens, with Bianca Del Rio as the MC. Bunny, Bianca's mentor, said she would only do the show if Bianca did it too.",
+    film: { id: "iVcrWS7mWds", title: "Hot Mess at XL with Lady Bunny, Bianca Del Rio, Milan and Jiggly Caliente (2012)", channel: "FaceLegend" },
+    reviews: [],
+    facts: [
+      { label: "Where", value: "XL, West 42nd Street" },
+      { label: "When", value: "Wednesdays, around 9 pm (2012)" },
+      { label: "Hosted by", value: "Lady Bunny" },
+    ],
+    inIt: [
+      { name: "Lady Bunny", note: "Her show" },
+      { name: "Bianca Del Rio", note: "The MC" },
+    ],
+    since: [],
+    sources: ["Metro Weekly, 3 Aug 2012 (Lady Bunny on Hot Mess)", "Resident, 31 Jan 2014 (Bianca Del Rio interview)", "Our Library publications (no reviews or mentions yet)"],
+  },
+  "in-bed-with-joan": {
+    intro:
+      "Joan Rivers's talk show on YouTube, filmed in a bedroom. Bianca Del Rio was one of her last guests, a few months after winning Drag Race: 'You were one of the only people on TV who was showcasing drag talent as talent,' she told Joan.",
+    film: { id: "VMhts8qCmww", title: "In Bed with Joan, episode 71: Bianca Del Rio", channel: "Melissa Rivers" },
+    reviews: [],
+    facts: [
+      { label: "Where", value: "YouTube" },
+      { label: "Bianca's episode", value: "September 2014, filmed at Melissa Rivers's home" },
+    ],
+    inIt: [
+      { name: "Joan Rivers", note: "Host" },
+      { name: "Bianca Del Rio", note: "Guest, 2014" },
+    ],
+    since: [],
+    sources: ["The Advocate, 9 Sep 2014", "TheWrap (Bianca Del Rio remembers the interview)", "Our Library publications (no reviews or mentions yet)"],
+  },
+  "bianca-s-rolodex-of-hate": {
+    intro: "Bianca Del Rio's hour of stand-up, named after her 'Rolodex of Hate' - the crowd-work she built hosting in New York clubs.",
+    film: { id: "8DEs3rcYtQ8", title: "Bianca Del Rio's Rolodex of Hate - the Logo trailer", channel: "Logo" },
+    reviews: [],
+    facts: [
+      { label: "On TV", value: "Logo, 9 May 2016" },
+      { label: "Length", value: "60 minutes" },
+    ],
+    inIt: [{ name: "Bianca Del Rio", note: "Her show" }],
+    since: [],
+    sources: ["Wikipedia: Bianca Del Rio", "Resident, 31 Jan 2014", "Our Library publications (no reviews or mentions yet)"],
+  },
+  "hurricane-bianca": {
+    intro:
+      "Bianca Del Rio's first film: Richard, a New York teacher, is outed and fired in a small Texas town and comes back to school as Bianca Del Rio. Her 40th birthday roast in New York, with Lady Bunny as roastmaster, raised money for it.",
+    film: { id: "14tCqV4nzYg", title: "Hurricane Bianca - the whole film", channel: "Wolfe Video" },
+    reviews: [],
+    facts: [
+      { label: "Written and directed by", value: "Matt Kugelman" },
+      { label: "Out", value: "23 September 2016 (Wolfe Video)" },
+      { label: "Filmed in", value: "Garland, Texas" },
+      { label: "Length", value: "84 minutes" },
+    ],
+    inIt: [
+      { name: "Bianca Del Rio", note: "Richard Martinez / Bianca Del Rio" },
+      { name: "Rachel Dratch", note: "Deborah Ward" },
+      { name: "Alan Cumming", note: "Lawrence Taylor" },
+      { name: "Willam Belli", note: "Bailey" },
+      { name: "Shangela", note: "Stephen" },
+      { name: "Alyssa Edwards", note: "Ambrosia Salad" },
+      { name: "RuPaul", note: "RuStorm, the weather reporter" },
+    ],
+    since: [],
+    sources: ["Wikipedia: Hurricane Bianca", "Out, 22 Jun 2015 (Michael Musto on Bianca's roast)", "Our Library publications (no reviews or mentions yet)"],
+  },
+  "hurricane-bianca-from-russia-with-hate": {
+    intro:
+      "The second Hurricane Bianca film: out of prison, Deborah Ward lures Bianca Del Rio to Russia to have her arrested - until both have to rescue their people from a gulag.",
+    film: { id: "LTxOY-z5ax8", title: "Hurricane Bianca: From Russia with Hate - the whole film", channel: "Wolfe Video" },
+    reviews: [],
+    facts: [
+      { label: "Directed by", value: "Matt Kugelman" },
+      { label: "Written by", value: "Derek Hartley, from Matt Kugelman's story" },
+      { label: "Out", value: "18 May 2018 (Wolfe Releasing)" },
+      { label: "Length", value: "85 minutes" },
+    ],
+    inIt: [
+      { name: "Bianca Del Rio", note: "Richard Martinez / Bianca Del Rio" },
+      { name: "Rachel Dratch", note: "Deborah Ward" },
+      { name: "Katya", note: "Dimitri" },
+      { name: "Shangela", note: "Stephen" },
+      { name: "Cheyenne Jackson", note: "Boris" },
+      { name: "Kristen Johnston", note: "Roksana" },
+      { name: "Janeane Garofalo", note: "Magda" },
+      { name: "Wanda Sykes", note: "Prison matron" },
+    ],
+    since: [],
+    sources: ["Wikipedia: Hurricane Bianca: From Russia with Hate", "Our Library publications (no reviews or mentions yet)"],
+  },
+  "it-s-jester-joke": {
+    intro: "Bianca Del Rio's 2019 world tour of insult comedy, which took her into Wembley Arena - the first drag queen to headline it.",
+    film: { id: "DB7anlHe4qw", title: "It's Jester Joke at Wembley Arena, 21 September 2019", channel: "Martin Pearce" },
+    reviews: [],
+    facts: [
+      { label: "Year", value: "2019" },
+      { label: "London", value: "Wembley Arena, September 2019" },
+      { label: "Length", value: "75 minutes" },
+    ],
+    inIt: [{ name: "Bianca Del Rio", note: "Her show" }],
+    since: [],
+    sources: ["Wikipedia: Bianca Del Rio", "BroadwayWorld review, 23 Sep 2019", "Our Library publications (no reviews or mentions yet)"],
+  },
+  "everybody-s-talking-about-jamie": {
+    intro:
+      "The West End musical about a 16-year-old in Sheffield who wants to go to his school prom in a dress, based on the 2011 documentary Jamie: Drag Queen at 16. Bianca Del Rio made her West End debut in it as Hugo, the shop owner who was once Loco Chanelle.",
+    film: { id: "bshlIE0kMow", title: "Bianca Del Rio as Hugo / Loco Chanelle (UK tour, 2022)", channel: "Mayflower" },
+    reviews: [],
+    facts: [
+      { label: "Music", value: "Dan Gillespie Sells" },
+      { label: "Book and lyrics", value: "Tom MacRae" },
+      { label: "Bianca in it", value: "Apollo Theatre, London, 6 May to 29 June 2019" },
+      { label: "Later", value: "The UK tour (2021-22), the Ahmanson Theatre in Los Angeles (2022) and a cameo in the 2021 film" },
+    ],
+    inIt: [{ name: "Bianca Del Rio", note: "Hugo / Loco Chanelle" }],
+    since: [],
+    sources: ["Playbill, 29 Mar 2019", "Wikipedia: Bianca Del Rio", "Our Library publications (no reviews or mentions yet)"],
+  },
+  "drag-me-to-dinner": {
+    intro: "Hulu's drag dinner-party contest: teams of drag artists throw themed parties, scored on food and drink, decor and entertainment.",
+    film: { id: "BXOALyobVsA", title: "Drag Me to Dinner - the trailer", channel: "New Movie Trailers" },
+    reviews: [],
+    facts: [
+      { label: "On", value: "Hulu, from 31 May 2023" },
+      { label: "Host", value: "Murray Hill" },
+      { label: "Judges", value: "Bianca Del Rio, David Burtka, Haneefah Wood, Neil Patrick Harris" },
+    ],
+    inIt: [{ name: "Bianca Del Rio", note: "Judge" }],
+    since: [],
+    sources: ["Wikipedia: Drag Me to Dinner", "Our Library publications (no reviews or mentions yet)"],
+  },
+  "the-pit-stop": {
+    intro:
+      "The official recap show of RuPaul's Drag Race on YouTube: each week the host and a guest go through the new episode. Bianca Del Rio hosted it for season 15 and All Stars 8 in 2023.",
+    film: { id: "ppS0og2KxSE", title: "The Pit Stop, season 15 premiere: Bianca Del Rio, Jinkx Monsoon and BenDeLaCreme", channel: "RuPaul's Drag Race" },
+    reviews: [],
+    facts: [
+      { label: "Where", value: "The RuPaul's Drag Race YouTube channel" },
+      { label: "Bianca hosts", value: "Season 15 (from January 2023), All Stars 8 (2023)" },
+      { label: "Award", value: "Webby Award, Video: Variety & Reality (2024)" },
+    ],
+    inIt: [
+      { name: "Bianca Del Rio", note: "Host, 2023" },
+      { name: "RuPaul's Drag Race", note: "The show it recaps" },
+    ],
+    since: [],
+    sources: ["BroadwayWorld, 20 Dec 2022", "PinkNews, 12 May 2023", "Wikipedia: Bianca Del Rio", "Our Library publications (no reviews or mentions yet)"],
+  },
+  "tartuffe": {
+    intro:
+      "Molière's comedy in a new version by Lucas Hnath, off-Broadway at New York Theatre Workshop, with Matthew Broderick as Tartuffe and Bianca Del Rio as Madame Pernelle, Orgon's mother.",
+    film: { id: "DbkuJ0oXDjA", title: "A star-studded Tartuffe at New York Theatre Workshop (On Stage)", channel: "NY1" },
+    reviews: [],
+    facts: [
+      { label: "Where", value: "New York Theatre Workshop" },
+      { label: "Run", value: "28 November 2025 to 11 January 2026 (opening night 16 December)" },
+      { label: "New version by", value: "Lucas Hnath" },
+      { label: "Directed by", value: "Sarah Benson" },
+    ],
+    inIt: [
+      { name: "Matthew Broderick", note: "Tartuffe" },
+      { name: "David Cross", note: "Orgon" },
+      { name: "Bianca Del Rio", note: "Madame Pernelle" },
+      { name: "Amber Gray", note: "Elmire" },
+      { name: "Lisa Kron", note: "Dorine" },
+      { name: "Francis Jue", note: "Cleante" },
+    ],
+    since: [],
+    sources: ["Playbill (cast announcement)", "BroadwayWorld, 29 Sep 2025 (dates)", "Our Library publications (no reviews or mentions yet)"],
+  },
   "she-s-living-for-this": {
     intro: "Sherry Vine's own comedy and variety show on the gay cable channel here!: sketches, songs and short films, each episode named after its guest, Joey Arias, Lady Bunny and Bianca Del Rio among them.",
     film: { id: "k_LempFehSQ", title: "She's Living For This season 2 trailer", channel: "Sherry Vine" },
@@ -1029,6 +1202,7 @@ const HAND: Record<string, ItemStory> = {
       { name: "Sherry Vine", note: "Host" },
       { name: "Joey Arias", note: "Guest, season 1" },
       { name: "Lady Bunny", note: "Guest, season 2" },
+      { name: "Bianca Del Rio", note: "Guest" },
     ],
     since: [],
     sources: ["Wikipedia: She's Living for This", "Our Library publications (no reviews or mentions yet)"],

@@ -571,6 +571,17 @@ const RUN_13DEC: [string, string, MadeRole, number?][] = [
 for (const [who, work, role, year] of RUN_13DEC) (MADE_BY[work] ??= []).push(m(who, role, year));
 (MADE_BY["Continental Baths"] ??= []).push(place("Bette Midler", "Sang there, Barry Manilow on piano", 1970));
 (MADE_BY["Central Park"] ??= []).push(place("Diana Ross", "Sang there in the rain, 21 and 22 July 1983", 1983));
+// Bianca Del Rio's page (Lisa, 13 Dec 2026: "we need to do a very good bianca del rio page give special attention to it").
+// Facts: Wikipedia "Bianca Del Rio" (season 6 winner, crowned 19 May 2014); NPR, 4 Oct 2018 ("Sherry Vine, Jackie Beat, Lady
+// Bunny and Bianca Del Rio open up the show" at the revived Wigstock); BroadwayWorld, 9 May 2017 (Bianca on the bill of
+// "Fork on the Left, Knife in the Back: Broadway Roasts Michael Musto", Actors Temple, 22 May 2017, for Callen-Lorde).
+const BIANCA: [string, string, MadeRole, number?][] = [
+  ["Bianca Del Rio", "RuPaul's Drag Race", "Won season 6", 2014],
+  ["Bianca Del Rio", "Wigstock", "Opened the 2018 show with Lady Bunny, Sherry Vine and Jackie Beat", 2018],
+  ["Bianca Del Rio", "Michael Musto roast", "On the bill", 2017],
+  ["Bianca Del Rio", "She's Living for This", "Sherry Vine's guest", 2012],
+];
+for (const [who, work, role, year] of BIANCA) (MADE_BY[work] ??= []).push(m(who, role, year));
 
 // Living people baseline, run 12 Dec 2026 (daily patch): the work these pages tell, as tiles in their work box. Sources:
 // Wikipedia (Angie Bowie: sewed costumes for David and the band, the Ziggy Stardust ones too, in her own account; Cyndi
@@ -924,6 +935,26 @@ export const OTHER_WORKS: Record<string, OtherWork[]> = {
   // Great Disgrace, Peabody 1972; ...Baby One More Time; Toxic; The Woman in Me; Diana, by Nile Rodgers and Bernard Edwards;
   // Lady Sings the Blues).
   "Sherry Vine": [{ title: "She's Living for This", kind: "TV", role: "Made it and hosted it", year: 2012, card: "TV" }],
+  // Bianca Del Rio's page (Lisa, 13 Dec 2026, "give special attention to it"): her own work, each with a page of its own
+  // (rule 6). Facts: Wikipedia "Bianca Del Rio" (Hurricane Bianca 2016 and From Russia with Hate 2018; the Logo special 2016;
+  // her book 2018, Dey Street / Virgin Books; It's Jester Joke 2019, "the first drag queen to headline Wembley Arena";
+  // Everybody's Talking About Jamie, Apollo Theatre 2019, as Hugo/Loco Chanelle; Drag Me to Dinner 2023, Hulu, judge; The Pit
+  // Stop, WOW Presents, host 2023; Tartuffe 2025, New York Theatre Workshop, Madame Pernelle); Metro Weekly, 3 Aug 2012 (Lady
+  // Bunny: "Hot Mess" at XL, "every Wednesday", "a really hilarious emcee, Bianca del Rio"); The Advocate, 9 Sep 2014 (In Bed
+  // with Joan, "one of the last episodes that Joan Rivers shot for her web series").
+  "Bianca Del Rio": [
+    { title: "Hot Mess at XL", kind: "Event", role: "The MC, in Lady Bunny's weekly show", year: 2012, card: "Event" },
+    { title: "In Bed with Joan", kind: "TV", role: "Joan Rivers's guest, one of her last episodes", year: 2014, card: "TV" },
+    { title: "Bianca's Rolodex of Hate", kind: "TV", role: "Her stand-up special, on Logo", year: 2016, card: "TV" },
+    { title: "Hurricane Bianca", kind: "Film", role: "Starred in it, as Richard and Bianca", year: 2016, card: "Film" },
+    { title: "Hurricane Bianca: From Russia with Hate", kind: "Film", role: "Starred in it", year: 2018, card: "Film" },
+    { title: "Blame It on Bianca Del Rio", kind: "Book", role: "Wrote it", year: 2018 },
+    { title: "It's Jester Joke", kind: "Play", role: "Her tour, the first drag queen to headline Wembley Arena", year: 2019, card: "Event" },
+    { title: "Everybody's Talking About Jamie", kind: "Play", role: "Loco Chanelle, in the West End", year: 2019, card: "Event" },
+    { title: "Drag Me to Dinner", kind: "TV", role: "Judge", year: 2023, card: "TV" },
+    { title: "The Pit Stop", kind: "TV", role: "Hosted it, the Drag Race recap show", year: 2023, card: "TV" },
+    { title: "Tartuffe", kind: "Play", role: "Madame Pernelle, off-Broadway", year: 2025, card: "Event" },
+  ],
   "Chloë Sevigny": [
     { title: "Boys Don't Cry", kind: "Film", role: "In it, as Lana Tisdel (Oscar nomination)", year: 1999, card: "Film" },
     { title: "Big Love", kind: "TV", role: "In it, as Nicolette Grant (Golden Globe)", year: 2006, card: "TV" },
