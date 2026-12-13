@@ -4394,4 +4394,35 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
       ],
     },
   },
+  // Jillian Jonas (Lisa, 13 Dec 2026: "do it already" - a living contact of Lisa's, held until her word). Named in our Boy Bar
+  // story. PUBLIC sources only, nothing from her emails to Lisa: EV Grieve, 26 Jun 2021 (Boy Bar house photographer, thousands
+  // of drag pictures, Pyramid Club, Wigstock, Pride; Village Preservation's "Jillian Jonas Collection - Downtown Drag+Performance
+  // in the 1990s"); Village Preservation image archive (Varla Jean Merman at Wigstock, 4 Sep 1994; Forever in Blue Jeans, Boy
+  // Bar, 11 Nov 1994 - both credited on our Boy Bar page); EV Grieve, Sep 2025 + 5 Sep 2026 (senior producer of WBAI's Living
+  // for the City, former CBGB employee, This Ain't No Disco This Is CBGB for the club's 50th, first wave 1973-78). No guest
+  // names her on the show (all 63 transcripts; "Jillian Rogers" in S4E11 is someone else), so no quote wall. Videos: her
+  // series' own YouTube channel, titles + embedding read from YouTube oEmbed 13 Dec 2026.
+  "jillian-jonas": {
+    story:
+      "Manhattan photographer and radio producer. In the early 1990s she was the house photographer at Boy Bar on St. Marks Place, taking thousands of pictures of its drag shows and of the Pyramid Club, Wigstock and Pride. A former CBGB employee, she now produces WBAI's Living for the City and made This Ain't No Disco: This Is CBGB, an audio documentary on the club's first wave.",
+    timeline: [
+      ["1990s", "House photographer at Boy Bar on St. Marks Place, shooting its drag shows night after night"],
+      ["1994", "Photographs Varla Jean Merman at Wigstock on the Greenwich Village waterfront, 4 September"],
+      ["1994", "Photographs the Forever in Blue Jeans show on the Boy Bar stage, 11 November"],
+      ["2021", "Village Preservation adds the Jillian Jonas Collection, Downtown Drag + Performance in the 1990s, to its image archive"],
+      ["2025", "This Ain't No Disco: This Is CBGB on WBAI, Episode 2, How It Began, on 21 September"],
+      ["2026", "The series goes on for CBGB's 50th: The Club Opens and For Us It Was Oz, in September"],
+    ],
+    liftedUp: [],
+    rooms: ["Boy Bar", "Pyramid Club", "Wigstock", "CBGB", "St. Marks Place"],
+    also: { heading: "In front of her camera", names: ["Varla Jean Merman"] },
+    said: [],
+    videos: [
+      { id: "28lVEEGCEGw", title: "Pilot - This Ain't No Disco: This Is CBGB, Episode 1" },
+      { id: "8EVuxTaYsUU", title: "How It Began - This Ain't No Disco: This Is CBGB, Episode 2" },
+      { id: "J74BM-Y-SuU", title: "The Club Opens - This Ain't No Disco: This Is CBGB, Episode 3 Part 1" },
+      { id: "TkgTwnTI4bk", title: "The Club Opens And Beyond - This Ain't No Disco: This Is CBGB, Episode 3 Part 2" },
+      { id: "VPRBVPBELzE", title: "For Us It Was Oz - This Ain't No Disco: This Is CBGB, Episode 4" },
+    ],
+  },
 };
