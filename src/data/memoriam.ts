@@ -3,6 +3,9 @@
 // Quotes are cleaned-up lines from the episode transcripts; show Lisa new quotes before they go live.
 // Facts: obituaries (Brian: Los Angeles Blade 31 Jan 2019, amNY Feb 2019, Howl! Arts 30 Jan 2019); daily batches: Wikipedia.
 
+import type { MusicPicture } from "@/data/person-profiles";
+import type { LookShow } from "@/components/dress-box";
+
 export type MemoriamQuote = {
   episode: string; // episode id, e.g. "s04e10"
   who: string; // who says it
@@ -29,11 +32,32 @@ export type Memoriam = {
   /** "On film" (Lisa, 27 Nov 2026): videos about them in the jukebox cabinet, like person pages; `playlist` once public. */
   videos?: { id: string; title: string }[];
   playlist?: string;
+  /** No "In the episodes" list: the quote wall already shows every moment (Lisa, 13 Dec 2026, Marlene Dietrich: "that is a
+   *  double, drop in the episodes, we have the quotes already"). */
+  noEpisodeList?: boolean;
   memorial?: { label: string; href: string };
   // "Read more" on the name card instead of the Google search, when there is no Wikipedia article (Lisa, 4 Nov 2026).
   readMore?: { label: string; href: string };
   wikidata?: string; // for the page markup (sameAs)
   watch?: { title: string; youtube: string; note?: string }[]; // YouTube links (Lisa, 6 Nov 2026)
+  /** A designer look made for them, shown with REAL photos only (Lisa, 13 Dec 2026, Marlene Dietrich: "include elektrocouture
+   *  marlene dress"): a heading, a few lines of its story (names link) and the pictures, each a file in src/assets/music-pictures
+   *  with its caption and credit - the same prints and big view as "<first> in pictures" on music pages. */
+  look?: {
+    heading: string;
+    text: string;
+    facts?: [string, string][];
+    pictures: MusicPicture[];
+    /** Words in the text and facts that link out, e.g. an exhibition to its page (Lisa, 13 Dec 2026, Marlene Dietrich: "set
+     *  link to google arts, stuttgart and chicago exhibition"). Only pages that still load; first mention of each link only. */
+    links?: [string, string][];
+    /** Every place it was on show, each in its own box (Lisa, 13 Dec 2026: "boxes per exhibition"); with these the look is
+     *  its own box (DressBox) with the prints as a slideshow. */
+    shows?: LookShow[];
+    layout?: "a" | "b" | "c";
+    /** The film about it, in its own video box under the look (Lisa, 13 Dec 2026). Not repeated in On film. */
+    film?: { id: string; title: string; note?: string };
+  };
 };
 
 export const MEMORIAM: Record<string, Memoriam> = {
@@ -3080,6 +3104,94 @@ export const MEMORIAM: Record<string, Memoriam> = {
   },
   // Lisa, 21 Nov 2026: "i think stephen saban is dead, check". He died on 26 June 2018. Facts: New York Times obituary
   // (Alex Williams, 20 Jul 2018, "Stephen Saban, Chronicler of New York Night Life, Dies at 72"). No Wikipedia article.
+  // Lisa, 13 Dec 2026 (thread "Build a standout Marlene Dietrich page"): "special attention on marlene dietrich - include
+  // elektrocouture marlene dress and add arte documentary to the playlist". Facts: Wikipedia "Marlene Dietrich" (dates, films,
+  // war work, stage years, death and burial); the dress: elektrocouture.com/collections/marlene.html, Google Arts & Culture
+  // "The dress Marlene Dietrich dreamed of" (VDMD with ElektroCouture: the 1958 letters to Jean Louis, 151 LEDs, 2,371
+  // crystals, ARTE film 7 May 2017), fashionweek.berlin "The Marlene Dietrich Dress" (Anja Dragan, Forster Rohner, Osram).
+  // Where the dress was on show (Lisa, 13 Dec 2026: "check where else the marlene dress was on display"): I Heart Berlin
+  // 6 Jul 2017 (ElektroCouture's exhibition at Bikini Berlin, Fashion Week, to 8 Jul 2017); elektrocouture.com press posts
+  // 20 Jan 2019 (Google Berlin office), 12 Feb 2019 (Google Arts & Culture), 16 Jun 2019 (Wired to Wear, MSI Chicago; WTTW
+  // 30 Apr 2019, Blooloop 25 Mar 2019: through May 2020), 11 Nov 2020 (Fashion?!, Landesmuseum Württemberg; ETN: 24 Oct
+  // 2020 - 25 Apr 2021).
+  // Two guest moments, both James St. James (S04E01 Daphne Guinness, S04E11 Elyssa Maxx Goodman). Wikidata Q4612.
+  // Story text never says "Morocco" or "The Blue Angel" on its own: those words link the country and the Blue Angel club.
+  "marlene-dietrich": {
+    born: "1901",
+    died: "1992",
+    diedLine: "Died 6 May 1992 in her flat on Avenue Montaigne in Paris, aged 90",
+    first: "Marlene",
+    story:
+      "The Berlin actress and singer who became Lola Lola in Der blaue Engel, went to Hollywood with Josef von Sternberg and, in her first film there, walked through a nightclub crowd in top hat and tails and kissed a woman on the mouth. She said no to the Nazis, sang for the Allied troops, then spent twenty years on stage from Las Vegas to Broadway. On Night Fever she is James St. James's picture of cool: the tuxedo, the walk, the crowd at her feet.",
+    timeline: [
+      ["1901", "Born Marie Magdalene Dietrich on 27 December in Schöneberg, Berlin"],
+      ["1920s", "On the stage and in films in Berlin, and out at the city's gay bars and drag balls"],
+      ["1930", "Lola Lola in Der blaue Engel sings Falling in Love Again; Paramount takes her to Hollywood"],
+      ["1930", "Her first Hollywood film, with Gary Cooper: she sings in white tie and tails, kisses a woman, and gets her only Oscar nomination"],
+      ["1939", "Destry Rides Again brings her back; she becomes an American citizen"],
+      ["1944", "Sings for the Allied troops with the USO in Italy, France and Germany, and records Lili Marleen"],
+      ["1947", "The Medal of Freedom, and later the French Légion d'honneur, for her war work"],
+      ["1953", "Opens her stage show at the Sahara in Las Vegas in Jean Louis's beaded \"nude\" dress"],
+      ["1957", "Witness for the Prosecution, for Billy Wilder"],
+      ["1958", "Writes to Jean Louis about a dress that should glow, lit from a plate on the sole of her shoe - nobody can make it yet"],
+      ["1968", "A special Tony Award for her Broadway show"],
+      ["1978", "Her last film, Just a Gigolo, with David Bowie"],
+      ["1984", "Maximilian Schell's documentary Marlene: she lets him tape her voice, never her face"],
+      ["1992", "Dies on 6 May in Paris, aged 90, and is buried in Schöneberg, Berlin, near her mother"],
+      ["2017", "ElektroCouture makes the glowing dress from her letters, 25 years after her death"],
+      ["2019", "Her dress goes on show in Chicago, in Wired to Wear at the Museum of Science and Industry"],
+    ],
+    liftedUp: [],
+    rooms: ["Berlin", "Hollywood", "Las Vegas", "Paris"],
+    also: { heading: "Around her on the show", names: ["Daphne Guinness", "David LaChapelle", "Robert Preston", "Gene Malin", "Pansy Craze", "David Bowie"] },
+    said: [
+      { episode: "s04e11", who: "James St. James", time: "00:26:53", context: "Elyssa describes a pansy performance: a tuxedo, catty, elegant and poised, swishing a handkerchief", quote: "Marlene Dietrich in Morocco, where she's working the crowd in her tuxedo." },
+      { episode: "s04e01", who: "James St. James", time: "00:45:05", context: "Fenton calls Daphne Guinness's work bold and full of references", quote: "Well, when you look at Time, the video for it that came out, you see Marlene Dietrich, you see some Morocco, you see also so many things that are going on there." },
+    ],
+    look: {
+      heading: "The dress Marlene dreamed of",
+      text: "In 1958 Marlene wrote to her designer Jean Louis: \"The most important thing is effect. We have to find a way to make the dress glow.\" She wanted lights hidden under the petals and a wire to a plate on the sole of her shoe, so she could switch them on from the stage floor. Nobody could make it then. In 2017, 25 years after her death, the Berlin fashion-tech studio ElektroCouture found the letters in the Deutsche Kinemathek's Marlene Dietrich Collection and built the dress, with the designer Anja Dragan: tulle embroidered with LEDs by Forster Rohner, crystals made for it by Swarovski, and light patterns that change with the mood of her songs. ARTE showed the film of how it was made on 7 May 2017.",
+      facts: [
+        ["Made by", "ElektroCouture, Berlin, 2017"],
+        ["After", "Marlene's letters to Jean Louis, 1958"],
+        ["Light", "151 LEDs, 2,371 crystals, 313 flowers"],
+      ],
+      // Where it was on show. Links checked live 13 Dec 2026 in the browser: MSI's own Wired to Wear page is gone (404), so
+      // Chicago links ElektroCouture's post about it; the Landesmuseum's review page points at its Fashion?! story on Google
+      // Arts & Culture. Sources in the comment above the entry.
+      shows: [
+        { year: "2017", title: "ElektroCouture at Bikini Berlin", venue: "Bikini Berlin", city: "Berlin", dates: "Berlin Fashion Week, until 8 July 2017", note: "ElektroCouture's own exhibition in the concept mall by the Zoo." },
+        { year: "2019", title: "Google Arts & Culture", venue: "Google's Berlin office, then online", city: "Berlin", dates: "January 2019; online since February 2019", note: "Taken into the collection with the story The dress Marlene Dietrich dreamed of.", href: "https://artsandculture.google.com/story/the-dress-marlene-dietrich-dreamed-of/ugJSD_ILhUGPIg" },
+        { year: "2019", title: "Wired to Wear", venue: "Museum of Science and Industry", city: "Chicago", dates: "Spring 2019 – May 2020", note: "The museum's first exhibition of wearable technology.", href: "https://elektrocouture.com/marlene-dress-in-wide-to-wear-msi-chicago/" },
+        { year: "2020", title: "Fashion?! The Elements of Style", venue: "Landesmuseum Württemberg", city: "Stuttgart", dates: "24 October 2020 – 25 April 2021", note: "Baden-Württemberg's big state exhibition on what makes fashion fashion.", href: "https://artsandculture.google.com/story/kAVRnuxkrH3RPw" },
+      ],
+      layout: "c",
+      film: { id: "Icj_PfyvwSU", title: "Das letzte Kleid der Marlene Dietrich", note: "The film of how the dress was made, shown on ARTE on 7 May 2017 (in German; this upload is Deutsche Welle's, 26 minutes)." },
+      pictures: [
+        { file: "marlene-dress-curtain.webp", caption: "The Marlene dress lit from behind, on a stage in front of a curtain", credit: "Andreas Waldschütz for ElektroCouture" },
+        { file: "marlene-dress-glow.webp", caption: "The lights on, in the dark: the LEDs under the petals", credit: "ElektroCouture" },
+        { file: "marlene-dress-full.webp", caption: "The whole dress: tulle, flowers and crystals", credit: "ElektroCouture" },
+        { file: "marlene-dress-flowers.webp", caption: "Close up: the 3D-printed and laser-cut flowers and the crystals", credit: "ElektroCouture" },
+      ],
+    },
+    videos: [
+      { id: "DBbW8WTLgxU", title: "Morocco (1930): the tuxedo scene James talks about" },
+      { id: "GYXg7LlzyO8", title: "Falling in Love Again (Der blaue Engel, 1930)" },
+      { id: "dLlDUhRTTe0", title: "Morocco (1930), her Hollywood debut - the whole film" },
+      { id: "Vu3bd6e815k", title: "Destry Rides Again (1939), trailer" },
+      { id: "zPxEstCY0Ps", title: "Lili Marleen" },
+      { id: "kveooWmqqr8", title: "Where Have All the Flowers Gone? (live TV, 1963)" },
+      { id: "GMlJfiA2u7Y", title: "Witness for the Prosecution (1957), trailer" },
+      { id: "aJXrtpq5OF0", title: "Her London TV show (1972)" },
+      { id: "yyvECYtrhDM", title: "Just a Gigolo (1978) with David Bowie" },
+      { id: "Aka-E16zDvE", title: "Marlene (1984), Maximilian Schell's film, trailer" },
+      { id: "zPcOdXmMNcQ", title: "Marlene on her costumes" },
+      { id: "qrNeTjVvRdA", title: "Marlene on sex symbols (Blank on Blank)" },
+    ],
+    noEpisodeList: true,
+    playlist: "https://www.youtube.com/playlist?list=PLWNQEz4H5YgQ",
+    wikidata: "https://www.wikidata.org/wiki/Q4612",
+  },
   "stephen-saban": {
     born: "1945",
     died: "2018",

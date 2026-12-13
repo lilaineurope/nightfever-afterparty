@@ -3,7 +3,10 @@ import { Link } from "@tanstack/react-router";
 import { Timestamp } from "@/components/episode-player";
 import { NamePile } from "@/components/name-pile";
 import { ProfileVideos } from "@/components/profile-videos";
+import { PictureGallery } from "@/components/picture-gallery";
+import { DressBox, LookFilm } from "@/components/dress-box";
 import { EntityText } from "@/components/entity-text";
+import { LINK_CLASS } from "@/components/show-text";
 import { polaroidThumb } from "@/lib/polaroids";
 import { episodeById, episodePath } from "@/data/episodes";
 import type { Memoriam } from "@/data/memoriam";
@@ -137,7 +140,62 @@ export function MemoriamSections({ m, name, faces, side }: { m: Memoriam; name: 
           ].filter(Boolean) as ReactNode[]}
         />
       </section>
+      {/* A designer look made for them, real photos only (Lisa, 13 Dec 2026, Marlene Dietrich's ElektroCouture dress): its story,
+          a few facts, then the prints - press one to see it big. Sits right above "On film", where its making-of film plays. */}
+      {m.look && m.look.pictures.some((p) => p.src) && (m.look.shows && m.look.shows.length > 0 ? (
+        <DressBox heading={m.look.heading} pictures={m.look.pictures} shows={m.look.shows} layout={m.look.layout}>
+          <p className="mx-auto mt-4 max-w-3xl text-center text-card-foreground/85"><OutLinkText text={m.look.text} self={name} links={m.look.links} /></p>
+          {m.look.facts && m.look.facts.length > 0 && (
+            <dl className="mx-auto mt-6 flex max-w-4xl flex-wrap justify-center gap-x-8 gap-y-3 text-sm">
+              {m.look.facts.map(([k, v]) => (
+                <div key={k} className="text-center">
+                  <dt className="font-[family-name:var(--font-mono-body)] text-[11px] uppercase tracking-wide text-[#6b6460]">{k}</dt>
+                  <dd className="text-foreground"><OutLinkText text={v} self={name} links={m.look!.links} /></dd>
+                </div>
+              ))}
+            </dl>
+          )}
+        </DressBox>
+      ) : (
+        <PictureGallery pictures={m.look.pictures} first={first!} self={name} heading={m.look.heading}>
+          <p className="mx-auto mt-4 max-w-3xl text-center text-card-foreground/85"><OutLinkText text={m.look.text} self={name} links={m.look.links} /></p>
+          {m.look.facts && m.look.facts.length > 0 && (
+            <dl className="mx-auto mt-6 flex max-w-4xl flex-wrap justify-center gap-x-8 gap-y-3 text-sm">
+              {m.look.facts.map(([k, v]) => (
+                <div key={k} className="text-center">
+                  <dt className="font-[family-name:var(--font-mono-body)] text-[11px] uppercase tracking-wide text-[#6b6460]">{k}</dt>
+                  <dd className="text-foreground"><OutLinkText text={v} self={name} links={m.look!.links} /></dd>
+                </div>
+              ))}
+            </dl>
+          )}
+        </PictureGallery>
+      ))}
+      {m.look?.film && <LookFilm film={m.look.film} />}
       {m.videos && m.videos.length > 0 && <ProfileVideos videos={m.videos} playlist={m.playlist} first={first!} />}
+    </>
+  );
+}
+
+/** Text where the given words link out (a new tab), the first mention of each link only, and every other name links as usual
+ *  (EntityText). For a designer look's exhibitions (Lisa, 13 Dec 2026, Marlene Dietrich's dress). */
+function OutLinkText({ text, self, links }: { text: string; self: string; links?: [string, string][] | undefined }) {
+  if (!links || links.length === 0) return <EntityText text={text} self={self} />;
+  const esc = (w: string) => w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const parts = text.split(new RegExp(`(${links.map(([w]) => esc(w)).join("|")})`, "g"));
+  const used = new Set<string>();
+  return (
+    <>
+      {parts.map((part, i) => {
+        const href = links.find(([w]) => w === part)?.[1];
+        if (!href || used.has(href)) return part ? <EntityText key={i} text={part} self={self} /> : null;
+        used.add(href);
+        return (
+          <a key={i} href={href} target="_blank" rel="noopener noreferrer" className={LINK_CLASS}>
+            {part}
+          </a>
+        );
+      })}
     </>
   );
 }
