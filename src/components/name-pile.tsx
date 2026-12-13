@@ -21,7 +21,7 @@ export function NamePile({
 }: {
   names: string[];
   faces:
-    | Record<string, { src: string; framed?: boolean; ticket?: boolean; mast?: "light" | "dark"; kind?: BlankKind }>
+    | Record<string, PileFace>
     | undefined;
   /** Names without a picture get a box too, with their initials (Lisa, 4 Dec 2026, Palladium's stage). */ boxes?: boolean;
   /** The placeholder look for a name without a picture, when the server didn't say what it is. */ kind?: BlankKind;
@@ -74,7 +74,17 @@ export function NamePile({
 }
 
 /** What a box needs to draw a name: its picture, or (src "") the kind of placeholder (card-view / name-face.server.ts). */
-export type PileFace = { src: string; framed?: boolean; ticket?: boolean; mast?: "light" | "dark"; kind?: BlankKind };
+export type PileFace = {
+  src: string;
+  framed?: boolean;
+  ticket?: boolean;
+  mast?: "light" | "dark";
+  kind?: BlankKind;
+  /** A place's map tag (public/place-maps/<slug>.svg in src): the state, country or borough typed on it, "" for none. */
+  map?: string;
+  /** A place photo's small map in the corner (Lisa, 13 Dec 2026, option B). */
+  inset?: string;
+};
 /** The link or button around one box, so pages that open a box underneath (the episode header timeline, /timeline, /guests)
  *  look like every story-box pile (Lisa, 13 Dec 2026: "apply all"). An open one gets a pink ring. */
 export const PILE_ITEM = "group flex w-[84px] flex-col text-center aria-expanded:[&>span]:shadow-[3px_4px_0_var(--pink,#e0007a)] aria-expanded:[&>span]:outline aria-expanded:[&>span]:outline-2 aria-expanded:[&>span]:outline-pink";
@@ -108,7 +118,7 @@ export function SlugPile({
 }: {
   items: { slug: string; name: string; sub?: string | undefined }[];
   faces:
-    | Record<string, { src: string; framed?: boolean; ticket?: boolean; mast?: "light" | "dark"; kind?: BlankKind }>
+    | Record<string, PileFace>
     | undefined;
   /** People without a polaroid get the placeholder box with their initials, never a grey chip (Lisa, 5 Dec 2026). */
   boxes?: boolean;
@@ -168,7 +178,7 @@ function Face({
   children,
   uniform = false,
 }: {
-  face: { src: string; framed?: boolean; ticket?: boolean; mast?: "light" | "dark"; kind?: BlankKind };
+  face: PileFace;
   i: number;
   children?: ReactNode;
   uniform?: boolean;
@@ -196,7 +206,7 @@ function Face({
     );
   return (
     <span className={uniform ? FRAME_U : FRAME}>
-      <span className="block aspect-square w-full overflow-hidden">
+      <span className="relative block aspect-square w-full overflow-hidden">
         {face.mast ? (
           // A magazine masthead: the whole logo on paper (or on black for a white logo).
           <span
@@ -227,6 +237,22 @@ function Face({
             loading="lazy"
             decoding="async"
             className="block h-full w-full object-cover"
+          />
+        )}
+        {/* A place's map tag: the state, country or borough typed on the paper (Lisa, 13 Dec 2026, option B). */}
+        {face.map && (
+          <span className="absolute bottom-[3px] left-[4px] bg-[#f4efe6] px-[2px] py-px font-[family-name:var(--font-type)] text-[7px] uppercase leading-none tracking-[0.08em] text-[#111]">
+            {face.map}
+          </span>
+        )}
+        {/* A place photo keeps its photo, with the small map of where it is in the corner. */}
+        {face.inset && (
+          <img
+            src={face.inset}
+            alt=""
+            loading="lazy"
+            decoding="async"
+            className="absolute bottom-[3px] right-[3px] block h-[30px] w-[30px] border border-[#111] shadow-[1.5px_1.5px_0_#111]"
           />
         )}
       </span>
