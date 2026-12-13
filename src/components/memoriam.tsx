@@ -11,6 +11,8 @@ import { LINK_CLASS } from "@/components/show-text";
 import { polaroidThumb } from "@/lib/polaroids";
 import { episodeById, episodePath } from "@/data/episodes";
 import type { Memoriam } from "@/data/memoriam";
+import type { SceneEvent } from "@/data/scene";
+import { storyWithScene } from "@/components/person-profile";
 import type { OfficialSite } from "@/data/memoriam-official";
 import { OfficialSiteBox } from "@/components/official-site";
 
@@ -22,7 +24,7 @@ const h = "text-xs font-semibold uppercase tracking-[0.2em] text-pink";
 
 /** In memoriam (Lisa, 4 Nov 2026, option C): dates, story, "Remembered by the guests" wall, and their story box.
  *  Sits above the usual A–Z card sections. */
-export function MemoriamSections({ m, name, faces, side, polaroid, official, work }: { m: Memoriam; name: string; faces?: Record<string, { src: string; framed?: boolean; mast?: "light" | "dark" }>; side?: ReactNode | ReactNode[]; polaroid?: string | undefined; official?: OfficialSite | undefined; work?: ReactNode }) {
+export function MemoriamSections({ m, name, faces, side, polaroid, official, work, scene = [] }: { m: Memoriam; name: string; faces?: Record<string, { src: string; framed?: boolean; mast?: "light" | "dark" }>; side?: ReactNode | ReactNode[]; polaroid?: string | undefined; official?: OfficialSite | undefined; work?: ReactNode; scene?: SceneEvent[] }) {
   const first = m.first ?? name.split(" ")[0];
   return (
     <>
@@ -81,9 +83,17 @@ export function MemoriamSections({ m, name, faces, side, polaroid, official, wor
             <div key="story">
               <h2 className={h}>{first}'s story</h2>
               <ol className="mt-4 space-y-3 border-l border-gold/40 pl-5">
-                {m.timeline.map(([y, t], i) => (
+                {storyWithScene(m.timeline, ownMoments(scene)).map((row, i) => row.ev ? (
+                  // "On the scene timeline" merged into the story on every people page (Lisa, 13 Dec 2026, Leigh Bowery: "we need to
+                  // merge On the scene timeline and story for people pages, like leigh bowery apply for all"): each moment at its year.
+                  <li key={`ev-${row.ev.id}`} className="text-sm">
+                    <span className="font-semibold text-foreground">{row.ev.when}</span> ·{" "}
+                    <span className="font-semibold text-card-foreground"><EntityText text={row.ev.title} self={name} story /></span>
+                    <span className="block text-card-foreground/70"><EntityText text={row.ev.text} self={name} story /></span>
+                  </li>
+                ) : (
                   <li key={i} className="text-sm">
-                    <span className="font-semibold text-foreground">{y}</span> · <span className="text-card-foreground/80"><EntityText text={t} self={name} story /></span>
+                    <span className="font-semibold text-foreground">{row.t![0]}</span> · <span className="text-card-foreground/80"><EntityText text={row.t![1]} self={name} story /></span>
                   </li>
                 ))}
               </ol>
@@ -227,3 +237,11 @@ function OutLinkText({ text, self, links }: { text: string; self: string; links?
   );
 }
 
+/** The scene moments that belong in this person's story: a guest's own life lines that only match because the guest's bio names
+ *  this person (Keith Haring: four "Brad Gooch: ..." lines, each with Brad's bio as the text) are left out - a text that repeats
+ *  on two or more moments is a bio, not a moment. */
+function ownMoments(scene: SceneEvent[]): SceneEvent[] {
+  const n = new Map<string, number>();
+  for (const ev of scene) n.set(ev.text, (n.get(ev.text) ?? 0) + 1);
+  return scene.filter((ev) => (n.get(ev.text) ?? 0) < 2);
+}
