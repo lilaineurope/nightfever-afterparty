@@ -2206,9 +2206,22 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
       ["1988", "Chi Chi Valenti keeps running into the shoot while researching Nations for Details"],
       ["1990", "Paris Is Burning"],
       ["1991", "Grand Jury Prize at Sundance"],
+      ["2016", "Paris Is Burning goes into the National Film Registry"],
+      ["2018", "Consulting producer on Pose; directs its episode \"Blow\""],
     ],
     liftedUp: ["Luis Xtravaganza Camacho"],
     rooms: ["Vogue balls / ballroom scene"],
+    // Lisa's YouTube playlist of these videos, PUBLIC (13 Dec 2026), Voting Everyone.
+    playlist: "https://www.youtube.com/playlist?list=PLaqfVTLCJJ_g",
+    // Living people baseline, run 13 Dec 2026: videos found on YouTube, each description read; `at` = the A–Z places it names.
+    videos: [
+      { id: "N9DCklTEliI", title: "Paris Is Burning Q&A with Jennie, Sol Williams, Freddie Pendavis and Peppermint (UCLA Film & Television Archive, 2022)" },
+      { id: "6NyIucUkN6o", title: "Q&A with Jennie Livingston (The Jewish Museum, 2015)" },
+      { id: "efKLsylc_-I", title: "Jennie brings the 4K Paris Is Burning to the 2019 Milwaukee Film Festival" },
+      { id: "VVueHRtpBbg", title: "Paris Is Burning, the original theatrical trailer" },
+      { id: "O7Yazl8MIMU", title: "Pose, season 2: 'Blow', directed by Jennie Livingston (promo, 2019)" },
+    ],
+    workVideos: { "Paris Is Burning": "VVueHRtpBbg", "Pose": "O7Yazl8MIMU" },
     said: [
       { episode: "s06e03", who: "Chi Chi Valenti", time: "00:34:08", quote: "Going to balls and researching that for the piece, of course, I was running into the whole Paris Is Burning shoot. I was running into Jennie Livingston." },
       { episode: "s01e08", who: "Luis Xtravaganza Camacho", time: "00:14:34", quote: "Every time that a Jennie Livingston came in, or a Julie Jewels, or anybody like that came in, it was like, what are you doing here, and why are you here? This is our thing." },
@@ -2224,9 +2237,22 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
       ["90s", "Joins Joey Arias and Raven O on the Bar d'O stage, after Edwige"],
       ["90s", "Plays Boy Bar"],
       ["Later", "On the road with Joey Arias in Amsterdam"],
+      ["2012", "She's Living for This, her own show on Here TV"],
     ],
     liftedUp: [],
     rooms: ["Bar d'O", "Boy Bar"],
+    // Lisa's YouTube playlist of these videos, PUBLIC (13 Dec 2026), Voting Everyone.
+    playlist: "https://www.youtube.com/playlist?list=PLP_GRPhj5N3U",
+    // Living people baseline, run 13 Dec 2026: videos found on YouTube, each description read; `at` = the A–Z places it names.
+    videos: [
+      { id: "z38a2N_TfM4", title: "Sherry Vine and James St. James on New York, YouTube, Lady Gaga and RuPaul (WOW Presents, 2016)" },
+      { id: "kQta-fd604U", title: "Joey Arias, Raven O, Sherry Vine and Sade Pendavis sing 'Sisters' at the Bar d'O Reunion, Indochine, 2009 (Next Magazine)", at: ["Bar d'O"] },
+      { id: "jaoJcjwRK2A", title: "Sherry Vine and Joey Arias sing 'Woman' at the Bar d'O Reunion, December 2009 (Next Magazine)", at: ["Bar d'O"] },
+      { id: "QvBhLubsG7I", title: "'Sisters': Joey Arias, Raven O and Sherry Vine, the Bar d'O trio, live at Irving Plaza, 11 June 2014", at: ["Irving Plaza"] },
+      { id: "TYF6kWhOHsw", title: "Cherchez La Femme: Sherry Vine and Joey Arias at the Laurie Beechman Theatre (preview, 2018)" },
+      { id: "k_LempFehSQ", title: "She's Living for This, season 2 trailer (here!, 2013)" },
+    ],
+    workVideos: { "Bar d'O": "kQta-fd604U", "She's Living for This": "k_LempFehSQ" },
     said: [
       { episode: "s01e10", who: "Joey Arias", time: "00:49:45", quote: "The original was like Edwige, Raven, and myself. After two months, Edwige had to go, and I got Sherry." },
       { episode: "s01e10", who: "Joey Arias", time: "01:03:46", quote: "We were in Amsterdam, and she would go out. I just waited, there memorizing the songs and crying. She goes, why didn't you come out?" },
@@ -2247,6 +2273,18 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
     ],
     liftedUp: [],
     rooms: ["Sugar Kane", "Peaches at the Jewish Center"],
+    // Lisa's YouTube playlist of these videos, PUBLIC (13 Dec 2026), Voting Everyone.
+    playlist: "https://www.youtube.com/playlist?list=PLKMu89a5Dn2Q",
+    // Living people baseline, run 13 Dec 2026: videos found on YouTube, each description read; `at` = the A–Z places it names.
+    videos: [
+      { id: "RIIEbrMXs20", title: "Sonic Youth – 'Sugar Kane', directed by Nick Egan: Chloë's first time on camera (1993)" },
+      { id: "piRNMcpaPGs", title: "Chloë in the East Village for BUST Magazine (2010)", at: ["East Village"] },
+      { id: "xSKHbAFBwvI", title: "Chloë Sevigny's Guide to Being a New Yorker (i-D, 2015)" },
+      { id: "aOVjRRZuFEU", title: "Chloë on growing up in cooler, pre-internet times (Vanity Fair, 2016)" },
+      { id: "Ar9wGSd7KVQ", title: "Boys Don't Cry (1999), trailer" },
+      { id: "_snrk9pAmXQ", title: "Big Love (HBO), trailer" },
+    ],
+    workVideos: { "Sugar Kane": "RIIEbrMXs20", "Boys Don't Cry": "Ar9wGSd7KVQ", "Big Love": "_snrk9pAmXQ" },
     said: [
       { episode: "s05e04", who: "Nick Egan", time: "00:40:48", quote: "That's where Chloë Sevigny's first ever appearance in film was. First time on camera." },
       { episode: "s03e08", who: "Larry Tee", time: "00:48:26", quote: "I knew something was happening, because if you see Chloë Sevigny somewhere, you know you're on the right track." },
@@ -2261,11 +2299,24 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
       ["Early 70s", "Sings at the Continental Baths, Barry Manilow on piano"],
       ["1972", "The Divine Miss M"],
       ["1979", "The Rose, an Oscar nomination"],
-      ["1989", "Wind Beneath My Wings"],
+      ["1988", "Wind Beneath My Wings, from Beaches"],
       ["2017", "Tony Award for Hello, Dolly!"],
     ],
     liftedUp: ["Barry Manilow"],
     rooms: ["Continental Baths", "Max's Kansas City"],
+    // Lisa's YouTube playlist of these videos, PUBLIC (13 Dec 2026), Voting Everyone.
+    playlist: "https://www.youtube.com/playlist?list=PLTI86FNNS3bY",
+    // Living people baseline, run 13 Dec 2026: videos found on YouTube, each description read; `at` = the A–Z places it names.
+    videos: [
+      { id: "WWpzwsg2f6M", title: "Bette sings 'Friends' at the Continental Baths, 1971", at: ["Continental Baths"] },
+      { id: "jAJJP7MRIFY", title: "'Easier Said Than Done' at the Continental Baths, Barry Manilow on piano", at: ["Continental Baths"] },
+      { id: "PPUTtVrfyxE", title: "'Boogie Woogie Bugle Boy', from The Divine Miss M, 1973 (Reelin' In The Years)" },
+      { id: "DKir4VZKd4g", title: "The Rose (1979), trailer (20th Century Fox)" },
+      { id: "0iAzMRKFX3c", title: "'Wind Beneath My Wings' (official video), from Beaches" },
+      { id: "INp_6Et5_PY", title: "'Boogie Woogie Bugle Boy' in the mermaid costume on Letterman" },
+      { id: "HATz7MokZ8M", title: "Bette's Tony Award speech for Hello, Dolly! (2017)" },
+    ],
+    workVideos: { "Continental Baths": "WWpzwsg2f6M", "Bette Midler – The Divine Miss M": "PPUTtVrfyxE", "The Rose": "DKir4VZKd4g", "Bette Midler – 'Wind Beneath My Wings'": "0iAzMRKFX3c" },
     said: [
       { episode: "s04e03", who: "Bebe Buell", time: "00:42:17", quote: "Once Bette started to sing, everybody would gather into this front room. She was unbelievable. She would come out sometimes just in a towel and a pair of kitten heels and blow your mind." },
       { episode: "s04e09", who: "Susan Seidelman", time: "00:23:36", quote: "It was just people in towels walking down the runway with Bette Midler and Barry Manilow playing, and my job was to pin the towel around people so that it wouldn't fall off. Some did." },
@@ -2311,6 +2362,18 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
     ],
     liftedUp: [],
     rooms: ["Late Night with David Letterman"],
+    // Lisa's YouTube playlist of these videos, PUBLIC (13 Dec 2026), Voting Everyone.
+    playlist: "https://www.youtube.com/playlist?list=PLa7f95qBKIvA",
+    // Living people baseline, run 13 Dec 2026: videos found on YouTube, each description read; `at` = the A–Z places it names.
+    videos: [
+      { id: "MYuhJ_F1wCw", title: "The first Late Night with David Letterman, 1 February 1982 (NBC)" },
+      { id: "hyMUnnfLVpU", title: "The first Stupid Pet Tricks on Late Night, 4 February 1982 (Letterman)" },
+      { id: "AfSOpE_QuhA", title: "Sandra Bernhard's first appearance with Dave, 21 February 1983 (Letterman)" },
+      { id: "KnVi4COt7vw", title: "Tama Janowitz on Late Night with David Letterman" },
+      { id: "pVQDD2X37uM", title: "The first Late Show, 30 August 1993, with Bill Murray and Billy Joel (CBS)" },
+      { id: "fowhIv33taw", title: "Dave's last Late Show monologue, 20 May 2015 (Letterman)" },
+    ],
+    workVideos: { "Late Night with David Letterman": "MYuhJ_F1wCw", "Late Show with David Letterman": "pVQDD2X37uM" },
     said: [
       { episode: "s01e01", who: "Dianne Brill", time: "00:40:19", quote: "I was on the cover of the New York Post the day, the night that I was doing the David Letterman show." },
       { episode: "s06e07", who: "Sally Randall", time: "00:34:48", quote: "What I did notice was at what point I realized that this was not what I had planned to do in New York. And that was when David Letterman called me." },
@@ -2329,6 +2392,15 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
     ],
     liftedUp: [],
     rooms: ["Palladium", "Mike Todd Room", "Club USA"],
+    // Lisa's YouTube playlist of these videos, PUBLIC (13 Dec 2026), Voting Everyone.
+    playlist: "https://www.youtube.com/playlist?list=PLOQlKMCx1icc",
+    // Living people baseline, run 13 Dec 2026: videos found on YouTube, each description read; `at` = the A–Z places it names.
+    videos: [
+      { id: "8eLejTR9EWw", title: "Pauley says goodbye to Abby on NCIS (CBS Sunday Morning, 2018)" },
+      { id: "98b7U6M9ecM", title: "From Pauley to Abby: hairspray, lipstick and tattoos (NCIS season 5 feature)" },
+      { id: "mKt7__qkPe0", title: "Pauley plays the Either/Or game (The Late Late Show with James Corden, 2015)" },
+    ],
+    workVideos: { "NCIS": "8eLejTR9EWw" },
     said: [
       { episode: "s04e08", who: "Richie Rich", time: "00:39:37", quote: "Pauley was a bartender. She had a shaved head, and she was going to science school. And she's like, to make money, I'm going to go to acting auditions. And she ended up being Pauley Perrette." },
       { episode: "s04e07", who: "James St. James", time: "00:30:54", quote: "The Mike Todd Room, that was totally glam. That was Anita Sarko, and Lisa Edelstein was doing the bar, and Pauley Perrette." },
@@ -2356,11 +2428,22 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
       "The talk-show host who put the club kids on daytime TV. Richie Rich walked off his set when he would only talk about drugs, came back when Geraldo begged, and gave him make-up advice.",
     timeline: [
       ["1943", "Born 4 July in New York"],
+      ["1972", "Willowbrook: The Last Great Disgrace, his report on a Staten Island state school, wins a Peabody"],
       ["1987", "Geraldo, his daytime talk show, until 1998"],
       ["90s", "Has the club kids on the show"],
     ],
     liftedUp: [],
     rooms: ["Geraldo"],
+    // Lisa's YouTube playlist of these videos, PUBLIC (13 Dec 2026), Voting Everyone.
+    playlist: "https://www.youtube.com/playlist?list=PLBrUx4D01zDU",
+    // Living people baseline, run 13 Dec 2026: videos found on YouTube, each description read; `at` = the A–Z places it names.
+    videos: [
+      { id: "xyBrkUV-tFI", title: "Geraldo, the premiere promo, 1 September 1987 (WFSB)" },
+      { id: "5F7CrMAwCw4", title: "Willowbrook: The Last Great Disgrace, Geraldo's 1972 report for WABC-TV" },
+      { id: "9_4nYMu1lE0", title: "Remembering Willowbrook: Bernard Carabello and Geraldo Rivera, 50 years on (2022)" },
+      { id: "YbzJSlCvp0g", title: "Geraldo looks back on Willowbrook (Eyewitness News ABC7NY, 2026)" },
+    ],
+    workVideos: { "Geraldo": "xyBrkUV-tFI", "Willowbrook: The Last Great Disgrace": "5F7CrMAwCw4" },
     said: [
       { episode: "s04e08", who: "Richie Rich", time: "00:30:55", quote: "All he wanted to talk about was drugs. And I'm like, I don't do drugs. I look at this as a launching pad for fashion and music and fun. And he wouldn't stop, so I walked off. Then Geraldo comes backstage: please come back, I promise I'll respect what you all do. And I'm like, okay. But you need a new makeup artist, honey." },
       { episode: "s04e08", who: "Richie Rich", time: "00:31:31", quote: "I wasn't being shady, I was just being kind. I was giving him fashion advice." },
@@ -2377,6 +2460,11 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
     ],
     liftedUp: [],
     rooms: ["Heatherette"],
+    // Living people baseline, run 13 Dec 2026: videos found on YouTube, each description read; `at` = the A–Z places it names.
+    videos: [
+      { id: "pqIJf9r3m_A", title: "Fashion week: Jenna Jameson and Kim Kardashian at Heatherette's spring 2008 show" },
+    ],
+    workVideos: { "Heatherette": "pqIJf9r3m_A" },
     said: [
       { episode: "s04e08", who: "Richie Rich", time: "00:51:14", quote: "I have two older brothers. They're straight-laced dudes, wives and kids. They're like, oh, little bro, it's cool what you do. They don't really get it." },
       { episode: "s04e08", who: "Richie Rich", time: "00:51:30", quote: "I mentioned Jenna, and they were not impressed by anybody, but their eyes bulged out of their face." },
@@ -2392,7 +2480,7 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
       ["1998", "...Baby One More Time, her first single, at 16"],
       ["2000", "Oops!... I Did It Again"],
       ["2001", "I'm a Slave 4 U at the MTV Video Music Awards"],
-      ["2005", "Toxic wins her a Grammy"],
+      ["2004", "Toxic; it wins her a Grammy the next year"],
       ["2011", "Femme Fatale Tour, costumes by Zaldy"],
       ["2013", "Piece of Me opens in Las Vegas and runs until 2017"],
       ["2021", "Her conservatorship ends after 13 years"],
@@ -2400,10 +2488,18 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
     ],
     liftedUp: [],
     rooms: ["Las Vegas"],
-    // On film (search pages, 29 Nov 2026): from the AFTERPARTY playlists; embeddable, checked 29 Nov 2026.
+    // Lisa's YouTube playlist of these videos, PUBLIC (13 Dec 2026), Voting Everyone.
+    playlist: "https://www.youtube.com/playlist?list=PLF6SprZ0rQnY",
+    // Living people baseline, run 13 Dec 2026: videos found on YouTube, each description read; `at` = the A–Z places it names.
     videos: [
+      { id: "C-u5WLJ9Yk4", title: "Britney Spears – '...Baby One More Time' (official video, 1998)" },
+      { id: "LOZuxwVk7TU", title: "Britney Spears – 'Toxic' (official video, 2004)" },
+      { id: "Mzybwwf2HoQ", title: "Britney Spears – 'I'm a Slave 4 U' (official video, 2001)" },
+      { id: "hisCgGndBEA", title: "The Femme Fatale Tour costumes (2011)" },
+      { id: "_oFs8pjYWRg", title: "The Femme Fatale Tour: dance and choreography (2011)" },
       { id: "KjR0w2IU0w4", title: "The Circus Starring: Britney Spears" },
     ],
+    workVideos: { "Britney Spears – '...Baby One More Time'": "C-u5WLJ9Yk4", "Britney Spears – 'Toxic'": "LOZuxwVk7TU", "Britney Spears – 'I'm a Slave 4 U'": "Mzybwwf2HoQ", "Femme Fatale Tour": "hisCgGndBEA" },
     said: [
       { episode: "s04e04", who: "Zaldy", time: "01:00:09", quote: "One day I walked into the rehearsal studio from lunch, and I was like, who's singing? And it was just Britney alone, a cappella on the mic. And I was like, wow, she can really, really sing." },
       { episode: "s04e04", who: "Zaldy", time: "01:01:00", quote: "It was Britney Spears, another person who I absolutely love and treasure." },
@@ -2417,12 +2513,26 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
       ["1944", "Born 26 March in Detroit"],
       ["60s", "The Supremes"],
       ["1970", "Goes solo"],
+      ["1972", "Lady Sings the Blues, as Billie Holiday: an Oscar nomination"],
+      ["1980", "Diana, with Nile Rodgers and Bernard Edwards of Chic: Upside Down, I'm Coming Out"],
       ["1982", "Turns down It's Raining Men, Martha Wash is told"],
-      ["1983", "Sings in the rain in Central Park, July"],
+      ["1983", "Sings in the rain in Central Park, 21 July, and again the next day"],
       ["2016", "Presidential Medal of Freedom"],
     ],
     liftedUp: [],
     rooms: ["Studio 54", "Central Park", "Sound Factory"],
+    // Lisa's YouTube playlist of these videos, PUBLIC (13 Dec 2026), Voting Everyone.
+    playlist: "https://www.youtube.com/playlist?list=PLAGvk7j-I2Bg",
+    // Living people baseline, run 13 Dec 2026: videos found on YouTube, each description read; `at` = the A–Z places it names.
+    videos: [
+      { id: "3cK--Ha9fSI", title: "Diana sings 'Endless Love' in Central Park, day one, 21 July 1983", at: ["Central Park"] },
+      { id: "go6zCSBVsK8", title: "Diana in Central Park, day two, 22 July 1983: 'Endless Love'", at: ["Central Park"] },
+      { id: "lbcnjGIdgK0", title: "'I'm Coming Out', live from Central Park, 1983", at: ["Central Park"] },
+      { id: "Po0BbGMSX4g", title: "Diana Ross – 'Upside Down' (official video), from Diana" },
+      { id: "wbSg2f7wIjQ", title: "Lady Sings the Blues (1972), trailer (Paramount)" },
+      { id: "xo_sJ5GdqYA", title: "Diana Ross at Studio 54", at: ["Studio 54"] },
+    ],
+    workVideos: { "Central Park": "3cK--Ha9fSI", "Diana Ross – Diana": "Po0BbGMSX4g", "Lady Sings the Blues": "wbSg2f7wIjQ" },
     said: [
       { episode: "s02e06", who: "Michael Schmidt", time: "00:06:02", quote: "I went to New York in July of 83 to see Diana Ross in Central Park. And it was the greatest thing I've ever seen. It actually is the reason I do what I do today." },
       { episode: "s04e06", who: "Lauren Ezersky", time: "00:13:33", quote: "I would walk around and be, oh my God, there's Diana Ross. There was Princess Grace, there was Gregory Peck, just walking around." },

@@ -550,6 +550,26 @@ const WROTE_FOR: [string, string, MadeRole, number?][] = [
 ];
 for (const [who, paper, role, year] of WROTE_FOR) (MADE_BY[paper] ??= []).push(m(who, role, year));
 
+// Living people baseline, run 13 Dec 2026 (daily patch): the work these pages tell, as tiles in their work box. Sources:
+// Wikipedia (Jennie Livingston: consulting producer of Pose, seasons 1-2, and director of its episode "Blow"; Sherry Vine:
+// weekly shows at Bar d'O; Bette Midler sang at the Continental Baths from summer 1970, Barry Manilow on piano; Diana Ross
+// Live in Central Park: the Great Lawn concerts of 21 and 22 July 1983; Britney Spears: Femme Fatale Tour, June to December
+// 2011); and the episodes (Joey Arias on Sherry at Bar d'O S01E10 and Boy Bar; James and Lisa Edelstein on Pauley at the
+// Palladium S04E07/S01E03, Richie Rich on Pauley at Club USA S04E08; Richie on Jenna in Heatherette's show S04E08; Zaldy on the
+// Femme Fatale costumes S04E04).
+const RUN_13DEC: [string, string, MadeRole, number?][] = [
+  ["Jennie Livingston", "Pose", "Consulting producer, directed the episode 'Blow'", 2018],
+  ["Sherry Vine", "Bar d'O", "On stage there, with Joey Arias and Raven O"],
+  ["Sherry Vine", "Boy Bar", "On stage there"],
+  ["Pauley Perrette", "Palladium", "Waitress there"],
+  ["Pauley Perrette", "Club USA", "Bartender there"],
+  ["Jenna Jameson", "Heatherette", "Walked in its show"],
+  ["Britney Spears", "Femme Fatale Tour", "Toured it, costumes by Zaldy", 2011],
+];
+for (const [who, work, role, year] of RUN_13DEC) (MADE_BY[work] ??= []).push(m(who, role, year));
+(MADE_BY["Continental Baths"] ??= []).push(place("Bette Midler", "Sang there, Barry Manilow on piano", 1970));
+(MADE_BY["Central Park"] ??= []).push(place("Diana Ross", "Sang there in the rain, 21 and 22 July 1983", 1983));
+
 // Living people baseline, run 12 Dec 2026 (daily patch): the work these pages tell, as tiles in their work box. Sources:
 // Wikipedia (Angie Bowie: sewed costumes for David and the band, the Ziggy Stardust ones too, in her own account; Cyndi
 // Lauper on Wikipedia's list of Club 57 performers; the Manila Film Center, spearheaded by Imelda Marcos from January 1981,
@@ -704,15 +724,33 @@ for (const [who, work, role, year] of RUN_10DEC) (MADE_BY[work] ??= []).push(m(w
  *  same box without a link, marked "not on the show yet". Only works the person's own page already names. */
 export type OtherWork = {
   title: string;
-  kind: "Book" | "Film" | "TV" | "Music" | "Magazine" | "Play" | "Club";
+  kind: "Book" | "Film" | "TV" | "Music" | "Magazine" | "Column" | "Event" | "Play" | "Club" | "Photo";
   role: MadeRole;
   year?: number | undefined;
   /** Gets an A–Z card and page of its own in this category, though no guest has dropped it yet (Lisa, 27 Nov 2026, Dean
    *  Johnson: "each item needs a page"). Its cover and story go in work-covers.json and item-stories.ts like any work. */
   card?: "Music" | "Film" | "TV" | "Event";
+  /** Where the work itself lives (the article, the newsletter, the talk): a click on its stamp opens it there instead of
+   *  a page of our own (Lisa, 13 Dec 2026, Elyssa Maxx Goodman: "find links to her work so we don't create extra pages"). */
+  url?: string;
 };
 
 export const OTHER_WORKS: Record<string, OtherWork[]> = {
+  // Elyssa Maxx Goodman's work beyond Glitter and Concrete (Lisa, 13 Dec 2026, before the outreach email: "does elyssas
+  // work show all her work?"): her reading series, newsletter, photography and drag history writing, from her own site
+  // elyssamaxxgoodman.com (Writing > Drag, Photography, Reading Series) and missmanhattan.substack.com. Food, travel and
+  // personal essays left out. Shown on her page through afterparty-v2-content.ts s04e11 `work`. Every link goes to her
+  // own website (Lisa, 13 Dec 2026: "set links to her page"); the newsletter is the Substack her site links to.
+  "Elyssa Maxx Goodman": [
+    { title: "Miss Manhattan Non-Fiction Reading Series", kind: "Event", role: "Founded and hosts it", year: 2014, url: "https://www.elyssamaxxgoodman.com/miss-manhattan-nonfiction-reading-series" },
+    { title: "Miss Manhattan newsletter", kind: "Column", role: "Writes it", url: "https://missmanhattan.substack.com/" },
+    { title: "Her photography: drag, dance, fashion, music", kind: "Photo", role: "Took the pictures", url: "https://www.elyssamaxxgoodman.com/photography" },
+    { title: "Drag Herstory", kind: "Column", role: "Wrote the series (them.)", url: "https://www.elyssamaxxgoodman.com/writing/drag" },
+    { title: "Overlooked No More: Go-won-go Mohawk", kind: "Column", role: "Wrote it (The New York Times)", year: 2024, url: "https://www.elyssamaxxgoodman.com/writing/drag" },
+    { title: "Huge archive of drag culture takes on new urgency", kind: "Column", role: "Wrote it (CNN)", year: 2025, url: "https://www.elyssamaxxgoodman.com/writing/drag" },
+    { title: "This Designer Created Iconic Costumes for 'Bride of Frankenstein'", kind: "Column", role: "Wrote it (Smithsonian)", url: "https://www.elyssamaxxgoodman.com/writing/fashion-art" },
+    { title: "Drag King History of the Village and NYC", kind: "Event", role: "Spoke at it (GVSHP)", year: 2021, url: "https://www.elyssamaxxgoodman.com/writing/drag" },
+  ],
   // Living people baseline, run 8 Dec 2026 (daily patch): work their pages now name, sourced from Wikipedia (Rosie
   // O'Donnell: her talk show, The View, Taboo on Broadway; Barbra Streisand: Funny Girl, Live at the Bon Soir, her memoir).
   "Rosie O'Donnell": [
@@ -833,6 +871,34 @@ export const OTHER_WORKS: Record<string, OtherWork[]> = {
     { title: "Screamin' Rachael – 'Give Me My Freedom (Murder in Clubland)'", kind: "Music", role: "Sang it" }, // S05E09
     { title: "Screamin' Rachael – 'The Real Thing'", kind: "Music", role: "Sang it" }, // S05E09: video shot at the World
     { title: "Trax Records", kind: "Music", role: "Runs it" },
+  ],
+  // Living people baseline, run 13 Dec 2026 (rule 6: a work their page names, without a page yet, gets one on its kind's
+  // baseline). Facts: Wikipedia (Sherry Vine: She's Living for This, Here TV, creator and host; Boys Don't Cry; Big Love;
+  // The Divine Miss M; The Rose; Wind Beneath My Wings, from Beaches; Late Show with David Letterman; Willowbrook: The Last
+  // Great Disgrace, Peabody 1972; ...Baby One More Time; Toxic; The Woman in Me; Diana, by Nile Rodgers and Bernard Edwards;
+  // Lady Sings the Blues).
+  "Sherry Vine": [{ title: "She's Living for This", kind: "TV", role: "Made it and hosted it", year: 2012, card: "TV" }],
+  "Chloë Sevigny": [
+    { title: "Boys Don't Cry", kind: "Film", role: "In it, as Lana Tisdel (Oscar nomination)", year: 1999, card: "Film" },
+    { title: "Big Love", kind: "TV", role: "In it, as Nicolette Grant (Golden Globe)", year: 2006, card: "TV" },
+  ],
+  "Bette Midler": [
+    { title: "Bette Midler – The Divine Miss M", kind: "Music", role: "Made it, her first album", year: 1972, card: "Music" },
+    { title: "The Rose", kind: "Film", role: "Starred in it (Oscar nomination)", year: 1979, card: "Film" },
+    { title: "Bette Midler – 'Wind Beneath My Wings'", kind: "Music", role: "Sang it", year: 1988, card: "Music" },
+  ],
+  "David Letterman": [{ title: "Late Show with David Letterman", kind: "TV", role: "Hosted it", year: 1993, card: "TV" }],
+  "Geraldo Rivera": [
+    { title: "Willowbrook: The Last Great Disgrace", kind: "TV", role: "Made it (Peabody Award)", year: 1972, card: "TV" },
+  ],
+  "Britney Spears": [
+    { title: "Britney Spears – '...Baby One More Time'", kind: "Music", role: "Sang it, her first single", year: 1998, card: "Music" },
+    { title: "Britney Spears – 'Toxic'", kind: "Music", role: "Sang it (Grammy)", year: 2004, card: "Music" },
+    { title: "The Woman in Me", kind: "Book", role: "Wrote it, her memoir", year: 2023 },
+  ],
+  "Diana Ross": [
+    { title: "Lady Sings the Blues", kind: "Film", role: "Starred in it, as Billie Holiday (Oscar nomination)", year: 1972, card: "Film" },
+    { title: "Diana Ross – Diana", kind: "Music", role: "Made it, with Nile Rodgers and Bernard Edwards", year: 1980, card: "Music" },
   ],
   // Living people baseline, run 12 Dec 2026 (rule 6: a work their page names, without a page yet, gets one on its kind's
   // baseline). Facts: Wikipedia (Angie Bowie's books; She's So Unusual; Kinky Boots (musical); Synchronicity; The Dream of

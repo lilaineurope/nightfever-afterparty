@@ -7,6 +7,7 @@ import { smallPic } from "@/lib/small-pic";
 import { EVENT_HELD_AT, PARTY_EVENTS } from "@/data/party-events";
 import type { ClubHead } from "@/data/club-heads";
 import { PLACE_PICTURES } from "@/data/place-pictures";
+import { DIED } from "@/data/died";
 import { LOOKS_SHOWN } from "@/data/collections-light";
 import { SHARE_PICTURES } from "@/data/share-pictures";
 import { notFound, redirect } from "@tanstack/react-router";
@@ -581,6 +582,7 @@ function cardView(e: Entity): CardView {
     // A person page with videos of its own (an event like the Love Ball) adds them to its own video box instead.
     filmedHere: e.category === "Person" || profile?.videos?.length ? [] : filmedAt(e.slug),
     mem: roomsShown(mem),
+    died: !mem && e.category === "Person" && !g && DIED.has(e.slug),
     club,
     parts,
     nightPage,

@@ -354,7 +354,9 @@ function EntityPage() {
           <p className="mt-5">
             {/* IN MEMORIAM band sits on the name card, next to the category (Lisa, 5 Nov 2026): in the header corner it slid under
                 the top menu and covered the stickers in the photo. Pictures never cover text, text never covers pictures' text. */}
-            {mem && <span className="az-st az-s2 memoriam-band">In memoriam</span>}
+            {/* Lisa, 13 Dec 2026 ("they all don't say in memoriam although they are dead"): people in died.ts wear the sticker
+                too while their In memoriam page waits in the daily queue (memoriam-profiles/daily-2). */}
+            {(mem || e.died) && <span className="az-st az-s2 memoriam-band">In memoriam</span>}
             <span className={`az-st az-s2 ${KIND[e.category] ?? "az-paper"}`}>{g ? `Night Fever guest · ${g.episode}` : nightPage ? nightPage.kind : e.category}</span>
           </p>
           <h1 className="card-title">
