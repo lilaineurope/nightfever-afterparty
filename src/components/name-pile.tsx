@@ -78,7 +78,8 @@ export const STAGE_PLAY = "afterparty:stage-play";
 
 /** The same pile for the A–Z lists under a card ("Also named on these cards", "In the same rooms", "Pops up in the guests'
  *  stories", "On these AFTERPARTY pages" - Lisa, 28 Nov 2026: "don't we show them with picture boxes instead?"). Items link
- *  by slug; `sub` is the small grey line under the name (the episode code, or what kind of page it is). */
+ *  by slug. No episode codes under the names (Lisa, 13 Dec 2026: "take the episode numbers off the little polaroids on
+ *  all pages"): an item's `sub` is not shown - the box is the picture and the name, nothing else. */
 export function SlugPile({
   items,
   faces,
@@ -113,14 +114,9 @@ export function SlugPile({
               {faces?.[x.name]?.src ? (
                 <Face face={faces![x.name]!} i={i} uniform={uniform}>
                   <span className={NAME}>{x.name}</span>
-                  {x.sub && (
-                    <span className="mt-0.5 block text-[10px] leading-tight text-[#555]">
-                      {x.sub}
-                    </span>
-                  )}
                 </Face>
               ) : (
-                <Blank name={x.name} i={i} sub={x.sub} kind={faces?.[x.name]?.kind ?? kind} uniform={uniform} />
+                <Blank name={x.name} i={i} kind={faces?.[x.name]?.kind ?? kind} uniform={uniform} />
               )}
             </Link>
           ))}
@@ -131,7 +127,6 @@ export function SlugPile({
           {rest.map((x) => (
             <Link key={x.slug} {...linkToSlug(links, x.slug)} className={chip}>
               {x.name}
-              {x.sub && <span className="ml-1.5 text-muted-foreground">{x.sub}</span>}
             </Link>
           ))}
         </div>
@@ -243,8 +238,7 @@ const fitType = (name: string, base: number, room = 56) => {
 };
 
 /** A name with no picture yet, in the same box as the pictured ones. */
-function Blank({ name, i, sub, kind = "person", uniform = false }: { name: string; i: number; sub?: string | undefined; kind?: BlankKind; uniform?: boolean }) {
-  const subLine = sub && <span className="mt-0.5 block text-[10px] leading-tight text-[#555]">{sub}</span>;
+function Blank({ name, i, kind = "person", uniform = false }: { name: string; i: number; kind?: BlankKind; uniform?: boolean }) {
   // Outside a uniform pile a club with no photo is the same dark door ticket as its neighbours, name printed on the band
   // (Limelight's rooms, 13 Dec 2026), not a paper frame with the name under it.
   if (kind === "club" && !uniform)
@@ -294,7 +288,6 @@ function Blank({ name, i, sub, kind = "person", uniform = false }: { name: strin
     <span className={uniform ? FRAME_U : FRAME}>
       {face}
       <span className={NAME}>{name}</span>
-      {subLine}
     </span>
   );
 }
