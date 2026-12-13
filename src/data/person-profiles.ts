@@ -5,6 +5,17 @@
 // Facts: Wikipedia (read 20 Nov 2026) and the episodes.
 import type { MemoriamQuote } from "@/data/memoriam";
 
+/** A living performer's tour (Lisa, 13 Dec 2026: "can we add a tour and ticket sales an link to bianca's website box").
+ *  `dates` are [YYYY-MM-DD, city, venue], from the tour announcement named in the profile's sources; shows that have
+ *  passed drop off the page by themselves. The two outside links are on purpose: Lisa asked for them on this box. */
+export type PersonTour = {
+  name: string;
+  note?: string;
+  tickets: string;
+  site: string;
+  dates: [string, string, string][];
+};
+
 export type PersonProfile = {
   /** "Kim's story" - used when the first name isn't what people call them. */
   first?: string;
@@ -35,6 +46,11 @@ export type PersonProfile = {
   workFirst?: string[];
   /** Works shown in a group of their own (work name -> group heading), e.g. World of Wonder as "Production company". */
   workGroup?: Record<string, string>;
+  /** The work box shows only its heading "<first>'s work", without the "What <first> made, wrote..." line under it (Lisa,
+   *  13 Dec 2026, Bianca Del Rio: "just say bianca's work without the subtitle"). */
+  workNoNote?: boolean;
+  /** "<first> on tour" box (Lisa, 13 Dec 2026, Bianca Del Rio): coming shows, tickets and the person's own site. */
+  tour?: PersonTour;
   /** A Jukebox box (Lisa, 28 Nov 2026, petting zoo party: "add to petting zoo page, the jukebox"): no film of the night
    *  exists, so the page turns on the AFTERPARTY Jukebox of the episode it comes from (/jukebox?afterparty=<id>). */
   jukebox?: string;
@@ -4020,5 +4036,73 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
     // Public playlist, 18 of the 19 videos: the Mayflower Jamie clip (bshlIE0kMow) is set "made for kids" on YouTube, which
     // can't be saved to a playlist, so it stays on the page only.
     playlist: "https://www.youtube.com/playlist?list=PLa9bgbke9DuY",
+    workNoNote: true,
+    // Tour: BroadwayWorld, 6 Oct 2026 ("Bianca Del Rio to Launch IT GETS BITTER Tour"), her 7th world tour and 30th year in
+    // drag, North American dates; her own tour page (thebiancadelrio.com/it-gets-bitter-tour) has the tickets and the
+    // Latin American and UK/European legs.
+    tour: {
+      name: "It Gets Bitter",
+      note: "Her seventh world tour, for her 30th year in drag - North America from January 2027, the UK and Europe from 31 March 2027.",
+      tickets: "https://www.thebiancadelrio.com/it-gets-bitter-tour",
+      site: "https://www.thebiancadelrio.com/",
+      dates: [
+        ["2027-01-05", "Palm Springs, CA", "Plaza Theatre"],
+        ["2027-01-06", "Palm Springs, CA", "Plaza Theatre"],
+        ["2027-02-03", "Anaheim, CA", "The Grove"],
+        ["2027-02-04", "San Diego, CA", "Balboa Theatre"],
+        ["2027-02-05", "Phoenix, AZ", "Orpheum Theatre"],
+        ["2027-02-06", "Tucson, AZ", "Rialto Theatre"],
+        ["2027-02-08", "Salt Lake City, UT", "Eccles Theater"],
+        ["2027-02-09", "Denver, CO", "Paramount Theatre"],
+        ["2027-02-11", "Kansas City, MO", "The Midland Theatre"],
+        ["2027-02-12", "Oklahoma City, OK", "Tower Theatre"],
+        ["2027-02-13", "Dallas, TX", "Majestic Theater"],
+        ["2027-02-14", "San Antonio, TX", "Tobin Center for the Performing Arts"],
+        ["2027-02-15", "Houston, TX", "Cullen Performance Hall"],
+        ["2027-02-17", "New Orleans, LA", "Orpheum Theater"],
+        ["2027-02-19", "Nashville, TN", "The Pinnacle"],
+        ["2027-02-20", "Chicago, IL", "The Chicago Theatre"],
+        ["2027-02-21", "Des Moines, IA", "Hoyt Sherman Place"],
+        ["2027-02-22", "St. Louis, MO", "The Factory"],
+        ["2027-02-25", "Milwaukee, WI", "Pabst Theater"],
+        ["2027-02-26", "Royal Oak, MI", "Royal Oak Music Theatre"],
+        ["2027-02-27", "Pittsburgh, PA", "Byham Theater"],
+        ["2027-02-28", "Richmond, VA", "Carpenter Theatre"],
+        ["2027-03-01", "Virginia Beach, VA", "Sandler Center for the Performing Arts"],
+        ["2027-03-03", "Columbus, OH", "Southern Theatre"],
+        ["2027-03-04", "Cleveland, OH", "The Agora"],
+        ["2027-03-05", "Washington, DC", "The Anthem"],
+        ["2027-03-06", "Knoxville, TN", "Tennessee Theatre"],
+        ["2027-03-10", "Birmingham, AL", "Lyric Theatre"],
+        ["2027-03-11", "Durham, NC", "Durham Performing Arts Center"],
+        ["2027-03-12", "North Charleston, SC", "North Charleston Performing Arts Center"],
+        ["2027-03-13", "Charlotte, NC", "Ovens Auditorium"],
+        ["2027-03-14", "Atlanta, GA", "Symphony Hall"],
+        ["2027-03-15", "Jacksonville, FL", "Florida Theatre"],
+        ["2027-03-17", "West Palm Beach, FL", "Kravis Center for the Performing Arts"],
+        ["2027-03-18", "Orlando, FL", "Steinmetz Hall"],
+        ["2027-03-20", "Pensacola, FL", "Saenger Theatre"],
+        ["2027-03-21", "Tampa, FL", "Tampa Theatre"],
+        ["2027-03-23", "Los Angeles, CA", "The United Theater on Broadway"],
+        ["2027-05-17", "Halifax, NS", "Casino Nova Scotia"],
+        ["2027-05-18", "Halifax, NS", "Casino Nova Scotia"],
+        ["2027-05-19", "Moncton, NB", "Casino New Brunswick"],
+        ["2027-05-21", "Montreal, QC", "L'Olympia"],
+        ["2027-05-22", "Ottawa, ON", "Hard Rock Casino Ottawa"],
+        ["2027-05-23", "Toronto, ON", "Massey Hall"],
+        ["2027-05-27", "Burlington, VT", "The Flynn"],
+        ["2027-05-28", "Portland, ME", "State Theatre"],
+        ["2027-05-29", "Boston, MA", "Boch Center Shubert Theatre"],
+        ["2027-06-03", "New York City", "The Town Hall"],
+        ["2027-06-04", "Glenside, PA", "Keswick Theatre"],
+        ["2027-06-05", "Red Bank, NJ", "Count Basie Center for the Arts"],
+        ["2027-06-12", "Minneapolis, MN", "Pantages Theatre"],
+        ["2027-06-22", "Seattle, WA", "Moore Theatre"],
+        ["2027-06-23", "Portland, OR", "Arlene Schnitzer Concert Hall"],
+        ["2027-06-26", "San Francisco, CA", "Golden Gate Theatre"],
+        ["2027-06-30", "Vancouver, BC", "Orpheum"],
+        ["2027-07-03", "Kelowna, BC", "Kelowna Community Theatre"],
+      ],
+    },
   },
 };
