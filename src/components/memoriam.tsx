@@ -1,4 +1,5 @@
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import type { ReactNode } from "react";
+import { pileChunks, SplitColumns } from "@/components/split-columns";
 import { Link } from "@tanstack/react-router";
 import { Timestamp } from "@/components/episode-player";
 import { NamePile } from "@/components/name-pile";
@@ -10,13 +11,18 @@ import { LINK_CLASS } from "@/components/show-text";
 import { polaroidThumb } from "@/lib/polaroids";
 import { episodeById, episodePath } from "@/data/episodes";
 import type { Memoriam } from "@/data/memoriam";
+import type { OfficialSite } from "@/data/memoriam-official";
+
 import { QuoteName } from "@/components/quote-name";
+
+/** "haring.com" from "https://www.haring.com/". */
+const hostOf = (href: string) => new URL(href).host.replace(/^www\./, "");
 
 const h = "text-xs font-semibold uppercase tracking-[0.2em] text-pink";
 
 /** In memoriam (Lisa, 4 Nov 2026, option C): dates, story, "Remembered by the guests" wall, and their story box.
  *  Sits above the usual A–Z card sections. */
-export function MemoriamSections({ m, name, faces, side }: { m: Memoriam; name: string; faces?: Record<string, { src: string; framed?: boolean; mast?: "light" | "dark" }>; side?: ReactNode | ReactNode[] }) {
+export function MemoriamSections({ m, name, faces, side, polaroid, official }: { m: Memoriam; name: string; faces?: Record<string, { src: string; framed?: boolean; mast?: "light" | "dark" }>; side?: ReactNode | ReactNode[]; polaroid?: string | undefined; official?: OfficialSite | undefined }) {
   const first = m.first ?? name.split(" ")[0];
   return (
     <>
@@ -68,10 +74,9 @@ export function MemoriamSections({ m, name, faces, side }: { m: Memoriam; name: 
       )}
 
       <section className="grid gap-8 rounded-2xl border-2 border-[#111] bg-card p-6 shadow-[6px_7px_0_#111] md:grid-cols-2">
-        {/* Lisa, 12 Dec 2026 (Haoui Montaug: "put this into the left column of the box"): the story stays top left and the
-            last sections of the right column - Clubs & places, Leave a note, the died line - move up under it, so the two
-            columns come out level and nothing hangs below on its own (TailColumns). */}
-        <TailColumns
+        {/* Level columns (Lisa, 12 Dec 2026, Haoui Montaug; 13 Dec 2026, Keith Haring): the story stays top left and every other
+            section goes to whichever side keeps the two columns most even (SplitColumns). */}
+        <SplitColumns
           blocks={[
             <div key="story">
               <h2 className={h}>{first}'s story</h2>
@@ -89,12 +94,14 @@ export function MemoriamSections({ m, name, faces, side }: { m: Memoriam; name: 
                 <NamePile names={m.liftedUp} faces={faces} boxes uniform />
               </div>
             ),
-            m.rooms.length > 0 && (
-              <div key="rooms">
-                <h2 className={h}>{first}'s rooms</h2>
-                <NamePile names={m.rooms} faces={faces} boxes uniform kind="place" />
-              </div>
-            ),
+            // "<first>'s rooms & nights" (Lisa, 13 Dec 2026): one box for rooms, clubs, places and nights, in pieces of 12 so
+            // part of a long pile can move to the other column.
+            ...pileChunks("rooms", m.rooms, 12, <h2 className={h}>{first}'s rooms &amp; nights</h2>, (part, top) => (
+              <>
+                {top && <h2 className={h}>{first}'s rooms &amp; nights</h2>}
+                <NamePile names={part} faces={faces} boxes uniform kind="place" />
+              </>
+            )),
             m.also && m.also.names.length > 0 && (
               <div key="also">
                 <h2 className={h}>{m.also.heading}</h2>
@@ -121,24 +128,84 @@ export function MemoriamSections({ m, name, faces, side }: { m: Memoriam; name: 
                 </ul>
               </div>
             ),
-            <div key="note">
-              <h2 className={h}>Leave a note</h2>
-              <p className="mt-3 text-sm text-card-foreground/80">
-                <Link to="/guestbook" className="text-pink underline hover:text-gold">Sign the AFTERPARTY Guestbook</Link> for {first}
-                {m.memorial && (
-                  <>
-                    , or visit the memorial guestbook at{" "}
-                    <a href={m.memorial.href} target="_blank" rel="noopener noreferrer" className="text-pink underline hover:text-gold">
-                      {m.memorial.label}
-                    </a>
-                  </>
-                )}
-                .
-              </p>
-              <p className="mt-4 text-xs text-muted-foreground">{m.diedLine}.</p>
-            </div>,
           ].filter(Boolean) as ReactNode[]}
         />
+      </section>
+      {/* "Leave a note" is a box of its own under the story box on every In memoriam page (Lisa, 13 Dec 2026: "we should make
+          leave a note as a seperate box for all in memorian pages"), version A "Guestbook page" with the official site box beside it
+          (Lisa, 13 Dec 2026: "version a", "apply to all in memorian and thereafter"). The official site is an outside link on purpose
+          (MEMORIAM_OFFICIAL, like the memorial link); without one the box asks visitors to tell us about one. */}
+      <section aria-label={`Leave a note for ${first}`} className="grid gap-7 md:grid-cols-[2fr_1fr]">
+        <div className="flex flex-wrap items-start gap-6 border-2 border-[#111] bg-[#fbf8f1] p-6 shadow-[6px_7px_0_#111]">
+          {polaroid && <img src={polaroid} alt="" width={720} height={893} loading="lazy" className="block h-auto w-[150px] flex-none max-sm:w-[120px]" />}
+          <div className="min-w-[220px] flex-1">
+            <h2 className="font-[family-name:var(--font-flyer)] text-[28px] uppercase leading-[1.02] text-card-foreground max-sm:text-[24px]">
+              Leave a note
+              <br />
+              <span className="text-pink">for {first}</span>
+            </h2>
+            <div className="relative mt-4 border border-[#d6d6d6] bg-white py-2 pl-12 pr-4" aria-hidden="true">
+              <span className="absolute inset-y-0 left-[34px] border-l-2 border-[#f3a3c8]" />
+              <p className="mt-1.5 font-type text-base text-[#777]">Dear {first},</p>
+              <div className="h-8 border-b border-[#9ab3d6]" />
+              <div className="h-8 border-b border-[#9ab3d6]" />
+              <div className="h-8 border-b border-[#9ab3d6]" />
+            </div>
+            <p className="mt-5">
+              <Link
+                to="/guestbook"
+                className="inline-block rounded-full border-2 border-pink bg-pink px-5 py-2.5 font-type text-[15px] text-white no-underline shadow-[3px_3px_0_#111] hover:bg-white hover:text-[#111]"
+              >
+                Write in the AFTERPARTY Guestbook →
+              </Link>
+            </p>
+            <p className="mt-4 font-type text-xs text-[#777]">{m.diedLine}.</p>
+          </div>
+        </div>
+        <aside className="flex flex-col gap-3 bg-[#111] p-6 text-white shadow-[6px_7px_0_#e6007e]">
+          {official ? (
+            <>
+              <p className="font-[family-name:var(--font-flyer)] text-xs uppercase tracking-[0.2em] text-pink">
+                {first}'s {official.kind === "memorial" ? "memorial" : "official"} site
+              </p>
+              <div className="relative border border-[#111] bg-white px-4 pb-3.5 pt-5 text-[#111]">
+                <span className="absolute inset-x-0 top-0 h-1.5 bg-pink" />
+                <p className="font-[family-name:var(--font-flyer)] text-[19px] uppercase leading-[1.05]">{official.name}</p>
+                <p className="mt-2 font-type text-[15px]">{hostOf(official.href)}</p>
+                <p className="mt-2.5 font-type text-[13px] text-[#555]">{official.about}</p>
+              </div>
+              <p className="mt-1">
+                <a
+                  href={official.href}
+                  target="_blank"
+                  rel="noopener"
+                  className="inline-block rounded-full border-2 border-pink bg-pink px-5 py-2.5 font-type text-[15px] text-white no-underline shadow-[3px_3px_0_#fff] hover:bg-white hover:text-[#111]"
+                >
+                  Visit {hostOf(official.href)} ↗
+                </a>
+              </p>
+              <p className="mt-1.5 font-type text-xs text-[#bbb]">
+                Run another site for {first}? <a href="#suggest" className="text-pink underline">Tell us</a>
+              </p>
+            </>
+          ) : (
+            <>
+              <p className="font-[family-name:var(--font-flyer)] text-xs uppercase tracking-[0.2em] text-pink">{first}'s official site</p>
+              <p className="font-[family-name:var(--font-flyer)] text-[19px] uppercase leading-[1.05]">Know a site for {first}?</p>
+              <p className="font-type text-[14px] text-[#ddd]">
+                A foundation, an estate, a fan archive or a memorial page? Tell us and we'll put it here.
+              </p>
+              <p className="mt-1">
+                <a
+                  href="#suggest"
+                  className="inline-block rounded-full border-2 border-pink bg-pink px-5 py-2.5 font-type text-[15px] text-white no-underline shadow-[3px_3px_0_#fff] hover:bg-white hover:text-[#111]"
+                >
+                  Tell us →
+                </a>
+              </p>
+            </>
+          )}
+        </aside>
       </section>
       {/* A designer look made for them, real photos only (Lisa, 13 Dec 2026, Marlene Dietrich's ElektroCouture dress): its story,
           a few facts, then the prints - press one to see it big. Sits right above "On film", where its making-of film plays. */}
@@ -200,42 +267,3 @@ function OutLinkText({ text, self, links }: { text: string; self: string; links?
   );
 }
 
-/** The In memoriam story box's two columns (Lisa, 12 Dec 2026, Haoui Montaug). The story opens the left column and every
- *  other section starts on the right in reading order; when the right runs longer, its LAST sections move up under the
- *  story (left column), as many as make the two columns most even. The server guesses the cut from the section count; the
- *  browser measures the real heights and moves it if needed. Below md the columns are display: contents and every section
- *  keeps its reading order (CSS order), so a phone reads one column top to bottom as before. */
-function TailColumns({ blocks }: { blocks: ReactNode[] }) {
-  const n = blocks.length;
-  const refs = useRef<(HTMLDivElement | null)[]>([]);
-  // cut = first block that moves to the left column (n = none moves).
-  const [cut, setCut] = useState(() => (n > 3 ? n - 2 : n));
-  useEffect(() => {
-    const measure = () => {
-      if (window.innerWidth < 768 || n < 3) return;
-      const hs = refs.current.slice(0, n).map((el) => el?.offsetHeight ?? 0);
-      const gap = 24;
-      const sum = (a: number[]) => a.reduce((x, y) => x + y, 0) + gap * Math.max(0, a.length - 1);
-      let best = n, bestMax = Infinity;
-      for (let k = n; k >= 2; k--) {
-        const max = Math.max(sum([hs[0] ?? 0, ...hs.slice(k)]), sum(hs.slice(1, k)));
-        if (max < bestMax - 1) { bestMax = max; best = k; }
-      }
-      if (best !== cut) setCut(best);
-    };
-    measure();
-    window.addEventListener("resize", measure);
-    return () => window.removeEventListener("resize", measure);
-  }, [n, cut]);
-  const cell = (i: number) => (
-    <div key={i} ref={(el) => { refs.current[i] = el; }} style={{ order: i }}>{blocks[i]}</div>
-  );
-  const left = [0, ...Array.from({ length: n - cut }, (_, j) => cut + j)];
-  const right = Array.from({ length: Math.max(0, cut - 1) }, (_, j) => 1 + j);
-  return (
-    <>
-      <div className="flex flex-col gap-6 max-md:contents">{left.map(cell)}</div>
-      {right.length > 0 && <div className="flex flex-col gap-6 max-md:contents">{right.map(cell)}</div>}
-    </>
-  );
-}

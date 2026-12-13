@@ -1,4 +1,5 @@
-import { createFileRoute, Link, notFound } from "@tanstack/react-router";
+import { createFileRoute, Link, notFound, redirect } from "@tanstack/react-router";
+import { ONE_PAGE_WORKS } from "@/data/one-page-works";
 import { SiteFooter } from "@/components/site-footer";
 import { Timestamp } from "@/components/episode-player";
 import { TrailerJukebox } from "@/components/library-item";
@@ -16,6 +17,9 @@ import { QuoteName } from "@/components/quote-name";
 export const Route = createFileRoute("/library_/art/$slug")({
   staticData: { sitemap: false },
   loader: async ({ params }) => {
+    // One page per work (Lisa, 13 Dec 2026): its title card lives on the Moving Images page now.
+    if (ONE_PAGE_WORKS.has(params.slug))
+      throw redirect({ to: "/library/moving-images/$slug", params: { slug: params.slug }, statusCode: 301 });
     const v = await getArtPage({ data: params.slug });
     if (!v) throw notFound();
     return v;

@@ -6,6 +6,7 @@ import { GuestEpisodeLinks } from "@/components/guest-episode-links";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { CardSections, connectionBlocks, SceneTimeline } from "@/components/card-sections";
 import { WorkFilm } from "@/components/work-film";
+import { OnTour } from "@/components/on-tour";
 import { abs, cardDescription, fitDescription, jsonLd, pageDescription, pageHead, siteTitle, SITE, SITE_NAME } from "@/lib/seo";
 import { EntityText } from "../components/entity-text";
 import { LpCover, MailCover } from "@/components/media-covers";
@@ -42,6 +43,7 @@ import { getCardPage } from "@/lib/card-view.functions";
 import { ROLE_LINES, SEARCH_DESCRIPTIONS } from "@/data/role-lines";
 import { ALTERNATE_NAMES } from "@/data/alternate-names";
 import { LinkDataProvider } from "@/lib/link-index";
+import { MEMORIAM_OFFICIAL } from "@/data/memoriam-official";
 import "@fontsource/covered-by-your-grace/400.css";
 
 
@@ -494,7 +496,16 @@ function EntityPage() {
         className={`mx-auto ${item ? "max-w-6xl space-y-14 pt-12" : mem || club || nightPage || profile || place || e.mapBand ? "max-w-5xl space-y-14" : diary ? "max-w-4xl space-y-14" : "max-w-4xl space-y-12"} px-6 pb-20 ${boxBgs ? "club-bgs" : ""}`}
         style={boxBgs}
       >
-        {mem && <MemoriamSections m={mem} name={e.name} faces={e.faces} side={connectionBlocks(e)} />}
+        {mem && (
+          <MemoriamSections
+            m={mem}
+            name={e.name}
+            faces={e.faces}
+            side={connectionBlocks(e)}
+            polaroid={pic?.polaroid}
+            official={MEMORIAM_OFFICIAL[e.slug] ?? (mem.memorial ? { name: mem.memorial.label, href: mem.memorial.href, about: "Their memorial site.", kind: "memorial" } : undefined)}
+          />
+        )}
         {club && (
           <ClubProfileSections
             c={club}
@@ -559,10 +570,12 @@ function EntityPage() {
         ))}
         {/* "<first>'s work" (Lisa, 22 Nov 2026): their books, papers, films, TV, podcasts and music, under their story. */}
         {filmByWork ? (
-          <WorkFilm works={e.works} first={profile!.first ?? e.name.split(" ")[0]!} play={profile!.workVideos} groupsFirst={profile!.workFirst} groupOf={profile!.workGroup} videos={profile!.videos!} playlist={profile!.playlist} />
+          <WorkFilm works={e.works} first={profile!.first ?? e.name.split(" ")[0]!} play={profile!.workVideos} groupsFirst={profile!.workFirst} groupOf={profile!.workGroup} noNote={profile!.workNoNote} videos={profile!.videos!} playlist={profile!.playlist} />
         ) : (
           <TheirWork works={e.works} first={mem || profile ? ((mem ?? profile)!.first ?? e.name.split(" ")[0]!) : e.name.replace(/\s*\(.*\)$/, "")} />
         )}
+        {/* "<first> on tour" (Lisa, 13 Dec 2026, Bianca Del Rio): coming shows, tickets and their own site. */}
+        {profile?.tour && <OnTour t={profile.tour} first={profile.first ?? e.name.split(" ")[0]!} />}
         {/* A maker's own tapes (Lisa, 27 Nov 2026, Nelson Sullivan): each one's Moving Images page, not on the Library shelves. */}
         <TheirTapes tapes={e.tapes ?? []} first={mem || profile ? ((mem ?? profile)!.first ?? e.name.split(" ")[0]!) : e.name.split(" ")[0]!} />
         {diary && <DiarySections d={diary} name={e.name} />}

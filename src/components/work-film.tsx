@@ -10,8 +10,8 @@ const SLACK = 60; // px: a difference smaller than this leaves both boxes whole
  *  desktop (Lisa, 13 Dec 2026, Fenton/Randy: "adjust the youtube playlist length to the work list - if either of them is
  *  longer, shorten it"): the longer one is cut to the other's length - the work list loses its last tiles, the video list
  *  its last rows - and a "+ N more" button opens it in place (show-everything rule, spec v3 A7). Phones stack them whole. */
-export function WorkFilm({ works, first, play, groupsFirst, groupOf, videos, playlist }: {
-  works: PersonWork[]; first: string; play?: Record<string, string> | undefined; groupsFirst?: string[] | undefined; groupOf?: Record<string, string> | undefined;
+export function WorkFilm({ works, first, play, groupsFirst, groupOf, noNote, videos, playlist }: {
+  works: PersonWork[]; first: string; play?: Record<string, string> | undefined; groupsFirst?: string[] | undefined; groupOf?: Record<string, string> | undefined; noNote?: boolean | undefined;
   videos: { id: string; title: string }[]; playlist?: string | undefined;
 }) {
   const ref = useRef<HTMLDivElement>(null);
@@ -116,7 +116,7 @@ export function WorkFilm({ works, first, play, groupsFirst, groupOf, videos, pla
 
   return (
     <div ref={ref} className="work-film">
-      <TheirWork works={works} first={first} play={play} groupsFirst={groupsFirst} groupOf={groupOf} foot={cut.work > 0 ? more(cut.work) : null} />
+      <TheirWork works={works} first={first} play={play} groupsFirst={groupsFirst} groupOf={groupOf} noNote={noNote} foot={cut.work > 0 ? more(cut.work) : null} />
       <ProfileVideos videos={videos} playlist={playlist} first={first} listFoot={cut.film > 0 || (open && cut.film) ? more(cut.film) : null} />
     </div>
   );

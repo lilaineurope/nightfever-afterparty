@@ -13,6 +13,7 @@ import { LOOKS_SHOWN } from "@/data/collections-light";
 import { SHARE_PICTURES } from "@/data/share-pictures";
 import { notFound, redirect } from "@tanstack/react-router";
 import { screenBySlug } from "@/data/moving-images";
+import { ONE_PAGE_WORKS } from "@/data/one-page-works";
 import { afterpartyOf, entityBySlug, entityFor, SAME_AS, slugify, episodeShort, isThinCard, relatedTo, type Entity } from "@/data/entities";
 import { namedOn } from "@/lib/name-links";
 import { clubsMentioned, jukebox } from "@/data/collections";
@@ -481,10 +482,27 @@ function cardView(e: Entity): CardView {
   const workSlugs = new Set(works.flatMap((w) => (w.slug ? [w.slug] : [])));
   const roomsShown = <T extends { rooms: string[] }>(p: T | null): T | null =>
     p && workSlugs.size ? { ...p, rooms: p.rooms.filter((n) => !workSlugs.has(entityFor(n)?.slug ?? slugify(n))) } : p;
-  const connections = item || club ? [] : connectionsOf(e, [named, onPages, inGuestStories, related], [
+  const allConnections = item || club ? [] : connectionsOf(e, [named, onPages, inGuestStories, related], [
     ...(profile ? [...profile.liftedUp, ...profile.rooms, ...(profile.also?.names ?? [])] : []),
     ...(mem ? [...mem.liftedUp, ...mem.rooms, ...(mem.also?.names ?? [])] : []),
   ], [...workSlugs]);
+  // ROOMS & NIGHTS (Lisa, 13 Dec 2026, baseline: "we should merge rooms and nights and events on all pages"): on living and
+  // In memoriam pages "<first>'s rooms" and the Connections groups "Clubs & places" and "Nights & events" are ONE box,
+  // "<first>'s rooms & nights" - clubs (tickets) first, then places (map tags), then nights and events (flyers), the
+  // hand-picked rooms first within each kind. Connections keeps People and Works & more.
+  const MERGED = new Set(["Clubs & places", "Nights & events"]);
+  const mergeRooms = !!(profile || mem);
+  const connections = mergeRooms ? allConnections.filter((g) => !MERGED.has(g.heading)) : allConnections;
+  const KIND_ORDER: Record<string, number> = { Club: 0, Location: 1, Event: 2 };
+  const roomsAndNights = <T extends { rooms: string[] }>(p: T | null): T | null => {
+    if (!p || !mergeRooms) return p;
+    const extra = allConnections.filter((g) => MERGED.has(g.heading)).flatMap((g) => g.items.map((x) => entityBySlug[x.slug]?.name ?? x.name));
+    const names = [...new Set([...p.rooms, ...extra])];
+    const rank = (n: string) => KIND_ORDER[entityFor(n)?.category ?? ""] ?? 3;
+    const rooms = names.map((n, i) => [n, i] as const).sort((a, b) => rank(a[0]) - rank(b[0]) || a[1] - b[1]).map(([n]) => n);
+    rooms.forEach(L.name);
+    return { ...p, rooms };
+  };
   if (item) {
     if (item.facts?.author) L.text(item.facts.author, e.name);
     if (item.madeSince) L.text(item.madeSince.why, e.name);
@@ -584,7 +602,7 @@ function cardView(e: Entity): CardView {
     night: withSleeves(clubNightFor(e.slug)) ?? null,
     // A person page with videos of its own (an event like the Love Ball) adds them to its own video box instead.
     filmedHere: e.category === "Person" || profile?.videos?.length ? [] : filmedAt(e.slug),
-    mem: withLookPictures(roomsShown(mem)),
+    mem: withLookPictures(roomsAndNights(roomsShown(mem))),
     died: !mem && e.category === "Person" && !g && DIED.has(e.slug),
     club,
     parts,
@@ -594,11 +612,11 @@ function cardView(e: Entity): CardView {
     clubLib,
     pic,
     profile: withRecordSleeves(
-      roomsShown(
+      roomsAndNights(roomsShown(
         profile?.videos?.length && e.category !== "Person"
           ? { ...profile, videos: [...profile.videos, ...filmedAt(e.slug).filter((v) => !profile.videos!.some((x) => x.id === v.id))] }
           : profile,
-      ),
+      )),
       e.name,
     ),
     diary,
@@ -710,6 +728,8 @@ export function cardPageData(slug: string) {
   // A one-episode film or TV card (noindex) forwards to its Library page, which has the same moments plus cast, team and
   // clip (search pages, 8 Dec 2026: "sweet charity" found the noindex card, and the card never linked the Library page).
   if (screenBySlug[e.slug] && isThinCard(e)) throw redirect({ to: "/library/moving-images/$slug", params: { slug: e.slug }, statusCode: 301 });
+  // One page per work (Lisa, 13 Dec 2026, Behind the Velvet Ropes): the card's lines live on the Moving Images page now.
+  if (screenBySlug[e.slug] && ONE_PAGE_WORKS.has(e.slug)) throw redirect({ to: "/library/moving-images/$slug", params: { slug: e.slug }, statusCode: 301 });
   // The first story line that still says something once research notes are left out ("Likewise" alone doesn't).
   const lines = [...e.refs.map((r) => r.context), ...e.events.map((ev) => ev.text)].filter((t): t is string => !!t);
   // A club page leads with its own story (Lisa, 13 Nov 2026) - CBGB's first line was a guest saying she skipped it.
