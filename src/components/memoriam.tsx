@@ -22,7 +22,7 @@ const h = "text-xs font-semibold uppercase tracking-[0.2em] text-pink";
 
 /** In memoriam (Lisa, 4 Nov 2026, option C): dates, story, "Remembered by the guests" wall, and their story box.
  *  Sits above the usual A–Z card sections. */
-export function MemoriamSections({ m, name, faces, side, polaroid, official }: { m: Memoriam; name: string; faces?: Record<string, { src: string; framed?: boolean; mast?: "light" | "dark" }>; side?: ReactNode | ReactNode[]; polaroid?: string | undefined; official?: OfficialSite | undefined }) {
+export function MemoriamSections({ m, name, faces, side, polaroid, official, work }: { m: Memoriam; name: string; faces?: Record<string, { src: string; framed?: boolean; mast?: "light" | "dark" }>; side?: ReactNode | ReactNode[]; polaroid?: string | undefined; official?: OfficialSite | undefined; work?: ReactNode }) {
   const first = m.first ?? name.split(" ")[0];
   return (
     <>
@@ -131,6 +131,9 @@ export function MemoriamSections({ m, name, faces, side, polaroid, official }: {
           ].filter(Boolean) as ReactNode[]}
         />
       </section>
+      {/* "<first>'s work" next to "<first> on film", right under the story box (Lisa, 13 Dec 2026, Marlene Dietrich: "move
+          marlene work below marlene storyline combine it with marlene on film box"): the living people's WorkFilm pair, no line under the heading (Lisa: "take the subtitle away under marlen's work"). */}
+      {work}
       {/* "Leave a note" is a box of its own under the story box on every In memoriam page (Lisa, 13 Dec 2026: "we should make
           leave a note as a seperate box for all in memorian pages"), version A "Guestbook page" with the official site box beside it
           (Lisa, 13 Dec 2026: "version a", "apply to all in memorian and thereafter"). The official site is an outside link on purpose
@@ -196,7 +199,7 @@ export function MemoriamSections({ m, name, faces, side, polaroid, official }: {
         </PictureGallery>
       ))}
       {m.look?.film && <LookFilm film={m.look.film} />}
-      {m.videos && m.videos.length > 0 && <ProfileVideos videos={m.videos} playlist={m.playlist} first={first!} />}
+      {!work && m.videos && m.videos.length > 0 && <ProfileVideos videos={m.videos} playlist={m.playlist} first={first!} />}
     </>
   );
 }

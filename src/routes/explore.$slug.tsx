@@ -257,6 +257,8 @@ function EntityPage() {
   // LIVING PEOPLE BASELINE, rule 4 (Lisa, 5 Dec 2026, Lahoma: "add a youtube video box next to it [the work box] ... and add
   // that little pink play button to the work box item"): "<first> on film" stands beside the work box, the tiles' ▶ play in it.
   const clubFilms = withFilmedHere(e.night?.footage ?? [], e.filmedHere);
+  // An In memoriam page with its work next to On film under the story box (Lisa, 13 Dec 2026, Marlene Dietrich).
+  const memWorkFilm = !!mem?.workByFilm && !!mem.videos?.length && e.works.length > 0;
   const filmByWork = !!storyInHead && !!profile?.videos?.length && e.works.length > 0;
   const clubHead = club ? CLUB_HEADS[e.slug] : undefined;
   const boxBgs = club ? (clubBoxStyle(e.slug) as CSSProperties | undefined) : undefined;
@@ -507,6 +509,7 @@ function EntityPage() {
             side={connectionBlocks(e)}
             polaroid={pic?.polaroid}
             official={MEMORIAM_OFFICIAL[e.slug] ?? (mem.memorial ? { name: mem.memorial.label, href: mem.memorial.href, about: "Their memorial site.", kind: "memorial" } : undefined)}
+            work={memWorkFilm ? <WorkFilm works={e.works} first={mem.first ?? e.name.split(" ")[0]!} play={mem.workVideos} noNote videos={mem.videos!} playlist={mem.playlist} /> : undefined}
           />
         )}
         {club && (
@@ -575,7 +578,7 @@ function EntityPage() {
             site={e.category === "Person" ? <OfficialSiteBox site={PERSON_OFFICIAL[e.slug]} first={profile.first ?? e.name.split(" ")[0]!} ask={livingAsk(profile.first ?? e.name.split(" ")[0]!)} /> : undefined} />
         ))}
         {/* "<first>'s work" (Lisa, 22 Nov 2026): their books, papers, films, TV, podcasts and music, under their story. */}
-        {filmByWork ? (
+        {memWorkFilm ? null : filmByWork ? (
           <WorkFilm works={e.works} first={profile!.first ?? e.name.split(" ")[0]!} play={profile!.workVideos} groupsFirst={profile!.workFirst} groupOf={profile!.workGroup} noNote={profile!.workNoNote} videos={profile!.videos!} playlist={profile!.playlist} />
         ) : (
           <TheirWork works={e.works} first={mem || profile ? ((mem ?? profile)!.first ?? e.name.split(" ")[0]!) : e.name.replace(/\s*\(.*\)$/, "")} />
