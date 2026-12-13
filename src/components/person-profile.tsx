@@ -53,10 +53,13 @@ export function PersonProfileSections({ m, name, faces, more = [], saidOnTop = f
   // what was said, labelled "On the show" like the club and event walls.
   // An event or night page shows its quotes on the one wall at the top instead (saidOnTop, Lisa 28 Nov 2026, petting zoo party).
   // Only real quotes go on the wall (Lisa, 8 Dec 2026): the other mentions are lines in "Also on the show" under it.
-  const said: { episode: string; who: string; time: string; quote?: string | undefined; context?: string | undefined; mentions?: number | undefined; onShow?: boolean }[] = saidOnTop ? [] : [...m.said];
+  const said: { episode: string; who: string; time: string; quote?: string | undefined; context?: string | undefined; mentions?: number | undefined; onShow?: boolean; more?: boolean | undefined }[] = saidOnTop ? [] : [...m.said];
   const notes = saidOnTop ? [] : more.filter((b) => !b.quote);
   const [all, setAll] = useState(false);
-  const shown = all ? said : said.slice(0, SHOW);
+  // A quote marked `more` waits behind the button so the wall stays even (Lisa, 13 Dec 2026, RuPaul).
+  const first9 = said.filter((s) => !s.more).slice(0, SHOW);
+  const shown = all ? said : first9;
+  const hidden = said.length - first9.length;
   // The story box's sections (story first), the official site box and the Connections blocks after it.
   const storyBlocks = [
             <div key="story">
@@ -184,11 +187,11 @@ export function PersonProfileSections({ m, name, faces, more = [], saidOnTop = f
             </div>
             ))}
           </div>
-          {said.length > SHOW && (
+          {hidden > 0 && (
             // More than 9 (Xenon as the blueprint, Lisa 28 Nov 2026): a More button under the wall opens the rest as boxes.
             <p className="mt-12 text-center">
               <button type="button" className="map-btn" aria-expanded={all} onClick={() => setAll(!all)}>
-                {all ? "Fewer quotes \u2191" : `${said.length - SHOW} more quotes \u2193`}
+                {all ? "Fewer quotes \u2191" : hidden === 1 ? "1 more quote \u2193" : `${hidden} more quotes \u2193`}
               </button>
             </p>
           )}
