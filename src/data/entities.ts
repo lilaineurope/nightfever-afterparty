@@ -221,6 +221,8 @@ export const STORY_PEOPLE = [
   // Batch 1, 13 Dec 2026
   "Ruth Polsky", "John Perona", "Michael Brody", "Joey Dee", "André Levasseur", "Dan Flavin", "Deborah Turbeville",
   "Frank Costello", "Jerome Zerbe", "Juan Ramos",
+  // Lisa, 13 Dec 2026 ("do it already"): Jillian Jonas, held for her word as a living contact of hers.
+  "Jillian Jonas",
 ];
 for (const n of STORY_PEOPLE) add(n, "Person");
 
