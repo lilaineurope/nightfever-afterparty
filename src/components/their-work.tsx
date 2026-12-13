@@ -161,7 +161,8 @@ export function TheirWork({ works, first, id = "their-work", play, groupsFirst, 
       )}
       {many && off.length > 0 && (
         <>
-          <h3 className="their-work-group">Not dropped on the show yet</h3>
+          {/* Lisa, 13 Dec 2026 (Marlene Dietrich): "turn 'Not dropped on the show yet' into 'more about [name]'" - every page. */}
+          <h3 className="their-work-group">More about {first}</h3>
           <ul className="lib-grid their-work-grid">
             {off.map((w) => (
               <li key={w.name} className="lib-item their-work-off" data-play={playOf(play, w) ? "1" : undefined}>
