@@ -81,7 +81,14 @@ function MadeItem({ m }: { m: MadeTile }) {
   if (!m.link)
     return (
       <li className="lib-item their-work-off">
-        <Cover w={m.work} />
+        {/* An off-show work that lives online opens there (OTHER_WORKS url, Lisa 13 Dec 2026: no extra pages). */}
+        {m.work.url ? (
+          <a href={m.work.url} target="_blank" rel="noopener noreferrer" className="lib-hit" aria-label={`${m.work.name} (opens on another site)`}>
+            <Cover w={m.work} />
+          </a>
+        ) : (
+          <Cover w={m.work} />
+        )}
       </li>
     );
   return (

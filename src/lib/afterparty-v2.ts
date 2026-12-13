@@ -107,6 +107,8 @@ export type Ap2Person = Ap2Name & {
 
 export type Ap2Work = {
   name: string;
+  /** Off-show work that lives online (an article, a newsletter): its name in the open box links there. */
+  url?: string | undefined;
   slug?: string | undefined;
   type: string;
   by?: string | undefined;
