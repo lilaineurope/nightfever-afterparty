@@ -2,7 +2,10 @@
 // words about a book, magazine, column, diary or film, taken from the episode transcripts (kept on Lisa's Mac, never
 // published) and checked against the episode audio. Keyed by A–Z card slug. Same rule as the club quote walls: at most 9,
 // as many different guests as possible, never more than 2 from the same guest (src/data/cards.test.ts checks).
-// Guests only - not the hosts (James, Fenton, Randy), unless the host is the episode's own guest (S06E01).
+// Guests only - not the hosts (James, Fenton, Randy), unless the host is the episode's own guest (S06E01), or Lisa asked
+// for a host's line on that page (HOST_QUOTE_PAGES).
+/** Pages where Lisa asked for a host's quote too (13 Dec 2026, Behind the Velvet Ropes: "a third quote - like from james"). */
+export const HOST_QUOTE_PAGES: ReadonlySet<string> = new Set(["behind-the-velvet-ropes"]);
 
 export type GuestQuote = { episode: string; who: string; time: string; quote: string };
 
@@ -81,6 +84,7 @@ export const ITEM_QUOTES: Record<string, GuestQuote[]> = {
   "behind-the-velvet-ropes": [
     { episode: "s04e06", who: "Lauren Ezersky", time: "00:24:24", quote: "I was out one night wearing some pantyhose and some underwear and, I don't know, some bra, and some guy comes over to me and he said, oh, would you be a guest on our show? And I said, why not? And that was Behind the Velvet Ropes." },
     { episode: "s04e06", who: "Lauren Ezersky", time: "00:26:49", quote: "We went out and we shot our own stuff... Nobody had money. We didn't really do anything fabulous, but we had content, because there was not a lot of people out there doing what we did. I interviewed the cab drivers, I would interview the elevator operators on my way up to do an interview with, like, Vera Wang. I would talk to everybody." },
+    { episode: "s04e06", who: "James St. James", time: "00:25:59", quote: "Looking back at it, I love the intro where you see the street style in the 90s, New Yorkers, and that surprise when you see the Twin Towers... It's so interesting to see that opening. I just love it so much." },
   ],
   "best-little-whorehouse-in-texas": [
     { episode: "s02e01", who: "Michelle Visage", time: "00:49:25", quote: "One of the dream roles for me has always been Miss Mona in Best Little Whorehouse. To be able to do that song with Ru all those moons ago, when I was far too young to play Miss Mona, was special." },

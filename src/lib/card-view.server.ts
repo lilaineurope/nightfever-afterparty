@@ -13,6 +13,7 @@ import { LOOKS_SHOWN } from "@/data/collections-light";
 import { SHARE_PICTURES } from "@/data/share-pictures";
 import { notFound, redirect } from "@tanstack/react-router";
 import { screenBySlug } from "@/data/moving-images";
+import { ONE_PAGE_WORKS } from "@/data/one-page-works";
 import { afterpartyOf, entityBySlug, entityFor, SAME_AS, slugify, episodeShort, isThinCard, relatedTo, type Entity } from "@/data/entities";
 import { namedOn } from "@/lib/name-links";
 import { clubsMentioned, jukebox } from "@/data/collections";
@@ -710,6 +711,8 @@ export function cardPageData(slug: string) {
   // A one-episode film or TV card (noindex) forwards to its Library page, which has the same moments plus cast, team and
   // clip (search pages, 8 Dec 2026: "sweet charity" found the noindex card, and the card never linked the Library page).
   if (screenBySlug[e.slug] && isThinCard(e)) throw redirect({ to: "/library/moving-images/$slug", params: { slug: e.slug }, statusCode: 301 });
+  // One page per work (Lisa, 13 Dec 2026, Behind the Velvet Ropes): the card's lines live on the Moving Images page now.
+  if (screenBySlug[e.slug] && ONE_PAGE_WORKS.has(e.slug)) throw redirect({ to: "/library/moving-images/$slug", params: { slug: e.slug }, statusCode: 301 });
   // The first story line that still says something once research notes are left out ("Likewise" alone doesn't).
   const lines = [...e.refs.map((r) => r.context), ...e.events.map((ev) => ev.text)].filter((t): t is string => !!t);
   // A club page leads with its own story (Lisa, 13 Nov 2026) - CBGB's first line was a guest saying she skipped it.
