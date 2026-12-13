@@ -100,6 +100,8 @@ export type CardView = {
   /** Videos filmed here, tagged on person pages (living people baseline rule 5, Lisa 5 Dec 2026, src/lib/filmed-at.ts). */
   filmedHere: { id: string; title: string }[];
   mem: Memoriam | null;
+  /** Has died (src/data/died.ts) but no In memoriam page yet: the IN MEMORIAM sticker still shows (Lisa, 13 Dec 2026). */
+  died: boolean;
   club: ClubProfile | null;
   /** The club's theme nights and parties, folded in from their own cards (Lisa, 22 Nov 2026, src/data/club-parts.ts). */
   parts: ClubPartsView | null;
