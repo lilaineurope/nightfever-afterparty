@@ -2,6 +2,7 @@
 // out from the site's own data is worked out here (references, people, work, clubs, places, Library, Jukebox, mentors,
 // Top of the drop, map, Timestamp); what has to be written from the transcripts (intro, short story, guest quotes,
 // Timeline rows) comes from src/data/afterparty-v2-content.ts. Behind the hidden switch in src/lib/afterparty-v2.ts.
+import { PERSON_OFFICIAL } from "@/data/person-official";
 import { NO_PAGE } from "@/data/no-page";
 import { dropNotes } from "@/lib/seo";
 import { isBroadPlace } from "@/lib/place-kind";
@@ -663,6 +664,7 @@ export async function afterpartyV2(id: string): Promise<Ap2View | null> {
     library,
     hasLibraryPage: !!gl,
     slug: guest.slug,
+    official: PERSON_OFFICIAL[guest.slug] ?? null,
     cutout: CUTOUTS[`../assets/jukebox-cutouts/${guest.slug}.webp`],
     clips,
     episodeVideo,

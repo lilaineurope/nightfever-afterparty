@@ -47,7 +47,7 @@ function columnsOf<T extends { quote?: string | undefined; context?: string | un
 
 /** Person pages (Lisa, 20 Nov 2026, Kim Hastreiter first): story, "What the guests say" wall, and their story box -
  *  the In memoriam layout for people who are still with us. Sits above the usual A–Z card sections. */
-export function PersonProfileSections({ m, name, faces, more = [], saidOnTop = false, part = "all", read, side, storyInHead = false, filmByWork = false, events = [] }: { m: PersonProfile; name: string; faces?: Record<string, { src: string; framed?: boolean; mast?: "light" | "dark" }>; more?: SaidBox[]; saidOnTop?: boolean; part?: "all" | "story" | "media"; read?: ReactNode; side?: ReactNode | ReactNode[]; storyInHead?: boolean; filmByWork?: boolean; events?: SceneEvent[] }) {
+export function PersonProfileSections({ m, name, faces, more = [], saidOnTop = false, part = "all", read, side, site, storyInHead = false, filmByWork = false, events = [] }: { m: PersonProfile; name: string; faces?: Record<string, { src: string; framed?: boolean; mast?: "light" | "dark" }>; more?: SaidBox[]; saidOnTop?: boolean; part?: "all" | "story" | "media"; read?: ReactNode; side?: ReactNode | ReactNode[]; site?: ReactNode; storyInHead?: boolean; filmByWork?: boolean; events?: SceneEvent[] }) {
   const first = m.first ?? name.split(" ")[0];
   // Every episode that talks about them is a box (Lisa, 28 Nov 2026): their quotes first, then each other mention with
   // what was said, labelled "On the show" like the club and event walls.
@@ -57,6 +57,56 @@ export function PersonProfileSections({ m, name, faces, more = [], saidOnTop = f
   const notes = saidOnTop ? [] : more.filter((b) => !b.quote);
   const [all, setAll] = useState(false);
   const shown = all ? said : said.slice(0, SHOW);
+  // The story box's sections (story first), the official site box and the Connections blocks after it.
+  const storyBlocks = [
+            <div key="story">
+              <h2 className={h}>{first}'s story</h2>
+              <ol className="mt-4 space-y-3 border-l border-gold/40 pl-5">
+                {storyWithScene(m.timeline, events).map((row, i) => row.ev ? (
+                  // "On the scene timeline" merged into the story (Lisa, 13 Dec 2026, Fenton: "can't we merge on the scene
+                  // timeline with story?"): each scene moment sits at its year, title + one line, no name chips.
+                  <li key={`ev-${row.ev.id}`} className="text-sm">
+                    <span className="font-semibold text-foreground">{row.ev.when}</span> ·{" "}
+                    <span className="font-semibold text-card-foreground"><EntityText text={row.ev.title} self={name} story /></span>
+                    <span className="block text-card-foreground/70"><EntityText text={row.ev.text} self={name} story /></span>
+                  </li>
+                ) : (() => { const [y, t, url] = row.t!; return (
+                  <li key={i} className="text-sm">
+                    <span className="font-semibold text-foreground">{y}</span> ·{" "}
+                    {url ? (
+                      <a href={url} target="_blank" rel="noopener noreferrer" className="text-card-foreground/80 transition-colors hover:text-pink">
+                        {t} ↗
+                      </a>
+                    ) : (
+                      <span className="text-card-foreground/80"><EntityText text={t} self={name} story /></span>
+                    )}
+                  </li>
+                ); })())}
+              </ol>
+            </div>,
+            m.liftedUp.length > 0 && (
+              <div key="lifted">
+                <h2 className={h}>Who {first} lifted up</h2>
+                <NamePile names={m.liftedUp} faces={faces} boxes uniform />
+              </div>
+            ),
+            // "<first>'s rooms & nights" (Lisa, 13 Dec 2026): one box for rooms, clubs, places and nights, in pieces of 12 so
+            // part of a long pile can move to the other column.
+            ...pileChunks("rooms", m.rooms, 12, <h2 className={h}>{first}'s rooms &amp; nights</h2>, (part, top) => (
+              <>
+                {top && <h2 className={h}>{first}'s rooms &amp; nights</h2>}
+                <NamePile names={part} faces={faces} boxes uniform kind="place" />
+              </>
+            )),
+            m.also && m.also.names.length > 0 && (
+              <div key="also">
+                <h2 className={h}>{m.also.heading}</h2>
+                <NamePile names={m.also.names} faces={faces} boxes uniform />
+              </div>
+            ),
+            // The page's Connections, next to the story (Lisa, 29 Nov 2026: Grandmaster Flash, Linda Evangelista), one block per group.
+  ].filter(Boolean) as ReactNode[];
+  const sideBlocks: ReactNode[] = Array.isArray(side) ? side : side ? [<div key="side">{side}</div>] : [];
   return (
     <>
       {/* Living people: the story is on the name card in the header (storyInHead, Lisa 5 Dec 2026). */}
@@ -145,55 +195,8 @@ export function PersonProfileSections({ m, name, faces, more = [], saidOnTop = f
             Lisa, 9 Dec 2026 (RuPaul): every round chip is a standard box, and the two columns stay level - whole sections move
             to the shorter side (SplitColumns). */}
         <SplitColumns
-          blocks={[
-            <div key="story">
-              <h2 className={h}>{first}'s story</h2>
-              <ol className="mt-4 space-y-3 border-l border-gold/40 pl-5">
-                {storyWithScene(m.timeline, events).map((row, i) => row.ev ? (
-                  // "On the scene timeline" merged into the story (Lisa, 13 Dec 2026, Fenton: "can't we merge on the scene
-                  // timeline with story?"): each scene moment sits at its year, title + one line, no name chips.
-                  <li key={`ev-${row.ev.id}`} className="text-sm">
-                    <span className="font-semibold text-foreground">{row.ev.when}</span> ·{" "}
-                    <span className="font-semibold text-card-foreground"><EntityText text={row.ev.title} self={name} story /></span>
-                    <span className="block text-card-foreground/70"><EntityText text={row.ev.text} self={name} story /></span>
-                  </li>
-                ) : (() => { const [y, t, url] = row.t!; return (
-                  <li key={i} className="text-sm">
-                    <span className="font-semibold text-foreground">{y}</span> ·{" "}
-                    {url ? (
-                      <a href={url} target="_blank" rel="noopener noreferrer" className="text-card-foreground/80 transition-colors hover:text-pink">
-                        {t} ↗
-                      </a>
-                    ) : (
-                      <span className="text-card-foreground/80"><EntityText text={t} self={name} story /></span>
-                    )}
-                  </li>
-                ); })())}
-              </ol>
-            </div>,
-            m.liftedUp.length > 0 && (
-              <div key="lifted">
-                <h2 className={h}>Who {first} lifted up</h2>
-                <NamePile names={m.liftedUp} faces={faces} boxes uniform />
-              </div>
-            ),
-            // "<first>'s rooms & nights" (Lisa, 13 Dec 2026): one box for rooms, clubs, places and nights, in pieces of 12 so
-            // part of a long pile can move to the other column.
-            ...pileChunks("rooms", m.rooms, 12, <h2 className={h}>{first}'s rooms &amp; nights</h2>, (part, top) => (
-              <>
-                {top && <h2 className={h}>{first}'s rooms &amp; nights</h2>}
-                <NamePile names={part} faces={faces} boxes uniform kind="place" />
-              </>
-            )),
-            m.also && m.also.names.length > 0 && (
-              <div key="also">
-                <h2 className={h}>{m.also.heading}</h2>
-                <NamePile names={m.also.names} faces={faces} boxes uniform />
-              </div>
-            ),
-            // The page's Connections, next to the story (Lisa, 29 Nov 2026: Grandmaster Flash, Linda Evangelista), one block per group.
-            ...(Array.isArray(side) ? side : side ? [<div key="side">{side}</div>] : []),
-          ].filter(Boolean) as ReactNode[]}
+          pinRight={site ? storyBlocks.length : undefined}
+          blocks={[...storyBlocks, ...(site ? [<div key="site">{site}</div>] : []), ...sideBlocks]}
         />
         {/* "Read about it" inside the story box (Lisa, 28 Nov 2026, Love Ball: "move 'read about' into the 'love ball story'
             box"): the books and papers a guest ties to it, across the box under the story. */}
