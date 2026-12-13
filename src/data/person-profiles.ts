@@ -3916,4 +3916,57 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
       { episode: "s03e06", who: "Eric Goode", time: "00:07:13", context: "The Mudd Club basement: James asks if it was Serge; Eric says it was Shawn Hausman", quote: "(James: Was that you and Serge or you and Shawn? Who was it?) That was Shawn Hausman, who went on to design all the Standard hotels around the world. My dear high school friend Shawn Hausman that I later collaborated with on Area." },
     ],
   },
+  // Bianca Del Rio (Lisa, 13 Dec 2026: "we need to do a very good bianca del rio page give special attention to it"), on the
+  // living people baseline. Quotes: the S04E11 Mac transcript (speakers redone 4 Dec 2026); Randy's joke at 00:27:03 ("Bianca
+  // Del Rio is not elegant") is left out under the living-people rule (no put-downs). Facts: Wikipedia "Bianca Del Rio" (born
+  // Roy Haylock, 27 Jun 1975, New Orleans; Big Easy award for Snow Queen at 17; first drag after the play Pageant, 1996, at Oz;
+  // New York after Katrina, 2005, costumes for theatre, ballet and opera, incl. Barbara Matera Ltd.; Drag Race season 6,
+  // crowned 19 May 2014; Wembley 2019; Tartuffe 2025); Resident, 31 Jan 2014 (Lady Bunny her mentor, Hot Mess at XL);
+  // Metro Weekly, 3 Aug 2012; Out, 22 Jun 2015 (Michael Musto: her 40th birthday roast at the Liberty Theater, Lady Bunny
+  // roastmaster, for the Hurricane Bianca film, organised by Brandon Voss); Out, 29 May 2017 (Musto's own roast, Actors
+  // Temple); NPR, 4 Oct 2018 (Wigstock); The Advocate, 9 Sep 2014 and TheWrap (In Bed with Joan, filmed 2014).
+  "bianca-del-rio": {
+    first: "Bianca",
+    story:
+      "New Orleans costume designer turned drag queen and insult comic. After Hurricane Katrina she came to New York, became Lady Bunny's MC at Hot Mess at XL and in 2014 won RuPaul's Drag Race - on Night Fever, James calls her today's Gene Malin.",
+    timeline: [
+      ["1975", "Born Roy Haylock in New Orleans, 27 June"],
+      ["1993", "Wins a Big Easy award, aged 17, for her costumes for Snow Queen"],
+      ["1996", "First time in drag, after the play Pageant, on stage at Oz in New Orleans"],
+      ["2005", "Comes to New York after Hurricane Katrina, making costumes for theatre, ballet and opera"],
+      ["2012", "The MC of Lady Bunny's Hot Mess, Wednesdays at XL"],
+      ["2014", "Wins RuPaul's Drag Race, season 6, on 19 May"],
+      ["2014", "Joan Rivers's guest on In Bed with Joan, one of the last episodes Joan made"],
+      ["2015", "Her 40th birthday roast at the Liberty Theater, Lady Bunny the roastmaster, Michael Musto among the roasters"],
+      ["2016", "Hurricane Bianca, her first film, and Bianca's Rolodex of Hate on Logo"],
+      ["2017", "On the bill at Michael Musto's own roast, the Actors Temple, 22 May"],
+      ["2018", "Opens the revived Wigstock with Lady Bunny, Sherry Vine and Jackie Beat"],
+      ["2018", "Her book, Blame It on Bianca Del Rio, and Hurricane Bianca: From Russia with Hate"],
+      ["2019", "It's Jester Joke: the first drag queen to headline Wembley Arena; Loco Chanelle in Everybody's Talking About Jamie"],
+      ["2023", "Judge on Drag Me to Dinner, host of The Pit Stop"],
+      ["2025", "Madame Pernelle in Tartuffe, off-Broadway at New York Theatre Workshop"],
+    ],
+    liftedUp: [],
+    rooms: ["Wigstock", "Michael Musto roast", "New Orleans"],
+    said: [
+      {
+        episode: "s04e11",
+        who: "James St. James",
+        time: "00:26:24",
+        context: "Gene Malin and the pansy craze",
+        quote: "So Gene Malin is sort of a Bianca Del Rio type, who is out there just reading audiences.",
+      },
+      {
+        episode: "s04e11",
+        who: "Elyssa Maxx Goodman",
+        time: "00:26:33",
+        context: "Is Gene Malin a Bianca Del Rio?",
+        quote: "Yes, but in a different way. The best way I can describe a pansy performance is Robert Preston's performance in Victor/Victoria. He's in a tuxedo and he's sort of being catty, but it's very elegant and poised.",
+      },
+    ],
+    also: {
+      heading: "Her crowd",
+      names: ["Lady Bunny", "Sherry Vine", "Jackie Beat", "Michael Musto", "Rosie O'Donnell", "Joan Rivers", "RuPaul", "Michelle Visage", "Sharon Needles", "Alaska Thunderfuck", "Brandon Voss", "Gene Malin"],
+    },
+  },
 };
