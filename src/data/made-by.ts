@@ -106,7 +106,9 @@ export const MADE_BY: Record<string, Maker[]> = {
   "Graffiti magazine (Canada)": [m("Fenton Bailey", "Wrote 'Super Drag'", 1986)],
   // The hosts' company and the channel that first aired Drag Race go in their work box, not in "Works & more" (Lisa, 12 Dec
   // 2026, Randy: "works & more merge with randy's work").
-  "World of Wonder (WOW)": [{ ...m("Fenton Bailey", "Co-founded it", 1991), kind: "TV" }, { ...m("Randy Barbato", "Co-founded it", 1991), kind: "TV" }],
+  "World of Wonder (WOW)": [{ ...m("Fenton Bailey", "Co-founded it", 1991), kind: "TV" }, { ...m("Randy Barbato", "Co-founded it", 1991), kind: "TV" },
+    // James: not a founder or officer (CA corp 1746254 + UK 02808234 list only Fenton and Randy) - he hosts and writes for it (Lisa, 13 Dec 2026).
+    { ...m("James St. James", "Hosts and writes for it"), kind: "TV" }],
   "Logo TV": [{ ...m("Fenton Bailey", "Made RuPaul's Drag Race for it", 2009), kind: "TV" }, { ...m("Randy Barbato", "Made RuPaul's Drag Race for it", 2009), kind: "TV" }],
   "The Seattle Times": [m("Really Denise", "Wrote the Sunday magazine cover story")],
   "xoJane": [m("Jane Pratt", "Founded it", 2011), m("Cat Marnell", "Beauty and party columnist")],
