@@ -73,6 +73,14 @@ import cbgbErasers from "@/assets/club-heads/cbgb-erasers-1977.webp";
 import pepTicket from "@/assets/club-heads/peppermint-lounge-ticket.webp";
 import pepRaybeats from "@/assets/club-heads/peppermint-lounge-raybeats-1981.webp";
 import hurrahTicket from "@/assets/club-heads/hurrah-ticket.webp";
+// Elyssa Maxx Goodman's clubs (Lisa, 13 Dec 2026: "Club pages"): the speakeasy look, free pictures from Wikimedia Commons.
+import clamTicket from "@/assets/club-heads/harry-hansberry-s-clam-house-ticket.webp";
+import paresisTicket from "@/assets/club-heads/paresis-hall-ticket.webp";
+import slideTicket from "@/assets/club-heads/slide-ticket.webp";
+import c181Ticket from "@/assets/club-heads/club-181-ticket.webp";
+import cottonTicket from "@/assets/club-heads/cotton-club-ticket.webp";
+import websterTicket from "@/assets/club-heads/webster-hall-ticket.webp";
+import c82Ticket from "@/assets/club-heads/club-82-ticket.webp";
 
 export type ClubHeadQuote = {
   who: string;
@@ -110,7 +118,9 @@ export type ClubHead = {
     | "event"
     | "cbgb"
     | "peppermint-lounge"
-    | "hurrah";
+    | "hurrah"
+    // Elyssa Maxx Goodman's clubs (13 Dec 2026): one look for the early drag and queer venues, 1890s-1950s.
+    | "speakeasy";
   /** Real photo behind the header (desktop and phone), when the look has one. */
   bg?: { photo: string; phone: string };
   /** The polaroid: a real square photo; the name and its line are written in the white frame. An event with no picture
@@ -1003,5 +1013,187 @@ export const CLUB_HEADS: Record<string, ClubHead> = {
     crowdHeading: "Who came uptown",
     stamp: "36 WEST 62ND STREET · LINCOLN CENTER",
     credit: "Picture: Hurrah complimentary entry card - Gallery 98.",
+  },
+  // ELYSSA MAXX GOODMAN'S CLUBS (Lisa, 13 Dec 2026: "Club pages and background pictures in club boxes"): the speakeasy look for
+  // the early drag and queer venues of her episode (S4 E11). Facts: NYC LGBT Historic Sites Project, Wikipedia (checked 13 Dec 2026).
+  "harry-hansberry-s-clam-house": {
+    look: "speakeasy",
+    polaroid: { src: clamTicket, alt: "Gladys Bentley in a white tuxedo, tails and top hat, about 1930", w: 760, h: 646, line: "Gladys Bentley, its star" },
+    pieces: [],
+    intro: [
+      "A speakeasy on 133rd Street in Harlem, opened in 1928 and one of the most notorious queer spots of the Prohibition years.",
+      "Gladys Bentley played piano there in a white tuxedo and top hat, singing her own risqué words to the popular songs.",
+    ],
+    quote: {
+      who: "James St. James",
+      episode: "s04e11",
+      code: "S4 E11",
+      time: "00:59:15",
+      quote: "Harry Hansberry's Clam House was the lesbian bar at the time.",
+      on: "on the Clam House",
+    },
+    crowdHeading: "Who told us about it",
+    stamp: "146 WEST 133RD STREET · HARLEM",
+    credit: "Photo: Gladys Bentley, about 1930, unknown photographer, public domain (Wikimedia Commons).",
+  },
+  "paresis-hall": {
+    look: "speakeasy",
+    polaroid: { src: paresisTicket, alt: "Newspaper drawing of the crowded hall at 392 Bowery, 1894", w: 760, h: 646, line: "The Evening World, 1894" },
+    pieces: [],
+    intro: [
+      "Columbia Hall on the Bowery, nicknamed Paresis Hall, was the 1890s meeting place for men who dressed as women and the men who met them.",
+      "Upstairs the Cercle Hermaphroditos, one of the first known trans groups, rented a room to keep its clothes - dressing as a woman in the street was against the law.",
+    ],
+    quote: {
+      who: "James St. James",
+      episode: "s04e11",
+      code: "S4 E11",
+      time: "00:06:00",
+      quote: "Paresis Hall, which was named after syphilis.",
+      on: "on the name",
+    },
+    crowdHeading: "Who told us about it",
+    stamp: "392 BOWERY · BY COOPER UNION",
+    credit: "Drawing: inside Columbia (Paresis) Hall, The Evening World, 9 June 1894 - public domain (Wikimedia Commons).",
+  },
+  slide: {
+    look: "speakeasy",
+    polaroid: { src: slideTicket, alt: "157 Bleecker Street in 2009, then the music bar Kenny's Castaways", w: 760, h: 646, line: "157 Bleecker Street, 2009" },
+    pieces: [],
+    intro: [
+      "A Bleecker Street dive that by 1890 the papers called the worst in New York, famous for its 'fairies' - young men dressed as women who met other men there.",
+      "Police shut it in 1892. A century later the same house was the music bar Kenny's Castaways.",
+    ],
+    quote: {
+      who: "James St. James",
+      episode: "s04e11",
+      code: "S4 E11",
+      time: "00:05:27",
+      quote: "A place called The Slide, which was the wickedest place in New York City.",
+      on: "on the Slide",
+    },
+    crowdHeading: "Who told us about it",
+    stamp: "157 BLEECKER STREET · GREENWICH VILLAGE",
+    credit: "Photo: Jazz Guy, 2009, CC BY 2.0 (Wikimedia Commons) - 157 Bleecker Street as Kenny's Castaways; our version is CC BY 2.0 too.",
+  },
+  "club-181": {
+    look: "speakeasy",
+    polaroid: { src: c181Ticket, alt: "The old Yiddish Art Theatre at 181 Second Avenue in 1985 - Club 181 was downstairs", w: 760, h: 646, line: "181 Second Avenue, 1985" },
+    pieces: [],
+    intro: [
+      "A plush nightclub downstairs in the old Yiddish Art Theatre on Second Avenue, run by Vito Genovese's family from 1945.",
+      "Every night a revue of female impersonators with an orchestra, drag kings waiting tables, and an uptown crowd paying for it all - until the state took its liquor licence in 1951.",
+    ],
+    quote: {
+      who: "Elyssa Maxx Goodman",
+      episode: "s04e11",
+      code: "S4 E11",
+      time: "00:29:28",
+      quote: "These venues like the Club 82 and the Club 181 before it were run by the Genovese family. And they were making money hand over fist.",
+      on: "on who ran it",
+    },
+    crowdHeading: "Who told us about it",
+    stamp: "181 SECOND AVENUE · EAST VILLAGE",
+    credit: "Photo: the theatre at 181 Second Avenue, Albert Winn, 1985, public domain (Wikimedia Commons).",
+  },
+  "club-abbey": {
+    look: "speakeasy",
+    polaroid: { src: "", alt: "", w: 760, h: 646, line: "No free picture yet" },
+    pieces: [],
+    intro: [
+      "A Times Square club where Jean Malin, the star of the Pansy Craze, headlined from 1930.",
+      "A mob shooting there in 1931, and a police raid on a pansy club days later, scared the smart crowd away - the start of drag going underground.",
+    ],
+    quote: {
+      who: "Elyssa Maxx Goodman",
+      episode: "s04e11",
+      code: "S4 E11",
+      time: "00:36:17",
+      quote: "The first one at Club Abbey was mob related... No matter what the cause was, it scared people from going to venues like these.",
+      on: "on the shooting and the raid",
+    },
+    crowdHeading: "Who told us about it",
+    stamp: "WEST 46TH STREET AT EIGHTH AVENUE",
+    credit: "No free picture of Club Abbey has turned up yet.",
+  },
+  "cotton-club": {
+    look: "speakeasy",
+    polaroid: { src: cottonTicket, alt: "Advertisement: the Cotton Club Revue of 1934 with Adelaide Hall", w: 760, h: 646, line: "The Cotton Club Revue, 1934" },
+    pieces: [],
+    intro: [
+      "Owney Madden's Harlem nightclub on Lenox Avenue, with Duke Ellington's and then Cab Calloway's orchestras on the stage.",
+      "The greatest Black entertainers of the day played to a whites-only audience - and now and then a female impersonator was on the bill.",
+    ],
+    quote: {
+      who: "Elyssa Maxx Goodman",
+      episode: "s04e11",
+      code: "S4 E11",
+      time: "00:53:47",
+      quote: "At the Cotton Club, you could have a female impersonator or a drag artist from time to time.",
+      on: "on the Cotton Club's bill",
+    },
+    crowdHeading: "Who told us about it",
+    stamp: "142ND STREET AND LENOX AVENUE · HARLEM",
+    credit: "Advertisement: Cotton Club Revue of 1934, CC BY-SA 4.0 (Wikimedia Commons); our version is CC BY-SA 4.0 too.",
+  },
+  "lulu-belle-s": {
+    look: "speakeasy",
+    polaroid: { src: "", alt: "", w: 760, h: 646, line: "No free picture yet" },
+    pieces: [],
+    intro: [
+      "A Harlem club on Lenox Avenue in the late 1920s, named after the title character of the Broadway hit Lulu Belle.",
+      "Police raided it twice in early 1928; nobody knows how long it lasted.",
+    ],
+    quote: {
+      who: "James St. James",
+      episode: "s04e11",
+      code: "S4 E11",
+      time: "00:59:15",
+      quote: "...and also a drag club called Lulu Belle.",
+      on: "on Lulu Belle's",
+    },
+    crowdHeading: "Who told us about it",
+    stamp: "341 LENOX AVENUE · HARLEM",
+    credit: "No free picture of Lulu Belle's has turned up yet.",
+  },
+  "webster-hall": {
+    look: "speakeasy",
+    polaroid: { src: websterTicket, alt: "A costume ball in Webster Hall in the 1920s: dancers in a long line across the floor", w: 760, h: 646, line: "A ball in the 1920s" },
+    pieces: [],
+    intro: [
+      "Charles Rentz's 1886 hall on East 11th Street was the Village's masquerade-ball palace in the 1910s and 20s - the Devil's Playhouse, The Masses called it.",
+      "Later the Ritz rock club, then Webster Hall again from 1992: a 90s Club Kid stop with its own makeup room crew.",
+    ],
+    quote: {
+      who: "Richie Rich",
+      episode: "s04e08",
+      code: "S4 E8",
+      time: "00:40:56",
+      quote: "I was roller skating probably like the first month I lived in New York at Webster Hall at a party.",
+      on: "on how Susanne Bartsch found him",
+    },
+    crowdHeading: "Who went to the balls and the parties",
+    stamp: "125 EAST 11TH STREET · EAST VILLAGE",
+    credit: "Photo: drag ball in Webster Hall, 1920s, unknown photographer, public domain (Wikimedia Commons).",
+  },
+  "club-82": {
+    look: "speakeasy",
+    polaroid: { src: c82Ticket, alt: "A Club 82 night drawn for the AFTERPARTY: performers in gowns on the little stage, the crowd at tables", w: 760, h: 646, line: "A night at the 82" },
+    pieces: [],
+    intro: [
+      "A basement nightclub on East 4th Street that was New York's great drag cabaret, run by the Genovese family after Club 181.",
+      "Female impersonators and early trans women on stage and behind the bar, and an uptown audience in furs.",
+    ],
+    quote: {
+      who: "Cherry Vanilla",
+      episode: "s03e05",
+      code: "S3 E5",
+      time: "00:14:36",
+      quote: "Instead of applauding, you banged your knockers on the table... The 82 Club was like, wow, this is the coolest ever.",
+      on: "on her 17th birthday there",
+    },
+    crowdHeading: "Who went downstairs",
+    stamp: "82 EAST 4TH STREET · EAST VILLAGE",
+    credit: "A Club 82 night, drawn for the AFTERPARTY.",
   },
 };

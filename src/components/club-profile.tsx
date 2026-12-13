@@ -7,6 +7,9 @@ import { SaidWall } from "@/components/said-wall";
 import { ClubCrowd } from "@/components/club-crowd";
 import type { ClubCrowdView, SaidBox } from "@/lib/card-view";
 
+/** "Lulu Belle's" + 's reads badly: a name that already ends in 's (Lulu Belle's, Régine's) takes no second one. */
+const possessive = (n: string) => (/['’]s$/i.test(n) ? n : `${n}'s`);
+
 const h = "text-xs font-semibold uppercase tracking-[0.2em] text-pink";
 
 /** Club pages (Lisa, 13 Nov 2026): dates, story, "What the guests say", the club's story, its stage and the rooms around it.
@@ -37,7 +40,7 @@ export function ClubProfileSections({ c, name, slug, night, storyInHead, wall, s
   // (first done for Palladium, 4 Dec 2026: "integrate the rooms around it in the box above to the left").
   const story = (
     <>
-      <h3 className={`${h} mt-7`}>{name}'s story</h3>
+      <h3 className={`${h} mt-7`}>{possessive(name)} story</h3>
       <ol className="mt-4 space-y-3 border-l-2 border-pink/50 pl-5">
         {c.timeline.map(([y, t], i) => (
           <li key={i} className="text-sm">
@@ -114,7 +117,7 @@ export function ClubProfileSections({ c, name, slug, night, storyInHead, wall, s
         <div className={`mx-auto grid w-full max-w-5xl items-start gap-8 ${c.stage.length > 0 && stageSide ? "md:grid-cols-2" : ""}`}>
           {c.stage.length > 0 && (
             <section data-box="stage" className="rounded-2xl border-2 border-[#111] bg-card p-6 shadow-[6px_7px_0_#111]">
-              <h2 className={h}>On {name}'s stage</h2>
+              <h2 className={h}>On {possessive(name)} stage</h2>
               <NamePile names={c.stage} faces={faces} boxes play={stagePlay} />
             </section>
           )}
