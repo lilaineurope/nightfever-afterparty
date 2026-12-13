@@ -228,6 +228,10 @@ export const SCREEN_SEARCH: Record<string, { lead: string; alternateName?: strin
   },
   // Search pages, 10 Dec 2026: "sweet charity" 22 impressions a week, no click (2-8 Dec). A film query, so the snippet
   // says what the film is first (the page's own cast and team), then how it comes up on the show (S4E9, 00:08:30).
+  // Lisa, 13 Dec 2026: the show streams on WOW Presents Plus now - the snippet says so (src/data/on-wow.ts).
+  "behind-the-velvet-ropes": {
+    lead: "Behind the Velvet Ropes, the fashion TV show Lauren Ezersky hosted and produced, now streams on WOW Presents Plus. She tells its story on Night Fever S4E6.",
+  },
   "sweet-charity": {
     lead: "Sweet Charity (1969), Bob Fosse's first film as director: Shirley MacLaine as a New York dance-hall hostess - and Smithereens ending on a Sweet Charity note.",
   },

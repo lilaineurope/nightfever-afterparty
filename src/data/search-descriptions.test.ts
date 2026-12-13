@@ -104,3 +104,14 @@ test("guest sameAs pages belong to an episode and are Wikipedia or Wikidata", as
   const ld = JSON.stringify(episodeHead("s04e06", 300));
   assert.ok(ld.includes("Lauren_Ezersky") && ld.includes("Q6500208"), "Lauren's sameAs missing from the page markup");
 });
+
+// Lisa, 13 Dec 2026: shows on WOW Presents Plus link only to WOW and point at a real AFTERPARTY.
+test("ON_WOW entries are WOW links on real episodes", async () => {
+  const { ON_WOW, onWowForEpisode } = await import("./on-wow");
+  const ids = new Set(episodes.map((e) => e.id));
+  for (const [slug, w] of Object.entries(ON_WOW)) {
+    assert.match(w.url, /^https:\/\/www\.wowpresentsplus\.com\//, slug);
+    for (const id of w.episodes) assert.ok(ids.has(id), `${slug}: ${id} is not an episode`);
+  }
+  assert.deepEqual(onWowForEpisode("s04e06").map((w) => w.slug), ["behind-the-velvet-ropes"]);
+});

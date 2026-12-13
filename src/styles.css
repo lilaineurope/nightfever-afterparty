@@ -1459,6 +1459,9 @@ a.scr-ours:hover { color: #111; }
 .scr-c-row .scr-jbx > * { width: 100%; }
 /* Watch it in full + Where to watch (Lisa, 24 Nov 2026) */
 .scr-full-tag { margin-left: 8px; background: var(--color-pink); color: #fff; }
+/* "Watch it on WOW Presents Plus" on a Library film/TV page (Lisa, 13 Dec 2026): the pink pill, paper on hover. */
+.scr-wow { display: inline-block; border: 2px solid var(--color-pink); border-radius: 9999px; background: var(--color-pink); color: #fff; padding: 0.55rem 1.25rem; font-weight: 600; text-decoration: none; }
+.scr-wow:hover, .scr-wow:focus-visible { background: var(--color-card); color: var(--color-cream); border-color: var(--color-cream); }
 .scr-full-k { color: #fff; background: var(--color-pink); padding: 2px 8px; }
 .scr-file { position: absolute; inset: 0; width: 100%; height: 100%; background: #000; }
 .scr-sel b { color: #f2c14e; font-weight: 600; }

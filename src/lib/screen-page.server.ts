@@ -9,6 +9,7 @@ import { neighbours } from "@/lib/neighbours";
 import CREDITS from "@/data/screen-credits.json";
 import PROVIDERS from "@/data/screen-providers.json";
 import { FULL_WATCH, type FullWatch } from "@/data/screen-full";
+import { ON_WOW } from "@/data/on-wow";
 import { SCREEN_SHELVES, screenBySlug } from "@/data/moving-images";
 import { afterpartyOf, entityFor, isThinCard } from "@/data/entities";
 import { episodeById, stageName } from "@/data/episodes";
@@ -82,6 +83,8 @@ export type ScreenPageView = {
   sources: string[];
   /** The whole film, episode or video, when its owner put it up or it is public domain (src/data/screen-full.ts). */
   full: FullWatch | null;
+  /** Streams on WOW Presents Plus now (src/data/on-wow.ts, Lisa 13 Dec 2026). */
+  wow: string | null;
   /** Where to watch it, country by country (TMDB, data from JustWatch: src/data/screen-providers.json). */
   watch: Watch | null;
 };
@@ -342,6 +345,7 @@ export function screenPageData(slug: string): ScreenPageView | null {
     more,
     sources,
     full: FULL_WATCH[slug] ?? null,
+    wow: ON_WOW[slug]?.url ?? null,
     watch: (PROVIDERS as Record<string, Watch>)[it.name] ?? null,
   };
 }
@@ -451,5 +455,6 @@ function tapePage(t: Tape): ScreenPageView {
     sources: [t.whole ? "The tape itself, as his archive put it online" : "The clip as Kinolibrary lists it", "AFTERPARTY references and playlists"],
     full: t.whole ? { kind: "youtube", id: t.id, title: t.title, channel: t.channel, what: "The whole tape" } : null,
     watch: null,
+    wow: null,
   };
 }
