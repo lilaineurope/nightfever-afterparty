@@ -709,6 +709,41 @@ const HAND: Record<string, ItemStory> = {
   },
   // Lahoma's film (living people baseline rule 6, Lisa 5 Dec 2026: "if page doesn't exist for the item, create one and use
   // the item's baseline"). Facts: the film's own YouTube description (misterrichardson) and Nelson Sullivan's tapes.
+  // Ross Bleckner's retrospective and the film about him (Lisa, 13 Dec 2026: "can you find more work from ross").
+  "ross-bleckner-at-the-guggenheim": {
+    intro:
+      "Ross Bleckner's retrospective at the Solomon R. Guggenheim Museum in 1995 - two decades of his paintings in Frank Lloyd Wright's spiral. He was 45, one of the youngest artists the museum had given a retrospective.",
+    reviews: [],
+    facts: [
+      { label: "When", value: "1995" },
+      { label: "Where", value: "Solomon R. Guggenheim Museum, 1071 Fifth Avenue, New York" },
+      { label: "Catalogue", value: "Ross Bleckner (Guggenheim Museum, 1995), with essays by Lisa Dennison, Thomas Crow and Simon Watney" },
+      { label: "Also shown in 1995", value: "Astrup Fearnley Museum, Oslo, and IVAM, Valencia" },
+    ],
+    inIt: [{ name: "Ross Bleckner" }],
+    since: [],
+    sources: [
+      "Solomon R. Guggenheim Museum, the catalogue's own credits",
+      "Mary Boone Gallery, Ross Bleckner biography",
+      "The New York Times, Michael Kimmelman, 10 March 1995",
+      "Our Library publications (no reviews or mentions yet)",
+    ],
+  },
+  "ross-bleckner-remember-me": {
+    intro:
+      "Barbara Wolf's documentary about Ross Bleckner: the painter at work in his studio, and his paintings about memory, loss and the AIDS years.",
+    film: { id: "S8NUp4S8jGc", title: "Ross Bleckner: Remember Me - the trailer", channel: "Checkerboard Films" },
+    reviews: [],
+    facts: [
+      { label: "Directed by", value: "Barbara Wolf" },
+      { label: "Made by", value: "Checkerboard Films" },
+      { label: "Year", value: "2000" },
+      { label: "Length", value: "54 minutes" },
+    ],
+    inIt: [{ name: "Ross Bleckner" }],
+    since: [],
+    sources: ["Checkerboard Films, the film's own credits", "Our Library publications (no reviews or mentions yet)"],
+  },
   "police-lady": {
     intro:
       "Wayne Hollowell's camp cop film: Lahoma van Zandt is Police Detective Popper Anderson, out to find the Singing Peek Sisters, kidnapped by the Manson gang - with RuPaul as Gypsy Sanchez.",
