@@ -1150,6 +1150,8 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
       name: "Summer 2027",
       note: "One date announced so far: Groene Heuvels in the Netherlands.",
       tickets: "https://www.bandsintown.com/a/18491-grace-jones",
+      seller: "the venues",
+      site: "https://gracejones.com/",
       dates: [
         ["2027-07-01", "Beuningen, Netherlands", "Groene Heuvels"],
       ],
