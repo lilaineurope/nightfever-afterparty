@@ -737,7 +737,7 @@ const RUN_10DEC: [string, string, MadeRole, number?][] = [
 for (const [who, work, role, year] of RUN_10DEC) (MADE_BY[work] ??= []).push(m(who, role, year));
 
 /** Works by people on the site that no guest drops on the show, so they have no Library or A–Z card yet. Shown in the
- *  same box without a link, marked "not on the show yet". Only works the person's own page already names. */
+ *  same box without a link, in the newsstand look (no "not on the show yet" label since 14 Dec 2026). Only works the person's own page already names. */
 export type OtherWork = {
   title: string;
   kind: "Book" | "Film" | "TV" | "Music" | "Magazine" | "Column" | "Event" | "Play" | "Club" | "Photo" | "Art";
