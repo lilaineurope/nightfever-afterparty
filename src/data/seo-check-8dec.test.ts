@@ -25,8 +25,10 @@ test("long poster names fit in a title and keep the club and date", () => {
   const t = siteTitle(pieceTitles("WilliWear · Artventure · Artist T-Shirts · Benefit for Public Art Fund · Folded Card + RSVP card, Area, 16 May 1984"));
   assert.ok(t.length <= 65, t);
   assert.match(t, /Area, 16 May 1984/);
+  // Search pages, 13 Dec 2026: a name that doesn't fit stays whole - the "…" cut lost "Johnson" here.
   const m = siteTitle(pieceTitles("Matchbook Invitation for Fashion Designer Betsey Johnson's Birthday and Her Company's 6 Year Anniversary Party, Area, 9 Aug 1984"));
-  assert.ok(m.length <= 65, m);
+  assert.ok(!m.includes("…"), m);
+  assert.match(m, /Betsey Johnson's/);
   assert.match(m, /Area, 9 Aug 1984$/);
   assert.equal(wordCut("short", 65), "short");
 });

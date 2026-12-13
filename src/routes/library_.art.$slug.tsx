@@ -105,7 +105,22 @@ function ArtPage() {
             <h1
               className={`art-title${(v.kind.startsWith("Club") ? v.piece : v.name).length > 28 ? " art-title-long" : ""}`}
             >
-              {v.piece !== v.name && v.kind.startsWith("Club") ? (
+              {v.piece !== v.name && v.kind.startsWith("Club") && v.piece.split(", ").includes(v.name) ? (
+                // The piece already names its club ("…, card, Limelight, 1991"): the club links right there instead of
+                // a second "at Limelight" after it (search pages, 13 Dec 2026: 276 of 374 club pieces said it twice).
+                v.piece.split(", ").map((part, i) => (
+                  <span key={i}>
+                    {i > 0 && ", "}
+                    {part === v.name ? (
+                      <a href={v.href} className="art-name">
+                        {part}
+                      </a>
+                    ) : (
+                      part
+                    )}
+                  </span>
+                ))
+              ) : v.piece !== v.name && v.kind.startsWith("Club") ? (
                 <>
                   {v.piece}{" "}
                   <span className="art-title-sub">

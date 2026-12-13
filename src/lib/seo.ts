@@ -80,15 +80,32 @@ export const screenType = (kind: string) => (/^TV/.test(kind) ? "TVSeries" : /^(
  *  16 May 1984") as shorter titles for siteTitle, longest first (SEO check, 8 Dec 2026: 158 poster titles ran past 65
  *  characters): drop the " · " parts from the end, keeping the club and date, then the first part cut at a word. */
 export function pieceTitles(piece: string, max = 65): string[] {
-  const m = /^(.*?)((?:, [^,·]+){1,2})$/.exec(piece);
-  const [desc, tail] = m && m[1] ? [m[1], m[2]!] : [piece, ""];
-  const parts = desc.split(" · ");
-  const out = [piece];
-  for (let n = parts.length - 1; n >= 1; n--) out.push(parts.slice(0, n).join(" · ") + tail);
-  const room = max - tail.length - 1;
-  if (room > 20 && parts[0]!.length > room) out.push(wordCut(parts[0]!, room) + tail);
-  return out;
+  const dropDots = (name: string) => {
+    const m = /^(.*?)((?:, [^,·]+){1,2})$/.exec(name);
+    const [desc, tail] = m && m[1] ? [m[1], m[2]!] : [name, ""];
+    const parts = desc.split(" · ");
+    const out = [name];
+    for (let n = parts.length - 1; n >= 1; n--) out.push(parts.slice(0, n).join(" · ") + tail);
+    return out;
+  };
+  // Search pages, 13 Dec 2026: the "…" cut lost the names people search for on 190 of 711 pieces ("Benefit for "The
+  // Long Island Four" starring Klaus…, flyer, 1980"), the way it did on the Club She card (12 Dec). So no more cutting:
+  // first the kind of piece goes (", card", ", folded flyer" - the page says it), and when even that is too long the
+  // title stays whole, as siteTitle does for the other long titles (6 Dec 2026) - Google trims what it shows by itself.
+  const plain = piece
+    .split(", ")
+    .map((s) => s.split(" · ").filter((d, j) => j === 0 || !PIECE_KIND.test(d)).join(" · "))
+    .filter((s, i) => i === 0 || !PIECE_KIND.test(s))
+    .join(", ");
+  const out = dropDots(piece);
+  if (plain !== piece) out.push(...dropDots(plain).filter((t) => !out.includes(t)));
+  const fits = out.filter((t) => t.length <= max);
+  return fits.length ? out : [...out, plain];
 }
+
+/** The kind of a Library piece when it is its own ", "-part of the name: "card", "folded poster", "three-fold flyer". */
+const PIECE_KIND =
+  /^(?:(?:small|signed|folded|invitation|xerox|(?:two|three|tri|accordion|\d)[- ]fold)\s+)*(?:cards?|flyer|poster(?: flyer)?|press release|invitation(?: card)?|postcard|card and insert)$/i;
 
 /** Cut at a word with "…" when longer than `max`. */
 export const wordCut = (text: string, max: number) =>
@@ -211,6 +228,10 @@ export const SCREEN_SEARCH: Record<string, { lead: string; alternateName?: strin
   },
   // Search pages, 10 Dec 2026: "sweet charity" 22 impressions a week, no click (2-8 Dec). A film query, so the snippet
   // says what the film is first (the page's own cast and team), then how it comes up on the show (S4E9, 00:08:30).
+  // Lisa, 13 Dec 2026: the show streams on WOW Presents Plus now - the snippet says so (src/data/on-wow.ts).
+  "behind-the-velvet-ropes": {
+    lead: "Behind the Velvet Ropes, the fashion TV show Lauren Ezersky hosted and produced, now streams on WOW Presents Plus. She tells its story on Night Fever S4E6.",
+  },
   "sweet-charity": {
     lead: "Sweet Charity (1969), Bob Fosse's first film as director: Shirley MacLaine as a New York dance-hall hostess - and Smithereens ending on a Sweet Charity note.",
   },
@@ -311,8 +332,18 @@ function guestPerson(id: string, name: string) {
   // Other names the guest is searched by (Lisa, 27 Nov 2026, "A3"): Tish Gervais, Desi Monster.
   const alt = ALTERNATE_NAMES[id];
   if (alt?.length) person["alternateName"] = alt.length === 1 ? alt[0] : alt;
+  const same = GUEST_SAME_AS[id];
+  if (same?.length) person["sameAs"] = same.length === 1 ? same[0] : same;
   return person;
 }
+
+/** The guest's own Wikipedia and Wikidata pages, for the episode page's markup only (never a visible link - outside-links
+ *  rule). The guest's row links to the WOW episode, so Google had nothing tying the page to the person people search for
+ *  (search pages, 13 Dec 2026: "lauren ezersky" 203 impressions in a week, the page at position 11, no click). Add a guest
+ *  only with pages checked to be about them. */
+export const GUEST_SAME_AS: Record<string, string[]> = {
+  s04e06: ["https://en.wikipedia.org/wiki/Lauren_Ezersky", "https://www.wikidata.org/wiki/Q6500208"],
+};
 
 export function episodeHead(id: string, references: number) {
   const ep = episodeById(id);

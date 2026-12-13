@@ -365,6 +365,14 @@ function Head({ v, wide }: { v: ScreenPageView; wide?: boolean }) {
         </h1>
         <p className="art-for">{v.line}</p>
         {v.intro && <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{v.intro}</p>}
+        {/* Streaming now (Lisa, 13 Dec 2026): a WOW link, the one outside link the site shows (src/data/on-wow.ts). */}
+        {v.wow && (
+          <p className="mt-4">
+            <a href={v.wow} target="_blank" rel="noreferrer" className="scr-wow">
+              ▶ Watch {v.name} on WOW Presents Plus ↗
+            </a>
+          </p>
+        )}
       </div>
       <Facts v={v} />
     </div>
