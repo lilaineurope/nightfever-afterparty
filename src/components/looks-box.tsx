@@ -46,17 +46,30 @@ export function LooksBox({ looks, first, self }: { looks: MemoriamLook[]; first:
               type="button"
               onClick={() => pick(i)}
               aria-expanded={open === i}
-              className={`group relative flex flex-col border-2 border-[#111] bg-white text-left shadow-[4px_5px_0_#111] transition-transform hover:-translate-y-0.5 ${open === i ? "outline outline-4 outline-pink" : ""}`}
+              className={`group relative flex flex-col overflow-hidden ${l.picture?.src ? "min-h-[13rem]" : ""} border-2 border-[#111] bg-white text-left shadow-[4px_5px_0_#111] transition-transform hover:-translate-y-0.5 ${open === i ? "outline outline-4 outline-pink" : ""}`}
             >
-              <span className="block h-2 bg-pink" aria-hidden="true" />
-              <span className="flex flex-1 flex-col p-3">
-                <span className="flex items-baseline justify-between gap-2 font-[family-name:var(--font-mono-body)] text-[10px] uppercase tracking-[0.18em] text-[#6b6460]">
+              {/* The real photo of the look behind its card (Lisa, 13 Dec 2026), darkened at the bottom so the words read. */}
+              {l.picture?.src && (
+                <>
+                  <img
+                    src={l.picture.src}
+                    alt={l.picture.alt}
+                    loading="lazy"
+                    className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                    style={{ objectPosition: l.picture.focus ?? "center 25%" }}
+                  />
+                  <span aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/35 to-black/10" />
+                </>
+              )}
+              <span className="relative block h-2 bg-pink" aria-hidden="true" />
+              <span className="relative flex flex-1 flex-col p-3">
+                <span className={`flex items-baseline justify-between gap-2 font-[family-name:var(--font-mono-body)] text-[10px] uppercase tracking-[0.18em] ${l.picture?.src ? "text-white/85" : "text-[#6b6460]"}`}>
                   <span>Look {String(i + 1).padStart(2, "0")}</span>
                   {l.video && <span className="text-pink">▶<span className="max-sm:hidden"> on film</span></span>}
                 </span>
-                <span className="mt-1 font-[family-name:var(--font-flyer)] text-2xl leading-none text-[#111]">{l.year}</span>
-                <span className="mt-2 block text-[14px] font-semibold leading-snug text-[#111] group-hover:text-pink">{l.name}</span>
-                {l.made && <span className="mt-auto block pt-2 text-[11px] leading-snug text-[#6b6460]">{l.made}</span>}
+                <span className={`mt-1 font-[family-name:var(--font-flyer)] text-2xl leading-none ${l.picture?.src ? "text-white" : "text-[#111]"}`}>{l.year}</span>
+                <span className={`block text-[14px] font-semibold leading-snug group-hover:text-pink ${l.picture?.src ? "mt-auto pt-2 text-white" : "mt-2 text-[#111]"}`}>{l.name}</span>
+                {l.made && <span className={`block pt-2 text-[11px] leading-snug ${l.picture?.src ? "text-white/80" : "mt-auto text-[#6b6460]"}`}>{l.made}</span>}
               </span>
             </button>
             {i === rowEnd && open !== null && cur && (
@@ -87,6 +100,7 @@ export function LooksBox({ looks, first, self }: { looks: MemoriamLook[]; first:
                     </div>
                   )}
                   {cur.source && <p className="mt-3 font-type text-[11px] text-[#777]">Source: {cur.source}</p>}
+                  {cur.picture?.src && cur.video && <p className="mt-1 font-type text-[11px] text-[#777]">Photo: {cur.picture.credit}</p>}
                 </div>
                 {cur.video ? (
                   <div className="nf-35-strip">
@@ -102,6 +116,11 @@ export function LooksBox({ looks, first, self }: { looks: MemoriamLook[]; first:
                       )}
                     </div>
                   </div>
+                ) : cur.picture?.src ? (
+                  <figure className="self-start border-2 border-[#111] bg-white p-2 shadow-[4px_5px_0_#111]">
+                    <img src={cur.picture.src} alt={cur.picture.alt} loading="lazy" className="max-h-[28rem] w-full object-contain" />
+                    <figcaption className="mt-1 font-type text-[11px] text-[#777]">Photo: {cur.picture.credit}</figcaption>
+                  </figure>
                 ) : (
                   <p className="self-center text-center font-type text-sm text-[#777]">
                     No film of this look that we can show yet. Have a photo you took? Tell us in the suggestion box at the bottom of the page.

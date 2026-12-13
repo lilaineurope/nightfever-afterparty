@@ -32,6 +32,10 @@ export type MemoriamLook = {
   /** The pieces by Wardrobe rail, only what the look's story names (Lisa, 13 Dec 2026, Leigh Bowery: "start building the
    *  wardrobe"; she picked "pieces per look + Wardrobe"). They show on the open look and dress the Wardrobe (src/data/closet.ts). */
   pieces?: { slot: Slot; label: string; hex?: string; full?: boolean }[];
+  /** A real photo of the look behind its card (Lisa, 13 Dec 2026: "add pictures of looks in the background of the boxes"):
+   *  a file in src/assets/music-pictures, free to use or used with the photographer's yes, credited on the open look.
+   *  `focus` is the CSS background position (default "center 25%", the face and shoulders). The server fills `src`. */
+  picture?: { file: string; credit: string; alt: string; focus?: string; src?: string | undefined };
 };
 
 export type Memoriam = {

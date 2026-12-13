@@ -586,7 +586,22 @@ function withRecordSleeves(p: PersonProfile | null, band: string): PersonProfile
 /** The pictures of an In memoriam page's designer look (Lisa, 13 Dec 2026, Marlene Dietrich), hosted like the music pages'
  *  gallery (src/data/music-media.ts); a picture whose file is missing is left out. */
 function withLookPictures<T extends Memoriam>(m: T | null): T | null {
-  if (!m?.look) return m;
+  if (!m) return m;
+  // The lookbook's photos behind the look cards (Lisa, 13 Dec 2026); a look whose file is missing keeps its typed card.
+  if (m.looks?.some((l) => l.picture))
+    m = {
+      ...m,
+      looks: m.looks.map((l) => {
+        if (!l.picture) return l;
+        const src = musicPicture(l.picture.file);
+        if (!src) {
+          const { picture: _gone, ...rest } = l;
+          return rest;
+        }
+        return { ...l, picture: { ...l.picture, src } };
+      }),
+    };
+  if (!m.look) return m;
   return {
     ...m,
     look: {
