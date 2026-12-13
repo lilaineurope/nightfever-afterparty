@@ -3598,9 +3598,9 @@ export const MEMORIAM: Record<string, Memoriam> = {
     ],
     look: {
       heading: "The dress Marlene dreamed of",
-      text: "In 1958 Marlene wrote to her designer Jean Louis: \"The most important thing is effect. We have to find a way to make the dress glow.\" She wanted lights hidden under the petals and a wire to a plate on the sole of her shoe, so she could switch them on from the stage floor. Nobody could make it then. In 2017, 25 years after her death, the Berlin fashion-tech studio ElektroCouture found the letters in the Deutsche Kinemathek's Marlene Dietrich Collection and built the dress, with the designer Anja Dragan: tulle embroidered with LEDs by Forster Rohner, crystals made for it by Swarovski, and light patterns that change with the mood of her songs. ARTE showed the film of how it was made on 7 May 2017.",
+      text: "In 1958 Marlene wrote to her designer Jean Louis: \"The most important thing is effect. We have to find a way to make the dress glow.\" She wanted lights hidden under the petals and a wire to a plate on the sole of her shoe, so she could switch them on from the stage floor. Nobody could make it then. In 2017, 25 years after her death, the Berlin fashion-tech studio ElektroCouture, founded by Lisa Lang, found the letters in the Deutsche Kinemathek's Marlene Dietrich Collection and built the dress, with the designer Anja Dragan: tulle embroidered with LEDs by Forster Rohner, crystals made for it by Swarovski, and light patterns that change with the mood of her songs. ARTE showed the film of how it was made on 7 May 2017.",
       facts: [
-        ["Made by", "ElektroCouture, Berlin, 2017"],
+        ["Made by", "ElektroCouture (founder Lisa Lang), Berlin, 2017"],
         ["After", "Marlene's letters to Jean Louis, 1958"],
         ["Light", "151 LEDs, 2,371 crystals, 313 flowers"],
       ],
