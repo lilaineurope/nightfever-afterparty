@@ -510,6 +510,37 @@ function CameUp({ v }: { v: ScreenPageView }) {
   );
 }
 
+/** One page per work (Lisa, 13 Dec 2026, Behind the Velvet Ropes): the other lines on the show that name it, which its
+ *  A–Z card listed under "Who dropped it" and "Also on the site" - each name to its page, the episode, ▶ time and line. */
+function AlsoNamed({ v, h }: { v: ScreenPageView; h: string }) {
+  if (v.alsoNamed.length === 0) return null;
+  return (
+    <section className="art-box scr-box scr-c-also" aria-labelledby="scr-also">
+      <h2 id="scr-also" className={h}>
+        Also on the show
+      </h2>
+      <ul className="scr-said scr-also">
+        {v.alsoNamed.map((m) => (
+          <li key={m.name + m.episodeId + m.time}>
+            {m.href ? (
+              <a href={m.href} className="art-name">
+                {m.name}
+              </a>
+            ) : (
+              <span>{m.name}</span>
+            )}{" "}
+            <Link to={episodePath(m.episodeId as never)} className="scr-ep">
+              {m.short}
+            </Link>{" "}
+            <Timestamp episodeId={m.episodeId} time={m.time} />
+            <span className="scr-said-ctx">{m.context}</span>
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
+
 function More({ v }: { v: ScreenPageView }) {
   if (v.more.length === 0) return null;
   return (
@@ -578,6 +609,7 @@ function ScreenPage() {
               {v.cast.length === 0 && <SourceNote v={v} />}
             </section>
           </div>
+          <AlsoNamed v={v} h={h} />
           {v.cast.length > 0 && (
             <section className="art-box scr-box scr-c-cast">
               <CastPart v={v} />
