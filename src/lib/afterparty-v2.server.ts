@@ -389,7 +389,10 @@ export async function afterpartyV2(id: string): Promise<Ap2View | null> {
       year: w.year,
       cover: w.cover,
       time: refTime(w.name, w.slug),
-      said: refOf(w.name, w.slug)?.context && dropNotes(refOf(w.name, w.slug)!.context),
+      said:
+        (refOf(w.name, w.slug)?.context && dropNotes(refOf(w.name, w.slug)!.context)) ||
+        (w.url ? `${w.roles.join(" · ")}${w.year ? `, ${w.year}` : ""}` : undefined),
+      url: w.url,
     }));
   const workNames = new Set(worksOf(guest.slug).map((w) => w.name));
 

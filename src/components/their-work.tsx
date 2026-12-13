@@ -77,6 +77,16 @@ function PlayWork({ name, vid }: { name: string; vid: string | undefined }) {
   );
 }
 
+/** An off-show work: no page of its own, so its cover links to where the work lives when we know (OTHER_WORKS url). */
+function OffCover({ w }: { w: PersonWork }) {
+  if (!w.url) return <Cover w={w} />;
+  return (
+    <a href={w.url} target="_blank" rel="noopener noreferrer" className="lib-hit" aria-label={`${w.name} (opens on another site)`}>
+      <Cover w={w} />
+    </a>
+  );
+}
+
 export function TheirWork({ works, first, id = "their-work", play, groupsFirst }: { works: PersonWork[]; first: string; id?: string; play?: Record<string, string> | undefined; groupsFirst?: string[] | undefined }) {
   if (!works.length) return null;
   const onShow = works.filter((w) => !w.offShow);
@@ -115,7 +125,7 @@ export function TheirWork({ works, first, id = "their-work", play, groupsFirst }
             {/* Works no guest has dropped yet: same row when the list is short, dashed, no link. */}
             {!many && i === all.length - 1 && off.map((w) => (
               <li key={w.name} className="lib-item their-work-off">
-                <Cover w={w} />
+                <OffCover w={w} />
                 <PlayWork name={w.name} vid={play?.[w.name]} />
               </li>
             ))}
@@ -126,7 +136,7 @@ export function TheirWork({ works, first, id = "their-work", play, groupsFirst }
         <ul className="lib-grid their-work-grid">
           {off.map((w) => (
             <li key={w.name} className="lib-item their-work-off">
-              <Cover w={w} />
+              <OffCover w={w} />
               <PlayWork name={w.name} vid={play?.[w.name]} />
             </li>
           ))}
@@ -138,7 +148,7 @@ export function TheirWork({ works, first, id = "their-work", play, groupsFirst }
           <ul className="lib-grid their-work-grid">
             {off.map((w) => (
               <li key={w.name} className="lib-item their-work-off">
-                <Cover w={w} />
+                <OffCover w={w} />
                 <PlayWork name={w.name} vid={play?.[w.name]} />
               </li>
             ))}

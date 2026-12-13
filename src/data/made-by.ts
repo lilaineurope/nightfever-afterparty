@@ -704,6 +704,9 @@ export type OtherWork = {
   /** Gets an A–Z card and page of its own in this category, though no guest has dropped it yet (Lisa, 27 Nov 2026, Dean
    *  Johnson: "each item needs a page"). Its cover and story go in work-covers.json and item-stories.ts like any work. */
   card?: "Music" | "Film" | "TV" | "Event";
+  /** Where the work itself lives (the article, the newsletter, the talk): a click on its stamp opens it there instead of
+   *  a page of our own (Lisa, 13 Dec 2026, Elyssa Maxx Goodman: "find links to her work so we don't create extra pages"). */
+  url?: string;
 };
 
 export const OTHER_WORKS: Record<string, OtherWork[]> = {
@@ -712,14 +715,14 @@ export const OTHER_WORKS: Record<string, OtherWork[]> = {
   // elyssamaxxgoodman.com (Writing > Drag, Photography, Reading Series) and missmanhattan.substack.com. Food, travel and
   // personal essays left out. Shown on her page through afterparty-v2-content.ts s04e11 `work`.
   "Elyssa Maxx Goodman": [
-    { title: "Miss Manhattan Non-Fiction Reading Series", kind: "Event", role: "Founded and hosts it", year: 2014 },
-    { title: "Miss Manhattan newsletter", kind: "Column", role: "Writes it" },
-    { title: "Her photography: drag, dance, fashion, music", kind: "Photo", role: "Took the pictures" },
-    { title: "Drag Herstory", kind: "Column", role: "Wrote the series (them.)" },
-    { title: "Overlooked No More: Go-won-go Mohawk", kind: "Column", role: "Wrote it (The New York Times)", year: 2024 },
-    { title: "Huge archive of drag culture takes on new urgency", kind: "Column", role: "Wrote it (CNN)", year: 2025 },
-    { title: "This Designer Created Iconic Costumes for 'Bride of Frankenstein'", kind: "Column", role: "Wrote it (Smithsonian)" },
-    { title: "Drag King History of the Village and NYC", kind: "Event", role: "Spoke at it (GVSHP)", year: 2021 },
+    { title: "Miss Manhattan Non-Fiction Reading Series", kind: "Event", role: "Founded and hosts it", year: 2014, url: "https://www.elyssamaxxgoodman.com/miss-manhattan-nonfiction-reading-series" },
+    { title: "Miss Manhattan newsletter", kind: "Column", role: "Writes it", url: "https://missmanhattan.substack.com/" },
+    { title: "Her photography: drag, dance, fashion, music", kind: "Photo", role: "Took the pictures", url: "https://www.elyssamaxxgoodman.com/photography" },
+    { title: "Drag Herstory", kind: "Column", role: "Wrote the series (them.)", url: "https://www.elyssamaxxgoodman.com/writing/drag" },
+    { title: "Overlooked No More: Go-won-go Mohawk", kind: "Column", role: "Wrote it (The New York Times)", year: 2024, url: "https://www.nytimes.com/2024/11/09/obituaries/gowongo-mohawk-overlooked.html" },
+    { title: "Huge archive of drag culture takes on new urgency", kind: "Column", role: "Wrote it (CNN)", year: 2025, url: "https://www.cnn.com/2025/09/20/style/life-is-drag-rachel-rampleman" },
+    { title: "This Designer Created Iconic Costumes for 'Bride of Frankenstein'", kind: "Column", role: "Wrote it (Smithsonian)", url: "https://www.smithsonianmag.com/arts-culture/this-designer-created-iconic-costumes-for-bride-of-frankenstein-and-other-classic-monster-movies-her-mysterious-life-ended-tragically-180987608/" },
+    { title: "Drag King History of the Village and NYC", kind: "Event", role: "Spoke at it (GVSHP)", year: 2021, url: "https://www.youtube.com/watch?v=svSOGLxT9UQ" },
   ],
   // Living people baseline, run 8 Dec 2026 (daily patch): work their pages now name, sourced from Wikipedia (Rosie
   // O'Donnell: her talk show, The View, Taboo on Broadway; Barbra Streisand: Funny Girl, Live at the Bon Soir, her memoir).

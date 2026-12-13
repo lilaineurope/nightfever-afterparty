@@ -846,6 +846,10 @@ function WorkRow({ v }: { v: Ap2View }) {
                     <Link {...cardTo(shown.slug)} className="ap2-nm">
                       {shown.name}
                     </Link>
+                  ) : shown.url ? (
+                    <a href={shown.url} target="_blank" rel="noopener noreferrer" className="ap2-nm">
+                      {shown.name} ↗
+                    </a>
                   ) : (
                     <b>{shown.name}</b>
                   )}{" "}
