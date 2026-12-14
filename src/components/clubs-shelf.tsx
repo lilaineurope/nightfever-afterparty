@@ -131,7 +131,7 @@ export function ClubsShelf({ clubs, blocks }: { clubs: Club[]; blocks: ClubBlock
         Every club, street by street <small>{clubs.length} clubs</small>
       </h2>
       <p className="cc-sub">
-        Every club ever mentioned in the Afterparties, where it stood. The bigger the sticker, the
+        Every club ever mentioned in the AFTERPARTIES, where it stood. The bigger the sticker, the
         more it&rsquo;s dropped. Tap a club to step inside: every moment it comes up on the show,
         timestamped, with its own card. ♫ means you can hear a whole night there on the Jukebox.{" "}
         <Link to="/jukebox" search={{ show: "clubs" }} className="text-gold">

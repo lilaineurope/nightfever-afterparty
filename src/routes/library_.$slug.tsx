@@ -46,16 +46,32 @@ export const Route = createFileRoute("/library_/$slug")({
       path: `/library/${d.slug}`,
       title: siteTitle(`${d.name}'s Library`),
       // Within what Google shows (SEO check, 8 Dec 2026: 7 guest Libraries ran to 161-174 characters).
-      description: fitDescription(
-        `Everything in ${d.name}'s Library${d.made.length ? `: what they made` : ""}${counts.length ? `${d.made.length ? ", " : ": "}${counts.join(", ")}` : ""}`,
-        [" - pinned up like a downtown newsstand.", "."],
-      ),
+      // Health check, 14 Dec 2026: 8 guest Libraries sat in "Crawled - currently not indexed" with only counts in their
+      // description, so it names the first things they made (what people search for), then the counts.
+      description: guestLibraryDescription(d.name, d.made.map((m) => m.work.name), counts),
       // The guest's own AFTERPARTY share picture (SEO check, 8 Dec 2026: every guest Library shared the one Library picture).
       image: d.episode ? `/og/${d.episode}.jpg` : "/og/library.jpg",
     });
   },
   component: GuestLibrary,
 });
+
+/** "James St. James's Library: Party Monster, Disco Bloodbath and more they made - 18 publications, 293 cover art & posters." */
+function guestLibraryDescription(name: string, made: string[], counts: string[]): string {
+  const tail = counts.length ? ` - ${counts.join(", ")}` : "";
+  // "Freak Show (James St. James)": the card's own name, without the maker in brackets.
+  const works = [...new Set(made.map((m) => m.replace(/ \([^)]*\)$/, "")))];
+  for (const t of [`${tail}, from their Night Fever AFTERPARTY.`, `${tail}.`, "."])
+    for (let n = Math.min(3, works.length); n >= 1; n--) {
+      const names = n === 1 ? works[0]! : `${works.slice(0, n - 1).join(", ")} and ${works[n - 1]}`;
+      const lead = `${name}'s Library: ${names}${works.length > n ? " and more they made" : ""}`;
+      if (lead.length + t.length <= 158) return lead + t;
+    }
+  return fitDescription(`Everything in ${name}'s Library${counts.length ? `: ${counts.join(", ")}` : ""}`, [
+    " - pinned up like a downtown newsstand.",
+    ".",
+  ]);
+}
 
 const H2 =
   "mt-12 border-b-[3px] border-gold pb-1 text-3xl font-bold uppercase text-cream scroll-mt-24";

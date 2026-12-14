@@ -318,7 +318,7 @@ function LibraryPage() {
         )}
 
         <p className="mt-12 text-xs leading-relaxed text-muted-foreground">
-          The Library fills itself from my episode indexes, so every new Afterparty adds its
+          The Library fills itself from my episode indexes, so every new AFTERPARTY adds its
           reading. The Cover art &amp; posters shelf hangs the sleeves (Cover Art Archive), film
           posters and TV title cards (Wikipedia and Wikimedia Commons) and the real club flyers,
           tickets and invitations (Gallery 98 and 1stDibs) of the works the guests drop, each

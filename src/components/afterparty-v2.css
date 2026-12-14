@@ -251,6 +251,13 @@ html:has(.ap2) nav[aria-label="Breadcrumb"] {
   display: inline-block;
   margin-top: 6px;
 }
+/* Jukebox box footer: "+ N more" and "Flip it" side by side with a gap, never glued */
+.ap2-jbmore {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 18px;
+}
 .ap2-dark {
   display: inline-block;
   margin-top: 18px;

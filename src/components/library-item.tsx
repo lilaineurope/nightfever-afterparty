@@ -195,7 +195,7 @@ function DroppedBy({ v, name, beside, events = [], faces, story, mates = true, c
       </div>
       {v.dropped.length > DROPPED_SHOWN && (
         <button type="button" className="lit-more" onClick={() => setAll((a) => !a)} aria-expanded={all}>
-          {all ? "Show fewer" : `Show all ${v.dropped.length} Afterparties`}
+          {all ? "Show fewer" : `Show all ${v.dropped.length} AFTERPARTIES`}
         </button>
       )}
     </section>

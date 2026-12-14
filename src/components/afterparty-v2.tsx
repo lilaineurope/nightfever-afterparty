@@ -1553,6 +1553,24 @@ function LibraryJukebox({ v }: { v: Ap2View }) {
   useIso(() => {
     const fit = () => {
       const s = sleeveRef.current;
+      // Health check, 14 Dec 2026: a long name ran under the pink band (Chi Chi Valenti & Johnny Dynell, six lines) or
+      // off the sleeve (MICHELANGE·LO, XTRAVAGANZ·A, cut by its edge). The name steps down from 40px until every word
+      // fits across and the name and the clip line fit above the band.
+      const stop = s?.querySelector<HTMLElement>(".ap2-stop");
+      const big = s?.querySelector<HTMLElement>(".ap2-big");
+      if (s && stop && big) {
+        s.classList.remove("sub-low");
+        big.style.fontSize = "";
+        const edge = s.getBoundingClientRect().right - 12;
+        const tooBig = () =>
+          stop.scrollHeight > stop.clientHeight + 1 ||
+          [...big.children].some((w) => {
+            const r = document.createRange();
+            r.selectNodeContents(w);
+            return r.getBoundingClientRect().right > edge;
+          });
+        for (let fs = 40; fs > 20 && tooBig(); ) big.style.fontSize = `${(fs -= 2)}px`;
+      }
       const x = s?.querySelector<HTMLImageElement>(".ap2-xp");
       const t = s?.querySelector<HTMLElement>(".ap2-jbt");
       if (!s || !x || !t || !x.naturalWidth) return;
@@ -1717,16 +1735,18 @@ function LibraryJukebox({ v }: { v: Ap2View }) {
                     </span>
                   </div>
                 ))}
-                {n < v.clips.length && (
-                  <MoreButton all={all} hidden={v.clips.length - n} onClick={() => setAll(!all)} />
-                )}
-                <Link
-                  to="/jukebox"
-                  search={{ afterparty: v.id } as never}
-                  className="ap2-more ap2-link"
-                >
-                  Flip it: all {v.clips.length} clips →
-                </Link>
+                <div className="ap2-jbmore">
+                  {n < v.clips.length && (
+                    <MoreButton all={all} hidden={v.clips.length - n} onClick={() => setAll(!all)} />
+                  )}
+                  <Link
+                    to="/jukebox"
+                    search={{ afterparty: v.id } as never}
+                    className="ap2-more ap2-link"
+                  >
+                    Flip it: all {v.clips.length} clips →
+                  </Link>
+                </div>
               </>
             )}
             <div className="ap2-jbb">

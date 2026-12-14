@@ -14,7 +14,7 @@ export function TipBox({ className = "" }: { className?: string }) {
   return (
     <section id="tip" aria-labelledby="tip-heading" className={`scroll-mt-20 ${className}`}>
       <h2 id="tip-heading" className="sr-only">
-        Buy the Afterparty a drink
+        Buy the AFTERPARTY a drink
       </h2>
       <div className="relative w-full max-w-[400px] border-[3px] border-gold bg-card px-6 py-6 shadow-[8px_10px_0_var(--color-gold)]">
         <span
@@ -25,7 +25,7 @@ export function TipBox({ className = "" }: { className?: string }) {
         </span>
         <img src={drinkBadge} alt="" width={88} height={88} className="mx-auto block h-[88px] w-[88px] rounded-full" />
         <p className="mt-3 text-center font-[family-name:var(--font-flyer)] text-lg uppercase leading-tight">
-          Buy a drink for the Afterparty team
+          Buy a drink for the AFTERPARTY team
         </p>
         <div className="mt-4 flex border-2 border-gold text-center text-sm">
           <span className="flex-1 py-2">Once</span>

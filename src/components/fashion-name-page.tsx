@@ -36,7 +36,7 @@ function Stripes({ palette }: { palette: string[] }) {
   );
 }
 
-const afterparties = (n: number) => `${n} ${n === 1 ? "Afterparty" : "Afterparties"}`;
+const afterparties = (n: number) => `${n} ${n === 1 ? "AFTERPARTY" : "AFTERPARTIES"}`;
 
 /** The big picture: the shop's photo, the polaroid, or the shelf cover drawn big. */
 function Picture({ v }: { v: FashionPageView }) {

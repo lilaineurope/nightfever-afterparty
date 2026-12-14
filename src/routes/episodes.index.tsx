@@ -68,7 +68,7 @@ function EpisodesPage() {
             return (
               <button key={s ?? "all"} type="button" aria-pressed={on} disabled={count === 0}
                 onClick={() => setSeason(s)}
-                title={count === 0 ? "No Afterparty for this season yet" : undefined}
+                title={count === 0 ? "No AFTERPARTY for this season yet" : undefined}
                 className="season-chip rounded-full disabled:cursor-not-allowed disabled:opacity-40">
                 {s === null ? <span className="uppercase">Everything</span> : `Season ${s}`}
                 <span className="ml-1.5 text-xs text-pink">{count}</span>

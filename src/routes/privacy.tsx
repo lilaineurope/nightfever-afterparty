@@ -18,7 +18,7 @@ const atAGlance = [
   "No advertising trackers are loaded on this site. Visits are counted anonymously with GoatCounter and Cloudflare Web Analytics, without cookies.",
   "No cookies are set for tracking, profiling or personalisation.",
   "Nothing is ever sold or shared with advertisers.",
-  "The Afterparty newsletter stores your address only if you tick the consent box.",
+  "The AFTERPARTY newsletter stores your address only if you tick the consent box.",
   "Every newsletter email carries a one-click unsubscribe link.",
   "Guestbook notes show only the name, place and note you choose to share, after I've read them - and come down whenever you ask.",
 ];
@@ -49,7 +49,7 @@ function PrivacyPage() {
             to="/"
             className="text-xs font-medium uppercase tracking-[0.2em] text-gold transition hover:text-pink"
           >
-            &larr; Night Fever Afterparty
+            &larr; Night Fever AFTERPARTY
           </Link>
           <h1 className="mt-6 text-4xl font-bold leading-[1] tracking-tight text-cream text-glow sm:text-5xl">
             Privacy Policy
@@ -229,7 +229,7 @@ function PrivacyPage() {
             </p>
             <p>
               <strong className="text-cream">Email address.</strong> If you
-              tick the consent box on the &ldquo;Join the Afterparty&rdquo;
+              tick the consent box on the &ldquo;Join the AFTERPARTY&rdquo;
               form and subscribe, your email address is stored together with
               the exact time you agreed. It is used only to send the
               newsletter: episode reminders, guest highlights and fan notes.
@@ -256,7 +256,7 @@ function PrivacyPage() {
             </p>
             <p>
               <strong className="text-cream">Remembered in your own browser.</strong>{" "}
-              The Wardrobe remembers which style you picked (Afterparty or
+              The Wardrobe remembers which style you picked (AFTERPARTY or
               Clueless) in your browser&rsquo;s own storage, so it opens the
               same way next time. The &ldquo;Find me, borrow me&rdquo; and
               &ldquo;Find me, buy me&rdquo; boxes on a Library item&rsquo;s page guess

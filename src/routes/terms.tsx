@@ -48,7 +48,7 @@ function TermsPage() {
             to="/"
             className="text-xs font-medium uppercase tracking-[0.2em] text-gold transition hover:text-pink"
           >
-            &larr; Night Fever Afterparty
+            &larr; Night Fever AFTERPARTY
           </Link>
           <h1 className="mt-6 text-4xl font-bold leading-[1] tracking-tight text-cream text-glow sm:text-5xl">
             Terms &amp; Conditions
