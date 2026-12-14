@@ -2209,6 +2209,7 @@ export const MEMORIAM: Record<string, Memoriam> = {
       { id: "KzZkVGCY5rY", title: "The Gospel According to André - trailer" },
       { id: "EFbHZ0fi328", title: "The Gospel According to André - New York society" },
     ],
+    playlist: "https://www.youtube.com/playlist?list=PLQPkSTef8Pzo",
     said: [
       { episode: "s02e01", who: "Michelle Visage", time: "00:32:21", quote: "The judges were like Marc Jacobs and people like that, judging this Love Ball. And I remember André Leon Talley and Leigh Bowery." },
       { episode: "s02e03", who: "Susanne Bartsch", time: "00:42:39", quote: "The panel of judges was all celebs: Cindy Crawford, Jean-Paul Gaultier, Iman, André Leon Talley. They were all notable people." },
@@ -2241,6 +2242,7 @@ export const MEMORIAM: Record<string, Memoriam> = {
       { id: "uwq_zQQ2BgU", title: "Antonio Lopez in 1986 (Videofashion)" },
       { id: "aVd8Kgxy4io", title: "Antonio Lopez 1970: Sex Fashion & Disco - trailer" },
     ],
+    playlist: "https://www.youtube.com/playlist?list=PLJiPgJr1TElo",
     said: [
       { episode: "s01e10", who: "Joey Arias", time: "00:13:13", quote: "It was Antonio Lopez who became the artistic director in '76, '77, and he would put Pat Cleveland, Jerry Hall, in the window to model the look. So that became the first windows of Fiorucci with live mannequins. No one ever saw that before." },
       { episode: "s01e10", who: "Joey Arias", time: "00:57:56", quote: "I remember Antonio Lopez was one of the art directors for the opening. We were in the front, with Fiorucci, all the Italians, squashing with Antonio trying to get in. And when they opened the velvet rope, we were the first ones walking in. It was like the Palace of Versailles." },
@@ -2273,6 +2275,7 @@ export const MEMORIAM: Record<string, Memoriam> = {
       { id: "b1f9NXNPwsQ", title: "Polyester (1981) - trailer" },
       { id: "E-lJjOY48hk", title: "Edith Massey interviewed, and a song" },
     ],
+    playlist: "https://www.youtube.com/playlist?list=PLO25s_dXYApU",
     workVideos: {
       "Pink Flamingos": "z1DU0Vs2pq0",
       "Polyester": "b1f9NXNPwsQ",
@@ -2309,6 +2312,7 @@ export const MEMORIAM: Record<string, Memoriam> = {
       { id: "U5wuwngAXGA", title: "Holly Woodlawn interviewed" },
       { id: "je9_7Mjs4IA", title: "Holly on The Joan Rivers Show (1993)" },
     ],
+    playlist: "https://www.youtube.com/playlist?list=PLGtnYFECVpA8",
     workVideos: {
       "Trash": "zEDmwUxndqI",
       "Women in Revolt": "qgifLGWfaH8",
@@ -2402,6 +2406,7 @@ export const MEMORIAM: Record<string, Memoriam> = {
       { id: "wBqsMnKUP6A", title: "Allan Carr in one of his last interviews" },
       { id: "6jC7ltHHsek", title: "The Fabulous Allan Carr (2018) - trailer" },
     ],
+    playlist: "https://www.youtube.com/playlist?list=PLOIj_hVowvfA",
     workVideos: {
       "Grease": "PszLxP38Sjc",
     },
@@ -2500,6 +2505,7 @@ export const MEMORIAM: Record<string, Memoriam> = {
       { id: "uS9hfBF1Gb8", title: "Steve Strange and the Blitz Club (Soul Boys of the Western World)" },
       { id: "uJZ5iB42o7Y", title: "Steve Strange on Good Morning Britain (1983)" },
     ],
+    playlist: "https://www.youtube.com/playlist?list=PLOJH73SUlCfQ",
     workVideos: {
       "Fade to Grey": "UMPC8QJF6sI",
     },
@@ -2536,6 +2542,7 @@ export const MEMORIAM: Record<string, Memoriam> = {
       { id: "qgifLGWfaH8", title: "Women in Revolt (1971) - trailer" },
       { id: "jkSeQ_xCKzU", title: "Beautiful Darling (2010) - trailer" },
     ],
+    playlist: "https://www.youtube.com/playlist?list=PLe4jIuTM2MrI",
     workVideos: {
       "Women in Revolt": "qgifLGWfaH8",
     },
@@ -2572,6 +2579,7 @@ export const MEMORIAM: Record<string, Memoriam> = {
       { id: "PJWIylD7xqA", title: "Wojnarowicz (2020) - official trailer" },
       { id: "ZvWBZjOZyio", title: "History Keeps Me Awake at Night, Whitney Museum" },
     ],
+    playlist: "https://www.youtube.com/playlist?list=PLaAb3Mi0VQu4",
     said: [
       { episode: "s02e07", who: "Jenny Talia", time: "00:13:29", quote: "My mother worked with one of her friends. I think it was Pier 30, I'm going to forget which pier it was, David Wojnarowicz, the pier that he had. Artists kind of just took it over. My mother did a whole project there and created Andy Warhol in a casket with an IV of Campbell Soup." },
       { episode: "s01e10", who: "Fenton Bailey", time: "01:07:41", quote: "Have you seen the Wojnarowicz film? We need to send you the David Wojnarowicz film. I would really like for you to see it." },
@@ -2627,6 +2635,7 @@ export const MEMORIAM: Record<string, Memoriam> = {
       { id: "SCE57bwb27M", title: "Frankie Knuckles - Your Love" },
       { id: "GSkr53xfFwg", title: "Frankie Knuckles - The Whistle Song" },
     ],
+    playlist: "https://www.youtube.com/playlist?list=PLScFGf6cV_SY",
     workVideos: {
       "Frankie Knuckles – 'Your Love'": "SCE57bwb27M",
       "Frankie Knuckles – 'The Whistle Song'": "GSkr53xfFwg",
