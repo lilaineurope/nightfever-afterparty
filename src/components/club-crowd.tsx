@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { LevelList } from "@/components/level-columns";
 import { Link } from "@tanstack/react-router";
 import { Timestamp } from "@/components/episode-player";
 import { EntityLink } from "@/components/entity-link";
@@ -75,22 +76,32 @@ export function ClubCrowd({
           <h3 className={h4}>
             Told us about it · {c.told.length} {c.told.length === 1 ? "guest" : "guests"}
           </h3>
-          <ul className="mt-2">{c.told.slice(0, FIRST).map(row)}</ul>
-          {c.told.length > FIRST && (
-            <details className="group">
-              <summary className="cursor-pointer list-none font-sans text-xs font-semibold text-pink hover:text-[#111]">
-                <span className="group-open:hidden">
-                  + {c.told.length - FIRST} more:{" "}
-                  {c.told
-                    .slice(FIRST, FIRST + 3)
-                    .map((t) => t.guest)
-                    .join(", ")}
-                  {c.told.length > FIRST + 3 ? "..." : ""}
-                </span>
-                <span className="hidden group-open:inline">Show fewer</span>
-              </summary>
-              <ul className="mt-1">{c.told.slice(FIRST).map(row)}</ul>
-            </details>
+          {story ? (
+            // Beside the club's story (balanced columns, baseline Lisa 14 Dec 2026): the guests' lines stop level with the
+            // story and "+ N more" opens the rest in place; stacked on a phone, the first FIRST show.
+            <LevelList className="mt-2" stacked={FIRST} minRows={3}>
+              {c.told.map(row)}
+            </LevelList>
+          ) : (
+            <>
+              <ul className="mt-2">{c.told.slice(0, FIRST).map(row)}</ul>
+              {c.told.length > FIRST && (
+                <details className="group">
+                  <summary className="cursor-pointer list-none font-sans text-xs font-semibold text-pink hover:text-[#111]">
+                    <span className="group-open:hidden">
+                      + {c.told.length - FIRST} more:{" "}
+                      {c.told
+                        .slice(FIRST, FIRST + 3)
+                        .map((t) => t.guest)
+                        .join(", ")}
+                      {c.told.length > FIRST + 3 ? "..." : ""}
+                    </span>
+                    <span className="hidden group-open:inline">Show fewer</span>
+                  </summary>
+                  <ul className="mt-1">{c.told.slice(FIRST).map(row)}</ul>
+                </details>
+              )}
+            </>
           )}
         </>
       )}
@@ -136,7 +147,7 @@ export function ClubCrowd({
       </p>
 
       {story ? (
-        <div className="grid gap-x-12 md:grid-cols-2">
+        <div className="grid gap-x-12 md:grid-cols-2" data-level>
           <div>{story}</div>
           <div>{body}</div>
         </div>

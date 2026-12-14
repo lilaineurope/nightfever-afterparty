@@ -1,4 +1,5 @@
 import { isValidElement, useEffect, useRef, useState, type ReactNode } from "react";
+import { LevelTrim } from "@/components/level-columns";
 
 /** A piece of a long pile (People, rooms & nights...) that may sit in the other column from the piece before it. When it
  *  does, its column shows `head` again above it, so the reader still knows what the boxes are. */
@@ -40,6 +41,14 @@ const contHead = (b: ReactNode): ReactNode | null =>
  *  order), so a phone reads one column top to bottom.
  *  `pinRight` (a block index) always opens the right column on desktop - the official site box on living person pages (Lisa,
  *  13 Dec 2026, option B: "top of the story box's right column") - and keeps its reading-order place on phones. */
+/** A section's full height: what shows, plus what a balanced list inside it has folded behind "more" (LevelList). */
+const fullHeight = (el: HTMLElement | null | undefined) => {
+  if (!el) return 0;
+  let h = el.offsetHeight;
+  for (const l of el.querySelectorAll<HTMLElement>("[data-level-extra]")) h += Number(l.dataset["levelExtra"]) || 0;
+  return h;
+};
+
 export function SplitColumns({ blocks, pinRight }: { blocks: ReactNode[]; pinRight?: number | undefined }) {
   const n = Math.min(blocks.length, 16);
   const pin = pinRight !== undefined && pinRight > 0 && pinRight < n ? pinRight : -1;
@@ -53,15 +62,23 @@ export function SplitColumns({ blocks, pinRight }: { blocks: ReactNode[]; pinRig
     if (pin > 0) m |= 1 << pin;
     return m;
   });
+  // BALANCED COLUMNS (baseline, Lisa 14 Dec 2026: "balance columns out with 'more'"): when the story alone is still longer
+  // than everything in the right column, it folds its last lines behind "+ N more" (LevelList) by this many pixels.
+  const [trim, setTrim] = useState(0);
   useEffect(() => {
     const measure = () => {
-      if (window.innerWidth < 768 || n < 2) return;
-      const hs = refs.current.slice(0, n).map((el) => el?.offsetHeight ?? 0);
+      if (window.innerWidth < 768 || n < 2) {
+        setTrim(0);
+        return;
+      }
+      const hs = refs.current.slice(0, n).map(fullHeight);
       const headH = 40; // a repeated pile heading
       const gap = 24;
       let best = right;
       let bestMax = Infinity;
       let bestDiff = Infinity;
+      let bestLeft = 0;
+      let bestRight = 0;
       // Block 0 (the story) stays left, so only the other blocks are switched.
       for (let mask = 0; mask < 1 << n; mask += 2) {
         if (pin > 0 && !(mask & (1 << pin))) continue;
@@ -90,9 +107,15 @@ export function SplitColumns({ blocks, pinRight }: { blocks: ReactNode[]; pinRig
           best = mask;
           bestMax = max;
           bestDiff = diff;
+          bestLeft = l;
+          bestRight = r;
         }
       }
       if (best !== right) setRight(best);
+      // The story opens the left column; only a balanced story list can give up lines.
+      const canTrim = !!refs.current[0]?.querySelector("[data-level-extra]");
+      const over = canTrim && bestRight > 0 && bestLeft - bestRight > 24 ? Math.round(bestLeft - bestRight) : 0;
+      setTrim((t) => (Math.abs(t - over) > 4 ? over : t));
     };
     measure();
     window.addEventListener("resize", measure);
@@ -123,7 +146,7 @@ export function SplitColumns({ blocks, pinRight }: { blocks: ReactNode[]; pinRig
           refs.current[i] = el;
         }}
       >
-        {blocks[i]}
+        {i === 0 ? <LevelTrim.Provider value={trim}>{blocks[i]}</LevelTrim.Provider> : blocks[i]}
       </div>
     </div>
   );

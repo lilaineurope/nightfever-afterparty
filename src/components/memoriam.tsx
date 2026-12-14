@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { LevelList } from "@/components/level-columns";
 import { pileChunks, SplitColumns } from "@/components/split-columns";
 import { Link } from "@tanstack/react-router";
 import { Timestamp } from "@/components/episode-player";
@@ -84,7 +85,7 @@ export function MemoriamSections({ m, name, faces, side, polaroid, official, wor
           blocks={[
             <div key="story">
               <h2 className={h}>{first}'s story</h2>
-              <ol className="mt-4 space-y-3 border-l border-gold/40 pl-5">
+              <LevelList as="ol" className="mt-4 space-y-3 border-l border-gold/40 pl-5" moreClass="level-more mt-2">
                 {storyWithScene(m.timeline, ownMoments(scene)).map((row, i) => row.ev ? (
                   // "On the scene timeline" merged into the story on every people page (Lisa, 13 Dec 2026, Leigh Bowery: "we need to
                   // merge On the scene timeline and story for people pages, like leigh bowery apply for all"): each moment at its year.
@@ -98,7 +99,7 @@ export function MemoriamSections({ m, name, faces, side, polaroid, official, wor
                     <span className="font-semibold text-foreground">{row.t![0]}</span> · <span className="text-card-foreground/80"><EntityText text={row.t![1]} self={name} story /></span>
                   </li>
                 ))}
-              </ol>
+              </LevelList>
             </div>,
             m.liftedUp.length > 0 && (
               <div key="lifted">

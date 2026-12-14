@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { LevelList } from "@/components/level-columns";
 import { clubYears } from "@/lib/club-years";
 import { Link } from "@tanstack/react-router";
 import { NamePile } from "@/components/name-pile";
@@ -42,13 +43,15 @@ export function ClubProfileSections({ c, name, slug, night, storyInHead, wall, s
   const story = (
     <>
       <h3 className={`${h} mt-7`}>{possessive(name)} story</h3>
-      <ol className="mt-4 space-y-3 border-l-2 border-pink/50 pl-5">
+      {/* Balanced columns (baseline, Lisa 14 Dec 2026): beside On the list, a longer story keeps at least 3 lines and
+          folds the rest behind "+ N more". */}
+      <LevelList as="ol" className="mt-4 space-y-3 border-l-2 border-pink/50 pl-5" moreClass="level-more mt-2" minRows={3}>
         {c.timeline.map(([y, t], i) => (
           <li key={i} className="text-sm">
             <span className="font-semibold">{y}</span> · <span className="text-[#333]"><EntityText text={t} self={name} story /></span>
           </li>
         ))}
-      </ol>
+      </LevelList>
       <p className="mt-5 flex flex-wrap gap-x-5 gap-y-2 font-sans text-sm font-semibold">
         {c.timelineEvent && (
           <Link to="/timeline" hash={`ev-${c.timelineEvent}`} className="text-[#111] hover:text-pink">On the Timeline &rarr;</Link>

@@ -3023,6 +3023,11 @@ a.look-slides-open { text-decoration: none; }
 .zine .zine-name { font: inherit; letter-spacing: inherit; margin: 0; }
 .zine-conn-more h2 { display: none; }
 
+/* BALANCED COLUMNS (baseline, Lisa 14 Dec 2026): the "+ N more" / "less" under a list that was cut to end level with the
+   column beside it (src/components/level-columns.tsx). Same look as the AFTERPARTY pages' more button. */
+.level-more { display: inline-block; margin-top: 6px; color: var(--color-pink); font-family: var(--font-mono-body); font-size: 12.5px; cursor: pointer; }
+.level-more:hover { text-decoration: underline; }
+
 /* PUBLICATION PAGES (Lisa, 14 Dec 2026, option C "one column with a fact rail" - magazines, newspapers, columns and
    articles; PubSections in src/components/library-item.tsx). A wide main column and a rail of ruled boxes beside it. */
 .lit-pub-cols { display: grid; gap: 44px; }
