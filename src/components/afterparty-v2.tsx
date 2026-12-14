@@ -33,6 +33,7 @@ import "./afterparty-v2.css";
 import { FilmFrame, LpCover, MailCover } from "@/components/media-covers";
 import { OfficialSiteBox, livingAsk } from "@/components/official-site";
 import { LevelList, useLevelFit } from "@/components/level-columns";
+import { StreetSign } from "@/components/street-sign";
 
 type Tab = "who" | "timeline" | "timestamp";
 
@@ -56,17 +57,9 @@ function Nm({ n, className = "" }: { n: Ap2Name; className?: string }) {
 }
 
 function Face({ src, src2, label }: { src?: string | undefined; src2?: string | undefined; label: string }) {
-  const ini = label
-    .replace(/\(.*?\)/g, "")
-    .split(/\s+/)
-    .filter((w) => /^[A-Z]/.test(w))
-    .map((w) => w[0])
-    .join("")
-    .slice(0, 2)
-    .toUpperCase();
   return (
     <span className={src2 ? "ap2-face two" : "ap2-face"}>
-      {src ? <img src={src} alt="" loading="lazy" decoding="async" /> : <i>{ini}</i>}
+      {src ? <img src={src} alt="" loading="lazy" decoding="async" /> : <StreetSign name={label} />}
       {src && src2 ? <img src={src2} alt="" loading="lazy" decoding="async" /> : null}
     </span>
   );

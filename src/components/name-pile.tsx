@@ -3,6 +3,7 @@ import { Link } from "@tanstack/react-router";
 import { EntityLink } from "@/components/entity-link";
 import { linkToSlug, useLinks } from "@/lib/link-index";
 import { TicketPhoto } from "@/components/club-ticket";
+import { StreetSign } from "@/components/street-sign";
 
 const chip = "rounded-full border border-border bg-secondary px-3 py-1 text-xs text-secondary-foreground transition hover:border-pink hover:bg-pink hover:text-pink-foreground";
 
@@ -262,7 +263,7 @@ function Face({
 }
 
 /** What a name without a picture is, for its placeholder box (living people baseline, Lisa 9 Dec 2026: the round chips
- *  "get turned into the standard box"): a person = initials on paper (Lisa, 4 Dec 2026); a club = a photo ticket with no
+ *  "get turned into the standard box"): a person = the New York street sign with their name (Lisa, 14 Dec 2026); a club = a photo ticket with no
  *  photo yet; a place = the map tag with its pink pin; a night or event = a typed pink flyer; a work = a typed cover. */
 export type BlankKind = "person" | "club" | "place" | "event" | "work";
 
@@ -325,9 +326,8 @@ function Blank({ name, i, kind = "person", uniform = false }: { name: string; i:
         <span className="line-clamp-3 break-words bg-[#111] px-1 py-0.5 text-left font-[family-name:var(--font-flyer)] uppercase leading-[1.05] text-white" style={{ fontSize: fitType(name, 11) }}>{name}</span>
       </span>
     ) : (
-      <span className="flex aspect-square w-full items-center justify-center bg-[#ece6dc] font-[family-name:var(--font-flyer)] text-2xl text-[#111]/45 transition-colors group-hover:text-pink">
-        {initialsOf(name)}
-      </span>
+      // A person with no free photo: the New York street sign with their name (Lisa, 14 Dec 2026), never initials.
+      <StreetSign name={name} className="w-full" />
     );
   return (
     <span className={uniform ? FRAME_U : FRAME}>
