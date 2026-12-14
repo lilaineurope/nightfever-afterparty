@@ -18,7 +18,11 @@ export type WrittenBy = {
   by: string;
   /** Co-writer, editor, photographer... after the name: "with Jeff Copeland". */
   with?: string;
-  role: "Wrote it" | "Photographs";
+  role: "Wrote it" | "Photographs" | "Edited it";
+  /** A book ABOUT someone on the site, by a writer with no page of their own (Lisa, 14 Dec 2026, Leigh Bowery: "we should
+   *  also add books about leigh bowery"): the A–Z name of who it is about. Their page lists it ("About him") and the book's
+   *  page shows where they come up on the show and plays their videos. */
+  about?: string;
   year: number;
   publisher: string | null;
   isbn?: string;
@@ -27,6 +31,22 @@ export type WrittenBy = {
 };
 
 export const WRITTEN_BY: WrittenBy[] = [
+  // Books about Leigh Bowery (Lisa, 14 Dec 2026: "we shold also add books about leigh bowery"). Facts from the publishers'
+  // and booksellers' own listings, checked 14 Dec 2026: Artbook | D.A.P. (Violette 1998), Google Books (Greer 2002), Texas
+  // A&M library catalogue (Take a Bowery 2003; Hannover 2008), Kehrer Verlag, Live Art Development Agency (Urquhart's
+  // Leigh-zine for the Vienna show, 2012), Abrams (Tate 2025), Smith Street Books via Rizzoli (Dress Up 2025), University of
+  // Chicago Press (Vranou 2025), Thames & Hudson (Sue Tilley's book, first out 1997 with Hodder & Stoughton; the ISBN is the
+  // 2025 Thames & Hudson edition, the one in print). Fergus Greer's bigger "Leigh Bowery: Complete Looks" (Thames & Hudson)
+  // is announced for May 2027: add it once it is out.
+  { name: "Leigh Bowery – Robert Violette", title: "Leigh Bowery", by: "Robert Violette", with: "(ed.), with Hilton Als and Boy George", role: "Edited it", about: "Leigh Bowery", year: 1998, publisher: "Violette Editions", isbn: "9781900828048", inPrint: false },
+  { name: "Leigh Bowery: The Life and Times of an Icon (Sue Tilley)", title: "Leigh Bowery: The Life and Times of an Icon", by: "Sue Tilley", role: "Wrote it", about: "Leigh Bowery", year: 1997, publisher: "Hodder & Stoughton", isbn: "9780500298558", inPrint: true },
+  { name: "Leigh Bowery Looks (Fergus Greer)", title: "Leigh Bowery Looks: Photographs 1988-1994", by: "Fergus Greer", role: "Photographs", about: "Leigh Bowery", year: 2002, publisher: "Violette Editions", isbn: "9781900828192" },
+  { name: "Take a Bowery – MCA Sydney", title: "Take a Bowery: The Art and (Larger Than) Life of Leigh Bowery", by: "Vivienne Webb", with: "(ed.), Museum of Contemporary Art, Sydney", role: "Edited it", about: "Leigh Bowery", year: 2003, publisher: "Museum of Contemporary Art", isbn: "9781875632909" },
+  { name: "Leigh Bowery: Beautified Provocation", title: "Leigh Bowery: Beautified Provocation", by: "Ute Stuffer", with: "and René Zechlin (eds), Kunstverein Hannover", role: "Edited it", about: "Leigh Bowery", year: 2008, publisher: "Kehrer Verlag", isbn: "9783868280333" },
+  { name: "Leigh! – Donald Urquhart", title: "Leigh!", by: "Donald Urquhart", role: "Wrote it", about: "Leigh Bowery", year: 2012, publisher: null },
+  { name: "Leigh Bowery – Tate Modern", title: "Leigh Bowery", by: "Fiontán Moran", with: "(ed.), Tate Modern", role: "Edited it", about: "Leigh Bowery", year: 2025, publisher: "Tate Publishing", isbn: "9781849769587", inPrint: true },
+  { name: "Dress Up Leigh Bowery", title: "Dress Up Leigh Bowery: A Paper Doll Book", by: "Nicola Rainbird", with: "(Nicola Bowery), illustrated by Daniel Clarke", role: "Wrote it", about: "Leigh Bowery", year: 2025, publisher: "Smith Street Books", isbn: "9781923239234", inPrint: true },
+  { name: "Leigh Bowery: Performative Costuming and Live Art", title: "Leigh Bowery: Performative Costuming and Live Art", by: "Sofia Vranou", role: "Wrote it", about: "Leigh Bowery", year: 2025, publisher: "Intellect", isbn: "9781835951132", inPrint: true },
   // Ross Bleckner's two books (Lisa, 13 Dec 2026: "can you find more work from ross"), both Edgewise Press, facts from the
   // publisher's own pages: his writings 1972-2007 (with the 1979 Artforum essay "Transcendent Anti-Fetishism") and a collage
   // of his New York Times clippings.

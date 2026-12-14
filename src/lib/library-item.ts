@@ -13,6 +13,8 @@ export type WriterView = {
   episodeId?: string | undefined;
   polaroid?: string | undefined;
   role?: string | undefined;
+  /** A book about someone on the site, by a writer with no page: who it is about (the moments and polaroid are theirs). */
+  about?: { name: string; slug: string; episodeId?: string | undefined } | undefined;
   moments: { episodeId: string; short: string; guest: string; time: string; context: string; mentions: number }[];
 };
 export type ShelfMate = { slug: string; name: string; design: CoverDesign; eps: string[] };

@@ -179,6 +179,8 @@ function build(): Index {
   for (const w of WRITTEN_BY) {
     const slug = slugify(w.name);
     if (libraryBySlug.has(slug)) add(w.by, { slug, name: w.name }, w.role, w.year);
+    // ...and on the page of who a book is about (Lisa, 14 Dec 2026: books about Leigh Bowery).
+    if (w.about && libraryBySlug.has(slug)) add(w.about, { slug, name: w.name }, "About him", w.year);
   }
   // Diaries and journals: the keeper.
   for (const [slug, d] of Object.entries(DIARY_PAGES)) if (libraryBySlug.has(slug)) add(d.keeper, { slug, name: slug }, "Kept it");

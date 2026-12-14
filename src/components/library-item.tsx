@@ -224,10 +224,23 @@ function WriterOnShow({ v }: { v: LibraryItemView }) {
       <div className="lit-writer mt-5">
         {w.polaroid && <img src={w.polaroid} alt="" width={240} height={240} loading="lazy" decoding="async" className="lit-writer-pol" />}
         <div className="min-w-0">
-          <p className="lit-drop-line">{w.role === "Photographs" ? "Photographed by" : "Written by"}</p>
+          <p className="lit-drop-line">{w.role === "Photographs" ? "Photographed by" : w.role === "Edited it" ? "Edited by" : "Written by"}</p>
           {who}
+          {w.about && (
+            // A book about someone on the site (Lisa, 14 Dec 2026, books about Leigh Bowery): the moments are theirs.
+            <>
+              <p className="lit-drop-line">about</p>
+              {w.about.episodeId ? (
+                <Link to={episodePath(w.about.episodeId as never)} className="lit-drop-who">{w.about.name}</Link>
+              ) : (
+                <Link to="/explore/$slug" params={{ slug: w.about.slug }} className="lit-drop-who">{w.about.name}</Link>
+              )}
+            </>
+          )}
           <p className="lit-drop-line">
-            {w.moments.length > 0
+            {w.about && w.moments.length > 0
+              ? <>who comes up in {new Set(w.moments.map((m) => m.episodeId)).size} Afterpart{new Set(w.moments.map((m) => m.episodeId)).size === 1 ? "y" : "ies"}:</>
+              : w.moments.length > 0
               ? <>comes up in {new Set(w.moments.map((m) => m.episodeId)).size} Afterpart{new Set(w.moments.map((m) => m.episodeId)).size === 1 ? "y" : "ies"}:</>
               : <>No guest has talked about this book or its writer yet.</>}
           </p>

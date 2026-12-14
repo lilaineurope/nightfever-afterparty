@@ -13,6 +13,7 @@ import { BOOK_CREDITS, CREDIT_ORDER } from "@/data/book-credits";
 import { ITEM_STORIES } from "@/data/item-stories";
 import { PRESS, PRESS_HISTORY, PUBLISHERS } from "@/data/publication-facts";
 import { WRITTEN_BY } from "@/data/written-by";
+import { MEMORIAM } from "@/data/memoriam";
 import { BOOK_FACTS_EXTRA } from "@/data/book-facts-extra";
 import { episodeById, stageName } from "@/data/episodes";
 import { polaroidThumb } from "@/lib/polaroids";
@@ -100,13 +101,19 @@ function writerView(e: Entity, dropped: DroppedBy[]): WriterView | null {
   const w = writtenBy[e.slug];
   if (!w || dropped.length > 0) return null;
   const p = entityFor(w.by);
-  if (!p) return { name: w.by, moments: [] };
-  const ep = afterpartyOf(p);
-  const moments = p.refs
+  // A book about someone on the site whose writer has no page (Lisa, 14 Dec 2026: books about Leigh Bowery): the moments
+  // are where the person it is about comes up, under their polaroid.
+  const s = !p && w.about ? entityFor(w.about) : undefined;
+  if (!p && !s) return { name: w.by, role: w.role, moments: [] };
+  const who = (p ?? s)!;
+  const ep = afterpartyOf(who);
+  const moments = who.refs
     .filter((r) => r.episode)
     .map((r) => ({ episodeId: r.episode as string, short: episodeShort(r.episode as string), guest: stageName(episodeById(r.episode as string).guest), time: r.time, context: r.context, mentions: r.mentions }))
     .sort((a, b) => a.episodeId.localeCompare(b.episodeId) || a.time.localeCompare(b.time));
-  return { name: p.name, slug: p.slug, episodeId: ep, polaroid: ep ? guestPolaroid(ep) : PERSON_PORTRAITS[p.slug]?.polaroid, role: w.role, moments };
+  const polaroid = ep ? guestPolaroid(ep) : PERSON_PORTRAITS[who.slug]?.polaroid;
+  if (!p) return { name: w.by, role: w.role, about: { name: who.name, slug: who.slug, episodeId: ep }, polaroid, moments };
+  return { name: p.name, slug: p.slug, episodeId: ep, polaroid, role: w.role, moments };
 }
 
 /** The writer's own videos in our playlists (the clips filed under their name). */
@@ -342,6 +349,9 @@ export function libraryItemView(e: Entity): LibraryItemView | null {
     }
   const writer = writerView(e, dropped);
   if (writer?.slug && trailers.length === 0) trailers.push(...writerJukebox(writer.slug, writer.name));
+  // A book about an In memoriam person: their own "<first> on film" videos play, as a film about the book would.
+  if (writer?.about && trailers.length === 0 && about.length === 0)
+    for (const v of (MEMORIAM[writer.about.slug]?.videos ?? []).slice(0, 6)) about.push({ id: v.id, title: v.title, label: writer.about.name, episodeId: "", short: writer.about.name, kind: "about" });
   trailers.unshift(...about);
   const quotes = (ITEM_QUOTES[e.slug] ?? []).map((q) => ({ ...q, episodeId: q.episode, short: episodeShort(q.episode), polaroid: guestPolaroid(q.episode) }));
   const conns = connections(e, shelf);
