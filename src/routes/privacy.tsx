@@ -304,9 +304,10 @@ function PrivacyPage() {
               names appear only as ordinary links. The trailer Jukebox on Library
               and film pages works exactly like the Jukebox&rsquo;s video buttons.
               A few In memoriam pages have a &ldquo;From @&hellip;&rdquo; box with
-              posts from an Instagram account: each post loads Instagram&rsquo;s
-              own embed (instagram.com) only after you press it or &ldquo;Show
-              all&rdquo;. Before that nothing loads from Instagram; from then on
+              posts from an Instagram account, or show those posts at the end of
+              a looks slide show: each post loads Instagram&rsquo;s own embed
+              (instagram.com) only after you press it, &ldquo;Show all&rdquo; or
+              &ldquo;Show the posts&rdquo;. Before that nothing loads from Instagram; from then on
               Instagram&rsquo;s (Meta&rsquo;s) privacy policy applies to those
               posts and Instagram may set its own cookies.
             </p>
