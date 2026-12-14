@@ -24,7 +24,7 @@ export function GuestEpisodeLinks({ guest, className = "" }: { guest: Guest; cla
           to={episodePath(indexed.id)}
           className="inline-flex items-center gap-2 rounded-xl border-2 border-pink bg-pink px-5 py-2.5 text-sm font-semibold text-pink-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pink"
         >
-          Afterparty &rarr;
+          AFTERPARTY &rarr;
         </Link>
       )}
       <a

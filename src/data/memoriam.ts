@@ -5,6 +5,7 @@
 
 import type { MusicPicture } from "@/data/person-profiles";
 import type { LookShow } from "@/components/dress-box";
+import type { Slot } from "@/data/fashion-slots";
 
 export type MemoriamQuote = {
   episode: string; // episode id, e.g. "s04e10"
@@ -15,6 +16,26 @@ export type MemoriamQuote = {
   context?: string;
   /** Kept behind the wall's "more quotes" button so the three columns stay even (Lisa, 13 Dec 2026, RuPaul). */
   more?: boolean;
+};
+
+/** One look on an In memoriam page's lookbook (Lisa, 13 Dec 2026, Leigh Bowery: "collect all looks"): when and what it was,
+ *  who made it and where it was worn, its story, and the film where it can be seen (start at hh:mm:ss). Typed cards only -
+ *  no drawn pictures of a look. */
+export type MemoriamLook = {
+  year: string;
+  name: string;
+  made?: string;
+  where?: string;
+  text: string;
+  video?: { id: string; title: string; start?: string };
+  source?: string;
+  /** The pieces by Wardrobe rail, only what the look's story names (Lisa, 13 Dec 2026, Leigh Bowery: "start building the
+   *  wardrobe"; she picked "pieces per look + Wardrobe"). They show on the open look and dress the Wardrobe (src/data/closet.ts). */
+  pieces?: { slot: Slot; label: string; hex?: string; full?: boolean }[];
+  /** A real photo of the look behind its card (Lisa, 13 Dec 2026: "add pictures of looks in the background of the boxes"):
+   *  a file in src/assets/music-pictures, free to use or used with the photographer's yes, credited on the open look.
+   *  `focus` is the CSS background position (default "center 25%", the face and shoulders). The server fills `src`. */
+  picture?: { file: string; credit: string; alt: string; focus?: string; src?: string | undefined };
 };
 
 export type Memoriam = {
@@ -40,6 +61,8 @@ export type Memoriam = {
   /** A work card's ▶ (a video of On film): the work list sits next to On film under the story box on every In memoriam page
    *  with both (Lisa, 13 Dec 2026, Marlene Dietrich first, then "apply to all"). */
   workVideos?: Record<string, string>;
+  /** "Leave a note" moves to the foot of the page, right above the map (Lisa, 13 Dec 2026, Leigh Bowery: "move message leigh box to the bottom"). */
+  noteAtBottom?: boolean;
   memorial?: { label: string; href: string };
   // "Read more" on the name card instead of the Google search, when there is no Wikipedia article (Lisa, 4 Nov 2026).
   readMore?: { label: string; href: string };
@@ -48,6 +71,8 @@ export type Memoriam = {
   /** A designer look made for them, shown with REAL photos only (Lisa, 13 Dec 2026, Marlene Dietrich: "include elektrocouture
    *  marlene dress"): a heading, a few lines of its story (names link) and the pictures, each a file in src/assets/music-pictures
    *  with its caption and credit - the same prints and big view as "<first> in pictures" on music pages. */
+  /** "<first>'s looks" (Lisa, 13 Dec 2026, Leigh Bowery): the lookbook box, LooksBox in src/components/looks-box.tsx. */
+  looks?: MemoriamLook[];
   look?: {
     heading: string;
     text: string;
@@ -84,6 +109,18 @@ export const MEMORIAM: Record<string, Memoriam> = {
     ],
     liftedUp: [],
     rooms: ["House of Xtravaganza", "Sound Factory", "Paris Is Burning"],
+    // On film (Lisa, 13 Dec 2026: "combine 'xxx work' of people with a video box next to it, like we did with marlene. apply
+    // to all"): work beside On film. Embeddable, checked with YouTube oEmbed 13 Dec 2026.
+    videos: [
+      { id: "N4ailV-B1jA", title: "Venus in Paris Is Burning" },
+      { id: "9SqvD1-0odY", title: "Paris Is Burning - trailer" },
+      { id: "Y0vHOIg6K40", title: "I'm Your Venus - trailer" },
+      { id: "sn4l7_sibBc", title: "Honoring the legacy of Venus Xtravaganza (Jersey City Free Public Library)" },
+    ],
+    playlist: "https://www.youtube.com/playlist?list=PLWzWgS5PMGac",
+    workVideos: {
+      "Paris Is Burning": "9SqvD1-0odY",
+    },
     said: [
       { episode: "s06e02", who: "James St. James", time: "00:27:03", context: "Talking to Christina Visca about who came to the Sound Factory in the Paris Is Burning years", quote: "You had like Mother Angie Xtravaganza who I would see there every week and Willie Ninja and Venus Xtravaganza." },
       { episode: "s06e02", who: "James St. James", time: "00:27:28", context: "James asks Christina to remember the ballroom legends who have died; she answers that they were family and the Sound Factory held balls too", quote: "I just wonder if you wanted to talk about like maybe Venus or Angie, or just some of those people that we've lost along the way, Willie." },
@@ -108,6 +145,20 @@ export const MEMORIAM: Record<string, Memoriam> = {
     ],
     liftedUp: ["Lypsinka", "Ethyl Eichelberger", "Lady Bunny", "Sister Dimension"],
     rooms: ["Pyramid Club", "Jackie 60", "Wigstock", "Howl! Happening"],
+    // On film (Lisa, 13 Dec 2026: "combine 'xxx work' of people with a video box next to it, like we did with marlene. apply
+    // to all"): work beside On film. Embeddable, checked with YouTube oEmbed 13 Dec 2026.
+    videos: [
+      { id: "gylGhU0j5D8", title: "The Pyramid Club on Night Flight (1983)" },
+      { id: "iSmi0pGxY5o", title: "The history of the Pyramid Club, part 6: Kennan Raines and Brian Butterick" },
+      { id: "qYX_EziH3-I", title: "Hattie Hathaway at the Pyramid Club's 7th birthday, Taboo on percussion" },
+      { id: "tKGyJzJUi3I", title: "\"We Started a Nightclub\": the birth of the Pyramid (Village Preservation)" },
+      { id: "kOyU3fZ5AxI", title: "Hattie Hathaway & Hapi Phace live at the Whitney (2015)" },
+      { id: "i4kKhGn654E", title: "Celebrating Hattie Hathaway (Howl! Arts)" },
+    ],
+    playlist: "https://www.youtube.com/playlist?list=PLB7QIF-XVB50",
+    workVideos: {
+      "We Started a Nightclub (Pyramid book)": "tKGyJzJUi3I",
+    },
     said: [
       { episode: "s04e10", who: "Ann Magnuson", time: "00:47:39", quote: "Bobby Bradley and Brian Butterick put it together, and Kestutis Nakas helped a lot." },
       { episode: "s04e07", who: "Trey Speegle", time: "00:17:47", quote: "I was friends with Bobby Bradley and with Brian Butterick. They were the managers and they ran the Pyramid." },
@@ -140,6 +191,32 @@ export const MEMORIAM: Record<string, Memoriam> = {
     ],
     liftedUp: ["Jean-Michel Basquiat", "Christopher Makos", "Benjamin Liu", "Edie Sedgwick"],
     rooms: ["The Factory", "Studio 54", "Area", "Palladium", "Limelight"],
+    // On film (Lisa, 13 Dec 2026: "combine 'xxx work' of people with a video box next to it, like we did with marlene. apply
+    // to all"): work beside On film. Embeddable, checked with YouTube oEmbed 13 Dec 2026.
+    videos: [
+      { id: "n49ucyyTB34", title: "Andy Warhol interviewed in 1964" },
+      { id: "NZkjWW-mENk", title: "Andy on his pets, Thames Television (1976)" },
+      { id: "0aGt8lsTn98", title: "Andy Warhol's Fifteen Minutes on MTV" },
+      { id: "nnEAFshOUxA", title: "Andy with Bianca Jagger, Christopher Reeve and Boy George at the Palladium (1985)" },
+      { id: "xMpJswC4QXM", title: "Andy Warhol interviewed in 1986 (ITN)" },
+      { id: "zEDmwUxndqI", title: "Trash (1970) with Joe Dallesandro" },
+      { id: "qgifLGWfaH8", title: "Women in Revolt (1971) - trailer" },
+      { id: "HBmklYn79i0", title: "Andy Warhol's Bad (1977) - a clip" },
+      { id: "KR7Lv8XZtkk", title: "The Velvet Underground - Venus in Furs" },
+      { id: "PEoYvy0qi6k", title: "The story of Interview magazine" },
+      { id: "aeC76ncf66w", title: "The Andy Warhol Diaries (Netflix) - trailer" },
+      { id: "xSpDX-m2Xz0", title: "Andy Warhol's memorial service (1987)" },
+    ],
+    playlist: "https://www.youtube.com/playlist?list=PLQcyFLKaPBkA",
+    workVideos: {
+      "The Andy Warhol Diaries": "aeC76ncf66w",
+      "Interview magazine": "PEoYvy0qi6k",
+      "Trash": "zEDmwUxndqI",
+      "Women in Revolt": "qgifLGWfaH8",
+      "Bad (Andy Warhol's)": "HBmklYn79i0",
+      "Andy Warhol's Fifteen Minutes": "0aGt8lsTn98",
+      "The Velvet Underground": "KR7Lv8XZtkk",
+    },
     said: [
       { episode: "s05e06", who: "Christopher Makos", time: "00:44:40", quote: "Andy was like this sofa that was in New York City. It was a comfortable place to be, and he would never not be there." },
       { episode: "s05e06", who: "Christopher Makos", time: "00:28:45", quote: "In the end, just like everybody, Andy just wanted to be pretty." },
@@ -167,6 +244,25 @@ export const MEMORIAM: Record<string, Memoriam> = {
     ],
     liftedUp: ["Sex Pistols", "Bow Wow Wow", "Annabella Lwin", "Boy George", "Nick Egan"],
     rooms: ["SEX", "Area"],
+    // On film (Lisa, 13 Dec 2026: "combine 'xxx work' of people with a video box next to it, like we did with marlene. apply
+    // to all"): work beside On film. Embeddable, checked with YouTube oEmbed 13 Dec 2026.
+    videos: [
+      { id: "fa0utLMovg4", title: "The Sex Pistols' first gig in America (1978)" },
+      { id: "zGqV89o0L18", title: "Bow Wow Wow - I Want Candy, live (1983)" },
+      { id: "HCBN7lyLT4w", title: "Buffalo Gals" },
+      { id: "IDL73P6Hess", title: "Duck Rock, the 1984 documentary with Trevor Horn" },
+      { id: "4vRONkwLaDI", title: "Malcolm interviewed in 1984" },
+      { id: "Og3Px_7pL6I", title: "Deep in Vogue" },
+      { id: "1srOHylFkL4", title: "Malcolm McLaren - Renegades of Fashion" },
+    ],
+    playlist: "https://www.youtube.com/playlist?list=PLVtWR5b2jD58",
+    workVideos: {
+      "Sex Pistols": "fa0utLMovg4",
+      "Bow Wow Wow": "zGqV89o0L18",
+      "Buffalo Gals": "HCBN7lyLT4w",
+      "Duck Rock": "IDL73P6Hess",
+      "Deep in Vogue": "Og3Px_7pL6I",
+    },
     said: [
       { episode: "s05e04", who: "Nick Egan", time: "00:17:57", quote: "If you spent any time in London, Malcolm was like a kind of a god. He was a cultural god." },
       { episode: "s05e04", who: "Nick Egan", time: "00:24:55", quote: "Trevor Horn asked him if he had a demo, and Malcolm didn't. He just gave him this Honduran merengue 78 and said, that's the demo." },
@@ -222,6 +318,22 @@ export const MEMORIAM: Record<string, Memoriam> = {
     ],
     liftedUp: ["Joey Arias", "John Sex"],
     rooms: ["New Wave Vaudeville", "Irving Plaza", "Mudd Club", "Fiorucci", "Xenon"],
+    // On film (Lisa, 13 Dec 2026: "combine 'xxx work' of people with a video box next to it, like we did with marlene. apply
+    // to all"): work beside On film. Embeddable, checked with YouTube oEmbed 13 Dec 2026.
+    videos: [
+      { id: "I4sMKzT1uME", title: "His 1978 debut at New Wave Vaudeville, Irving Plaza" },
+      { id: "PdlU8e9wBIE", title: "With David Bowie - The Man Who Sold the World (1979)" },
+      { id: "wZceLGCWwWg", title: "Klaus Nomi interviewed + Total Eclipse on German TV" },
+      { id: "9MhYI1DtCIo", title: "Simple Man (official video)" },
+      { id: "g7ZAXtUfDm4", title: "The Cold Song, live" },
+      { id: "3KiEP5Ctfk0", title: "The Nomi Song - trailer" },
+    ],
+    playlist: "https://www.youtube.com/playlist?list=PLdug_XF1u4DY",
+    workVideos: {
+      "The Nomi Song": "3KiEP5Ctfk0",
+      "Klaus Nomi": "wZceLGCWwWg",
+      "Simple Man": "9MhYI1DtCIo",
+    },
     said: [
       { episode: "s01e10", who: "Joey Arias", context: "Joey on his first week in New York: coffee and cake, Callas and Elvis with his soul brother", time: "00:16:37", quote: "That first week, I met Klaus, who's a baker and an opera singer." },
       { episode: "s04e10", who: "Ann Magnuson", context: "Ann and Peter walk up to a stranger across the bar at Max's", time: "00:21:29", quote: "We went right up to this guy and said, who are you? Because you're the most interesting person here. And it was Klaus Nomi, Klaus Sperber." },
@@ -275,6 +387,13 @@ export const MEMORIAM: Record<string, Memoriam> = {
     ],
     liftedUp: [],
     rooms: ["Women's Wear Daily", "W magazine", "New York Post"],
+    // On film (Lisa, 13 Dec 2026: "combine 'xxx work' of people with a video box next to it, like we did with marlene. apply
+    // to all"): work beside On film. Embeddable, checked with YouTube oEmbed 13 Dec 2026.
+    videos: [
+      { id: "3K7LL6wwIGw", title: "What's My Line? with Suzy Knickerbocker on the panel (1966)" },
+      { id: "D52ks7-G0PA", title: "What's My Line? with Suzy Knickerbocker on the panel (1967)" },
+    ],
+    playlist: "https://www.youtube.com/playlist?list=PLcIuetXjsDFI",
     also: { heading: "On the same beat", names: ["Liz Smith", "Cindy Adams", "William Norwich", "Michael Musto", "Page Six (New York Post)", "Michelangelo Signorile"] },
     said: [
       { episode: "s02e08", who: "Michelangelo Signorile", time: "00:27:01", quote: "Suzy was Aileen Mehle, the columnist who wrote the column in the Daily News that was all high society. She liked celebrities, though, too." },
@@ -303,6 +422,14 @@ export const MEMORIAM: Record<string, Memoriam> = {
     ],
     liftedUp: [],
     rooms: ["Newsday", "Cosmopolitan"],
+    // On film (Lisa, 13 Dec 2026: "combine 'xxx work' of people with a video box next to it, like we did with marlene. apply
+    // to all"): work beside On film. Embeddable, checked with YouTube oEmbed 13 Dec 2026.
+    videos: [
+      { id: "v785nQaFrY0", title: "The scoop on Liz Smith (60 Minutes)" },
+      { id: "-3go0m_zUPU", title: "Elaine Stritch and Liz Smith in conversation" },
+      { id: "triKZZcLuO0", title: "Iris Love and Liz Smith (2011)" },
+    ],
+    playlist: "https://www.youtube.com/playlist?list=PLEH3qjaZzfpE",
     said: [
       { episode: "s01e02", who: "Michael Musto", time: "00:22:30", quote: "He would enlighten me to people like Liz Smith, who was the big syndicated gossip columnist, and how she would closet celebrities." },
       { episode: "s02e08", who: "Michelangelo Signorile", time: "00:12:11", quote: "Sometimes we'd send Liz a whole page of stuff and she'd use all this great gossip and only give us one plug." },
@@ -329,6 +456,22 @@ export const MEMORIAM: Record<string, Memoriam> = {
     ],
     liftedUp: ["RuPaul", "Larry Tee", "Lahoma Van Zandt"],
     rooms: ["Downtown Dukes and Divas", "Pyramid Club", "World of Wonder"],
+    // On film (Lisa, 13 Dec 2026: "combine 'xxx work' of people with a video box next to it, like we did with marlene. apply
+    // to all"): work beside On film. Embeddable, checked with YouTube oEmbed 13 Dec 2026.
+    videos: [
+      { id: "itg0gwvwWD8", title: "Going to the first World of Wonder headquarters (1988)" },
+      { id: "duFc7g7TEzU", title: "Nelson Sullivan's World of Wonder: Pride (WOW Presents)" },
+      { id: "N6HvEQW69BU", title: "Susanne Bartsch and Billy Beyond at the Pyramid Club" },
+      { id: "6Mwl4r7FHKE", title: "The Tunnel in the 1980s" },
+      { id: "sY9LW3Npw-A", title: "Voguing at the Love Ball (1989)" },
+      { id: "SAhZBOh_mHI", title: "Nelson's BBC interview on Avenue A" },
+      { id: "6t0kPyTeZps", title: "Nelson's last tape, 3 July 1989" },
+    ],
+    playlist: "https://www.youtube.com/playlist?list=PLSL8RLnQQf4g",
+    workVideos: {
+      "Nelson Sullivan's World of Wonder": "duFc7g7TEzU",
+      "Nelson Sullivan's video diaries": "6t0kPyTeZps",
+    },
     said: [
       { episode: "s01e02", who: "Michael Musto", time: "00:38:17", quote: "Nelson, of course, is the brilliant late videographer who documented the 1980s. He had access. I would bring him everywhere I went." },
       { episode: "s01e02", who: "Michael Musto", time: "00:38:35", quote: "Lahoma and RuPaul all moved to New York and lived with Nelson. And Lady Bunny was part of that." },
@@ -357,6 +500,21 @@ export const MEMORIAM: Record<string, Memoriam> = {
     ],
     liftedUp: [],
     rooms: ["Mudd Club", "Club 57", "Fun Gallery", "Palladium"],
+    // On film (Lisa, 13 Dec 2026: "combine 'xxx work' of people with a video box next to it, like we did with marlene. apply
+    // to all"): work beside On film. Embeddable, checked with YouTube oEmbed 13 Dec 2026.
+    videos: [
+      { id: "WivuRBy2930", title: "Jean-Michel on graffiti (1983)" },
+      { id: "5k0qMxpeUSI", title: "Jean-Michel interviewed in 1985" },
+      { id: "ED1fL1YpPEs", title: "A rare Jean-Michel Basquiat interview (1986)" },
+      { id: "pZ6qzDnQzGI", title: "Downtown 81 - trailer" },
+      { id: "Z2ytkFDzdbk", title: "Jean-Michel Basquiat (1960-1988) by Paul Tschinkel" },
+      { id: "1FTauL9vn4E", title: "Jeffrey Deitch on Jean-Michel (c. 1988)" },
+      { id: "Ds8kJo25uZQ", title: "Inside King Pleasure, the family's Basquiat show" },
+    ],
+    playlist: "https://www.youtube.com/playlist?list=PLSC51DC86kLk",
+    workVideos: {
+      "Downtown 81": "pZ6qzDnQzGI",
+    },
     said: [
       { episode: "s02e11", who: "Richard Boch", time: "00:24:16", quote: "He was another one of those kids. They were still teenagers then. He was a sweet kid. He was always on the dance floor, always at the DJ booth asking what they were playing." },
       { episode: "s02e11", who: "Richard Boch", time: "00:24:38", quote: "We would bum-rush him out the door because he was spray painting the bathroom. He would come back the next day with a sad face with a little smirk attached to it. We would let him back in." },
@@ -367,29 +525,111 @@ export const MEMORIAM: Record<string, Memoriam> = {
     ],
     wikidata: "https://www.wikidata.org/wiki/Q155407",
   },
+  // Leigh Bowery's special page (Lisa, 13 Dec 2026: "let's make a really good side for leigh bowery, collect all looks,
+  // projects, parties everything you can find"). Facts: Wikipedia (Leigh Bowery); Tate Modern, Leigh Bowery! exhibition guide
+  // and large-print guide (2025); Barbican, Michael Clark gallery guide (2020); Dazed, the Dazed guide to Leigh Bowery (2025)
+  // and "That time Leigh Bowery and Amanda Lepore met Joan Rivers" (1993); Boiler Room 4:3 (Wigstock 1994); 10 Magazine (his
+  // on-screen moments). Quotes from the episode transcripts; max 2 per person.
   "leigh-bowery": {
+    noteAtBottom: true,
+    playlist: "https://www.youtube.com/playlist?list=PLeO2eSFZU5bE",
     born: "1961",
     died: "1994",
-    diedLine: "Died 31 December 1994 in London, of AIDS-related illness, aged 33",
+    diedLine: "Died 31 December 1994 at the Middlesex Hospital in London, of AIDS-related illness, aged 33",
     story:
-      "From the Melbourne suburbs to London's clubs: he ran Taboo, made costumes for the Michael Clark Company, sat for Lucian Freud and turned every look into a performance. Susanne Bartsch brought him to New York.",
+      "From Sunshine, a Melbourne suburb, to London's clubs: he cut and sewed every look himself, ran Taboo in Leicester Square, made costumes for the Michael Clark Company and danced in them, lived for five days behind a two-way mirror at the Anthony d'Offay Gallery and sat for Lucian Freud until the year he died. Susanne Bartsch brought his clothes to New York, and on his trips there he showed the club kids what they could be.",
     timeline: [
-      ["1961", "Born in Melbourne, Australia"],
-      ["1980", "Moves to London"],
-      ["1985", "Opens the club Taboo in Leicester Square"],
-      ["1987", "His costumes for the Michael Clark Company win a Bessie Award"],
-      ["1988", "Meets Lucian Freud and starts sitting for him"],
-      ["1991", "Hosts the second Love Ball in New York for Susanne Bartsch"],
-      ["1994", "Marries Nicola Bateman, and dies of AIDS-related illness at the end of the year, aged 33"],
+      ["1961", "Born on 26 March in Melbourne, and grows up in Sunshine, a suburb in the west of the city"],
+      ["1980", "After a year of fashion at RMIT, arrives in London in October"],
+      ["1981", "Yvette the Conqueror takes him to the Cha Cha Club in the back room of Heaven"],
+      ["1983", "His first collection, Hard Times, made on unemployment benefit; he shows in London, New York and Tokyo"],
+      ["1984", "Starts making costumes for the Michael Clark Company, first for New Puritans"],
+      ["1985", "Opens Taboo with Tony Gordon at Maximus in Leicester Square; Marc Vaultier holds up a mirror at the door: Would you let yourself in?"],
+      ["1986", "Hail the New Puritan, Charles Atlas's film with Michael Clark, shows Leigh and Trojan getting ready to go out"],
+      ["1987", "At the Brooklyn Academy of Music with Michael Clark; his costumes for No Fire Escape in Hell win a Bessie Award"],
+      ["1988", "Two hours a day for five days in October behind a two-way mirror at the Anthony d'Offay Gallery; then the photo sessions with Fergus Greer begin"],
+      ["1988", "Meets Lucian Freud again through Cerith Wyn Evans and starts sitting for him"],
+      ["1989", "Mr. Pearl makes a human bustle for his look at the first Love Ball in New York"],
+      ["1990", "Gives birth on stage for the first time, at Kinky Gerlinky: Nicola Bateman comes out of his costume"],
+      ["1991", "Hosts the second Love Ball in New York for Susanne Bartsch, and Freud paints the portrait now at Tate"],
+      ["1993", "Forms the band Minty with Richard Torry, Nicola Bateman and Matthew Glamorre, and goes on The Joan Rivers Show with the New York club kids"],
+      ["1994", "Marries Nicola Bateman on 13 May, gives birth again at Wigstock in New York, and in November Minty's run at the Freedom Cafe is shut after one night"],
+      ["1994", "Dies on 31 December at the Middlesex Hospital in London, aged 33"],
+      ["2002", "Taboo the Musical opens in London, with Boy George as Leigh, and Charles Atlas makes The Legend of Leigh Bowery"],
+      ["2025", "Leigh Bowery! at Tate Modern, made with Nicola, his widow, who looks after his estate"],
     ],
     liftedUp: ["Trojan", "Nicola Bateman"],
-    rooms: ["Taboo", "Kinky Gerlinky", "Love Ball", "Wigstock"],
+    rooms: ["Taboo", "Heaven (London)", "Kinky Gerlinky", "Brooklyn Academy of Music", "Love Ball", "Limelight", "Desi's 20th birthday at the Limelight", "Bolido", "Wigstock"],
+    also: { heading: "Who made the looks with him", names: ["Mr. Pearl", "Michael Schmidt", "Rachel Auburn", "BodyMap", "Charles Atlas", "Lucian Freud", "Matthew Glamorre", "Boy George"] },
     said: [
       { episode: "s02e03", who: "Susanne Bartsch", time: "00:17:06", quote: "Leigh was just really funny. He was very sarcastic, hysterical. His jokes were so dry." },
       { episode: "s02e03", who: "Susanne Bartsch", time: "00:17:40", quote: "Leigh was outrageous, really outrageous. And the more outrageous he could be, the happier he was." },
-      { episode: "s01e10", who: "Joey Arias", time: "00:54:03", quote: "Leigh Bowery, who's the godfather, the saint to all this world." },
+      { episode: "s01e10", who: "Joey Arias", time: "00:54:03", context: "Leigh was booked for a show and kept waiting in a little side room, so Joey went to find out why", quote: "Leigh Bowery, who's the godfather, the saint to all this world." },
+      { episode: "s06e06", who: "James St. James", time: "00:52:41", context: "Leigh's first trips to New York", quote: "When he would come, he was the shrieking obelisk who gave us all of the knowledge of what club kids could be. When he had the light bulb, it was a light bulb moment for all of us." },
+      { episode: "s06e06", who: "Lincoln Palsgrove IV", time: "00:51:58", context: "Bolido, Jessica Rosenblum's club with the restaurant upstairs", quote: "I just remember very vividly having a dinner party there for Leigh Bowery. When he came to New York, it was like, oh, let's have a dinner party for his arrival." },
+      { episode: "s06e09", who: "Desi Santiago", time: "00:19:40", context: "Desi's 20th birthday party at the Limelight, where Leigh was flown in as the present", quote: "He got up on the bar, he sat in a chair, he screwed in the light bulb, and that was the performance." },
+      { episode: "s04e07", who: "Randy Barbato", time: "00:38:06", context: "Downtown drag that took it all further", quote: "We had Leigh Bowery with a tiny person stuffed up under his dress at Wigstock that gave birth on stage." },
+      { episode: "s02e05", who: "Connie Fleming", time: "00:32:28", context: "Living with Mr. Pearl, Connie saw a gorgeous, incredible thing for Leigh made from a bolt of fabric", quote: "I beaded a couple of those red beads for the cowboy look." },
+      { episode: "s02e06", who: "Michael Schmidt", time: "00:39:35", context: "James asks if there's a shortcut when someone orders a floor-length chain-mail dress", quote: "A month, like it did with Leigh Bowery? It depends. When I first started, I would hand link every link." },
       { episode: "s02e01", who: "Michelle Visage", time: "00:32:21", quote: "I would see Leigh Bowery all the time at Susanne's parties." },
-      { episode: "s05e03", who: "James St. James", time: "00:32:41", quote: "It's hard to imagine this, but you stole the show from Leigh Bowery." },
+      { episode: "s05e03", who: "James St. James", time: "00:32:41", context: "The Joan Rivers Show, with Michael, Ernie Glam, Amanda and Leigh", quote: "It's hard to imagine this, but you stole the show from Leigh Bowery." },
+    ],
+    // His looks, oldest first. Only looks a source dates and describes; the ones the guests remember say so. The films are the
+    // uploads found 13 Dec 2026 (BBC Archive, Tate, the clips 10 Magazine and Boiler Room point to).
+    looks: [
+      { year: "1983", name: "Hard Times", made: "Leigh Bowery", where: "His first collection, shown in London, New York and Tokyo", text: "His first collection, made while he lived on unemployment benefit: the look of having nothing, cut and sewn by hand.", source: "Tate Modern, Leigh Bowery! exhibition guide" },
+      { year: "1984", name: "Sequinned vinyl hats and platform boots", made: "Leigh Bowery", where: "His second collection", text: "A brighter collection: vinyl hats covered in sequins and platform boots, drawing on sci-fi, astrology, glam rock and Hindu gods.", source: "Tate Modern, Leigh Bowery! exhibition guide", pieces: [{ slot: "head", label: "Sequinned vinyl hat" }, { slot: "feet", label: "Platform boots" }] },
+      { year: "1985", name: "Taboo, every week", made: "Leigh Bowery", where: "Taboo", text: "A new look every week at his own club, where the door asked: would you let yourself in? Painted faces, padding and gaffer tape, masks made to match.", source: "Tate Modern; Dazed guide to Leigh Bowery", video: { id: "riqLD6rtcbY", title: "Leigh, Trojan and Rachel Auburn get ready to go out" }, pieces: [{ slot: "head", label: "Painted face" }, { slot: "head", label: "Matching mask" }, { slot: "extra", label: "Padding" }, { slot: "extra", label: "Gaffer tape" }] },
+      { year: "1986", name: "On The Clothes Show", made: "Leigh Bowery", where: "BBC One, The Clothes Show", text: "Leigh shows the BBC what he wears and what he makes.", source: "BBC Archive", video: { id: "jvEqVbNoBwM", title: "1986: Leigh Bowery's outrageous fashion (BBC Archive)" } },
+      { year: "1986", name: "Green pinstripe and sequins", made: "Leigh Bowery", where: "Alternative Miss World, London", text: "A blazer and shorts in green pinstripe wool, the sequins glued and sewn on one by one, made in 1984-5 and worn to the Alternative Miss World in 1986. Tate Modern showed it in 2025.", source: "Tate Modern, Leigh Bowery! exhibition guide", pieces: [{ slot: "top", label: "Green pinstripe blazer with sequins", hex: "#1E8A4C" }, { slot: "bottom", label: "Frilled pinstripe shorts", hex: "#1E8A4C" }], picture: { file: "leigh-bowery-pinstripe-sequins-tate.webp", credit: "jacquemart on Flickr, public domain (CC0), at Tate Modern, May 2025", alt: "Leigh Bowery's green pinstripe blazer covered in round sequins, with frilled shorts, on a mannequin at Tate Modern", focus: "center 35%" } },
+      { year: "1986", name: "The New Puritan jackets", made: "Leigh Bowery", where: "Hail the New Puritan, with Michael Clark", text: "Oversized jackets lifted to show his underwear, in Charles Atlas's film of Michael Clark's company; the dancers' costumes were cut away to bare their bottoms.", source: "Barbican, Michael Clark gallery guide", pieces: [{ slot: "top", label: "Oversized jacket, lifted" }, { slot: "bottom", label: "Underwear on show" }] },
+      { year: "1988", name: "Behind the mirror", made: "Leigh Bowery, remade by Mr. Pearl", where: "Anthony d'Offay Gallery, London", text: "Five days in October, two hours a day, posing on a couch behind a two-way mirror: he only saw himself, the visitors saw him. A new look each day.", source: "Tate Modern, Leigh Bowery! exhibition guide", video: { id: "lfqHoDl638U", title: "Leigh Bowery live exhibition, October 1988, part 1" } },
+      { year: "1988", name: "At Harrods", made: "Leigh Bowery", where: "The Clothes Show, at Harrods", text: "Back on The Clothes Show, this time in Harrods, talking about his designs and wearing them.", source: "10 Magazine", video: { id: "om0MrCOXPcE", title: "Leigh Bowery on The Clothes Show, 1988" } },
+      { year: "1988", name: "The orange shutters", made: "Leigh Bowery", where: "I Am Curious, Orange, Holland Festival, Amsterdam", text: "For Michael Clark's ballet with The Fall: an orange bolero jacket in hand-painted foam, shaped like wooden shutters.", source: "Barbican, Michael Clark gallery guide", pieces: [{ slot: "top", label: "Orange bolero jacket in hand-painted foam", hex: "#E8711C" }] },
+      { year: "1988", name: "Pale green feathers", made: "Leigh Bowery", where: "Shown at Tate Modern, 2025", text: "A pale green satin blazer, its cuffs and skirt thick with ostrich feathers.", source: "Tate Modern, Leigh Bowery! exhibition guide", pieces: [{ slot: "top", label: "Pale green satin blazer", hex: "#B9D8B0" }, { slot: "bottom", label: "Ostrich feather skirt", hex: "#C9C27A" }], picture: { file: "leigh-bowery-green-feathers-tate.webp", credit: "jacquemart on Flickr, public domain (CC0), at Tate Modern, May 2025", alt: "Leigh Bowery's pale green satin blazer with ostrich feather cuffs and skirt on a mannequin at Tate Modern", focus: "center 40%" } },
+      { year: "1988", name: "Crewel and orange sequins", made: "Leigh Bowery", where: "Shown at Tate Modern, 2025", text: "A crewel-embroidered jacket and matching mask over a puffball skirt of big orange sequins. Leigh first used crewel fabrics for Michael Clark's I Am Curious, Orange in 1988.", source: "Tate Modern, Leigh Bowery! exhibition guide", pieces: [{ slot: "head", label: "Crewel mask" }, { slot: "top", label: "Crewel-embroidered jacket", hex: "#EFE6D2" }, { slot: "bottom", label: "Orange sequin puffball skirt", hex: "#D2561E" }], picture: { file: "leigh-bowery-crewel-orange-tate.webp", credit: "jacquemart on Flickr, public domain (CC0), at Tate Modern, May 2025", alt: "Leigh Bowery's crewel-embroidered jacket and mask over an orange sequin puffball skirt on a mannequin at Tate Modern", focus: "center 20%" } },
+      { year: "1989", name: "The human bustle", made: "Mr. Pearl", where: "Love Ball", text: "Mr. Pearl made a human bustle for Leigh's look at Susanne Bartsch's first Love Ball, at Roseland in New York.", source: "Wikipedia, Mr. Pearl", pieces: [{ slot: "extra", label: "Human bustle by Mr. Pearl" }] },
+      { year: "1990", name: "The birth", made: "Leigh Bowery and Nicola Bateman", where: "Kinky Gerlinky, London, and later Wigstock, New York", text: "Leigh as a mother in labour, Nicola hidden in the costume, strapped upside down: at the end she comes out into the world, with fake blood and a string of sausages for a cord.", source: "Wikipedia; Dazed guide to Leigh Bowery; Boiler Room", video: { id: "u3yVBhVrltU", title: "Leigh Bowery at Wigstock, 1994" }, pieces: [{ slot: "top", label: "Mother-in-labour costume, Nicola hidden inside", full: true }, { slot: "extra", label: "String of sausages for a cord" }] },
+      { year: "Early 1990s", name: "The red-beaded cowboy", made: "Mr. Pearl", where: "As Connie Fleming remembers it", text: "Connie Fleming lived with Mr. Pearl and helped bead the red beads of a cowboy look he made for Leigh.", source: "Night Fever S2E5, 00:32:28", pieces: [{ slot: "top", label: "Red-beaded cowboy look by Mr. Pearl", hex: "#B3122E" }] },
+      { year: "Early 1990s", name: "Chain mail", made: "Michael Schmidt", where: "As Michael Schmidt remembers it", text: "Michael Schmidt linked a chain-mail piece for Leigh by hand, ring by ring: it took a month.", source: "Night Fever S2E6, 00:39:35", pieces: [{ slot: "top", label: "Hand-linked chain mail by Michael Schmidt", hex: "#A8A9AD" }] },
+      { year: "1992", name: "The Dentist", made: "Leigh Bowery", where: "Mmm..., with Michael Clark", text: "He made the T-shirt dresses for Michael Clark's Mmm... and wore the slogan The Dentist himself.", source: "Barbican, Michael Clark gallery guide", pieces: [{ slot: "top", label: "T-shirt dress with the slogan The Dentist", full: true }] },
+      { year: "1993", name: "The tulle pompom head", made: "Leigh Bowery", where: "The Joan Rivers Show", text: "First on stage at The Joan Rivers Show: a frilly tulle pompom over his whole head and a breastplate. Joan: \"That's incredible, I wish I'd known you in high school.\"", source: "Dazed, 2018", pieces: [{ slot: "head", label: "Frilly tulle pompom over the whole head" }, { slot: "top", label: "Breastplate" }] },
+      { year: "Early 1990s", name: "The white pear and the light bulb", made: "Leigh Bowery", where: "Desi's 20th birthday at the Limelight", text: "Flown in for Desi Santiago's 20th birthday at the Limelight, he came as a white pear shape, got up on the bar, sat in a chair and screwed in a light bulb. That was the show.", source: "Night Fever S6E9, 00:19:22", pieces: [{ slot: "top", label: "White pear shape", hex: "#F4F2EC", full: true }, { slot: "extra", label: "Light bulb" }] },
+      { year: "1994", name: "Useless Man", made: "Leigh Bowery", where: "Minty", text: "His band's first single, sung by Leigh in the looks of his last year.", source: "Wikipedia", video: { id: "tqAOaNS1tqM", title: "Minty - Useless Man" } },
+      { year: "1994", name: "Session VII, Look 38", made: "Leigh Bowery, photographed by Fergus Greer", where: "Fergus Greer's studio, June 1994", text: "From 1988 to 1994 Fergus Greer photographed his looks, one session at a time; the June 1994 session was one of the last. The photos are the book Leigh Bowery Looks.", source: "Tate Modern, Leigh Bowery! exhibition guide" },
+    ],
+    // The work tiles' ▶ play these in "Leigh on film".
+    workVideos: {
+      "Leigh Bowery at the Anthony d'Offay Gallery": "lfqHoDl638U",
+      "The Fall – 'Cruiser's Creek'": "NyKwbBuEdnw",
+      "Lana Pellay – 'Pistol in My Pocket'": "CkV8kDWPoUs",
+      "Jesus Loves You – 'Generations of Love'": "NL52nAurNdY",
+      "Minty – 'Useless Man'": "tqAOaNS1tqM",
+      "Hail the New Puritan (Charles Atlas)": "SLy4kjM1N4o",
+      "The Legend of Leigh Bowery (Charles Atlas)": "hwGq0U5X8jU",
+      "Taboo the Musical": "pvvAg-tFibs",
+      "Leigh Bowery!, at Tate Modern": "8r4GwWAQN8s",
+      "Leigh Bowery: Tell Them I've Gone to Papua New Guinea": "lDpht6SmeDc",
+    },
+    videos: [
+      { id: "8r4GwWAQN8s", title: "Welcome to Leigh's Lounge: his best bits (Tate)" },
+      { id: "jvEqVbNoBwM", title: "1986: Leigh Bowery's outrageous fashion (BBC Archive)" },
+      { id: "riqLD6rtcbY", title: "Leigh, Trojan and Rachel Auburn get ready to go out" },
+      { id: "SLy4kjM1N4o", title: "Hail the New Puritan (1986), Michael Clark and Charles Atlas" },
+      { id: "NyKwbBuEdnw", title: "The Fall - Cruiser's Creek (1985), with Leigh in the video" },
+      { id: "CkV8kDWPoUs", title: "Lana Pellay - Pistol in My Pocket (1986), filmed at Taboo" },
+      { id: "lfqHoDl638U", title: "Behind the mirror at the Anthony d'Offay Gallery (1988)" },
+      { id: "om0MrCOXPcE", title: "On The Clothes Show at Harrods (1988)" },
+      { id: "NL52nAurNdY", title: "Jesus Loves You - Generations of Love (1990)" },
+      { id: "u3yVBhVrltU", title: "The birth, at Wigstock (1994)" },
+      { id: "Ef1uAOB483s", title: "Leigh talks to Brandy Wine at Wigstock" },
+      { id: "hfAdK2cO61E", title: "Late and Live: Leigh and Minty" },
+      { id: "tqAOaNS1tqM", title: "Minty - Useless Man (1994)" },
+      { id: "hwGq0U5X8jU", title: "The Legend of Leigh Bowery (Charles Atlas, 2002)" },
+      { id: "pvvAg-tFibs", title: "Taboo on Broadway, Boy George as Leigh (promo, 2003)" },
+      { id: "nFw0Vy8F83Q", title: "Sue Tilley on Lucian Freud, Leigh and the portrait" },
+      { id: "lDpht6SmeDc", title: "Tell Them I've Gone to Papua New Guinea, Fitzrovia Chapel (2022)" },
+      { id: "wXBK5VNpHx4", title: "The Life and Death of Leigh Bowery" },
     ],
     wikidata: "https://www.wikidata.org/wiki/Q1024044",
   },
@@ -440,6 +680,15 @@ export const MEMORIAM: Record<string, Memoriam> = {
     ],
     liftedUp: ["Johnny Dynell"],
     rooms: ["Mudd Club", "Danceteria", "Palladium"],
+    // On film (Lisa, 13 Dec 2026: "combine 'xxx work' of people with a video box next to it, like we did with marlene. apply
+    // to all"): work beside On film. Embeddable, checked with YouTube oEmbed 13 Dec 2026.
+    videos: [
+      { id: "iWa-hE8KeQk", title: "Haoui Montaug and Anita Sarko's No Entiendes at the Palladium" },
+      { id: "VwQiUHQrth8", title: "Haoui Montaug, Anita Sarko and Kristi Rose" },
+      { id: "Uhq5GqEdKwc", title: "Anita Sarko on being a DJ, a music management class" },
+      { id: "AJ2-5e_N__U", title: "Anita Sarko farewell" },
+    ],
+    playlist: "https://www.youtube.com/playlist?list=PLIUir7TI8EDw",
     said: [
       { episode: "s01e02", who: "Michael Musto", time: "00:42:48", quote: "Anita, of course, was a legendary DJ as well as a writer. I loved her DJing because she wanted to elevate the crowd. She never pandered. She didn't care if they weren't dancing." },
       { episode: "s02e11", who: "Richard Boch", time: "00:35:46", quote: "No one could stop it like Anita. No one could clear a dance floor." },
@@ -467,6 +716,14 @@ export const MEMORIAM: Record<string, Memoriam> = {
     ],
     liftedUp: [],
     rooms: ["Mortimer's", "Metropolitan Museum of Art"],
+    // On film (Lisa, 13 Dec 2026: "combine 'xxx work' of people with a video box next to it, like we did with marlene. apply
+    // to all"): work beside On film. Embeddable, checked with YouTube oEmbed 13 Dec 2026.
+    videos: [
+      { id: "GgtwdrfYwRg", title: "Brooke Astor: her life and jewels" },
+      { id: "8JdUgZd8jHA", title: "The Last Mrs. Astor (Palm Beach Post)" },
+      { id: "EdFjReKIH0U", title: "Mrs. Astor (Rancho Mirage Writers Festival)" },
+    ],
+    playlist: "https://www.youtube.com/playlist?list=PLEXIcg8ThNVY",
     said: [
       { episode: "s06e08", who: "James St. James", time: "00:22:46", quote: "When he died, he left her a hundred million and said, your job is to spread it around and be Glinda the Good Witch of New York City. Which she was." },
       { episode: "s06e08", who: "William Norwich", time: "00:22:05", quote: "The hierarchy, the beehive, has always existed, and there's always been the queen. And Mrs. Astor found herself at the top of it." },
@@ -492,6 +749,20 @@ export const MEMORIAM: Record<string, Memoriam> = {
     ],
     liftedUp: [],
     rooms: ["The Factory", "Max's Kansas City"],
+    // On film (Lisa, 13 Dec 2026: "combine 'xxx work' of people with a video box next to it, like we did with marlene. apply
+    // to all"): work beside On film. Embeddable, checked with YouTube oEmbed 13 Dec 2026.
+    videos: [
+      { id: "OW69K9ZYtys", title: "Edie's Screen Test for Andy Warhol" },
+      { id: "xe1qWteeEhk", title: "Edie Sedgwick interviewed" },
+      { id: "Kd-I4vbz7ps", title: "Edie in the PBS American Masters Andy Warhol documentary" },
+      { id: "ryLkY3bzSCg", title: "Ciao! Manhattan - trailer" },
+      { id: "_ncizrSojkU", title: "Edie: Girl on Fire (2010)" },
+    ],
+    playlist: "https://www.youtube.com/playlist?list=PLT-6Tq-DYj80",
+    workVideos: {
+      "Ciao! Manhattan": "ryLkY3bzSCg",
+      "Edie: An American Biography": "_ncizrSojkU",
+    },
     said: [
       { episode: "s06e01", who: "James St. James", time: "00:03:44", quote: "I was obsessed with Edie Sedgwick. I was obsessed with the idea of It Girls. And I thought, well, why can't there be It Boys?" },
       { episode: "s01e03", who: "James St. James", time: "00:06:30", quote: "I was looking for someone to be Edie to my Andy." },
@@ -518,6 +789,14 @@ export const MEMORIAM: Record<string, Memoriam> = {
     ],
     liftedUp: ["Stephen Saban", "Michael Musto", "Michael Schmidt", "Bill Cunningham"],
     rooms: ["Details", "SoHo Weekly News", "Love Ball"],
+    // On film (Lisa, 13 Dec 2026: "combine 'xxx work' of people with a video box next to it, like we did with marlene. apply
+    // to all"): work beside On film. Embeddable, checked with YouTube oEmbed 13 Dec 2026.
+    videos: [
+      { id: "Bs3gsKkQfxI", title: "The rise and fall of Details magazine" },
+    ],
+    workVideos: {
+      "Details": "Bs3gsKkQfxI",
+    },
     said: [
       { episode: "s02e06", who: "Michael Schmidt", time: "00:08:47", quote: "The crowds part, and Annie saunters in, because Annie was the queen of us all, running Details Magazine." },
       { episode: "s02e06", who: "Michael Schmidt", time: "00:08:27", quote: "It was Annie Flanders. And she said, would you like to come inside? I was 19, 20, something like that. And she grabs me by the hand." },
@@ -574,6 +853,19 @@ export const MEMORIAM: Record<string, Memoriam> = {
     ],
     liftedUp: ["Michael Musto"],
     rooms: ["Studio 54", "Midnight Cowboy"],
+    // On film (Lisa, 13 Dec 2026: "combine 'xxx work' of people with a video box next to it, like we did with marlene. apply
+    // to all"): work beside On film. Embeddable, checked with YouTube oEmbed 13 Dec 2026.
+    videos: [
+      { id: "vS2IdfBkkj0", title: "Midnight Cowboy (1969) - trailer" },
+      { id: "CqSZxCmxc5w", title: "Midnight Cowboy: controversy and acclaim (interviews)" },
+      { id: "O_auMUZ0fxU", title: "Sylvia on Andy Warhol, Joe Dallesandro and Nico" },
+      { id: "6WiIJQojm04", title: "Nelson Sullivan's friend, Sylvia Miles" },
+      { id: "8qZw9CmdCdQ", title: "Wall Street (1987) - trailer" },
+    ],
+    playlist: "https://www.youtube.com/playlist?list=PLHlsZmQl1qak",
+    workVideos: {
+      "Wall Street": "8qZw9CmdCdQ",
+    },
     said: [
       { episode: "s01e02", who: "Michael Musto", time: "00:09:07", quote: "Nobody worked a room like Sylvia, and she knew everyone. She introduced me to Bob Colacello. As a result, I started writing for Interview." },
       { episode: "s01e02", who: "Michael Musto", time: "00:48:57", quote: "She didn't like that he called her a gatecrasher in a review. She never crashed. She was invited to everything." },
@@ -665,6 +957,24 @@ export const MEMORIAM: Record<string, Memoriam> = {
     ],
     liftedUp: [],
     rooms: ["Club 57", "Pyramid Club", "Mudd Club", "Palladium", "Mondo New York"],
+    // On film (Lisa, 13 Dec 2026: "combine 'xxx work' of people with a video box next to it, like we did with marlene. apply
+    // to all"): work beside On film. Embeddable, checked with YouTube oEmbed 13 Dec 2026.
+    videos: [
+      { id: "EZUKkaNsBLI", title: "The amazing John Sex, interviewed in 1986" },
+      { id: "Yw0wBPnjpp8", title: "Hustle with My Muscle (1986)" },
+      { id: "3BEEA2-LSkQ", title: "Rock Your Body" },
+      { id: "KXpJ0bM5zbM", title: "The Cars - Hello Again (John Sex in the video)" },
+      { id: "WBgFK83tysU", title: "Mondo New York - trailer" },
+      { id: "e4zDaWVtdnk", title: "Kestutis Nakas, John Sex and Wendy Wild" },
+      { id: "N4b5fY2-bpU", title: "John Sex, a profile" },
+    ],
+    playlist: "https://www.youtube.com/playlist?list=PLFNgq_nY7KXo",
+    workVideos: {
+      "John Sex – 'Hustle with My Muscle'": "Yw0wBPnjpp8",
+      "John Sex – 'Rock Your Body'": "3BEEA2-LSkQ",
+      "The Cars – 'Hello Again' video": "KXpJ0bM5zbM",
+      "Mondo New York": "WBgFK83tysU",
+    },
     said: [
       { episode: "s04e07", who: "James St. James", time: "00:40:51", quote: "There needs to be a John Sex retrospective or documentary, because he was the king of downtown with that hair, and he was such a nice, friendly, fun guy." },
       { episode: "s04e07", who: "Trey Speegle", time: "00:40:32", quote: "John was really fun and really funny." },
@@ -1425,6 +1735,14 @@ export const MEMORIAM: Record<string, Memoriam> = {
     ],
     liftedUp: ["Connie Fleming", "Zaldy"],
     rooms: ["Boy Bar", "Hot Peaches"],
+    // On film (Lisa, 13 Dec 2026: "combine 'xxx work' of people with a video box next to it, like we did with marlene. apply
+    // to all"): work beside On film. Embeddable, checked with YouTube oEmbed 13 Dec 2026.
+    videos: [
+      { id: "zdGv0iaNO9s", title: "Her nightclub show at Boy Bar" },
+      { id: "6ZFqVySCCVs", title: "At the Wigstock benefit (1987)" },
+      { id: "P5Ju3ZjOk8I", title: "International Chrysis - Rebel Rebel" },
+    ],
+    playlist: "https://www.youtube.com/playlist?list=PLPo7qNIX9620",
     said: [
       { episode: "s02e05", who: "Connie Fleming", time: "00:21:04", quote: "She started to perform and it was a complete lesson. A glamour goddess and a star. At rehearsal, in plain clothes, nothing, and it was still there." },
       { episode: "s02e05", who: "Connie Fleming", time: "00:20:16", quote: "She was a judge for the second Miss Boy Bar. And I didn't know of her. I didn't know who she was." },
@@ -1525,6 +1843,13 @@ export const MEMORIAM: Record<string, Memoriam> = {
     ],
     liftedUp: ["Nikki Haskell"],
     rooms: ["Studio 54", "The Underground", "The Nikki Haskell Show"],
+    // On film (Lisa, 13 Dec 2026: "combine 'xxx work' of people with a video box next to it, like we did with marlene. apply
+    // to all"): work beside On film. Embeddable, checked with YouTube oEmbed 13 Dec 2026.
+    videos: [
+      { id: "5aaiI8osupg", title: "Egon von Furstenberg interviewed in 1996" },
+      { id: "6Uc_lVCd6cc", title: "His haute couture show, Rome, fall 2004" },
+    ],
+    playlist: "https://www.youtube.com/playlist?list=PLIsxHIAbta3A",
     said: [
       { episode: "s02e04", who: "Nikki Haskell", time: "00:08:02", quote: "Egon von Furstenberg came to me and he said, listen, I would like for you to be my co-host of this TV show. They wanted to shoot it in a studio. I said, I want to shoot it at Studio 54. So we shot the first show at Studio 54." },
       { episode: "s02e04", who: "Nikki Haskell", time: "00:23:58", quote: "Egon and I gave a party every Friday night at the Underground, and it would either be for a movie premiere or I gave a party for Erik Estrada." },
@@ -1600,6 +1925,19 @@ export const MEMORIAM: Record<string, Memoriam> = {
     ],
     liftedUp: ["Man Parrish"],
     rooms: ["Max's Kansas City", "CBGB", "New Wave Vaudeville", "Hotel Chelsea"],
+    // On film (Lisa, 13 Dec 2026: "combine 'xxx work' of people with a video box next to it, like we did with marlene. apply
+    // to all"): work beside On film. Embeddable, checked with YouTube oEmbed 13 Dec 2026.
+    videos: [
+      { id: "af5-9sYpdJY", title: "An American Family, episode 1 (PBS, 1973)" },
+      { id: "3958r7GC2ao", title: "Lance Loud with Dick Cavett" },
+      { id: "0AKoeyfjBRQ", title: "The Mumps - Anyone But You" },
+      { id: "NZ6e1fbtp1E", title: "The Mumps live at CBGB" },
+    ],
+    playlist: "https://www.youtube.com/playlist?list=PLRyoaJpYZEvk",
+    workVideos: {
+      "An American Family": "af5-9sYpdJY",
+      "Mumps (band)": "0AKoeyfjBRQ",
+    },
     said: [
       { episode: "s04e10", who: "Ann Magnuson", time: "00:12:44", quote: "You couldn't help but love the guy. He was so charismatic, so much fun." },
       { episode: "s04e10", who: "Ann Magnuson", time: "00:13:10", quote: "Lance seemed like a kindred spirit, as well as his friend Kristian Hoffman." },
@@ -1635,6 +1973,17 @@ export const MEMORIAM: Record<string, Memoriam> = {
     ],
     liftedUp: ["Patti Smith"],
     rooms: ["The Mineshaft", "The Kitchen", "Holly Solomon Gallery", "Nell's"],
+    // On film (Lisa, 13 Dec 2026: "combine 'xxx work' of people with a video box next to it, like we did with marlene. apply
+    // to all"): work beside On film. Embeddable, checked with YouTube oEmbed 13 Dec 2026.
+    videos: [
+      { id: "Gv0kKbfwPpI", title: "Patti Smith on meeting Robert (Louisiana Channel)" },
+      { id: "oh8HMqkgZ0g", title: "Robert Mapplethorpe at the Guggenheim, by Paul Tschinkel" },
+      { id: "KrVYqB0geMo", title: "Mapplethorpe: Look at the Pictures - trailer" },
+    ],
+    playlist: "https://www.youtube.com/playlist?list=PLDYwsp86Fdsc",
+    workVideos: {
+      "Mapplethorpe: Look at the Pictures": "KrVYqB0geMo",
+    },
     said: [
       { episode: "s01e06", who: "Waltpaper", time: "00:15:01", quote: "I was pretty green and pretty dumb when it came to nightlife culture in New York. I knew about Robert Mapplethorpe and I knew about Jean-Michel Basquiat, and I was an artist and I liked dancing and I loved culture." },
       { episode: "s01e06", who: "Waltpaper", time: "00:27:03", quote: "I was 18 years old. My idols were Robert Mapplethorpe and Jean-Michel Basquiat. I was like, I'm 18, I have an art studio in the hottest club in town." },
@@ -1687,6 +2036,14 @@ export const MEMORIAM: Record<string, Memoriam> = {
     ],
     liftedUp: ["Lauren Bacall", "Edie Sedgwick", "André Leon Talley"],
     rooms: ["Harper's Bazaar", "Vogue", "Metropolitan Museum of Art"],
+    // On film (Lisa, 13 Dec 2026: "combine 'xxx work' of people with a video box next to it, like we did with marlene. apply
+    // to all"): work beside On film. Embeddable, checked with YouTube oEmbed 13 Dec 2026.
+    videos: [
+      { id: "AG1DlfEeJCo", title: "Diana Vreeland interviewed by Bill Boggs" },
+      { id: "f4Zxvsnwm_c", title: "Diana Vreeland: The Eye Has to Travel - trailer" },
+      { id: "0pAxljBdL-M", title: "André Leon Talley on Diana Vreeland (The Gospel According to André)" },
+    ],
+    playlist: "https://www.youtube.com/playlist?list=PLIIsX-t0EGcA",
     said: [
       { episode: "s04e07", who: "Trey Speegle", time: "00:05:39", quote: "Kezia told me about working for Mrs. Vreeland at Vogue, and I sort of got the bug in my head. They were like, you have to get out of here, you have to come to New York if you want to work in publishing." },
       { episode: "s06e08", who: "William Norwich", time: "00:38:42", quote: "When I got my column, Diana Vreeland's grandson had her call me. One day I answered the phone, and it was: Is this Mr. Norwich? It's Mrs. Vreeland." },
@@ -1776,6 +2133,13 @@ export const MEMORIAM: Record<string, Memoriam> = {
     ],
     liftedUp: ["Naomi Campbell", "John Galliano"],
     rooms: ["Love Ball", "House of Field ball", "Interview magazine", "Savannah College of Art and Design"],
+    // On film (Lisa, 13 Dec 2026: "combine 'xxx work' of people with a video box next to it, like we did with marlene. apply
+    // to all"): work beside On film. Embeddable, checked with YouTube oEmbed 13 Dec 2026.
+    videos: [
+      { id: "vVlmI3hZAwQ", title: "André on why dressing well is a moral code" },
+      { id: "KzZkVGCY5rY", title: "The Gospel According to André - trailer" },
+      { id: "EFbHZ0fi328", title: "The Gospel According to André - New York society" },
+    ],
     said: [
       { episode: "s02e01", who: "Michelle Visage", time: "00:32:21", quote: "The judges were like Marc Jacobs and people like that, judging this Love Ball. And I remember André Leon Talley and Leigh Bowery." },
       { episode: "s02e03", who: "Susanne Bartsch", time: "00:42:39", quote: "The panel of judges was all celebs: Cindy Crawford, Jean-Paul Gaultier, Iman, André Leon Talley. They were all notable people." },
@@ -1802,6 +2166,12 @@ export const MEMORIAM: Record<string, Memoriam> = {
     ],
     liftedUp: ["Jerry Hall", "Grace Jones", "Pat Cleveland", "Tina Chow", "Jessica Lange"],
     rooms: ["Fiorucci", "Studio 54"],
+    // On film (Lisa, 13 Dec 2026: "combine 'xxx work' of people with a video box next to it, like we did with marlene. apply
+    // to all"): work beside On film. Embeddable, checked with YouTube oEmbed 13 Dec 2026.
+    videos: [
+      { id: "uwq_zQQ2BgU", title: "Antonio Lopez in 1986 (Videofashion)" },
+      { id: "aVd8Kgxy4io", title: "Antonio Lopez 1970: Sex Fashion & Disco - trailer" },
+    ],
     said: [
       { episode: "s01e10", who: "Joey Arias", time: "00:13:13", quote: "It was Antonio Lopez who became the artistic director in '76, '77, and he would put Pat Cleveland, Jerry Hall, in the window to model the look. So that became the first windows of Fiorucci with live mannequins. No one ever saw that before." },
       { episode: "s01e10", who: "Joey Arias", time: "00:57:56", quote: "I remember Antonio Lopez was one of the art directors for the opening. We were in the front, with Fiorucci, all the Italians, squashing with Antonio trying to get in. And when they opened the velvet rope, we were the first ones walking in. It was like the Palace of Versailles." },
@@ -1827,6 +2197,17 @@ export const MEMORIAM: Record<string, Memoriam> = {
     ],
     liftedUp: [],
     rooms: ["Pete's Hotel", "Edith's Shopping Bag"],
+    // On film (Lisa, 13 Dec 2026: "combine 'xxx work' of people with a video box next to it, like we did with marlene. apply
+    // to all"): work beside On film. Embeddable, checked with YouTube oEmbed 13 Dec 2026.
+    videos: [
+      { id: "z1DU0Vs2pq0", title: "Pink Flamingos (1972) - trailer" },
+      { id: "b1f9NXNPwsQ", title: "Polyester (1981) - trailer" },
+      { id: "E-lJjOY48hk", title: "Edith Massey interviewed, and a song" },
+    ],
+    workVideos: {
+      "Pink Flamingos": "z1DU0Vs2pq0",
+      "Polyester": "b1f9NXNPwsQ",
+    },
     said: [
       { episode: "s06e08", who: "William Norwich", time: "00:04:07", quote: "Hurrah, seeing Divine and a pig in the crib. More eggs, more eggs, more eggs! The Egg Lady and Divine herself." },
     ],
@@ -1851,6 +2232,18 @@ export const MEMORIAM: Record<string, Memoriam> = {
     ],
     liftedUp: [],
     rooms: ["The Factory", "Reno Sweeney", "Club 57"],
+    // On film (Lisa, 13 Dec 2026: "combine 'xxx work' of people with a video box next to it, like we did with marlene. apply
+    // to all"): work beside On film. Embeddable, checked with YouTube oEmbed 13 Dec 2026.
+    videos: [
+      { id: "zEDmwUxndqI", title: "Trash (1970) with Joe Dallesandro" },
+      { id: "qgifLGWfaH8", title: "Women in Revolt (1971) - trailer" },
+      { id: "U5wuwngAXGA", title: "Holly Woodlawn interviewed" },
+      { id: "je9_7Mjs4IA", title: "Holly on The Joan Rivers Show (1993)" },
+    ],
+    workVideos: {
+      "Trash": "zEDmwUxndqI",
+      "Women in Revolt": "qgifLGWfaH8",
+    },
     said: [
       { episode: "s01e02", who: "Michael Musto", time: "00:55:24", quote: "I was in A Sound of Muzak by Marc Shaiman and Scott Wittman. Holly Woodlawn was Maria von Trapp at Club 57." },
       { episode: "s01e06", who: "James St. James", time: "00:22:33", quote: "Boy Bar was taking on the idea of self-branding, the drag queen as a personality, in the vein of Divine and Holly Woodlawn. It wasn't just female impersonation." },
@@ -1933,6 +2326,16 @@ export const MEMORIAM: Record<string, Memoriam> = {
     ],
     liftedUp: [],
     rooms: [],
+    // On film (Lisa, 13 Dec 2026: "combine 'xxx work' of people with a video box next to it, like we did with marlene. apply
+    // to all"): work beside On film. Embeddable, checked with YouTube oEmbed 13 Dec 2026.
+    videos: [
+      { id: "PszLxP38Sjc", title: "Grease (1978) - trailer" },
+      { id: "wBqsMnKUP6A", title: "Allan Carr in one of his last interviews" },
+      { id: "6jC7ltHHsek", title: "The Fabulous Allan Carr (2018) - trailer" },
+    ],
+    workVideos: {
+      "Grease": "PszLxP38Sjc",
+    },
     said: [
       { episode: "s02e04", who: "Nikki Haskell", time: "00:42:31", quote: "I very rarely went back to LA. But when I did go back, I was very close to Allan Carr." },
       { episode: "s02e04", who: "James St. James", time: "00:42:41", quote: "He was fun. He was a fun one." },
@@ -2021,6 +2424,16 @@ export const MEMORIAM: Record<string, Memoriam> = {
     ],
     liftedUp: ["Spandau Ballet"],
     rooms: ["Blitz Club", "Billy's", "Camden Palace"],
+    // On film (Lisa, 13 Dec 2026: "combine 'xxx work' of people with a video box next to it, like we did with marlene. apply
+    // to all"): work beside On film. Embeddable, checked with YouTube oEmbed 13 Dec 2026.
+    videos: [
+      { id: "UMPC8QJF6sI", title: "Visage - Fade to Grey" },
+      { id: "uS9hfBF1Gb8", title: "Steve Strange and the Blitz Club (Soul Boys of the Western World)" },
+      { id: "uJZ5iB42o7Y", title: "Steve Strange on Good Morning Britain (1983)" },
+    ],
+    workVideos: {
+      "Fade to Grey": "UMPC8QJF6sI",
+    },
     said: [
       { episode: "s02e03", who: "Susanne Bartsch", time: "00:15:30", quote: "The Blitz was in Covent Garden, on a Monday of all nights. And then Steve took that, it was just incredible. The movement was called the New Romantics. And every week people had a completely new look." },
       { episode: "s02e03", who: "Fenton Bailey", time: "00:16:13", quote: "To this day, Steve Strange's Fade to Grey is one of my favorite singles. It's so good." },
@@ -2046,6 +2459,17 @@ export const MEMORIAM: Record<string, Memoriam> = {
     ],
     liftedUp: [],
     rooms: ["The Factory"],
+    // On film (Lisa, 13 Dec 2026: "combine 'xxx work' of people with a video box next to it, like we did with marlene. apply
+    // to all"): work beside On film. Embeddable, checked with YouTube oEmbed 13 Dec 2026.
+    videos: [
+      { id: "g0g6jEUSxhw", title: "Candy Darling on happiness (1970)" },
+      { id: "OAfgnzGSU-8", title: "Jackie Curtis and Candy Darling rehearse Vain Victory (1971)" },
+      { id: "qgifLGWfaH8", title: "Women in Revolt (1971) - trailer" },
+      { id: "jkSeQ_xCKzU", title: "Beautiful Darling (2010) - trailer" },
+    ],
+    workVideos: {
+      "Women in Revolt": "qgifLGWfaH8",
+    },
     said: [
       { episode: "s04e10", who: "Ann Magnuson", time: "00:13:10", quote: "They went to this play that I think Candy Darling was in. It might have been Vain Victories, that Jackie Curtis wrote. We saw footage of this crazy, exciting, thrilling, very hip and very unsquare world of alternative theater, with these drag performers." },
       { episode: "s04e10", who: "Ann Magnuson", time: "00:19:23", quote: "The first time I saw men in drag, it was one of the pages for a film you could rent: Women in Revolt. With Candy Darling, Jackie Curtis and Holly Woodlawn. And I remember so clearly: what are those?" },
@@ -2071,6 +2495,14 @@ export const MEMORIAM: Record<string, Memoriam> = {
     ],
     liftedUp: [],
     rooms: ["Christopher Street Piers"],
+    // On film (Lisa, 13 Dec 2026: "combine 'xxx work' of people with a video box next to it, like we did with marlene. apply
+    // to all"): work beside On film. Embeddable, checked with YouTube oEmbed 13 Dec 2026.
+    videos: [
+      { id: "18X5dBp06Qs", title: "Art, AIDS and New York in the 80s (VICE, full film)" },
+      // 14 Dec 2026: the official Kino Lorber trailer (was a fan upload).
+      { id: "PJWIylD7xqA", title: "Wojnarowicz (2020) - official trailer" },
+      { id: "ZvWBZjOZyio", title: "History Keeps Me Awake at Night, Whitney Museum" },
+    ],
     said: [
       { episode: "s02e07", who: "Jenny Talia", time: "00:13:29", quote: "My mother worked with one of her friends. I think it was Pier 30, I'm going to forget which pier it was, David Wojnarowicz, the pier that he had. Artists kind of just took it over. My mother did a whole project there and created Andy Warhol in a casket with an IV of Campbell Soup." },
       { episode: "s01e10", who: "Fenton Bailey", time: "01:07:41", quote: "Have you seen the Wojnarowicz film? We need to send you the David Wojnarowicz film. I would really like for you to see it." },
@@ -2118,6 +2550,18 @@ export const MEMORIAM: Record<string, Memoriam> = {
     ],
     liftedUp: [],
     rooms: ["Continental Baths", "The World"],
+    // On film (Lisa, 13 Dec 2026: "combine 'xxx work' of people with a video box next to it, like we did with marlene. apply
+    // to all"): work beside On film. Embeddable, checked with YouTube oEmbed 13 Dec 2026.
+    videos: [
+      { id: "jOg4TxWUiQA", title: "Frankie on the Warehouse and Def Mix (Red Bull Music Academy)" },
+      { id: "CAUryfrRtPU", title: "Frankie Knuckles tells it like it is" },
+      { id: "SCE57bwb27M", title: "Frankie Knuckles - Your Love" },
+      { id: "GSkr53xfFwg", title: "Frankie Knuckles - The Whistle Song" },
+    ],
+    workVideos: {
+      "Frankie Knuckles – 'Your Love'": "SCE57bwb27M",
+      "Frankie Knuckles – 'The Whistle Song'": "GSkr53xfFwg",
+    },
     said: [
       { episode: "s03e08", who: "Larry Tee", time: "00:29:32", quote: "I thought since all the DJs went on to make $2 million, I had missed the boat somehow with Frankie Knuckles and David Morales and all that." },
       { episode: "s03e08", who: "James St. James", time: "00:53:15", quote: "The whole idea of being famous for being a DJ as a persona, as opposed to just the beats, because you had Frankie Knuckles, you had Larry Levan, you had David DePino and David Morales." },
@@ -3446,6 +3890,169 @@ export const MEMORIAM: Record<string, Memoriam> = {
     rooms: ["Paris"],
     also: { heading: "With Antonio", names: ["Antonio Lopez", "Jerry Hall", "Karl Lagerfeld"] },
     said: [],
+  },
+  // Story-name pages batch 2 (daily run 14 Dec 2026; Lisa 12 Dec 2026: story names with no page get one). No guest names any
+  // of them on the show (all 63 transcripts searched), so no quote walls.
+  // Olivier Coquelin - Wikipedia "Olivier Coquelin" (read 14 Dec 2026) and DJ History "Slim Hyatt and the birth of New York
+  // DJing" (Le Club's first night). Named in our Le Club story.
+  "olivier-coquelin": {
+    born: "1937",
+    died: "2010",
+    diedLine: "Died 12 January 2010 in Haiti, aged 72",
+    story:
+      "The young Frenchman who opened Le Club on New Year's Eve 1960 in a garage on East 55th Street - New York's first discotheque, where the New York Times found its examples of the jet set. Then came Cheetah on Broadway and Hippopotamus.",
+    timeline: [
+      ["1937", "Born in Paris"],
+      ["1960", "Opens Le Club on New Year's Eve at 416 East 55th Street, with Slim Hyatt at the turntables"],
+      ["1962", "The New York Times uses him and Le Club's members to explain the new word jet set"],
+      ["1966", "Opens Cheetah, a three-floor discotheque on Broadway near 53rd Street, with Borden Stevenson"],
+      ["1970", "Opens Hippopotamus on East 54th Street"],
+      ["1977", "Hippopotamus moves to East 62nd Street, with the Brazilian club Cachaça upstairs"],
+      ["2010", "Dies in Haiti on 12 January, aged 72"],
+    ],
+    liftedUp: [],
+    rooms: ["Le Club"],
+    also: { heading: "At Le Club", names: ["Nikki Haskell", "Cherry Vanilla", "Oleg Cassini"] },
+    said: [],
+  },
+  // Amos Poe - Wikipedia "Amos Poe" (read 14 Dec 2026; died 25 Dec 2025, TheWrap and Artlyst obituaries). Named in our
+  // Terence Sellers story (she worked on The Foreigner).
+  "amos-poe": {
+    born: "1949",
+    died: "2025",
+    diedLine: "Died 25 December 2025 in New York, of colon cancer, aged 76",
+    aka: "Amos Porges",
+    story:
+      "The filmmaker who caught New York punk as it happened. The Blank Generation filmed Patti Smith, Television and the Ramones at CBGB, and The Foreigner put Debbie Harry and Terence Sellers in his downtown noir.",
+    timeline: [
+      ["1949", "Born Amos Porges in Tel Aviv on 30 September"],
+      ["1976", "The Blank Generation, with Ivan Kral: Patti Smith, Television and the bands of the Bowery on silent film with their records laid over it"],
+      ["1978", "The Foreigner, with Debbie Harry; Terence Sellers works on it"],
+      ["1981", "Subway Riders"],
+      ["1985", "Alphabet City"],
+      ["1990s", "Triple Bogey on a Par Five Hole (1991) and Frogs for Snakes (1998)"],
+      ["Later", "Teaches film at NYU's Tisch School and Brooklyn College"],
+      ["2025", "Dies in New York on 25 December, aged 76"],
+    ],
+    liftedUp: [],
+    rooms: ["CBGB", "New York"],
+    also: { heading: "In his films", names: ["Debbie Harry", "Patti Smith", "Television", "Terence Sellers"] },
+    said: [],
+  },
+  // Anne Klein - Wikipedia "Anne Klein (fashion designer)" (read 14 Dec 2026). Named in our Donna Karan story.
+  "anne-klein": {
+    born: "1923",
+    died: "1974",
+    diedLine: "Died 19 March 1974 in New York, of breast cancer, aged 50",
+    aka: "Hannah Golofsky",
+    story:
+      "The Brooklyn designer who dressed American women in sportswear they could mix and match. When she died in 1974, her young assistant Donna Karan took over the design of her company.",
+    timeline: [
+      ["1923", "Born Hannah Golofsky in Brooklyn on 3 August"],
+      ["1937", "Wins a scholarship to the Traphagen School of Fashion"],
+      ["1948", "Starts the Junior Sophisticates line with her husband Ben Klein"],
+      ["1954", "Mademoiselle Merit Award and the Coty Award"],
+      ["1968", "Founds Anne Klein & Company with Gunther Oppenheim"],
+      ["1971", "Into the Coty Fashion Hall of Fame"],
+      ["1973", "One of five American designers at the Battle of Versailles, with Halston, Bill Blass, Stephen Burrows and Oscar de la Renta"],
+      ["1974", "Dies on 19 March, aged 50; Donna Karan and Louis Dell'Olio take over the design"],
+    ],
+    liftedUp: ["Donna Karan"],
+    rooms: ["Seventh Avenue"],
+    also: { heading: "At Versailles with her", names: ["Halston", "Bill Blass", "Stephen Burrows"] },
+    said: [],
+  },
+  // Aretha Franklin - Wikipedia "Aretha Franklin" (read 14 Dec 2026). Named in our David Cole story; A Deeper Love is on the
+  // Boy Bar Jukebox (Jillian Jonas's 1994 songs), video id from there.
+  "aretha-franklin": {
+    born: "1942",
+    died: "2018",
+    diedLine: "Died 16 August 2018 at home in Detroit, of pancreatic cancer, aged 76",
+    story:
+      "The Queen of Soul. In the house-music years David Cole and Robert Clivillés produced her A Deeper Love, a dance-floor number one that was still one of Boy Bar's songs in 1994.",
+    timeline: [
+      ["1942", "Born in Memphis on 25 March"],
+      ["1967", "Respect goes to number one"],
+      ["1960s", "Crowned the Queen of Soul on stage at the Regal Theater in Chicago"],
+      ["1987", "The first woman in the Rock and Roll Hall of Fame"],
+      ["1993", "A Deeper Love, produced by Clivillés and Cole, tops the Billboard dance chart"],
+      ["2009", "Sings My Country, 'Tis of Thee at Barack Obama's inauguration"],
+      ["2015", "(You Make Me Feel Like) A Natural Woman for Carole King at the Kennedy Center Honors"],
+      ["2018", "Dies in Detroit on 16 August, aged 76"],
+    ],
+    liftedUp: [],
+    rooms: ["Boy Bar"],
+    also: { heading: "Her house-music producers", names: ["David Cole", "Robert Clivillés"] },
+    said: [],
+    videos: [{ id: "P7wCrjuTIyo", title: "Aretha Franklin - A Deeper Love" }],
+  },
+  // Arthur Rimbaud - Wikipedia "Arthur Rimbaud" (read 14 Dec 2026). A historic figure, so a short page on what ties him to
+  // the AFTERPARTY story (runbook rule 7): David Wojnarowicz's Rimbaud in New York photographs.
+  "arthur-rimbaud": {
+    born: "1854",
+    died: "1891",
+    diedLine: "Died 10 November 1891 in Marseille, of bone cancer, aged 37",
+    story:
+      "The French boy poet who wrote everything before he was 21 and then left for Africa. A century later David Wojnarowicz put his face on a friend as a paper mask and photographed him around New York: Rimbaud in New York.",
+    timeline: [
+      ["1854", "Born in Charleville, France, on 20 October"],
+      ["1871", "The Drunken Boat; goes to Paris and Paul Verlaine"],
+      ["1873", "Verlaine shoots him in the wrist in Brussels; A Season in Hell is printed there"],
+      ["1875", "Stops writing, aged 20; the Illuminations come out in 1886"],
+      ["1880", "Trades coffee and guns from Aden and Harar"],
+      ["1891", "Dies in Marseille on 10 November, aged 37"],
+      ["1978", "David Wojnarowicz's Rimbaud in New York: the mask on the streets, the subway and the piers"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    also: { heading: "Wore his face in New York", names: ["David Wojnarowicz"] },
+    said: [],
+  },
+  // Bob Fosse - Wikipedia "Bob Fosse" (read 14 Dec 2026). Named in our William A. Henry III story (Steam Heat, 1990).
+  "bob-fosse": {
+    born: "1927",
+    died: "1987",
+    diedLine: "Died 23 September 1987 in Washington, D.C., of a heart attack, aged 60",
+    story:
+      "Broadway's choreographer of bowler hats, turned-in knees and jazz hands, who won an Oscar, Tonys and an Emmy in the same year. William A. Henry III wrote his life, Steam Heat.",
+    timeline: [
+      ["1927", "Born in Chicago on 23 June"],
+      ["1954", "The Pajama Game, his first Broadway choreography, and a Tony"],
+      ["1955", "Damn Yankees, where he meets Gwen Verdon"],
+      ["1969", "Directs his first film, Sweet Charity"],
+      ["1973", "Oscar for Cabaret, Tonys for Pippin and Emmys for Liza with a Z - all in one year"],
+      ["1975", "Chicago on Broadway"],
+      ["1979", "All That Jazz, Palme d'Or at Cannes"],
+      ["1987", "Dies in Washington, D.C., on 23 September, aged 60"],
+      ["1990", "William A. Henry III's Steam Heat"],
+    ],
+    liftedUp: [],
+    rooms: ["Sweet Charity"],
+    also: { heading: "Wrote about him", names: ["William A. Henry III", "Liza Minnelli"] },
+    said: [],
+  },
+  // Bob Marley - Wikipedia "Bob Marley" (read 14 Dec 2026); the 1973 Max's shows from our Max's Kansas City Jukebox (source
+  // A there), video id from there. Named in our Max's Kansas City story.
+  "bob-marley": {
+    born: "1945",
+    died: "1981",
+    diedLine: "Died 11 May 1981 in Miami, of cancer, aged 36",
+    story:
+      "Jamaica's reggae prophet. In 1973, the year of Catch a Fire, Bob Marley and the Wailers opened for Bruce Springsteen at Max's Kansas City.",
+    timeline: [
+      ["1945", "Born in Nine Mile, Jamaica, on 6 February"],
+      ["1963", "Starts the Wailers"],
+      ["1973", "Catch a Fire on Chris Blackwell's Island Records; the Wailers open for Springsteen at Max's Kansas City"],
+      ["1977", "Exodus, recorded in London"],
+      ["1978", "The One Love Peace Concert in Kingston"],
+      ["1981", "Dies in Miami on 11 May, aged 36"],
+      ["1994", "Into the Rock and Roll Hall of Fame"],
+    ],
+    liftedUp: [],
+    rooms: ["Max's Kansas City"],
+    also: { heading: "On the bill at Max's", names: ["Bruce Springsteen"] },
+    said: [],
+    videos: [{ id: "1hwL3S3Gtzs", title: "Bob Marley & the Wailers - Stir It Up" }],
   },
 };
 

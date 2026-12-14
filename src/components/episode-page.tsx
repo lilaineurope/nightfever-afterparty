@@ -141,7 +141,7 @@ function EpisodePageLive({ id, view, title, subtitle, released, blurb }: {
           style={photo ? ({ "--ep-photo": `url(${photo})` } as CSSProperties) : undefined}>
           <div className="ep-head-text relative">
           <Link to="/episodes" className="text-xs font-medium uppercase tracking-[0.2em] text-gold hover:text-pink">
-            &larr; More Afterparties
+            &larr; More AFTERPARTIES
           </Link>
           <p className="mt-6 text-sm uppercase tracking-[0.2em] text-pink">Season {thisEpisode.season} · Episode {thisEpisode.episode}{thisEpisode.part}</p>
           {/* A very long single word (e.g. "XTRAVAGANZA") gets ep-long-word, so it shrinks to fit the card on phones (styles.css). */}

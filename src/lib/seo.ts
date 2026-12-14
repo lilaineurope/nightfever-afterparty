@@ -107,6 +107,27 @@ export function pieceTitles(piece: string, max = 65): string[] {
 const PIECE_KIND =
   /^(?:(?:small|signed|folded|invitation|xerox|(?:two|three|tri|accordion|\d)[- ]fold)\s+)*(?:cards?|flyer|poster(?: flyer)?|press release|invitation(?: card)?|postcard|card and insert)$/i;
 
+/** A club piece's name with its club in it (health check, 14 Dec 2026): 35 Mudd Club pieces never said "Mudd Club", so
+ *  a search for "mudd club flyer 1981" could not match their title. The club goes in front of the kind and the year:
+ *  '"Designered to Death", folded card, 1981' -> '"Designered to Death", Mudd Club, folded card, 1981'. */
+export function pieceWithClub(piece: string, club: string): string {
+  const bare = club.replace(/^the /i, "");
+  if (piece.toLowerCase().includes(bare.toLowerCase())) return piece;
+  const parts = piece.split(", ");
+  let at = parts.length;
+  while (at > 1 && (PIECE_KIND.test(parts[at - 1]!) || /^(?:c\. )?(?:\w+ )?\d{4}s?$/.test(parts[at - 1]!))) at--;
+  parts.splice(at, 0, club);
+  return parts.join(", ");
+}
+
+/** The same for its description: "the club's theme nights" -> "the Mudd Club's theme nights", else "Mudd Club: ...". */
+export function forWhatWithClub(text: string, club: string): string {
+  const bare = club.replace(/^the /i, "");
+  if (text.toLowerCase().includes(bare.toLowerCase())) return text;
+  if (/\bthe club\b/.test(text)) return text.replace(/\bthe club\b/, `the ${bare}`);
+  return `${bare}: ${text}`;
+}
+
 /** Cut at a word with "…" when longer than `max`. */
 export const wordCut = (text: string, max: number) =>
   text.length <= max ? text : text.slice(0, max - 1).replace(/[\s,;:–·&-]+\S*$/, "") + "…";

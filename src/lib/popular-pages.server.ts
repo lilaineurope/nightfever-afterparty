@@ -6,6 +6,7 @@
 // day the empty boxes are filled with the week's most visited pages, then with the snapshot in src/data/popular-pages.ts, so
 // the row is never empty. Only home-view.server.ts loads this file.
 import { smallPic } from "@/lib/small-pic";
+import { clubYears } from "@/lib/club-years";
 import { afterpartyOf, entityBySlug, totalMentions } from "@/data/entities";
 import { episodeById, episodePath, episodes } from "@/data/episodes";
 import { guestLine } from "@/data/guest-lines";
@@ -190,7 +191,7 @@ export async function pickOf(
     line:
       ROLE_LINES[e.slug] ??
       (club
-        ? [where, `${club.opened}–${club.closed}`].filter(Boolean).join(" · ")
+        ? [where, clubYears(club)].filter(Boolean).join(" · ")
         : mentionsLine(totalMentions(e))),
     visits,
     when,

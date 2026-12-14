@@ -107,6 +107,10 @@ export const SAME_AS: Record<string, string> = {
   // both spellings forward to John Sex.
   "john-mcloughlin": "john-sex",
   "john-mclaughlin": "john-sex",
+  // Stage and birth names our stories use (14 Dec 2026, story-name pages batch 2): Benjamin Liu performed in drag as Ming
+  // Vauze; Allan Carr was born Allan Solomon.
+  "ming-vauze": "benjamin-liu",
+  "allan-solomon": "allan-carr",
   // People data sheet clean-up (Lisa, 4 Dec 2026: "do it" - Fredrik's "start by cleaning up the data"): one person, two cards.
   "jackie-kennedy": "jacqueline-kennedy-onassis",
   "rudolph-giuliani": "rudy-giuliani",
@@ -221,6 +225,11 @@ export const STORY_PEOPLE = [
   // Batch 1, 13 Dec 2026
   "Ruth Polsky", "John Perona", "Michael Brody", "Joey Dee", "André Levasseur", "Dan Flavin", "Deborah Turbeville",
   "Frank Costello", "Jerome Zerbe", "Juan Ramos",
+  // Lisa, 13 Dec 2026 ("do it already"): Jillian Jonas, held for her word as a living contact of hers.
+  "Jillian Jonas",
+  // Batch 2, 14 Dec 2026
+  "Koshin Satoh", "Neneh Cherry", "Olivier Coquelin", "Victoria Tennant", "Amos Poe", "Anne Klein", "Aretha Franklin",
+  "Arthur Rimbaud", "Bob Fosse", "Bob Marley",
 ];
 for (const n of STORY_PEOPLE) add(n, "Person");
 

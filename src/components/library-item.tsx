@@ -14,6 +14,7 @@ const fullTime = (t: string) => {
   return p.join(":");
 };
 import { linkToSlug, useLinks } from "@/lib/link-index";
+import { showsReadMore } from "@/lib/link-label";
 import type { AlsoOn, ShelfMate, StoryView, DroppedBy as DroppedByT, LibraryItemView, Trailer } from "@/lib/library-item";
 import { QuoteName } from "@/components/quote-name";
 import { CoverFace } from "@/components/cover-face";
@@ -195,7 +196,7 @@ function DroppedBy({ v, name, beside, events = [], faces, story, mates = true, c
       </div>
       {v.dropped.length > DROPPED_SHOWN && (
         <button type="button" className="lit-more" onClick={() => setAll((a) => !a)} aria-expanded={all}>
-          {all ? "Show fewer" : `Show all ${v.dropped.length} Afterparties`}
+          {all ? "Show fewer" : `Show all ${v.dropped.length} AFTERPARTIES`}
         </button>
       )}
     </section>
@@ -422,7 +423,7 @@ export function TrailerJukebox({ trailers, name }: { trailers: Trailer[]; name: 
               <span className="lit-jbx-k">{pick.kind === "writer" ? "The writer" : pick.kind === "guest" ? `${pick.short} · who dropped it` : pick.kind === "about" ? "Watch first" : pick.kind === "clip" ? "The clip" : pick.label === name ? "The trailer" : "From page to screen"}</span>
               <span className="lit-jbx-play" aria-hidden>▶</span>
               <span className="lit-jbx-nm">{pick.kind === "about" ? pick.title : pick.label}</span>
-              <span className="lit-jbx-sm">From our {pick.short} AFTERPARTY playlist</span>
+              <span className="lit-jbx-sm">{pick.line ?? `From our ${pick.short} AFTERPARTY playlist`}</span>
             </button>
           )}
         </div>
@@ -445,10 +446,14 @@ export function TrailerJukebox({ trailers, name }: { trailers: Trailer[]; name: 
           <div className="lit-jbx-info">
             <p className="lit-jbx-k">{pick.kind === "guest" ? "From the guest's Jukebox" : pick.kind === "clip" ? "The clip" : pick.kind === "about" ? "On film" : "The trailer"}</p>
             <p className="lit-jbx-info-nm">{pick.title}</p>
-            <p className="lit-jbx-sm">From our {pick.short} AFTERPARTY playlist</p>
-            <Link to="/jukebox" search={{ afterparty: pick.episodeId }} className="lit-jbx-open">Turn on the {pick.short} AFTERPARTY Jukebox &rarr;</Link>
+            <p className="lit-jbx-sm">{pick.line ?? `From our ${pick.short} AFTERPARTY playlist`}</p>
+            {!pick.link && <Link to="/jukebox" search={{ afterparty: pick.episodeId }} className="lit-jbx-open">Turn on the {pick.short} AFTERPARTY Jukebox &rarr;</Link>}
           </div>
         )}
+        {/* The film on WOW (src/data/films-about.ts): the one outside link the box may show (showsReadMore). */}
+        {[...new Map(list.filter((t) => t.link && showsReadMore(t.link.url)).map((t) => [t.link!.url, t.link!])).values()].map((l) => (
+          <a key={l.url} href={l.url} target="_blank" rel="noopener noreferrer" className="lit-jbx-open lit-jbx-wow">{l.text} &rarr;</a>
+        ))}
         <p className="lit-jbx-fine">Plays from YouTube, loaded only when you press ▶ - same as the Jukebox.</p>
         </div>
         <div className="lit-jbx-grille" aria-hidden />

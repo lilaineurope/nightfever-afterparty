@@ -1,9 +1,11 @@
-import { cardTo } from "@/lib/card-link";
 import { useEffect, useMemo, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { episodes, episodePath } from "@/data/episodes";
 import { CATEGORIES } from "@/data/categories";
+import { cardTo } from "@/lib/card-link";
 import type { NetNode } from "@/lib/network-page";
+import { PILE_ITEM, PILE_ROW, PileBox, type PileFace } from "@/components/name-pile";
+import { getNameFaces } from "@/lib/name-faces.functions";
 
 /**
  * The Network "Spotlight" (Lisa, 23 Oct 2026 - it replaced the force graph, which got unreadable at ~2,000 dots):
@@ -81,6 +83,23 @@ export function NetworkSpotlight({ nodes: episodeEntities }: { nodes: NetNode[] 
   const ownTotal = names.filter((p) => p.episodeIds.includes(focus.id)).length;
   const sharedTotal = names.filter((p) => p.episodeIds.includes(focus.id) && p.episodeIds.length > 1).length;
   const pair = ring.find((r) => r.ep.id === pairId) ?? ring[0];
+  // The shared names are standard boxes by kind (Lisa, 14 Dec 2026: no round name chips): their pictures come from the
+  // server when a pair is shown, kept for the next pair.
+  const [faces, setFaces] = useState<Record<string, PileFace>>({});
+  const sharedNames = (pair?.shared ?? []).map((p: NetNode) => p.name);
+  const missing = sharedNames.filter((n) => !(n in faces));
+  const missingKey = missing.join("|");
+  useEffect(() => {
+    if (!missing.length) return;
+    let live = true;
+    getNameFaces({ data: missing })
+      .then((f) => live && setFaces((old) => ({ ...old, ...f })))
+      .catch(() => {});
+    return () => {
+      live = false;
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [missingKey]);
 
   const move = (id: string) => {
     setFocusId(id);
@@ -130,7 +149,7 @@ export function NetworkSpotlight({ nodes: episodeEntities }: { nodes: NetNode[] 
 
       <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_320px]">
         <div className="border-2 border-gold bg-card">
-          <svg viewBox={`0 0 ${W} ${H}`} className="block h-auto w-full" role="img" aria-label={`${code(focus)} ${focus.guest} and the names it shares with every other Afterparty`}>
+          <svg viewBox={`0 0 ${W} ${H}`} className="block h-auto w-full" role="img" aria-label={`${code(focus)} ${focus.guest} and the names it shares with every other AFTERPARTY`}>
             {ring.map((r) => {
               const t = r.shared.length / max;
               const on = r.ep.id === pair?.ep.id;
@@ -225,10 +244,10 @@ export function NetworkSpotlight({ nodes: episodeEntities }: { nodes: NetNode[] 
             {code(focus)} · {focus.guest}
           </h2>
           <p className="mt-2 text-sm text-muted-foreground">
-            {ownTotal} names, {sharedTotal} of them heard in other Afterparties too.
+            {ownTotal} names, {sharedTotal} of them heard in other AFTERPARTIES too.
           </p>
           <Link to={episodePath(focus.id)} className="mt-2 inline-block text-sm text-gold">
-            Open the Afterparty →
+            Open the AFTERPARTY →
           </Link>
           {pair && (
             <div className="mt-6 border-t-2 border-gold pt-4">
@@ -239,18 +258,17 @@ export function NetworkSpotlight({ nodes: episodeEntities }: { nodes: NetNode[] 
                 </button>
               </p>
               {pair.shared.length ? (
-                <ul className="mt-3 flex max-h-[420px] flex-wrap gap-2 overflow-y-auto pr-1">
-                  {pair.shared.map((p: NetNode) => (
-                    <li key={p.slug}>
-                      <Link
-                        {...cardTo(p.slug)}
-                        className="inline-block rounded-full border border-gold/30 px-3 py-1 text-xs font-medium text-cream transition hover:border-pink hover:bg-pink hover:text-pink-foreground"
-                      >
-                        {p.name}
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
+                <div className="max-h-[520px] overflow-y-auto pr-1 pb-2">
+                  <ul className={PILE_ROW}>
+                    {pair.shared.map((p: NetNode, i: number) => (
+                      <li key={p.slug} className="flex">
+                        <Link {...cardTo(p.slug)} className={PILE_ITEM}>
+                          <PileBox name={p.name} face={faces[p.name]} i={i} />
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
               ) : (
                 <p className="mt-3 text-sm text-muted-foreground">No names in common{cat !== "All" ? ` in ${cat}` : ""}.</p>
               )}

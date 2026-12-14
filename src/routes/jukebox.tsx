@@ -121,8 +121,8 @@ function JukeboxPage() {
       <section className="px-4 pb-16 sm:px-6">
         <JukeboxMachine items={page.items} books={page.books} stats={page.stats} clipSlugs={page.clipSlugs} covers={page.covers} initialEpisode={afterparty} initialFilter={show} initialClub={club} initialSong={song} onPickEpisode={(id) => void navigate({ search: id ? { afterparty: id } : {}, replace: true, resetScroll: false })} onPickClub={(slug) => void navigate({ search: slug ? { club: slug } : {}, replace: true, resetScroll: false })} />
         <p className="mx-auto mt-8 max-w-2xl text-center text-sm leading-relaxed text-muted-foreground">
-          Every song, record, band and sound that comes up in the interviews - the playlist of the night, Afterparty by Afterparty. The screen shows a
-          different video every day. The jukebox fills itself from my episode indexes, so every new Afterparty adds its songs. Nothing is hosted
+          Every song, record, band and sound that comes up in the interviews - the playlist of the night, AFTERPARTY by AFTERPARTY. The screen shows a
+          different video every day. The jukebox fills itself from my episode indexes, so every new AFTERPARTY adds its songs. Nothing is hosted
           here: Spotify and YouTube only load when you press play, and timestamps play the show&rsquo;s own podcast feed. Take the whole lot with you as
           the{" "}
           <a href={SPOTIFY_PLAYLIST_URL} target="_blank" rel="noopener noreferrer" className="font-semibold text-pink underline underline-offset-2">

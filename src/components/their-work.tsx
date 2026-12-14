@@ -3,6 +3,7 @@ import { Link } from "@tanstack/react-router";
 import { FilmFrame, LpCover } from "@/components/media-covers";
 import type { PersonWork, WorkKind } from "@/lib/works";
 import { WORK_PLAY } from "@/components/profile-videos";
+import { mastClass } from "@/lib/mast-class";
 
 // "<first>'s work" (Lisa, 22 Nov 2026: Gabriel Rotello's page should show OutWeek; every person's own books, papers, films,
 // TV, podcasts and music on their page). The Library newsstand look: real covers where we have them, typed covers for the
@@ -47,14 +48,15 @@ export function Cover({ w }: { w: PersonWork }) {
     );
   return (
     <span className={`lib-cv lib-type ${w.offShow ? "lib-news" : COLOUR[w.kind]}`}>
-      <span className="lib-kind">{LABEL[w.kind]}{w.offShow && <> · not on the show yet</>}</span>
+      {/* Just the kind: no "not on the show yet" (Lisa, 14 Dec 2026, Leigh Bowery: "event boxes not on the show yet?" - "yes", all pages). */}
+      <span className="lib-kind">{LABEL[w.kind]}</span>
       {w.logo ? (
         <>
           <img className="lib-logo" src={w.logo} alt={`${w.name} masthead`} loading="lazy" decoding="async" />
           <span className="lib-lines">{w.name}</span>
         </>
       ) : (
-        <span className={`lib-mast${w.name.length > 44 ? " lib-mast-xl" : w.name.length > 24 ? " lib-mast-l" : ""}`}>{w.name}</span>
+        <span className={mastClass(w.name)}>{w.name}</span>
       )}
       {foot}
     </span>
@@ -124,9 +126,10 @@ export function TheirWork({ works, first, id = "their-work", play, groupsFirst, 
       <h2 id={`${id}-h`} className={`${h} text-center`}>{first}'s work</h2>
       {/* No subtitle under the heading on any page (Lisa, 13 Dec 2026, baseline: "take the subtitle of 'xxx work' away
           from all pages"). `noNote` is kept only so older callers still compile. */}
-      {(many ? groups : [["", onShow] as [string, PersonWork[]]]).filter(([, list]) => list.length).map(([g, list], i, all) => (
+      {/* No group label ("Films", "Books"...) under the heading either (Lisa, 13 Dec 2026, "is the subtitle under work still
+          showing on pages?"): the groups keep their order in one grid, and each tile already says its kind. */}
+      {[["", many ? groups.flatMap(([, list]) => list) : onShow] as [string, PersonWork[]]].filter(([, list]) => list.length).map(([g, list], i, all) => (
         <div key={g || "all"}>
-          {g && <h3 className="their-work-group">{g}</h3>}
           <ul className="lib-grid their-work-grid">
             {list.map((w) => (
               <li key={w.slug ?? w.name} className="lib-item" data-play={playOf(play, w) ? "1" : undefined}>
@@ -191,7 +194,7 @@ export function TheirTapes({ tapes, first }: { tapes: { slug: string; title: str
             <Link to="/library/moving-images/$slug" params={{ slug: t.slug }} className="lib-hit">
               <span className={`lib-cv lib-type ${t.whole ? "lib-ink" : "lib-pink"}`}>
                 <span className="lib-kind">{t.whole ? "Video diary" : "Clip"}</span>
-                <span className={`lib-mast${t.title.length > 44 ? " lib-mast-xl" : t.title.length > 24 ? " lib-mast-l" : ""}`}>{t.title}</span>
+                <span className={mastClass(t.title)}>{t.title}</span>
                 <span className="lib-foot">{t.whole ? "▶ The whole tape" : "▶ A clip"}{t.year && <> · {t.year}</>}</span>
               </span>
             </Link>

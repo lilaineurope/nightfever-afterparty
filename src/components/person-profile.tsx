@@ -231,7 +231,7 @@ export function PersonProfileSections({ m, name, faces, more = [], saidOnTop = f
       {/* Music pages (Lisa, 12 Dec 2026: "add a YouTube box and a picture gallery to the music page"): the YouTube box takes
           On film's place (the band's own videos and the club footage, stills hosted here), then "<first> in pictures". */}
       {part !== "media" && !filmByWork && m.videos && m.videos.length > 0 && (m.records?.length ? <YouTubeBox videos={m.videos} playlist={m.playlist} first={first!} /> : <ProfileVideos videos={m.videos} playlist={m.playlist} first={first!} />)}
-      {part !== "media" && m.records?.length && m.pictures && m.pictures.length > 0 ? <PictureGallery pictures={m.pictures} first={first!} self={name} /> : null}
+      {part !== "media" && m.pictures && m.pictures.length > 0 ? <PictureGallery pictures={m.pictures} first={first!} self={name} /> : null}
       {part !== "story" && m.jukebox && <ProfileJukebox episode={m.jukebox} first={first!} />}
     </>
   );
@@ -302,10 +302,12 @@ export function storyWithScene(timeline: PersonProfile["timeline"], events: Scen
   let prev = -Infinity;
   const keyed = timeline.map((t) => {
     const y = t[0];
-    const four = y.match(/\b(1[89]\d\d|20\d\d)\b/);
+    // "1980s" is a decade (key 1985, early 1982, late 1988), not the year 1980; a plain year is itself ("1977", "26 April 1977").
+    const decade4 = y.match(/(?<!\d)(1[89]\d|20\d)0s\b/);
+    const four = decade4 ? null : y.match(/(?<!\d)(1[89]\d\d|20\d\d)(?!\d)/);
     const decade = y.match(/\b(?:early|mid|late)?\s*'?(\d)0s\b/i);
-    let k = four ? +four[1]! : decade ? (+decade[1]! >= 3 ? 1900 : 2000) + +decade[1]! * 10 + (/early/i.test(y) ? 2 : /late/i.test(y) ? 8 : 5) : /^now$/i.test(y.trim()) ? Infinity : prev;
-    if (k < prev && !four) k = prev;
+    let k = decade4 ? +decade4[1]! * 10 + (/early/i.test(y) ? 2 : /late/i.test(y) ? 8 : 5) : four ? +four[1]! : decade ? (+decade[1]! >= 3 ? 1900 : 2000) + +decade[1]! * 10 + (/early/i.test(y) ? 2 : /late/i.test(y) ? 8 : 5) : /^now$/i.test(y.trim()) ? Infinity : prev;
+    if (k < prev && !four && !decade4) k = prev;
     prev = k;
     return { t, k };
   });

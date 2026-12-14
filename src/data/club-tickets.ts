@@ -68,6 +68,8 @@ import boweryBar from "@/assets/club-tickets/bowery-bar.webp";
 import leBain from "@/assets/club-tickets/le-bain.webp";
 import bowlmorLanes from "@/assets/club-tickets/bowlmor-lanes.webp";
 import muddClubBerlin from "@/assets/club-tickets/mudd-club-berlin.webp";
+// La Palace de Beauté (Lisa, 13 Dec 2026: "turn it into a real club page"): 860 Broadway, the building that held it.
+import palaceDeBeaute from "@/assets/club-tickets/la-palace-de-beaute.webp";
 import stud from "@/assets/club-tickets/stud.webp";
 import bonSoir from "@/assets/club-tickets/bon-soir.webp";
 import twilo from "@/assets/club-tickets/twilo.webp";
@@ -471,6 +473,17 @@ export const CLUB_TICKETS: Record<string, ClubTicket> = {
   // or card of the club itself exists, so the ticket is its building today (Jeff Hitchcock, Jan 2025, CC BY 2.0).
   // Elyssa Maxx Goodman's clubs (S4 E11, Lisa 13 Dec 2026): free pictures of each place, its show or its star. Club Abbey and
   // Lulu Belle's have none yet (the only Lulu Belle picture is Lenore Ulric's 1926 stage role in dark make-up - left out).
+  // La Palace de Beauté (1990), in the Underground's rooms at 860 Broadway on Union Square: the building in 2012. The
+  // Underground's own ticket is the mid-1980s tax photo of the same building, so this is a different picture.
+  "la-palace-de-beaute": {
+    src: palaceDeBeaute,
+    w: 640,
+    h: 800,
+    pos: "center 50%",
+    alt: "860 Broadway on the north side of Union Square, the building that held La Palace de Beauté, in 2012",
+    credit: "Photo: Beyond My Ken, August 2012, CC BY-SA 4.0 (Wikimedia Commons), cropped",
+    href: "https://commons.wikimedia.org/wiki/File:860_Broadway.jpg",
+  },
   "webster-hall": {
     src: websterHall,
     w: 800,

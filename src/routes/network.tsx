@@ -11,7 +11,7 @@ export const Route = createFileRoute("/network")({
   // The names come from the server (src/lib/network-page.server.ts, page weight 28 Nov 2026).
   loader: () => getNetworkPage(),
   component: NetworkPage,
-  head: () => pageHead({ path: "/network", title: "Network – who turns up with who in Night Fever", description: "Who turns up with who?! The Network: put one Night Fever Afterparty in the spotlight and see which episodes drop the same names.", image: "/og/home.jpg" }),
+  head: () => pageHead({ path: "/network", title: "Network – who turns up with who in Night Fever", description: "Who turns up with who?! The Network: put one Night Fever AFTERPARTY in the spotlight and see which episodes drop the same names.", image: "/og/home.jpg" }),
 });
 
 function NetworkPage() {
@@ -25,7 +25,7 @@ function NetworkPage() {
             <span className="text-pink text-glow-pink">everyone</span>
           </h1>
           <p className="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-muted-foreground">
-            Put one Afterparty in the spotlight and see which other episodes
+            Put one AFTERPARTY in the spotlight and see which other episodes
             drop the same names - the thicker the line, the more they share.
             Tap a line to see exactly who and what ties them together!
           </p>

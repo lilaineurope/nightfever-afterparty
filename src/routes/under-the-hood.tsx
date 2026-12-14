@@ -17,7 +17,7 @@ const GROUPS: Group[] = [
       { name: "Claude", href: "https://claude.ai", what: "My co-pilot for everything behind the scenes: writes the code, researches every name and place, checks the links, transcribes the episodes, builds the reference sheets and draws the photocopied New York skyline on the Timeline in code." },
       { name: "GitHub", href: "https://github.com", what: "Stores the site's code; every change syncs straight into Lovable." },
       { name: "Archivo Black, IBM Plex Mono and Special Elite", href: "https://fontsource.org", what: "The flyer fonts - headlines (Archivo Black), the typewriter text everywhere (Special Elite), and timestamps and small data (IBM Plex Mono). Open licences (SIL OFL and Apache), served from this site, not from a font service." },
-      { name: "Covered By Your Grace", href: "https://fontsource.org/fonts/covered-by-your-grace", what: "The pink pencil handwriting of the guest quotes on the Afterparty page - an invented hand, not the guests' own. Open licence (SIL OFL), served from this site, not from a font service." },
+      { name: "Covered By Your Grace", href: "https://fontsource.org/fonts/covered-by-your-grace", what: "The pink pencil handwriting of the guest quotes on the AFTERPARTY page - an invented hand, not the guests' own. Open licence (SIL OFL), served from this site, not from a font service." },
       { name: "VT323", href: "https://github.com/phoikoi/VT323", what: "The pixel font in the Wardrobe's Clueless Style - open licence (SIL OFL), served from this site, not from a font service." },
       { name: "React, TanStack and Tailwind", href: "https://tanstack.com", what: "The open-source building blocks the pages are written in." },
     ],
@@ -47,6 +47,7 @@ const GROUPS: Group[] = [
     blurb: "Where the extra detail on the cards comes from.",
     tools: [
       { name: "Google Maps", href: "https://maps.google.com", what: "Draws the Map page with every club and location the guests name." },
+      { name: "Natural Earth, US Census and NYC Open Data", href: "https://www.naturalearthdata.com", what: "The real outlines on the little map tags in the place boxes - every country (Natural Earth), US state (US Census Bureau) and New York borough (NYC Open Data), with the pink pin on the spot. Public-domain and open map data, drawn once and kept on this site." },
       { name: "Wikipedia", href: "https://www.wikipedia.org", what: "Background checks for the cards (names, dates, who is who). Since 21 Nov 2026 the cards no longer link out to it, so visitors stay on the AFTERPARTY." },
       { name: "Open Library", href: "https://openlibrary.org", what: "The book covers in the Library (copied once and kept on this site, so your browser never contacts Open Library)." },
       { name: "WorldCat", href: "https://search.worldcat.org", what: "The world's library catalogue: the \"Find it in a library near you\" button on every Library book's page opens its search for that book (a plain link - thank you, WorldCat)." },

@@ -2,6 +2,7 @@
 // every name -> card answer its links need, and sends just that (CardView, src/lib/card-view.ts). Only the server and
 // the server function in card-view.functions.ts load this file.
 import { NO_PAGE } from "@/data/no-page";
+import { clubYears } from "@/lib/club-years";
 import { musicPicture, videoThumb } from "@/data/music-media";
 import { clubPhoto } from "@/lib/club-picture";
 import { EVENT_HELD_AT, PARTY_EVENTS } from "@/data/party-events";
@@ -255,7 +256,7 @@ function nightPageOf(e: Entity): NightPageView | null {
     club: n.club,
     clubName: clubE.name,
     address: c.address,
-    years: `${c.opened}–${c.closed}`,
+    years: clubYears(c),
     kind: nightKind(n.heading, n.title),
     title: n.title,
     said,
@@ -265,6 +266,19 @@ function nightPageOf(e: Entity): NightPageView | null {
     playlist: cn?.youtubePlaylist,
     others,
   };
+}
+
+/** The names an organisation's zine page shows in its family tree and film strip (OrgHouse). */
+const houseNames = (p: PersonProfile | null | undefined): string[] =>
+  p?.house ? [...p.house.parents.map((x) => x[0]), ...p.house.children.map((x) => x[0]), ...p.house.houses] : [];
+
+/** The zine front page's lead photo (a real photo with its credit, from the lead page's portrait or club photo) and the
+ *  dateline counts (Lisa, 13 Dec 2026, organisation pages "d2"). */
+function houseView(p: PersonProfile | null | undefined, e: Entity): NonNullable<CardView["house"]> | null {
+  if (!p?.house) return null;
+  const pic = PERSON_PORTRAITS[p.house.lead] ?? CLUB_PROFILES[p.house.lead]?.portrait;
+  const episodes = new Set(e.refs.map((r) => r.episode).filter(Boolean)).size;
+  return { lead: pic ? { src: pic.photo, phone: pic.phone ?? null, credit: pic.credit } : null, quotes: p.said.length, episodes };
 }
 
 /** What the card page shows (mirrors src/components/card-sections.tsx, memoriam.tsx and club-profile.tsx). */
@@ -297,9 +311,14 @@ function cardView(e: Entity): CardView {
     if (t) L.text(t, e.name, true);
   // Music pages: the records' lines and the name-card facts link their names too (Lisa, 11 Dec 2026, Pop Tarts).
   for (const t of [...(profile?.records ?? []).map((r) => r.line), ...(profile?.facts ?? []).map((f) => f[1]), ...(profile?.pictures ?? []).map((x) => x.caption)]) if (t) L.text(t, e.name);
+  // Scene timeline moments sit inside the story on people pages (Lisa, 13 Dec 2026: living since Fenton, In memoriam since Leigh
+  // Bowery), so their names link like story lines.
+  if (mem || profile) for (const ev of e.events) for (const t of [ev.title, ev.text]) L.text(t, e.name, true);
   for (const n of [...(club?.also?.names ?? []), ...(mem?.also?.names ?? []), ...(profile?.also?.names ?? [])]) L.name(n);
   // The designer look on an In memoriam page (Lisa, 13 Dec 2026, Marlene Dietrich's dress): its story and captions link names.
   for (const t of [mem?.look?.text, ...(mem?.look?.facts ?? []).map((f) => f[1]), ...(mem?.look?.pictures ?? []).map((x) => x.caption)]) if (t) L.text(t, e.name);
+  // The lookbook (Lisa, 13 Dec 2026, Leigh Bowery): each look's story, maker and where it was worn link their names.
+  for (const l of mem?.looks ?? []) for (const t of [l.text, l.made, l.where]) if (t) L.text(t, e.name);
   mem?.liftedUp.forEach(L.name);
   mem?.rooms.forEach(L.name);
   club?.stage.forEach(L.name);
@@ -341,6 +360,7 @@ function cardView(e: Entity): CardView {
   }
   parts?.looks.forEach(L.name);
   profile?.liftedUp.forEach(L.name);
+  houseNames(profile).forEach(L.name);
   profile?.rooms.forEach(L.name);
   if (g) {
     g.scenes.forEach(L.name);
@@ -385,13 +405,21 @@ function cardView(e: Entity): CardView {
   // "<first>'s work" (Lisa, 22 Nov 2026): every person card lists what they made, linking to each work's own page.
   const works = e.category === "Person" ? worksOf(e.slug, workCover) : [];
   for (const w of works) if (!w.cover && w.slug) w.logo = workLogo(w.coverName ?? w.name);
+  // A work with no cover but with its own video wears a still of that video (Lisa, 14 Dec 2026, Leigh Bowery: "use screenshots
+  // of the video to add background to item box"), hosted in src/assets/yt-thumbs like the YouTube boxes' stills.
+  const playing = mem?.workVideos ?? profile?.workVideos;
+  if (playing) for (const w of works) {
+    const id = w.cover ? undefined : (playing[w.name] ?? (w.coverName ? playing[w.coverName] : undefined));
+    const still = id ? videoThumb(id) : undefined;
+    if (still) w.cover = still;
+  }
   // A work the "<first>'s work" box shows is not repeated in "<first>'s rooms" either (Lisa, 29 Nov 2026, "yes, merge": Lynn
   // Yaeger had the Village Voice in both). The short map still pins every room.
   const workSlugs = new Set(works.flatMap((w) => (w.slug ? [w.slug] : [])));
   const roomsShown = <T extends { rooms: string[] }>(p: T | null): T | null =>
     p && workSlugs.size ? { ...p, rooms: p.rooms.filter((n) => !workSlugs.has(entityFor(n)?.slug ?? slugify(n))) } : p;
   const allConnections = item || club ? [] : connectionsOf(e, [named, onPages, inGuestStories, related], [
-    ...(profile ? [...profile.liftedUp, ...profile.rooms, ...(profile.also?.names ?? [])] : []),
+    ...(profile ? [...profile.liftedUp, ...profile.rooms, ...(profile.also?.names ?? []), ...houseNames(profile)] : []),
     ...(mem ? [...mem.liftedUp, ...mem.rooms, ...(mem.also?.names ?? [])] : []),
   ], [...workSlugs]);
   // ROOMS & NIGHTS (Lisa, 13 Dec 2026, baseline: "we should merge rooms and nights and events on all pages"): on living and
@@ -539,8 +567,9 @@ function cardView(e: Entity): CardView {
     rooms,
     works,
     tapes,
+    house: houseView(profile, e),
     faces: facesOf([
-      ...(profile ? [...profile.liftedUp, ...profile.rooms, ...(profile.also?.names ?? [])] : []),
+      ...(profile ? [...profile.liftedUp, ...profile.rooms, ...(profile.also?.names ?? []), ...houseNames(profile)] : []),
       ...(mem ? [...mem.liftedUp, ...mem.rooms, ...(mem.also?.names ?? [])] : []),
       ...(club ? [...club.stage, ...club.rooms, ...(club.also?.names ?? [])] : []),
       ...(crowd ? [...crowd.regulars, ...crowd.posters.map((p) => p.name)] : []),
@@ -561,12 +590,15 @@ function cardView(e: Entity): CardView {
 /** Music pages (Lisa, 11 Dec 2026, Pop Tarts): each record gets its real sleeve when song-sleeves.json has one, keyed
  *  "<band> – '<title>'" like the Jukebox ("The Fabulous Pop Tarts – 'Age of the Thing'"). */
 function withRecordSleeves(p: PersonProfile | null, band: string): PersonProfile | null {
-  if (!p?.records?.length) return p;
+  // A person page can have pictures without records (Justine, Lisa 12 Dec 2026: "pulling as much info and material as possible").
+  if (!p?.records?.length && !p?.pictures?.length) return p;
   return {
     ...p,
-    records: p.records.map((r) => {
-      const s = songSleeve(band, r.title);
-      return s ? { ...r, sleeve: { src: s.src, credit: s.credit } } : r;
+    ...(p.records && {
+      records: p.records.map((r) => {
+        const s = songSleeve(band, r.title);
+        return s ? { ...r, sleeve: { src: s.src, credit: s.credit } } : r;
+      }),
     }),
     // The YouTube box's stills and the picture gallery (Lisa, 12 Dec 2026), hosted here (src/data/music-media.ts).
     ...(p.videos && { videos: p.videos.map((v) => ({ ...v, thumb: videoThumb(v.id) })) }),
@@ -582,7 +614,22 @@ function withRecordSleeves(p: PersonProfile | null, band: string): PersonProfile
 /** The pictures of an In memoriam page's designer look (Lisa, 13 Dec 2026, Marlene Dietrich), hosted like the music pages'
  *  gallery (src/data/music-media.ts); a picture whose file is missing is left out. */
 function withLookPictures<T extends Memoriam>(m: T | null): T | null {
-  if (!m?.look) return m;
+  if (!m) return m;
+  // The lookbook's photos behind the look cards (Lisa, 13 Dec 2026); a look whose file is missing keeps its typed card.
+  if (m.looks?.some((l) => l.picture))
+    m = {
+      ...m,
+      looks: m.looks.map((l) => {
+        if (!l.picture) return l;
+        const src = musicPicture(l.picture.file);
+        if (!src) {
+          const { picture: _gone, ...rest } = l;
+          return rest;
+        }
+        return { ...l, picture: { ...l.picture, src } };
+      }),
+    };
+  if (!m.look) return m;
   return {
     ...m,
     look: {

@@ -809,9 +809,9 @@ export function JukeboxMachine({
         </div>
 
         {filter === "episodes" && (
-          <div ref={polsRef} className="jbx-pols" role="group" aria-label="Pick an Afterparty">
+          <div ref={polsRef} className="jbx-pols" role="group" aria-label="Pick an AFTERPARTY">
             {musicEpisodes.map((e) => (
-              <button key={e.id} type="button" className={`jbx-pol${episodeId === e.id ? " on" : ""}`} aria-pressed={episodeId === e.id} onClick={() => pickEpisode(e.id)} title={`Play the songs from ${e.guest}'s Afterparty`}>
+              <button key={e.id} type="button" className={`jbx-pol${episodeId === e.id ? " on" : ""}`} aria-pressed={episodeId === e.id} onClick={() => pickEpisode(e.id)} title={`Play the songs from ${e.guest}'s AFTERPARTY`}>
                 {episodePortraits[e.id] && <img src={polaroidThumb(e.id, 240)} alt="" loading="lazy" />}
                 <span>S{e.season}E{e.episode}{e.part}</span>
                 <b>{stageName(e.guest)}</b>
@@ -934,7 +934,7 @@ export function JukeboxMachine({
         {ep && (
           <div className="jbx-ep">
             {episodePortraits[ep.id] && (
-              <Link to={episodePath(ep.id)} className="jbx-ep-pol" aria-label={`${ep.guest}'s Afterparty`}>
+              <Link to={episodePath(ep.id)} className="jbx-ep-pol" aria-label={`${ep.guest}'s AFTERPARTY`}>
                 <img src={polaroidThumb(ep.id, 240)} alt="" />
                 <span>S{ep.season}E{ep.episode}{ep.part}</span>
               </Link>
@@ -947,7 +947,7 @@ export function JukeboxMachine({
               </p>
               <div className="jbx-ep-links jbx-ep-top">
                 <Link to={episodePath(ep.id)}>
-                  The Afterparty
+                  The AFTERPARTY
                   <span className="jbx-count" title={`${stats[ep.id]?.references ?? 0} references and ${stats[ep.id]?.mentions ?? 0} mentions`}>{(stats[ep.id]?.references ?? 0) + (stats[ep.id]?.mentions ?? 0)}</span> →
                 </Link>
                 <ShareButton className="jbx-share" path={`/jukebox?afterparty=${ep.id}`} title={`${stageName(ep.guest)}'s AFTERPARTY playlist – Night Fever Jukebox`} />
@@ -965,10 +965,10 @@ export function JukeboxMachine({
         )}
 
         {filter === "episodes" && !episodeId ? (
-          <p className="jbx-hint">Pick a polaroid: the jukebox plays that Afterparty&rsquo;s songs and shows its playlists.</p>
+          <p className="jbx-hint">Pick a polaroid: the jukebox plays that AFTERPARTY&rsquo;s songs and shows its playlists.</p>
         ) : (
           <>
-            {sectioned && (filter !== "episodes" || ep) && shownSections.length === 0 && filter !== "episodes" && <p className="jbx-hint">Loading every Afterparty&rsquo;s videos…</p>}
+            {sectioned && (filter !== "episodes" || ep) && shownSections.length === 0 && filter !== "episodes" && <p className="jbx-hint">Loading every AFTERPARTY&rsquo;s videos…</p>}
             {sectioned && (filter !== "episodes" || ep) &&
               shownSections.map((sec) => (
                 <section key={sec.id} className="jbx-sec">

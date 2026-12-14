@@ -552,6 +552,38 @@ const WROTE_FOR: [string, string, MadeRole, number?][] = [
 ];
 for (const [who, paper, role, year] of WROTE_FOR) (MADE_BY[paper] ??= []).push(m(who, role, year));
 
+// Living people baseline, run 14 Dec 2026 (daily patch): the work these pages tell, as tiles in their work box. Sources:
+// Wikipedia (Lady Gaga: The Monster Ball Tour 2009-11; Bob Colacello: Interview's editor from 1971 to 1983, writing for Vanity
+// Fair from 1984, special correspondent since 1993; Steven Meisel: Madonna's Sex 1992, Italian Vogue's covers and main
+// stories for almost three decades from the late 1980s; Idalis DeLeón: Seduction with April Harris and Michelle Visage,
+// MTV VJ June 1994 to March 1997; Norma Kamali: one of the designers of The Wiz, 1978; Richard Hell: Television with Tom
+// Verlaine, the Heartbreakers with Johnny Thunders and Jerry Nolan, May 1975; Television built CBGB's first stage; Patti
+// Smith's CBGB shows with Television from March 1975 and the club's last show, 15 October 2006; Cindy Adams: her New York
+// Post column since 1979); and the episodes (Michael Schmidt on Gaga's Rolling Stone cover S02E06; Zaldy on the Monster Ball
+// costumes S04E04; Zaldy's first modelling job, for Interview S04E04; Jenny Talia on Meisel's Calvin Klein campaign S02E07;
+// James on Idalis at the Palladium S02E01; Jayne County on Patti in Femme Fatale S02E02).
+const RUN_14DEC: [string, string, MadeRole, number?][] = [
+  ["Lady Gaga", "The Monster Ball Tour", "Toured it, costumes by Zaldy", 2009],
+  ["Lady Gaga", "Rolling Stone", "On its cover in Michael Schmidt's bubbles", 2009],
+  ["Bob Colacello", "Interview magazine", "Editor, 1971 to 1983", 1971],
+  ["Bob Colacello", "Vanity Fair", "Writer, special correspondent since 1993", 1984],
+  ["Steven Meisel", "Sex (Madonna book)", "Photographed it", 1992],
+  ["Steven Meisel", "Vogue Italia", "Shot its covers for almost three decades", 1988],
+  ["Steven Meisel", "Interview magazine", "Photographer, Zaldy's first modelling job"],
+  ["Steven Meisel", "Calvin Klein Inc.", "Shot its campaigns, Jenny Talia in one"],
+  ["Idalis DeLeón", "Seduction", "Sang in it, with Michelle Visage and April Harris", 1989],
+  ["Idalis DeLeón", "MTV", "VJ, 1994 to 1997", 1994],
+  ["Norma Kamali", "The Wiz (1978)", "Made costumes for it, one of over a dozen designers", 1978],
+  ["Richard Hell", "Television", "In the band with Tom Verlaine", 1973],
+  ["Richard Hell", "Johnny Thunders and the Heartbreakers", "Started it with Johnny Thunders and Jerry Nolan", 1975],
+  ["Patti Smith", "Femme Fatale (Jackie Curtis play)", "On stage in it, with Jayne County", 1970],
+  ["Cindy Adams", "New York Post", "Gossip columnist", 1979],
+];
+for (const [who, work, role, year] of RUN_14DEC) (MADE_BY[work] ??= []).push(m(who, role, year));
+(MADE_BY["Palladium"] ??= []).push(place("Idalis DeLeón", "Bartender there"));
+(MADE_BY["CBGB"] ??= []).push(place("Richard Hell", "Played there with Television, who built its first stage", 1974));
+(MADE_BY["CBGB"] ??= []).push(place("Patti Smith", "Played there from 1975, and its last night, 15 October 2006", 1975));
+
 // Living people baseline, run 13 Dec 2026 (daily patch): the work these pages tell, as tiles in their work box. Sources:
 // Wikipedia (Jennie Livingston: consulting producer of Pose, seasons 1-2, and director of its episode "Blow"; Sherry Vine:
 // weekly shows at Bar d'O; Bette Midler sang at the Continental Baths from summer 1970, Barry Manilow on piano; Diana Ross
@@ -602,6 +634,9 @@ const RUN_12DEC: [string, string, MadeRole, number?][] = [
   ["Sarah Jessica Parker", "Footloose", "In it, as Rusty", 1984],
 ];
 for (const [who, work, role, year] of RUN_12DEC) (MADE_BY[work] ??= []).push(m(who, role, year));
+// Leigh Bowery's special page (Lisa, 13 Dec 2026): works with a card of their own (Dazed 2018: The Joan Rivers Show, 1993).
+(MADE_BY["Taboo the Musical"] ??= []).push(m("Leigh Bowery", "About him", 2002));
+(MADE_BY["The Joan Rivers Show"] ??= []).push(m("Leigh Bowery", "On it with the New York club kids", 1993));
 (MADE_BY["Manila Film Center"] ??= []).push(place("Imelda Marcos", "Had it built for the 1982 film festival", 1982));
 
 // Living people baseline, run 11 Dec 2026 (daily patch): the work these pages tell, as tiles in their work box. Sources:
@@ -613,6 +648,12 @@ for (const [who, work, role, year] of RUN_12DEC) (MADE_BY[work] ??= []).push(m(w
 // Mathu and Zaldy presentation at Club USA S01E06, Kim at Heatherette S04E08, Trey Speegle's Straight to Hell night
 // S04E07, Kenny Kenny's doors S02E03/S02E07/S05E07b, Stevie's video for Jackie 60 S06E03, James on Mr. Pearl's Wigstock
 // butterfly S04E04, Linda Simpson and Tabboo!'s Pride float S02E09).
+// Justine (Lisa, 12 Dec 2026: "make it a proper page"): Joey Arias's first drag persona. Wigstock: Nelson Sullivan's tape
+// "Joey Arias stars in 'Justine & The Pussycats' at Lady Bunny's Wigstock" (5ninthavenueproject) and Joey on S01E10 00:43:37
+// ("I was doing Wigstock as Justine"); To Wong Foo: Wikipedia's cast list, "Joey Arias as Justine" (1995).
+(MADE_BY["Wigstock"] ??= []).push(m("Justine", "Sang there with The Pussycats"));
+(MADE_BY["To Wong Foo, Thanks for Everything! Julie Newmar"] ??= []).push(m("Justine", "Joey plays a queen called Justine", 1995));
+
 const RUN_11DEC: [string, string, MadeRole, number?][] = [
   ["Mathu Andersen", "RuPaul – 'Supermodel (You Better Work)'", "Made RuPaul's look, with Zaldy", 1992],
   ["Mathu Andersen", "The RuPaul Show", "Make-up and hair", 1996],
@@ -734,7 +775,7 @@ const RUN_10DEC: [string, string, MadeRole, number?][] = [
 for (const [who, work, role, year] of RUN_10DEC) (MADE_BY[work] ??= []).push(m(who, role, year));
 
 /** Works by people on the site that no guest drops on the show, so they have no Library or A–Z card yet. Shown in the
- *  same box without a link, marked "not on the show yet". Only works the person's own page already names. */
+ *  same box without a link, in the newsstand look (no "not on the show yet" label since 14 Dec 2026). Only works the person's own page already names. */
 export type OtherWork = {
   title: string;
   kind: "Book" | "Film" | "TV" | "Music" | "Magazine" | "Column" | "Event" | "Play" | "Club" | "Photo" | "Art";
@@ -929,6 +970,26 @@ export const OTHER_WORKS: Record<string, OtherWork[]> = {
     { title: "Screamin' Rachael – 'The Real Thing'", kind: "Music", role: "Sang it" }, // S05E09: video shot at the World
     { title: "Trax Records", kind: "Music", role: "Runs it" },
   ],
+  // Living people baseline, run 14 Dec 2026 (rule 6: a work their page names, without a page yet, gets one on its kind's
+  // baseline). Facts: Wikipedia (The Fame; A Star Is Born (2018 film); Billy Idol's White Wedding (song) and Rebel Yell
+  // (album); Living Single; The Revenant (2015 film); Blank Generation (album); Horses (album); Because the Night).
+  "Lady Gaga": [
+    { title: "Lady Gaga – The Fame", kind: "Music", role: "Made it, her first album", year: 2008, card: "Music" },
+    { title: "A Star Is Born", kind: "Film", role: "Starred in it, as Ally (Oscar for 'Shallow')", year: 2018, card: "Film" },
+  ],
+  "Billy Idol": [
+    { title: "Billy Idol – 'White Wedding'", kind: "Music", role: "Wrote it and sang it", year: 1982, card: "Music" },
+    { title: "Billy Idol – Rebel Yell", kind: "Music", role: "Made it, his second album", year: 1983, card: "Music" },
+  ],
+  "Idalis DeLeón": [{ title: "Living Single", kind: "TV", role: "In it, as Roni DeSantos (season 5)", year: 1997, card: "TV" }],
+  "Leonardo DiCaprio": [{ title: "The Revenant", kind: "Film", role: "Starred in it, as Hugh Glass (Oscar)", year: 2015, card: "Film" }],
+  "Richard Hell": [
+    { title: "Richard Hell and the Voidoids – Blank Generation", kind: "Music", role: "Made it, sang and played bass", year: 1977, card: "Music" },
+  ],
+  "Patti Smith": [
+    { title: "Patti Smith – Horses", kind: "Music", role: "Made it, her first album", year: 1975, card: "Music" },
+    { title: "Patti Smith – 'Because the Night'", kind: "Music", role: "Sang it, written with Bruce Springsteen", year: 1978, card: "Music" },
+  ],
   // Living people baseline, run 13 Dec 2026 (rule 6: a work their page names, without a page yet, gets one on its kind's
   // baseline). Facts: Wikipedia (Sherry Vine: She's Living for This, Here TV, creator and host; Boys Don't Cry; Big Love;
   // The Divine Miss M; The Rose; Wind Beneath My Wings, from Beaches; Late Show with David Letterman; Willowbrook: The Last
@@ -1061,10 +1122,41 @@ export const OTHER_WORKS: Record<string, OtherWork[]> = {
     { title: "Frankie Knuckles – 'The Whistle Song'", kind: "Music", role: "Made it", year: 1991 },
   ],
   "Larry Levan": [{ title: "Peech Boys – 'Don't Make Me Wait'", kind: "Music", role: "Produced it, in the band", year: 1982 }],
+  // Leigh Bowery's special page (Lisa, 13 Dec 2026: "collect all looks, projects, parties everything you can find"). Facts:
+  // Barbican, Michael Clark gallery guide (2020: New Puritans 1984, Because We Must 1987, I Am Curious, Orange 1988 at the
+  // Holland Festival, Mmm... 1992); Wikipedia (Bessie for No Fire Escape in Hell after BAM 1987; Minty singles; Charles Atlas's
+  // Teach 1992; Look At Me, RMIT Gallery 1999; Take a Bowery, MCA Sydney 2003-04; Sue Tilley's book 1997; Leigh Bowery Looks,
+  // Thames & Hudson 2005); Tate Modern exhibition guide (d'Offay, October 1988; Generations of Love 1990; Freud 1991); 10
+  // Magazine (Cruiser's Creek 1985, Pistol in My Pocket 1986 filmed at Taboo); the Met (Naked Man, Back View, 1991-92, 1993.71);
+  // Tate (Leigh Bowery, 1991, T06834); Kunsthalle Wien (XTRAVAGANZA, 19 Oct 2012 - 3 Feb 2013); UAL (Fitzrovia Chapel, Feb 2022).
+  // Freud's paintings wear AFTERPARTY designed covers: no picture of them is free to use.
   "Leigh Bowery": [
+    { title: "New Puritans (Michael Clark)", kind: "Play", role: "Made the costumes", year: 1984 },
+    { title: "The Fall – 'Cruiser's Creek'", kind: "Music", role: "In the video", year: 1985 },
     { title: "Hail the New Puritan (Charles Atlas)", kind: "Film", role: "In it", year: 1986 },
+    { title: "Lana Pellay – 'Pistol in My Pocket'", kind: "Music", role: "In the video, filmed at Taboo", year: 1986 },
+    { title: "No Fire Escape in Hell (Michael Clark)", kind: "Play", role: "Made the costumes: a Bessie Award", year: 1986 },
+    { title: "Because We Must (Michael Clark)", kind: "Play", role: "Made the costumes and sang on stage", year: 1987 },
+    { title: "I Am Curious, Orange (Michael Clark)", kind: "Play", role: "Made the costumes", year: 1988 },
+    { title: "Leigh Bowery at the Anthony d'Offay Gallery", kind: "Event", role: "Five days behind a two-way mirror", year: 1988 },
+    { title: "Leigh Bowery (Seated)", kind: "Art", role: "Sat for Lucian Freud", year: 1990 },
+    { title: "Jesus Loves You – 'Generations of Love'", kind: "Music", role: "In the video", year: 1990 },
+    { title: "Leigh Bowery (Lucian Freud)", kind: "Art", role: "Sat for Lucian Freud; Tate", year: 1991, url: "https://www.tate.org.uk/art/artworks/freud-leigh-bowery-t06834" },
+    { title: "Naked Man, Back View", kind: "Art", role: "Sat for Lucian Freud; the Met", year: 1992, url: "https://www.metmuseum.org/art/collection/search/486316" },
+    { title: "Mmm... (Michael Clark)", kind: "Play", role: "Made the T-shirt dresses", year: 1992 },
+    { title: "Teach (Charles Atlas)", kind: "Film", role: "In it", year: 1992 },
+    { title: "And the Bridegroom", kind: "Art", role: "Sat for Lucian Freud, with Nicola", year: 1993 },
+    { title: "Minty – 'Useless Man'", kind: "Music", role: "Sang it", year: 1994 },
+    { title: "Leigh under the Skylight", kind: "Art", role: "Sat for Lucian Freud", year: 1994 },
     { title: "Minty – Open Wide", kind: "Music", role: "In the band", year: 1997 },
-    { title: "The Legend of Leigh Bowery (Charles Atlas)", kind: "Film", role: "About them", year: 2002 },
+    { title: "Leigh Bowery: The Life and Times of an Icon (Sue Tilley)", kind: "Book", role: "About him", year: 1997 },
+    { title: "Look At Me, at RMIT Gallery", kind: "Event", role: "His show in Melbourne", year: 1999 },
+    { title: "The Legend of Leigh Bowery (Charles Atlas)", kind: "Film", role: "About him", year: 2002 },
+    { title: "Take a Bowery, at MCA Sydney", kind: "Event", role: "His show in Sydney", year: 2003 },
+    { title: "Leigh Bowery Looks (Fergus Greer)", kind: "Photo", role: "His looks, 1988 to 1994", year: 2005 },
+    { title: "XTRAVAGANZA: Staging Leigh Bowery, at Kunsthalle Wien", kind: "Event", role: "His show in Vienna", year: 2012, url: "https://kunsthallewien.at/en/exhibition/xtravaganza" },
+    { title: "Leigh Bowery: Tell Them I've Gone to Papua New Guinea", kind: "Event", role: "His costumes, at Fitzrovia Chapel", year: 2022, url: "https://www.arts.ac.uk/colleges/london-college-of-fashion/stories/leigh-bowery-tell-them-ive-gone-to-papua-new-guinea" },
+    { title: "Leigh Bowery!, at Tate Modern", kind: "Event", role: "His retrospective, made with Nicola", year: 2025, url: "https://www.tate.org.uk/whats-on/tate-modern/leigh-bowery" },
   ],
   "John Sex": [
     { title: "John Sex – 'Hustle with My Muscle'", kind: "Music", role: "Sang it" },

@@ -6,7 +6,7 @@ import { TrailerJukebox } from "@/components/library-item";
 import { episodePath } from "@/data/episodes";
 import { getArtPage } from "@/lib/art-page.functions";
 import type { ArtPageView, Named } from "@/lib/art-page.server";
-import { pageHead, siteTitle, fitDescription, libraryPageLd, pieceTitles, ART_TITLES } from "@/lib/seo";
+import { pageHead, siteTitle, fitDescription, libraryPageLd, pieceTitles, pieceWithClub, forWhatWithClub, ART_TITLES } from "@/lib/seo";
 import "@fontsource/covered-by-your-grace/400.css";
 import { QuoteName } from "@/components/quote-name";
 
@@ -32,12 +32,14 @@ export const Route = createFileRoute("/library_/art/$slug")({
     // A club piece leads with the piece itself, like its page does - two Palladium posters had the same title (clean-up, 28 Nov 2026).
     // A long piece name loses its " · " parts from the end (SEO check, 8 Dec 2026), see pieceTitles.
     // A hand-written title where the cut lost the names people search for (search pages, 12 Dec 2026), see ART_TITLES.
+    // A club piece names its club in the title and the description (health check, 14 Dec 2026), see pieceWithClub.
+    const clubPiece = v.piece !== v.name && v.kind.startsWith("Club");
     const title = ART_TITLES[v.page]
       ? siteTitle(ART_TITLES[v.page]!)
-      : v.piece !== v.name && v.kind.startsWith("Club")
-        ? siteTitle(pieceTitles(v.piece))
+      : clubPiece
+        ? siteTitle(pieceTitles(pieceWithClub(v.piece, v.name)))
         : siteTitle([`${v.name} – ${v.kind.toLowerCase()}`, ...pieceTitles(v.name)]);
-    const description = fitDescription(v.forWhat, [
+    const description = fitDescription(clubPiece ? forWhatWithClub(v.forWhat, v.name) : v.forWhat, [
       " Who made it, everyone credited on it and what the Night Fever guests said about it.",
       " Who made it and what the Night Fever guests said about it.",
       " What the Night Fever guests said about it.",

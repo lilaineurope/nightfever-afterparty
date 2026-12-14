@@ -64,13 +64,16 @@ function GuestBox({ g, faces }: { g: Guest | undefined; faces: CardView["faces"]
  *  next to story" on Linda Evangelista). */
 export function ConnectionsBox({ v, inside = false, first }: { v: Pick<CardView, "connections" | "faces">; inside?: boolean; first: string }) {
   if (v.connections.length === 0) return null;
+  // One kind left and it isn't People (Lisa, 14 Dec 2026, Valerie Steele: "drop connection and just make it club and places
+  // in the same color and font as connections"): that kind's name is the box heading, pink like "Connections", no subtitle.
+  const only = v.connections.length === 1 && v.connections[0]!.heading !== "People" ? v.connections[0]!.heading : undefined;
   const groups = (
     <div className={`mt-2 grid gap-x-10 gap-y-6 ${v.connections.length > 1 && !inside ? "md:grid-cols-2" : ""}`}>
       {v.connections.map((g, gi) => (
         <div key={g.heading}>
           {/* "Connections" only, no subtitle (Lisa, 13 Dec 2026, baseline for all pages: "connections only - no subtitle"):
               the first group's "People" label is left out; later groups keep theirs. */}
-          {!(gi === 0 && g.heading === "People") && (
+          {!(gi === 0 && g.heading === "People") && !only && (
             <h3 className="mt-4 text-[11px] font-semibold uppercase tracking-[0.18em] text-muted-foreground">{groupLabel(g.heading, first)}</h3>
           )}
           {/* Every name a standard box by kind, never a grey round chip (Lisa, 13 Dec 2026, Jean Godfrey-June: "we need to turn
@@ -80,10 +83,11 @@ export function ConnectionsBox({ v, inside = false, first }: { v: Pick<CardView,
       ))}
     </div>
   );
-  if (inside) return <div className="[&:not(:first-child)]:mt-6"><h2 className={h}>Connections</h2>{groups}</div>;
+  const title = only ? groupLabel(only, first) : "Connections";
+  if (inside) return <div className="[&:not(:first-child)]:mt-6"><h2 className={h}>{title}</h2>{groups}</div>;
   return (
     <section className="rounded-2xl border border-border bg-card p-6">
-      <h2 className={h}>Connections</h2>
+      <h2 className={h}>{title}</h2>
       {groups}
     </section>
   );
@@ -136,6 +140,23 @@ export function SceneTimeline({ v }: { v: Pick<CardView, "events" | "faces" | "i
  *  pages: "rephrase that not to confuse 'xxxx work'" - it was "Works & more", too close to "<first>'s work"). */
 export const groupLabel = (heading: string, first: string) => (heading === "Works & more" ? `Linked to ${first}` : heading);
 
+/** Connections without the people the "On the scene timeline" above already shows as polaroids (Lisa, 13 Dec 2026, Valerie
+ *  Steele: "this doesn't make sense - we can drop connections here"): each person shows once. A group left empty goes, and
+ *  the box goes when nothing is left; Clubs & places, Nights & events and Linked to keep their boxes (the timeline names
+ *  places only in its date line). */
+export function withoutScenePeople<T extends Pick<CardView, "connections" | "events" | "name">>(v: T, links: ReturnType<typeof useLinks>): T {
+  const onScene = new Set<string>();
+  for (const ev of v.events) {
+    for (const p of ev.people) onScene.add(p);
+    for (const f of ev.figures) onScene.add(links.cardForName(f)?.slug ?? f);
+  }
+  if (onScene.size === 0) return v;
+  const connections = v.connections
+    .map((g) => (g.heading === "People" ? { ...g, items: g.items.filter((x) => !onScene.has(x.slug)) } : g))
+    .filter((g) => g.items.length > 0);
+  return { ...v, connections };
+}
+
 const PILE_KIND: Record<string, BlankKind> = { People: "person", "Clubs & places": "place", "Nights & events": "event", "Works & more": "work" };
 
 /** Everything an A–Z card shows under its header (/explore/<slug>). A guest with an AFTERPARTY gets GuestAboutBox on the
@@ -147,6 +168,7 @@ export function CardSections({ v, skipRefs = false, skipEvents = false, skipConn
   // A club page shows its theme nights and parties in their own boxes above (club-parts.tsx), not again here.
   const refs = v.parts ? v.refs.filter((r) => !v.parts!.names.includes(r.name)) : v.refs;
   const onFilm = withFilmedHere(v.night?.footage ?? [], v.filmedHere);
+  const showScene = v.events.length > 0 && !skipEvents && !lean;
 
 
   return (
@@ -193,14 +215,14 @@ export function CardSections({ v, skipRefs = false, skipEvents = false, skipConn
 
       {/* A club page drops the old A–Z lists below (Lisa, 27 Nov 2026: "feels outdated"): its story box, quotes and "Who else
           was there" say the same with a face and a reason. */}
-      {v.events.length > 0 && !skipEvents && !lean && <SceneTimeline v={v} />}
+      {showScene && <SceneTimeline v={v} />}
 
       {/* One Connections box (Lisa, 28 Nov 2026: "it feels like we are doubling up here and mixing up databases - how can we
           combine that also with our page standard"): what used to be "Also named on these cards", "On these AFTERPARTY pages",
           "Pops up in the guests' stories" and "In the same rooms", each name once, by kind. A Library item page keeps its own
           "Also on the site" box (library-item.tsx). A person or In memoriam page shows it in its story box, next to the story,
           instead (skipConnections, Lisa 29 Nov 2026: Grandmaster Flash, Linda Evangelista). */}
-      {!lean && !skipConnections && <ConnectionsBox v={v} first={v.category === "Person" ? v.name.split(" ")[0]! : v.name.replace(/\s*\(.*\)$/, "")} />}
+      {!lean && !skipConnections && <ConnectionsBox v={showScene ? withoutScenePeople(v, links) : v} first={v.category === "Person" ? v.name.split(" ")[0]! : v.name.replace(/\s*\(.*\)$/, "")} />}
     </>
   );
 }
