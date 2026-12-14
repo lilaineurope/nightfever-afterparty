@@ -13,6 +13,7 @@ import { BOOK_CREDITS, CREDIT_ORDER } from "@/data/book-credits";
 import { ITEM_STORIES } from "@/data/item-stories";
 import { PRESS, PRESS_HISTORY, PUBLISHERS } from "@/data/publication-facts";
 import { WRITTEN_BY } from "@/data/written-by";
+import { FILMS_ABOUT } from "@/data/films-about";
 import { BOOK_FACTS_EXTRA } from "@/data/book-facts-extra";
 import { episodeById, stageName } from "@/data/episodes";
 import { polaroidThumb } from "@/lib/polaroids";
@@ -343,6 +344,12 @@ export function libraryItemView(e: Entity): LibraryItemView | null {
   const writer = writerView(e, dropped);
   if (writer?.slug && trailers.length === 0) trailers.push(...writerJukebox(writer.slug, writer.name));
   trailers.unshift(...about);
+  // A film about the writer or subject that comes up on the show plays first, with its WOW link (src/data/films-about.ts,
+  // Lisa 14 Dec 2026: Close to the Knives).
+  const films = (FILMS_ABOUT[e.slug] ?? []).flatMap((f) =>
+    f.videos.map((v) => ({ id: v.id, title: v.title, label: f.title, episodeId: f.episode, short: episodeShort(f.episode), kind: "about" as const, line: f.note, link: f.wow })),
+  );
+  trailers.unshift(...films.filter((t) => !trailers.some((x) => x.id === t.id)));
   const quotes = (ITEM_QUOTES[e.slug] ?? []).map((q) => ({ ...q, episodeId: q.episode, short: episodeShort(q.episode), polaroid: guestPolaroid(q.episode) }));
   const conns = connections(e, shelf);
   const [story, drops] = bookStory(storyView(e), shelf, dropped, facts?.title);
