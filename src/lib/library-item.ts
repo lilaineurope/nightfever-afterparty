@@ -5,6 +5,10 @@
 import type { BookFacts } from "@/data/library-facts";
 import type { CoverDesign } from "@/lib/cover-design";
 
+/** Publication pages (Lisa, 14 Dec 2026, option B): the Library shelves laid out as publication pages - magazines,
+ *  newspapers, and columns & articles. Books keep the book page baseline (12 Dec 2026). */
+export const PUB_SHELVES: ReadonlySet<string> = new Set(["magazines", "newspapers", "columns"]);
+
 export type DroppedBy = { episodeId: string; short: string; guest: string; polaroid?: string | undefined; time: string; mentions: number; said: { time: string; text: string }[] };
 export type WriterView = {
   name: string;

@@ -16,6 +16,7 @@ const fullTime = (t: string) => {
 import { linkToSlug, useLinks } from "@/lib/link-index";
 import { showsReadMore } from "@/lib/link-label";
 import type { AlsoOn, ShelfMate, StoryView, DroppedBy as DroppedByT, LibraryItemView, Trailer } from "@/lib/library-item";
+import { PUB_SHELVES } from "@/lib/library-item";
 import { QuoteName } from "@/components/quote-name";
 import { CoverFace } from "@/components/cover-face";
 import { RemoteEntityBox } from "@/components/remote-entity-box";
@@ -916,7 +917,223 @@ function AlsoOnSite({ v, name }: { v: LibraryItemView; name: string }) {
 /** `events` = the card's "On the scene timeline": with drops they are cards inside Who dropped it (Lisa, 12 Dec 2026, City
  *  Poet: "should be merged"); `timeline` (SceneTimeline, card-sections.tsx) sits under the writer's moments for a book no
  *  guest has dropped yet. */
-export function LibraryItemSections({ v, name, timeline, events = [], faces }: { v: LibraryItemView; name: string; timeline?: ReactNode; events?: SceneEvent[]; faces?: Faces | undefined }) {
+type SectionsProps = { v: LibraryItemView; name: string; timeline?: ReactNode; events?: SceneEvent[]; faces?: Faces | undefined };
+export function LibraryItemSections(props: SectionsProps) {
+  return PUB_SHELVES.has(props.v.shelf) ? <PubSections {...props} /> : <ItemSections {...props} />;
+}
+
+/** "Ran in" (publication pages, Lisa 14 Dec 2026, option C): the paper or magazine a column or article ran in, as its cover
+ *  with its name - one box, not a small tag under Connections. */
+function RanIn({ ran }: { ran: LibraryItemView["connections"] }) {
+  const links = useLinks();
+  if (ran.length === 0) return null;
+  return (
+    <section className="lit-rail-box lit-ranin" aria-labelledby="ran-in">
+      <h2 id="ran-in" className={h}>Ran in</h2>
+      <ul className="mt-3 space-y-3">
+        {ran.map((c) => (
+          <li key={c.slug}>
+            <Link {...linkToSlug(links, c.slug)} className="lit-ranin-link">
+              {c.cover ? <img src={c.cover} alt="" className="lit-ranin-cv" loading="lazy" decoding="async" /> : null}
+              <span className="lit-ranin-nm">{c.name}</span>
+            </Link>
+            {c.note && <span className="mt-1 block text-xs text-muted-foreground">{c.note}</span>}
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
+
+/** The story of an article on a publication page (option C, 14 Dec 2026): the intro is the lede at the top of the main
+ *  column; the facts, who it is about and the sources sit in the rail beside it, stacked label over text. */
+function PubLede({ st, name }: { st: StoryView; name: string }) {
+  return (
+    <section className="lit-pub-story" aria-label="The story">
+      <p className="lit-pub-lede">{st.intro}</p>
+      {st.since.length > 0 && (
+        <ol className="lit-story-since mt-5" aria-label="Since it came out">
+          {st.since.map((n) => (
+            <li key={`${n.source}-${n.time ?? n.what}`}>
+              <span className="lit-story-when">{n.when}</span>
+              <p><EntityText text={n.what} self={name} /></p>
+              <span className="lit-story-src">
+                {n.episode ? <Link to={episodePath(n.episode as never)} className="lit-story-link">{n.source}</Link> : n.source}
+                {n.episode && n.time && <> <Timestamp episodeId={n.episode} time={n.time} /></>}
+              </span>
+            </li>
+          ))}
+        </ol>
+      )}
+    </section>
+  );
+}
+function PubFacts({ st }: { st: StoryView }) {
+  const links = useLinks();
+  const nm = (n: { name: string; slug?: string | undefined }) =>
+    n.slug ? <Link {...linkToSlug(links, n.slug)} className="lit-story-link">{n.name}</Link> : <span>{n.name}</span>;
+  return (
+    <section className="lit-rail-box" aria-labelledby="the-story">
+      <h2 id="the-story" className={h}>The story</h2>
+      {st.facts.length > 0 && (
+        <dl className="lit-pub-facts">
+          {st.facts.map((f) => (
+            <div key={f.label}>
+              <dt>{f.label}</dt>
+              <dd>{f.value}</dd>
+            </div>
+          ))}
+        </dl>
+      )}
+      {st.inIt.length > 0 && (
+        <p className="lit-pub-about">
+          <b>{st.inItLabel}</b>
+          {st.inIt.map((p, i) => (
+            <Fragment key={p.name}>
+              {i > 0 && " · "}
+              {nm(p)}
+              {p.note && <span className="lit-story-note"> ({p.note})</span>}
+            </Fragment>
+          ))}
+        </p>
+      )}
+      {st.sources.length > 0 && <p className="lit-pub-src">Sources: {st.sources.join(" · ")}</p>}
+    </section>
+  );
+}
+
+/** Who dropped it on a publication page (option C): one guest per row, the polaroid on the left and their words the width
+ *  of the main column; nine show before "Show all". The scene timeline cards follow the drops. */
+function PubDrops({ v, name, events, faces }: { v: LibraryItemView; name: string; events: SceneEvent[]; faces?: Faces | undefined }) {
+  const [all, setAll] = useState(false);
+  const links = useLinks();
+  if (v.dropped.length === 0) return null;
+  const ordered = [...v.dropped].sort((a, b) => Number(quotesOf(v, b.episodeId).length > 0) - Number(quotesOf(v, a.episodeId).length > 0));
+  const shown = all ? ordered : ordered.slice(0, DROPPED_SHOWN);
+  const guests = new Set(v.dropped.map((d) => d.guest));
+  // The item's own release event only repeats the drop (Bring on the Night: "'Bring On the Night' (New York Post, 1990)").
+  const esc = name.replace(/\s*\(.*\)$/, "").replace(/^['‘"“]+|['’"”]+$/g, "").replace(/[.*+?^$()|[\]\\{}]/g, "\\$&");
+  const self = new RegExp("\\b" + esc + "\\b", "i");
+  const evs = events.filter((ev) => !self.test(ev.title));
+  return (
+    <section aria-labelledby="dropped-by">
+      <h2 id="dropped-by" className={h}>Who dropped it</h2>
+      <ul className="lit-pub-drops mt-5">
+        {shown.map((d) => (
+          <li key={d.episodeId} className="lit-drop">
+            <Link to={episodePath(d.episodeId as never)} className="lit-pol" aria-label={`${d.guest}, ${d.short}`}>
+              {d.polaroid ? <img src={d.polaroid} alt="" width={240} height={240} loading="lazy" decoding="async" /> : <span className="lit-pol-blank">{d.short}</span>}
+            </Link>
+            <div className="min-w-0">
+              <Link to={episodePath(d.episodeId as never)} className="lit-drop-who">{d.guest}</Link>
+              <p className="lit-drop-line">
+                {d.short}
+                {d.mentions > 1 && <> · {d.mentions} mentions</>}
+              </p>
+              {quotesOf(v, d.episodeId).map((q) => (
+                <blockquote key={q.time} className="lit-drop-quote">
+                  {q.quote} <Timestamp episodeId={q.episodeId} time={q.time} />
+                </blockquote>
+              ))}
+              {d.said.map((m, i) => (
+                <p key={i} className="lit-drop-said">
+                  {m.time && m.time !== "On camera" && <><Timestamp episodeId={d.episodeId} time={m.time} />{" "}</>}
+                  <EntityText text={m.text} self={name} />
+                </p>
+              ))}
+            </div>
+          </li>
+        ))}
+        {evs.map((ev) => {
+          const names = [...ev.people.map((p) => links.cardForSlug(p)?.name ?? p), ...ev.figures].filter((n) => !guests.has(n));
+          return (
+            <li key={`event-${ev.id}`} className="lit-drop lit-drop-event lit-pub-event">
+              <p className="lit-drop-kicker">
+                {ev.when}
+                {ev.place && <> · <EntityLink name={ev.place.split(",")[0]!}>{ev.place}</EntityLink></>}
+              </p>
+              <div className="min-w-0">
+                <p className="lit-drop-who">{ev.title}</p>
+                <p className="lit-drop-said"><EntityText text={ev.text} self={name} /></p>
+                {names.length > 0 && <NamePile names={names} faces={faces} boxes uniform />}
+              </div>
+            </li>
+          );
+        })}
+      </ul>
+      {v.dropped.length > DROPPED_SHOWN && (
+        <button type="button" className="lit-more" onClick={() => setAll((a) => !a)} aria-expanded={all}>
+          {all ? "Show fewer" : `Show all ${v.dropped.length} AFTERPARTIES`}
+        </button>
+      )}
+    </section>
+  );
+}
+
+/** PUBLICATION PAGES (Lisa, 14 Dec 2026, The Death of Downtown: "publications pages need to be better formatted"; of three
+ *  options she said "a or c - check on all pages what makes more sense": C, one column with a fact rail, fits all 118 -
+ *  79 have one drop and no story, a few have 10-17 drops, two have a story). Every magazine, newspaper, column and
+ *  article page: a wide main column (the story's lede, Who dropped it one guest per row, the issues, the guests' quotes,
+ *  the Jukebox) and a rail beside it (the story's facts, Ran in, Who made me, the shops, Also mentioned, Connections, Got
+ *  a copy?). The issues, "Also on the site" and the Jukebox go to the shorter side (the Jukebox full width under both
+ *  when the main column is the longer one), so the rail and the main column end about level. Nothing twice: "Ran in"
+ *  is not repeated under Connections, and the story keeps no moment a drop box already tells. Phones: main column, then the rail. */
+function PubSections({ v, name, timeline, events = [], faces }: SectionsProps) {
+  const [here, nearMe] = usePlace();
+  const ran = v.connections.filter((c) => c.label === "Ran in");
+  v = { ...v, connections: v.connections.filter((c) => c.label !== "Ran in") };
+  const story = v.story;
+  // Rough heights (px at desktop width) so the main column and the rail end about level (BALANCED COLUMNS, Lisa 14 Dec
+  // 2026): the issues, "Also on the site" and the Jukebox go to whichever side is shorter - the Jukebox runs full width
+  // under both when the main column is already the longer one.
+  const lines = (chars: number, per: number) => Math.ceil(chars / per) * 22;
+  let main = (story ? lines(story.intro.length, 70) + 60 : 0) + (v.dropped.length ? 60 : 0) +
+    v.dropped.slice(0, DROPPED_SHOWN).reduce((t, d) => t + Math.max(130, 70 + quotesOf(v, d.episodeId).reduce((n, q) => n + lines(q.quote.length + 12, 80), 0) + d.said.reduce((n, m) => n + lines(m.text.length + 10, 95) * 0.8, 0)), 0) +
+    events.length * 120;
+  let rail = 330 + (story ? story.facts.reduce((t, f) => t + 40 + lines(f.value.length, 40), 80) : 0) + (ran.length ? 140 : 0) +
+    (hasWhoMadeMe(v) ? 120 + (v.press?.team.length ?? 0) * 75 : 0) + (v.press?.buy ? 260 : 0) + (v.shelfMates.length ? 70 + v.shelfMates.length * 52 : 0) + (v.connections.length ? 70 + v.connections.length * 50 : 0);
+  const issuesH = (v.press?.issues.length ?? 0) > 0 ? 420 : 0;
+  const issuesInRail = issuesH > 0 && rail < main;
+  if (issuesInRail) rail += issuesH; else main += issuesH;
+  const alsoH = v.alsoOn.length ? 70 + Math.min(v.alsoOn.length, 9) * 90 : 0;
+  const alsoInRail = alsoH > 0 && rail < main;
+  if (alsoInRail) rail += alsoH; else main += alsoH;
+  const jukeboxUnder = main + 200 > rail;
+  const filmOrReviews = !!story && (!!story.film || story.reviews.length > 0);
+  const jukebox = v.trailers.length > 0 ? <TrailerJukebox trailers={v.trailers} name={name} /> : null;
+  const also = v.alsoOn.length > 0 ? <AlsoOnSite v={v} name={name} /> : null;
+  return (
+    <div className="lit-front lit-pub">
+      <div className="lit-pub-cols">
+        <div className="lit-pub-main">
+          {story && <PubLede st={story} name={name} />}
+          <PubDrops v={v} name={name} events={events} faces={faces} />
+          {filmOrReviews && story && <Story st={{ ...story, since: [] }} name={name} inWall />}
+          <WriterOnShow v={v} />
+          {v.dropped.length === 0 && timeline}
+          <GuestQuotes v={v} />
+          {!issuesInRail && <IssueShelf v={v} name={name} />}
+          {!jukeboxUnder && jukebox}
+          {!alsoInRail && also}
+        </div>
+        <aside className="lit-pub-rail" aria-label={`About ${name}`}>
+          {story && (story.facts.length > 0 || story.inIt.length > 0) && <PubFacts st={story} />}
+          {ran.length > 0 && <RanIn ran={ran} />}
+          {issuesInRail && <IssueShelf v={v} name={name} />}
+          {hasWhoMadeMe(v) && <WhoMadeMe v={v} name={name} />}
+          {v.press?.buy && <BuyMe v={v} here={here} onAsk={nearMe} />}
+          {v.shelfMates.length > 0 && <div className="lit-rail-box"><DropMates mates={v.shelfMates} heading /></div>}
+          {v.connections.length > 0 && <Connections v={v} />}
+          {alsoInRail && also}
+          <div className="lit-rail-box"><FanSuggestions box="copies" about={name} variant="inset" className="lit-copy" /></div>
+        </aside>
+      </div>
+      {jukeboxUnder && jukebox}
+    </div>
+  );
+}
+
+function ItemSections({ v, name, timeline, events = [], faces }: SectionsProps) {
   const [here, nearMe] = usePlace();
   // The story text joins Who dropped it when someone dropped it (Lisa, 12 Dec 2026: "merge and clean up").
   const inWall = v.dropped.length > 0 && !!v.story?.intro;

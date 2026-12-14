@@ -3023,6 +3023,50 @@ a.look-slides-open { text-decoration: none; }
 .zine .zine-name { font: inherit; letter-spacing: inherit; margin: 0; }
 .zine-conn-more h2 { display: none; }
 
+/* PUBLICATION PAGES (Lisa, 14 Dec 2026, option C "one column with a fact rail" - magazines, newspapers, columns and
+   articles; PubSections in src/components/library-item.tsx). A wide main column and a rail of ruled boxes beside it. */
+.lit-pub-cols { display: grid; gap: 44px; }
+.lit-pub-main { display: flex; flex-direction: column; gap: 44px; min-width: 0; }
+.lit-pub-rail { display: flex; flex-direction: column; min-width: 0; border-top: 2px solid #111; }
+.lit-pub-rail > * { margin: 0 !important; padding: 20px 0 22px !important; background: transparent !important; border: 0 !important; box-shadow: none !important; }
+.lit-pub-rail > * + * { border-top: 1px solid #111 !important; }
+.lit-pub-rail .lit-copy { margin: 0 !important; padding: 0 !important; border: 0 !important; }
+@media (min-width: 1024px) {
+  .lit-pub-cols { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 0; align-items: start; }
+  .lit-pub-main { padding-right: 34px; border-right: 1px solid #111; }
+  .lit-pub-rail { padding-left: 30px; border-top: 0; }
+  .lit-pub-rail > *:first-child { padding-top: 0 !important; }
+}
+.lit-pub-lede { max-width: 46em; font-size: clamp(18px, 1.9vw, 21px); line-height: 1.5; padding-bottom: 22px; border-bottom: 2px solid #111; }
+.lit-pub-drops > li { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 18px; padding-bottom: 22px; margin-bottom: 22px; border-bottom: 1px solid rgba(17,17,17,.45); }
+.lit-pub-drops > li:last-child { margin-bottom: 0; }
+.lit-pub-rail .lit-copy-mates { margin-top: 0; border-top: 0; padding-top: 0; }
+.lit-pub-drops .lit-drop-quote, .lit-pub-drops .lit-drop-said { max-width: 44em; }
+.lit-pub-drops > .lit-pub-event { grid-template-columns: 96px minmax(0, 1fr); }
+@media (max-width: 520px) { .lit-pub-drops > li, .lit-pub-drops > .lit-pub-event { grid-template-columns: 70px minmax(0, 1fr); gap: 14px; } }
+.lit-pub-facts { margin-top: 14px; border-top: 2px solid #111; }
+.lit-pub-facts > div { padding: 9px 0; border-bottom: 1px solid rgba(17,17,17,.35); }
+.lit-pub-facts dt { font: 11px/1.5 var(--font-flyer); letter-spacing: .1em; text-transform: uppercase; }
+.lit-pub-facts dd { margin-top: 3px; font-size: 14px; line-height: 1.5; }
+.lit-pub-about { margin-top: 12px; font-size: 14px; }
+.lit-pub-about b { margin-right: 8px; font: 11px/1.5 var(--font-flyer); letter-spacing: .1em; text-transform: uppercase; }
+.lit-pub-src { margin-top: 10px; font-size: 11px; color: #666; }
+.lit-ranin-link { display: flex; align-items: center; gap: 14px; color: #111; }
+.lit-ranin-cv { flex: none; width: 84px; aspect-ratio: 3 / 4; object-fit: contain; background: #f4f1ea; border: 2px solid #111; box-shadow: 4px 4px 0 #111; padding: 4px; transition: box-shadow .15s; }
+.lit-ranin-nm { font: 18px/1.1 var(--font-flyer); text-transform: uppercase; transition: color .15s; }
+.lit-ranin-link:hover .lit-ranin-nm, .lit-ranin-link:focus-visible .lit-ranin-nm { color: var(--color-pink); }
+.lit-ranin-link:hover .lit-ranin-cv { box-shadow: 5px 5px 0 var(--color-pink); }
+/* A masthead-only paper or magazine: a typed front page under the masthead (MailCover `mast`). */
+.nf-ml-front { padding: 10% 18% 8% 9%; background: #f4f1ea; }
+.nf-ml-front.dark { background: #111; color: #f4f1ea; border-color: #111; }
+.nf-ml-front .nf-ml-mast { display: block; width: 100%; max-height: 22%; object-fit: contain; object-position: left center; padding-bottom: 7px; border-bottom: 3px double currentColor; }
+.nf-ml-front .k { margin-top: 10px; }
+.nf-ml-front b { margin-top: 6px; }
+.nf-ml-cols { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 10px; flex: 1; opacity: .35; }
+.nf-ml-cols span { background: repeating-linear-gradient(currentColor 0 2px, transparent 2px 7px); }
+.card-cover-pub .nf-ml-front b { font-size: 20px; }
+.lit-pub-rail .lit-issues { grid-template-columns: repeat(auto-fill, minmax(150px, 190px)); }
+
 /* NO FREE PHOTO = STREET SIGN (Lisa, 14 Dec 2026, all people + hereafter): src/components/street-sign.tsx. Background =
    option 1 "Cream + pink shadow" (Lisa, 14 Dec 2026): the site's cream paper with fine pink dots, a black sign, a hard pink
    shadow like the boxes.

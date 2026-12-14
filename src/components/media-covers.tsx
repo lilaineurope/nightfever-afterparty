@@ -125,13 +125,23 @@ export function FilmFrame({
  *  lower cover (AFTERPARTY · BOOK / MAGAZINE, title, a second line, episode ▶ time; no barcode - "take the registration code line away") and a pink ribbon bookmark
  *  the length of the cover ("fit the bookmark to the length of the item, don't overrun"). Books stand 2:3, magazines and newspapers 3:4. No cover: a typed photocopy cover in the same
  *  object, never invented art. Styles: .nf-ml in src/styles.css. */
-export function MailCover({ name, src, label }: { name: string; src?: string | undefined; label: PostLabel }) {
-  const wide = label.kind === "Magazine" || label.kind === "Newspaper" || label.kind === "Column";
+/** `mast` (publication pages, Lisa 14 Dec 2026, option B): a paper or magazine we only have the masthead of gets a typed
+ *  front page - the masthead printed at the top, the title and its second line typed under a double rule. */
+export function MailCover({ name, src, label, mast }: { name: string; src?: string | undefined; label: PostLabel; mast?: { src: string; light?: boolean | undefined } | undefined }) {
+  const wide = label.kind === "Magazine" || label.kind === "Newspaper" || label.kind === "Column" || label.kind === "Article";
   return (
     <span className={`nf-ml${wide ? " mag" : ""}`}>
       <span className="nf-ml-cv">
         {src ? (
           <img src={src} alt={`Cover of ${name}`} loading="lazy" decoding="async" />
+        ) : mast ? (
+          <span className={`nf-ml-ty nf-ml-front${mast.light ? " dark" : ""}`}>
+            <img src={mast.src} alt="" className="nf-ml-mast" loading="lazy" decoding="async" />
+            <span className="k" aria-hidden="true">{label.kind}</span>
+            <b aria-hidden="true">{name}</b>
+            {label.sub && <i aria-hidden="true">{label.sub}</i>}
+            <span className="nf-ml-cols" aria-hidden="true"><span /><span /><span /></span>
+          </span>
         ) : (
           <span className="nf-ml-ty" aria-hidden="true">
             <span className="k">{label.kind}</span>
