@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import type { CoverDesign } from "@/lib/cover-design";
 import { FashionCover } from "@/components/fashion-cover";
 import { FilmFrame, LpCover } from "@/components/media-covers";
+import { mastClass } from "@/lib/mast-class";
 
 // Draws one Library cover from its CoverDesign (src/lib/cover-design.ts). Loads no data, so any page can use it - the
 // Library shelves, a guest's own Library and "Also mentioned" (was "Also on the shelf in these Afterparties" until 12 Dec 2026) all look the same.
@@ -126,7 +127,7 @@ export function CoverFace({ d }: { d: CoverDesign }) {
             </>
           ) : (
             <span
-              className={`lib-mast${d.name.length > 44 ? " lib-mast-xl" : d.name.length > 24 ? " lib-mast-l" : ""}`}
+              className={mastClass(d.name)}
             >
               {d.name}
             </span>
