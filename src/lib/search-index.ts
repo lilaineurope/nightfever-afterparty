@@ -26,7 +26,7 @@ const items: Item[] = [
   ...episodes.filter((e) => !guestOfEpisode(e.id)).map((e) => ({
     kind: "episode" as const,
     title: `${e.guest}`,
-    sub: `Season ${e.season} · Episode ${e.episode}${e.part ?? ""} · Afterparty`,
+    sub: `Season ${e.season} · Episode ${e.episode}${e.part ?? ""} · AFTERPARTY`,
     to: episodePath(e.id),
     key: norm(`${e.guest} s${e.season}e${e.episode} season ${e.season} episode ${e.episode}`),
     texts: [{ text: e.blurb, norm: norm(e.blurb), label: `S${e.season}E${e.episode}${e.part ?? ""}` }],
@@ -39,7 +39,7 @@ const items: Item[] = [
       kind: own ? ("episode" as const) : ("card" as const),
       title: en.name,
       sub: own
-        ? `Season ${own.season} · Episode ${own.episode}${own.part ?? ""} · Afterparty`
+        ? `Season ${own.season} · Episode ${own.episode}${own.part ?? ""} · AFTERPARTY`
         : [en.guest ? "Night Fever guest" : en.category, eps.length ? eps.join(", ") : ""].filter(Boolean).join(" · "),
       ...(own ? { to: episodePath(own.id) } : { to: "/explore/$slug", params: { slug: en.slug } }),
       key: norm([en.name, ...(own ? [own.guest, `s${own.season}e${own.episode} season ${own.season} episode ${own.episode}`] : []), ...en.refs.map((r) => r.heard).filter((h) => h && h !== "—")].join(" | ")),

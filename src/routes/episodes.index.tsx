@@ -42,7 +42,7 @@ export const Route = createFileRoute("/episodes/")({
 
 function EpisodesPage() {
   const [season, setSeason] = useState<number | null>(null);
-  const { ranked: order, stats, links } = Route.useLoaderData();
+  const { ranked: order, stats, links, faces } = Route.useLoaderData();
   const ranked = order.map((id) => episodes.find((e) => e.id === id)!);
   return (
     <LinkDataProvider value={links}>
@@ -68,7 +68,7 @@ function EpisodesPage() {
             return (
               <button key={s ?? "all"} type="button" aria-pressed={on} disabled={count === 0}
                 onClick={() => setSeason(s)}
-                title={count === 0 ? "No Afterparty for this season yet" : undefined}
+                title={count === 0 ? "No AFTERPARTY for this season yet" : undefined}
                 className="season-chip rounded-full disabled:cursor-not-allowed disabled:opacity-40">
                 {s === null ? <span className="uppercase">Everything</span> : `Season ${s}`}
                 <span className="ml-1.5 text-xs text-pink">{count}</span>
@@ -78,7 +78,7 @@ function EpisodesPage() {
         </div>
         <div className="mx-auto flex max-w-5xl flex-col gap-6">
           {ranked.filter((ep) => season === null || ep.season === season).map((ep) => (
-            <EpisodeBlock key={ep.id} ep={ep} stats={stats[ep.id]!} showDates headingLevel={2} />
+            <EpisodeBlock key={ep.id} ep={ep} stats={stats[ep.id]!} faces={faces} showDates headingLevel={2} />
           ))}
         </div>
       </section>

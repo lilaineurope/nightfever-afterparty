@@ -33,10 +33,10 @@ export function NewsletterBox({ className = "" }: { className?: string }) {
     <section id="newsletter" aria-labelledby="newsletter-heading" className={`scroll-mt-20 ${className}`}>
       <div className="relative w-full border-[3px] border-gold bg-card px-6 py-7 shadow-[8px_10px_0_var(--color-gold)] sm:px-8">
         <h2 id="newsletter-heading" className="text-3xl leading-[0.95]">
-          Join the <span className="text-pink">Afterparty!</span>
+          Join the <span className="text-pink">AFTERPARTY!</span>
         </h2>
         <p className="mt-4 text-sm leading-relaxed">
-          Want a heads-up when a new Afterparty goes up? I&rsquo;ll send episode reminders, guest highlights and fan
+          Want a heads-up when a new AFTERPARTY goes up? I&rsquo;ll send episode reminders, guest highlights and fan
           notes straight to your inbox.
         </p>
         {result ? (
@@ -82,7 +82,7 @@ export function NewsletterBox({ className = "" }: { className?: string }) {
                 className="mt-0.5 h-4 w-4 shrink-0 accent-pink"
               />
               <span>
-                I want to receive the Night Fever Afterparty newsletter and I understand my email address is stored only
+                I want to receive the Night Fever AFTERPARTY newsletter and I understand my email address is stored only
                 for this list. I can unsubscribe any time with the link in every email. See the{" "}
                 <Link to="/privacy" className="text-gold">
                   Privacy Policy

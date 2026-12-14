@@ -20,7 +20,7 @@ const mastClass = (name: string) => {
   const longest = Math.max(...name.split(/\s+/).map((w) => w.length));
   return `lib-mast fsh-mast${longest >= 9 || name.length > 30 ? " fsh-mast-s" : ""}`;
 };
-const afterparties = (n: number) => `${n} ${n === 1 ? "Afterparty" : "Afterparties"}`;
+const afterparties = (n: number) => `${n} ${n === 1 ? "AFTERPARTY" : "AFTERPARTIES"}`;
 
 export function FashionCover({ item }: { item: FashionItem }) {
   const f = item.fashion;

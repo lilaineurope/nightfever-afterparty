@@ -21,7 +21,7 @@ export const Route = createFileRoute("/guestbook/")({
     pageHead({
       path: "/guestbook",
       title: "Guestbook | Night Fever AFTERPARTY",
-      description: "Sign the Night Fever Afterparty guestbook! Leave a note about your favourite episode, a club you loved or a night you'll never forget.",
+      description: "Sign the Night Fever AFTERPARTY guestbook! Leave a note about your favourite episode, a club you loved or a night you'll never forget.",
       image: "/og/guestbook.jpg",
     }),
 });
@@ -115,7 +115,7 @@ function NoteCard({ note }: { note: GuestbookNote }) {
       </footer>
       {note.reply && (
         <div className="mt-4 rounded-xl border border-pink/30 bg-pink/10 p-3 text-sm text-cream/90">
-          <span className="font-semibold text-pink">Reply from the Afterparty: </span>
+          <span className="font-semibold text-pink">Reply from the AFTERPARTY: </span>
           <span className="whitespace-pre-line">{note.reply}</span>
         </div>
       )}

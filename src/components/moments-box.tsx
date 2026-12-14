@@ -23,7 +23,7 @@ export function momentsOf(e: Entity): Moment[] {
     });
 }
 
-const afterparties = (n: number) => `${n} ${n === 1 ? "Afterparty" : "Afterparties"}`;
+const afterparties = (n: number) => `${n} ${n === 1 ? "AFTERPARTY" : "AFTERPARTIES"}`;
 
 export function MomentsBox({
   name,

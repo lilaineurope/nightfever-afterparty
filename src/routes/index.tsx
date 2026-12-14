@@ -64,7 +64,7 @@ function Index() {
                 style={{ "--fill": `url(${afterpartyFill})`, "--fill-phone": `url(${afterpartyFillPhone})` } as CSSProperties}
               />
               <span className="relative block whitespace-nowrap bg-cream px-[0.14em] pb-[0.02em] pt-[0.07em] text-pink">
-                Afterparty
+                AFTERPARTY
               </span>
             </span>
           </h1>
@@ -99,7 +99,7 @@ function Index() {
           <div className="mt-10 text-center">
             <Link to="/episodes"
               className="inline-block bg-gold px-6 py-3 font-semibold uppercase text-gold-foreground transition hover:bg-pink">
-              More Afterparties &rarr;
+              More AFTERPARTIES &rarr;
             </Link>
           </div>
           {/* Most popular today (Lisa, 29 Nov 2026): three of today's most visited pages, live (src/lib/popular-pages.server.ts) */}

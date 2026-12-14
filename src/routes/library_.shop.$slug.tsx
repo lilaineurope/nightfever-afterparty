@@ -28,7 +28,7 @@ export const Route = createFileRoute("/library_/shop/$slug")({
 
 const DESCRIPTION = (v: FashionPageView) =>
   fitDescription(`${v.name}${v.note ? ` - ${v.note}` : ""}${v.where ? `, ${v.where}` : ""}.`, [
-    ` Every moment it comes up on Night Fever, ${v.mentions}× in ${v.afterparties} ${v.afterparties === 1 ? "Afterparty" : "Afterparties"}.`,
+    ` Every moment it comes up on Night Fever, ${v.mentions}× in ${v.afterparties} ${v.afterparties === 1 ? "AFTERPARTY" : "AFTERPARTIES"}.`,
     ` Every moment it comes up on Night Fever.`,
     "",
   ]);

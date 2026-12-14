@@ -21,7 +21,8 @@ export type ShelfMate = { slug: string; name: string; design: CoverDesign; eps: 
 /** A trailer of the item, (kind "clip") a film or TV show's own clip from our playlists, (kind "about") a film or video
  *  about a book or magazine from our playlists - it plays first, or (kind "guest") a video from the Jukebox of a guest who
  *  dropped it, when there is no trailer, or (kind "writer") a video of the writer of a book no guest has dropped yet. */
-export type Trailer = { id: string; title: string; label: string; episodeId: string; short: string; kind?: "guest" | "clip" | "about" | "writer" | undefined };
+/** `line` replaces the "From our <episode> AFTERPARTY playlist" line and `link` adds a WOW button (src/data/films-about.ts). */
+export type Trailer = { id: string; title: string; label: string; episodeId: string; short: string; kind?: "guest" | "clip" | "about" | "writer" | undefined; line?: string | undefined; link?: { url: string; text: string } | undefined };
 export type Connection = { label: string; slug: string; name: string; note?: string | undefined; cover?: string | undefined };
 export type ItemQuote = { episodeId: string; short: string; who: string; time: string; quote: string; polaroid?: string | undefined };
 

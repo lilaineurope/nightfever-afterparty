@@ -3,6 +3,7 @@ import { Link } from "@tanstack/react-router";
 import { FilmFrame, LpCover } from "@/components/media-covers";
 import type { PersonWork, WorkKind } from "@/lib/works";
 import { WORK_PLAY } from "@/components/profile-videos";
+import { mastClass } from "@/lib/mast-class";
 
 // "<first>'s work" (Lisa, 22 Nov 2026: Gabriel Rotello's page should show OutWeek; every person's own books, papers, films,
 // TV, podcasts and music on their page). The Library newsstand look: real covers where we have them, typed covers for the
@@ -55,7 +56,7 @@ export function Cover({ w }: { w: PersonWork }) {
           <span className="lib-lines">{w.name}</span>
         </>
       ) : (
-        <span className={`lib-mast${w.name.length > 44 ? " lib-mast-xl" : w.name.length > 24 ? " lib-mast-l" : ""}`}>{w.name}</span>
+        <span className={mastClass(w.name)}>{w.name}</span>
       )}
       {foot}
     </span>
@@ -193,7 +194,7 @@ export function TheirTapes({ tapes, first }: { tapes: { slug: string; title: str
             <Link to="/library/moving-images/$slug" params={{ slug: t.slug }} className="lib-hit">
               <span className={`lib-cv lib-type ${t.whole ? "lib-ink" : "lib-pink"}`}>
                 <span className="lib-kind">{t.whole ? "Video diary" : "Clip"}</span>
-                <span className={`lib-mast${t.title.length > 44 ? " lib-mast-xl" : t.title.length > 24 ? " lib-mast-l" : ""}`}>{t.title}</span>
+                <span className={mastClass(t.title)}>{t.title}</span>
                 <span className="lib-foot">{t.whole ? "▶ The whole tape" : "▶ A clip"}{t.year && <> · {t.year}</>}</span>
               </span>
             </Link>

@@ -12,7 +12,7 @@ export const Route = createFileRoute("/unsubscribe")({
   validateSearch: (search) => ({
     token: typeof search["token"] === "string" ? search["token"] : undefined,
   }),
-  head: () => pageHead({ path: "/unsubscribe", title: "Unsubscribe | Night Fever AFTERPARTY", description: "Leaving the party? Remove your email address from my Night Fever Afterparty newsletter.", image: "/og/home.jpg", noindex: true }),
+  head: () => pageHead({ path: "/unsubscribe", title: "Unsubscribe | Night Fever AFTERPARTY", description: "Leaving the party? Remove your email address from my Night Fever AFTERPARTY newsletter.", image: "/og/home.jpg", noindex: true }),
   component: UnsubscribePage,
 });
 
@@ -47,7 +47,7 @@ function UnsubscribePage() {
         {token && !result && (
           <>
             <p className="mt-4 text-sm text-muted-foreground">
-              This removes your email address from the Afterparty list. You can
+              This removes your email address from the AFTERPARTY list. You can
               always sign up again later.
             </p>
             <button
