@@ -38,7 +38,7 @@ export function QuoteOfTheDay() {
   return (
     <figure className="mt-10 flex max-w-[1000px] items-center gap-5 sm:gap-7">
       {photo && (
-        <Link to={episodePath(ep.id)} className="shrink-0 bg-cream p-1.5 pb-5 shadow-md transition hover:rotate-0" aria-label={`${ep.guest}'s Afterparty`}>
+        <Link to={episodePath(ep.id)} className="shrink-0 bg-cream p-1.5 pb-5 shadow-md transition hover:rotate-0" aria-label={`${ep.guest}'s AFTERPARTY`}>
           <img src={photo} alt="" className="h-20 w-20 object-cover sm:h-24 sm:w-24" />
         </Link>
       )}
@@ -54,7 +54,7 @@ export function QuoteOfTheDay() {
           <span>- <QuoteName who={q.who ?? stageName(ep.guest)} episodeId={ep.id} /></span>
           <Timestamp episodeId={ep.id} time={q.time} />
           <Link to={episodePath(ep.id)} className="text-gold underline-offset-2 hover:underline">
-            S{ep.season} E{ep.episode}{ep.part} Afterparty &rarr;
+            S{ep.season} E{ep.episode}{ep.part} AFTERPARTY &rarr;
           </Link>
         </figcaption>
       </div>

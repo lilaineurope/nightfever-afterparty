@@ -172,14 +172,14 @@ function TrailPage() {
             <h2 className="mt-1 text-2xl font-bold text-cream">{current.guest}</h2>
             <p className="mt-1 text-sm text-muted-foreground">{GUEST_LINES[at]}</p>
             <Link to={episodePath(at as Episode["id"])} className="mt-3 inline-block text-sm text-pink underline underline-offset-2">
-              Open the Afterparty &rarr;
+              Open the AFTERPARTY &rarr;
             </Link>
           </div>
           <div>
             <h3 className="text-xs font-semibold uppercase tracking-[0.2em] text-pink">
               Names dropped in this episode ({doors.length})
             </h3>
-            {doors.length === 0 && <p className="mt-3 text-sm text-muted-foreground">No other Afterparty guests are named here - try another polaroid in your passport.</p>}
+            {doors.length === 0 && <p className="mt-3 text-sm text-muted-foreground">No other AFTERPARTY guests are named here - try another polaroid in your passport.</p>}
             <ul className="mt-3 grid gap-3">
               {doors.map((d) => {
                 const isFound = found.has(d.to.id);
@@ -265,7 +265,7 @@ function TrailPage() {
 
         {state.found.length === total && (
           <div className="mx-auto mt-6 max-w-5xl rounded-2xl bg-pink p-6 text-center text-pink-foreground">
-            <p className="text-2xl font-bold">All {total} guests found! Welcome to the Afterparty.</p>
+            <p className="text-2xl font-bold">All {total} guests found! Welcome to the AFTERPARTY.</p>
           </div>
         )}
 

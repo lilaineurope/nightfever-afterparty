@@ -97,7 +97,7 @@ export function EpisodeBlock({
             to={episodePath(ep.id)}
             className="inline-flex items-center gap-2 rounded-xl border-2 border-pink bg-pink px-5 py-2.5 text-sm font-semibold text-pink-foreground transition hover:bg-card hover:text-cream focus-visible:bg-card focus-visible:text-cream focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pink"
           >
-            Afterparty &rarr;
+            AFTERPARTY &rarr;
           </Link>
           {/* No AFTERPARTY Jukebox button here any more (Lisa, 4 Dec 2026: "in the afterparty overview pages remove the
                         afterparty jukebox links"); the Jukebox sits on each AFTERPARTY page. */}

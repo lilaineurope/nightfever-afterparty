@@ -130,7 +130,7 @@ export function NetworkSpotlight({ nodes: episodeEntities }: { nodes: NetNode[] 
 
       <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_320px]">
         <div className="border-2 border-gold bg-card">
-          <svg viewBox={`0 0 ${W} ${H}`} className="block h-auto w-full" role="img" aria-label={`${code(focus)} ${focus.guest} and the names it shares with every other Afterparty`}>
+          <svg viewBox={`0 0 ${W} ${H}`} className="block h-auto w-full" role="img" aria-label={`${code(focus)} ${focus.guest} and the names it shares with every other AFTERPARTY`}>
             {ring.map((r) => {
               const t = r.shared.length / max;
               const on = r.ep.id === pair?.ep.id;
@@ -225,10 +225,10 @@ export function NetworkSpotlight({ nodes: episodeEntities }: { nodes: NetNode[] 
             {code(focus)} · {focus.guest}
           </h2>
           <p className="mt-2 text-sm text-muted-foreground">
-            {ownTotal} names, {sharedTotal} of them heard in other Afterparties too.
+            {ownTotal} names, {sharedTotal} of them heard in other AFTERPARTIES too.
           </p>
           <Link to={episodePath(focus.id)} className="mt-2 inline-block text-sm text-gold">
-            Open the Afterparty →
+            Open the AFTERPARTY →
           </Link>
           {pair && (
             <div className="mt-6 border-t-2 border-gold pt-4">

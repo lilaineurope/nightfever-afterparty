@@ -16,7 +16,7 @@ export const Route = createFileRoute("/games")({
   head: () =>
     pageHead({
       path: "/games",
-      title: "Games – the Night Fever Afterparty game ideas | Night Fever AFTERPARTY",
+      title: "Games – the Night Fever AFTERPARTY game ideas | Night Fever AFTERPARTY",
       description: "Ideas for turning the Night Fever fan page into a game: The Door, Follow the Names, James's Games, Six Degrees, Club Crawl and more.",
       image: "/og/home.jpg",
       noindex: true,
@@ -50,7 +50,7 @@ const GAMES: Game[] = [
       "Get in and you win that guest's polaroid for your collection, and their episode opens up.",
       "A result to share: \"Got into Celebrity Club on the first try 🪩\".",
     ],
-    uses: ["Episode references and timestamps", "Afterparty quotes", "Polaroids", "Pub Quiz question logic"],
+    uses: ["Episode references and timestamps", "AFTERPARTY quotes", "Polaroids", "Pub Quiz question logic"],
     needs: ["Question picker per episode", "Daily door schedule", "Progress saved in the visitor's browser", "Share card"],
   },
   {
@@ -63,7 +63,7 @@ const GAMES: Game[] = [
       "Start at S6 E1. The guests James name-drops light up as your next doors.",
       "Tap a name-drop to hear the exact moment it was said, then open that guest's episode.",
       "Each episode you open adds its own name-drops, so the map branches out - everyone's journey is different.",
-      "Collect each guest's polaroid in the order you found them: your own Afterparty.",
+      "Collect each guest's polaroid in the order you found them: your own AFTERPARTY.",
       "No one dropped the name? Use a wildcard (like Chi Chi & Johnny on Lisa's trail).",
       "Play Lisa's trail as the guided route, or find your own.",
     ],
@@ -80,7 +80,7 @@ const GAMES: Game[] = [
       "Answers count if they were accepted on the show - by the guest or the hosts piling in.",
       "Then compare: you got 12 original Tunnel kids, Larry got 3 before the hosts jumped in.",
       "Tap to hear the real moment from the episode.",
-      "New games join whenever James plays one in a new Afterparty.",
+      "New games join whenever James plays one in a new AFTERPARTY.",
     ],
     uses: ["Episode references (the names and themes said in each game)", "Episode player timestamps", "Pub Quiz question logic"],
     needs: ["Accepted-answer list per game (from the episode)", "60-second clock and typed answers with name matching", "True or false cards", "Score to share"],
@@ -137,7 +137,7 @@ const GAMES: Game[] = [
     status: "Idea",
     pitch: "A song from the Jukebox, or a quote in pink handwriting - guess the guest or the club.",
     play: ["Hear a few seconds or read a quote.", "Guess the guest, the club or the episode.", "Streaks for right answers in a row."],
-    uses: ["Jukebox and Spotify playlist", "Afterparty quotes", "Episode player timestamps"],
+    uses: ["Jukebox and Spotify playlist", "AFTERPARTY quotes", "Episode player timestamps"],
     needs: ["Clip and quote picker", "Guess input with name matching"],
   },
 ];
@@ -153,9 +153,9 @@ function LisasTrail() {
   return (
     <section className="px-6 pb-12">
       <div className="mx-auto max-w-4xl rounded-2xl border border-pink/50 bg-card p-6">
-        <h2 className="text-sm font-semibold uppercase tracking-[0.2em] text-pink">Lisa's trail - how the Afterparty order happened</h2>
+        <h2 className="text-sm font-semibold uppercase tracking-[0.2em] text-pink">Lisa's trail - how the AFTERPARTY order happened</h2>
         <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-          Every Afterparty in the order it was published, and the earlier episode that dropped the guest's name. Tap a time to hear
+          Every AFTERPARTY in the order it was published, and the earlier episode that dropped the guest's name. Tap a time to hear
           the name-drop.
         </p>
         <ol className="mt-5 grid gap-3">

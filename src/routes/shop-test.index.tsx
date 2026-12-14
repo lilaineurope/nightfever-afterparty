@@ -86,7 +86,7 @@ function ShopTestPage() {
           The <span className="text-pink text-glow-pink">engines</span>
         </h1>
         <p className="mx-auto mt-6 max-w-2xl text-lg text-muted-foreground">
-          The code behind three of the Afterparty&rsquo;s pages, each sold on its own as licensed software - one license
+          The code behind three of the AFTERPARTY&rsquo;s pages, each sold on its own as licensed software - one license
           key per project. You get the code, not the Night Fever data: bring your own.
         </p>
       </section>
@@ -114,7 +114,7 @@ function ShopTestPage() {
                     </li>
                   </ul>
                   <Link to={p.demo} className="mt-4 text-sm text-gold underline underline-offset-2 hover:text-pink">
-                    See it running on the Afterparty →
+                    See it running on the AFTERPARTY →
                   </Link>
                   <div className="mt-6 flex items-center justify-between gap-4">
                     <span className="text-3xl font-bold text-gold">

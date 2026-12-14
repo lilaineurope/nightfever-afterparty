@@ -24,7 +24,7 @@ export const Route = createFileRoute("/wardrobe")({
     pageHead({
       path: "/wardrobe",
       title: "The Wardrobe – dress like the Night Fever guests | Night Fever AFTERPARTY",
-      description: "Dress yourself from 700 looks in Night Fever's stories - by episode, guest, designer, club, place or colour mood. Afterparty Style or Clueless Style!",
+      description: "Dress yourself from 700 looks in Night Fever's stories - by episode, guest, designer, club, place or colour mood. AFTERPARTY Style or Clueless Style!",
       image: "/og/wardrobe.jpg",
       noindex: true, // unlinked for now, so kept out of Google too (SEO check, 16 Nov 2026)
     }),
@@ -67,7 +67,7 @@ const SKINS = {
     verdictSize: "text-2xl",
   },
   afterparty: {
-    name: "Afterparty Style",
+    name: "AFTERPARTY Style",
     font: "font-semibold uppercase tracking-[0.18em]",
     bezel: "rounded-[28px] border-2 border-gold/50 bg-card p-3 shadow-[0_0_70px_-15px] shadow-pink/50 sm:p-5",
     bezelStyle: {} as React.CSSProperties,
