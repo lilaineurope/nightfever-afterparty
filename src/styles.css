@@ -2573,7 +2573,6 @@ a.jbx-idle { text-decoration: none; }
 
 /* People: name inside the white strip, typewriter (styleguide: People). */
 .pk-pol { color: var(--color-ink, #1d1d1d); }
-.pk-ini { display: flex; align-items: center; justify-content: center; background: #efe9d8; font-family: var(--font-flyer); font-size: clamp(28px, 4vw, 54px); color: #8f8c86; box-shadow: inset 0 0 0 6px #96948f; }
 .pk-cap { display: flex; flex-direction: column; padding-top: 9px; min-width: 0; }
 .pk-top { font-family: var(--font-type); font-size: 11px; color: #555; margin-bottom: 3px; }
 .pk-nm { font-family: var(--font-type); font-size: 17px; line-height: 1.1; color: #1d1d1d; transition: color .15s; }
@@ -3010,3 +3009,30 @@ a.nf-name:focus-visible {
 /* The page's h1 is the house's own name on the dateline (search pages), the masthead its nickname. */
 .zine .zine-name { font: inherit; letter-spacing: inherit; margin: 0; }
 .zine-conn-more h2 { display: none; }
+
+/* NO FREE PHOTO = STREET SIGN (Lisa, 14 Dec 2026, all people + hereafter): src/components/street-sign.tsx. Background =
+   option 1 "Cream + pink shadow" (Lisa, 14 Dec 2026): the site's cream paper with fine pink dots, a black sign, a hard pink
+   shadow like the boxes.
+   The no-polaroid list gets .nf-sign-plain: the site's cream paper, no sign. */
+.nf-sign {
+  --sg-bg: #efebe3;
+  --sg-dot: rgb(224 0 122 / 0.55);
+  --sg-plate: #111;
+  --sg-ink: #f4f1ea;
+  --sg-shadow: var(--color-pink, #e0007a);
+  --sg-pole: #111;
+  display: block;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  background-color: var(--sg-bg);
+  background-image: radial-gradient(var(--sg-dot) 0.9px, transparent 1.2px);
+  background-size: 9px 9px;
+}
+.nf-sign.nf-sign-plain { background-image: none; }
+.nf-sign svg { display: block; width: 100%; height: 100%; }
+.nf-sign-pole { fill: var(--sg-pole); }
+.nf-sign-shadow { fill: var(--sg-shadow); }
+.nf-sign-plate { fill: var(--sg-plate); }
+.nf-sign-line { fill: none; stroke: var(--sg-ink); }
+.nf-sign-name { fill: var(--sg-ink); font-family: var(--font-flyer); }
+.nf-sign-sub { fill: var(--sg-ink); font-family: var(--font-type); }
