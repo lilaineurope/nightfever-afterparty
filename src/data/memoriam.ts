@@ -2499,7 +2499,8 @@ export const MEMORIAM: Record<string, Memoriam> = {
     // to all"): work beside On film. Embeddable, checked with YouTube oEmbed 13 Dec 2026.
     videos: [
       { id: "18X5dBp06Qs", title: "Art, AIDS and New York in the 80s (VICE, full film)" },
-      { id: "VQQQY-NXkJY", title: "Wojnarowicz (2020) - trailer" },
+      // 14 Dec 2026: the official Kino Lorber trailer (was a fan upload).
+      { id: "PJWIylD7xqA", title: "Wojnarowicz (2020) - official trailer" },
       { id: "ZvWBZjOZyio", title: "History Keeps Me Awake at Night, Whitney Museum" },
     ],
     said: [

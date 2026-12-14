@@ -1298,6 +1298,8 @@ a.jbx-srckey:hover { background: var(--pink); color: #fff; }
 .lit-jbx-info-nm { font: 22px/1.15 var(--font-flyer); text-transform: uppercase; }
 .lit-jbx-open { justify-self: start; margin-top: 8px; background: var(--color-pink); color: #fff; border: 2px solid #f4f1ea; padding: 6px 12px; font: 12px/1.4 var(--font-flyer); text-transform: uppercase; letter-spacing: .04em; }
 .lit-jbx-open:hover { background: #f4f1ea; color: #111; }
+/* The film on WOW (src/data/films-about.ts) under the video list (Lisa, 14 Dec 2026). */
+.lit-jbx-wow { display: inline-block; margin-top: 14px; }
 
 /* "The story" (Lisa, 23 Nov 2026, Creative Vandal test): intro, fact sheet and who is in it; the film with its chapters in the
    Jukebox (each chapter plays from that moment, its work's cover beside it); then since it came out and what viewers said. */
