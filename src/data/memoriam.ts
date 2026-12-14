@@ -3960,6 +3960,169 @@ export const MEMORIAM: Record<string, Memoriam> = {
     also: { heading: "With Antonio", names: ["Antonio Lopez", "Jerry Hall", "Karl Lagerfeld"] },
     said: [],
   },
+  // Story-name pages batch 2 (daily run 14 Dec 2026; Lisa 12 Dec 2026: story names with no page get one). No guest names any
+  // of them on the show (all 63 transcripts searched), so no quote walls.
+  // Olivier Coquelin - Wikipedia "Olivier Coquelin" (read 14 Dec 2026) and DJ History "Slim Hyatt and the birth of New York
+  // DJing" (Le Club's first night). Named in our Le Club story.
+  "olivier-coquelin": {
+    born: "1937",
+    died: "2010",
+    diedLine: "Died 12 January 2010 in Haiti, aged 72",
+    story:
+      "The young Frenchman who opened Le Club on New Year's Eve 1960 in a garage on East 55th Street - New York's first discotheque, where the New York Times found its examples of the jet set. Then came Cheetah on Broadway and Hippopotamus.",
+    timeline: [
+      ["1937", "Born in Paris"],
+      ["1960", "Opens Le Club on New Year's Eve at 416 East 55th Street, with Slim Hyatt at the turntables"],
+      ["1962", "The New York Times uses him and Le Club's members to explain the new word jet set"],
+      ["1966", "Opens Cheetah, a three-floor discotheque on Broadway near 53rd Street, with Borden Stevenson"],
+      ["1970", "Opens Hippopotamus on East 54th Street"],
+      ["1977", "Hippopotamus moves to East 62nd Street, with the Brazilian club Cachaça upstairs"],
+      ["2010", "Dies in Haiti on 12 January, aged 72"],
+    ],
+    liftedUp: [],
+    rooms: ["Le Club"],
+    also: { heading: "At Le Club", names: ["Nikki Haskell", "Cherry Vanilla", "Oleg Cassini"] },
+    said: [],
+  },
+  // Amos Poe - Wikipedia "Amos Poe" (read 14 Dec 2026; died 25 Dec 2025, TheWrap and Artlyst obituaries). Named in our
+  // Terence Sellers story (she worked on The Foreigner).
+  "amos-poe": {
+    born: "1949",
+    died: "2025",
+    diedLine: "Died 25 December 2025 in New York, of colon cancer, aged 76",
+    aka: "Amos Porges",
+    story:
+      "The filmmaker who caught New York punk as it happened. The Blank Generation filmed Patti Smith, Television and the Ramones at CBGB, and The Foreigner put Debbie Harry and Terence Sellers in his downtown noir.",
+    timeline: [
+      ["1949", "Born Amos Porges in Tel Aviv on 30 September"],
+      ["1976", "The Blank Generation, with Ivan Kral: Patti Smith, Television and the bands of the Bowery on silent film with their records laid over it"],
+      ["1978", "The Foreigner, with Debbie Harry; Terence Sellers works on it"],
+      ["1981", "Subway Riders"],
+      ["1985", "Alphabet City"],
+      ["1990s", "Triple Bogey on a Par Five Hole (1991) and Frogs for Snakes (1998)"],
+      ["Later", "Teaches film at NYU's Tisch School and Brooklyn College"],
+      ["2025", "Dies in New York on 25 December, aged 76"],
+    ],
+    liftedUp: [],
+    rooms: ["CBGB", "New York"],
+    also: { heading: "In his films", names: ["Debbie Harry", "Patti Smith", "Television", "Terence Sellers"] },
+    said: [],
+  },
+  // Anne Klein - Wikipedia "Anne Klein (fashion designer)" (read 14 Dec 2026). Named in our Donna Karan story.
+  "anne-klein": {
+    born: "1923",
+    died: "1974",
+    diedLine: "Died 19 March 1974 in New York, of breast cancer, aged 50",
+    aka: "Hannah Golofsky",
+    story:
+      "The Brooklyn designer who dressed American women in sportswear they could mix and match. When she died in 1974, her young assistant Donna Karan took over the design of her company.",
+    timeline: [
+      ["1923", "Born Hannah Golofsky in Brooklyn on 3 August"],
+      ["1937", "Wins a scholarship to the Traphagen School of Fashion"],
+      ["1948", "Starts the Junior Sophisticates line with her husband Ben Klein"],
+      ["1954", "Mademoiselle Merit Award and the Coty Award"],
+      ["1968", "Founds Anne Klein & Company with Gunther Oppenheim"],
+      ["1971", "Into the Coty Fashion Hall of Fame"],
+      ["1973", "One of five American designers at the Battle of Versailles, with Halston, Bill Blass, Stephen Burrows and Oscar de la Renta"],
+      ["1974", "Dies on 19 March, aged 50; Donna Karan and Louis Dell'Olio take over the design"],
+    ],
+    liftedUp: ["Donna Karan"],
+    rooms: ["Seventh Avenue"],
+    also: { heading: "At Versailles with her", names: ["Halston", "Bill Blass", "Stephen Burrows"] },
+    said: [],
+  },
+  // Aretha Franklin - Wikipedia "Aretha Franklin" (read 14 Dec 2026). Named in our David Cole story; A Deeper Love is on the
+  // Boy Bar Jukebox (Jillian Jonas's 1994 songs), video id from there.
+  "aretha-franklin": {
+    born: "1942",
+    died: "2018",
+    diedLine: "Died 16 August 2018 at home in Detroit, of pancreatic cancer, aged 76",
+    story:
+      "The Queen of Soul. In the house-music years David Cole and Robert Clivillés produced her A Deeper Love, a dance-floor number one that was still one of Boy Bar's songs in 1994.",
+    timeline: [
+      ["1942", "Born in Memphis on 25 March"],
+      ["1967", "Respect goes to number one"],
+      ["1960s", "Crowned the Queen of Soul on stage at the Regal Theater in Chicago"],
+      ["1987", "The first woman in the Rock and Roll Hall of Fame"],
+      ["1993", "A Deeper Love, produced by Clivillés and Cole, tops the Billboard dance chart"],
+      ["2009", "Sings My Country, 'Tis of Thee at Barack Obama's inauguration"],
+      ["2015", "(You Make Me Feel Like) A Natural Woman for Carole King at the Kennedy Center Honors"],
+      ["2018", "Dies in Detroit on 16 August, aged 76"],
+    ],
+    liftedUp: [],
+    rooms: ["Boy Bar"],
+    also: { heading: "Her house-music producers", names: ["David Cole", "Robert Clivillés"] },
+    said: [],
+    videos: [{ id: "P7wCrjuTIyo", title: "Aretha Franklin - A Deeper Love" }],
+  },
+  // Arthur Rimbaud - Wikipedia "Arthur Rimbaud" (read 14 Dec 2026). A historic figure, so a short page on what ties him to
+  // the AFTERPARTY story (runbook rule 7): David Wojnarowicz's Rimbaud in New York photographs.
+  "arthur-rimbaud": {
+    born: "1854",
+    died: "1891",
+    diedLine: "Died 10 November 1891 in Marseille, of bone cancer, aged 37",
+    story:
+      "The French boy poet who wrote everything before he was 21 and then left for Africa. A century later David Wojnarowicz put his face on a friend as a paper mask and photographed him around New York: Rimbaud in New York.",
+    timeline: [
+      ["1854", "Born in Charleville, France, on 20 October"],
+      ["1871", "The Drunken Boat; goes to Paris and Paul Verlaine"],
+      ["1873", "Verlaine shoots him in the wrist in Brussels; A Season in Hell is printed there"],
+      ["1875", "Stops writing, aged 20; the Illuminations come out in 1886"],
+      ["1880", "Trades coffee and guns from Aden and Harar"],
+      ["1891", "Dies in Marseille on 10 November, aged 37"],
+      ["1978", "David Wojnarowicz's Rimbaud in New York: the mask on the streets, the subway and the piers"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    also: { heading: "Wore his face in New York", names: ["David Wojnarowicz"] },
+    said: [],
+  },
+  // Bob Fosse - Wikipedia "Bob Fosse" (read 14 Dec 2026). Named in our William A. Henry III story (Steam Heat, 1990).
+  "bob-fosse": {
+    born: "1927",
+    died: "1987",
+    diedLine: "Died 23 September 1987 in Washington, D.C., of a heart attack, aged 60",
+    story:
+      "Broadway's choreographer of bowler hats, turned-in knees and jazz hands, who won an Oscar, Tonys and an Emmy in the same year. William A. Henry III wrote his life, Steam Heat.",
+    timeline: [
+      ["1927", "Born in Chicago on 23 June"],
+      ["1954", "The Pajama Game, his first Broadway choreography, and a Tony"],
+      ["1955", "Damn Yankees, where he meets Gwen Verdon"],
+      ["1969", "Directs his first film, Sweet Charity"],
+      ["1973", "Oscar for Cabaret, Tonys for Pippin and Emmys for Liza with a Z - all in one year"],
+      ["1975", "Chicago on Broadway"],
+      ["1979", "All That Jazz, Palme d'Or at Cannes"],
+      ["1987", "Dies in Washington, D.C., on 23 September, aged 60"],
+      ["1990", "William A. Henry III's Steam Heat"],
+    ],
+    liftedUp: [],
+    rooms: ["Sweet Charity"],
+    also: { heading: "Wrote about him", names: ["William A. Henry III", "Liza Minnelli"] },
+    said: [],
+  },
+  // Bob Marley - Wikipedia "Bob Marley" (read 14 Dec 2026); the 1973 Max's shows from our Max's Kansas City Jukebox (source
+  // A there), video id from there. Named in our Max's Kansas City story.
+  "bob-marley": {
+    born: "1945",
+    died: "1981",
+    diedLine: "Died 11 May 1981 in Miami, of cancer, aged 36",
+    story:
+      "Jamaica's reggae prophet. In 1973, the year of Catch a Fire, Bob Marley and the Wailers opened for Bruce Springsteen at Max's Kansas City.",
+    timeline: [
+      ["1945", "Born in Nine Mile, Jamaica, on 6 February"],
+      ["1963", "Starts the Wailers"],
+      ["1973", "Catch a Fire on Chris Blackwell's Island Records; the Wailers open for Springsteen at Max's Kansas City"],
+      ["1977", "Exodus, recorded in London"],
+      ["1978", "The One Love Peace Concert in Kingston"],
+      ["1981", "Dies in Miami on 11 May, aged 36"],
+      ["1994", "Into the Rock and Roll Hall of Fame"],
+    ],
+    liftedUp: [],
+    rooms: ["Max's Kansas City"],
+    also: { heading: "On the bill at Max's", names: ["Bruce Springsteen"] },
+    said: [],
+    videos: [{ id: "1hwL3S3Gtzs", title: "Bob Marley & the Wailers - Stir It Up" }],
+  },
 };
 
 // Lisa, 5 Nov 2026: never more than 2 quotes from the same person on one In memoriam page.

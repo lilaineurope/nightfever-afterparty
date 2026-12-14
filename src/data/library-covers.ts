@@ -22,6 +22,16 @@ const COVERS: Record<string, Cover> = {
   "Dress Up Leigh Bowery": { kind: "book", file: "book-dress-up-leigh-bowery.webp", credit: "Cover: Smith Street Books, 2025, via Rizzoli" },
   "Leigh Bowery: Performative Costuming and Live Art": { kind: "book", file: "book-leigh-bowery-vranou.webp", credit: "Cover: Intellect, 2025, via University of Chicago Press" },
   "Leigh Bowery: Beautified Provocation": { kind: "book", file: "book-leigh-bowery-hannover-2008.webp", credit: "Cover: Kehrer Verlag, 2008" },
+  // Living people baseline, run 14 Dec 2026: books by Patti Smith, Richard Hell, Billy Idol, Bob Colacello, Norma Kamali and
+  // Cindy Adams. No picture of I Am Invincible's or the Strasberg book's real cover (Open Library has a title page only).
+  "Just Kids": { kind: "book", file: "book-just-kids-patti-smith.webp", credit: "Cover via Wikipedia (Ecco, 2010)" },
+  "I Dreamed I Was a Very Clean Tramp": { kind: "book", file: "book-i-dreamed-i-was-a-very-clean-tramp.webp", credit: "Cover via Open Library (Ecco, 2013)" },
+  "Dancing with Myself (Billy Idol)": { kind: "book", file: "book-dancing-with-myself-billy-idol.webp", credit: "Cover via Open Library (Touchstone, 2014)" },
+  "Ronnie and Nancy": { kind: "book", file: "book-ronnie-and-nancy.webp", credit: "Cover via Open Library (Warner Books, 2004)" },
+  "Bob Colacello's Out": { kind: "book", file: "book-bob-colacello-s-out.webp", credit: "Cover via Open Library (Steidl / Edition 7L, 2007)" },
+  "The Gift of Jazzy": { kind: "book", file: "book-the-gift-of-jazzy.webp", credit: "Cover via Open Library (St. Martin's Press, 2003)" },
+  "I Am Invincible (Norma Kamali)": { kind: "book", file: "book-i-am-invincible-norma-kamali.webp", credit: "Cover designed by the AFTERPARTY - no picture of the real one found" },
+  "Lee Strasberg: The Imperfect Genius of the Actors Studio": { kind: "book", file: "book-lee-strasberg-cindy-adams.webp", credit: "Cover designed by the AFTERPARTY - no picture of the real one found" },
   // Ross Bleckner's books (Lisa, 13 Dec 2026). No picture of Examined Life's cover anywhere: AFTERPARTY designed cover.
   "My Life in The New York Times": { kind: "book", file: "book-my-life-in-the-new-york-times.webp", credit: "Cover via Open Library (Edgewise Press, 2011)" },
   "Examined Life (Ross Bleckner)": { kind: "book", file: "book-examined-life-ross-bleckner.webp", credit: "Cover designed by the AFTERPARTY - no picture of the real one found" },

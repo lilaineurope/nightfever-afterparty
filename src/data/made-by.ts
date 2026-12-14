@@ -552,6 +552,38 @@ const WROTE_FOR: [string, string, MadeRole, number?][] = [
 ];
 for (const [who, paper, role, year] of WROTE_FOR) (MADE_BY[paper] ??= []).push(m(who, role, year));
 
+// Living people baseline, run 14 Dec 2026 (daily patch): the work these pages tell, as tiles in their work box. Sources:
+// Wikipedia (Lady Gaga: The Monster Ball Tour 2009-11; Bob Colacello: Interview's editor from 1971 to 1983, writing for Vanity
+// Fair from 1984, special correspondent since 1993; Steven Meisel: Madonna's Sex 1992, Italian Vogue's covers and main
+// stories for almost three decades from the late 1980s; Idalis DeLeón: Seduction with April Harris and Michelle Visage,
+// MTV VJ June 1994 to March 1997; Norma Kamali: one of the designers of The Wiz, 1978; Richard Hell: Television with Tom
+// Verlaine, the Heartbreakers with Johnny Thunders and Jerry Nolan, May 1975; Television built CBGB's first stage; Patti
+// Smith's CBGB shows with Television from March 1975 and the club's last show, 15 October 2006; Cindy Adams: her New York
+// Post column since 1979); and the episodes (Michael Schmidt on Gaga's Rolling Stone cover S02E06; Zaldy on the Monster Ball
+// costumes S04E04; Zaldy's first modelling job, for Interview S04E04; Jenny Talia on Meisel's Calvin Klein campaign S02E07;
+// James on Idalis at the Palladium S02E01; Jayne County on Patti in Femme Fatale S02E02).
+const RUN_14DEC: [string, string, MadeRole, number?][] = [
+  ["Lady Gaga", "The Monster Ball Tour", "Toured it, costumes by Zaldy", 2009],
+  ["Lady Gaga", "Rolling Stone", "On its cover in Michael Schmidt's bubbles", 2009],
+  ["Bob Colacello", "Interview magazine", "Editor, 1971 to 1983", 1971],
+  ["Bob Colacello", "Vanity Fair", "Writer, special correspondent since 1993", 1984],
+  ["Steven Meisel", "Sex (Madonna book)", "Photographed it", 1992],
+  ["Steven Meisel", "Vogue Italia", "Shot its covers for almost three decades", 1988],
+  ["Steven Meisel", "Interview magazine", "Photographer, Zaldy's first modelling job"],
+  ["Steven Meisel", "Calvin Klein Inc.", "Shot its campaigns, Jenny Talia in one"],
+  ["Idalis DeLeón", "Seduction", "Sang in it, with Michelle Visage and April Harris", 1989],
+  ["Idalis DeLeón", "MTV", "VJ, 1994 to 1997", 1994],
+  ["Norma Kamali", "The Wiz (1978)", "Made costumes for it, one of over a dozen designers", 1978],
+  ["Richard Hell", "Television", "In the band with Tom Verlaine", 1973],
+  ["Richard Hell", "Johnny Thunders and the Heartbreakers", "Started it with Johnny Thunders and Jerry Nolan", 1975],
+  ["Patti Smith", "Femme Fatale (Jackie Curtis play)", "On stage in it, with Jayne County", 1970],
+  ["Cindy Adams", "New York Post", "Gossip columnist", 1979],
+];
+for (const [who, work, role, year] of RUN_14DEC) (MADE_BY[work] ??= []).push(m(who, role, year));
+(MADE_BY["Palladium"] ??= []).push(place("Idalis DeLeón", "Bartender there"));
+(MADE_BY["CBGB"] ??= []).push(place("Richard Hell", "Played there with Television, who built its first stage", 1974));
+(MADE_BY["CBGB"] ??= []).push(place("Patti Smith", "Played there from 1975, and its last night, 15 October 2006", 1975));
+
 // Living people baseline, run 13 Dec 2026 (daily patch): the work these pages tell, as tiles in their work box. Sources:
 // Wikipedia (Jennie Livingston: consulting producer of Pose, seasons 1-2, and director of its episode "Blow"; Sherry Vine:
 // weekly shows at Bar d'O; Bette Midler sang at the Continental Baths from summer 1970, Barry Manilow on piano; Diana Ross
@@ -937,6 +969,26 @@ export const OTHER_WORKS: Record<string, OtherWork[]> = {
     { title: "Screamin' Rachael – 'Give Me My Freedom (Murder in Clubland)'", kind: "Music", role: "Sang it" }, // S05E09
     { title: "Screamin' Rachael – 'The Real Thing'", kind: "Music", role: "Sang it" }, // S05E09: video shot at the World
     { title: "Trax Records", kind: "Music", role: "Runs it" },
+  ],
+  // Living people baseline, run 14 Dec 2026 (rule 6: a work their page names, without a page yet, gets one on its kind's
+  // baseline). Facts: Wikipedia (The Fame; A Star Is Born (2018 film); Billy Idol's White Wedding (song) and Rebel Yell
+  // (album); Living Single; The Revenant (2015 film); Blank Generation (album); Horses (album); Because the Night).
+  "Lady Gaga": [
+    { title: "Lady Gaga – The Fame", kind: "Music", role: "Made it, her first album", year: 2008, card: "Music" },
+    { title: "A Star Is Born", kind: "Film", role: "Starred in it, as Ally (Oscar for 'Shallow')", year: 2018, card: "Film" },
+  ],
+  "Billy Idol": [
+    { title: "Billy Idol – 'White Wedding'", kind: "Music", role: "Wrote it and sang it", year: 1982, card: "Music" },
+    { title: "Billy Idol – Rebel Yell", kind: "Music", role: "Made it, his second album", year: 1983, card: "Music" },
+  ],
+  "Idalis DeLeón": [{ title: "Living Single", kind: "TV", role: "In it, as Roni DeSantos (season 5)", year: 1997, card: "TV" }],
+  "Leonardo DiCaprio": [{ title: "The Revenant", kind: "Film", role: "Starred in it, as Hugh Glass (Oscar)", year: 2015, card: "Film" }],
+  "Richard Hell": [
+    { title: "Richard Hell and the Voidoids – Blank Generation", kind: "Music", role: "Made it, sang and played bass", year: 1977, card: "Music" },
+  ],
+  "Patti Smith": [
+    { title: "Patti Smith – Horses", kind: "Music", role: "Made it, her first album", year: 1975, card: "Music" },
+    { title: "Patti Smith – 'Because the Night'", kind: "Music", role: "Sang it, written with Bruce Springsteen", year: 1978, card: "Music" },
   ],
   // Living people baseline, run 13 Dec 2026 (rule 6: a work their page names, without a page yet, gets one on its kind's
   // baseline). Facts: Wikipedia (Sherry Vine: She's Living for This, Here TV, creator and host; Boys Don't Cry; Big Love;
