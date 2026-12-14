@@ -2424,7 +2424,7 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
   // Living people batch 6 (daily run, 25 Nov 2026). Left out: the Plaza closet story (Bette Midler, drugs), Zaldy on who held the
   // power on Britney's tour, Richie's Trump make-up joke, and who Jenna Jameson was dating.
   "chloe-sevigny": {
-    first: "Chloë's",
+    first: "Chloë",
     story:
       "The downtown girl the club kids were in awe of. Her first time on camera was Nick Egan's Sugar Kane video for Sonic Youth, and Larry Tee says if you saw her somewhere, you knew you were on the right track.",
     timeline: [
@@ -2487,7 +2487,7 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
     ],
   },
   "rosie-o-donnell": {
-    first: "Rosie's",
+    first: "Rosie",
     story:
       "Michael Musto and Michelangelo Signorile kept telling her to come out. She was furious, called Michelangelo a moron on Larry King, then came out, told Musto it was for him, and spoke first at his roast.",
     timeline: [
@@ -2544,7 +2544,7 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
     ],
   },
   "pauley-perrette": {
-    first: "Pauley's",
+    first: "Pauley",
     story:
       "Before she was Abby on NCIS she worked the nightclubs: a waitress at the Palladium, then the bartender with the shaved head at Club USA, where she and Richie Rich made up the Raspberry Smash.",
     timeline: [
@@ -2719,6 +2719,8 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
   // Living people batch 7 (daily run, 26 Nov 2026). Left out: the acid trip at the Burgess Meredith party, Leo's "pretend you
   // don't know me" story, James's knees joke to Leo, Jenny's dating gossip, and Connie's word for herself in Meisel's message.
   "lady-gaga": {
+    // "Gaga's story" - nobody calls her Lady (run 14 Dec 2026).
+    first: "Gaga",
     story:
       "The pop star the club kids' look ended up on. Michael Schmidt made her bubble dress in fifteen minutes on a LaChapelle shoot, Zaldy and Desi Santiago dressed her tours, and James sees the club kid aesthetic in ballroom after ten years of her.",
     timeline: [
@@ -2730,6 +2732,17 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
     ],
     liftedUp: [],
     rooms: ["Paper", "Rolling Stone", "The Monster Ball Tour"],
+    // Living people baseline, run 14 Dec 2026: videos found on YouTube, each description read; `at` = the A–Z places it names.
+    // Lisa's YouTube playlist of these videos, PUBLIC (14 Dec 2026), Voting Everyone.
+    playlist: "https://www.youtube.com/playlist?list=PLJZyCNcol1NE",
+    videos: [
+      { id: "bESGLojNYSo", title: "'Poker Face' (official video), from The Fame" },
+      { id: "2Abk1jAONjw", title: "'Just Dance' (official video), her first single" },
+      { id: "nSbzyEJ8X9E", title: "A Star Is Born (2018), official trailer (Warner Bros.)" },
+      { id: "JPJjwHAIny4", title: "'Shallow' with Bradley Cooper, live at the Oscars, 2019", at: ["Academy Awards"] },
+      { id: "G2lysk2YXXM", title: "'Shallow' wins Best Original Song at the 91st Oscars", at: ["Academy Awards"] },
+    ],
+    workVideos: { "Lady Gaga – The Fame": "bESGLojNYSo", "A Star Is Born": "nSbzyEJ8X9E" },
     said: [
       { episode: "s02e06", who: "Michael Schmidt", time: "00:43:19", quote: "So I said, okay, give me 15 minutes. I ran around the studio and found these little plastic bubbles, drilled them out, sewed them together, and then scotch taped them to her body. And that became the Rolling Stone cover." },
       { episode: "s04e02", who: "Mickey Boardman", time: "00:22:35", quote: "When we did Lady Gaga for the cover, Justin, our editor-in-chief, interviewed her, and he's like the biggest Lady Gaga stan ever. That's why he wrote it, not because he has a master's in journalism." },
@@ -2749,6 +2762,16 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
     ],
     liftedUp: [],
     rooms: ["The Factory", "Interview magazine", "Gilded Grape"],
+    // Living people baseline, run 14 Dec 2026: videos found on YouTube, each description read; `at` = the A–Z places it names.
+    // Lisa's YouTube playlist of these videos, PUBLIC (14 Dec 2026), Voting Everyone.
+    playlist: "https://www.youtube.com/playlist?list=PLISqwk_bfUvA",
+    videos: [
+      { id: "42Lw1qcZb8A", title: "Bob on Holy Terror: Andy Warhol Close Up, at the Aspen Institute" },
+      { id: "htjFmtkXwBg", title: "'It Just Happened': a guided tour of his photographs at Ivorypress" },
+      { id: "7fIx1R0mVtw", title: "Bob, ex-editor of Interview, on the show 'Warhol from A to B'" },
+      { id: "Rb9rau_QB4U", title: "Bob sells the portrait Andy Warhol painted of him, at Sotheby's (Vanity Fair)" },
+    ],
+    workVideos: { "Holy Terror": "42Lw1qcZb8A" },
     said: [
       { episode: "s01e02", who: "Michael Musto", time: "00:09:07", quote: "Nobody worked a room like Sylvia, and she knew everyone, and she introduced me to Bob Colacello." },
       { episode: "s05e06", who: "Christopher Makos", time: "00:14:56", quote: "I'm not questioning Bob's story, but there's a lot of stories that we all have. And that was his story." },
@@ -2769,6 +2792,13 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
     ],
     liftedUp: ["Zaldy", "Jenny Talia", "Connie Fleming"],
     rooms: ["Limelight", "Interview magazine", "Italian Vogue", "Details"],
+    // Living people baseline, run 14 Dec 2026: videos found on YouTube, each description read; `at` = the A–Z places it names.
+    // Lisa's YouTube playlist of these videos, PUBLIC (14 Dec 2026), Voting Everyone.
+    playlist: "https://www.youtube.com/playlist?list=PLf1PzCyn_Xrg",
+    videos: [
+      { id: "5EYke1_acN4", title: "Steven Meisel and Prada: The Image Makers (Fashion Industry Broadcast)" },
+      { id: "q9tR3Gu4Ons", title: "His exhibition in Milan, 1994, on MTV's The Pulse", at: ["Milan"] },
+    ],
     said: [
       { episode: "s01e02", who: "Michael Musto", time: "01:01:39", quote: "One of the first big kind of cool parties they had was something for Teri Toye and Steven Meisel." },
       { episode: "s04e04", who: "Zaldy", time: "00:37:47", quote: "They pushed me towards my first modeling job, which was with Steven Meisel for Interview Magazine. Not a bad way to start." },
@@ -2813,6 +2843,16 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
     ],
     liftedUp: [],
     rooms: ["Limelight"],
+    // Living people baseline, run 14 Dec 2026: videos found on YouTube, each description read; `at` = the A–Z places it names.
+    // Lisa's YouTube playlist of these videos, PUBLIC (14 Dec 2026), Voting Everyone.
+    playlist: "https://www.youtube.com/playlist?list=PLLehIfWcMEvA",
+    videos: [
+      { id: "AAZQaYKZMTI", title: "'White Wedding' (official video, directed by David Mallet)" },
+      { id: "VdphvuyaV_I", title: "'Rebel Yell' (official video)" },
+      { id: "FG1NrQYXjLU", title: "'Dancing with Myself' (official video, directed by Tobe Hooper)" },
+      { id: "poc4TgOmpPM", title: "Generation X, 'Your Generation', 1977" },
+    ],
+    workVideos: { "Billy Idol – 'White Wedding'": "AAZQaYKZMTI", "Billy Idol – Rebel Yell": "VdphvuyaV_I" },
     said: [
       { episode: "s01e02", who: "James St. James", time: "01:01:51", quote: "You could always find a Billy Idol and Perri Lister or somebody in that library." },
       { episode: "s06e02", who: "Christina Visca", time: "00:13:31", quote: "Up in the library, it was just VIP galore. Actors and singers. Billy Idol was there, Michael Douglas was there, everybody was there." },
@@ -2820,7 +2860,7 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
     ],
   },
   "idalis-deleo-n": {
-    first: "Idalis's",
+    first: "Idalis",
     story:
       "The Palladium bartender who taught Lisa Edelstein how to make her hair bigger, then became the first girl hired for Seduction and passed the audition on to her best friend, Michelle Visage.",
     timeline: [
@@ -2830,6 +2870,17 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
     ],
     liftedUp: ["Michelle Visage", "Lisa Edelstein"],
     rooms: ["Palladium", "Seduction", "MTV"],
+    // Living people baseline, run 14 Dec 2026: videos found on YouTube, each description read; `at` = the A–Z places it names.
+    // Lisa's YouTube playlist of these videos, PUBLIC (14 Dec 2026), Voting Everyone.
+    playlist: "https://www.youtube.com/playlist?list=PLF5bgabHas_o",
+    videos: [
+      { id: "COKtraspl0k", title: "Seduction, 'Two to Make It Right' (the video, by Stu Sleppin and Bob Teeman)" },
+      { id: "J7d-aOSiXxg", title: "Seduction, '(You're My One and Only) True Love', 1989" },
+      { id: "CqRseZJe02o", title: "Idalis hosts MTV's Top 20 Video Countdown, 15 October 1994" },
+      { id: "o_jFNdQH-aU", title: "Living Single, trailer (Hulu)" },
+      { id: "ilDM0AKuc6I", title: "Idalis DeLeón, acting reel 2018 (her own channel)" },
+    ],
+    workVideos: { "Seduction": "COKtraspl0k", "MTV": "CqRseZJe02o", "Living Single": "o_jFNdQH-aU" },
     said: [
       { episode: "s01e03", who: "Lisa Edelstein", time: "00:23:18", quote: "I loved Idalis because we had the perfect girl conversation in the mid 80s: she taught me how to make my hair bigger." },
       { episode: "s02e01", who: "Michelle Visage", time: "00:42:02", quote: "Idalis was the only one that had been hired. And she was my best friend. And she told me about it." },
@@ -2848,6 +2899,15 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
     ],
     liftedUp: [],
     rooms: ["Susanne Bartsch's store", "Palladium"],
+    // Living people baseline, run 14 Dec 2026: videos found on YouTube, each description read; `at` = the A–Z places it names.
+    // Lisa's YouTube playlist of these videos, PUBLIC (14 Dec 2026), Voting Everyone.
+    playlist: "https://www.youtube.com/playlist?list=PLDmmC6wKa3ok",
+    videos: [
+      { id: "Juc3HIhF81s", title: "Norma Kamali: The Interview (1985), from her own archive" },
+      { id: "STQjemRl5Y4", title: "All about the sleeping bag coat, in her own words" },
+      { id: "4kbkpy6p01A", title: "Norma Kamali talks fashion and second acts (Forbes)" },
+      { id: "sWrlCE5R_UA", title: "Norma on Nile Rodgers and 50 years in fashion (SHOWstudio Fashion Radio)" },
+    ],
     said: [
       { episode: "s04e06", who: "Lauren Ezersky", time: "00:15:09", quote: "The biggest at that time was Kamali. She did that big coat, which I never had. But I would wear her swimsuits and cover-ups, and that was like my outfit." },
       { episode: "s04e06", who: "Lauren Ezersky", time: "00:15:36", quote: "The hot one, I'm telling you, was Norma Kamali. That was it." },
@@ -2856,7 +2916,7 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
     ],
   },
   "leonardo-dicaprio": {
-    first: "Leo's",
+    first: "Leo",
     story:
       "A teenage actor in the Tunnel days, when he was in New York making The Basketball Diaries. Richie Rich looked after him at the clubs and, years later, got a call that he wanted to come to Richie's party.",
     timeline: [
@@ -2867,6 +2927,15 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
     ],
     liftedUp: [],
     rooms: ["Tunnel", "Club USA"],
+    // Living people baseline, run 14 Dec 2026: videos found on YouTube, each description read; `at` = the A–Z places it names.
+    // Lisa's YouTube playlist of these videos, PUBLIC (14 Dec 2026), Voting Everyone.
+    playlist: "https://www.youtube.com/playlist?list=PLfpKZnqvlB_g",
+    videos: [
+      { id: "CHekzSiZjrY", title: "Titanic, trailer (20th Century Studios)" },
+      { id: "LoebZZ8K5N0", title: "The Revenant, official trailer (20th Century Studios)" },
+      { id: "xpyrefzvTpI", title: "Leo wins Best Actor for The Revenant, 88th Oscars, 2016", at: ["Academy Awards"] },
+    ],
+    workVideos: { "Titanic": "CHekzSiZjrY", "The Revenant": "LoebZZ8K5N0" },
     said: [
       { episode: "s04e08", who: "Richie Rich", time: "00:42:51", quote: "Tunnel on Fridays was great at that point, because that's when Leonardo DiCaprio and Marky Mark and Juliette Lewis were doing a movie, The Basketball Diaries. We were taking care of that." },
       { episode: "s04e08", who: "Richie Rich", time: "00:44:12", quote: "Leonardo DiCaprio wants to come to your party tonight with Tobey Maguire. And I thought it was a crank call. Click. And then they called back: no, this is really real." },
@@ -2885,6 +2954,15 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
     ],
     liftedUp: [],
     rooms: ["CBGB", "Manic Panic", "Cinemabilia"],
+    // Living people baseline, run 14 Dec 2026: videos found on YouTube, each description read; `at` = the A–Z places it names.
+    // Lisa's YouTube playlist of these videos, PUBLIC (14 Dec 2026), Voting Everyone.
+    playlist: "https://www.youtube.com/playlist?list=PLcd1SF7ZzJf4",
+    videos: [
+      { id: "v9FkQLjOSZ8", title: "Richard Hell & the Voidoids, 'Blank Generation' (2017 remaster)" },
+      { id: "0_3pHFjnajY", title: "Richard Hell and the Voidoids at CBGB, 4 and 5 May 1977, the Punk Magazine benefit", at: ["CBGB", "Punk Magazine"] },
+      { id: "foPtweycZE4", title: "Smithereens (1982), trailer" },
+    ],
+    workVideos: { "Richard Hell and the Voidoids – Blank Generation": "v9FkQLjOSZ8", "Smithereens": "foPtweycZE4", "CBGB": "0_3pHFjnajY" },
     said: [
       { episode: "s04e09", who: "Susan Seidelman", time: "00:10:51", quote: "He knows it and he plays on that. I was really nervous he wouldn't show up. When you're making this kind of movie with such a limited budget, you have to make sure everyone shows up." },
       { episode: "s04e09", who: "Susan Seidelman", time: "00:11:21", quote: "I was also surprised to find that he was a real cinephile. He had worked at Cinemabilia. It was the best film bookstore." },
@@ -2919,6 +2997,17 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
     ],
     liftedUp: [],
     rooms: ["CBGB", "Max's Kansas City", "La MaMa"],
+    // Living people baseline, run 14 Dec 2026: videos found on YouTube, each description read; `at` = the A–Z places it names.
+    // Lisa's YouTube playlist of these videos, PUBLIC (14 Dec 2026), Voting Everyone.
+    playlist: "https://www.youtube.com/playlist?list=PLfFIKOH0WlU0",
+    videos: [
+      { id: "bXXQNtsBXYU", title: "'Gloria: In Excelsis Deo', the opening song of Horses" },
+      { id: "c_BcivBprM0", title: "Patti Smith Group, 'Because the Night' (official audio)" },
+      { id: "UXdGeWQGEKM", title: "Patti Smith live at CBGB's closing night, 15 October 2006", at: ["CBGB"] },
+      { id: "2n6Ncrv9Kyg", title: "'Because the Night' at her Rock & Roll Hall of Fame induction, 2007" },
+      { id: "lN96f4SwJyk", title: "Patti Smith: Tiny Desk Concert (NPR Music), 2026" },
+    ],
+    workVideos: { "Patti Smith – Horses": "bXXQNtsBXYU", "Patti Smith – 'Because the Night'": "c_BcivBprM0", "CBGB": "UXdGeWQGEKM" },
     said: [
       { episode: "s02e02", who: "Jayne County", time: "00:22:48", quote: "And Patti Smith was in the play as well. She played a mafia member." },
       { episode: "s04e10", who: "Ann Magnuson", time: "00:33:24", quote: "There were so many different little cliques and scenes, but everybody loved Devo, Patti Smith, the Ramones." },
@@ -2937,6 +3026,15 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
     ],
     liftedUp: [],
     rooms: ["New York Post"],
+    // Living people baseline, run 14 Dec 2026: videos found on YouTube, each description read; `at` = the A–Z places it names.
+    // Lisa's YouTube playlist of these videos, PUBLIC (14 Dec 2026), Voting Everyone.
+    playlist: "https://www.youtube.com/playlist?list=PLHHLltH6cxz8",
+    videos: [
+      { id: "R-HFchjHp3U", title: "Gossip queen Cindy Adams, with Mo Rocca (CBS Sunday Morning)" },
+      { id: "WfF-FkD1xwk", title: "Cindy Adams: New York's gossip queen, at home on Park Avenue (Spectrum News)" },
+      { id: "nZyyp0KpvVk", title: "Cindy Adams' Life in Parties (W Magazine)" },
+    ],
+    workVideos: { "New York Post": "WfF-FkD1xwk" },
     said: [
       { episode: "s02e08", who: "Michelangelo Signorile", time: "00:16:33", quote: "You had to give Cindy Adams all of her kind of Cindy Adams schmaltz, very trashy and flashy kind of stuff. So we always knew who wanted what." },
       { episode: "s02e08", who: "James St. James", time: "00:12:52", quote: "So if Page Six doesn't take it, then you send it to Suzy. If Suzy doesn't take it, it goes to Cindy Adams." },
@@ -4516,5 +4614,64 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
       { id: "TkgTwnTI4bk", title: "The Club Opens And Beyond - This Ain't No Disco: This Is CBGB, Episode 3 Part 2" },
       { id: "VPRBVPBELzE", title: "For Us It Was Oz - This Ain't No Disco: This Is CBGB, Episode 4" },
     ],
+  },
+  // Story-name pages batch 2, living (daily run 14 Dec 2026). No guest names any of them on the show (all 63 transcripts
+  // searched), so no quote walls. Videos and playlists still to find (living baseline rule 4, needs the built-in browser).
+  // Koshin Satoh - H. Lorenzo's designer page (read 14 Dec 2026: brand since 1975, Tokyo Collection since 1983, Paris and New
+  // York from 1986, worn by Miles Davis and Andy Warhol) and our Fashion show at the Tunnel page (Warhol's diary, 17 Feb 1987).
+  // Alive: no death report found (English and Japanese web search, 14 Dec 2026) - an assumption.
+  "koshin-satoh": {
+    story:
+      "The Tokyo designer whose show at the Tunnel on 17 February 1987 was Andy Warhol's last public appearance: Warhol and Miles Davis walked his runway, and Benjamin Liu ran the show.",
+    timeline: [
+      ["1975", "Starts his own label in Tokyo"],
+      ["1983", "Shows at the Tokyo Collection"],
+      ["1986", "Shows in Paris and New York too"],
+      ["17 Feb 1987", "His fashion show at the Tunnel: Andy Warhol and Miles Davis on the runway, coordinated by Benjamin Liu"],
+      ["Later", "Designs interiors, watches, objects and graphics as well as clothes"],
+    ],
+    liftedUp: [],
+    rooms: ["The Tunnel"],
+    also: { heading: "On his runway", names: ["Andy Warhol", "Miles Davis", "Benjamin Liu"] },
+    said: [],
+  },
+  // Neneh Cherry - Wikipedia "Neneh Cherry" (read 14 Dec 2026). Named in our Judy Blame story (he styled her).
+  "neneh-cherry": {
+    story:
+      "The Stockholm-born singer who came up through London's punk and post-punk scene. Buffalo Stance and Raw Like Sushi made her a star, dressed in the Buffalo look of Ray Petri and her stylist Judy Blame.",
+    timeline: [
+      ["1964", "Born in Stockholm on 10 March"],
+      ["Late 1970s", "Moves to London and into the punk and post-punk scene"],
+      ["1986", "On her way to Japan as a model for Ray Petri's Buffalo Posse"],
+      ["1988", "Buffalo Stance, number 3 in Britain"],
+      ["1989", "Raw Like Sushi, her first album"],
+      ["1992", "Homebrew"],
+      ["2014", "Blank Project"],
+      ["2018", "Broken Politics, produced by Four Tet"],
+      ["2024", "A Thousand Threads, her memoir"],
+    ],
+    liftedUp: [],
+    rooms: ["London"],
+    also: { heading: "Who dressed her", names: ["Judy Blame"] },
+    said: [],
+  },
+  // Victoria Tennant - Wikipedia "Victoria Tennant" (read 14 Dec 2026). Named in our Peppo Vanini story (married 1969-1976).
+  "victoria-tennant": {
+    story:
+      "The London-born actress, daughter of the ballerina Irina Baronova, who was married to Xenon's Peppo Vanini from 1969 to 1976 before Hollywood: The Winds of War, All of Me and L.A. Story.",
+    timeline: [
+      ["1950", "Born in London on 30 September"],
+      ["1969", "Marries Peppo Vanini; they divorce in 1976"],
+      ["1972", "The Ragman's Daughter"],
+      ["1983", "The Winds of War on television"],
+      ["1984", "All of Me, with Steve Martin, whom she marries in 1986"],
+      ["1987", "Flowers in the Attic"],
+      ["1991", "L.A. Story"],
+      ["2014", "Writes her mother's life, Irina Baronova and the Ballets Russes de Monte Carlo"],
+    ],
+    liftedUp: [],
+    rooms: ["London"],
+    also: { heading: "Married to", names: ["Peppo Vanini"] },
+    said: [],
   },
 };
