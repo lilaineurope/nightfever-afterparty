@@ -27,6 +27,18 @@ export type WrittenBy = {
 };
 
 export const WRITTEN_BY: WrittenBy[] = [
+  // Living people baseline, run 14 Dec 2026 (rule 6: a work their page names gets a page). First editions, Wikipedia and Open
+  // Library: Patti Smith's memoir of her years with Robert Mapplethorpe (National Book Award 2010), Richard Hell's
+  // autobiography, Billy Idol's autobiography, Norma Kamali's memoir, Bob Colacello's book of his photographs 1976-82 and his
+  // Reagan biography, Cindy Adams's Lee Strasberg biography and the book about her dog Jazzy.
+  { name: "Just Kids", title: "Just Kids", by: "Patti Smith", role: "Wrote it", year: 2010, publisher: "Ecco", inPrint: true, isbn: "9780066211312" },
+  { name: "I Dreamed I Was a Very Clean Tramp", title: "I Dreamed I Was a Very Clean Tramp: An Autobiography", by: "Richard Hell", role: "Wrote it", year: 2013, publisher: "Ecco" },
+  { name: "Dancing with Myself (Billy Idol)", title: "Dancing with Myself", by: "Billy Idol", role: "Wrote it", year: 2014, publisher: "Touchstone" },
+  { name: "I Am Invincible (Norma Kamali)", title: "I Am Invincible", by: "Norma Kamali", role: "Wrote it", year: 2021, publisher: "Abrams Image" },
+  { name: "Bob Colacello's Out", title: "Bob Colacello's Out", by: "Bob Colacello", role: "Photographs", year: 2007, publisher: "Steidl" },
+  { name: "Ronnie and Nancy", title: "Ronnie and Nancy: Their Path to the White House, 1911 to 1980", by: "Bob Colacello", role: "Wrote it", year: 2004, publisher: "Warner Books" },
+  { name: "Lee Strasberg: The Imperfect Genius of the Actors Studio", title: "Lee Strasberg: The Imperfect Genius of the Actors Studio", by: "Cindy Adams", role: "Wrote it", year: 1980, publisher: "Doubleday" },
+  { name: "The Gift of Jazzy", title: "The Gift of Jazzy", by: "Cindy Adams", role: "Wrote it", year: 2003, publisher: "St. Martin's Press" },
   // Ross Bleckner's two books (Lisa, 13 Dec 2026: "can you find more work from ross"), both Edgewise Press, facts from the
   // publisher's own pages: his writings 1972-2007 (with the 1979 Artforum essay "Transcendent Anti-Fetishism") and a collage
   // of his New York Times clippings.
