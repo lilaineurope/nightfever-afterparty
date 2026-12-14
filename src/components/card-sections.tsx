@@ -64,13 +64,16 @@ function GuestBox({ g, faces }: { g: Guest | undefined; faces: CardView["faces"]
  *  next to story" on Linda Evangelista). */
 export function ConnectionsBox({ v, inside = false }: { v: Pick<CardView, "connections" | "faces">; inside?: boolean }) {
   if (v.connections.length === 0) return null;
+  // One kind left and it isn't People (Lisa, 14 Dec 2026, Valerie Steele: "drop connection and just make it club and places
+  // in the same color and font as connections"): that kind's name is the box heading, pink like "Connections", no subtitle.
+  const only = v.connections.length === 1 && v.connections[0]!.heading !== "People" ? v.connections[0]!.heading : undefined;
   const groups = (
     <div className={`mt-2 grid gap-x-10 gap-y-6 ${v.connections.length > 1 && !inside ? "md:grid-cols-2" : ""}`}>
       {v.connections.map((g, gi) => (
         <div key={g.heading}>
           {/* "Connections" only, no subtitle (Lisa, 13 Dec 2026, baseline for all pages: "connections only - no subtitle"):
               the first group's "People" label is left out; later groups keep theirs. */}
-          {!(gi === 0 && g.heading === "People") && (
+          {!(gi === 0 && g.heading === "People") && !only && (
             <h3 className="mt-4 text-[11px] font-semibold uppercase tracking-[0.18em] text-muted-foreground">{g.heading}</h3>
           )}
           {/* Every name a standard box by kind, never a grey round chip (Lisa, 13 Dec 2026, Jean Godfrey-June: "we need to turn
@@ -80,10 +83,11 @@ export function ConnectionsBox({ v, inside = false }: { v: Pick<CardView, "conne
       ))}
     </div>
   );
-  if (inside) return <div className="[&:not(:first-child)]:mt-6"><h2 className={h}>Connections</h2>{groups}</div>;
+  const title = only ?? "Connections";
+  if (inside) return <div className="[&:not(:first-child)]:mt-6"><h2 className={h}>{title}</h2>{groups}</div>;
   return (
     <section className="rounded-2xl border border-border bg-card p-6">
-      <h2 className={h}>Connections</h2>
+      <h2 className={h}>{title}</h2>
       {groups}
     </section>
   );
