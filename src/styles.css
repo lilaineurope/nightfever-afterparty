@@ -2900,6 +2900,32 @@ a.nf-name:focus-visible {
 .dress-slides-dark .dress-frame { border-color: #f5f1ea; }
 .dress-slides-dark figcaption { color: #f5f1ea; }
 .dress-slides-dark .dress-thumbs button { border-color: #f5f1ea; }
+/* "<first>'s looks" slide show (Lisa, 14 Dec 2026, Leigh Bowery): every look picture, one at a time on black. */
+.look-slides { outline: none; background: #111; border: 2px solid #111; box-shadow: 6px 7px 0 var(--pink); padding: 14px; }
+.look-slides:focus-visible { box-shadow: 0 0 0 3px var(--pink); }
+.look-slides-figure { display: grid; grid-template-columns: minmax(0, 1fr) 15rem; gap: 18px; }
+.look-slides-frame { position: relative; background: #000; aspect-ratio: 4 / 3; overflow: hidden; border: 2px solid #f5f1ea; }
+.look-slides-frame img { display: block; width: 100%; height: 100%; object-fit: contain; animation: look-slide-in .45s ease; }
+@keyframes look-slide-in { from { opacity: 0; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .look-slides-frame img { animation: none; } }
+.look-slides-auto { position: absolute; right: 10px; bottom: 10px; background: #111; color: #fff; border: 1px solid #f5f1ea; font-size: 11px; padding: 2px 8px; cursor: pointer; }
+.look-slides-auto:hover { background: var(--pink); }
+.look-slides-caption { display: flex; flex-direction: column; gap: 8px; color: #f5f1ea; align-self: end; }
+.look-slides-k { font-family: var(--font-mono-body); font-size: 11px; letter-spacing: .18em; text-transform: uppercase; color: #e3b300; }
+.look-slides-name { font-family: var(--font-flyer); font-size: 26px; line-height: 1.05; text-transform: uppercase; }
+.look-slides-open { align-self: flex-start; margin-top: 4px; background: var(--pink); color: #fff; border: 2px solid #f5f1ea; font-family: var(--font-mono-body); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; padding: 6px 12px; cursor: pointer; }
+.look-slides-open:hover { background: #fff; color: #111; }
+.look-slides-credit { font-family: var(--font-type, monospace); font-size: 11px; color: #b9b2aa; }
+.look-slides-thumbs { display: flex; gap: 8px; margin-top: 12px; overflow-x: auto; scroll-snap-type: x proximity; padding-bottom: 4px; }
+.look-slides-thumbs button { flex: 0 0 72px; height: 54px; padding: 0; border: 2px solid #f5f1ea; background: #000; opacity: .5; cursor: pointer; scroll-snap-align: center; }
+.look-slides-thumbs button.on, .look-slides-thumbs button:hover { opacity: 1; outline: 3px solid var(--pink); outline-offset: -1px; }
+.look-slides-thumbs img { width: 100%; height: 100%; object-fit: cover; display: block; }
+@media (max-width: 767px) {
+  .look-slides { padding: 10px; }
+  .look-slides-figure { grid-template-columns: 1fr; gap: 10px; }
+  .look-slides-name { font-size: 20px; }
+  .look-slides-thumbs button { flex-basis: 56px; height: 42px; }
+}
 /* "<first> on tour" (Lisa, 13 Dec 2026, Bianca Del Rio): a black box with the pink shadow, the coming shows as cream door
    tickets with a stub, then the pink tickets button and the plain website button. */
 .on-tour { margin-top: 56px; }
