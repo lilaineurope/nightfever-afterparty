@@ -1,7 +1,6 @@
 import type { ReactNode } from "react";
 import { formatDate } from "@/lib/time";
 import { Link } from "@tanstack/react-router";
-import { EntityLink } from "./entity-link";
 import { afterpartyNumber, episodePath, stageName, type Episode } from "@/data/episodes";
 import type { EpisodeStats } from "@/data/episode-stats";
 import { guestLine } from "@/data/guest-lines";
@@ -10,6 +9,7 @@ import { Timestamp } from "@/components/episode-player";
 import "@fontsource/covered-by-your-grace/400.css";
 import { episodePortraits, polaroidThumb } from "@/lib/polaroids";
 import { QuoteName } from "@/components/quote-name";
+import { NamePile, type PileFace } from "@/components/name-pile";
 
 export { episodePortraits, polaroidThumb };
 
@@ -49,9 +49,12 @@ export function EpisodeBlock({
   stats,
   showDates = false,
   headingLevel = 3,
+  faces,
 }: {
   ep: Episode;
   stats: EpisodeStats;
+  /** Each top name's box picture (src/lib/episodes-page.server.ts). */
+  faces?: Record<string, PileFace> | undefined;
   showDates?: boolean;
   headingLevel?: 2 | 3;
 }) {
@@ -76,20 +79,10 @@ export function EpisodeBlock({
           </div>
         )}
         <p className="text-base leading-relaxed text-card-foreground/85">{ep.blurb}</p>
-        <div className="mt-6 flex flex-wrap gap-2">
-          {stats.top.map((t) => (
-            // Each name chip opens that name's A-Z card (Lisa, 23 Oct 2026)
-            <EntityLink
-              key={t.name}
-              name={t.name}
-              className="group rounded-full border border-gold/30 px-3 py-1 text-xs font-medium text-gold transition hover:border-pink hover:bg-pink hover:text-pink-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pink"
-            >
-              {t.name}
-              <span className="ml-1.5 text-muted-foreground group-hover:text-pink-foreground">
-                {t.mentions}x
-              </span>
-            </EntityLink>
-          ))}
+        {/* The top names as standard boxes by kind, picture + name (Lisa, 14 Dec 2026: no round name chips here either;
+            was a gold chip with "25x" since 23 Oct 2026). Each box opens that name's A-Z card. */}
+        <div className="mt-2">
+          <NamePile names={stats.top.map((t) => t.name)} faces={faces} uniform />
         </div>
         {/* Hover (Lisa, 23 Oct 2026): the fill turns to paper and the text stays readable in black ink */}
         <div className="mt-8 flex flex-wrap gap-3">
