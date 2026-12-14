@@ -149,7 +149,9 @@ export const ROLE_LINES: Record<string, string> = {
   "brooke-astor": "philanthropist",
   "edie-sedgwick": "Warhol superstar",
   "annie-flanders": "founder of Details magazine",
-  "andre-angel-melendez": "club kid",
+  // Search pages, 14 Dec 2026: "andre melendez" 20 impressions at position 19.8 (6-12 Dec), no click - "club kid" alone
+  // never said which scene. The Limelight is his page's own room and timeline line (1990s).
+  "andre-angel-melendez": "Limelight club kid",
   "sylvia-miles": "actor",
   "vivienne-westwood": "punk fashion designer",
   "john-sex": "performer",
@@ -295,4 +297,11 @@ export const SEARCH_DESCRIPTIONS: Record<string, string> = {
   // Search pages, 12 Dec 2026: first click (4-10 Dec). The line was "Cherry's book of poems, read at her first reading." Where
   // and why, from S3E5's Rattazzi's row (01:00:34: its private room, on her birthday, so nobody could boo).
   "pop-tart": "her book of poems, read at her first poetry reading - in Rattazzi's private room, on her birthday, so nobody could boo.",
+  // Search pages, 14 Dec 2026 (Search Console 6-12 Dec): Steve Mass's first Google click. The line was cut after "who let
+  // teenagers' ideas happen" and never said when or where. From his own page's story and timeline (White Street 1978,
+  // Chi Chi Valenti on the door S6E3 00:20:33, Johnny Dynell with no records in the booth S6E3 00:05:56, Berlin 2001).
+  "steve-mass": "founder of the Mudd Club, opened in 1978 on White Street, who put Chi Chi Valenti on the door and Johnny Dynell, with no records, in the DJ booth.",
+  // "andre melendez" 20 impressions, position 19.8, no click: the line opened on his childhood and never named the scene
+  // or the film people know his story from. All from his In memoriam page (story, timeline: Limelight, wings, Party Monster).
+  "andre-angel-melendez": "Colombian-born Limelight club kid known for his white feathered wings, killed in 1996 at 24 - the story behind Party Monster (2003).",
 };
