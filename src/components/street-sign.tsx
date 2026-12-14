@@ -1,13 +1,14 @@
 // A person with no free photo (Lisa, 14 Dec 2026, decision card: "A New York street sign", then "make the background of
 // the new york sign more in the style of this website"): instead of initials, a co-named New York street sign with their
-// name, on a pole, over a small "AFTERPARTY" sign. Drawn in code so every name gets one at once. The colours come from
+// name, on a pole, over a small "AFTERPARTY" sign. Background: option 1 "Cream + pink shadow". Drawn in code so every name gets one at once. The colours come from
 // .nf-sign in styles.css (cream paper with pink dots, black sign, hard pink shadow like the site's boxes), so the look can
 // change in one place. It fills whatever square it is put in: Connections boxes, Most popular, AFTERPARTY lists.
 
 import { getsSign, signLines } from "@/lib/street-sign";
 
 export function StreetSign({ name, className = "" }: { name: string; className?: string }) {
-  if (!getsSign(name)) return <span className={`nf-sign ${className}`} aria-hidden="true" />;
+  if (!getsSign(name))
+    return <span className={`nf-sign nf-sign-plain ${className}`} aria-hidden="true" />;
   const { lines, size } = signLines(name);
   // Baselines: one line sits in the middle of the 68-unit sign; two lines share it.
   const ys = lines.length === 1 ? [120 + size * 0.36] : [119 - size * 0.12, 119 + size * 0.92];

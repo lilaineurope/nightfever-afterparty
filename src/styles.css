@@ -3010,8 +3010,10 @@ a.nf-name:focus-visible {
 .zine .zine-name { font: inherit; letter-spacing: inherit; margin: 0; }
 .zine-conn-more h2 { display: none; }
 
-/* NO FREE PHOTO = STREET SIGN (Lisa, 14 Dec 2026, all people + hereafter): src/components/street-sign.tsx. Option 1 of the
-   sketch sheet: the site's cream paper with fine pink dots, a black sign, a hard pink shadow like the boxes. */
+/* NO FREE PHOTO = STREET SIGN (Lisa, 14 Dec 2026, all people + hereafter): src/components/street-sign.tsx. Background =
+   option 1 "Cream + pink shadow" (Lisa, 14 Dec 2026): the site's cream paper with fine pink dots, a black sign, a hard pink
+   shadow like the boxes.
+   The no-polaroid list gets .nf-sign-plain: the site's cream paper, no sign. */
 .nf-sign {
   --sg-bg: #efebe3;
   --sg-dot: rgb(224 0 122 / 0.55);
@@ -3026,6 +3028,7 @@ a.nf-name:focus-visible {
   background-image: radial-gradient(var(--sg-dot) 0.9px, transparent 1.2px);
   background-size: 9px 9px;
 }
+.nf-sign.nf-sign-plain { background-image: none; }
 .nf-sign svg { display: block; width: 100%; height: 100%; }
 .nf-sign-pole { fill: var(--sg-pole); }
 .nf-sign-shadow { fill: var(--sg-shadow); }
