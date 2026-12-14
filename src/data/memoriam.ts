@@ -2209,6 +2209,7 @@ export const MEMORIAM: Record<string, Memoriam> = {
       { id: "KzZkVGCY5rY", title: "The Gospel According to André - trailer" },
       { id: "EFbHZ0fi328", title: "The Gospel According to André - New York society" },
     ],
+    playlist: "https://www.youtube.com/playlist?list=PLQPkSTef8Pzo",
     said: [
       { episode: "s02e01", who: "Michelle Visage", time: "00:32:21", quote: "The judges were like Marc Jacobs and people like that, judging this Love Ball. And I remember André Leon Talley and Leigh Bowery." },
       { episode: "s02e03", who: "Susanne Bartsch", time: "00:42:39", quote: "The panel of judges was all celebs: Cindy Crawford, Jean-Paul Gaultier, Iman, André Leon Talley. They were all notable people." },
@@ -2241,6 +2242,7 @@ export const MEMORIAM: Record<string, Memoriam> = {
       { id: "uwq_zQQ2BgU", title: "Antonio Lopez in 1986 (Videofashion)" },
       { id: "aVd8Kgxy4io", title: "Antonio Lopez 1970: Sex Fashion & Disco - trailer" },
     ],
+    playlist: "https://www.youtube.com/playlist?list=PLJiPgJr1TElo",
     said: [
       { episode: "s01e10", who: "Joey Arias", time: "00:13:13", quote: "It was Antonio Lopez who became the artistic director in '76, '77, and he would put Pat Cleveland, Jerry Hall, in the window to model the look. So that became the first windows of Fiorucci with live mannequins. No one ever saw that before." },
       { episode: "s01e10", who: "Joey Arias", time: "00:57:56", quote: "I remember Antonio Lopez was one of the art directors for the opening. We were in the front, with Fiorucci, all the Italians, squashing with Antonio trying to get in. And when they opened the velvet rope, we were the first ones walking in. It was like the Palace of Versailles." },
@@ -2273,6 +2275,7 @@ export const MEMORIAM: Record<string, Memoriam> = {
       { id: "b1f9NXNPwsQ", title: "Polyester (1981) - trailer" },
       { id: "E-lJjOY48hk", title: "Edith Massey interviewed, and a song" },
     ],
+    playlist: "https://www.youtube.com/playlist?list=PLO25s_dXYApU",
     workVideos: {
       "Pink Flamingos": "z1DU0Vs2pq0",
       "Polyester": "b1f9NXNPwsQ",
@@ -2309,6 +2312,7 @@ export const MEMORIAM: Record<string, Memoriam> = {
       { id: "U5wuwngAXGA", title: "Holly Woodlawn interviewed" },
       { id: "je9_7Mjs4IA", title: "Holly on The Joan Rivers Show (1993)" },
     ],
+    playlist: "https://www.youtube.com/playlist?list=PLGtnYFECVpA8",
     workVideos: {
       "Trash": "zEDmwUxndqI",
       "Women in Revolt": "qgifLGWfaH8",
@@ -2402,6 +2406,7 @@ export const MEMORIAM: Record<string, Memoriam> = {
       { id: "wBqsMnKUP6A", title: "Allan Carr in one of his last interviews" },
       { id: "6jC7ltHHsek", title: "The Fabulous Allan Carr (2018) - trailer" },
     ],
+    playlist: "https://www.youtube.com/playlist?list=PLOIj_hVowvfA",
     workVideos: {
       "Grease": "PszLxP38Sjc",
     },
@@ -2500,6 +2505,7 @@ export const MEMORIAM: Record<string, Memoriam> = {
       { id: "uS9hfBF1Gb8", title: "Steve Strange and the Blitz Club (Soul Boys of the Western World)" },
       { id: "uJZ5iB42o7Y", title: "Steve Strange on Good Morning Britain (1983)" },
     ],
+    playlist: "https://www.youtube.com/playlist?list=PLOJH73SUlCfQ",
     workVideos: {
       "Fade to Grey": "UMPC8QJF6sI",
     },
@@ -2536,6 +2542,7 @@ export const MEMORIAM: Record<string, Memoriam> = {
       { id: "qgifLGWfaH8", title: "Women in Revolt (1971) - trailer" },
       { id: "jkSeQ_xCKzU", title: "Beautiful Darling (2010) - trailer" },
     ],
+    playlist: "https://www.youtube.com/playlist?list=PLe4jIuTM2MrI",
     workVideos: {
       "Women in Revolt": "qgifLGWfaH8",
     },
@@ -2572,6 +2579,7 @@ export const MEMORIAM: Record<string, Memoriam> = {
       { id: "PJWIylD7xqA", title: "Wojnarowicz (2020) - official trailer" },
       { id: "ZvWBZjOZyio", title: "History Keeps Me Awake at Night, Whitney Museum" },
     ],
+    playlist: "https://www.youtube.com/playlist?list=PLaAb3Mi0VQu4",
     said: [
       { episode: "s02e07", who: "Jenny Talia", time: "00:13:29", quote: "My mother worked with one of her friends. I think it was Pier 30, I'm going to forget which pier it was, David Wojnarowicz, the pier that he had. Artists kind of just took it over. My mother did a whole project there and created Andy Warhol in a casket with an IV of Campbell Soup." },
       { episode: "s01e10", who: "Fenton Bailey", time: "01:07:41", quote: "Have you seen the Wojnarowicz film? We need to send you the David Wojnarowicz film. I would really like for you to see it." },
@@ -2627,6 +2635,7 @@ export const MEMORIAM: Record<string, Memoriam> = {
       { id: "SCE57bwb27M", title: "Frankie Knuckles - Your Love" },
       { id: "GSkr53xfFwg", title: "Frankie Knuckles - The Whistle Song" },
     ],
+    playlist: "https://www.youtube.com/playlist?list=PLScFGf6cV_SY",
     workVideos: {
       "Frankie Knuckles – 'Your Love'": "SCE57bwb27M",
       "Frankie Knuckles – 'The Whistle Song'": "GSkr53xfFwg",
@@ -2732,6 +2741,19 @@ export const MEMORIAM: Record<string, Memoriam> = {
     ],
     liftedUp: [],
     rooms: ["House of LaBeija", "Paris Is Burning"],
+    // On film (Lisa, 13 Dec 2026: "combine 'xxx work' of people with a video box next to it, like we did with marlene. apply
+    // to all"): work beside On film. Embeddable, checked with YouTube oEmbed 13 Dec 2026.
+    videos: [
+      { id: "PD3mLQkm624", title: "T.V. Transvestite (1982), the first ballroom film, with Pepper LaBeija" },
+      { id: "kcebUCQBmpQ", title: "Pepper LaBeija, legendary drag queen and house mother" },
+      { id: "buZMcwlpSPs", title: "The Queen (1968): Crystal LaBeija blasts the judges" },
+      { id: "9SqvD1-0odY", title: "Paris Is Burning - trailer" },
+    ],
+    playlist: "https://www.youtube.com/playlist?list=PLIDnYP2AXVxg",
+    workVideos: {
+      "The Queen (1968 film)": "buZMcwlpSPs",
+      "Paris Is Burning": "9SqvD1-0odY",
+    },
     said: [
       { episode: "s02e01", who: "Michelle Visage", time: "00:18:21", quote: "You also got that with Pepper LaBeija. Pepper's move. Pepper LaBeija was legendary. And I learned about all these pioneers when I came in. This was all kind of: here is your education." },
       { episode: "s01e08", who: "Luis Xtravaganza Camacho", time: "00:25:43", quote: "There was that reverence of, oh, there is Dorian Corey. Just like Avis Pendavis, just like Pepper LaBeija. I knew Pepper LaBeija a little bit more than I knew the others." },
@@ -2759,6 +2781,15 @@ export const MEMORIAM: Record<string, Memoriam> = {
     ],
     liftedUp: [],
     rooms: ["East Village Eye", "Details", "Club 57", "Straight to Hell"],
+    // On film (Lisa, 13 Dec 2026: "combine 'xxx work' of people with a video box next to it, like we did with marlene. apply
+    // to all"): work beside On film. Embeddable, checked with YouTube oEmbed 13 Dec 2026.
+    videos: [
+      { id: "dJeKK2kqn1A", title: "Cookie Mueller: Art Hag" },
+      { id: "GKmuAWU5muM", title: "Sylvia Miles, Ronee Blakley and Cookie Mueller at the Chelsea Hotel" },
+      { id: "8zRYtizZ498", title: "Stumbling Onto Wildness: Cookie Mueller on Film (Metrograph)" },
+      { id: "cwv8R20eBbQ", title: "A Cookie Mueller tribute interview (2018)" },
+    ],
+    playlist: "https://www.youtube.com/playlist?list=PLR75nChi1wSY",
     said: [
       { episode: "s01e02", who: "Michael Musto", time: "00:42:19", quote: "And I adored Cookie Mueller, who was another sort of diarist. She was like a downtown Candace Bushnell. She would have been bigger and bigger." },
       { episode: "s04e10", who: "Ann Magnuson", time: "00:39:05", quote: "There were also theater troupes that would rent the space out. Cookie Mueller's girlfriend, Sharon Niesp, was in a production of Tooth of Crime by Sam Shepard." },
@@ -2783,6 +2814,18 @@ export const MEMORIAM: Record<string, Memoriam> = {
     ],
     liftedUp: ["Michelle Visage"],
     rooms: ["Seduction"],
+    // On film (Lisa, 13 Dec 2026: "combine 'xxx work' of people with a video box next to it, like we did with marlene. apply
+    // to all"): work beside On film. Embeddable, checked with YouTube oEmbed 13 Dec 2026.
+    videos: [
+      { id: "LaTGrV58wec", title: "C+C Music Factory - Gonna Make You Sweat (Everybody Dance Now)" },
+      { id: "Rsndn_LxpAI", title: "C+C Music Factory - Takin' Over, with Martha Wash" },
+      { id: "m6WMOzXIoQA", title: "David Cole interviewed in 1992" },
+    ],
+    playlist: "https://www.youtube.com/playlist?list=PLGVZIm_lKQ1o",
+    workVideos: {
+      "C+C Music Factory": "Rsndn_LxpAI",
+      "C+C Music Factory – 'Gonna Make You Sweat (Everybody Dance Now)'": "LaTGrV58wec",
+    },
     said: [
       { episode: "s02e01", who: "Michelle Visage", time: "00:43:38", quote: "David Cole, rest in peace, said, what are you going to sing? And I was like, oh, Déjà Vu by Teena Marie. So I sang Déjà Vu, and David was like, nice. And David was the music guy, you know." },
       { episode: "s02e01", who: "Michelle Visage", time: "00:44:13", quote: "And David Cole said, if you sing that high, you've got the job. … And he's like, pack your panties. You're going to Virginia Beach." },
@@ -2806,6 +2849,17 @@ export const MEMORIAM: Record<string, Memoriam> = {
     ],
     liftedUp: [],
     rooms: ["Paris Is Burning"],
+    // On film (Lisa, 13 Dec 2026: "combine 'xxx work' of people with a video box next to it, like we did with marlene. apply
+    // to all"): work beside On film. Embeddable, checked with YouTube oEmbed 13 Dec 2026.
+    videos: [
+      { id: "T3CXj9_Z_mk", title: "Dorian Corey in Paris Is Burning" },
+      { id: "Gtg1B28hTTk", title: "Dorian Corey on shade" },
+      { id: "9SqvD1-0odY", title: "Paris Is Burning - trailer" },
+    ],
+    playlist: "https://www.youtube.com/playlist?list=PLBz_AjtYGJqA",
+    workVideos: {
+      "Paris Is Burning": "9SqvD1-0odY",
+    },
     said: [
       { episode: "s01e08", who: "James St. James", time: "00:24:37", quote: "Dorian Corey has that great moment in Paris Is Burning where she's putting the makeup on… It's such an iconic moment in film." },
       { episode: "s01e08", who: "Luis Xtravaganza Camacho", time: "00:25:12", quote: "I found out like everybody else. Those queens know how to keep a secret." },
@@ -2832,6 +2886,19 @@ export const MEMORIAM: Record<string, Memoriam> = {
     ],
     liftedUp: ["Michael Schmidt"],
     rooms: ["Interview magazine", "Vanity Fair", "Rolling Stone"],
+    // On film (Lisa, 13 Dec 2026: "combine 'xxx work' of people with a video box next to it, like we did with marlene. apply
+    // to all"): work beside On film. Embeddable, checked with YouTube oEmbed 13 Dec 2026.
+    videos: [
+      { id: "0cG38GFbflI", title: "Herb Ritts interviewed by Jeanne Beker (Fashion TV, 1992)" },
+      { id: "8q2WS6ahCnY", title: "Madonna - Cherish, directed by Herb Ritts" },
+      { id: "z1mobMNFM-w", title: "Herb Ritts on making the Cherish video (MTV)" },
+      { id: "JoQPMxEdSzs", title: "Chris Isaak - Wicked Game, directed by Herb Ritts" },
+    ],
+    playlist: "https://www.youtube.com/playlist?list=PLLHdZfwDWCBo",
+    workVideos: {
+      "Madonna, 'Cherish' video": "8q2WS6ahCnY",
+      "Chris Isaak, 'Wicked Game' video": "JoQPMxEdSzs",
+    },
     said: [
       { episode: "s02e06", who: "Michael Schmidt", time: "00:29:17", quote: "Herb Ritts asked me to make a dress for a photo shoot. And I said, of course. And so I designed this crystal linked dress." },
       { episode: "s02e06", who: "Michael Schmidt", time: "00:29:41", quote: "So Herb took me aside and he said, listen, just do it. I will pay for it. I want to shoot her in something like this. I believe in you." },
@@ -2857,6 +2924,20 @@ export const MEMORIAM: Record<string, Memoriam> = {
     ],
     liftedUp: [],
     rooms: ["La MaMa", "Women in Revolt", "Straight to Hell"],
+    // On film (Lisa, 13 Dec 2026: "combine 'xxx work' of people with a video box next to it, like we did with marlene. apply
+    // to all"): work beside On film. Embeddable, checked with YouTube oEmbed 13 Dec 2026.
+    videos: [
+      { id: "QX0o0zKn4xg", title: "Superstar in a Housedress - trailer" },
+      { id: "dmWpkUkJWTE", title: "Superstar in a Housedress - an excerpt" },
+      { id: "OAfgnzGSU-8", title: "Jackie Curtis and Candy Darling rehearse Vain Victory (1971)" },
+      { id: "aqDLXW6RVJs", title: "Vain Victory - highlights" },
+      { id: "qgifLGWfaH8", title: "Women in Revolt (1971) - trailer" },
+      { id: "LPdZyMQKsE4", title: "Paul Morrissey on Jackie Curtis, Candy Darling and Holly Woodlawn" },
+    ],
+    playlist: "https://www.youtube.com/playlist?list=PLLHIfkuePxWA",
+    workVideos: {
+      "Women in Revolt": "qgifLGWfaH8",
+    },
     said: [
       { episode: "s04e10", who: "Ann Magnuson", time: "00:13:10", quote: "They went to this play that I think Candy Darling was in. It might have been Vain Victory that Jackie Curtis wrote. But anyway, we saw footage of this crazy, exciting, thrilling, very hip and very unsquare world of alternative theater with these drag performers." },
       { episode: "s04e10", who: "Ann Magnuson", time: "00:19:47", quote: "Women in Revolt, with Candy Darling, Jackie Curtis and Holly Woodlawn. And I remember so clearly…" },
@@ -2884,6 +2965,21 @@ export const MEMORIAM: Record<string, Memoriam> = {
     ],
     liftedUp: [],
     rooms: ["Paradise Garage", "Continental Baths"],
+    // On film (Lisa, 13 Dec 2026: "combine 'xxx work' of people with a video box next to it, like we did with marlene. apply
+    // to all"): work beside On film. Embeddable, checked with YouTube oEmbed 13 Dec 2026.
+    videos: [
+      { id: "9s8pP63l6nk", title: "Maestro (2003) - trailer" },
+      { id: "JuLaAA6lHes", title: "Larry's Garage, a documentary about Larry Levan and the Paradise Garage - trailer" },
+      { id: "C5L4OI8dOOM", title: "DJ pioneers: Larry Levan" },
+      { id: "39JerMg2IQE", title: "Larry Levan live at the Paradise Garage (1979)" },
+      { id: "B3cGe4GwZR8", title: "Larry Levan - the final night of the Paradise Garage, 26 September 1987" },
+      { id: "aLZdv0BrSZE", title: "Peech Boys - Don't Make Me Wait" },
+    ],
+    playlist: "https://www.youtube.com/playlist?list=PLNQN2Y4aVVlk",
+    workVideos: {
+      "Paradise Garage": "JuLaAA6lHes",
+      "Peech Boys – 'Don't Make Me Wait'": "aLZdv0BrSZE",
+    },
     said: [
       { episode: "s03e01", who: "Patricia Field", time: "00:15:13", quote: "But also, you know, the Paradise Garage with Larry Levan. I love that place. … You go in there like, I don't know, 2 a.m. You go out there like at 8 a.m. And it was daytime." },
       { episode: "s03e08", who: "James St. James", time: "00:53:15", quote: "The idea of celebrity DJ in the 80s… as opposed to just the beats, you know, because you had Frankie Knuckles, you had Larry Levan, you had David DePino and David Morales." },
@@ -2908,6 +3004,14 @@ export const MEMORIAM: Record<string, Memoriam> = {
     ],
     liftedUp: [],
     rooms: ["Danceteria", "Club 57", "Details"],
+    // On film (Lisa, 13 Dec 2026: "combine 'xxx work' of people with a video box next to it, like we did with marlene. apply
+    // to all"): work beside On film. Embeddable, checked with YouTube oEmbed 13 Dec 2026.
+    videos: [
+      { id: "2lVSn4RVv8A", title: "Marcus Leatherdale at the Meisel Art Gallery (WOW Presents)" },
+      { id: "ERId285VZ9o", title: "Marcus Leatherdale on modern photography" },
+      { id: "WivHVG4fAcU", title: "A Marcus Leatherdale photo exhibition" },
+    ],
+    playlist: "https://www.youtube.com/playlist?list=PLf0TaDG25_SY",
     said: [
       { episode: "s04e07", who: "Trey Speegle", time: "00:11:39", quote: "Marcus Leatherdale did have his first photography show on the second floor. There was like a kind of TV lounge. And Keith had painted a mural over the staircase." },
       { episode: "s04e10", who: "James St. James", time: "00:42:04", quote: "I see there were art shows by Nan Goldin, Marcus Leatherdale, Jenny Holzer, Barbara Kruger." },
@@ -2954,6 +3058,16 @@ export const MEMORIAM: Record<string, Memoriam> = {
     ],
     liftedUp: [],
     rooms: ["Anything but Love"],
+    // On film (Lisa, 13 Dec 2026: "combine 'xxx work' of people with a video box next to it, like we did with marlene. apply
+    // to all"): work beside On film. Embeddable, checked with YouTube oEmbed 13 Dec 2026.
+    videos: [
+      { id: "3yKE9gEkFWg", title: "Anything But Love - opening credits" },
+      { id: "hCOCNPN2TsE", title: "Ann Magnuson on Anything But Love (Later with Bob Costas, 1990)" },
+    ],
+    playlist: "https://www.youtube.com/playlist?list=PLInPIHw0UzKQ",
+    workVideos: {
+      "Anything But Love": "3yKE9gEkFWg",
+    },
     said: [
       { episode: "s04e10", who: "Ann Magnuson", time: "00:59:58", quote: "Richard Frank, who played my assistant, he was Juilliard trained. He was a wonderful actor. We became very close, and he died of AIDS. And we all were taking turns at the hospital." },
       { episode: "s04e10", who: "Ann Magnuson", time: "01:00:22", quote: "Richard Lewis was there more than anybody, sitting there through the night. He was so devoted to Rick Frank as a friend." },
@@ -3002,6 +3116,19 @@ export const MEMORIAM: Record<string, Memoriam> = {
     ],
     liftedUp: [],
     rooms: ["Club 57", "Pyramid Club", "Danceteria", "Wigstock"],
+    // On film (Lisa, 13 Dec 2026: "combine 'xxx work' of people with a video box next to it, like we did with marlene. apply
+    // to all"): work beside On film. Embeddable, checked with YouTube oEmbed 13 Dec 2026.
+    videos: [
+      { id: "VezFhcdAAo0", title: "Wendy Wild performs at the Pyramid Club" },
+      { id: "0CBK18YhNWY", title: "Wendy Wild - Fever" },
+      { id: "joaz_sKrNgQ", title: "Das Furlines live in Toronto (1986)" },
+      { id: "e4zDaWVtdnk", title: "Kestutis Nakas, John Sex and Wendy Wild" },
+      { id: "WBgFK83tysU", title: "Mondo New York - trailer" },
+    ],
+    playlist: "https://www.youtube.com/playlist?list=PLdxqUnWOrGbs",
+    workVideos: {
+      "Mondo New York": "WBgFK83tysU",
+    },
     said: [
       { episode: "s04e10", who: "James St. James", time: "00:38:22", quote: "John Sex, Wendy Wild, Lypsinka, Peter Kwaloff." },
       { episode: "s04e10", who: "Ann Magnuson", time: "00:48:55", quote: "Yes, John Sex and Wendy Wild performed a lot at the Pyramid." },
@@ -3027,6 +3154,19 @@ export const MEMORIAM: Record<string, Memoriam> = {
     ],
     liftedUp: [],
     rooms: ["House of Ninja", "Love Ball", "Paris Is Burning"],
+    // On film (Lisa, 13 Dec 2026: "combine 'xxx work' of people with a video box next to it, like we did with marlene. apply
+    // to all"): work beside On film. Embeddable, checked with YouTube oEmbed 13 Dec 2026.
+    videos: [
+      { id: "PpRG5_VyZKM", title: "Willi Ninja interviewed and voguing on a talk show (2005)" },
+      { id: "7vgY2QVTeAM", title: "Willi Ninja voguing (1998)" },
+      { id: "Og3Px_7pL6I", title: "Malcolm McLaren - Deep in Vogue, with Willi Ninja" },
+      { id: "PX_28LNGZj0", title: "Willi Ninja at the How Do I Look screening" },
+      { id: "9SqvD1-0odY", title: "Paris Is Burning - trailer" },
+    ],
+    playlist: "https://www.youtube.com/playlist?list=PLFqS_kD-ZQDU",
+    workVideos: {
+      "Paris Is Burning": "9SqvD1-0odY",
+    },
     said: [
       { episode: "s02e01", who: "Michelle Visage", time: "00:13:02", quote: "And then I went to the piers with them, and that's where I met Willi Ninja and Cesar Ninja." },
       { episode: "s02e03", who: "Susanne Bartsch", time: "00:43:08", quote: "It's important to have the house ball community be part of it. I never forget, we opened with Willi Ninja and the Xtravaganzas opening a ball, and people were crazy. They'd never seen anything like it." },
@@ -3049,6 +3189,18 @@ export const MEMORIAM: Record<string, Memoriam> = {
     ],
     liftedUp: [],
     rooms: ["Mudd Club", "CBGB"],
+    // On film (Lisa, 13 Dec 2026: "combine 'xxx work' of people with a video box next to it, like we did with marlene. apply
+    // to all"): work beside On film. Embeddable, checked with YouTube oEmbed 13 Dec 2026.
+    videos: [
+      { id: "RckPj9PVv7o", title: "Intro by Anya Phillips (James Chance)" },
+      { id: "uCI24Lt9aNQ", title: "James Chance and the Contortions - Contort Yourself" },
+      { id: "kmRRCUTaoMU", title: "Anya Phillips in The Foreigner (1978), scene 1" },
+      { id: "-BMUPVfMKbg", title: "Anya Phillips in The Foreigner (1978), scene 2" },
+    ],
+    playlist: "https://www.youtube.com/playlist?list=PLP2AS7E28oVI",
+    workVideos: {
+      "James Chance and the Contortions": "uCI24Lt9aNQ",
+    },
     said: [
       { episode: "s02e11", who: "Richard Boch", time: "00:22:39", quote: "He signed the lease with Steve Mass when they were looking for a space. Him, Anya Phillips and Diego Cortez, his co-founders in the Mudd Club, who really were just sort of muses to Steve." },
       { episode: "s02e11", who: "Richard Boch", time: "00:18:33", quote: "He used to hang out at CBGB's. He was part of that whole Contortions, James Chance, Anya Phillips entourage." },
@@ -3163,6 +3315,20 @@ export const MEMORIAM: Record<string, Memoriam> = {
     ],
     liftedUp: [],
     rooms: ["Limelight"],
+    // On film (Lisa, 13 Dec 2026: "combine 'xxx work' of people with a video box next to it, like we did with marlene. apply
+    // to all"): work beside On film. Embeddable, checked with YouTube oEmbed 13 Dec 2026.
+    videos: [
+      { id: "ewxmv2tyeRs", title: "Whitney Houston - Saving All My Love for You" },
+      { id: "eH3giaIzONA", title: "Whitney Houston - I Wanna Dance with Somebody (Who Loves Me)" },
+      { id: "4JFRdJTszRM", title: "The Bodyguard (1992) - trailer" },
+      { id: "3JWTaaS7LdU", title: "Whitney Houston - I Will Always Love You" },
+      { id: "9tfemzaMkoU", title: "I Wanna Dance with Somebody (2022) - trailer" },
+    ],
+    workVideos: {
+      "The Bodyguard": "4JFRdJTszRM",
+      "Whitney Houston – 'I Wanna Dance with Somebody'": "eH3giaIzONA",
+      "Whitney Houston": "ewxmv2tyeRs",
+    },
     said: [
       { episode: "s01e04", who: "James St. James", time: "00:26:59", quote: "It was Whitney Houston. The first time she ever performed in public was at the Limelight. Do you remember that night?" },
       { episode: "s01e04", who: "Peter Gatien", time: "00:27:34", quote: "Her performance... I remember talking to Clive Davis about it. You can see this girl tonight, she's the greatest thing you'll ever see. She was really great." },
@@ -3189,6 +3355,17 @@ export const MEMORIAM: Record<string, Memoriam> = {
     ],
     liftedUp: [],
     rooms: ["Pyramid Club", "Club 57", "8BC", "La MaMa"],
+    // On film (Lisa, 13 Dec 2026: "combine 'xxx work' of people with a video box next to it, like we did with marlene. apply
+    // to all"): work beside On film. Embeddable, checked with YouTube oEmbed 13 Dec 2026.
+    videos: [
+      { id: "3UgBYr-VsBQ", title: "Ethyl Eichelberger at the Pyramid Club's 6th anniversary" },
+      { id: "oXGXAgbsx4s", title: "Ethyl Eichelberger prepares for her show at the Pyramid Club" },
+      { id: "ISy7eRhUsmU", title: "Ethyl Eichelberger at Wigstock (1986)" },
+      { id: "rlqblA2BlVw", title: "Ethyl Eichelberger - The Miserable World Song" },
+      { id: "d6g291m4z1E", title: "Ethyl Eichelberger at the piano at PS122" },
+      { id: "KXfx_T4_eNI", title: "Ethyl Eichelberger speaks out (Performance Space New York)" },
+      { id: "Gd1KWXrajsI", title: "Coffeehouse Chronicles: Ethyl Eichelberger (La MaMa)" },
+    ],
     said: [
       { episode: "s04e07", who: "Trey Speegle", time: "00:21:10", quote: "We kind of shifted into having, like, wet underwear contests. I would MC with Ethyl Eichelberger, who was a famous drag queen performance artist who would play the accordion." },
       { episode: "s02e09", who: "Fenton Bailey", time: "00:16:28", quote: "It was make the audience laugh. Comedy ruled. I think of Dean Johnson, Ethyl Eichelberger, John Kelly, Sister Dimension, Hapi Phace. So many of those people, I remember every single show, the off-kilter nuttiness of it all." },
@@ -3325,6 +3502,12 @@ export const MEMORIAM: Record<string, Memoriam> = {
     ],
     liftedUp: ["Andy Warhol", "David Hockney", "Keith Haring"],
     rooms: ["Metropolitan Museum of Art", "The Factory"],
+    // On film (Lisa, 13 Dec 2026: "combine 'xxx work' of people with a video box next to it, like we did with marlene. apply
+    // to all"): work beside On film. Embeddable, checked with YouTube oEmbed 13 Dec 2026.
+    videos: [
+      { id: "c8b_hVpN55Q", title: "Henry Geldzahler: curator and influencer (Christie's)" },
+      { id: "0ptMY3nGTAg", title: "Henry Geldzahler, undated (Duke University Libraries)" },
+    ],
     said: [
       { episode: "s01e03", who: "James St. James", time: "00:43:47", quote: "Other people who were there: George Plimpton, Lou Reed, Beverly Johnson, Stephen Sprouse, Henry Geldzahler, Robert Mapplethorpe, Lynn Wyatt, Carolina Herrera, Tina Chow. It just goes on and on and on." },
     ],

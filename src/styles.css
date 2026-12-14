@@ -2573,7 +2573,6 @@ a.jbx-idle { text-decoration: none; }
 
 /* People: name inside the white strip, typewriter (styleguide: People). */
 .pk-pol { color: var(--color-ink, #1d1d1d); }
-.pk-ini { display: flex; align-items: center; justify-content: center; background: #efe9d8; font-family: var(--font-flyer); font-size: clamp(28px, 4vw, 54px); color: #8f8c86; box-shadow: inset 0 0 0 6px #96948f; }
 .pk-cap { display: flex; flex-direction: column; padding-top: 9px; min-width: 0; }
 .pk-top { font-family: var(--font-type); font-size: 11px; color: #555; margin-bottom: 3px; }
 .pk-nm { font-family: var(--font-type); font-size: 17px; line-height: 1.1; color: #1d1d1d; transition: color .15s; }
@@ -2920,11 +2919,24 @@ a.nf-name:focus-visible {
 .look-slides-thumbs button { flex: 0 0 72px; height: 54px; padding: 0; border: 2px solid #f5f1ea; background: #000; opacity: .5; cursor: pointer; scroll-snap-align: center; }
 .look-slides-thumbs button.on, .look-slides-thumbs button:hover { opacity: 1; outline: 3px solid var(--pink); outline-offset: -1px; }
 .look-slides-thumbs img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.look-slides-frame-ig { aspect-ratio: auto; height: 640px; background: #fbf8f1; }
+.look-slides-ig { display: block; width: min(100%, 440px); height: 100%; margin: 0 auto; border: 0; background: #fff; }
+.look-slides-ig-press { display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: 14px; width: 100%; height: 100%; padding: 40px 72px; text-align: left; background: linear-gradient(135deg, #ff2e88 0%, #f8a1c4 55%, #fbf8f1 100%); color: #111; cursor: pointer; }
+.look-slides-ig-k { font-family: var(--font-mono-body); font-size: 12px; letter-spacing: .12em; text-transform: uppercase; }
+.look-slides-ig-nm { font-family: var(--font-flyer); font-size: 34px; line-height: 1.05; text-transform: uppercase; }
+.look-slides-ig-go { border: 2px solid #111; background: #fff; padding: 6px 14px; font-weight: 600; box-shadow: 3px 3px 0 #111; }
+.look-slides-ig-press:hover .look-slides-ig-go { background: #111; color: #fff; }
+.look-slides-ig-note { font-family: var(--font-mono-body); font-size: 11px; }
+.look-slides-thumbs .look-slides-thumb-ig { background: linear-gradient(135deg, #ff2e88, #f8a1c4); color: #111; font-family: var(--font-mono-body); font-size: 12px; font-weight: 700; }
+a.look-slides-open { text-decoration: none; }
 @media (max-width: 767px) {
   .look-slides { padding: 10px; }
   .look-slides-figure { grid-template-columns: 1fr; gap: 10px; }
   .look-slides-name { font-size: 20px; }
   .look-slides-thumbs button { flex-basis: 56px; height: 42px; }
+  .look-slides-frame-ig { height: 560px; }
+  .look-slides-ig-press { padding: 24px 60px; }
+  .look-slides-ig-nm { font-size: 24px; }
 }
 /* "<first> on tour" (Lisa, 13 Dec 2026, Bianca Del Rio): a black box with the pink shadow, the coming shows as cream door
    tickets with a stub, then the pink tickets button and the plain website button. */
@@ -3054,3 +3066,30 @@ a.nf-name:focus-visible {
 .nf-ml-cols span { background: repeating-linear-gradient(currentColor 0 2px, transparent 2px 7px); }
 .card-cover-pub .nf-ml-front b { font-size: 20px; }
 .lit-pub-rail .lit-issues { grid-template-columns: repeat(auto-fill, minmax(150px, 190px)); }
+
+/* NO FREE PHOTO = STREET SIGN (Lisa, 14 Dec 2026, all people + hereafter): src/components/street-sign.tsx. Background =
+   option 1 "Cream + pink shadow" (Lisa, 14 Dec 2026): the site's cream paper with fine pink dots, a black sign, a hard pink
+   shadow like the boxes.
+   The no-polaroid list gets .nf-sign-plain: the site's cream paper, no sign. */
+.nf-sign {
+  --sg-bg: #efebe3;
+  --sg-dot: rgb(224 0 122 / 0.55);
+  --sg-plate: #111;
+  --sg-ink: #f4f1ea;
+  --sg-shadow: var(--color-pink, #e0007a);
+  --sg-pole: #111;
+  display: block;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  background-color: var(--sg-bg);
+  background-image: radial-gradient(var(--sg-dot) 0.9px, transparent 1.2px);
+  background-size: 9px 9px;
+}
+.nf-sign.nf-sign-plain { background-image: none; }
+.nf-sign svg { display: block; width: 100%; height: 100%; }
+.nf-sign-pole { fill: var(--sg-pole); }
+.nf-sign-shadow { fill: var(--sg-shadow); }
+.nf-sign-plate { fill: var(--sg-plate); }
+.nf-sign-line { fill: none; stroke: var(--sg-ink); }
+.nf-sign-name { fill: var(--sg-ink); font-family: var(--font-flyer); }
+.nf-sign-sub { fill: var(--sg-ink); font-family: var(--font-type); }

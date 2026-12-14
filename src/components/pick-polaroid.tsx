@@ -1,18 +1,11 @@
+import { StreetSign } from "./street-sign";
+
 // A person as a polaroid in a row of mixed things (Most popular today, Random night out - Lisa, 4 Dec 2026, AFTERPARTY
 // styleguide): the photo in the square, the name INSIDE the white strip in typewriter. A guest shows its S·E above the
-// name and no third line; anyone else the name and one short line. No picture yet: initials on paper in the same frame.
+// name and no third line; anyone else the name and one short line. No free photo: the New York street sign with their name (Lisa, 14 Dec 2026).
 // Styles: .polaroid (styles.css) + .pk-cap.
 
 type Pic = { src: string; framed?: boolean | undefined; phone?: string | undefined } | undefined;
-
-const initials = (name: string) =>
-  name
-    .replace(/[^\p{L}\s'-]/gu, " ")
-    .split(/\s+/)
-    .filter(Boolean)
-    .slice(0, 2)
-    .map((w) => w[0]!.toUpperCase())
-    .join("");
 
 export function PickPolaroid({
   pic,
@@ -48,8 +41,8 @@ export function PickPolaroid({
           )}
         </span>
       ) : (
-        <span className="polaroid-photo pk-ini" aria-hidden="true">
-          {initials(name)}
+        <span className="polaroid-photo" aria-hidden="true">
+          <StreetSign name={name} />
         </span>
       )}
       <span className="pk-cap">
