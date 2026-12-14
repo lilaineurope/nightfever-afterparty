@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { LevelList } from "@/components/level-columns";
 import { Link } from "@tanstack/react-router";
 import { Timestamp } from "@/components/episode-player";
 import { EntityText } from "@/components/entity-text";
@@ -127,11 +128,13 @@ export function PlaceSections({ p, name, events }: { p: PlaceView; name: string;
       )}
 
       {(p.near.length > 0 || events.length > 0) && (
-        <section className="grid items-start gap-8 md:grid-cols-[1.35fr_1fr]">
+        // Balanced columns (baseline, Lisa 14 Dec 2026): the longer list stops level with the other box (3 lines at least),
+        // "+ N more" opens the rest.
+        <section className="grid items-start gap-8 md:grid-cols-[1.35fr_1fr]" data-level>
           {p.near.length > 0 && (
             <div className="place-box">
               <h2 className={h}>Around the corner</h2>
-              <ul className="mt-3">
+              <LevelList className="mt-3" minRows={3}>
                 {p.near.map((n) => (
                   <li key={n.slug} className="place-near">
                     <span>
@@ -141,7 +144,7 @@ export function PlaceSections({ p, name, events }: { p: PlaceView; name: string;
                     <span className="text-muted-foreground">{walk(n.metres)}</span>
                   </li>
                 ))}
-              </ul>
+              </LevelList>
               <p className="mt-4 text-xs text-muted-foreground">
                 <span aria-hidden="true" className="place-key place-key-club" /> club &nbsp;
                 <span aria-hidden="true" className="place-key" /> place &nbsp; · Pins are approximate.
@@ -151,7 +154,7 @@ export function PlaceSections({ p, name, events }: { p: PlaceView; name: string;
           {events.length > 0 && (
             <div className="place-box">
               <h2 className={h}>On the Timeline</h2>
-              <ol className="mt-3 space-y-2 border-l-2 border-[#999] pl-4 text-sm">
+              <LevelList as="ol" className="mt-3 space-y-2 border-l-2 border-[#999] pl-4 text-sm" minRows={3}>
                 {events.map((ev) => (
                   <li key={ev.id}>
                     <Link to="/timeline" hash={`ev-${ev.id}`} className="hover:text-pink">
@@ -159,7 +162,7 @@ export function PlaceSections({ p, name, events }: { p: PlaceView; name: string;
                     </Link>
                   </li>
                 ))}
-              </ol>
+              </LevelList>
             </div>
           )}
         </section>

@@ -1,4 +1,5 @@
 import { useState, type ReactNode } from "react";
+import { LevelList } from "@/components/level-columns";
 import { pileChunks, SplitColumns } from "@/components/split-columns";
 import { Link } from "@tanstack/react-router";
 import { Timestamp } from "@/components/episode-player";
@@ -64,7 +65,7 @@ export function PersonProfileSections({ m, name, faces, more = [], saidOnTop = f
   const storyBlocks = [
             <div key="story">
               <h2 className={h}>{first}'s story</h2>
-              <ol className="mt-4 space-y-3 border-l border-gold/40 pl-5">
+              <LevelList as="ol" className="mt-4 space-y-3 border-l border-gold/40 pl-5" moreClass="level-more mt-2">
                 {storyWithScene(m.timeline, events).map((row, i) => row.ev ? (
                   // "On the scene timeline" merged into the story (Lisa, 13 Dec 2026, Fenton: "can't we merge on the scene
                   // timeline with story?"): each scene moment sits at its year, title + one line, no name chips.
@@ -85,7 +86,7 @@ export function PersonProfileSections({ m, name, faces, more = [], saidOnTop = f
                     )}
                   </li>
                 ); })())}
-              </ol>
+              </LevelList>
             </div>,
             m.liftedUp.length > 0 && (
               <div key="lifted">

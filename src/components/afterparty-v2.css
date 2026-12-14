@@ -1751,3 +1751,8 @@ button.ap2-lt:hover .ap2-ltc {
   outline: 3px solid var(--ap2-pink);
   outline-offset: 2px;
 }
+/* A "more" under the story list stands on its own line, never glued to the button under it (balanced columns, 14 Dec 2026). */
+.ap2-more-own {
+  display: block;
+  margin-bottom: 10px;
+}

@@ -11,7 +11,6 @@ import {
   useState,
   type CSSProperties,
   type ReactNode,
-  type RefObject,
 } from "react";
 import {
   playEpisodeAt,
@@ -33,6 +32,7 @@ import type { Ap2Line, Ap2Name, Ap2Quote, Ap2TimeRow, Ap2View } from "@/lib/afte
 import "./afterparty-v2.css";
 import { FilmFrame, LpCover, MailCover } from "@/components/media-covers";
 import { OfficialSiteBox, livingAsk } from "@/components/official-site";
+import { LevelList, useLevelFit } from "@/components/level-columns";
 
 type Tab = "who" | "timeline" | "timestamp";
 
@@ -438,10 +438,10 @@ function Who({ v, toTimeline }: { v: Ap2View; toTimeline: () => void }) {
       )}
 
       {/* "Who is <first>" with the official site box opening the right column (Lisa, 13 Dec 2026, option B, all living people). */}
-      <section className="ap2-sec ap2-two">
+      <section className="ap2-sec ap2-two" data-level>
         <div>
           <H>Who is {F}</H>
-          <ol className="ap2-story">
+          <LevelList as="ol" className="ap2-story" moreClass="ap2-more ap2-link ap2-more-own">
             {v.story.map((m, i) => (
               <li key={i}>
                 {m.slug ? (
@@ -454,7 +454,7 @@ function Who({ v, toTimeline }: { v: Ap2View; toTimeline: () => void }) {
                 · {m.text} <T ep={v.id} t={m.time} />
               </li>
             ))}
-          </ol>
+          </LevelList>
           <button type="button" className="ap2-dark" onClick={toTimeline}>
             Read {F}'s whole story · Timeline →
           </button>
@@ -465,28 +465,29 @@ function Who({ v, toTimeline }: { v: Ap2View; toTimeline: () => void }) {
             {v.under.length > 0 && (
               <>
                 <h3 className="ap2-h3">Under the wing of</h3>
-                <ul className="ap2-wing">
+                {/* The last list of the column is the one that balances (baseline, Lisa 14 Dec 2026). */}
+                <LevelList className="ap2-wing" moreClass="ap2-more ap2-link" enabled={v.took.length === 0}>
                   {v.under.map((l, i) => (
                     <li key={i}>
                       <Nm n={l} /> <span className="ap2-arr">→</span> {l.line}{" "}
                       <T ep={v.id} t={l.time} />
                     </li>
                   ))}
-                </ul>
+                </LevelList>
               </>
             )}
             {v.took.length > 0 && (
               <>
                 <h3 className="ap2-h3">Took under {P.their} wing</h3>
                 {/* Mentor score is off every page for now (Lisa 4 Dec 2026, 23:53). */}
-                <ul className="ap2-wing">
+                <LevelList className="ap2-wing" moreClass="ap2-more ap2-link">
                   {v.took.map((l, i) => (
                     <li key={i}>
                       <Nm n={l} /> <span className="ap2-arr">←</span> {l.line}{" "}
                       <T ep={v.id} t={l.time} />
                     </li>
                   ))}
-                </ul>
+                </LevelList>
               </>
             )}
           </div>
@@ -531,6 +532,7 @@ function Who({ v, toTimeline }: { v: Ap2View; toTimeline: () => void }) {
       {(v.clubs.length > 0 || v.places.length > 0 || v.events.length > 0) && (
         <section
           className={`ap2-sec ${v.clubs.length && (v.places.length || v.events.length) ? "ap2-two" : ""}`}
+          data-level
         >
           {v.clubs.length > 0 && (
             <div>
@@ -558,6 +560,7 @@ function Who({ v, toTimeline }: { v: Ap2View; toTimeline: () => void }) {
                     className="ap2-signs"
                     items={v.places}
                     fit={v.placesFit}
+                    level={v.events.length === 0}
                     keyOf={(p) => p.name}
                     fallbackCols={2}
                     cell={(p, i, isOpen, toggle) => (
@@ -610,7 +613,7 @@ function Who({ v, toTimeline }: { v: Ap2View; toTimeline: () => void }) {
                     className="ap2-invs"
                     items={v.events}
                     oneRow={NIGHTS_ONE_ROW.has(v.id)}
-                    fitToClubs={NIGHTS_FIT_CLUBS.has(v.id)}
+                    level
                     keyOf={(p) => p.name}
                     fallbackCols={2}
                     cell={(p, i, isOpen, toggle) => (
@@ -891,132 +894,6 @@ function WorkRow({ v }: { v: Ap2View }) {
 }
 
 /** How many columns a grid shows right now (desktop and phone differ), so rows can be counted. */
-/** How many club tickets fit beside the Places and nights out column, so both columns end level (Lisa, 8 Dec 2026).
- *  Measured once the page has laid out and again when the window changes size; opening a box does not change it. */
-function useClubsFit(ref: RefObject<HTMLDivElement | null>, fallback: number) {
-  const [fit, setFit] = useState(fallback);
-  useEffect(() => {
-    const grid = ref.current;
-    const col = grid?.parentElement;
-    const other = col?.nextElementSibling as HTMLElement | null | undefined;
-    if (!grid || !col || !other) return;
-    const measure = () => {
-      // The nights out on the right were cut to end level with the clubs (NIGHTS_FIT_CLUBS): show every club.
-      if (other.dataset["nightsCut"] === "1") {
-        setFit(Number.POSITIVE_INFINITY);
-        return;
-      }
-      const first = grid.querySelector<HTMLElement>(".ap2-tk");
-      const otherEnd = other.lastElementChild?.getBoundingClientRect().bottom;
-      const colEnd = col.lastElementChild?.getBoundingClientRect().bottom;
-      if (!first || otherEnd == null || colEnd == null) return;
-      // Stacked columns (phones): keep the page's own count.
-      if (Math.abs(col.getBoundingClientRect().top - other.getBoundingClientRect().top) > 4) {
-        setFit(fallback);
-        return;
-      }
-      const cs = getComputedStyle(grid);
-      const cols = Math.max(1, cs.gridTemplateColumns.split(" ").filter(Boolean).length);
-      const gap = parseFloat(cs.rowGap) || 0;
-      const rowH = first.offsetHeight + gap;
-      const below = colEnd - grid.getBoundingClientRect().bottom; // "more" button and the small note
-      const room = otherEnd - grid.getBoundingClientRect().top - Math.max(0, below);
-      const rows = Math.max(1, Math.floor((room + gap) / rowH));
-      setFit(rows * cols);
-    };
-    measure();
-    void document.fonts?.ready.then(measure);
-    window.addEventListener("resize", measure);
-    other.addEventListener("ap2-level", measure);
-    return () => {
-      window.removeEventListener("resize", measure);
-      other.removeEventListener("ap2-level", measure);
-    };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [fallback]);
-  return fit;
-}
-
-/** How many nights out fit beside the Clubs column with ALL its clubs shown, in whole rows, leaving room for the "more"
- *  button (NIGHTS_FIT_CLUBS). undefined = show them all: the page is stacked (phones), or the nights out already end
- *  above the clubs (then the clubs are cut to them as before). Measured with every flyer on the page, once it has laid
- *  out and again when the window changes size; it then tells the Clubs column (event "ap2-level") so the two never
- *  chase each other. */
-function useNightsFit(
-  ref: RefObject<HTMLDivElement | null>,
-  enabled: boolean,
-  count: number,
-): number | undefined {
-  const [fit, setFit] = useState<number | undefined>(undefined);
-  const [pass, setPass] = useState(0);
-  useIso(() => {
-    const grid = ref.current;
-    const col = grid?.parentElement;
-    if (!enabled || !grid || !col || fit !== undefined) return;
-    const left = col.previousElementSibling as HTMLElement | null;
-    const tix = left?.querySelector<HTMLElement>(".ap2-tix");
-    const tell = (cut: boolean) => {
-      col.dataset["nightsCut"] = cut ? "1" : "";
-      col.dispatchEvent(new Event("ap2-level"));
-    };
-    const first = tix?.querySelector<HTMLElement>(".ap2-tk");
-    if (
-      !left ||
-      !tix ||
-      !first ||
-      Math.abs(left.getBoundingClientRect().top - col.getBoundingClientRect().top) > 4
-    )
-      return tell(false);
-    // Where the Clubs column ends with every club shown: whole rows of tickets, then the small note under them.
-    const ts = getComputedStyle(tix);
-    const tCols = Math.max(1, ts.gridTemplateColumns.split(" ").filter(Boolean).length);
-    const tGap = parseFloat(ts.rowGap) || 0;
-    const total = Number(tix.dataset["total"]) || tix.querySelectorAll(".ap2-tk").length;
-    const rows = Math.ceil(total / tCols);
-    const tixTop = tix.getBoundingClientRect().top;
-    const clubsMore = left.querySelector<HTMLElement>(":scope > .ap2-more");
-    const moreH = (b: HTMLElement | null) =>
-      b ? b.offsetHeight + (parseFloat(getComputedStyle(b).marginTop) || 0) : 0;
-    const note =
-      (left.lastElementChild?.getBoundingClientRect().bottom ?? 0) -
-      tix.getBoundingClientRect().bottom -
-      moreH(clubsMore);
-    const leftEnd = tixTop + rows * (first.offsetHeight + tGap) - tGap + Math.max(0, note);
-    const rightEnd = col.lastElementChild?.getBoundingClientRect().bottom ?? 0;
-    if (rightEnd <= leftEnd + 2) return tell(false);
-    // Whole rows of flyers that end above the clubs' end, minus room for this list's own "more" button.
-    const gs = getComputedStyle(grid);
-    const cols = Math.max(1, gs.gridTemplateColumns.split(" ").filter(Boolean).length);
-    const room = leftEnd - (moreH(col.querySelector<HTMLElement>(".ap2-more")) || 34);
-    const cells = [...grid.children].filter((c) => c.classList.contains("ap2-inv"));
-    let fitRows = 0;
-    for (let r = 0; r * cols < cells.length; r++) {
-      const bottom = Math.max(
-        ...cells.slice(r * cols, r * cols + cols).map((c) => c.getBoundingClientRect().bottom),
-      );
-      if (bottom > room) break;
-      fitRows = r + 1;
-    }
-    const n = Math.max(1, fitRows) * cols;
-    if (n >= count) return tell(false);
-    setFit(n);
-    tell(true);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [enabled, pass, fit, count]);
-  useEffect(() => {
-    if (!enabled) return;
-    // Measure again with every flyer shown once the fonts are in and whenever the window changes size.
-    const again = () => {
-      setFit(undefined);
-      setPass((p) => p + 1);
-    };
-    void document.fonts?.ready.then(again);
-    window.addEventListener("resize", again);
-    return () => window.removeEventListener("resize", again);
-  }, [enabled]);
-  return fit;
-}
-
 function useCols(fallback: number) {
   const ref = useRef<HTMLDivElement>(null);
   const [cols, setCols] = useState(fallback);
@@ -1095,17 +972,13 @@ function ExpandHit({
  *  first row do a 'more' click and expand"). */
 const NIGHTS_ONE_ROW = new Set(["s06e01"]);
 
-/** Pages whose nights out stop where the Clubs column on the left ends, the rest behind "more" that opens in place
- *  (Lisa, 13 Dec 2026, Elyssa Maxx Goodman: "shorten nights out list on the height of the left row, do a more and then
- *  click and expand"). Elsewhere the clubs still run down as far as the nights out (Lisa, 8 Dec 2026). */
-const NIGHTS_FIT_CLUBS = new Set(["s04e11"]);
 
 function ExpandGrid<X>({
   className,
   items,
   fit,
   oneRow,
-  fitToClubs,
+  level,
   keyOf,
   fallbackCols,
   cell,
@@ -1117,8 +990,9 @@ function ExpandGrid<X>({
   fit?: number;
   /** Show only the first row (as many as the grid has columns right now), the rest behind "more". */
   oneRow?: boolean;
-  /** Show the rows that fit beside the Clubs column on the left (all its clubs shown), the rest behind "more". */
-  fitToClubs?: boolean;
+  /** Balanced columns (baseline, Lisa 14 Dec 2026): when this list's column runs longer than the column beside it,
+   *  show the rows that end level with it, the rest behind "more". `fit` is then only the count on phones. */
+  level?: boolean;
   keyOf: (x: X) => string;
   fallbackCols: number;
   cell: (x: X, i: number, open: boolean, toggle: () => void) => ReactNode;
@@ -1126,8 +1000,11 @@ function ExpandGrid<X>({
 }) {
   const [ref, cols] = useCols(fallbackCols);
   const [open, setOpen] = useState<string | null>(null);
-  const clubsFit = useNightsFit(ref, !!fitToClubs && !oneRow, items.length);
-  const [list, more] = useMore(items, oneRow ? cols : (clubsFit ?? fit));
+  const levelFit = useLevelFit(ref, items.length, ".ap2-ce", {
+    stacked: fit,
+    enabled: !!level && !oneRow,
+  });
+  const [list, more] = useMore(items, oneRow ? cols : level ? levelFit : fit);
   const idx = list.findIndex((x) => keyOf(x) === open);
   return (
     <>
@@ -1184,17 +1061,17 @@ function ClubTickets({ v }: { v: Ap2View }) {
   const P = v.pronoun;
   const [ref, cols] = useCols(2);
   const [open, setOpen] = useState<string | null>(null);
-  // Every club of the episode. On a wide screen the tickets run down as far as Places and nights out on the right
-  // (Lisa, 8 Dec 2026: "show full list of nights out and match length with clubs on the left"); "more" opens the rest
-  // in place. Stacked on a phone, clubsFit show.
-  const fit = useClubsFit(ref, v.clubsFit);
+  // Every club of the episode. Balanced columns (baseline, Lisa 14 Dec 2026): when the clubs run longer than Places and
+  // nights out on the right, the tickets stop level with them and "more" opens the rest in place (when the right side
+  // is longer, the nights out are cut instead and every club shows). Stacked on a phone, clubsFit show.
+  const fit = useLevelFit(ref, v.clubs.length, ".ap2-tk", { stacked: v.clubsFit });
   const [list, more] = useMore(v.clubs, fit);
   const shown = list.find((c) => c.name === open);
   // Every moment in this episode: its reference line, then the story and timeline lines that name the club.
   const said = shown ? momentsOf(v, shown, { time: shown.time, text: shown.line }) : [];
   return (
     <>
-      <div className="ap2-tix" ref={ref} data-total={v.clubs.length}>
+      <div className="ap2-tix" ref={ref}>
         {withBoxUnderRow(
           list.map((c, i) => {
             const isOpen = open === c.name;
