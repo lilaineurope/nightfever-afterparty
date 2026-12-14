@@ -2740,6 +2740,7 @@ export const MEMORIAM: Record<string, Memoriam> = {
       { id: "buZMcwlpSPs", title: "The Queen (1968): Crystal LaBeija blasts the judges" },
       { id: "9SqvD1-0odY", title: "Paris Is Burning - trailer" },
     ],
+    playlist: "https://www.youtube.com/playlist?list=PLIDnYP2AXVxg",
     workVideos: {
       "The Queen (1968 film)": "buZMcwlpSPs",
       "Paris Is Burning": "9SqvD1-0odY",
@@ -2779,6 +2780,7 @@ export const MEMORIAM: Record<string, Memoriam> = {
       { id: "8zRYtizZ498", title: "Stumbling Onto Wildness: Cookie Mueller on Film (Metrograph)" },
       { id: "cwv8R20eBbQ", title: "A Cookie Mueller tribute interview (2018)" },
     ],
+    playlist: "https://www.youtube.com/playlist?list=PLR75nChi1wSY",
     said: [
       { episode: "s01e02", who: "Michael Musto", time: "00:42:19", quote: "And I adored Cookie Mueller, who was another sort of diarist. She was like a downtown Candace Bushnell. She would have been bigger and bigger." },
       { episode: "s04e10", who: "Ann Magnuson", time: "00:39:05", quote: "There were also theater troupes that would rent the space out. Cookie Mueller's girlfriend, Sharon Niesp, was in a production of Tooth of Crime by Sam Shepard." },
@@ -2810,6 +2812,7 @@ export const MEMORIAM: Record<string, Memoriam> = {
       { id: "Rsndn_LxpAI", title: "C+C Music Factory - Takin' Over, with Martha Wash" },
       { id: "m6WMOzXIoQA", title: "David Cole interviewed in 1992" },
     ],
+    playlist: "https://www.youtube.com/playlist?list=PLGVZIm_lKQ1o",
     workVideos: {
       "C+C Music Factory": "Rsndn_LxpAI",
       "C+C Music Factory – 'Gonna Make You Sweat (Everybody Dance Now)'": "LaTGrV58wec",
@@ -2844,6 +2847,7 @@ export const MEMORIAM: Record<string, Memoriam> = {
       { id: "Gtg1B28hTTk", title: "Dorian Corey on shade" },
       { id: "9SqvD1-0odY", title: "Paris Is Burning - trailer" },
     ],
+    playlist: "https://www.youtube.com/playlist?list=PLBz_AjtYGJqA",
     workVideos: {
       "Paris Is Burning": "9SqvD1-0odY",
     },
@@ -2881,6 +2885,7 @@ export const MEMORIAM: Record<string, Memoriam> = {
       { id: "z1mobMNFM-w", title: "Herb Ritts on making the Cherish video (MTV)" },
       { id: "JoQPMxEdSzs", title: "Chris Isaak - Wicked Game, directed by Herb Ritts" },
     ],
+    playlist: "https://www.youtube.com/playlist?list=PLLHdZfwDWCBo",
     workVideos: {
       "Madonna, 'Cherish' video": "8q2WS6ahCnY",
       "Chris Isaak, 'Wicked Game' video": "JoQPMxEdSzs",
@@ -2920,6 +2925,7 @@ export const MEMORIAM: Record<string, Memoriam> = {
       { id: "qgifLGWfaH8", title: "Women in Revolt (1971) - trailer" },
       { id: "LPdZyMQKsE4", title: "Paul Morrissey on Jackie Curtis, Candy Darling and Holly Woodlawn" },
     ],
+    playlist: "https://www.youtube.com/playlist?list=PLLHIfkuePxWA",
     workVideos: {
       "Women in Revolt": "qgifLGWfaH8",
     },
@@ -2960,6 +2966,7 @@ export const MEMORIAM: Record<string, Memoriam> = {
       { id: "B3cGe4GwZR8", title: "Larry Levan - the final night of the Paradise Garage, 26 September 1987" },
       { id: "aLZdv0BrSZE", title: "Peech Boys - Don't Make Me Wait" },
     ],
+    playlist: "https://www.youtube.com/playlist?list=PLNQN2Y4aVVlk",
     workVideos: {
       "Paradise Garage": "JuLaAA6lHes",
       "Peech Boys – 'Don't Make Me Wait'": "aLZdv0BrSZE",
@@ -2995,6 +3002,7 @@ export const MEMORIAM: Record<string, Memoriam> = {
       { id: "ERId285VZ9o", title: "Marcus Leatherdale on modern photography" },
       { id: "WivHVG4fAcU", title: "A Marcus Leatherdale photo exhibition" },
     ],
+    playlist: "https://www.youtube.com/playlist?list=PLf0TaDG25_SY",
     said: [
       { episode: "s04e07", who: "Trey Speegle", time: "00:11:39", quote: "Marcus Leatherdale did have his first photography show on the second floor. There was like a kind of TV lounge. And Keith had painted a mural over the staircase." },
       { episode: "s04e10", who: "James St. James", time: "00:42:04", quote: "I see there were art shows by Nan Goldin, Marcus Leatherdale, Jenny Holzer, Barbara Kruger." },
@@ -3047,6 +3055,7 @@ export const MEMORIAM: Record<string, Memoriam> = {
       { id: "3yKE9gEkFWg", title: "Anything But Love - opening credits" },
       { id: "hCOCNPN2TsE", title: "Ann Magnuson on Anything But Love (Later with Bob Costas, 1990)" },
     ],
+    playlist: "https://www.youtube.com/playlist?list=PLInPIHw0UzKQ",
     workVideos: {
       "Anything But Love": "3yKE9gEkFWg",
     },
@@ -3107,6 +3116,7 @@ export const MEMORIAM: Record<string, Memoriam> = {
       { id: "e4zDaWVtdnk", title: "Kestutis Nakas, John Sex and Wendy Wild" },
       { id: "WBgFK83tysU", title: "Mondo New York - trailer" },
     ],
+    playlist: "https://www.youtube.com/playlist?list=PLdxqUnWOrGbs",
     workVideos: {
       "Mondo New York": "WBgFK83tysU",
     },
@@ -3144,6 +3154,7 @@ export const MEMORIAM: Record<string, Memoriam> = {
       { id: "PX_28LNGZj0", title: "Willi Ninja at the How Do I Look screening" },
       { id: "9SqvD1-0odY", title: "Paris Is Burning - trailer" },
     ],
+    playlist: "https://www.youtube.com/playlist?list=PLFqS_kD-ZQDU",
     workVideos: {
       "Paris Is Burning": "9SqvD1-0odY",
     },
@@ -3177,6 +3188,7 @@ export const MEMORIAM: Record<string, Memoriam> = {
       { id: "kmRRCUTaoMU", title: "Anya Phillips in The Foreigner (1978), scene 1" },
       { id: "-BMUPVfMKbg", title: "Anya Phillips in The Foreigner (1978), scene 2" },
     ],
+    playlist: "https://www.youtube.com/playlist?list=PLP2AS7E28oVI",
     workVideos: {
       "James Chance and the Contortions": "uCI24Lt9aNQ",
     },
