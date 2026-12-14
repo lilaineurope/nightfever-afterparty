@@ -17,7 +17,7 @@ export function ticketPrint(c: { address: string; opened: string; closed: string
 
 /** The mailing label on a book or magazine: its kind for the ID line, a second line, and where it is talked about. */
 export type PostLabel = {
-  kind: "Book" | "Magazine" | "Newspaper" | "Column" | "Diary" | "Library";
+  kind: "Book" | "Magazine" | "Newspaper" | "Column" | "Article" | "Diary" | "Library";
   sub?: string | undefined;
   /** "S1 E2" */
   code?: string | undefined;
