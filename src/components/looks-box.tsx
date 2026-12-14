@@ -1,4 +1,4 @@
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { EntityText } from "@/components/entity-text";
 import { VideoScreen } from "@/components/video-screen";
 import { toSeconds } from "@/lib/time";
@@ -39,10 +39,16 @@ export function LooksBox({ looks, first, self }: { looks: MemoriamLook[]; first:
   return (
     <section aria-labelledby="their-looks" className="border-2 border-[#111] bg-[#fbf8f1] p-6 shadow-[6px_7px_0_#111] max-sm:p-4">
       <h2 id="their-looks" className={`${h} text-center`}>{first}'s looks</h2>
+      <LookSlides looks={looks} first={first} onOpen={(i) => {
+        setPlaying(false);
+        setOpen(i);
+        requestAnimationFrame(() => document.getElementById(`look-card-${i}`)?.scrollIntoView({ behavior: "smooth", block: "center" }));
+      }} />
       <ol className="mt-6 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
         {looks.map((l, i) => (
           <li key={l.name} className="contents">
             <button
+              id={`look-card-${i}`}
               type="button"
               onClick={() => pick(i)}
               aria-expanded={open === i}
@@ -140,6 +146,73 @@ function Fact({ k, children }: { k: string; children: ReactNode }) {
     <div>
       <dt className="inline font-[family-name:var(--font-mono-body)] text-[11px] uppercase tracking-wide text-[#6b6460]">{k} </dt>
       <dd className="inline text-foreground">{children}</dd>
+    </div>
+  );
+}
+
+/** Every still and photo of the looks as one slide show (Lisa, 14 Dec 2026, Leigh Bowery: "turn all still and pictures into a
+ *  picture slide show"): one big picture at a time on black, ← → and the arrow keys, a strip of small ones to jump to, and it
+ *  moves on by itself every few seconds until a visitor touches it (never for visitors who ask for less motion). "Open this
+ *  look" opens the look's own card in the lookbook below. */
+function LookSlides({ looks, first, onOpen }: { looks: MemoriamLook[]; first: string; onOpen: (i: number) => void }) {
+  const shown = looks.flatMap((l, i) => (l.picture?.src ? [{ l, i, src: l.picture.src }] : []));
+  const [at, setAt] = useState(0);
+  const [auto, setAuto] = useState(true);
+  const strip = useRef<HTMLDivElement>(null);
+  const n = shown.length;
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) setAuto(false);
+  }, []);
+  useEffect(() => {
+    if (!auto || n < 2) return;
+    const t = window.setTimeout(() => setAt((x) => (x + 1) % n), 4500);
+    return () => window.clearTimeout(t);
+  }, [auto, at, n]);
+  useEffect(() => {
+    const box = strip.current;
+    const b = box?.children[at] as HTMLElement | undefined;
+    if (box && b) box.scrollTo({ left: b.offsetLeft - box.clientWidth / 2 + b.clientWidth / 2, behavior: "smooth" });
+  }, [at]);
+  if (n === 0) return null;
+  const go = (d: number) => {
+    setAuto(false);
+    setAt((x) => (x + d + n) % n);
+  };
+  const cur = shown[at]!;
+  const pic = cur.l.picture!;
+  return (
+    <div
+      className="look-slides mt-6"
+      tabIndex={0}
+      role="region"
+      aria-roledescription="slideshow"
+      aria-label={`Pictures of ${first}'s looks`}
+      onKeyDown={(e) => { if (e.key === "ArrowRight") go(1); if (e.key === "ArrowLeft") go(-1); }}
+    >
+      <figure className="look-slides-figure">
+        <div className="look-slides-frame">
+          <img key={cur.src} src={cur.src} alt={pic.alt} decoding="async" />
+          <button type="button" className="dress-arrow dress-prev" onClick={() => go(-1)} aria-label="Previous picture">←</button>
+          <button type="button" className="dress-arrow dress-next" onClick={() => go(1)} aria-label="Next picture">→</button>
+          <span className="dress-count">{at + 1} / {n}</span>
+          <button type="button" className="look-slides-auto" onClick={() => setAuto(!auto)} aria-label={auto ? "Stop the slide show" : "Play the slide show"}>
+            {auto ? "❚❚" : "▶"}
+          </button>
+        </div>
+        <figcaption className="look-slides-caption">
+          <span className="look-slides-k">Look {String(cur.i + 1).padStart(2, "0")} · {cur.l.year}</span>
+          <span className="look-slides-name">{cur.l.name}</span>
+          <button type="button" className="look-slides-open" onClick={() => { setAuto(false); onOpen(cur.i); }}>Open this look ↓</button>
+          <span className="look-slides-credit">Picture: {pic.credit}</span>
+        </figcaption>
+      </figure>
+      <div className="look-slides-thumbs" ref={strip}>
+        {shown.map((q, j) => (
+          <button key={q.src} type="button" onClick={() => { setAuto(false); setAt(j); }} aria-label={`Picture ${j + 1}: ${q.l.name}`} aria-current={j === at} className={j === at ? "on" : ""}>
+            <img src={q.src} alt="" loading="lazy" decoding="async" style={{ objectPosition: q.l.picture!.focus ?? "center 25%" }} />
+          </button>
+        ))}
+      </div>
     </div>
   );
 }

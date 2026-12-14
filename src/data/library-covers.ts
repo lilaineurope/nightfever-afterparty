@@ -15,6 +15,13 @@ export type Cover = { kind: "book" | "mast"; file: string; credit: string; light
 // Covers for every work a guest made (Lisa, 23 Nov 2026), made by scripts/item-stories-auto.py from the Cover Art Archive,
 // Open Library, Google Books and Wikipedia. A cover written below always wins.
 const COVERS: Record<string, Cover> = {
+  // Books about Leigh Bowery (Lisa, 14 Dec 2026: "we shold also add books about leigh bowery"). Open Library first; the
+  // newer ones from their publishers' own pages. No cover found for Take a Bowery (MCA Sydney) or Donald Urquhart's Leigh!.
+  "Leigh Bowery – Robert Violette": { kind: "book", file: "book-leigh-bowery-violette-1998.webp", credit: "Cover via Open Library (Violette Editions, 1998)" },
+  "Leigh Bowery – Tate Modern": { kind: "book", file: "book-leigh-bowery-tate-2025.webp", credit: "Cover: Tate Publishing, 2025, via Abrams" },
+  "Dress Up Leigh Bowery": { kind: "book", file: "book-dress-up-leigh-bowery.webp", credit: "Cover: Smith Street Books, 2025, via Rizzoli" },
+  "Leigh Bowery: Performative Costuming and Live Art": { kind: "book", file: "book-leigh-bowery-vranou.webp", credit: "Cover: Intellect, 2025, via University of Chicago Press" },
+  "Leigh Bowery: Beautified Provocation": { kind: "book", file: "book-leigh-bowery-hannover-2008.webp", credit: "Cover: Kehrer Verlag, 2008" },
   // Living people baseline, run 14 Dec 2026: books by Patti Smith, Richard Hell, Billy Idol, Bob Colacello, Norma Kamali and
   // Cindy Adams. No picture of I Am Invincible's or the Strasberg book's real cover (Open Library has a title page only).
   "Just Kids": { kind: "book", file: "book-just-kids-patti-smith.webp", credit: "Cover via Wikipedia (Ecco, 2010)" },

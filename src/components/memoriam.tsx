@@ -15,6 +15,7 @@ import type { SceneEvent } from "@/data/scene";
 import { storyWithScene } from "@/components/person-profile";
 import type { OfficialSite } from "@/data/memoriam-official";
 import { OfficialSiteBox } from "@/components/official-site";
+import { InstagramBox } from "@/components/instagram-box";
 import { LooksBox } from "@/components/looks-box";
 
 import { QuoteName } from "@/components/quote-name";
@@ -148,6 +149,8 @@ export function MemoriamSections({ m, name, faces, side, polaroid, official, wor
       {!m.noteAtBottom && <MemoriamNote m={m} name={name} polaroid={polaroid} official={official} />}
       {/* "<first>'s looks" (Lisa, 13 Dec 2026, Leigh Bowery: "collect all looks"): the lookbook, right under Leave a note. */}
       {m.looks && m.looks.length > 0 && <LooksBox looks={m.looks} first={first!} self={name} />}
+      {/* "From @<account>" (Lisa, 14 Dec 2026, Leigh Bowery): Instagram posts, loaded only when a visitor presses. */}
+      {m.instagram && <InstagramBox account={m.instagram.account} posts={m.instagram.posts} by={m.instagram.by} />}
       {/* A designer look made for them, real photos only (Lisa, 13 Dec 2026, Marlene Dietrich's ElektroCouture dress): its story,
           a few facts, then the prints - press one to see it big. Sits right above "On film", where its making-of film plays. */}
       {m.look && m.look.pictures.some((p) => p.src) && (m.look.shows && m.look.shows.length > 0 ? (

@@ -778,7 +778,7 @@ for (const [who, work, role, year] of RUN_10DEC) (MADE_BY[work] ??= []).push(m(w
  *  same box without a link, in the newsstand look (no "not on the show yet" label since 14 Dec 2026). Only works the person's own page already names. */
 export type OtherWork = {
   title: string;
-  kind: "Book" | "Film" | "TV" | "Music" | "Magazine" | "Column" | "Event" | "Play" | "Club" | "Photo" | "Art";
+  kind: "Book" | "Film" | "TV" | "Music" | "Magazine" | "Column" | "Event" | "Play" | "Club" | "Photo" | "Art" | "Place";
   role: MadeRole;
   year?: number | undefined;
   /** Gets an A–Z card and page of its own in this category, though no guest has dropped it yet (Lisa, 27 Nov 2026, Dean
@@ -1130,6 +1130,11 @@ export const OTHER_WORKS: Record<string, OtherWork[]> = {
   // Magazine (Cruiser's Creek 1985, Pistol in My Pocket 1986 filmed at Taboo); the Met (Naked Man, Back View, 1991-92, 1993.71);
   // Tate (Leigh Bowery, 1991, T06834); Kunsthalle Wien (XTRAVAGANZA, 19 Oct 2012 - 3 Feb 2013); UAL (Fitzrovia Chapel, Feb 2022).
   // Freud's paintings wear AFTERPARTY designed covers: no picture of them is free to use.
+  // Added 14 Dec 2026 (Lisa: "can you find anything else around leigh"): Burlington Contemporary's Tate review (Because We
+  // Must 1989, Read Only Memory 1989, Swindells's Limelight photo 1987, Nude with Leg Up 1992); Wikipedia (A Smashing Night
+  // Out 1994, Freedom Cafe Nov 1994, Wigstock: The Movie 1995, Bowery Theatre 2017, Sunshine Boy 2018); Kehrer (Hannover,
+  // 30 Aug - 26 Oct 2008); Michael Hoppen Gallery (2019, 2025); Fashion and Textile Museum (Outlaws, 4 Oct 2024 - 9 Mar 2025);
+  // Charleston (talk 14 Sep 2024). His books are Library books now: src/data/written-by.ts (about: "Leigh Bowery").
   "Leigh Bowery": [
     { title: "New Puritans (Michael Clark)", kind: "Play", role: "Made the costumes", year: 1984 },
     { title: "The Fall – 'Cruiser's Creek'", kind: "Music", role: "In the video", year: 1985 },
@@ -1139,24 +1144,36 @@ export const OTHER_WORKS: Record<string, OtherWork[]> = {
     { title: "Because We Must (Michael Clark)", kind: "Play", role: "Made the costumes and sang on stage", year: 1987 },
     { title: "I Am Curious, Orange (Michael Clark)", kind: "Play", role: "Made the costumes", year: 1988 },
     { title: "Leigh Bowery at the Anthony d'Offay Gallery", kind: "Event", role: "Five days behind a two-way mirror", year: 1988 },
+    { title: "Limelight: Leigh Bowery (Dave Swindells)", kind: "Photo", role: "Photographed at the Limelight, London", year: 1987 },
     { title: "Leigh Bowery (Seated)", kind: "Art", role: "Sat for Lucian Freud", year: 1990 },
     { title: "Jesus Loves You – 'Generations of Love'", kind: "Music", role: "In the video", year: 1990 },
     { title: "Leigh Bowery (Lucian Freud)", kind: "Art", role: "Sat for Lucian Freud; Tate", year: 1991, url: "https://www.tate.org.uk/art/artworks/freud-leigh-bowery-t06834" },
     { title: "Naked Man, Back View", kind: "Art", role: "Sat for Lucian Freud; the Met", year: 1992, url: "https://www.metmuseum.org/art/collection/search/486316" },
+    { title: "Read Only Memory (John Maybury)", kind: "Film", role: "In it", year: 1989 },
+    { title: "Because We Must (Charles Atlas)", kind: "Film", role: "In it, on Michael Clark's stage", year: 1989 },
     { title: "Mmm... (Michael Clark)", kind: "Play", role: "Made the T-shirt dresses", year: 1992 },
     { title: "Teach (Charles Atlas)", kind: "Film", role: "In it", year: 1992 },
+    { title: "Nude with Leg Up (Leigh Bowery)", kind: "Art", role: "Sat for Lucian Freud", year: 1992 },
     { title: "And the Bridegroom", kind: "Art", role: "Sat for Lucian Freud, with Nicola", year: 1993 },
     { title: "Minty – 'Useless Man'", kind: "Music", role: "Sang it", year: 1994 },
+    { title: "A Smashing Night Out (Matthew Glamorre)", kind: "Film", role: "In it", year: 1994 },
+    { title: "Minty at the Freedom Cafe", kind: "Event", role: "His last show: Westminster Council closed it after one night", year: 1994 },
     { title: "Leigh under the Skylight", kind: "Art", role: "Sat for Lucian Freud", year: 1994 },
+    { title: "Wigstock: The Movie", kind: "Film", role: "In it", year: 1995, card: "Film" },
     { title: "Minty – Open Wide", kind: "Music", role: "In the band", year: 1997 },
-    { title: "Leigh Bowery: The Life and Times of an Icon (Sue Tilley)", kind: "Book", role: "About him", year: 1997 },
     { title: "Look At Me, at RMIT Gallery", kind: "Event", role: "His show in Melbourne", year: 1999 },
     { title: "The Legend of Leigh Bowery (Charles Atlas)", kind: "Film", role: "About him", year: 2002 },
     { title: "Take a Bowery, at MCA Sydney", kind: "Event", role: "His show in Sydney", year: 2003 },
-    { title: "Leigh Bowery Looks (Fergus Greer)", kind: "Photo", role: "His looks, 1988 to 1994", year: 2005 },
+    { title: "Leigh Bowery, at Kunstverein Hannover", kind: "Event", role: "His show in Hannover, with Nicola", year: 2008 },
     { title: "XTRAVAGANZA: Staging Leigh Bowery, at Kunsthalle Wien", kind: "Event", role: "His show in Vienna", year: 2012, url: "https://kunsthallewien.at/en/exhibition/xtravaganza" },
+    { title: "Bowery Theatre, St Albans", kind: "Place", role: "Named after him, in Melbourne's west, where he grew up", year: 2017 },
+    { title: "Sunshine Boy (Andy Howitt)", kind: "Play", role: "About him, at the Edinburgh Fringe", year: 2018 },
+    { title: "Fergus Greer: Leigh Bowery – Looks, at Michael Hoppen Gallery", kind: "Event", role: "Greer's photographs of his looks", year: 2019, url: "https://www.michaelhoppengallery.com/exhibitions/187/overview/" },
     { title: "Leigh Bowery: Tell Them I've Gone to Papua New Guinea", kind: "Event", role: "His costumes, at Fitzrovia Chapel", year: 2022, url: "https://www.arts.ac.uk/colleges/london-college-of-fashion/stories/leigh-bowery-tell-them-ive-gone-to-papua-new-guinea" },
+    { title: "Outlaws: Fashion Renegades of 80s London, at the Fashion and Textile Museum", kind: "Event", role: "Taboo and his circle", year: 2024, url: "https://fashiontextilemuseum.org/exhibitionsdisplays/outlaws" },
+    { title: "Life & Looks: Leigh Bowery and Taboo, at Charleston", kind: "Event", role: "Talk with Sue Tilley, Daniel Lismore and NJ Stevenson", year: 2024, url: "https://www.charleston.org.uk/event/life-looks-leigh-bowery-and-taboo/" },
     { title: "Leigh Bowery!, at Tate Modern", kind: "Event", role: "His retrospective, made with Nicola", year: 2025, url: "https://www.tate.org.uk/whats-on/tate-modern/leigh-bowery" },
+    { title: "Fergus Greer: The Leigh Bowery Sessions, at Michael Hoppen Gallery", kind: "Event", role: "Greer's portraits of him, beside the Tate show", year: 2025, url: "https://www.michaelhoppengallery.com/exhibitions/244-fergus-greer-the-leigh-bowery-sessions-10-portland-road/" },
   ],
   "John Sex": [
     { title: "John Sex – 'Hustle with My Muscle'", kind: "Music", role: "Sang it" },
