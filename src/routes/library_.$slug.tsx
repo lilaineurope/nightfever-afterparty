@@ -59,12 +59,14 @@ export const Route = createFileRoute("/library_/$slug")({
 /** "James St. James's Library: Party Monster, Disco Bloodbath and more they made - 18 publications, 293 cover art & posters." */
 function guestLibraryDescription(name: string, made: string[], counts: string[]): string {
   const tail = counts.length ? ` - ${counts.join(", ")}` : "";
-  for (let n = Math.min(3, made.length); n >= 1; n--) {
-    const names = n === 1 ? made[0]! : `${made.slice(0, n - 1).join(", ")} and ${made[n - 1]}`;
-    const lead = `${name}'s Library: ${names}${made.length > n ? " and more they made" : ""}`;
-    for (const t of [`${tail}, from their Night Fever AFTERPARTY.`, `${tail}.`, "."])
+  // "Freak Show (James St. James)": the card's own name, without the maker in brackets.
+  const works = [...new Set(made.map((m) => m.replace(/ \([^)]*\)$/, "")))];
+  for (const t of [`${tail}, from their Night Fever AFTERPARTY.`, `${tail}.`, "."])
+    for (let n = Math.min(3, works.length); n >= 1; n--) {
+      const names = n === 1 ? works[0]! : `${works.slice(0, n - 1).join(", ")} and ${works[n - 1]}`;
+      const lead = `${name}'s Library: ${names}${works.length > n ? " and more they made" : ""}`;
       if (lead.length + t.length <= 158) return lead + t;
-  }
+    }
   return fitDescription(`Everything in ${name}'s Library${counts.length ? `: ${counts.join(", ")}` : ""}`, [
     " - pinned up like a downtown newsstand.",
     ".",

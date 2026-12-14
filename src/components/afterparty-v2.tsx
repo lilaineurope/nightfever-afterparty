@@ -1553,14 +1553,23 @@ function LibraryJukebox({ v }: { v: Ap2View }) {
   useIso(() => {
     const fit = () => {
       const s = sleeveRef.current;
-      // A long name (Chi Chi Valenti & Johnny Dynell: six lines) ran under the pink band (health check, 14 Dec 2026):
-      // the name steps down from 40px until it and the clip line fit above the band.
+      // Health check, 14 Dec 2026: a long name ran under the pink band (Chi Chi Valenti & Johnny Dynell, six lines) or
+      // off the sleeve (MICHELANGE·LO, XTRAVAGANZ·A, cut by its edge). The name steps down from 40px until every word
+      // fits across and the name and the clip line fit above the band.
       const stop = s?.querySelector<HTMLElement>(".ap2-stop");
       const big = s?.querySelector<HTMLElement>(".ap2-big");
       if (s && stop && big) {
         s.classList.remove("sub-low");
         big.style.fontSize = "";
-        for (let fs = 40; fs > 22 && stop.scrollHeight > stop.clientHeight + 1; ) big.style.fontSize = `${(fs -= 2)}px`;
+        const edge = s.getBoundingClientRect().right - 12;
+        const tooBig = () =>
+          stop.scrollHeight > stop.clientHeight + 1 ||
+          [...big.children].some((w) => {
+            const r = document.createRange();
+            r.selectNodeContents(w);
+            return r.getBoundingClientRect().right > edge;
+          });
+        for (let fs = 40; fs > 20 && tooBig(); ) big.style.fontSize = `${(fs -= 2)}px`;
       }
       const x = s?.querySelector<HTMLImageElement>(".ap2-xp");
       const t = s?.querySelector<HTMLElement>(".ap2-jbt");
