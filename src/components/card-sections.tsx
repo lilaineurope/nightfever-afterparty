@@ -66,14 +66,15 @@ export function ConnectionsBox({ v, inside = false }: { v: Pick<CardView, "conne
   if (v.connections.length === 0) return null;
   // One kind left and it isn't People (Lisa, 14 Dec 2026, Valerie Steele: "drop connection and just make it club and places
   // in the same color and font as connections"): that kind's name is the box heading, pink like "Connections", no subtitle.
-  const only = v.connections.length === 1 && v.connections[0]!.heading !== "People" ? v.connections[0]!.heading : undefined;
+  // "Works & more" never names the box either (Lisa, 14 Dec 2026: "remove works and & more line"): works alone stay "Connections".
+  const only = v.connections.length === 1 && v.connections[0]!.heading !== "People" && v.connections[0]!.heading !== "Works & more" ? v.connections[0]!.heading : undefined;
   const groups = (
     <div className={`mt-2 grid gap-x-10 gap-y-6 ${v.connections.length > 1 && !inside ? "md:grid-cols-2" : ""}`}>
       {v.connections.map((g, gi) => (
         <div key={g.heading}>
           {/* "Connections" only, no subtitle (Lisa, 13 Dec 2026, baseline for all pages: "connections only - no subtitle"):
-              the first group's "People" label is left out; later groups keep theirs. */}
-          {!(gi === 0 && g.heading === "People") && !only && (
+              the first group's "People" label is left out, and "Works & more" never shows (noGroupLabel). */}
+          {!noGroupLabel(g.heading, gi) && !only && (
             <h3 className="mt-4 text-[11px] font-semibold uppercase tracking-[0.18em] text-muted-foreground">{g.heading}</h3>
           )}
           {/* Every name a standard box by kind, never a grey round chip (Lisa, 13 Dec 2026, Jean Godfrey-June: "we need to turn
@@ -99,13 +100,15 @@ export function ConnectionsBox({ v, inside = false }: { v: Pick<CardView, "conne
 export function connectionBlocks(v: Pick<CardView, "connections" | "faces">): ReactNode[] {
   // Long groups come in pieces of 12 (pileChunks) so the box can move part of a pile to the other column (Lisa, 13 Dec 2026).
   return v.connections.flatMap((g, gi) => {
-    const sub = <h3 className="text-[11px] font-semibold uppercase tracking-[0.18em] text-muted-foreground">{g.heading}</h3>;
+    // A group without a label repeats no label either when a piece of its pile opens the other column (an empty head keeps it
+    // one pile for the column balance).
+    const sub = noGroupLabel(g.heading, gi) ? <></> : <h3 className="text-[11px] font-semibold uppercase tracking-[0.18em] text-muted-foreground">{g.heading}</h3>;
     return pileChunks(g.heading, g.items, 12, sub, (part, first) => (
       <>
         {first && gi === 0 && <h2 className={`${h} mb-2`}>Connections</h2>}
         {/* "Connections" only, no "People" subtitle under it (Lisa, 13 Dec 2026, baseline for all pages: "connections only - no
-            subtitle"); the groups after it keep their labels. */}
-        {first && !(gi === 0 && g.heading === "People") && sub}
+            subtitle") and no "Works & more" line (Lisa, 14 Dec 2026); the other groups keep their labels. */}
+        {first && !noGroupLabel(g.heading, gi) && sub}
         <SlugPile items={part} faces={v.faces} boxes uniform kind={PILE_KIND[g.heading] ?? "work"} />
       </>
     ));
@@ -151,6 +154,13 @@ export function withoutScenePeople<T extends Pick<CardView, "connections" | "eve
     .map((g) => (g.heading === "People" ? { ...g, items: g.items.filter((x) => !onScene.has(x.slug)) } : g))
     .filter((g) => g.items.length > 0);
   return { ...v, connections };
+}
+
+/** Group labels that never show under "Connections", on every page and hereafter: the first group's "People" (Lisa, 13 Dec
+ *  2026: "connections only - no subtitle") and "Works & more" wherever it sits (Lisa, 14 Dec 2026: "baseline for all pages
+ *  remove works and & more line"). The works show as typed covers, so they read as works without a label. */
+function noGroupLabel(heading: string, gi: number): boolean {
+  return heading === "Works & more" || (gi === 0 && heading === "People");
 }
 
 const PILE_KIND: Record<string, BlankKind> = { People: "person", "Clubs & places": "place", "Nights & events": "event", "Works & more": "work" };
