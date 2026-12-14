@@ -4517,4 +4517,63 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
       { id: "VPRBVPBELzE", title: "For Us It Was Oz - This Ain't No Disco: This Is CBGB, Episode 4" },
     ],
   },
+  // Story-name pages batch 2, living (daily run 14 Dec 2026). No guest names any of them on the show (all 63 transcripts
+  // searched), so no quote walls. Videos and playlists still to find (living baseline rule 4, needs the built-in browser).
+  // Koshin Satoh - H. Lorenzo's designer page (read 14 Dec 2026: brand since 1975, Tokyo Collection since 1983, Paris and New
+  // York from 1986, worn by Miles Davis and Andy Warhol) and our Fashion show at the Tunnel page (Warhol's diary, 17 Feb 1987).
+  // Alive: no death report found (English and Japanese web search, 14 Dec 2026) - an assumption.
+  "koshin-satoh": {
+    story:
+      "The Tokyo designer whose show at the Tunnel on 17 February 1987 was Andy Warhol's last public appearance: Warhol and Miles Davis walked his runway, and Benjamin Liu ran the show.",
+    timeline: [
+      ["1975", "Starts his own label in Tokyo"],
+      ["1983", "Shows at the Tokyo Collection"],
+      ["1986", "Shows in Paris and New York too"],
+      ["17 Feb 1987", "His fashion show at the Tunnel: Andy Warhol and Miles Davis on the runway, coordinated by Benjamin Liu"],
+      ["Later", "Designs interiors, watches, objects and graphics as well as clothes"],
+    ],
+    liftedUp: [],
+    rooms: ["The Tunnel"],
+    also: { heading: "On his runway", names: ["Andy Warhol", "Miles Davis", "Benjamin Liu"] },
+    said: [],
+  },
+  // Neneh Cherry - Wikipedia "Neneh Cherry" (read 14 Dec 2026). Named in our Judy Blame story (he styled her).
+  "neneh-cherry": {
+    story:
+      "The Stockholm-born singer who came up through London's punk and post-punk scene. Buffalo Stance and Raw Like Sushi made her a star, dressed in the Buffalo look of Ray Petri and her stylist Judy Blame.",
+    timeline: [
+      ["1964", "Born in Stockholm on 10 March"],
+      ["Late 1970s", "Moves to London and into the punk and post-punk scene"],
+      ["1986", "On her way to Japan as a model for Ray Petri's Buffalo Posse"],
+      ["1988", "Buffalo Stance, number 3 in Britain"],
+      ["1989", "Raw Like Sushi, her first album"],
+      ["1992", "Homebrew"],
+      ["2014", "Blank Project"],
+      ["2018", "Broken Politics, produced by Four Tet"],
+      ["2024", "A Thousand Threads, her memoir"],
+    ],
+    liftedUp: [],
+    rooms: ["London"],
+    also: { heading: "Who dressed her", names: ["Judy Blame"] },
+    said: [],
+  },
+  // Victoria Tennant - Wikipedia "Victoria Tennant" (read 14 Dec 2026). Named in our Peppo Vanini story (married 1969-1976).
+  "victoria-tennant": {
+    story:
+      "The London-born actress, daughter of the ballerina Irina Baronova, who was married to Xenon's Peppo Vanini from 1969 to 1976 before Hollywood: The Winds of War, All of Me and L.A. Story.",
+    timeline: [
+      ["1950", "Born in London on 30 September"],
+      ["1969", "Marries Peppo Vanini; they divorce in 1976"],
+      ["1972", "The Ragman's Daughter"],
+      ["1983", "The Winds of War on television"],
+      ["1984", "All of Me, with Steve Martin, whom she marries in 1986"],
+      ["1987", "Flowers in the Attic"],
+      ["1991", "L.A. Story"],
+      ["2014", "Writes her mother's life, Irina Baronova and the Ballets Russes de Monte Carlo"],
+    ],
+    liftedUp: [],
+    rooms: ["London"],
+    also: { heading: "Married to", names: ["Peppo Vanini"] },
+    said: [],
+  },
 };
