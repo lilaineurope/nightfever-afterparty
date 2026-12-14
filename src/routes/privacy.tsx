@@ -55,7 +55,7 @@ function PrivacyPage() {
             Privacy Policy
           </h1>
           <p className="mt-4 text-sm text-muted-foreground">
-            Last updated: 24 November 2026. Here's what happens to your data when
+            Last updated: 14 December 2026. Here's what happens to your data when
             you read my site - in plain words, promise!
           </p>
         </div>
@@ -303,6 +303,12 @@ function PrivacyPage() {
               loads from YouTube - not even the picture. Everywhere else their
               names appear only as ordinary links. The trailer Jukebox on Library
               and film pages works exactly like the Jukebox&rsquo;s video buttons.
+              A few In memoriam pages have a &ldquo;From @&hellip;&rdquo; box with
+              posts from an Instagram account: each post loads Instagram&rsquo;s
+              own embed (instagram.com) only after you press it or &ldquo;Show
+              all&rdquo;. Before that nothing loads from Instagram; from then on
+              Instagram&rsquo;s (Meta&rsquo;s) privacy policy applies to those
+              posts and Instagram may set its own cookies.
             </p>
           </Section>
 

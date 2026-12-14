@@ -61,6 +61,9 @@ export type Memoriam = {
   /** A work card's ▶ (a video of On film): the work list sits next to On film under the story box on every In memoriam page
    *  with both (Lisa, 13 Dec 2026, Marlene Dietrich first, then "apply to all"). */
   workVideos?: Record<string, string>;
+  /** "From @<account>" (Lisa, 14 Dec 2026, Leigh Bowery: "can we embeed the instagram account pictures somehow" - picked
+   *  the click-to-load box): hand-picked public posts, shown through Instagram's own embed only after a visitor presses. */
+  instagram?: { account: string; by?: string; posts: { id: string; label: string }[] };
   /** "Leave a note" moves to the foot of the page, right above the map (Lisa, 13 Dec 2026, Leigh Bowery: "move message leigh box to the bottom"). */
   noteAtBottom?: boolean;
   memorial?: { label: string; href: string };
@@ -610,6 +613,23 @@ export const MEMORIAM: Record<string, Memoriam> = {
       "Taboo the Musical": "pvvAg-tFibs",
       "Leigh Bowery!, at Tate Modern": "8r4GwWAQN8s",
       "Leigh Bowery: Tell Them I've Gone to Papua New Guinea": "lDpht6SmeDc",
+    },
+    // The fan account (bio: "page run by @daniellismore"; checked 14 Dec 2026). Posts picked from the account's own grid:
+    // London with Sue Tilley and Michael Costiff, New York with Lady Bunny, Cornwall, Johnny Rozsa's photo, Tate's opening reel.
+    instagram: {
+      account: "leighbowery",
+      by: "Run by Daniel Lismore, a fan",
+      posts: [
+        { id: "DYR5xrJjYNO", label: "London, with Sue Tilley and Michael Costiff" },
+        { id: "DWlnDg2jVKk", label: "New York, with Lady Bunny" },
+        { id: "DWlmvEbjQ9q", label: "Cornwall" },
+        { id: "DYPR7d4Nzab", label: "London" },
+        { id: "DSv_ngwiLPV", label: "Photographed by Johnny Rozsa" },
+        { id: "DS8nA7gCAMh", label: "Posted 31 December, the day he died" },
+        { id: "DTvgzvLDb_A", label: "From the account, January 2026" },
+        { id: "DIUIFjhtYs9", label: "London" },
+        { id: "DGlfuqUiqwF", label: "Open now at Tate Modern (with Tate)" },
+      ],
     },
     videos: [
       { id: "8r4GwWAQN8s", title: "Welcome to Leigh's Lounge: his best bits (Tate)" },
