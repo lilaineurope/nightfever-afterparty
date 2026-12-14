@@ -21,6 +21,7 @@ import { polaroidThumb } from "@/lib/polaroids";
 import { PERSON_PORTRAITS } from "@/data/person-portraits";
 import { namedOn } from "@/lib/name-links";
 import type { AlsoOn, Connection, DroppedBy, LibraryItemView, PressView, ShelfMate, StoryView, Trailer, WriterView } from "@/lib/library-item";
+import { PUB_SHELVES } from "@/lib/library-item";
 
 type Clip = { id: string; name: string; cat: string; title: string; of?: string; first?: boolean };
 // Every video in the AFTERPARTY YouTube playlists (src/data/episode-videos), by the card it belongs to.
@@ -301,7 +302,15 @@ const ON_NAME_CARD = /^(out|first out|year|published|written by|writer|author|by
 // AFTERPARTY that dropped the book moves into that guest's Who dropped it box (one box per guest, moments in time order),
 // and the "Full title" row goes when the header's mailing label already prints the full title.
 const secs = (t: string) => t.split(":").reduce((n, x) => n * 60 + (Number(x) || 0), 0);
-function bookStory(st: StoryView | null, shelf: string, dropped: DroppedBy[], fullTitle: string | null | undefined): [StoryView | null, DroppedBy[]] {
+function bookStory(st: StoryView | null, shelf: string, dropped: DroppedBy[], fullTitle: string | null | undefined, name = ""): [StoryView | null, DroppedBy[]] {
+  if (st && PUB_SHELVES.has(shelf)) {
+    // Publication pages (Lisa, 14 Dec 2026, option B): nothing twice - "Since it came out" leaves out every moment from an
+    // AFTERPARTY that dropped it (those guests' boxes already tell it), and a fact the two-line title already prints (the
+    // writer in "'The Death of Downtown' (Michael Musto)") leaves the table.
+    const byEp = new Set(dropped.map((d) => d.episodeId));
+    const second = /\(([^()]+)\)$/.exec(name)?.[1]?.trim().toLowerCase();
+    return [{ ...st, facts: st.facts.filter((f) => !second || f.value.trim().toLowerCase() !== second), since: st.since.filter((n) => !(n.episode && byEp.has(n.episode))) }, dropped];
+  }
   if (!st || shelf !== "books") return [st, dropped];
   const said = new Set(dropped.flatMap((d) => d.said.map((m) => `${d.episodeId} ${m.time}`)));
   const byEp = new Set(dropped.map((d) => d.episodeId));
@@ -362,7 +371,7 @@ export function libraryItemView(e: Entity): LibraryItemView | null {
   trailers.unshift(...films.filter((t) => !trailers.some((x) => x.id === t.id)));
   const quotes = (ITEM_QUOTES[e.slug] ?? []).map((q) => ({ ...q, episodeId: q.episode, short: episodeShort(q.episode), polaroid: guestPolaroid(q.episode) }));
   const conns = connections(e, shelf);
-  const [story, drops] = bookStory(storyView(e), shelf, dropped, facts?.title);
+  const [story, drops] = bookStory(storyView(e), shelf, dropped, facts?.title, e.name);
   const view: Omit<LibraryItemView, "alsoOn"> = {
     shelf,
     // Diaries and columns already wear their keeper's or writer's polaroid on their own sections.

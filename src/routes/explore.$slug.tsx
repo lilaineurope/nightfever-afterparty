@@ -12,6 +12,8 @@ import { OpenToday } from "@/components/open-today";
 import { abs, cardDescription, fitDescription, jsonLd, pageDescription, pageHead, siteTitle, SITE, SITE_NAME } from "@/lib/seo";
 import { EntityText } from "../components/entity-text";
 import { LpCover, MailCover } from "@/components/media-covers";
+import { postKind } from "@/lib/object-print";
+import { PUB_SHELVES } from "@/lib/library-item";
 import { SiteFooter } from "@/components/site-footer";
 import { MemoriamNote, MemoriamSections } from "@/components/memoriam";
 import { ClubProfileSections } from "@/components/club-profile";
@@ -239,10 +241,16 @@ function EntityPage() {
   // BOOK BASELINE (Lisa, 12 Dec 2026, rules 3+4): a book's header shows the styleguide book - the real cover with the typed
   // AFTERPARTY mailing label and the pink bookmark - and a book without a cover gets the typed photocopy cover in the same spot.
   const bookHead = !pic && item?.shelf === "books" ? item : undefined;
+  // PUBLICATION PAGES (Lisa, 14 Dec 2026, The Death of Downtown: "publications pages need to be better formatted", option
+  // B): magazines, newspapers, columns and articles wear the styleguide object too - the real cover, or a typed front page
+  // under the paper's masthead, with the AFTERPARTY mailing label and the pink bookmark.
+  const pubHead = !pic && item && PUB_SHELVES.has(item.shelf) ? item : undefined;
   const twoLineM = /^(.+?)\s*\(([^()]+)\)$/.exec(e.name);
-  // Only when the brackets hold the writer (the book's author or its keeper/writer), never a kind, a paper or a place.
-  const twoLine = twoLineM && [facts?.author, item?.writer?.name].some((w) => !!w && w.includes(twoLineM[2]!)) ? twoLineM : null;
-  const firstDrop = bookHead?.dropped[0];
+  // Only when the brackets hold the writer (the book's author or its keeper/writer), never a kind, a paper or a place -
+  // except on a publication page, where the brackets always say who wrote it or where it ran.
+  const twoLine = twoLineM && (pubHead || [facts?.author, item?.writer?.name].some((w) => !!w && w.includes(twoLineM[2]!))) ? twoLineM : null;
+  const firstDrop = (bookHead ?? pubHead)?.dropped[0];
+  const pubKind = pubHead ? (pubHead.shelf === "columns" ? (/^['‘"“]/.test(e.name) ? "Article" : "Column") : postKind(pubHead.shelf)) : undefined;
   // Place pages (Lisa, 22 Nov 2026, mockup C): the drawn map fills the header, the name card sits on it.
   const place = e.place ?? undefined;
   const placeMap = place?.map ?? undefined;
@@ -324,7 +332,7 @@ function EntityPage() {
         />
       )}
       {!clubHead && !nightHead && !eventHead && !zine && <section
-        className={`${pic ? "card-head card-head-photo px-4" : cover || lpHead || bookHead ? "card-head card-head-cover px-4" : placeMap ? "card-head card-head-place px-4" : "card-head px-4"}`}
+        className={`${pic ? "card-head card-head-photo px-4" : cover || lpHead || bookHead || pubHead ? "card-head card-head-cover px-4" : placeMap ? "card-head card-head-place px-4" : "card-head px-4"}`}
         style={
           placeMap ? undefined : (pic
             ? ({ "--photo": `url(${pic.photo})`, "--photo-phone": `url(${pic.phone ?? pic.photo})`, "--focus": pic.focus } as CSSProperties)
@@ -348,7 +356,18 @@ function EntityPage() {
             {cover && <figcaption>{cover.credit}</figcaption>}
           </figure>
         )}
-        {cover && !bookHead && (
+        {pubHead && pubKind && (
+          <figure className="card-cover card-cover-book card-cover-pub">
+            <MailCover
+              name={twoLine ? twoLine[1]! : e.name}
+              src={cover && !cover.mast ? cover.src : undefined}
+              mast={cover?.mast ? { src: cover.src, light: cover.light } : undefined}
+              label={{ kind: pubKind, sub: twoLine ? twoLine[2] : pubHead.press?.founded ? `Since ${pubHead.press.founded}` : undefined, code: firstDrop?.short, time: firstDrop?.time }}
+            />
+            {cover && <figcaption>{cover.credit}</figcaption>}
+          </figure>
+        )}
+        {cover && !bookHead && !pubHead && (
           <figure className={`card-cover${cover.mast ? (cover.light ? " card-cover-mast card-cover-mast-light" : " card-cover-mast") : ""}`}>
             <img src={cover.src} alt={cover.mast ? `${e.name} masthead` : `Cover of ${e.name}`} />
             <figcaption>{cover.credit}</figcaption>
@@ -363,7 +382,7 @@ function EntityPage() {
         {/* A book with facts but no picture yet keeps its facts on the paper name card, so they stay readable over the dots. */}
         {/* A living person page without a polaroid yet keeps its story on the paper name card too (13 Dec 2026, Joey Dee:
             the story over the dots could not be read). */}
-        <div className={pic || cover || bookHead || placeMap || facts || lpHead || storyInHead ? "card-namecard" : "mx-auto max-w-4xl"}>
+        <div className={pic || cover || bookHead || pubHead || placeMap || facts || lpHead || storyInHead ? "card-namecard" : "mx-auto max-w-4xl"}>
           {nightPage ? (
             <Link to="/explore/$slug" params={{ slug: nightPage.club }} className="card-back">&larr; {nightPage.clubName}</Link>
           ) : (
@@ -473,6 +492,13 @@ function EntityPage() {
           )}
           {bookHead?.summary && <p className="card-story"><EntityText text={bookHead.summary} self={e.name} /></p>}
           {/* A newspaper's or magazine's facts on the name card, like a book's (Front page, Lisa 22 Nov 2026). */}
+          {/* A column or article has no masthead facts: just how often it comes up, like the magazines (option B, 14 Dec 2026). */}
+          {pubHead && !facts && !pubHead.press && pubHead.dropped.length > 0 && (
+            <dl className="card-facts">
+              <dt>On the show</dt>
+              <dd>{(() => { const m = pubHead.dropped.reduce((n, d) => n + d.mentions, 0); return `${m} mention${m === 1 ? "" : "s"} in ${pubHead.dropped.length} Afterpart${pubHead.dropped.length === 1 ? "y" : "ies"}`; })()}</dd>
+            </dl>
+          )}
           {item && !facts && item.press && (
             <dl className="card-facts">
               {item.press.founded && (
