@@ -6,7 +6,7 @@ import { TrailerJukebox } from "@/components/library-item";
 import { episodePath } from "@/data/episodes";
 import { getArtPage } from "@/lib/art-page.functions";
 import type { ArtPageView, Named } from "@/lib/art-page.server";
-import { pageHead, siteTitle, fitDescription, libraryPageLd, pieceTitles, pieceWithClub, forWhatWithClub, ART_TITLES } from "@/lib/seo";
+import { pageHead, siteTitle, fitDescription, libraryPageLd, pieceTitles, pieceWithClub, forWhatWithClub, ART_TITLES, ART_DESCRIPTIONS } from "@/lib/seo";
 import "@fontsource/covered-by-your-grace/400.css";
 import { QuoteName } from "@/components/quote-name";
 
@@ -39,7 +39,8 @@ export const Route = createFileRoute("/library_/art/$slug")({
       : clubPiece
         ? siteTitle(pieceTitles(pieceWithClub(v.piece, v.name)))
         : siteTitle([`${v.name} – ${v.kind.toLowerCase()}`, ...pieceTitles(v.name)]);
-    const description = fitDescription(clubPiece ? forWhatWithClub(v.forWhat, v.name) : v.forWhat, [
+    // A hand-written description where the piece's name was all the page could say (search pages, 15 Dec 2026).
+    const description = ART_DESCRIPTIONS[v.page] ?? fitDescription(clubPiece ? forWhatWithClub(v.forWhat, v.name) : v.forWhat, [
       " Who made it, everyone credited on it and what the Night Fever guests said about it.",
       " Who made it and what the Night Fever guests said about it.",
       " What the Night Fever guests said about it.",

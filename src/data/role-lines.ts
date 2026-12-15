@@ -139,7 +139,9 @@ export const ROLE_LINES: Record<string, string> = {
   "andy-warhol": "Pop artist",
   "malcolm-mclaren": "Sex Pistols manager",
   "keith-haring": "artist",
-  "klaus-nomi": "countertenor and performer",
+  // Search pages, 15 Dec 2026 (Search Console 7-13 Dec): "klaus nomi" 19 impressions, no click - "countertenor and
+  // performer" said nothing a fan would know him by. His page's own story: Bowie put him on SNL in 1979.
+  "klaus-nomi": "New Wave countertenor who sang with Bowie",
   "ivana-trump": "socialite",
   "liz-smith": "gossip columnist",
   "nelson-sullivan": "downtown video diarist",
@@ -260,6 +262,13 @@ export const ROLE_LINES: Record<string, string> = {
 
 // The search snippet in our own words, where the page's first story line makes a poor one (search pages, 7 Dec 2026).
 // Only what the page itself says; "<Name>: " goes in front and the episode codes after it when they still fit.
+/** Whole hand-written titles for A–Z pages whose name leaves no room for what people search with (search pages, 15 Dec
+ *  2026: "transfigured brian belovich" 15 impressions, no click - the memoir's 56-character full title filled the title and
+ *  never named Brian Belovitch). Within 65 characters with " | Night Fever"; used before the ROLE_LINES title. */
+export const SEARCH_TITLES: Record<string, string> = {
+  "trans-figured-my-journey-from-boy-to-woman-to-man": "Trans Figured (2018) – Brian Belovitch's memoir",
+};
+
 export const SEARCH_DESCRIPTIONS: Record<string, string> = {
   // 204 impressions in a week, no click yet (Search Console 29 Nov-5 Dec): say when, where and with whom.
   // Search pages, 9 Dec 2026 (270 impressions, 1 click, 1-7 Dec): his marriage to Victoria Tennant too, the other thing

@@ -46,7 +46,7 @@ import { ConnectorBadge, HallOfFameBadge } from "@/components/badges";
 import { guestBySlug } from "@/data/guests";
 import { episodePath } from "@/data/episodes";
 import { getCardPage } from "@/lib/card-view.functions";
-import { ROLE_LINES, SEARCH_DESCRIPTIONS } from "@/data/role-lines";
+import { ROLE_LINES, SEARCH_DESCRIPTIONS, SEARCH_TITLES } from "@/data/role-lines";
 import { ALTERNATE_NAMES } from "@/data/alternate-names";
 import { LinkDataProvider } from "@/lib/link-index";
 import { MEMORIAM_OFFICIAL } from "@/data/memoriam-official";
@@ -78,7 +78,11 @@ export const Route = createFileRoute("/explore/$slug")({
     // 2000", "Tuesdays, later at Mother") or a nickname ("Elmo", "the 82 Club") hid the name people search for (search
     // pages, 4 Dec 2026: Club 82's first Google click, its title read "the 82 Club").
     const clubName = club ? (club.aka && club.aka.toLowerCase().includes(d.name.toLowerCase()) && club.aka !== d.name ? club.aka : d.name) : "";
-    const title = mem
+    // A whole hand-written title where the name leaves no room (search pages, 15 Dec 2026), see SEARCH_TITLES.
+    const handTitle = SEARCH_TITLES[d.slug];
+    const title = handTitle
+      ? siteTitle(handTitle)
+      : mem
       ? // When the whole line is too long, the role still beats "in memoriam" (search pages, 29 Nov 2026: people find Dean
         // Johnson through "dean and the weenies", which his title dropped).
         siteTitle([...(role ? [`${d.name} (${years}), ${role} – in memoriam`, `${d.name} (${years}), ${role}`] : []), `${d.name} (${years}) – in memoriam`, `${d.name} (${years})`])
