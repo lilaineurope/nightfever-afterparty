@@ -3612,6 +3612,7 @@ export const MEMORIAM: Record<string, Memoriam> = {
       { id: "3JWTaaS7LdU", title: "Whitney Houston - I Will Always Love You" },
       { id: "9tfemzaMkoU", title: "I Wanna Dance with Somebody (2022) - trailer" },
     ],
+    playlist: "https://www.youtube.com/playlist?list=PLFZTA_KWrwUQ",
     workVideos: {
       "The Bodyguard": "4JFRdJTszRM",
       "Whitney Houston – 'I Wanna Dance with Somebody'": "eH3giaIzONA",
@@ -3654,6 +3655,7 @@ export const MEMORIAM: Record<string, Memoriam> = {
       { id: "KXfx_T4_eNI", title: "Ethyl Eichelberger speaks out (Performance Space New York)" },
       { id: "Gd1KWXrajsI", title: "Coffeehouse Chronicles: Ethyl Eichelberger (La MaMa)" },
     ],
+    playlist: "https://www.youtube.com/playlist?list=PLM4pHyGMSwEk",
     said: [
       { episode: "s04e07", who: "Trey Speegle", time: "00:21:10", quote: "We kind of shifted into having, like, wet underwear contests. I would MC with Ethyl Eichelberger, who was a famous drag queen performance artist who would play the accordion." },
       { episode: "s02e09", who: "Fenton Bailey", time: "00:16:28", quote: "It was make the audience laugh. Comedy ruled. I think of Dean Johnson, Ethyl Eichelberger, John Kelly, Sister Dimension, Hapi Phace. So many of those people, I remember every single show, the off-kilter nuttiness of it all." },
@@ -3796,6 +3798,7 @@ export const MEMORIAM: Record<string, Memoriam> = {
       { id: "c8b_hVpN55Q", title: "Henry Geldzahler: curator and influencer (Christie's)" },
       { id: "0ptMY3nGTAg", title: "Henry Geldzahler, undated (Duke University Libraries)" },
     ],
+    playlist: "https://www.youtube.com/playlist?list=PLXBqdk1XoEmk",
     said: [
       { episode: "s01e03", who: "James St. James", time: "00:43:47", quote: "Other people who were there: George Plimpton, Lou Reed, Beverly Johnson, Stephen Sprouse, Henry Geldzahler, Robert Mapplethorpe, Lynn Wyatt, Carolina Herrera, Tina Chow. It just goes on and on and on." },
     ],
