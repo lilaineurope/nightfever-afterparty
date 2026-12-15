@@ -1,8 +1,8 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { ART_TITLES, EPISODE_SEARCH_DESCRIPTIONS, EPISODE_SEARCH_TITLES, SCREEN_SEARCH, screenDescription } from "../lib/seo";
+import { ART_DESCRIPTIONS, ART_TITLES, EPISODE_SEARCH_DESCRIPTIONS, EPISODE_SEARCH_TITLES, SCREEN_SEARCH, screenDescription } from "../lib/seo";
 import { LIBRARY_SHARE_PICTURES } from "./library-share-pictures";
-import { SEARCH_DESCRIPTIONS } from "./role-lines";
+import { SEARCH_DESCRIPTIONS, SEARCH_TITLES } from "./role-lines";
 import { episodes } from "./episodes";
 
 // Hand-written Google snippets (search pages, 7-8 Dec 2026): whole sentences Google shows without cutting.
@@ -114,4 +114,20 @@ test("ON_WOW entries are WOW links on real episodes", async () => {
     for (const id of w.episodes) assert.ok(ids.has(id), `${slug}: ${id} is not an episode`);
   }
   assert.deepEqual(onWowForEpisode("s04e06").map((w) => w.slug), ["behind-the-velvet-ropes"]);
+});
+
+// Hand-written Library art descriptions and whole A–Z titles (search pages, 15 Dec 2026).
+test("hand-written art descriptions belong to a page and are whole sentences within 158 characters", () => {
+  for (const [page, d] of Object.entries(ART_DESCRIPTIONS)) {
+    assert.ok(LIBRARY_SHARE_PICTURES.has(`art/${page}`), `${page} is not a Library art page`);
+    assert.ok(d.length <= 158, `${page}: ${d.length} characters`);
+    assert.match(d, /[.!?]$/, `${page} ends mid-sentence`);
+  }
+});
+
+test("hand-written A–Z titles fit with the short site name", () => {
+  for (const [slug, t] of Object.entries(SEARCH_TITLES)) {
+    assert.ok(t.length + " | Night Fever".length <= 65, `${slug}: ${t.length} characters`);
+    assert.ok(!t.includes("…"), `${slug} is cut`);
+  }
 });

@@ -236,6 +236,11 @@ export const EPISODE_SEARCH_DESCRIPTIONS: Record<string, string> = {
   // Style Summit 00:13:32, Club USA 00:21:53, Traver Rains 00:45:57.
   s04e08:
     "Richie Rich, the San Francisco club kid Michael Alig flew in for the Style Summit: the Ice Capades, Club USA, Hotel 17 and Heatherette with Traver Rains.",
+  // Search pages, 15 Dec 2026 (Search Console 7-13 Dec): "michelle visage house of magnifique" 25 impressions, no click -
+  // the blurb never named her ballroom house. House of Magnifique 00:13:08, Love Ball 00:31:00, Seduction 00:35:52,
+  // RuPaul from 00:00:36.
+  s02e01:
+    "Michelle Visage, Drag Race judge, on the House of Magnifique and her first ball, voguing at the Love Ball, Seduction's hit and meeting RuPaul.",
 };
 
 /** Library film/TV pages whose searchers ask a question the page answers (search pages, 9 Dec 2026: "when did rhony
@@ -277,6 +282,23 @@ export function siteTitle(mains: string | string[], max = 65): string {
 export const ART_TITLES: Record<string, string> = {
   "tunnel-club-she-with-john-sex-haoui-montaug-and-david-burns-card-tunnel-1987":
     "Club She card, Tunnel 1987 – John Sex, Haoui Montaug, David Burns",
+  // Search pages, 15 Dec 2026: Google clicks 7-13 Dec, but the title read "Party for Werner Herzog's Where The Green Ants
+  // Dream · Card with Envelope, Area, 5 Feb 1985" - the kind part in the middle, the year at the very end.
+  "area-party-for-werner-herzog-s-where-the-green-ants-dream-card-with-envelope-are":
+    "Werner Herzog party card, Area 1985 – Where the Green Ants Dream",
+};
+
+/** Library art pages that Google sends visitors to, whose description only repeated the title ("Area: Party for Werner
+ *  Herzog's Where The Green Ants Dream, Card with Envelope. Who made it and what the Night Fever guests said about it.").
+ *  What the piece is and when, in whole sentences, under 158 (search pages, 15 Dec 2026). Only what the piece and its
+ *  dealer listing say - no guess at who made it. */
+export const ART_DESCRIPTIONS: Record<string, string> = {
+  // Where the Green Ants Dream: Werner Herzog's 1984 film (Cannes 1984). Card + envelope, Gallery 98, 5 Feb 1985.
+  "area-party-for-werner-herzog-s-where-the-green-ants-dream-card-with-envelope-are":
+    "Area's invitation card, with its envelope, to the club's 5 February 1985 party for Werner Herzog's film Where the Green Ants Dream - and Area on Night Fever.",
+  // Gallery 98's card, dated 1991; the page doesn't say more about the screening, so neither does this.
+  "limelight-dancing-into-pride-weekend-with-the-one-nation-under-god-screening-car":
+    "A 1991 Limelight club card: Dancing into Pride Weekend, with a screening of One Nation Under God - and what Night Fever guests remember of the Limelight.",
 };
 
 /** "Sweet Charity (1969) – film", "The Real Housewives of New York City (2008) – TV show": longest first, for siteTitle. */
