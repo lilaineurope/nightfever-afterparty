@@ -207,7 +207,15 @@ const HAND_PLACED: EventPlace[] = [
   { event: "Expressionism", at: "Berlin" },
   { event: "Versace fashion show in Milan", at: "Milan" },
   { event: "Manila International Film Festival", at: "Manila Film Center" },
+  { event: "HEARD•NY", at: "Grand Central" }, // Vanderbilt Hall, 2013 (living people baseline, run 15 Dec 2026)
   // ...and at well-known venues that have no card of their own yet, on their own coordinates
+  {
+    event: "Nick Cave: Forothermore",
+    at: "Solomon R. Guggenheim Museum",
+    lat: 40.783,
+    lng: -73.959,
+    area: "Upper East Side",
+  },
   {
     event: "Ross Bleckner at the Guggenheim",
     at: "Solomon R. Guggenheim Museum",
