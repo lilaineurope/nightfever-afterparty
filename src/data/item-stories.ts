@@ -159,7 +159,10 @@ const HAND: Record<string, ItemStory> = {
     sources: ["Raja's Wikipedia page", "S06E04 AFTERPARTY references", "Our Library publications (no reviews or mentions yet)"],
   },
   // Top Google search pages, round 3 (Lisa, 28 Nov 2026: "do all 1-5"). Howie Pyro's records: the sleeves and credits on
-  // Discogs; Nations: Gallery 98's copy of the issue; The Death of Downtown: the episodes (no copy of the article found online).
+  // Discogs; Nations: Gallery 98's copy of the issue; The Death of Downtown: the episodes; issue, volume and pages from the
+  // New York Times (28 Apr 1987, "last week"), Kyle Gann's Voice bibliography (28 Apr 1987 = Vol. XXXII No. 17) and the Intellect
+  // book citation (pp. 15-20) - no picture of the real front page found online (15 Dec 2026: Google Books' Voice run skips
+  // Mar 1987-Sep 1989, Internet Archive, eBay, WorthPoint, villagevoice.com).
   blessed: {
     intro:
       "Howie Pyro's teenage punk band, playing CBGB, Max's Kansas City and the first nights of Club 57. Their one single came out on Daven Records in 1979.",
@@ -339,7 +342,7 @@ const HAND: Record<string, ItemStory> = {
       "Michael Musto's cover story in the Village Voice, written after Andy Warhol died in February 1987: with the scene's centrepiece gone, the clubs and the excitement were dying.",
     reviews: [],
     facts: [
-      { label: "In", value: "The Village Voice, 1987, as the cover story (the exact issue isn't online)" },
+      { label: "In", value: "The Village Voice, 28 April 1987 (Vol. XXXII No. 17), the cover story, pages 15-20" },
       { label: "Written by", value: "Michael Musto" },
       { label: "After", value: "Andy Warhol's death, 22 February 1987" },
       { label: "It said", value: "Yuppies and the bridge-and-tunnel crowd were taking over, the press was drying up, and the VIP-room moment at Area was past" },
@@ -353,7 +356,7 @@ const HAND: Record<string, ItemStory> = {
       { when: "On the show", what: "James to Eric Goode: Warhol's death brought about the death of downtown, and everyone went to their separate corners.", source: "S03E06", episode: "s03e06", time: "00:34:11" },
       { when: "On the show", what: "James: Michael Alig and the club kids came in to fill the vacuum.", source: "S06E01", episode: "s06e01", time: "00:29:58" },
     ],
-    sources: ["Night Fever S01E02, S03E06 and S06E01", "Our Library publications"],
+    sources: ["Night Fever S01E02, S03E06 and S06E01", "The New York Times, 28 April 1987 (Notes on Fashion)", "Our Library publications"],
   },
   // S05E09 Screamin' Rachael Cain (27 Nov 2026)
   "z-factor-and-jesse-saunders-fantasy": {
