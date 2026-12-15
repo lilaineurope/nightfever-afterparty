@@ -481,7 +481,7 @@ function MapPage() {
                 ))}
               </ul>
               <p className="mt-5 text-sm text-muted-foreground">
-                Do you know where one of them was? Tell me and we bring it home together.
+                Do you know where one of them was? <TellMe about="Where a lost place was" /> and we bring it home together.
               </p>
               <Link
                 to="/contact"
