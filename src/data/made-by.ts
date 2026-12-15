@@ -552,6 +552,53 @@ const WROTE_FOR: [string, string, MadeRole, number?][] = [
 ];
 for (const [who, paper, role, year] of WROTE_FOR) (MADE_BY[paper] ??= []).push(m(who, role, year));
 
+// Living people baseline, run 15 Dec 2026 (daily patch): the work these pages tell, as tiles in their work box. Sources:
+// Wikipedia (Kate Moss: Corinne Day's "The 3rd Summer of Love" for The Face, 1990, at 16; Calvin Klein from 1992, first with
+// Mark Wahlberg; 30 British Vogue covers. Tracey Norman (Tracey Africa): Irving Penn for Vogue Italia, 1975; the Clairol Born
+// Beautiful box; the House of Africa from 1990, later its mother; Clairol's Nice 'n Easy campaign, 2016. Anna Wintour:
+// Harper's & Queen 1970, Harper's Bazaar 1975, New York magazine 1981, Vogue's editor-in-chief from 1988, Condé Nast's artistic
+// director 2013 and chief content officer 2020; the Met Gala. Tony Defries: MainMan 1972, Bowie, Mott the Hoople; MainMan paid
+// for Hunky Dory before RCA signed Bowie. Philip Glass: Einstein on the Beach with Robert Wilson, 1976. Philip Sallon: Planets,
+// 1981, his first club, Boy George DJing; he narrates Taboo, 2002. Ian Schrager: Studio 54, Morgans 1984, Royalton 1988,
+// Paramount 1990, Delano 1995); Fashionista 2018 (Elizabeth Saltzman: PR at Giorgio Armani, Polly Mellen's assistant at Vogue,
+// Vanity Fair's fashion director); and the episodes (Zaldy on Kate's early i-D shoot S04E04; Zaldy and Mathu's House of Donna
+// Karan at the Love Ball S04E04; Elizabeth organised the Oprah show S06E07; Philip Glass at the Mudd Club; Eric Goode on the
+// Palladium S03E06).
+const RUN_15DEC: [string, string, MadeRole, number?][] = [
+  ["Kate Moss", "The Face", "Shot by Corinne Day at 16, 'The 3rd Summer of Love'", 1990],
+  ["Kate Moss", "Calvin Klein Inc.", "The face of its campaigns, first with Mark Wahlberg", 1992],
+  ["Kate Moss", "Vogue magazine", "On 30 British Vogue covers"],
+  ["Kate Moss", "i-D", "An early shoot, with Zaldy"],
+  ["Tracey Africa", "Vogue Italia", "Photographed by Irving Penn", 1975],
+  ["Tracey Africa", "Clairol", "On the Born Beautiful box; the face of Nice 'n Easy in 2016"],
+  ["Tracey Africa", "House of Africa", "Joined it in 1990, later its mother", 1990],
+  ["Elizabeth Saltzman", "Vanity Fair", "Fashion director"],
+  ["Elizabeth Saltzman", "Vogue magazine", "Polly Mellen's assistant, then an editor"],
+  ["Elizabeth Saltzman", "Armani", "Did its PR"],
+  ["Elizabeth Saltzman", "The club crowd on The Oprah Winfrey Show", "Organised it"],
+  ["Donna Karan", "Love Ball", "The House of Donna Karan, walked by Zaldy and Mathu", 1989],
+  ["Anna Wintour", "Harper's & Queen", "Editorial assistant, her first job", 1970],
+  ["Anna Wintour", "Harper's Bazaar", "Junior fashion editor", 1975],
+  ["Anna Wintour", "New York magazine", "Fashion editor", 1981],
+  ["Anna Wintour", "Vogue magazine", "Editor-in-chief since 1988", 1988],
+  ["Anna Wintour", "Condé Nast", "Artistic director from 2013, chief content officer from 2020", 2013],
+  ["Anna Wintour", "Met Gala", "Chairs it, since 1995", 1995],
+  ["Tony DeFries", "Mainman", "Started it", 1972],
+  ["Tony DeFries", "David Bowie – Hunky Dory", "Paid for it through MainMan, before RCA", 1971],
+  ["Tony DeFries", "Ziggy Stardust and the Spiders from Mars", "Bowie's manager", 1972],
+  ["Tony DeFries", "Mott the Hoople", "Managed them", 1971],
+  ["Philip Glass", "Einstein on the Beach", "Wrote the music, with Robert Wilson", 1976],
+  ["Philip Sallon", "Planets", "Ran it, his first club, Boy George on the decks", 1981],
+  ["Philip Sallon", "Taboo the Musical", "In the story: the narrator is him", 2002],
+  ["Ian Schrager", "Studio 54", "Opened it, with Steve Rubell", 1977],
+  ["Ian Schrager", "Palladium", "Opened it, with Steve Rubell", 1985],
+];
+for (const [who, work, role, year] of RUN_15DEC) (MADE_BY[work] ??= []).push(m(who, role, year));
+(MADE_BY["Mudd Club"] ??= []).push(place("Philip Glass", "Played there, then came back as a regular", 1980));
+(MADE_BY["Royalton Hotel"] ??= []).push(place("Ian Schrager", "Opened it, with Steve Rubell", 1988));
+(MADE_BY["Paramount Hotel"] ??= []).push(place("Ian Schrager", "Opened it, with Steve Rubell", 1990));
+(MADE_BY["The Delano"] ??= []).push(place("Ian Schrager", "Opened it", 1995));
+
 // Living people baseline, run 14 Dec 2026 (daily patch): the work these pages tell, as tiles in their work box. Sources:
 // Wikipedia (Lady Gaga: The Monster Ball Tour 2009-11; Bob Colacello: Interview's editor from 1971 to 1983, writing for Vanity
 // Fair from 1984, special correspondent since 1993; Steven Meisel: Madonna's Sex 1992, Italian Vogue's covers and main
@@ -778,7 +825,7 @@ for (const [who, work, role, year] of RUN_10DEC) (MADE_BY[work] ??= []).push(m(w
  *  same box without a link, in the newsstand look (no "not on the show yet" label since 14 Dec 2026). Only works the person's own page already names. */
 export type OtherWork = {
   title: string;
-  kind: "Book" | "Film" | "TV" | "Music" | "Magazine" | "Column" | "Event" | "Play" | "Club" | "Photo" | "Art" | "Place";
+  kind: "Book" | "Film" | "TV" | "Music" | "Magazine" | "Column" | "Event" | "Play" | "Club" | "Photo" | "Art" | "Place" | "Fashion";
   role: MadeRole;
   year?: number | undefined;
   /** Gets an A–Z card and page of its own in this category, though no guest has dropped it yet (Lisa, 27 Nov 2026, Dean
@@ -969,6 +1016,38 @@ export const OTHER_WORKS: Record<string, OtherWork[]> = {
     { title: "Screamin' Rachael – 'Give Me My Freedom (Murder in Clubland)'", kind: "Music", role: "Sang it" }, // S05E09
     { title: "Screamin' Rachael – 'The Real Thing'", kind: "Music", role: "Sang it" }, // S05E09: video shot at the World
     { title: "Trax Records", kind: "Music", role: "Runs it" },
+  ],
+  // Living people baseline, run 15 Dec 2026 (rule 6: a work their page names, without a page yet, gets one on its kind's
+  // baseline). Facts: Wikipedia (Nick Cave (artist): Soundsuits from 1992, over 500; HEARD•NY with Ailey dancers in Grand
+  // Central's Vanderbilt Hall, 2013, Creative Time and MTA Arts for Transit; Forothermore, MCA Chicago 2022 then the Guggenheim
+  // 18 Nov 2022 to 10 Apr 2023; MTA Arts & Design: the Times Sq-42 St mosaics, 2022. Kate Moss: Topshop, 1 May 2007; Primal Scream's
+  // Some Velvet Morning. Donna Karan: her own label 1984, first collection 1985; DKNY 1988; Urban Zen 2007. Anna Wintour: The
+  // September Issue, R.J. Cutler, 2009. Philip Glass: Koyaanisqatsi and Glassworks, 1982. Philip Sallon: the Mud Club, January
+  // 1983 to 1996, opened with Malcolm McLaren. Ian Schrager: Morgans 1984, Public Hotel New York 7 June 2017).
+  "Nick Cave (artist)": [
+    { title: "Soundsuits", kind: "Art", role: "Made them, more than 500 since 1992", year: 1992 },
+    { title: "HEARD•NY", kind: "Event", role: "Made it, with Ailey dancers, in Grand Central", year: 2013, card: "Event" },
+    { title: "Nick Cave: Forothermore", kind: "Event", role: "His first retrospective, at the Guggenheim", year: 2022, card: "Event" },
+    { title: "Each One, Every One, Equal All", kind: "Art", role: "His Soundsuit mosaics in the Times Square subway, for the MTA", year: 2022 },
+  ],
+  "Kate Moss": [
+    { title: "Primal Scream – 'Some Velvet Morning'", kind: "Music", role: "Sang it, with Bobby Gillespie", year: 2003, card: "Music" },
+    { title: "Kate Moss for Topshop", kind: "Fashion", role: "Designed it", year: 2007 },
+  ],
+  "Donna Karan": [
+    { title: "Donna Karan New York", kind: "Fashion", role: "Started it: Seven Easy Pieces", year: 1985 },
+    { title: "DKNY", kind: "Fashion", role: "Started it", year: 1988 },
+    { title: "Urban Zen", kind: "Fashion", role: "Started it", year: 2007 },
+  ],
+  "Anna Wintour": [{ title: "The September Issue", kind: "Film", role: "The film follows her and Vogue", year: 2009, card: "Film" }],
+  "Philip Glass": [
+    { title: "Koyaanisqatsi", kind: "Film", role: "Wrote the music", year: 1982, card: "Film" },
+    { title: "Philip Glass – Glassworks", kind: "Music", role: "Made it", year: 1982, card: "Music" },
+  ],
+  "Philip Sallon": [{ title: "Mud Club (London)", kind: "Club", role: "Started it, with Malcolm McLaren; ran it to 1996", year: 1983 }],
+  "Ian Schrager": [
+    { title: "Morgans Hotel", kind: "Place", role: "Opened it, with Steve Rubell, his first hotel", year: 1984 },
+    { title: "Public Hotel New York", kind: "Place", role: "Opened it", year: 2017 },
   ],
   // Living people baseline, run 14 Dec 2026 (rule 6: a work their page names, without a page yet, gets one on its kind's
   // baseline). Facts: Wikipedia (The Fame; A Star Is Born (2018 film); Billy Idol's White Wedding (song) and Rebel Yell

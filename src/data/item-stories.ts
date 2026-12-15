@@ -1031,6 +1031,96 @@ const HAND: Record<string, ItemStory> = {
     since: [],
     sources: ["Wikipedia: Taboo (musical)", "Playbill: Taboo ends Broadway run Feb. 8 after 100 performances", "Our Library publications (no reviews or mentions yet)"],
   },
+  // Living people baseline, run 15 Dec 2026 (rule 6: a work without a page gets one on its kind's baseline). Facts from
+  // Wikipedia (Nick Cave (artist), Some Velvet Morning, The September Issue, Koyaanisqatsi, Glassworks (composition)), the
+  // Guggenheim, MTA Arts & Design and the Official Charts Company.
+  "heard-ny": {
+    intro: "Nick Cave's 2013 piece in Grand Central Terminal: thirty colourful horses made of raffia, each worn by two dancers from the Ailey School, grazed and then danced in Vanderbilt Hall twice a day, for the station's 100th birthday.",
+    reviews: [],
+    facts: [
+      { label: "When", value: "March 2013" },
+      { label: "Where", value: "Vanderbilt Hall, Grand Central Terminal, New York" },
+      { label: "Presented by", value: "Creative Time and MTA Arts for Transit, for Grand Central's centennial" },
+      { label: "Danced by", value: "Sixty dancers from the Ailey School, two in every horse Soundsuit" },
+    ],
+    inIt: [{ name: "Nick Cave (artist)" }],
+    since: [],
+    sources: ["Wikipedia: Nick Cave (artist)", "Creative Time: HEARD•NY", "Our Library publications (no reviews or mentions yet)"],
+  },
+  "nick-cave-forothermore": {
+    intro: "Nick Cave's first big museum retrospective: thirty years of Soundsuits, sculptures and films about race, loss and joy. It opened at the Museum of Contemporary Art Chicago and came to the Guggenheim in New York.",
+    reviews: [],
+    facts: [
+      { label: "Chicago", value: "Museum of Contemporary Art Chicago, 14 May to 2 October 2022" },
+      { label: "New York", value: "Solomon R. Guggenheim Museum, 18 November 2022 to 10 April 2023" },
+      { label: "In it", value: "Soundsuits from 1992 on, sculptures, and his videos" },
+    ],
+    inIt: [{ name: "Nick Cave (artist)" }],
+    since: [],
+    sources: ["Wikipedia: Nick Cave (artist)", "Solomon R. Guggenheim Museum: Nick Cave: Forothermore", "Our Library publications (no reviews or mentions yet)"],
+  },
+  "primal-scream-some-velvet-morning": {
+    intro: "Lee Hazlewood's 1967 duet, covered by Primal Scream with Kate Moss singing Nancy Sinatra's part. It was on their 2002 album Evil Heat, and a new version came out as a single in 2003.",
+    reviews: [],
+    facts: [
+      { label: "Single out", value: "November 2003, UK number 44" },
+      { label: "First on", value: "Evil Heat (2002)" },
+      { label: "Written by", value: "Lee Hazlewood" },
+      { label: "Sung by", value: "Bobby Gillespie and Kate Moss" },
+      { label: "Also on", value: "Dirty Hits (2003), Primal Scream's best-of" },
+    ],
+    inItLabel: "By",
+    inIt: [{ name: "Kate Moss" }],
+    since: [],
+    sources: ["Wikipedia: Some Velvet Morning", "Official Charts Company: Primal Scream, Some Velvet Morning", "Our Library publications (no reviews or mentions yet)"],
+  },
+  "september-issue": {
+    intro: "R.J. Cutler's 2009 documentary from inside Vogue, following Anna Wintour and her creative director Grace Coddington while they make the September 2007 issue, the biggest of the year.",
+    reviews: [],
+    facts: [
+      { label: "Out", value: "16 January 2009 (Sundance); in US cinemas 28 August 2009" },
+      { label: "Directed by", value: "R.J. Cutler" },
+      { label: "Produced by", value: "Eliza Hindmarch, Sadia Shepard and R.J. Cutler" },
+      { label: "Released by", value: "Roadside Attractions" },
+      { label: "Running time", value: "90 minutes" },
+    ],
+    inIt: [
+      { name: "Anna Wintour", note: "Vogue's editor-in-chief" },
+      { name: "Grace Coddington", note: "Vogue's creative director" },
+    ],
+    since: [],
+    sources: ["Wikipedia: The September Issue", "Our Library publications (no reviews or mentions yet)"],
+  },
+  "koyaanisqatsi": {
+    intro: "Godfrey Reggio's 1982 film without words: America's land and cities in slow motion and time-lapse, cut to Philip Glass's music. Its title is a Hopi word for life out of balance.",
+    reviews: [],
+    facts: [
+      { label: "Out", value: "October 1982 (New York Film Festival); in cinemas April 1983" },
+      { label: "Directed and produced by", value: "Godfrey Reggio" },
+      { label: "Music by", value: "Philip Glass" },
+      { label: "Filmed by", value: "Ron Fricke" },
+      { label: "Presented by", value: "Francis Ford Coppola" },
+      { label: "Running time", value: "86 minutes" },
+    ],
+    inItLabel: "Made by",
+    inIt: [{ name: "Philip Glass", note: "the music" }],
+    since: [],
+    sources: ["Wikipedia: Koyaanisqatsi", "Our Library publications (no reviews or mentions yet)"],
+  },
+  "philip-glass-glassworks": {
+    intro: "Philip Glass's 1982 record of six short pieces, Opening to Closing, written, as he said, to bring his music to a wider audience. It was made for the new Walkman, and mixed for headphones.",
+    reviews: [],
+    facts: [
+      { label: "Out", value: "1982, on LP and cassette (CBS)" },
+      { label: "Pieces", value: "'Opening', 'Floe', 'Islands', 'Rubric', 'Façades', 'Closing'" },
+      { label: "Played by", value: "The Philip Glass Ensemble" },
+      { label: "Since", value: "The headphone mix came out again digitally in 2016" },
+    ],
+    inItLabel: "By",
+    inIt: [{ name: "Philip Glass" }],
+    since: [],
+    sources: ["Wikipedia: Glassworks (composition)", "Our Library publications (no reviews or mentions yet)"],
+  },
   // Living people baseline, run 14 Dec 2026 (rule 6: a work without a page gets one on its kind's baseline).
   "lady-gaga-the-fame": {
     intro: "Lady Gaga's first album, 2008, made with RedOne, Martin Kierszenbaum and Rob Fusari. 'Just Dance' and 'Poker Face' went to number one in the US, the UK and Australia, and the album won the Grammy for Best Electronic/Dance Album.",

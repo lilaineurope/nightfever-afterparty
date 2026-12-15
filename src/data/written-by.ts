@@ -47,6 +47,11 @@ export const WRITTEN_BY: WrittenBy[] = [
   { name: "Leigh Bowery – Tate Modern", title: "Leigh Bowery", by: "Fiontán Moran", with: "(ed.), Tate Modern", role: "Edited it", about: "Leigh Bowery", year: 2025, publisher: "Tate Publishing", isbn: "9781849769587", inPrint: true },
   { name: "Dress Up Leigh Bowery", title: "Dress Up Leigh Bowery: A Paper Doll Book", by: "Nicola Rainbird", with: "(Nicola Bowery), illustrated by Daniel Clarke", role: "Wrote it", about: "Leigh Bowery", year: 2025, publisher: "Smith Street Books", isbn: "9781923239234", inPrint: true },
   { name: "Leigh Bowery: Performative Costuming and Live Art", title: "Leigh Bowery: Performative Costuming and Live Art", by: "Sofia Vranou", role: "Wrote it", about: "Leigh Bowery", year: 2025, publisher: "Intellect", isbn: "9781835951132", inPrint: true },
+  // Living people baseline, run 15 Dec 2026 (rule 6: a work their page names gets a page). First editions, Wikipedia and the
+  // publishers: Kate Moss's own book of pictures of her, made with Fabien Baron and Jess Hallett (Rizzoli, 2012), Donna Karan's memoir (2015) and Philip Glass's memoir (2015).
+  { name: "Kate: The Kate Moss Book", title: "Kate: The Kate Moss Book", by: "Kate Moss", with: "with Fabien Baron and Jess Hallett", role: "Edited it", year: 2012, publisher: "Rizzoli" },
+  { name: "My Journey (Donna Karan)", title: "My Journey", by: "Donna Karan", role: "Wrote it", year: 2015, publisher: "Ballantine Books" },
+  { name: "Words Without Music", title: "Words Without Music: A Memoir", by: "Philip Glass", role: "Wrote it", year: 2015, publisher: "Liveright" },
   // Living people baseline, run 14 Dec 2026 (rule 6: a work their page names gets a page). First editions, Wikipedia and Open
   // Library: Patti Smith's memoir of her years with Robert Mapplethorpe (National Book Award 2010), Richard Hell's
   // autobiography, Billy Idol's autobiography, Norma Kamali's memoir, Bob Colacello's book of his photographs 1976-82 and his

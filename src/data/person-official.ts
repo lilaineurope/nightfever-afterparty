@@ -9,6 +9,7 @@ import type { OfficialSite } from "@/data/memoriam-official";
 export const PERSON_OFFICIAL: Record<string, OfficialSite> = {
   "angie-bowie": { name: "Angie Bowie", href: "https://angiebowie.net/", about: "Angie Bowie's own website." },
   "ann-magnuson": { name: "Ann Magnuson", href: "https://annmagnuson.com/", about: "Ann Magnuson's own website." },
+  "donna-karan": { name: "Urban Zen", href: "https://www.urbanzen.com/", about: "Urban Zen, Donna Karan's own label and foundation.", heading: "Donna's official site" },
   "bebe-buell": { name: "Bebe Buell", href: "https://www.bebebuell.org/", about: "Bebe Buell's own website." },
   "bianca-del-rio": { name: "Bianca Del Rio", href: "https://www.thebiancadelrio.com/", about: "Tour dates, tickets and her shop." },
   "billy-idol": { name: "Billy Idol", href: "https://billyidol.net/", about: "Billy Idol's official site: news, tour dates and music." },
@@ -42,6 +43,7 @@ export const PERSON_OFFICIAL: Record<string, OfficialSite> = {
   "nick-egan": { name: "Nick Egan", href: "https://www.nickegan.com/", about: "Nick Egan's own website." },
   "nikki-haskell": { name: "Nikki Haskell", href: "https://nikkihaskell.com/", about: "Nikki Haskell's own website." },
   "nora-burns": { name: "Nora Burns", href: "http://www.noraburns.net/", about: "Nora Burns's own website." },
+  "philip-glass": { name: "Philip Glass", href: "https://philipglass.com/", about: "Philip Glass's official site: news, concerts and recordings." },
   "patricia-field": { name: "Patricia Field", href: "https://patriciafield.com/", about: "Patricia Field's own website." },
   "patti-smith": { name: "Patti Smith", href: "https://www.pattismith.net/", about: "Patti Smith's official site: news, dates and her writing." },
   "richard-hell": { name: "Richard Hell", href: "http://www.richardhell.com/", about: "Richard Hell's own website." },
