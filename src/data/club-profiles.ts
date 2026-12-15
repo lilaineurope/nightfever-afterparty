@@ -543,7 +543,7 @@ export const CLUB_PROFILES: Record<string, ClubProfile> = {
       ["1982", "RuPaul plays his first New York show there; John Jesurun starts his serial play Chang in a Void Moon"],
       ["1985", "Pyramid performer Lady Bunny hosts the first Wigstock in Tompkins Square Park"],
       ["Mid-80s", "Whispers, the Sunday gay party, is the night to be at the Pyramid"],
-      ["1990", "Linda Simpson and DJ Danny Johnson start their Wednesday party, Bunny hosting"],
+      ["1990", "Linda Simpson and DJ Dany Johnson start their Wednesday party, Bunny hosting"],
       ["1992-95", "ANOHNI's Blacklips Performance Cult plays every Monday at midnight"],
       ["2020", "The Pyramid closes during the pandemic"],
     ],

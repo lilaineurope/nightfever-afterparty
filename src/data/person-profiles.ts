@@ -4674,4 +4674,103 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
     also: { heading: "Married to", names: ["Peppo Vanini"] },
     said: [],
   },
+  // Story-name pages batch 3, living (daily run 15 Dec 2026). No guest names any of them on the show (all 63 transcripts
+  // searched; "Mr. Blackwell" in S02E05 is the designer), so no quote walls. Videos and playlists still to find.
+  // Carine Roitfeld - Wikipedia "Carine Roitfeld" (read 15 Dec 2026; CR Fashion Book issue 28, spring 2026). Named in our
+  // Mario Testino story (the Gucci campaigns with Tom Ford).
+  "carine-roitfeld": {
+    story:
+      "The Paris stylist and editor behind the sharp, sexy Gucci of the 1990s with Tom Ford and Mario Testino, then ten years editor of Vogue Paris, then her own magazine, CR Fashion Book.",
+    timeline: [
+      ["1954", "Born in Paris on 19 September"],
+      ["1970s", "Starts as a model at 18, then styles and writes for French Elle"],
+      ["Mid-1990s", "The Gucci campaigns with Tom Ford and Mario Testino"],
+      ["2001", "Editor-in-chief of Vogue Paris"],
+      ["2011", "Leaves Vogue Paris"],
+      ["2012", "Starts CR Fashion Book"],
+      ["2026", "CR Fashion Book reaches issue 28"],
+    ],
+    liftedUp: [],
+    rooms: ["Paris"],
+    also: { heading: "On the Gucci campaigns", names: ["Tom Ford", "Mario Testino"] },
+    said: [],
+  },
+  // Chaka Khan - Wikipedia "Chaka Khan" (read 15 Dec 2026); Grammy Lifetime Achievement Award (AP, 1 Feb 2026); Chakzilla
+  // with Sia (Chicago Sun-Times, 16 Sep 2026). Named in our Whitney Houston story (Whitney sang backing for her).
+  "chaka-khan": {
+    story:
+      "The Chicago queen of funk, from Rufus to I'm Every Woman and I Feel for You. A teenage Whitney Houston sang backing vocals for her, and later took I'm Every Woman back up the charts.",
+    timeline: [
+      ["1953", "Born Yvette Marie Stevens in Chicago on 23 March"],
+      ["1974", "Tell Me Something Good with Rufus"],
+      ["1978", "I'm Every Woman, her first solo single"],
+      ["Late 1970s", "Whitney Houston sings backing vocals for her"],
+      ["1984", "I Feel for You, with Melle Mel's rap and Stevie Wonder's harmonica"],
+      ["1993", "Whitney's I'm Every Woman, from The Bodyguard"],
+      ["2023", "Into the Rock and Roll Hall of Fame"],
+      ["2026", "A Grammy Lifetime Achievement Award, and Chakzilla, her album with Sia"],
+    ],
+    liftedUp: [],
+    rooms: ["Chicago"],
+    also: { heading: "Sang behind her", names: ["Whitney Houston"] },
+    said: [],
+  },
+  // Chris Blackwell - Wikipedia "Chris Blackwell" (read 15 Dec 2026, alive, 88). Named in our Mark Kamins story (A&R at Island
+  // for him); also on our Bob Marley and Grace Jones Nightclubbing pages.
+  "chris-blackwell": {
+    story:
+      "The founder of Island Records, who took Bob Marley to the world, made Grace Jones a disco and new wave star at his Compass Point Studios, and gave Mark Kamins his A&R job.",
+    timeline: [
+      ["1937", "Born in London on 22 June; grows up partly in Jamaica"],
+      ["1959", "Starts Island Records in Jamaica"],
+      ["1964", "Millie Small's My Boy Lollipop"],
+      ["1973", "Catch a Fire, Bob Marley and the Wailers on Island"],
+      ["1977", "Builds Compass Point Studios in Nassau, the Bahamas"],
+      ["1979", "Mark Kamins works A&R at Island for him"],
+      ["1981", "Produces Grace Jones's Nightclubbing at Compass Point"],
+      ["1989", "Sells Island"],
+      ["2022", "The Islander, his memoir"],
+    ],
+    liftedUp: [],
+    rooms: ["Compass Point Studios", "Jamaica"],
+    also: { heading: "On his label", names: ["Bob Marley", "Grace Jones", "Mark Kamins"] },
+    said: [],
+  },
+  // David Fincher - Wikipedia "David Fincher" (read 15 Dec 2026); Netflix Tudum on The Further Mis-Adventures of Cliff Booth
+  // (2026). Named in our Naomi Campbell story (Freedom! '90).
+  "david-fincher": {
+    story:
+      "The director who made the supermodel video: George Michael's Freedom! '90, with Naomi Campbell, Linda Evangelista, Christy Turlington, Cindy Crawford and Tatjana Patitz. Before Se7en and Fight Club, he made Madonna's Vogue.",
+    timeline: [
+      ["1962", "Born in Denver on 28 August"],
+      ["1986", "Co-founds Propaganda Films"],
+      ["1989", "Madonna's Express Yourself"],
+      ["1990", "Madonna's Vogue, and George Michael's Freedom! '90 with five supermodels"],
+      ["1995", "Se7en"],
+      ["1999", "Fight Club"],
+      ["2010", "The Social Network"],
+      ["2026", "The Further Mis-Adventures of Cliff Booth, with Brad Pitt"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    also: { heading: "In Freedom! '90", names: ["Naomi Campbell", "Linda Evangelista", "Christy Turlington", "Cindy Crawford", "George Michael"] },
+    said: [],
+  },
+  // David Gwinnutt - Wikipedia "David Gwinnutt" (read 15 Dec 2026); National Portrait Gallery, "Trojan; Leigh Bowery". Named
+  // in our Trojan story (his 1983 photograph of Trojan and Leigh Bowery). Alive: no death report found - an assumption.
+  "david-gwinnutt": {
+    story:
+      "The London photographer of the 1980s art and club scene. His 1983 picture of Trojan and Leigh Bowery at their Whitechapel flat is in the National Portrait Gallery, with twenty more of his portraits.",
+    timeline: [
+      ["1961", "Born"],
+      ["1983", "Photographs Trojan and Leigh Bowery at their flat in Whitechapel"],
+      ["1980s", "Photographs London's art and club scene: artists, writers and club faces"],
+      ["2000", "The Visitor, his 1980s and 90s portraits, at the Fine Art Society"],
+      ["2017", "Before We Were Men, his first solo display at the National Portrait Gallery, and his book The White Camera Diaries"],
+    ],
+    liftedUp: [],
+    rooms: ["London"],
+    also: { heading: "In front of his camera", names: ["Trojan", "Leigh Bowery"] },
+    said: [],
+  },
 };
