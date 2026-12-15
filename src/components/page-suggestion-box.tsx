@@ -3,6 +3,7 @@ import { useServerFn } from "@tanstack/react-start";
 import { useEffect, useRef, useState } from "react";
 import { sendToInbox } from "@/lib/web3forms";
 import { suggestForPage } from "@/lib/page-suggestions.functions";
+import { SUGGEST_EVENT, SUGGEST_FIELD_ID, SUGGEST_ID, type SuggestDetail } from "@/components/tell-me";
 
 // "Got a suggestion for this page?" - the last box on every page (Lisa, 24 Nov 2026: "every page should have a suggestion
 // box in the bottom - the request then will know from which page exactly this suggestion comes from - do that to all pages
@@ -33,6 +34,25 @@ export function PageSuggestionBox({ className = "", notFound = false }: { classN
   const [state, setState] = useState<"idle" | "sending" | "sent" | "error">("idle");
   const [problem, setProblem] = useState("");
   const opened = useRef(Date.now());
+  // A <TellMe> link on the page (src/components/tell-me.tsx) asks the box to open for a note: the cursor goes into the text
+  // field and `about` (what the line asked, e.g. "Who made the art") shows as a tag and travels with the note.
+  const [about, setAbout] = useState("");
+  const [focusAsk, setFocusAsk] = useState(0);
+  const field = useRef<HTMLTextAreaElement>(null);
+
+  useEffect(() => {
+    const ask = (e: Event) => {
+      setAbout((e as CustomEvent<SuggestDetail>).detail?.about ?? "");
+      setState((s) => (s === "sent" ? "idle" : s));
+      setFocusAsk((n) => n + 1);
+    };
+    window.addEventListener(SUGGEST_EVENT, ask);
+    return () => window.removeEventListener(SUGGEST_EVENT, ask);
+  }, []);
+
+  useEffect(() => {
+    if (focusAsk) field.current?.focus({ preventScroll: true });
+  }, [focusAsk]);
 
   // The page title is set by the route's head after it renders: read it once the page has settled, again on every move.
   useEffect(() => {
@@ -40,12 +60,15 @@ export function PageSuggestionBox({ className = "", notFound = false }: { classN
     read();
     const t = window.setTimeout(read, 400);
     setState((s) => (s === "sent" ? "idle" : s));
+    setAbout("");
     return () => window.clearTimeout(t);
   }, [pathname]);
 
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (message.trim().length < 3) return;
+    // What the "Tell me" line asked goes in front of the note, so Lisa knows which question it answers.
+    const note = about ? `[${about}] ${message.trim()}`.slice(0, 1000) : message;
     // Exactly where the visitor is right now: the path and any #anchor, without utm tags or ?me.
     const path = `${window.location.pathname}${window.location.hash}`;
     const pageTitle = notFound ? `Page not found: ${path}` : pageName(document.title);
@@ -53,7 +76,7 @@ export function PageSuggestionBox({ className = "", notFound = false }: { classN
     setProblem("");
     try {
       const res = await suggest({
-        data: { path, title: pageTitle, message, from, email, website: trap, elapsed: Date.now() - opened.current },
+        data: { path, title: pageTitle, message: note, from, email, website: trap, elapsed: Date.now() - opened.current },
       });
       if (!res.ok) {
         setProblem(res.message);
@@ -64,17 +87,18 @@ export function PageSuggestionBox({ className = "", notFound = false }: { classN
         // Heads-up to Lisa's inbox: which page, the suggestion, and the link to it on the moderation page.
         // Web3Forms uses "email" as reply-to, so Lisa can answer straight from her inbox when the visitor left one.
         void sendToInbox({
-          subject: `Suggestion on ${pageTitle || path}: ${message.trim().slice(0, 60)}${message.trim().length > 60 ? "…" : ""}`,
+          subject: `Suggestion on ${pageTitle || path}: ${note.trim().slice(0, 60)}${note.trim().length > 60 ? "…" : ""}`,
           box: "Suggestion for this page",
           page: `${window.location.origin}${path}`,
           page_title: pageTitle || "(no title)",
-          suggestion: message.trim(),
+          suggestion: note.trim(),
           from: from.trim() || "(no name given)",
           ...(email.trim() ? { email: email.trim() } : { reply: "(no email given)" }),
           see_all: `${window.location.origin}/guestbook/admin?page=${res.id}`,
         });
       }
       setState("sent");
+      setAbout("");
       setMessage("");
       setFrom("");
       setEmail("");
@@ -87,7 +111,7 @@ export function PageSuggestionBox({ className = "", notFound = false }: { classN
   const here = notFound ? `Page not found - ${pathname}` : title || pathname;
 
   return (
-    <section id="suggest" aria-labelledby="suggest-heading" className={`scroll-mt-20 ${className}`}>
+    <section id={SUGGEST_ID} aria-labelledby="suggest-heading" className={`scroll-mt-20 ${className}`}>
       <div className="w-full border-[3px] border-gold bg-card px-6 py-7 shadow-[8px_10px_0_var(--color-gold)] sm:px-8">
         <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
           <h2 id="suggest-heading" className="text-3xl leading-[0.95]">
@@ -111,16 +135,25 @@ export function PageSuggestionBox({ className = "", notFound = false }: { classN
           </div>
         ) : (
           <form onSubmit={submit} className="mt-5 space-y-2">
-            <label htmlFor="suggest-message" className="sr-only">Your suggestion for this page</label>
+            {about && (
+              <p className="flex items-center gap-2 text-xs">
+                <span className="bg-pink px-1.5 py-0.5 font-semibold uppercase tracking-wide text-pink-foreground">{about}</span>
+                <button type="button" onClick={() => setAbout("")} aria-label="Not about this" className="text-muted-foreground hover:text-pink">
+                  &times;
+                </button>
+              </p>
+            )}
+            <label htmlFor={SUGGEST_FIELD_ID} className="sr-only">{about ? `${about} - your answer` : "Your suggestion for this page"}</label>
             <textarea
-              id="suggest-message"
+              ref={field}
+              id={SUGGEST_FIELD_ID}
               required
               minLength={3}
               maxLength={1000}
               rows={3}
               value={message}
               onChange={(e) => setMessage(e.target.value)}
-              placeholder="Your suggestion for this page"
+              placeholder={about ? `${about}? Your answer here` : "Your suggestion for this page"}
               className={`${FIELD} resize-y`}
             />
             <div className="flex flex-col gap-2 sm:flex-row">

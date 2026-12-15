@@ -10,6 +10,7 @@ import type { Trailer } from "@/lib/library-item";
 import { pageHead, siteTitle, screenDescription, screenTitles, libraryPageLd, screenType, wordCut, SCREEN_SEARCH, fitDescription } from "@/lib/seo";
 import "@fontsource/covered-by-your-grace/400.css";
 import { QuoteName } from "@/components/quote-name";
+import { TellMe } from "@/components/tell-me";
 
 // One page per film or show on the Library's Moving Images shelves (Lisa, 24 Nov 2026: "do it like we did it with the
 // artwork list and pages - and instead the poster it would be the jukebox video bigger. info box who was involved, find as
@@ -462,7 +463,7 @@ const nobody = (v: ScreenPageView) => v.team.length + v.cast.length + v.support.
 function Nobody() {
   return (
     <p className="mt-3 text-sm text-muted-foreground">
-      Nothing we can check names who made it yet. Know who did? Tell me in the box at the bottom of the page.
+      Nothing we can check names who made it yet. Know who did? <TellMe about="Who made it" />.
     </p>
   );
 }

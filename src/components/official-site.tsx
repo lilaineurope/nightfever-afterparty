@@ -1,4 +1,5 @@
 import type { OfficialSite } from "@/data/memoriam-official";
+import { TellMe } from "@/components/tell-me";
 
 export const hostOf = (href: string) => new URL(href).host.replace(/^www\./, "");
 
@@ -29,7 +30,7 @@ export function OfficialSiteBox({ site, first, ask, className = "" }: { site?: O
             </a>
           </p>
           <p className="mt-1.5 font-type text-xs text-[#bbb]">
-            Run another site for {first}? <a href="#suggest" className="!text-pink underline">Tell us</a>
+            Run another site for {first}? <TellMe about={`Another site for ${first}`} className="!text-pink underline">Tell us</TellMe>
           </p>
         </>
       ) : (
@@ -38,9 +39,9 @@ export function OfficialSiteBox({ site, first, ask, className = "" }: { site?: O
           <p className="font-[family-name:var(--font-flyer)] text-[19px] uppercase leading-[1.05]">Know a site for {first}?</p>
           <p className="font-type text-[14px] text-[#ddd]">{ask}</p>
           <p className="mt-1">
-            <a href="#suggest" className={pill}>
+            <TellMe about={`A site for ${first}`} className={pill}>
               Tell us →
-            </a>
+            </TellMe>
           </p>
         </>
       )}

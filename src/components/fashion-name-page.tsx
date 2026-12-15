@@ -7,6 +7,7 @@ import { AroundTheBlock } from "@/components/map-sections";
 import { episodePath } from "@/data/episodes";
 import type { FashionPageView } from "@/lib/fashion-page.server";
 import type { LookNamed } from "@/lib/look-page.server";
+import { TellMe } from "@/components/tell-me";
 
 // A designer's, label's or shop's own page on the Library's Fashion & outfits shelves (Lisa, 27 Nov 2026: "shops and
 // boutiques need pictures and we need to setup pages for it" ... "designers needs pages and polaroids"). Same build as a
@@ -54,7 +55,7 @@ function Picture({ v }: { v: FashionPageView }) {
             </a>
           ) : (
             <>
-              {v.photo.credit} Got a photo of it, or know who took one? Tell me in the box at the bottom of the page.
+              {v.photo.credit} Got a photo of it, or know who took one? <TellMe about="A photo of it" />.
             </>
           )}
         </figcaption>
@@ -84,7 +85,7 @@ function Picture({ v }: { v: FashionPageView }) {
       </span>
       <figcaption>
         {v.kind === "shop"
-          ? "No free photo of the shop yet. Got one, or know who took it? Tell me in the box at the bottom of the page."
+          ? <>No free photo of the shop yet. Got one, or know who took it? <TellMe about="A photo of the shop" />.</>
           : "No polaroid yet - it is on its way."}
       </figcaption>
     </figure>

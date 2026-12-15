@@ -23,6 +23,7 @@ import { RemoteEntityBox } from "@/components/remote-entity-box";
 import { NamePile } from "@/components/name-pile";
 import type { SceneEvent } from "@/data/scene";
 import type { CardView } from "@/lib/card-view";
+import { TellMe } from "@/components/tell-me";
 type Faces = CardView["faces"];
 
 // Library item pages (Lisa, 21 Nov 2026 - "yes to everything"): the extra boxes a book, magazine, newspaper, column, diary,
@@ -352,8 +353,8 @@ function WhoMadeMe({ v, name, inWall = false }: { v: LibraryItemView; name: stri
       </dl>
       <p className="mt-4 text-xs text-muted-foreground">
         {v.shelf === "books"
-          ? <>Only the names we could confirm from the book and its library records. Know who else worked on it - the editor, the photographer, the designer? Tell me in &ldquo;Got a copy?&rdquo; below.</>
-          : <>In the guests&rsquo; own words on the show. Worked there yourself? Tell me in &ldquo;Got a copy?&rdquo; below.</>}
+          ? <>Only the names we could confirm from the book and its library records. Know who else worked on it - the editor, the photographer, the designer? <TellMe about="Who else worked on it" />.</>
+          : <>In the guests&rsquo; own words on the show. Worked there yourself? <TellMe about="Who worked on it" />.</>}
       </p>
     </section>
   );

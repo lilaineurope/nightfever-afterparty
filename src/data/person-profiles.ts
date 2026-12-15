@@ -476,7 +476,7 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
       "One of the Tunnel kids in the basement in the late 1980s, before the club kids. Really Denise lights up at the name, and James and the show tried to find her.",
     timeline: [
       ["Late 1980s", "One of the Tunnel kids in the basement of the Tunnel, with Really Denise, Jenny Go-Getter and Michael Tronn, before the club kids"],
-      ["Today", "No photo of Magenta from those nights has turned up yet: if you have one, the suggestion box at the foot of this page is the place"],
+      ["Today", "No photo of Magenta from those nights has turned up yet. Have one? Tell me."],
     ],
     liftedUp: [],
     rooms: ["The Tunnel"],
@@ -490,7 +490,7 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
       "One of the Tunnel kids in the basement in the late 1980s, before the club kids: James St. James names him with Really Denise, Jenny Go-Getter, Harley Quinn and Fuchsia Dahl.",
     timeline: [
       ["Late 1980s", "One of the Tunnel kids in the basement of the Tunnel, with Really Denise, Jenny Go-Getter and Michael Tronn, before the club kids"],
-      ["Today", "No photo of Oliver from those nights has turned up yet: if you have one, the suggestion box at the foot of this page is the place"],
+      ["Today", "No photo of Oliver from those nights has turned up yet. Have one? Tell me."],
     ],
     liftedUp: [],
     rooms: ["The Tunnel"],
@@ -504,7 +504,7 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
       "One of the Tunnel kids in the basement in the late 1980s, before the club kids, and no relation to the comic-book Harley Quinn: James St. James names her with Really Denise, Jenny Go-Getter, Oliver Twisted and Fuchsia Dahl.",
     timeline: [
       ["Late 1980s", "One of the Tunnel kids in the basement of the Tunnel, with Really Denise, Jenny Go-Getter and Michael Tronn, before the club kids"],
-      ["Today", "No photo of Harley from those nights has turned up yet: if you have one, the suggestion box at the foot of this page is the place"],
+      ["Today", "No photo of Harley from those nights has turned up yet. Have one? Tell me."],
     ],
     liftedUp: [],
     rooms: ["The Tunnel"],
@@ -519,7 +519,7 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
       "One of the Tunnel kids in the basement in the late 1980s, before the club kids: James St. James names Fuchsia Dahl with Really Denise, Jenny Go-Getter, Oliver Twisted and Harley Quinn.",
     timeline: [
       ["Late 1980s", "One of the Tunnel kids in the basement of the Tunnel, with Really Denise, Jenny Go-Getter and Michael Tronn, before the club kids"],
-      ["Today", "No photo of Fuchsia from those nights has turned up yet: if you have one, the suggestion box at the foot of this page is the place"],
+      ["Today", "No photo of Fuchsia from those nights has turned up yet. Have one? Tell me."],
     ],
     liftedUp: [],
     rooms: ["The Tunnel"],
