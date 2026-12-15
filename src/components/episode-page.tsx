@@ -26,6 +26,7 @@ import { isPlace } from "@/data/categories";
 import type { EpisodeView, Ref } from "@/lib/guest-about";
 import { AfterpartyV2Page } from "@/components/afterparty-v2";
 import type { Ap2Page } from "@/lib/episode-view.functions";
+import { TellMe } from "@/components/tell-me";
 
 export type { Ref };
 
@@ -315,7 +316,7 @@ function EpisodePageLive({ id, view, title, subtitle, released, blurb }: {
           )}
           <p className="mt-8 text-xs text-muted-foreground">
             The big number counts mentions in this episode. The gold number counts the same name across all
-            episodes on the site. Timestamps mark the first mention. Spot something wrong? Tell me!{" "}
+            episodes on the site. Timestamps mark the first mention. Spot something wrong? <TellMe about="Something wrong in the list" />!{" "}
             <Link to="/network" className="text-gold hover:text-pink">Dive into the Network &rarr;</Link>
           </p>
         </div>

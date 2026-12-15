@@ -14,6 +14,7 @@ import { AfterpartyPicker } from "@/components/afterparty-picker";
 import { RoomsMapSection } from "@/components/map-sections";
 import { getEpisodeMap } from "@/lib/episode-map.functions";
 import type { RoomsMap } from "@/lib/map-view";
+import { TellMe } from "@/components/tell-me";
 
 // Episodes with their own AFTERPARTY page (the rest stay plain text in the map boxes).
 const BUILT = new Set<string>(episodes.map((e) => e.id));
@@ -662,7 +663,7 @@ function MapPage() {
         <p className="mx-auto mt-6 max-w-3xl text-center text-xs text-muted-foreground">
           Pins are approximate, from the public address of each venue. Decades come from the
           Timeline, so a place without a Timeline moment only shows under Any year. Spot a wrong
-          pin? Tell me!
+          pin? <TellMe about="A wrong pin" />!
         </p>
       </section>
       <SiteFooter />

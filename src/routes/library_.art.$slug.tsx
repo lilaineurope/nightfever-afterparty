@@ -9,6 +9,7 @@ import type { ArtPageView, Named } from "@/lib/art-page.server";
 import { pageHead, siteTitle, fitDescription, libraryPageLd, pieceTitles, pieceWithClub, forWhatWithClub, ART_TITLES } from "@/lib/seo";
 import "@fontsource/covered-by-your-grace/400.css";
 import { QuoteName } from "@/components/quote-name";
+import { TellMe } from "@/components/tell-me";
 
 // One page per piece on the Library's Cover art & posters shelf (Lisa, 24 Nov 2026): the artwork big on the side, then
 // what it was made for, who made the art, everyone else credited, what the guests said about it and its video.
@@ -179,8 +180,7 @@ function ArtPage() {
               ) : (
                 <p className="mt-3 text-sm text-muted-foreground">
                   The {v.kind.toLowerCase()} doesn&rsquo;t name its designer, and neither does
-                  anything we can check. Know who made it? Tell me in the box at the bottom of the
-                  page.
+                  anything we can check. Know who made it? <TellMe about="Who made the art" />.
                 </p>
               )}
             </section>

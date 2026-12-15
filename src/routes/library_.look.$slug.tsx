@@ -7,6 +7,7 @@ import { episodePath } from "@/data/episodes";
 import { getLookPage } from "@/lib/look-page.functions";
 import type { LookNamed, LookPageView } from "@/lib/look-page.server";
 import { pageHead, siteTitle } from "@/lib/seo";
+import { TellMe } from "@/components/tell-me";
 
 // One page per look and outfit on the Library's Fashion & outfits shelf (Lisa, 24 Nov 2026): the look dressed on the
 // Wardrobe's mannequin, big on the side, in its own colours - with the real photo next to it when a free one exists -
@@ -214,7 +215,7 @@ function LookPage() {
 
         {!v.photo && (
           <p className="mt-10 text-sm text-muted-foreground">
-            No free photo of the real thing yet. Got one, or know who took it? Tell me in the box at the bottom of the page.
+            No free photo of the real thing yet. Got one, or know who took it? <TellMe about="A photo of the real thing" />.
           </p>
         )}
 

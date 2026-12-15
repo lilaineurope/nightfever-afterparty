@@ -5,6 +5,7 @@ import { toSeconds } from "@/lib/time";
 import type { MemoriamLook } from "@/data/memoriam";
 import { SLOTS } from "@/data/fashion-slots";
 import type { InstagramPost } from "@/components/instagram-box";
+import { TellMe } from "@/components/tell-me";
 
 const h = "text-xs font-semibold uppercase tracking-[0.2em] text-pink";
 
@@ -130,7 +131,7 @@ export function LooksBox({ looks, first, self, instagram }: { looks: MemoriamLoo
                   </figure>
                 ) : (
                   <p className="self-center text-center font-type text-sm text-[#777]">
-                    No film of this look that we can show yet. Have a photo you took? Tell us in the suggestion box at the bottom of the page.
+                    No film of this look that we can show yet. Have a photo you took? <TellMe about={`A photo of ${cur.name}`}>Tell us</TellMe>.
                   </p>
                 )}
               </div>

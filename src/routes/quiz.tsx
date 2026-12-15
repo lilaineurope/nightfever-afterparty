@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 import type { QuizQuestion } from "@/lib/quiz";
 import { getQuiz } from "@/lib/quiz.functions";
 import { SiteFooter } from "@/components/site-footer";
+import { TellMe } from "@/components/tell-me";
 
 export const Route = createFileRoute("/quiz")({
   staticData: { sitemap: false }, // unlinked for now (Lisa, 22 Oct 2026) - see UNLINKED_PAGES in src/lib/pages.ts
@@ -41,7 +42,7 @@ function QuizPage() {
           Every question comes straight from the published episode indexes. Play along, or print it for your next quiz night - grab a drink!
         </p>
         <p className="mx-auto mt-4 max-w-xl rounded-xl border border-gold/40 bg-gold/5 px-4 py-3 text-sm text-gold">
-          This is where I'm experimenting on the best pub quiz generator ever. Testing ongoing - tell me what works and what doesn't!
+          This is where I'm experimenting on the best pub quiz generator ever. Testing ongoing - <TellMe about="The pub quiz">tell me</TellMe> what works and what doesn't!
         </p>
         <div className="mt-8 flex flex-wrap items-center justify-center gap-3 print:hidden">
           <label className="text-sm text-muted-foreground">

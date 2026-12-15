@@ -16,6 +16,7 @@ import { LpCover } from "@/components/media-covers";
 import { YouTubeBox } from "@/components/youtube-box";
 import { PictureGallery } from "@/components/picture-gallery";
 import { OnTheShowList } from "@/components/said-wall";
+import { withTellMe } from "@/components/tell-me";
 
 const h = "text-xs font-semibold uppercase tracking-[0.2em] text-pink";
 /** At most nine boxes on the wall (Lisa's quote-wall rule); a More button opens the rest. */
@@ -82,7 +83,7 @@ export function PersonProfileSections({ m, name, faces, more = [], saidOnTop = f
                         {t} ↗
                       </a>
                     ) : (
-                      <span className="text-card-foreground/80"><EntityText text={t} self={name} story /></span>
+                      <span className="text-card-foreground/80">{withTellMe(t, (x) => <EntityText text={x} self={name} story />, `A photo of ${first}`)}</span>
                     )}
                   </li>
                 ); })())}
