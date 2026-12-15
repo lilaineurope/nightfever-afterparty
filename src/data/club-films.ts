@@ -26,4 +26,15 @@ export const CLUB_FILMS: Record<string, ClubFilms> = {
       ],
     },
   },
+  // Disco 2000 (Lisa, 15 Dec 2026: "go" for C1, C4, C7, C8, C9 from contact sheet 2). The pageant parts with nudity (C2, C3,
+  // C5), the unnamed Limelight night (C6) and two more Alig talks (C10, C11) are left out. Embedded only, never stills.
+  "disco-2000": {
+    footage: [
+      { id: "q_Bafuo0e3M", title: "The King & Queen of Manhattan Pageant at Disco 2000, March 1995 - Lady Bunny hosts (part 1)" },
+      { id: "cPSiClO1FWg", title: "The King & Queen of Manhattan Pageant at Disco 2000, March 1995 - Richie Rich sings (part 4)", start: 45 },
+      { id: "Maqyq6S40cM", title: "Michael Alig and Ernie Glam show the first Disco 2000 invitation - The Pee-ew #145, 2015 (talk)", start: 53 },
+      { id: "Prrcq8uj2Xg", title: "DJ Keoki presents Disco 2000 - Let the Rave Begin, 1991 (the record)" },
+      { id: "b1nfGowN4fw", title: "DJ Keoki live at the Limelight, July 1994 (a fan's tape, sound only)" },
+    ],
+  },
 };
