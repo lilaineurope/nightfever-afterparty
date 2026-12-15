@@ -3064,6 +3064,8 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
     liftedUp: [],
     rooms: ["Kansas City Art Institute"],
     // Living people baseline, run 15 Dec 2026: videos found on YouTube, each description read; `at` = the A–Z places it names.
+    // Lisa's YouTube playlist of these videos, PUBLIC (15 Dec 2026), Voting Everyone.
+    playlist: "https://www.youtube.com/playlist?list=PLXFf5reoXM20",
     videos: [
       { id: "uDUa1K7fJGk", title: "Nick on his first Soundsuit, made in 1992 (Smithsonian American Art Museum)" },
       { id: "OZnv-2WWnEo", title: "HEARD•NY: thirty Soundsuit horses in Grand Central, 2013 (Blouin Artinfo)", at: ["Grand Central"] },
@@ -3092,6 +3094,8 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
     liftedUp: [],
     rooms: ["i-D", "The Face", "Vogue", "Calvin Klein"],
     // Living people baseline, run 15 Dec 2026: videos found on YouTube, each description read; `at` = the A–Z places it names.
+    // Lisa's YouTube playlist of these videos, PUBLIC (15 Dec 2026), Voting Everyone.
+    playlist: "https://www.youtube.com/playlist?list=PLRm6KMHh_3aM",
     videos: [
       { id: "iR7l__Florc", title: "Primal Scream and Kate Moss, 'Some Velvet Morning' (official video)" },
       { id: "pspJAkTq3sk", title: "Kate talks to Nick Knight about Corinne Day and The Face cover, 1990 (SHOWstudio)" },
@@ -3118,6 +3122,8 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
     liftedUp: [],
     rooms: ["House of Africa", "Clairol", "Paris"],
     // Living people baseline, run 15 Dec 2026: videos found on YouTube, each description read; `at` = the A–Z places it names.
+    // Lisa's YouTube playlist of these videos, PUBLIC (15 Dec 2026), Voting Everyone.
+    playlist: "https://www.youtube.com/playlist?list=PLN6KC84cW9ZU",
     videos: [
       { id: "e267baYqc0k", title: "Tracey Norman with Carol Jenkins on her career and her return as the face of Clairol (CUNY TV, Black America)" },
       { id: "eA8LBWs9w9w", title: "Real Color Stories with Tracey Norman, for Clairol Nice 'n Easy" },
@@ -3142,6 +3148,8 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
     liftedUp: [],
     rooms: ["Details", "Vanity Fair", "The Oprah Winfrey Show"],
     // Living people baseline, run 15 Dec 2026: videos found on YouTube, each description read; `at` = the A–Z places it names.
+    // Lisa's YouTube playlist of these videos, PUBLIC (15 Dec 2026), Voting Everyone.
+    playlist: "https://www.youtube.com/playlist?list=PLL8FctwSnxVo",
     videos: [
       { id: "bOYGfjARZeM", title: "Saoirse Ronan and her stylist Elizabeth Saltzman (The Hollywood Reporter)" },
       { id: "wM_XV1Bm2ow", title: "Elizabeth Saltzman on Norma Kamali's podcast, 2025" },
@@ -3166,6 +3174,8 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
     liftedUp: ["Lauren Ezersky"],
     rooms: ["Anne Klein", "DKNY", "Love Ball", "Paper"],
     // Living people baseline, run 15 Dec 2026: videos found on YouTube, each description read; `at` = the A–Z places it names.
+    // Lisa's YouTube playlist of these videos, PUBLIC (15 Dec 2026), Voting Everyone.
+    playlist: "https://www.youtube.com/playlist?list=PLZDY-ijX9i2Y",
     videos: [
       { id: "AZLRZ8I_hQA", title: "Donna Karan on her life in fashion (Vogue Voices)" },
       { id: "Y5chtE1CWIg", title: "Welcome to Donna Karan's Urban Zen (ELLE)" },
@@ -3189,6 +3199,8 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
     liftedUp: ["Nick Egan"],
     rooms: ["Mud Club", "Blitz Club"],
     // Living people baseline, run 15 Dec 2026: videos found on YouTube, each description read; `at` = the A–Z places it names.
+    // Lisa's YouTube playlist of these videos, PUBLIC (15 Dec 2026), Voting Everyone.
+    playlist: "https://www.youtube.com/playlist?list=PLTzGf9us3-nE",
     videos: [
       { id: "FgR8G-Ec2N0", title: "Unfiltered with Philip Sallon: stories from the club legend (In The Know Podcast)" },
       { id: "SF8T61p82lg", title: "Philip Sallon's Soho stories, an evening talk at Soho House" },
@@ -3215,6 +3227,8 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
     liftedUp: [],
     rooms: ["Vogue", "Condé Nast", "Met Gala"],
     // Living people baseline, run 15 Dec 2026: videos found on YouTube, each description read; `at` = the A–Z places it names.
+    // Lisa's YouTube playlist of these videos, PUBLIC (15 Dec 2026), Voting Everyone.
+    playlist: "https://www.youtube.com/playlist?list=PLXleZSxNXEds",
     videos: [
       { id: "xp8iIyKDOtk", title: "The September Issue, official US trailer, 2009" },
       { id: "MhXwO_mkdzQ", title: "73 Questions with Anna Wintour (Vogue)" },
@@ -3240,6 +3254,8 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
     liftedUp: ["Cherry Vanilla", "Jayne County"],
     rooms: ["MainMan"],
     // Living people baseline, run 15 Dec 2026: videos found on YouTube, each description read; `at` = the A–Z places it names.
+    // Lisa's YouTube playlist of these videos, PUBLIC (15 Dec 2026), Voting Everyone.
+    playlist: "https://www.youtube.com/playlist?list=PLPdlfJ8k6RIg",
     videos: [
       { id: "YWAd9K0QL1M", title: "An Afternoon with Tony Defries, a short film by his daughter Tatiana" },
       { id: "2H8m9hN2nB0", title: "The MainMan Podcast, episode 1: how MainMan began" },
@@ -3280,6 +3296,8 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
     liftedUp: [],
     rooms: ["Mudd Club"],
     // Living people baseline, run 15 Dec 2026: videos found on YouTube, each description read; `at` = the A–Z places it names.
+    // Lisa's YouTube playlist of these videos, PUBLIC (15 Dec 2026), Voting Everyone.
+    playlist: "https://www.youtube.com/playlist?list=PLdmjPxRocBhk",
     videos: [
       { id: "-nBE9U7q1Uc", title: "Philip Glass plays 'Opening' from Glassworks, Brooklyn, 2021 (official video)" },
       { id: "tDW-1JIa2gI", title: "Koyaanisqatsi (1982), trailer" },
@@ -3307,6 +3325,8 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
     liftedUp: ["Peter Gatien"],
     rooms: ["Studio 54", "Palladium", "Morgans", "Royalton Hotel", "Paramount", "Club USA"],
     // Living people baseline, run 15 Dec 2026: videos found on YouTube, each description read; `at` = the A–Z places it names.
+    // Lisa's YouTube playlist of these videos, PUBLIC (15 Dec 2026), Voting Everyone.
+    playlist: "https://www.youtube.com/playlist?list=PLLTH-nApRNds",
     videos: [
       { id: "QVcR2CKmVIg", title: "Ian Schrager on creating 'luxury for all' (CBS Mornings)" },
       { id: "ypWXA5MMGy0", title: "Ian Schrager on Public, his hotel at 215 Chrystie Street (Dezeen)" },
