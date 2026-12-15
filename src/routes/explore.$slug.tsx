@@ -406,7 +406,9 @@ function EntityPage() {
                 <span className="timeline-strip timeline-strip-ink">{twoLine[2]}</span>
               </>
             ) : (
-              <span className="timeline-strip timeline-strip-ink">{e.name}</span>
+              // Living people baseline (h1 never carries brackets): a person's card name keeps its "(artist)" or "(John
+              // Witherspoon)" tag to stay apart from a namesake, but the heading shows the name alone (run 15 Dec 2026, Nick Cave).
+              <span className="timeline-strip timeline-strip-ink">{e.category === "Person" ? e.name.replace(/\s*\([^)]*\)\s*$/, "") : e.name}</span>
             )}
           </h1>
           {storyInHead && <p className="card-story"><EntityText text={storyInHead} self={e.name} story /></p>}

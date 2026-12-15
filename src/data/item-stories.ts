@@ -1036,6 +1036,7 @@ const HAND: Record<string, ItemStory> = {
   // Guggenheim, MTA Arts & Design and the Official Charts Company.
   "heard-ny": {
     intro: "Nick Cave's 2013 piece in Grand Central Terminal: thirty colourful horses made of raffia, each worn by two dancers from the Ailey School, grazed and then danced in Vanderbilt Hall twice a day, for the station's 100th birthday.",
+    film: { id: "OZnv-2WWnEo", title: "Nick Cave's Heard NY at Grand Central", channel: "BLOUIN ARTINFO" },
     reviews: [],
     facts: [
       { label: "When", value: "March 2013" },
@@ -1049,6 +1050,7 @@ const HAND: Record<string, ItemStory> = {
   },
   "nick-cave-forothermore": {
     intro: "Nick Cave's first big museum retrospective: thirty years of Soundsuits, sculptures and films about race, loss and joy. It opened at the Museum of Contemporary Art Chicago and came to the Guggenheim in New York.",
+    film: { id: "EAw4bemr0NQ", title: "Nick Cave: Forothermore", channel: "Guggenheim Museum" },
     reviews: [],
     facts: [
       { label: "Chicago", value: "Museum of Contemporary Art Chicago, 14 May to 2 October 2022" },
@@ -1061,6 +1063,7 @@ const HAND: Record<string, ItemStory> = {
   },
   "primal-scream-some-velvet-morning": {
     intro: "Lee Hazlewood's 1967 duet, covered by Primal Scream with Kate Moss singing Nancy Sinatra's part. It was on their 2002 album Evil Heat, and a new version came out as a single in 2003.",
+    film: { id: "iR7l__Florc", title: "Primal Scream, Kate Moss - Some Velvet Morning (Official Video)", channel: "PrimalScreamVEVO" },
     reviews: [],
     facts: [
       { label: "Single out", value: "November 2003, UK number 44" },
@@ -1076,6 +1079,7 @@ const HAND: Record<string, ItemStory> = {
   },
   "september-issue": {
     intro: "R.J. Cutler's 2009 documentary from inside Vogue, following Anna Wintour and her creative director Grace Coddington while they make the September 2007 issue, the biggest of the year.",
+    film: { id: "xp8iIyKDOtk", title: "THE SEPTEMBER ISSUE - Official US Theatrical Trailer", channel: "RoadsideFlix" },
     reviews: [],
     facts: [
       { label: "Out", value: "16 January 2009 (Sundance); in US cinemas 28 August 2009" },
@@ -1093,6 +1097,7 @@ const HAND: Record<string, ItemStory> = {
   },
   "koyaanisqatsi": {
     intro: "Godfrey Reggio's 1982 film without words: America's land and cities in slow motion and time-lapse, cut to Philip Glass's music. Its title is a Hopi word for life out of balance.",
+    film: { id: "tDW-1JIa2gI", title: "Koyaanisqatsi - Official Trailer (1982)", channel: "Rotten Tomatoes Classic Trailers" },
     reviews: [],
     facts: [
       { label: "Out", value: "October 1982 (New York Film Festival); in cinemas April 1983" },
@@ -1109,6 +1114,7 @@ const HAND: Record<string, ItemStory> = {
   },
   "philip-glass-glassworks": {
     intro: "Philip Glass's 1982 record of six short pieces, Opening to Closing, written, as he said, to bring his music to a wider audience. It was made for the new Walkman, and mixed for headphones.",
+    film: { id: "-nBE9U7q1Uc", title: "Philip Glass - Opening (Official Video)", channel: "Philip Glass" },
     reviews: [],
     facts: [
       { label: "Out", value: "1982, on LP and cassette (CBS)" },

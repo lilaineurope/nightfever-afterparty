@@ -3054,6 +3054,16 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
     ],
     liftedUp: [],
     rooms: ["Kansas City Art Institute"],
+    // Living people baseline, run 15 Dec 2026: videos found on YouTube, each description read; `at` = the A–Z places it names.
+    videos: [
+      { id: "uDUa1K7fJGk", title: "Nick on his first Soundsuit, made in 1992 (Smithsonian American Art Museum)" },
+      { id: "OZnv-2WWnEo", title: "HEARD•NY: thirty Soundsuit horses in Grand Central, 2013 (Blouin Artinfo)", at: ["Grand Central"] },
+      { id: "EAw4bemr0NQ", title: "Nick Cave: Forothermore, his retrospective at the Guggenheim (Guggenheim Museum)" },
+      { id: "XVsj9n_ROhM", title: "His Soundsuit mosaics in the Times Square subway, 2022 (CBS New York)", at: ["Times Square"] },
+      { id: "Hi5vRJWFxkE", title: "Nick Cave in 'Chicago', Art in the Twenty-First Century, season 8 (Art21)" },
+      { id: "_PDOpOHkDk8", title: "A live Soundsuit performance at Jack Shainman's The School, 2014 (Vogue)" },
+    ],
+    workVideos: { "Soundsuits": "uDUa1K7fJGk", "HEARD•NY": "OZnv-2WWnEo", "Nick Cave: Forothermore": "EAw4bemr0NQ", "Each One, Every One, Equal All": "XVsj9n_ROhM" },
     said: [
       { episode: "s02e06", who: "James St. James", time: "00:11:48", quote: "This isn't the singer Nick Cave, this is the artist Nick Cave. Google Nick Cave artist Soundsuits, because he creates these looks that I always say are Bigfoot meets Leigh Bowery." },
       { episode: "s02e06", who: "Michael Schmidt", time: "00:13:11", quote: "I never really understood prior to being with Nikki that art was a way of life. It wasn't just something you made that hung on a wall, or was a sculpture, or was worn." },
@@ -3072,6 +3082,14 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
     ],
     liftedUp: [],
     rooms: ["i-D", "The Face", "Vogue", "Calvin Klein"],
+    // Living people baseline, run 15 Dec 2026: videos found on YouTube, each description read; `at` = the A–Z places it names.
+    videos: [
+      { id: "iR7l__Florc", title: "Primal Scream and Kate Moss, 'Some Velvet Morning' (official video)" },
+      { id: "pspJAkTq3sk", title: "Kate talks to Nick Knight about Corinne Day and The Face cover, 1990 (SHOWstudio)" },
+      { id: "6N4QY6qhc3s", title: "Kate looks back at 20 of her looks, from 1991 on (Vogue, Life in Looks)" },
+      { id: "xdYTeJhhpOg", title: "Kate Moss for Topshop: getting the first collection ready, 2007" },
+    ],
+    workVideos: { "Primal Scream – 'Some Velvet Morning'": "iR7l__Florc", "The Face": "pspJAkTq3sk", "Kate Moss for Topshop": "xdYTeJhhpOg" },
     said: [
       { episode: "s04e04", who: "Zaldy", time: "00:46:17", quote: "An early i-D shoot with Kate Moss, you know, like weird, weird thing. The new face, Kate Moss, doing doubles." },
       { episode: "s02e07", who: "Jenny Talia", time: "00:21:18", quote: "This was the one before, where it was me. It was full page, single. Me, Kate Moss, and two guys. I don't remember who the guys were." },
@@ -3090,6 +3108,13 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
     ],
     liftedUp: [],
     rooms: ["House of Africa", "Clairol", "Paris"],
+    // Living people baseline, run 15 Dec 2026: videos found on YouTube, each description read; `at` = the A–Z places it names.
+    videos: [
+      { id: "e267baYqc0k", title: "Tracey Norman with Carol Jenkins on her career and her return as the face of Clairol (CUNY TV, Black America)" },
+      { id: "eA8LBWs9w9w", title: "Real Color Stories with Tracey Norman, for Clairol Nice 'n Easy" },
+      { id: "lHBsh4ZjrGk", title: "The ballroom honours Tracey Africa Norman at the Heritage Ball, 2016" },
+    ],
+    workVideos: { "Clairol": "eA8LBWs9w9w", "House of Africa": "lHBsh4ZjrGk" },
     said: [
       { episode: "s02e05", who: "James St. James", time: "00:26:40", quote: "Back in the 70s, Tracey Africa, a trans woman, was on a bottle of Clairol hair dye that women all over the country bought, but nobody knew that this was a trans woman except for in the community." },
       { episode: "s02e05", who: "Connie Fleming", time: "00:26:25", quote: "Very secretive and in very hushed tones. So I think I saw Tracey once, and I think DeAndre introduced me to her." },
@@ -3107,6 +3132,12 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
     ],
     liftedUp: [],
     rooms: ["Details", "Vanity Fair", "The Oprah Winfrey Show"],
+    // Living people baseline, run 15 Dec 2026: videos found on YouTube, each description read; `at` = the A–Z places it names.
+    videos: [
+      { id: "bOYGfjARZeM", title: "Saoirse Ronan and her stylist Elizabeth Saltzman (The Hollywood Reporter)" },
+      { id: "wM_XV1Bm2ow", title: "Elizabeth Saltzman on Norma Kamali's podcast, 2025" },
+      { id: "xcv3XsgeHwo", title: "Elizabeth Saltzman's travel secrets, with Tanya Rose (Travel Secrets podcast)" },
+    ],
     said: [
       { episode: "s06e07", who: "Sally Randall", time: "00:21:38", quote: "Elizabeth Saltzman. Elizabeth Saltzman was the one who organized everything." },
       { episode: "s06e07", who: "Sally Randall", time: "00:23:30", quote: "I don't remember what the first part of it was, but the last part of it was that we'd read magazine articles, look for pictures of ourselves." },
@@ -3125,6 +3156,13 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
     ],
     liftedUp: ["Lauren Ezersky"],
     rooms: ["Anne Klein", "DKNY", "Love Ball", "Paper"],
+    // Living people baseline, run 15 Dec 2026: videos found on YouTube, each description read; `at` = the A–Z places it names.
+    videos: [
+      { id: "AZLRZ8I_hQA", title: "Donna Karan on her life in fashion (Vogue Voices)" },
+      { id: "Y5chtE1CWIg", title: "Welcome to Donna Karan's Urban Zen (ELLE)" },
+      { id: "mlS20oh5G2I", title: "A conversation with Donna Karan at the WWD CEO Summit, 2009" },
+    ],
+    workVideos: { "Urban Zen": "Y5chtE1CWIg" },
     said: [
       { episode: "s04e04", who: "James St. James", time: "00:31:42", quote: "That first Love Ball, where you did that outfit. It was the House of Donna Karan. It was those nude illusion bodysuits with the blobs." },
       { episode: "s04e04", who: "Zaldy", time: "00:32:31", quote: "The concept was: let's transform from human to alien. We did it like it was a regular Donna Karan fashion show, and then the music changed, and all of this came off." },
@@ -3141,6 +3179,13 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
     ],
     liftedUp: ["Nick Egan"],
     rooms: ["Mud Club", "Blitz Club"],
+    // Living people baseline, run 15 Dec 2026: videos found on YouTube, each description read; `at` = the A–Z places it names.
+    videos: [
+      { id: "FgR8G-Ec2N0", title: "Unfiltered with Philip Sallon: stories from the club legend (In The Know Podcast)" },
+      { id: "SF8T61p82lg", title: "Philip Sallon's Soho stories, an evening talk at Soho House" },
+      { id: "0JaU3khxDCM", title: "Boy London's fashion show at Philip's Mud Club, London, 1987" },
+    ],
+    workVideos: { "Mud Club (London)": "0JaU3khxDCM" },
     said: [
       { episode: "s05e04", who: "Nick Egan", time: "00:26:15", quote: "They used to call me the King of the Queens, because all my friends were Philip Sallon, Marilyn, Boy George, Denzil." },
       { episode: "s05e04", who: "Nick Egan", time: "00:28:03", quote: "Philip, I love Philip. He used to drive me crazy because he wanted me to DJ, do all these things in there, and he would call me endlessly, over and over and over again. And in the end, I'd give in." },
@@ -3160,6 +3205,13 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
     ],
     liftedUp: [],
     rooms: ["Vogue", "Condé Nast", "Met Gala"],
+    // Living people baseline, run 15 Dec 2026: videos found on YouTube, each description read; `at` = the A–Z places it names.
+    videos: [
+      { id: "xp8iIyKDOtk", title: "The September Issue, official US trailer, 2009" },
+      { id: "MhXwO_mkdzQ", title: "73 Questions with Anna Wintour (Vogue)" },
+      { id: "pq9TGMzlLbU", title: "Anna Wintour on a new era at Vogue (The New Yorker)" },
+    ],
+    workVideos: { "The September Issue": "xp8iIyKDOtk" },
     said: [
       { episode: "s06e08", who: "William Norwich", time: "00:52:38", quote: "For me, Anna Wintour has the best sense of humor in the world, dry as paper. And a little British about it." },
       { episode: "s06e08", who: "William Norwich", time: "00:53:02", quote: "I said, it's not ringing, Anna. And she said, I know you worry a lot, and I don't want you to worry. I will always be able to get you a job in the market department at Brides." },
@@ -3178,6 +3230,13 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
     ],
     liftedUp: ["Cherry Vanilla", "Jayne County"],
     rooms: ["MainMan"],
+    // Living people baseline, run 15 Dec 2026: videos found on YouTube, each description read; `at` = the A–Z places it names.
+    videos: [
+      { id: "YWAd9K0QL1M", title: "An Afternoon with Tony Defries, a short film by his daughter Tatiana" },
+      { id: "2H8m9hN2nB0", title: "The MainMan Podcast, episode 1: how MainMan began" },
+      { id: "qwgOA2_l10k", title: "Laurence Myers on handing Bowie's management to Tony Defries (Cherry Red Records)" },
+    ],
+    workVideos: { "Mainman": "2H8m9hN2nB0" },
     said: [
       { episode: "s03e05", who: "Cherry Vanilla", time: "00:52:36", quote: "Tony DeFries and David were very clever, and they created a scene that I had to carry out, where David wasn't available to anybody. He had two bodyguards, but there weren't all that many people wanting him yet." },
       { episode: "s03e05", who: "James St. James", time: "00:57:41", quote: "Tony Zanetta, Tony DeFries and Tony Ingrassia are the three Tonys I hear about all the time." },
@@ -3211,6 +3270,15 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
     ],
     liftedUp: [],
     rooms: ["Mudd Club"],
+    // Living people baseline, run 15 Dec 2026: videos found on YouTube, each description read; `at` = the A–Z places it names.
+    videos: [
+      { id: "-nBE9U7q1Uc", title: "Philip Glass plays 'Opening' from Glassworks, Brooklyn, 2021 (official video)" },
+      { id: "tDW-1JIa2gI", title: "Koyaanisqatsi (1982), trailer" },
+      { id: "DOnNJgTZlYo", title: "Einstein on the Beach back on stage, Luminato 2012" },
+      { id: "_fbp8-5sE9U", title: "Composing Myself: Philip Glass (Wise Music Group)" },
+      { id: "oZDoVIwq8zM", title: "Philip Glass interviewed at the Holland Festival, 1975" },
+    ],
+    workVideos: { "Philip Glass – Glassworks": "-nBE9U7q1Uc", "Koyaanisqatsi": "tDW-1JIa2gI", "Einstein on the Beach": "DOnNJgTZlYo" },
     said: [
       { episode: "s02e11", who: "Richard Boch", time: "00:30:23", quote: "Glass was someone who would also come there. And a lot of his friends, like Dickie Landry, who was his sax player, was at the Mudd Club all the time. Dickie famously played sax in Einstein on the Beach." },
       { episode: "s02e11", who: "Richard Boch", time: "00:30:40", quote: "Rebecca Christiansen, who was married to Donnie Christiansen then, they would often come there. And Rebecca is still one of Phil's closest associates today." },
@@ -3229,6 +3297,13 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
     ],
     liftedUp: ["Peter Gatien"],
     rooms: ["Studio 54", "Palladium", "Morgans", "Royalton Hotel", "Paramount", "Club USA"],
+    // Living people baseline, run 15 Dec 2026: videos found on YouTube, each description read; `at` = the A–Z places it names.
+    videos: [
+      { id: "QVcR2CKmVIg", title: "Ian Schrager on creating 'luxury for all' (CBS Mornings)" },
+      { id: "ypWXA5MMGy0", title: "Ian Schrager on Public, his hotel at 215 Chrystie Street (Dezeen)" },
+      { id: "H27shCmPKtA", title: "Ian Schrager on opening Public West Hollywood (The Hollywood Reporter)" },
+    ],
+    workVideos: { "Public Hotel New York": "ypWXA5MMGy0" },
     said: [
       { episode: "s04e05", who: "Dustin Pittman", time: "00:07:48", quote: "I was lucky enough to have all access to Studio. I knew Ian and Steve very well." },
       { episode: "s06e07", who: "James St. James", time: "00:08:29", quote: "When Steve Rubell and Ian Schrager got out of prison, I think they saw what was happening in culture in general, but also at Area. And they said, we're going to do the biggest club you've ever seen, and it is going to be art." },
