@@ -315,10 +315,13 @@ function Blank({ name, i, kind = "person", uniform = false }: { name: string; i:
         </svg>
       </span>
     ) : kind === "event" ? (
-      // The typed pink flyer.
-      <span className="flex aspect-square w-full flex-col justify-between bg-pink p-1.5 text-left">
-        <span className="font-[family-name:var(--font-type)] text-[7px] uppercase tracking-[0.2em] text-white/80">Night out</span>
-        <span className="line-clamp-3 break-words font-[family-name:var(--font-flyer)] uppercase leading-none text-white" style={{ fontSize: fitType(name, 13, 64) }}>{name}</span>
+      // The pink flyer with a white star and no words (Lisa, 15 Dec 2026, Roy Cohn: the flyer "is repeating the words - once in
+      // the pink box and then in the bottom, typed"): the name is typed once, under it, like every photo box.
+      <span className="relative flex aspect-square w-full items-center justify-center bg-pink [background-image:radial-gradient(rgba(17,17,17,.35)_1.1px,transparent_1.4px)] [background-size:7px_7px]">
+        <svg viewBox="0 0 40 40" className="w-[46%] drop-shadow-[2px_2px_0_#111]" aria-hidden>
+          <path d="M20 0 L24 16 L40 20 L24 24 L20 40 L16 24 L0 20 L16 16 Z" fill="#fff" stroke="#111" strokeWidth="1.5" />
+        </svg>
+        <span className="absolute bottom-1 left-[5px] font-[family-name:var(--font-type)] text-[7px] uppercase tracking-[0.2em] text-white/85">Night out</span>
       </span>
     ) : kind === "work" ? (
       // A typed cover: black title band on paper.
