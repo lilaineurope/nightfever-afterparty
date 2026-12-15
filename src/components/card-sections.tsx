@@ -68,6 +68,32 @@ export function ConnectionsBox({ v, inside = false }: { v: Pick<CardView, "conne
   // in the same color and font as connections"): that kind's name is the box heading, pink like "Connections", no subtitle.
   // "Works & more" never names the box either (Lisa, 14 Dec 2026: "remove works and & more line"): works alone stay "Connections".
   const only = v.connections.length === 1 && v.connections[0]!.heading !== "People" && v.connections[0]!.heading !== "Works & more" ? v.connections[0]!.heading : undefined;
+  // Two or more groups in their own box (Lisa, 15 Dec 2026, Roy Cohn, baseline: "night & events must be like a headline
+  // formated like connections and then on the same line"): every column opens with its own pink headline, all on one line -
+  // "Connections" over the people (or the first group without a label), the kind's name over every other group. A group
+  // without a label ("Works & more") keeps an empty headline line beside a labelled one, so the boxes start level too.
+  if (!inside && v.connections.length > 1) {
+    const label = (heading: string, gi: number) => (noGroupLabel(heading, gi) ? (gi === 0 ? "Connections" : undefined) : heading);
+    return (
+      <section className="rounded-2xl border border-border bg-card p-6">
+        <div className="grid gap-x-10 gap-y-8 md:grid-cols-2">
+          {v.connections.map((g, gi) => {
+            const title = label(g.heading, gi);
+            const partner = v.connections[gi ^ 1];
+            const spacer = !title && !!partner && !!label(partner.heading, gi ^ 1);
+            return (
+              <div key={g.heading}>
+                {title ? <h2 className={h}>{title}</h2> : spacer && <h2 className={`${h} invisible hidden md:block`} aria-hidden>&nbsp;</h2>}
+                <div className="mt-2">
+                  <SlugPile items={g.items} faces={v.faces} boxes uniform kind={PILE_KIND[g.heading] ?? "work"} />
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      </section>
+    );
+  }
   const groups = (
     <div className={`mt-2 grid gap-x-10 gap-y-6 ${v.connections.length > 1 && !inside ? "md:grid-cols-2" : ""}`}>
       {v.connections.map((g, gi) => (
