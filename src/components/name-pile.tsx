@@ -315,13 +315,12 @@ function Blank({ name, i, kind = "person", uniform = false }: { name: string; i:
         </svg>
       </span>
     ) : kind === "event" ? (
-      // The pink flyer with a white star and no words (Lisa, 15 Dec 2026, Roy Cohn: the flyer "is repeating the words - once in
-      // the pink box and then in the bottom, typed"): the name is typed once, under it, like every photo box.
-      <span className="relative flex aspect-square w-full items-center justify-center bg-pink [background-image:radial-gradient(rgba(17,17,17,.35)_1.1px,transparent_1.4px)] [background-size:7px_7px]">
-        <svg viewBox="0 0 40 40" className="w-[46%] drop-shadow-[2px_2px_0_#111]" aria-hidden>
-          <path d="M20 0 L24 16 L40 20 L24 24 L20 40 L16 24 L0 20 L16 16 Z" fill="#fff" stroke="#111" strokeWidth="1.5" />
-        </svg>
-        <span className="absolute bottom-1 left-[5px] font-[family-name:var(--font-type)] text-[7px] uppercase tracking-[0.2em] text-white/85">Night out</span>
+      // The matchbook flyer (Lisa, 15 Dec 2026, Roy Cohn, option C: the old pink flyer "is repeating the words - once in the
+      // pink box and then in the bottom, typed"): black paper with pink dots, "NIGHT OUT" in pink flyer capitals and a yellow
+      // star, the colours of the guest pages' nights out. The name is typed once, under it, like every photo box.
+      <span className="flex aspect-square w-full flex-col items-start justify-center gap-[3px] bg-[#111] p-[7px] [background-image:radial-gradient(var(--color-pink,#e0007a)_1.1px,transparent_1.4px)] [background-size:7px_7px] [background-position:right_bottom]" aria-hidden>
+        <span className="bg-[#111] px-0.5 py-px font-[family-name:var(--font-flyer)] text-[15px] uppercase leading-[0.95] text-pink">Night<br />out</span>
+        <span className="bg-[#111] px-0.5 text-[13px] leading-none text-[#e3b300]">★</span>
       </span>
     ) : kind === "work" ? (
       // A typed cover: black title band on paper.
