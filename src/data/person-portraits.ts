@@ -2331,6 +2331,20 @@ import diegoCortezPhoto from "@/assets/people/diego-cortez-photo.webp";
 import diegoCortezPolaroid from "@/assets/people/diego-cortez-polaroid.webp";
 import jesseSaundersPhoto from "@/assets/people/jesse-saunders-photo.webp";
 import jesseSaundersPolaroid from "@/assets/people/jesse-saunders-polaroid.webp";
+import helmutNewtonPhoto from "@/assets/people/helmut-newton-photo.webp";
+import helmutNewtonPolaroid from "@/assets/people/helmut-newton-polaroid.webp";
+import cZGuestPhoto from "@/assets/people/c-z-guest-photo.webp";
+import cZGuestPolaroid from "@/assets/people/c-z-guest-polaroid.webp";
+import jackieGleasonPhoto from "@/assets/people/jackie-gleason-photo.webp";
+import jackieGleasonPolaroid from "@/assets/people/jackie-gleason-polaroid.webp";
+import carineRoitfeldPhoto from "@/assets/people/carine-roitfeld-photo.webp";
+import carineRoitfeldPolaroid from "@/assets/people/carine-roitfeld-polaroid.webp";
+import chakaKhanPhoto from "@/assets/people/chaka-khan-photo.webp";
+import chakaKhanPolaroid from "@/assets/people/chaka-khan-polaroid.webp";
+import chrisBlackwellPhoto from "@/assets/people/chris-blackwell-photo.webp";
+import chrisBlackwellPolaroid from "@/assets/people/chris-blackwell-polaroid.webp";
+import davidFincherPhoto from "@/assets/people/david-fincher-photo.webp";
+import davidFincherPolaroid from "@/assets/people/david-fincher-polaroid.webp";
 
 export type PersonPortrait = {
   photo: string;
@@ -3539,4 +3553,11 @@ export const PERSON_PORTRAITS: Record<string, PersonPortrait> = {
   "wallis-simpson": { photo: wallisSimpsonPhoto, polaroid: wallisSimpsonPolaroid, focus: "30%", credit: "Illustration made with Gemini, not a photo" },
   "diego-cortez": { photo: diegoCortezPhoto, polaroid: diegoCortezPolaroid, focus: "30%", credit: "Illustration made with Gemini, not a photo" },
   "jesse-saunders": { photo: jesseSaundersPhoto, polaroid: jesseSaundersPolaroid, focus: "30%", credit: "Illustration made with Gemini, not a photo" },
+  "helmut-newton": { photo: helmutNewtonPhoto, polaroid: helmutNewtonPolaroid, focus: "30%", credit: "Illustration made with Gemini, not a photo" },
+  "c-z-guest": { photo: cZGuestPhoto, polaroid: cZGuestPolaroid, focus: "30%", credit: "Illustration made with Gemini, not a photo" },
+  "jackie-gleason": { photo: jackieGleasonPhoto, polaroid: jackieGleasonPolaroid, focus: "30%", credit: "Illustration made with Gemini, not a photo" },
+  "carine-roitfeld": { photo: carineRoitfeldPhoto, polaroid: carineRoitfeldPolaroid, focus: "30%", credit: "Illustration made with Gemini, not a photo" },
+  "chaka-khan": { photo: chakaKhanPhoto, polaroid: chakaKhanPolaroid, focus: "30%", credit: "Illustration made with Gemini, not a photo" },
+  "chris-blackwell": { photo: chrisBlackwellPhoto, polaroid: chrisBlackwellPolaroid, focus: "30%", credit: "Illustration made with Gemini, not a photo" },
+  "david-fincher": { photo: davidFincherPhoto, polaroid: davidFincherPolaroid, focus: "30%", credit: "Illustration made with Gemini, not a photo" },
 };
