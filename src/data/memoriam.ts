@@ -4594,6 +4594,121 @@ export const MEMORIAM: Record<string, Memoriam> = {
     said: [],
     videos: [{ id: "1hwL3S3Gtzs", title: "Bob Marley & the Wailers - Stir It Up" }],
   },
+  // Story-name pages batch 3 (daily run 15 Dec 2026). No guest names them on the show except C. Z. Guest (William Norwich,
+  // S06E08), so only her page has a quote.
+  // C. Z. Guest - Wikipedia "C. Z. Guest" (read 15 Dec 2026). Named in our Cornelia Guest story (her mother).
+  "c-z-guest": {
+    born: "1920",
+    died: "2003",
+    diedLine: "Died 8 November 2003 in Old Westbury, New York, aged 83",
+    aka: "Lucy Douglas Cochrane",
+    first: "C. Z.",
+    story:
+      "The Boston debutante who married Winston Guest and became a picture of American style, then wrote about gardens for thirty years. Cornelia Guest, the debutante of the decade, is her daughter.",
+    timeline: [
+      ["1920", "Born Lucy Douglas Cochrane in Boston on 19 February"],
+      ["1947", "Marries the polo player Winston Guest"],
+      ["1959", "Into the International Best Dressed Hall of Fame"],
+      ["1963", "Her daughter Cornelia is born"],
+      ["1976", "After a riding accident, starts a gardening column for the New York Post; First Garden, drawn by Cecil Beaton"],
+      ["1985", "Her own cashmere sweaters, shown at Adolfo"],
+      ["2003", "Dies at home in Old Westbury on 8 November, aged 83"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    also: { heading: "Her daughter", names: ["Cornelia Guest"] },
+    said: [
+      { episode: "s06e08", who: "William Norwich", time: "00:39:35", context: "On the women of the fashion books whose style lasted", quote: "So every one of these, we look back on in the fashion books, you know, these books of people's style, CZ Guest, great style." },
+    ],
+  },
+  // Charles Wrightsman - Wikipedia "Charles Wrightsman" (read 15 Dec 2026). Named in our Jayne Wrightsman story (her husband).
+  "charles-wrightsman": {
+    born: "1895",
+    died: "1986",
+    diedLine: "Died 27 May 1986 at home on Fifth Avenue, aged 90",
+    story:
+      "The Oklahoma oil man who, with his wife Jayne, built the great collection of 18th-century French rooms and furniture at the Metropolitan Museum of Art, and had John F. Kennedy to stay in Palm Beach.",
+    timeline: [
+      ["1895", "Born in Pawnee, Oklahoma, on 13 June, son of an oil man"],
+      ["Oil years", "President of Standard Oil of Kansas"],
+      ["1944", "Marries Jayne Larkin"],
+      ["1952", "The two start collecting French furniture and paintings"],
+      ["1960s", "John F. Kennedy is often his guest in Palm Beach"],
+      ["Later", "Pays for the Wrightsman Rooms at the Met and gives it Vermeer's Portrait of a Young Woman"],
+      ["1986", "Dies at home on Fifth Avenue on 27 May, aged 90"],
+    ],
+    liftedUp: [],
+    rooms: ["Metropolitan Museum of Art", "Palm Beach"],
+    also: { heading: "His wife", names: ["Jayne Wrightsman"] },
+    said: [],
+  },
+  // Christopher Scott - Smithsonian Magazine, "Who were the couples that posed for David Hockney's famed double portraits"
+  // (read 15 Dec 2026: an artist, central to the Ridiculous Theatrical Company, with Geldzahler more than a decade, died 2002,
+  // as a cousin of his says there); Art Dependence on the painting; The Art Newspaper, 7 Mar 2019 (sold for £37.7m). Birth
+  // year not found. Named in our Henry Geldzahler story.
+  "christopher-scott": {
+    born: "",
+    died: "2002",
+    diedLine: "Died in 2002",
+    story:
+      "Henry Geldzahler's partner for more than ten years: an artist of the Ridiculous Theatrical Company, and the young man standing in a raincoat in David Hockney's Henry Geldzahler and Christopher Scott.",
+    timeline: [
+      ["Late 1960s", "With Henry Geldzahler, curator at the Met; the two stay together for more than a decade"],
+      ["Dec 1968", "Hockney draws the two of them in Geldzahler's New York apartment"],
+      ["1969", "Hockney paints Henry Geldzahler and Christopher Scott in London; he likens Christopher to an angel"],
+      ["1970s", "Part of the Ridiculous Theatrical Company downtown"],
+      ["2002", "Dies"],
+      ["2019", "The painting sells at Christie's in London for £37.7 million"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    also: { heading: "In the painting", names: ["Henry Geldzahler", "David Hockney"] },
+    said: [],
+  },
+  // Helmut Newton - Wikipedia "Helmut Newton" (read 15 Dec 2026). Named in our Tina Chow story (he photographed her).
+  "helmut-newton": {
+    born: "1920",
+    died: "2004",
+    diedLine: "Died 23 January 2004 in Los Angeles, after a heart attack at the wheel, aged 83",
+    aka: "Helmut Neustädter",
+    story:
+      "The Berlin-born fashion photographer whose black-and-white pictures of tall, commanding women were a staple of Vogue for forty years. Tina Chow was one of the faces in front of his camera.",
+    timeline: [
+      ["1920", "Born Helmut Neustädter in Berlin on 31 October"],
+      ["1938", "Leaves Nazi Germany; ends up in Australia"],
+      ["1948", "Marries the actress June Browne, later the photographer Alice Springs"],
+      ["1957", "A year's contract with British Vogue"],
+      ["1960s-80s", "Mostly for French Vogue, from Paris"],
+      ["1970s-80s", "Photographs Tina Chow"],
+      ["2004", "Dies in Los Angeles on 23 January, aged 83, after a heart attack driving out of the Chateau Marmont"],
+    ],
+    liftedUp: [],
+    rooms: ["Vogue"],
+    also: { heading: "In front of his camera", names: ["Tina Chow"] },
+    said: [],
+  },
+  // Jackie Gleason - Wikipedia "Jackie Gleason" (read 15 Dec 2026). Named in our William A. Henry III story (The Great One,
+  // his 1992 life of Gleason).
+  "jackie-gleason": {
+    born: "1916",
+    died: "1987",
+    diedLine: "Died 24 June 1987 in Florida, of cancer, aged 71",
+    story:
+      "The Brooklyn comic everyone called the Great One: Ralph Kramden, the bus driver of The Honeymooners, and Minnesota Fats in The Hustler. William A. Henry III wrote his life, The Great One.",
+    timeline: [
+      ["1916", "Born in Brooklyn on 26 February"],
+      ["1952", "The Jackie Gleason Show on CBS"],
+      ["1955", "The Honeymooners, as the bus driver Ralph Kramden"],
+      ["1961", "Minnesota Fats in The Hustler, and an Oscar nomination"],
+      ["1977", "Sheriff Buford T. Justice in Smokey and the Bandit"],
+      ["1987", "Dies in Florida on 24 June, aged 71"],
+      ["1992", "William A. Henry III's The Great One"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    also: { heading: "Wrote about him", names: ["William A. Henry III"] },
+    said: [],
+  },
 };
 
 // Lisa, 5 Nov 2026: never more than 2 quotes from the same person on one In memoriam page.

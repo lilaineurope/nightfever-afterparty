@@ -111,6 +111,9 @@ export const SAME_AS: Record<string, string> = {
   // Vauze; Allan Carr was born Allan Solomon.
   "ming-vauze": "benjamin-liu",
   "allan-solomon": "allan-carr",
+  // 15 Dec 2026 (batch 3): the Pyramid DJ who started Channel 69 with Linda Simpson spells her name Dany (Document Journal
+  // oral history, Segal Center bio); our Pyramid story had "Danny".
+  "danny-johnson": "dany-johnson",
   // People data sheet clean-up (Lisa, 4 Dec 2026: "do it" - Fredrik's "start by cleaning up the data"): one person, two cards.
   "jackie-kennedy": "jacqueline-kennedy-onassis",
   "rudolph-giuliani": "rudy-giuliani",
@@ -230,6 +233,9 @@ export const STORY_PEOPLE = [
   // Batch 2, 14 Dec 2026
   "Koshin Satoh", "Neneh Cherry", "Olivier Coquelin", "Victoria Tennant", "Amos Poe", "Anne Klein", "Aretha Franklin",
   "Arthur Rimbaud", "Bob Fosse", "Bob Marley",
+  // Batch 3, 15 Dec 2026
+  "C. Z. Guest", "Carine Roitfeld", "Chaka Khan", "Charles Wrightsman", "Chris Blackwell", "Christopher Scott",
+  "David Fincher", "David Gwinnutt", "Helmut Newton", "Jackie Gleason",
 ];
 for (const n of STORY_PEOPLE) add(n, "Person");
 
