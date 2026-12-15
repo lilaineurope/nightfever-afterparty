@@ -3820,6 +3820,16 @@ export const MEMORIAM: Record<string, Memoriam> = {
     ],
     liftedUp: ["James St. James"],
     rooms: ["Dark Shadows"],
+    // On film (Lisa, 13 Dec 2026: "combine 'xxx work' ... apply
+    // to all"): work beside On film. Embeddable, checked with YouTube oEmbed 15 Dec 2026.
+    videos: [
+      { id: "QaN32QTuK2Y", title: "Lara Parker explains the Dark Shadows acting style" },
+      { id: "kmZ5NWY7H60", title: "Lara Parker, Angelique in Dark Shadows, remembers Jonathan Frid (Geek Radio America)" },
+      { id: "JRrHMj1LMSo", title: "Lara Parker on Sci-Fi Trader, 1995" },
+      { id: "onnbpAC_JOA", title: "Lara Parker radio interview, 2013 (DuFoeNet)" },
+    ],
+    playlist: "https://www.youtube.com/playlist?list=PLSW9eZQmeXOk",
+    workVideos: { "Dark Shadows": "QaN32QTuK2Y" },
     said: [
       { episode: "s06e01", who: "James St. James", time: "00:14:31", quote: "I did have some amazing professors. One was Jayne Houdyshell, who has won the Tony. And the other was Lara Parker, who was on Dark Shadows. She was Angelique on Dark Shadows. She was my teacher and I was just obsessed with her." },
     ],
@@ -3865,6 +3875,16 @@ export const MEMORIAM: Record<string, Memoriam> = {
     ],
     liftedUp: [],
     rooms: ["Paris Is Burning", "Christopher Street Piers"],
+    // On film (Lisa, 13 Dec 2026: "combine 'xxx work' ... apply
+    // to all"): work beside On film. Embeddable, checked with YouTube oEmbed 15 Dec 2026.
+    videos: [
+      { id: "eRMrDqo9a0E", title: "Getting to Know Octavia: an honest interview (The Callback Project)" },
+      { id: "MM-wQi3Wlt0", title: "Octavia St. Laurent, 'Queen of the Underground', at the 2010 Pill Awards" },
+      { id: "chX69btOBzY", title: "I Am Octavia (feat. Octavia St. Laurent)" },
+      { id: "9SqvD1-0odY", title: "Paris Is Burning (1990) - trailer" },
+    ],
+    playlist: "https://www.youtube.com/playlist?list=PLd29r2tl21U0",
+    workVideos: { "Paris Is Burning": "9SqvD1-0odY" },
     said: [
       { episode: "s02e01", who: "Michelle Visage", time: "00:15:54", quote: "It was like, come on over, we've got food here. Even if we went to McDonald's, we'd all share. It's just kind of the way it was. Mother Angie Xtravaganza, Octavia St. Laurent, they were all there." },
     ],
@@ -3916,6 +3936,18 @@ export const MEMORIAM: Record<string, Memoriam> = {
     ],
     liftedUp: ["Fab 5 Freddy", "Futura 2000", "Kenny Scharf", "Jean-Michel Basquiat", "Keith Haring"],
     rooms: ["Fun Gallery", "Wild Style"],
+    // On film (Lisa, 13 Dec 2026: "combine 'xxx work' ... apply
+    // to all"): work beside On film. Embeddable, checked with YouTube oEmbed 15 Dec 2026.
+    videos: [
+      { id: "vMDTy8QFy4Y", title: "Patti Astor: Charlie Ahearn wanted Debbie Harry for her Wild Style role" },
+      { id: "TaRdX-xL9EI", title: "Patti Astor on Fab 5 Freddy, and how the Fun Gallery began by accident" },
+      { id: "kSEAyxs6MEQ", title: "Patti Astor, Fab 5 Freddy and Jean-Michel Basquiat: Art in the Streets (MOCAtv)" },
+      { id: "wf9HfC32nzw", title: "Patti Astor's Fun Gallery" },
+      { id: "pa8LBtaOsxs", title: "Patti Astor and Fab 5 Freddy on the Fun Gallery (Paul Tschinkel)" },
+      { id: "tI-1PSTw9AU", title: "Patti Astor reads from her Fun Gallery book" },
+    ],
+    playlist: "https://www.youtube.com/playlist?list=PLIRVSp9ZT13g",
+    workVideos: { "Wild Style": "vMDTy8QFy4Y" },
     said: [
       { episode: "s01e02", who: "Michael Musto", time: "00:50:26", quote: "I think the Fun Gallery that Patti Astor had in the East Village, that was the most fun gallery. It really was. She brought together the money people and the graffiti artists, and everything was incredible." },
     ],
@@ -3940,6 +3972,11 @@ export const MEMORIAM: Record<string, Memoriam> = {
     ],
     liftedUp: [],
     rooms: ["Mudd Club"],
+    // On film (Lisa, 13 Dec 2026: "combine 'xxx work' ... apply
+    // to all"): work beside On film. Embeddable, checked with YouTube oEmbed 15 Dec 2026.
+    videos: [
+      { id: "snK3uyf_RW4", title: "Psychic TV - Thee Degenerate (For Terence Sellers)" },
+    ],
     said: [
       { episode: "s06e03", who: "Johnny Dynell", time: "00:18:21", quote: "Like at the Mudd Club with Anya and Terence Sellers. I mean, there was a whole... very, very dark. Leathery S&M." },
     ],
@@ -4032,6 +4069,14 @@ export const MEMORIAM: Record<string, Memoriam> = {
     ],
     liftedUp: ["Madonna", "Beastie Boys"],
     rooms: ["Danceteria"],
+    // On film (Lisa, 13 Dec 2026: "combine 'xxx work' ... apply
+    // to all"): work beside On film. Embeddable, checked with YouTube oEmbed 15 Dec 2026.
+    videos: [
+      { id: "3Qms4Xl-mvA", title: "Mark Kamins, Madonna's first producer, interviewed" },
+      { id: "ttJBJTcnroc", title: "Madonna - Everybody, live at Danceteria" },
+    ],
+    playlist: "https://www.youtube.com/playlist?list=PLV6JmY2SQc64",
+    workVideos: { "Madonna – 'Everybody'": "ttJBJTcnroc" },
     said: [],
     // Not named by a guest; his A–Z card comes from the Danceteria timeline and has no link, so point the name card at Wikipedia.
     readMore: { label: "on Wikipedia", href: "https://en.wikipedia.org/wiki/Mark_Kamins" },
@@ -4053,6 +4098,18 @@ export const MEMORIAM: Record<string, Memoriam> = {
     ],
     liftedUp: [],
     rooms: ["House of Dupree", "Paris Is Burning"],
+    // On film (Lisa, 13 Dec 2026: "combine 'xxx work' ... apply
+    // to all"): work beside On film. Embeddable, checked with YouTube oEmbed 15 Dec 2026.
+    videos: [
+      { id: "yMggFxR3YaM", title: "Paris Dupree explains the history of the Harlem drag ball scene" },
+      { id: "2gEi8XvRTBI", title: "Paris Dupree creates house and ball culture (Black Gay History Channel)" },
+      { id: "I1bodznA4nY", title: "Paris Dupree's Paris Is Burning ball, 1991" },
+      { id: "npvwlomrQr8", title: "The Paris Dupree ball, around 2000" },
+      { id: "Rv3DzPt4mkk", title: "Paris Dupree's 30th anniversary ball, 2010 - trailer" },
+      { id: "9SqvD1-0odY", title: "Paris Is Burning (1990) - trailer" },
+    ],
+    playlist: "https://www.youtube.com/playlist?list=PLepjb5350FbI",
+    workVideos: { "Paris Is Burning": "9SqvD1-0odY" },
     said: [
       { episode: "s01e08", who: "Luis Xtravaganza Camacho", time: "00:21:46", quote: "She was of that class that Dorian Corey was from, and Pepper LaBeija was from, and, you know, Paris Dupree, all those girls. They were the old school, like pearls and feathers and big costumes, before butch queens started coming to the balls." },
     ],
@@ -4079,6 +4136,17 @@ export const MEMORIAM: Record<string, Memoriam> = {
     ],
     liftedUp: ["Waltpaper", "Jenny Dembrow aka Jenny Talia", "Richie Rich", "Ernie Glam", "Christopher Comp", "Amanda Lepore"],
     rooms: ["Danceteria", "Area", "Limelight", "Disco 2000", "The Tunnel", "Club USA", "Project X"],
+    // On film (Lisa, 13 Dec 2026: "combine 'xxx work' ... apply
+    // to all"): work beside On film. Embeddable, checked with YouTube oEmbed 15 Dec 2026.
+    videos: [
+      { id: "ZeNAT7leHnE", title: "Party Monster: The Shockumentary - trailer (World of Wonder)" },
+      { id: "-KkFVTX5fhs", title: "Party Monster: behind the scenes with James St. James and Fenton Bailey (World of Wonder)" },
+      { id: "z5gxjvYDPJQ", title: "Party Monster (2003) - trailer" },
+      { id: "7qTJ10Tz9eY", title: "Michael Alig and the club kids on Geraldo, 1992" },
+      { id: "NYucs0tLAlw", title: "Michael Alig and DJ Keoki interviewed, December 1988" },
+      { id: "eI9gXWKOkIo", title: "Michael Alig's outlaw party at McDonald's, Times Square" },
+    ],
+    workVideos: { "Party Monster (2003)": "z5gxjvYDPJQ", "Party Monster: The Shockumentary": "ZeNAT7leHnE" },
     said: [
       { episode: "s01e02", who: "Michael Musto", time: "00:32:51", quote: "To me, Michael Alig was amoral in many ways, but there were things we were all attracted to. The fact that he liked to shake things up, the fact that he wouldn't tolerate boredom." },
       { episode: "s01e09", who: "Moby", time: "00:15:34", quote: "At that time it was just this sort of celebratory, everything felt weirdly exciting and joyful, and he was the architect of it." },
@@ -4211,6 +4279,13 @@ export const MEMORIAM: Record<string, Memoriam> = {
     ],
     liftedUp: ["Michael Musto", "Eric Goode", "Lisa Edelstein"],
     rooms: ["Limelight", "The Library (Limelight)", "Mudd Club", "Palladium", "Club with No Name"],
+    // On film (Lisa, 13 Dec 2026: "combine 'xxx work' ... apply
+    // to all"): work beside On film. Embeddable, checked with YouTube oEmbed 15 Dec 2026.
+    videos: [
+      { id: "IBz4IWUsOoI", title: "Nelson Sullivan talks with Stephen Saban" },
+      { id: "x-Xuk1WtLCw", title: "When columnists collide: Stephen Saban, Michael Musto and Beauregard Houston-Montgomery (Nelson Sullivan)" },
+    ],
+    playlist: "https://www.youtube.com/playlist?list=PLCBgGXPsIKwo",
     said: [
       { episode: "s01e02", who: "Michael Musto", time: "00:42:27", quote: "Stephen Saban was a mentor to me, starting at the SoHo News." },
       { episode: "s06e01", who: "James St. James", time: "00:28:51", quote: "Before Michael Musto and Stephen Saban, I thought that writers were sort of like mousy little boring people scribbling away in back rooms." },

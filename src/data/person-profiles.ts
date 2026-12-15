@@ -1371,6 +1371,15 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
     ],
     liftedUp: ["Johnny Dynell", "Chi Chi Valenti", "Eric Goode", "Serge Becker", "Richard Boch"],
     rooms: ["Mudd Club", "CBGB"],
+    // On film (Lisa, 13 Dec 2026: "combine 'xxx work' ... apply
+    // to all"): work beside On film. Embeddable, checked with YouTube oEmbed 15 Dec 2026.
+    videos: [
+      { id: "bL72v2PIuaw", title: "Making the Mudd Club with Steve Mass (Steven Hager)", at: ["Mudd Club"] },
+      { id: "f_iI7ft2OFU", title: "Mudd Club reunion highlights", at: ["Mudd Club"] },
+      { id: "X5q0rWcEkzI", title: "The Mudd Club in 1980, with John Waters (Footage File)", at: ["Mudd Club"] },
+    ],
+    playlist: "https://www.youtube.com/playlist?list=PLIRrVzW3GZ-g",
+    workVideos: { "Mudd Club": "bL72v2PIuaw" },
     said: [
       { episode: "s02e11", who: "Richard Boch", time: "00:18:13", quote: "What was great about Steve was he allowed so much to happen. If one of these kids, Howie Pyro, Phoebe Fitch, any of these people, presented Steve with an idea, Steve would go, oh, yeah, let's do that." },
       { episode: "s02e11", who: "Richard Boch", time: "00:19:04", quote: "Steve being a wild man, it was all up here. It wasn't in a physical kind of way. I can honestly say I've never seen Steve on a dance floor." },
@@ -3416,6 +3425,17 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
     ],
     liftedUp: [],
     rooms: [],
+    // On film (Lisa, 13 Dec 2026: "combine 'xxx work' ... apply
+    // to all"): work beside On film. Embeddable, checked with YouTube oEmbed 15 Dec 2026.
+    videos: [
+      { id: "u9McVLpAloc", title: "John Taylor talks about his life and career" },
+      { id: "B_dQQsSRpOs", title: "John Taylor on Duran Duran's secret to lasting (Allison Hagendorf)" },
+      { id: "1lHmP8xdcQU", title: "Duran Duran interviewed on Sounds, Luna Park special, 1982" },
+      { id: "Ah4f62bYAcw", title: "Duran Duran - White Lines, the video by Nick Egan", kind: "Music video" },
+      { id: "oJL-lCzEXgI", title: "Duran Duran - Hungry Like the Wolf", kind: "Music video" },
+    ],
+    playlist: "https://www.youtube.com/playlist?list=PLfP0AueorJgo",
+    workVideos: { "Duran Duran": "oJL-lCzEXgI" },
     said: [
       { episode: "s05e04", who: "James St. James", time: "00:50:01", quote: "I believe in my heart of hearts, I will die on this hill, that Duran Duran's White Lines is better than Grandmaster Flash's. I love it so much. It's so good." },
       { episode: "s05e04", who: "Nick Egan", time: "00:50:46", quote: "Billy said to me, oh, I've just been in London. John Taylor's looking for you because he wants you to do an album cover. And I happened to be in London at the time. So we set up a meeting and I went over to John's." },
@@ -3659,6 +3679,14 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
     ],
     liftedUp: [],
     rooms: ["Area", "Palladium"],
+    // On film (Lisa, 13 Dec 2026: "combine 'xxx work' ... apply
+    // to all"): work beside On film. Embeddable, checked with YouTube oEmbed 15 Dec 2026.
+    videos: [
+      { id: "xR_FnrMMgns", title: "Artist Corner: Francesco Clemente (Nita Mukesh Ambani Cultural Centre)" },
+      { id: "W-iVvfPqqYU", title: "Francesco Clemente: Sleep of Reason (Art Basel)" },
+      { id: "_BPENkbxHG8", title: "Francesco Clemente at the Schirn Kunsthalle Frankfurt" },
+    ],
+    playlist: "https://www.youtube.com/playlist?list=PLSC8L_RpGpy0",
     said: [
       { episode: "s03e06", who: "Eric Goode", time: "00:18:59", quote: "I don't think there's ever been a photo that I know of in New York where all of those people came together: Francesco Clemente and Julian Schnabel and Keith Haring and Kenny Scharf and Jean-Michel Basquiat, where you had that many people together that didn't necessarily all like one another." },
       { episode: "s03e06", who: "Eric Goode", time: "00:22:49", quote: "He did the Mike Todd Room with Jean-Michel Basquiat and the Keith Haring on the dance floor and the Kenny Scharf and the Francesco Clemente. And so he set a bigger, better mousetrap." },
