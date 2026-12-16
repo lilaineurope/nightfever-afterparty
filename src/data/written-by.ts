@@ -47,6 +47,13 @@ export const WRITTEN_BY: WrittenBy[] = [
   { name: "Leigh Bowery – Tate Modern", title: "Leigh Bowery", by: "Fiontán Moran", with: "(ed.), Tate Modern", role: "Edited it", about: "Leigh Bowery", year: 2025, publisher: "Tate Publishing", isbn: "9781849769587", inPrint: true },
   { name: "Dress Up Leigh Bowery", title: "Dress Up Leigh Bowery: A Paper Doll Book", by: "Nicola Rainbird", with: "(Nicola Bowery), illustrated by Daniel Clarke", role: "Wrote it", about: "Leigh Bowery", year: 2025, publisher: "Smith Street Books", isbn: "9781923239234", inPrint: true },
   { name: "Leigh Bowery: Performative Costuming and Live Art", title: "Leigh Bowery: Performative Costuming and Live Art", by: "Sofia Vranou", role: "Wrote it", about: "Leigh Bowery", year: 2025, publisher: "Intellect", isbn: "9781835951132", inPrint: true },
+  // Living people baseline, run 16 Dec 2026 (rule 6: a work their page names gets a page). First editions, Wikipedia and the
+  // publishers: John Taylor's memoir (2012), Grandmaster Flash's memoir with David Ritz (2008), Romy Haag's autobiography
+  // (1999) and Lil Nas X's picture book (2021).
+  { name: "In the Pleasure Groove", title: "In the Pleasure Groove: Love, Death and Duran Duran", by: "John Taylor", role: "Wrote it", year: 2012, publisher: "Dutton" },
+  { name: "The Adventures of Grandmaster Flash (book)", title: "The Adventures of Grandmaster Flash: My Life, My Beats", by: "Grandmaster Flash", with: "with David Ritz", role: "Wrote it", year: 2008, publisher: "Broadway Books" },
+  { name: "Eine Frau und mehr", title: "Eine Frau und mehr", by: "Romy Haag", role: "Wrote it", year: 1999, publisher: "Quadriga" },
+  { name: "C Is for Country", title: "C Is for Country", by: "Lil Nas X", role: "Wrote it", year: 2021, publisher: "Random House Books for Young Readers" },
   // Living people baseline, run 15 Dec 2026 (rule 6: a work their page names gets a page). First editions, Wikipedia and the
   // publishers: Kate Moss's own book of pictures of her, made with Fabien Baron and Jess Hallett (Rizzoli, 2012), Donna Karan's memoir (2015) and Philip Glass's memoir (2015).
   { name: "Kate: The Kate Moss Book", title: "Kate: The Kate Moss Book", by: "Kate Moss", with: "with Fabien Baron and Jess Hallett", role: "Edited it", year: 2012, publisher: "Rizzoli" },

@@ -552,6 +552,29 @@ const WROTE_FOR: [string, string, MadeRole, number?][] = [
 ];
 for (const [who, paper, role, year] of WROTE_FOR) (MADE_BY[paper] ??= []).push(m(who, role, year));
 
+// Living people baseline, run 16 Dec 2026 (daily patch): the work these pages tell, as tiles in their work box. Sources:
+// Into The Gloss, Oct 2015 (Danilo: did the B-52's big 1980s hair while at John Dellaria's salon in SoHo, after a band
+// member came in); Grazia and Paper (Kabuki: walked Mugler's Fall 1995 couture show; Sex and the City's make-up through
+// Patricia Field, about two years; Party Monster, Macaulay Culkin's look); Wikipedia (John Taylor: Duran Duran recorded
+// the Bond theme A View to a Kill, 1985; Laurie Metcalf: a charter member of the Steppenwolf Theatre Company, the 1984
+// Obie for Balm in Gilead; Jim Fouratt: co-founded the Yippies in 1967 with Abbie Hoffman, Jerry Rubin and Paul Krassner,
+// worked at Studio 54; Lil Nas X: three gold Versace looks at the 2021 Met Gala, the gold armour among them) and the
+// episodes (Michael Schmidt made the tearaway gold armour with Versace, S02E06; Jim Fouratt and Rudolf Piper at the
+// reopened Studio 54, S01E07).
+const RUN_16DEC: [string, string, MadeRole, number?][] = [
+  ["Danilo", "The B-52's", "Did their big 1980s hair"],
+  ["Kabuki Starshine", "House of Mugler", "Walked its Fall 1995 couture show", 1995],
+  ["Kabuki Starshine", "Sex and the City", "Did the make-up, brought in by Patricia Field"],
+  ["Kabuki Starshine", "Party Monster (2003)", "Did the make-up, Macaulay Culkin's look too", 2003],
+  ["John Taylor", "A View to a Kill", "Played bass on Duran Duran's theme song", 1985],
+  ["Laurie Metcalf", "Steppenwolf Theatre Company", "One of its first actors"],
+  ["Laurie Metcalf", "Balm in Gilead", "In it: the Obie Award for Best Actress", 1984],
+  ["Jim Fouratt", "Yippies", "Started them, with Abbie Hoffman, Jerry Rubin and Paul Krassner", 1967],
+  ["Jim Fouratt", "Studio 54", "Worked at the reopened club, with Rudolf Piper", 1981],
+  ["Lil Nas X", "Met Gala", "Three gold Versace looks, with Michael Schmidt's tearaway armour", 2021],
+];
+for (const [who, work, role, year] of RUN_16DEC) (MADE_BY[work] ??= []).push(m(who, role, year));
+
 // Living people baseline, run 15 Dec 2026 (daily patch): the work these pages tell, as tiles in their work box. Sources:
 // Wikipedia (Kate Moss: Corinne Day's "The 3rd Summer of Love" for The Face, 1990, at 16; Calvin Klein from 1992, first with
 // Mark Wahlberg; 30 British Vogue covers. Tracey Norman (Tracey Africa): Irving Penn for Vogue Italia, 1975; the Clairol Born
@@ -932,12 +955,15 @@ export const OTHER_WORKS: Record<string, OtherWork[]> = {
     { title: "Klaus Nomi", kind: "Music", role: "Made it", year: 1981 },
     { title: "Simple Man", kind: "Music", role: "Made it", year: 1982 },
   ],
-  // Sade's work box (Lisa, 28 Nov 2026: "add libary"): the band's albums her page names.
+  // Sade's work box (Lisa, 28 Nov 2026: "add libary"): the band's albums her page names. Each got its own page in the living
+  // people baseline, run 16 Dec 2026 (rule 6), plus Absolute Beginners (Wikipedia: Sade (singer), the four albums, Absolute
+  // Beginners (film)).
   "Sade": [
-    { title: "Diamond Life", kind: "Music", role: "Sang it", year: 1984 },
-    { title: "Promise", kind: "Music", role: "Sang it", year: 1985 },
-    { title: "Love Deluxe", kind: "Music", role: "Sang it", year: 1992 },
-    { title: "Soldier of Love", kind: "Music", role: "Sang it", year: 2010 },
+    { title: "Sade – Diamond Life", kind: "Music", role: "Sang it", year: 1984, card: "Music" },
+    { title: "Sade – Promise", kind: "Music", role: "Sang it", year: 1985, card: "Music" },
+    { title: "Sade – Love Deluxe", kind: "Music", role: "Sang it", year: 1992, card: "Music" },
+    { title: "Sade – Soldier of Love", kind: "Music", role: "Sang it", year: 2010, card: "Music" },
+    { title: "Absolute Beginners", kind: "Film", role: "Played Athene Duncannon and sang on the soundtrack", year: 1986, card: "Film" },
   ],
   "Nico": [
     { title: "Chelsea Girl", kind: "Music", role: "Made it", year: 1967 },
@@ -1016,6 +1042,50 @@ export const OTHER_WORKS: Record<string, OtherWork[]> = {
     { title: "Screamin' Rachael – 'Give Me My Freedom (Murder in Clubland)'", kind: "Music", role: "Sang it" }, // S05E09
     { title: "Screamin' Rachael – 'The Real Thing'", kind: "Music", role: "Sang it" }, // S05E09: video shot at the World
     { title: "Trax Records", kind: "Music", role: "Runs it" },
+  ],
+  // Living people baseline, run 16 Dec 2026 (rule 6: a work their page names, without a page yet, gets one on its kind's
+  // baseline). Facts: Wikipedia (Romy Haag: Chez Romy Haag in Schöneberg, 1974, sold 1983; Grandmaster Flash: Disco Fever in
+  // the Bronx from 1978, The Adventures of Grandmaster Flash on the Wheels of Steel 1981, The Message 1982; John Taylor: The
+  // Power Station 1985, Rio 1982; Laurie Metcalf: Toy Story 1995, Lady Bird 2017 (Oscar nomination), A Doll's House, Part 2
+  // 2017 (Tony); Jim Fouratt: one of the organisers of the Central Park Be-In, Easter 1967; Lil Nas X: Old Town Road 2018,
+  // Montero 2021; Jen Gatien: Chelsea on the Rocks 2008, Jack & Diane 2012), IMVDb (Danilo's hair credits: Gwen Stefani's
+  // What You Waiting For? and Rich Girl, 2004), Grazia (Kabuki: Katy Perry's E.T. look, 2011) and the episodes (Jayne
+  // County on Sheila with Romy Haag, S02E02).
+  "Romy Haag": [
+    { title: "Chez Romy Haag", kind: "Club", role: "Opened it in Schöneberg, ran it to 1983", year: 1974 },
+    { title: "Sheila", kind: "Play", role: "Played the Hollywood starlet next door, with Jayne County" },
+  ],
+  "Danilo": [
+    { title: "Gwen Stefani – 'What You Waiting For?'", kind: "Music", role: "Did the hair in the video", year: 2004, card: "Music" },
+    { title: "Gwen Stefani – 'Rich Girl'", kind: "Music", role: "Did the hair in the video", year: 2004, card: "Music" },
+  ],
+  "Kabuki Starshine": [
+    { title: "Katy Perry – 'E.T.'", kind: "Music", role: "Did Katy Perry's make-up in the video", year: 2011, card: "Music" },
+  ],
+  "John Taylor": [
+    { title: "Duran Duran – Rio", kind: "Music", role: "Played bass", year: 1982, card: "Music" },
+    { title: "The Power Station", kind: "Music", role: "Played bass, with Robert Palmer, Andy Taylor and Tony Thompson", year: 1985, card: "Music" },
+  ],
+  "Grandmaster Flash": [
+    { title: "Disco Fever", kind: "Club", role: "Played there regularly from 1978", year: 1978 },
+    { title: "The Adventures of Grandmaster Flash on the Wheels of Steel", kind: "Music", role: "Mixed it live on the turntables", year: 1981, card: "Music" },
+    { title: "Grandmaster Flash and the Furious Five – 'The Message'", kind: "Music", role: "Out under his name, with the Furious Five", year: 1982, card: "Music" },
+  ],
+  "Laurie Metcalf": [
+    { title: "Toy Story", kind: "Film", role: "The voice of Andy's mum, in all four films", year: 1995, card: "Film" },
+    { title: "Lady Bird", kind: "Film", role: "Played Marion McPherson: an Oscar nomination", year: 2017, card: "Film" },
+    { title: "A Doll's House, Part 2", kind: "Play", role: "Played Nora on Broadway: the Tony for Best Actress", year: 2017 },
+  ],
+  "Jim Fouratt": [
+    { title: "Central Park Be-In", kind: "Event", role: "One of its organisers", year: 1967, card: "Event" },
+  ],
+  "Lil Nas X": [
+    { title: "Lil Nas X – 'Old Town Road'", kind: "Music", role: "Made it: 19 weeks at number one in America", year: 2018, card: "Music" },
+    { title: "Lil Nas X – Montero", kind: "Music", role: "Made it, his first album", year: 2021, card: "Music" },
+  ],
+  "Jen Gatien": [
+    { title: "Chelsea on the Rocks", kind: "Film", role: "Produced it, her first documentary", year: 2008, card: "Film" },
+    { title: "Jack & Diane", kind: "Film", role: "Produced it", year: 2012, card: "Film" },
   ],
   // Living people baseline, run 15 Dec 2026 (rule 6: a work their page names, without a page yet, gets one on its kind's
   // baseline). Facts: Wikipedia (Nick Cave (artist): Soundsuits from 1992, over 500; HEARD•NY with Ailey dancers in Grand

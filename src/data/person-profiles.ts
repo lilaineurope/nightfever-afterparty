@@ -3464,6 +3464,7 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
     ],
   },
   "grandmaster-flash": {
+    first: "Flash", // living people baseline, run 16 Dec 2026: "<first>'s work" reads right
     // Tour dates: Bandsintown artist page + own site/news, 13 Dec 2026. Kept up to date by the weekly tour check (/mnt/project-files/tours/RUNBOOK.md, Lisa 13 Dec 2026).
     tour: {
       who: "Grandmaster Flash",
@@ -3563,6 +3564,7 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
     ],
   },
   "lil-nas-x": {
+    first: "Lil Nas X", // living people baseline, run 16 Dec 2026: "<first>'s work" reads right
     story:
       "The rapper who came out at the top of the charts. Michael Schmidt made him a golden tearaway suit of armour with Versace, and Randy sees his freedom from shame as part of what Michelangelo Signorile fought for.",
     timeline: [
