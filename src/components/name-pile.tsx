@@ -1,4 +1,5 @@
-import type { ReactNode } from "react";
+import { useRef, useState, type ReactNode } from "react";
+import { LevelMore, useLevelFit } from "@/components/level-columns";
 import { Link } from "@tanstack/react-router";
 import { EntityLink } from "@/components/entity-link";
 import { linkToSlug, useLinks } from "@/lib/link-index";
@@ -19,6 +20,7 @@ export function NamePile({
   kind = "person",
   uniform = false,
   play,
+  level = false,
 }: {
   names: string[];
   faces:
@@ -30,14 +32,21 @@ export function NamePile({
   /** Name -> a clip of them on the club's stage: a small pink ▶ on their polaroid plays it in the stage clips box (Lisa,
    *  4 Dec 2026: "can i click an item eg. liberace and it plays in the youtube box next to it"). */
   play?: Record<string, string> | undefined;
+  /** In a `data-level` row: the pile ends level with the column beside it, the rest behind "+ N more" (balanced columns,
+   *  Lisa 14 Dec 2026; club stage beside its clips, Mudd Club check 16 Dec 2026). */
+  level?: boolean;
 }) {
   const pics = names.filter((n) => faces?.[n]?.src || boxes);
   const rest = names.filter((n) => !faces?.[n]?.src && !boxes);
+  const ref = useRef<HTMLDivElement>(null);
+  const fit = useLevelFit(ref, pics.length, "div", { enabled: level, minRows: 2 });
+  const [all, setAll] = useState(false);
+  const cut = fit != null && fit < pics.length && !all;
   return (
     <>
       {pics.length > 0 && (
-        <div className="mt-4 flex flex-wrap gap-x-3 gap-y-4">
-          {pics.map((n, i) => (
+        <div ref={ref} className="mt-4 flex flex-wrap gap-x-3 gap-y-4">
+          {(cut ? pics.slice(0, fit) : pics).map((n, i) => (
             <div key={n} className="relative">
               <EntityLink name={n} className={`group block w-[84px] text-center ${uniform ? "h-full" : ""}`}>
                 {faces?.[n]?.src ? (
@@ -62,6 +71,9 @@ export function NamePile({
             </div>
           ))}
         </div>
+      )}
+      {fit != null && fit < pics.length && (
+        <LevelMore all={all} hidden={pics.length - fit} onClick={() => setAll((a) => !a)} className="level-more mt-4" />
       )}
       {rest.length > 0 && (
         <div className="mt-3 flex flex-wrap gap-2">
