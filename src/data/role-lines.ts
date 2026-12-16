@@ -266,6 +266,9 @@ export const ROLE_LINES: Record<string, string> = {
  *  2026: "transfigured brian belovich" 15 impressions, no click - the memoir's 56-character full title filled the title and
  *  never named Brian Belovitch). Within 65 characters with " | Night Fever"; used before the ROLE_LINES title. */
 export const SEARCH_TITLES: Record<string, string> = {
+  // Search pages, 16 Dec 2026: "cbgb" new, 17 impressions, no click (position ~50 the week before). "punk" and the Bowery
+  // are what people know it for; "New York club" said neither.
+  cbgb: "CBGB (1973–2006) – punk club, 315 Bowery, New York",
   "trans-figured-my-journey-from-boy-to-woman-to-man": "Trans Figured (2018) – Brian Belovitch's memoir",
 };
 
@@ -312,5 +315,8 @@ export const SEARCH_DESCRIPTIONS: Record<string, string> = {
   "steve-mass": "founder of the Mudd Club, opened in 1978 on White Street, who put Chi Chi Valenti on the door and Johnny Dynell, with no records, in the DJ booth.",
   // "andre melendez" 20 impressions, position 19.8, no click: the line opened on his childhood and never named the scene
   // or the film people know his story from. All from his In memoriam page (story, timeline: Limelight, wings, Party Monster).
+  // Search pages, 16 Dec 2026: the line was cut at "named, Rudolf says." Who opened it, where, and who played (its own
+  // timeline: 30 West 21st Street 1982, Madonna 1982, Ruth Polsky's bookings 1983-84). Bing: "rudolf pieper danceteria".
+  danceteria: "New York club (1980–1986) opened by Rudolf Piper and Jim Fouratt, four floors on West 21st Street: Madonna, New Order, the Smiths and Sade.",
   "andre-angel-melendez": "Colombian-born Limelight club kid known for his white feathered wings, killed in 1996 at 24 - the story behind Party Monster (2003).",
 };

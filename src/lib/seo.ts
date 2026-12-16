@@ -216,6 +216,9 @@ const EPISODE_TOPICS: Record<string, string> = {
  *  Velvet Ropes"). Within 65 characters; episodeHead uses it before episodeTitle(). */
 export const EPISODE_SEARCH_TITLES: Record<string, string> = {
   s04e06: "Lauren Ezersky – Behind the Velvet Ropes host, Night Fever S4E6",
+  // Search pages, 16 Dec 2026 (Search Console 8-14 Dec): "peter gatien" new, 16 impressions, no click. Club King is his
+  // nickname and his 2020 memoir's title (his page's story), which people search with too.
+  s01e04: "Peter Gatien, Club King – Limelight & Tunnel, Night Fever S1E4",
 };
 
 /** Hand-written search descriptions for episode pages people find on Google without clicking (search pages, 8 Dec 2026),
@@ -225,8 +228,18 @@ export const EPISODE_SEARCH_DESCRIPTIONS: Record<string, string> = {
     "Tish & Snooky, the Bronx sisters behind Manic Panic: backing vocals in the first Blondie, the Sic F*cks and their St. Marks Place shop, opened in 1977.",
   s02e10:
     "Brian Belovitch, author of the memoir Trans Figured, on life as Tish Gervais, the Gilded Grape, Fellini's pink carpet, Antonio Lopez and army-wife days.",
+  // Search pages, 16 Dec 2026: "lauren ezersky" 684 impressions in a week (557 the week before), still no click. Her show
+  // came to WOW Presents Plus (src/data/on-wow.ts, checked 13 Dec) - news nobody else's result says yet.
   s04e06:
-    "Lauren Ezersky, host of the fashion TV show Behind the Velvet Ropes, on interviewing McQueen in bed, opening night at Studio 54 and Le Jardin.",
+    "Lauren Ezersky, host of Behind the Velvet Ropes, now on WOW Presents Plus, on interviewing McQueen in bed, Studio 54's opening night and Le Jardin.",
+  // "peter gatien" new (16 impressions, no click): the blurb was cut after "Whitney Houston singing." and never said which
+  // clubs were his. All from his page's story (Rush in Cornwall, the church on Sixth Avenue, the Tunnel's Sunday hip-hop).
+  s01e04:
+    "Peter Gatien, Club King of the Limelight, the Tunnel, Palladium and Club USA, on booking Rush in Cornwall, a church turned club and hip-hop Sundays.",
+  // Bing, 14 Dec 2026: "rudolf pieper danceteria" at position 10 - the other spelling of his name (Dangerous Minds, Red
+  // Bull Music Academy). The old snippet was the "All 149 names" fallback. From his page's story and Danceteria's page.
+  s01e07:
+    "Rudolf Piper (or Pieper), who opened Danceteria with Jim Fouratt, on Berlin's 24-hour bunker club, Madonna, Keith Haring, the Tunnel, Palladium and Mars.",
   // Search pages, 11 Dec 2026 (Search Console 3-9 Dec): "zaldy" new with 8 impressions, no click - the blurb was cut after
   // "twin looks with Mathu Andersen." and never said what he is known for. Who he is first (his guest line and the
   // Emmy row, 00:00:28), then the episode's stories. Three Emmys: 2017, 2018, 2019 (Wikipedia "Zaldy").
@@ -386,6 +399,8 @@ function guestPerson(id: string, name: string) {
  *  only with pages checked to be about them. */
 export const GUEST_SAME_AS: Record<string, string[]> = {
   s04e06: ["https://en.wikipedia.org/wiki/Lauren_Ezersky", "https://www.wikidata.org/wiki/Q6500208"],
+  // Search pages, 16 Dec 2026 ("peter gatien" new). Wikidata id from DBpedia's owl:sameAs for the Wikipedia page.
+  s01e04: ["https://en.wikipedia.org/wiki/Peter_Gatien", "https://www.wikidata.org/wiki/Q7174188"],
 };
 
 export function episodeHead(id: string, references: number) {
