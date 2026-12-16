@@ -1259,21 +1259,36 @@ export const OTHER_WORKS: Record<string, OtherWork[]> = {
   // Boom for Real); Netflix Tudum and Tribeca on the 2026 film. Paintings are typed cards only (the estate holds the rights).
   "Jean-Michel Basquiat": [
     { title: "SAMO", kind: "Art", role: "Sprayed the lines with Al Diaz", year: 1978 },
-    { title: "Gray (band)", kind: "Music", role: "Started the band with Michael Holman", year: 1979 },
-    { title: "TV Party", kind: "TV", role: "On Glenn O'Brien's show", year: 1979 },
+    { title: "Gray (band)", kind: "Music", role: "Started the band with Michael Holman", year: 1979, card: "Music" },
+    { title: "TV Party", kind: "TV", role: "On Glenn O'Brien's show", year: 1979, card: "TV" },
     { title: "Rapture", kind: "Music", role: "The DJ in Blondie's video", year: 1981, card: "Music" },
     { title: "Irony of Negro Policeman", kind: "Art", role: "Painted it", year: 1981 },
     { title: "Untitled (Skull, 1982)", kind: "Art", role: "Painted it: $110.5 million in 2017", year: 1982 },
     { title: "Hollywood Africans", kind: "Art", role: "Painted it; the Whitney", year: 1983 },
-    { title: "Rammellzee vs. K-Rob – 'Beat Bop'", kind: "Music", role: "Produced it and drew the sleeve", year: 1983 },
+    { title: "Beat Bop", kind: "Music", role: "Produced it for Rammellzee and K-Rob and drew the sleeve", year: 1983, card: "Music" },
     { title: "Defacement (The Death of Michael Stewart)", kind: "Art", role: "Painted it", year: 1983 },
     { title: "Warhol–Basquiat show at Tony Shafrazi", kind: "Event", role: "The show he painted with Andy Warhol", year: 1985, card: "Event" },
     { title: "Riding with Death", kind: "Art", role: "Painted it", year: 1988 },
-    { title: "Basquiat (1996 film)", kind: "Film", role: "About him: Julian Schnabel's film, story by Michael Holman", year: 1996 },
-    { title: "Jean-Michel Basquiat: The Radiant Child", kind: "Film", role: "About him: Tamra Davis's film", year: 2010 },
-    { title: "Boom for Real: The Late Teenage Years of Jean-Michel Basquiat", kind: "Film", role: "About him: Sara Driver's film", year: 2017 },
+    { title: "Basquiat (1996 film)", kind: "Film", role: "About him: Julian Schnabel's film, Jeffrey Wright plays him", year: 1996, card: "Film" },
+    { title: "Jean-Michel Basquiat: The Radiant Child", kind: "Film", role: "About him: Tamra Davis's film", year: 2010, card: "Film" },
+    { title: "Boom for Real: The Late Teenage Years of Jean-Michel Basquiat", kind: "Film", role: "About him: Sara Driver's film", year: 2017, card: "Film" },
     { title: "Jean-Michel Basquiat: King Pleasure", kind: "Event", role: "His sisters' show of his work", year: 2022, card: "Event" },
     { title: "Jean-Michel Basquiat (2026 film)", kind: "Film", role: "About him: made with his sisters, on Netflix", year: 2026, card: "Film" },
+  ],
+  // People the Netflix Basquiat film (2026) shows, new pages 16 Dec 2026 (Basquiat thread). Wikipedia "Al Diaz (artist)",
+  // "Rammellzee", "Beat Bop", "Glenn O'Brien", "TV Party", "Downtown 81" (read 16 Dec 2026).
+  "Al Diaz": [
+    { title: "SAMO", kind: "Art", role: "Sprayed the lines with Jean-Michel Basquiat", year: 1978 },
+    { title: "Beat Bop", kind: "Music", role: "Percussion on Basquiat's record", year: 1983, card: "Music" },
+  ],
+  Rammellzee: [
+    { title: "Beat Bop", kind: "Music", role: "Raps it, against K-Rob; Basquiat produced it", year: 1983, card: "Music" },
+    { title: "Racing for Thunder", kind: "Event", role: "His retrospective at Red Bull Arts New York", year: 2018 },
+  ],
+  "Glenn O'Brien": [
+    { title: "TV Party", kind: "TV", role: "Made and hosted it, with Chris Stein", year: 1978, card: "TV" },
+    { title: "Downtown 81", kind: "Film", role: "Wrote it, as New York Beat, and produced it", year: 1981, card: "Film" },
+    { title: "Sex (Madonna book)", kind: "Book", role: "Edited it", year: 1992 },
   ],
   // Diego Cortez (Lisa, 16 Dec 2026, Basquiat thread): New York/New Wave gets its own page - its name also kept "New York"
   // and "New Wave" (the music card) from linking apart in our stories. Wikipedia "New York/New Wave", "Diego Cortez".

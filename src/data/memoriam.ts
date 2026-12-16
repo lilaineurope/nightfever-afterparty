@@ -577,6 +577,73 @@ export const MEMORIAM: Record<string, Memoriam> = {
     ],
     wikidata: "https://www.wikidata.org/wiki/Q155407",
   },
+  // People the Netflix Basquiat film (2026) shows (Basquiat thread, 16 Dec 2026). No guest names them on the show (all 63
+  // transcripts searched), so no quote walls.
+  // Michael Stewart - Wikipedia "Death of Michael Stewart" (read 16 Dec 2026). Facts only, as the court record has them.
+  "michael-stewart": {
+    born: "1958",
+    died: "1983",
+    diedLine: "Died 28 September 1983 in New York, after 13 days in a coma that followed his arrest by transit police, aged 25",
+    story:
+      "A young artist and model, a Pratt student who worked at the Pyramid Club, as his girlfriend Suzanne Mallouk tells it. Transit police arrested him at the First Avenue subway station in September 1983, saying he was writing graffiti; he went into a coma and died 13 days later. Jean-Michel Basquiat painted Defacement for him, and Keith Haring painted him too.",
+    timeline: [
+      ["1958", "Born 9 May"],
+      ["Early 1980s", "Studies at Pratt, models, makes art, and works at the Pyramid Club with Suzanne Mallouk, as she tells it"],
+      ["1983", "Arrested at the First Avenue station early on 15 September; dies on 28 September without waking"],
+      ["1983", "Basquiat paints Defacement (The Death of Michael Stewart) on a wall of Keith Haring's studio"],
+      ["1985", "Keith Haring's painting Michael Stewart - USA for Africa"],
+      ["1985", "On 24 November an all-white jury acquits the six officers"],
+      ["2019", "The Guggenheim shows Basquiat's Defacement"],
+      ["2026", "His story is in Netflix's Jean-Michel Basquiat film"],
+    ],
+    liftedUp: [],
+    rooms: ["Pyramid Club", "Pratt Institute"],
+    also: { heading: "Painted for him", names: ["Jean-Michel Basquiat", "Keith Haring"] },
+    said: [],
+  },
+  // Rammellzee - Wikipedia "Rammellzee" and "Beat Bop" (read 16 Dec 2026).
+  rammellzee: {
+    born: "1960",
+    died: "2010",
+    diedLine: "Died 28 June 2010 in New York, of heart disease, aged 49",
+    story:
+      "A graffiti writer, painter and rapper from Far Rockaway, Queens, who turned letters into armoured warriors and called it Gothic Futurism. Beat Bop, his 1983 record against K-Rob, was produced by Jean-Michel Basquiat in a sleeve Basquiat drew.",
+    timeline: [
+      ["1960", "Born 15 December in Far Rockaway, Queens"],
+      ["Late 1970s", "Paints subway trains and works out Gothic Futurism, a war of letters against the alphabet"],
+      ["1982", "In Charlie Ahearn's Wild Style"],
+      ["1983", "Beat Bop with K-Rob, produced by Jean-Michel Basquiat; it becomes the theme of Style Wars"],
+      ["1980s-1990s", "The Battle Station, his Tribeca loft at 46 Laight Street, full of his Letter Racers and suits"],
+      ["2010", "Dies in New York on 28 June, aged 49"],
+      ["2018", "Racing for Thunder, his retrospective at Red Bull Arts New York"],
+    ],
+    liftedUp: [],
+    rooms: ["Tribeca", "Far Rockaway"],
+    also: { heading: "Beat Bop with", names: ["Jean-Michel Basquiat", "Al Diaz"] },
+    said: [],
+  },
+  // Glenn O'Brien - Wikipedia "Glenn O'Brien" and "TV Party" (read 16 Dec 2026).
+  "glenn-o-brien": {
+    born: "1947",
+    died: "2017",
+    diedLine: "Died 7 April 2017 in New York, of complications of pneumonia, aged 70",
+    story:
+      "A writer from Cleveland who was one of the first editors of Andy Warhol's Interview, made the public-access show TV Party with Chris Stein, and wrote Downtown 81 for Jean-Michel Basquiat to star in. Later he edited Madonna's Sex and was GQ's Style Guy.",
+    timeline: [
+      ["1947", "Born 2 March in Cleveland, Ohio"],
+      ["1972", "Managing editor of Andy Warhol's Interview, until 1973; he comes back as editor more than once"],
+      ["1978", "TV Party starts on public-access cable, with Chris Stein of Blondie; it runs to 1982"],
+      ["1980", "Writes New York Beat for Jean-Michel Basquiat to star in; it comes out in 2000 as Downtown 81"],
+      ["1992", "Edits Madonna's Sex"],
+      ["2000s", "GQ's Style Guy, answering readers' questions on how to dress"],
+      ["2010", "Co-writes a big book on Basquiat"],
+      ["2017", "Dies in New York on 7 April, aged 70"],
+    ],
+    liftedUp: ["Jean-Michel Basquiat"],
+    rooms: ["Interview magazine", "GQ"],
+    also: { heading: "On TV Party", names: ["Chris Stein", "Debbie Harry", "David Byrne", "Klaus Nomi", "Fab 5 Freddy"] },
+    said: [],
+  },
   // Diego Cortez (Lisa, 16 Dec 2026, Basquiat thread: "Diego gortez"). Facts: Wikipedia "Diego Cortez" (born James Allan
   // Curtis 30 Sep 1946, Geneva IL; Mudd Club 1978 with Steve Mass and Anya Phillips; New York/New Wave at P.S. 1 1981; died
   // June 2021 in Burlington NC, kidney failure, 74 - the article gives 20 and 21 June, so the page says June), the Brooklyn

@@ -99,6 +99,138 @@ const HAND: Record<string, ItemStory> = {
     since: [],
     sources: ["Netflix Tudum: Jean-Michel Basquiat", "Tribeca Festival 2026", "The Art Newspaper, 10 Dec 2026", "RogerEbert.com review, Dec 2026"],
   },
+  // Works the Netflix Basquiat film (2026) covers, new pages 16 Dec 2026 (Basquiat thread). Wikipedia "Gray (band)",
+  // "Beat Bop", "TV Party", "Basquiat (film)", "Jean-Michel Basquiat: The Radiant Child", "Boom for Real" (read 16 Dec 2026).
+  "gray-band": {
+    intro:
+      "The noise band Jean-Michel Basquiat started with Michael Holman after the Canal Zone party on 29 April 1979, named after Gray's Anatomy, the book his mother gave him as a boy. They played the Mudd Club, Max's Kansas City, CBGB and Hurrah, with Shannon Dawson, Wayne Clifford, Nick Taylor and later Vincent Gallo.",
+    search: "Gray (1979): Jean-Michel Basquiat and Michael Holman's band",
+    reviews: [],
+    facts: [
+      { label: "Started", value: "1979, New York" },
+      { label: "Played", value: "Mudd Club, Max's Kansas City, CBGB, Hurrah" },
+      { label: "On film", value: "Drum Mode is in Downtown 81; the band played again for Basquiat (1996)" },
+      { label: "Album", value: "Shades Of... (2010)" },
+    ],
+    inIt: [
+      { name: "Jean-Michel Basquiat", note: "until summer 1981" },
+      { name: "Michael Holman", note: "started it with him" },
+      { name: "Vincent Gallo", note: "joined later" },
+    ],
+    since: [],
+    sources: ["Wikipedia: Gray (band)", "Wikipedia: Michael Holman (filmmaker)"],
+  },
+  "beat-bop": {
+    intro:
+      "Rammellzee and 15-year-old K-Rob trade rhymes over a ten-minute beat that Jean-Michel Basquiat produced, arranged and put out on his own label, Tartown, in 1983, in a sleeve he drew himself: his crown, bones and a \"bang!\". Al Diaz plays percussion. Only about 500 copies were pressed with his art, and it is one of the most valuable rap records there is.",
+    search: "Beat Bop (1983): Rammellzee vs. K-Rob, produced by Basquiat",
+    reviews: [],
+    facts: [
+      { label: "Out", value: "1983, Tartown; then Profile Records without his sleeve" },
+      { label: "Produced by", value: "Jean-Michel Basquiat" },
+      { label: "Pressing", value: "About 500 copies with Basquiat's cover" },
+      { label: "Also in", value: "Style Wars (1983), as its theme" },
+    ],
+    inIt: [
+      { name: "Rammellzee" },
+      { name: "Jean-Michel Basquiat", note: "produced it, drew the sleeve" },
+      { name: "Al Diaz", note: "percussion" },
+    ],
+    since: [],
+    sources: ["Wikipedia: Beat Bop", "Wikipedia: Al Diaz (artist)"],
+  },
+  "tv-party": {
+    intro:
+      "Glenn O'Brien's public-access cable show, made live in New York from 1978 to 1982 with Blondie's Chris Stein as co-host: a cocktail party on air, with Jean-Michel Basquiat typing SAMO lines on screen, Debbie Harry, David Byrne, Klaus Nomi and Fab 5 Freddy behind the camera.",
+    search: "TV Party (1978-1982): Glenn O'Brien's public-access show with Basquiat",
+    reviews: [],
+    facts: [
+      { label: "On air", value: "1978 to 1982, Manhattan public-access cable" },
+      { label: "Made by", value: "Glenn O'Brien and Chris Stein" },
+      { label: "Band", value: "The TV Party Orchestra, led by Walter Steding" },
+      { label: "Later", value: "Episodes and a documentary on DVD, 2005" },
+    ],
+    inIt: [
+      { name: "Glenn O'Brien", note: "host" },
+      { name: "Chris Stein", note: "co-host" },
+      { name: "Jean-Michel Basquiat" },
+      { name: "Debbie Harry" },
+      { name: "David Byrne" },
+      { name: "Klaus Nomi" },
+      { name: "Fab 5 Freddy", note: "sometimes on camera" },
+    ],
+    since: [],
+    sources: ["Wikipedia: TV Party", "Wikipedia: Glenn O'Brien"],
+  },
+  "basquiat-1996-film": {
+    intro:
+      "Julian Schnabel's first film, about his friend and rival: Jeffrey Wright plays Jean-Michel, David Bowie plays Andy Warhol, with Gary Oldman as a painter based on Schnabel himself, Dennis Hopper as Bruno Bischofberger, Parker Posey as Mary Boone, Michael Wincott as Rene Ricard and Courtney Love. Gray played again for it.",
+    search: "Basquiat (1996): Julian Schnabel's film with Jeffrey Wright and David Bowie",
+    reviews: [],
+    facts: [
+      { label: "Out", value: "9 August 1996 in America" },
+      { label: "Directed by", value: "Julian Schnabel" },
+      { label: "Written by", value: "Julian Schnabel" },
+      { label: "Story by", value: "Lech Majewski" },
+      { label: "Length", value: "106 minutes" },
+    ],
+    inIt: [
+      { name: "Julian Schnabel", note: "directed it" },
+      { name: "David Bowie", note: "as Andy Warhol" },
+      { name: "Courtney Love", note: "as Big Pink" },
+    ],
+    since: [],
+    sources: ["Wikipedia: Basquiat (film)"],
+  },
+  "jean-michel-basquiat-the-radiant-child": {
+    intro:
+      "Tamra Davis filmed Jean-Michel talking in 1986, when she worked at a Los Angeles gallery, and kept the tape in a drawer for twenty years after he died. Her film puts it next to his friends: Fab 5 Freddy, Glenn O'Brien, Kenny Scharf, Michael Holman, Diego Cortez, Annina Nosei, Maripol, Rene Ricard, Julian Schnabel and Tony Shafrazi. The title is Rene Ricard's 1981 Artforum essay.",
+    search: "Jean-Michel Basquiat: The Radiant Child (2010), Tamra Davis's film",
+    reviews: [],
+    facts: [
+      { label: "Out", value: "Sundance, 25 January 2010; in cinemas 21 July 2010" },
+      { label: "Directed by", value: "Tamra Davis" },
+      { label: "Length", value: "90 minutes" },
+    ],
+    inIt: [
+      { name: "Jean-Michel Basquiat", note: "her 1986 interview" },
+      { name: "Fab 5 Freddy" },
+      { name: "Glenn O'Brien" },
+      { name: "Kenny Scharf" },
+      { name: "Michael Holman" },
+      { name: "Diego Cortez" },
+      { name: "Annina Nosei" },
+      { name: "Maripol" },
+      { name: "Rene Ricard" },
+      { name: "Julian Schnabel" },
+      { name: "Tony Shafrazi" },
+    ],
+    since: [],
+    sources: ["Wikipedia: Jean-Michel Basquiat: The Radiant Child"],
+  },
+  "boom-for-real-the-late-teenage-years-of-jean-michel-basquiat": {
+    intro:
+      "Sara Driver's film about Jean-Michel before the money, 1978 to 1981: SAMO on the walls, sleeping on friends' floors, Gray, TV Party and the Times Square Show, told by the people who were there - Al Diaz, Fab 5 Freddy, Kenny Scharf, Patricia Field, Jim Jarmusch, Glenn O'Brien, Michael Holman, Diego Cortez and Alexis Adler, who shared a flat with him.",
+    search: "Boom for Real (2017): Sara Driver's film of the teenage Basquiat",
+    reviews: [],
+    facts: [
+      { label: "Out", value: "Toronto, 8 September 2017; in America 11 May 2018 (Magnolia Pictures)" },
+      { label: "Directed by", value: "Sara Driver" },
+      { label: "Length", value: "78 minutes" },
+    ],
+    inIt: [
+      { name: "Al Diaz" },
+      { name: "Fab 5 Freddy" },
+      { name: "Kenny Scharf" },
+      { name: "Patricia Field" },
+      { name: "Jim Jarmusch" },
+      { name: "Glenn O'Brien" },
+      { name: "Michael Holman" },
+      { name: "Diego Cortez" },
+    ],
+    since: [],
+    sources: ["Wikipedia: Boom for Real: The Late Teenage Years of Jean-Michel Basquiat"],
+  },
   // Diego Cortez's show (Lisa, 16 Dec 2026, Basquiat thread). Wikipedia "New York/New Wave" (read 16 Dec 2026).
   "new-york-new-wave": {
     intro:

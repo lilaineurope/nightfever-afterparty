@@ -148,6 +148,11 @@ export const ROLE_LINES: Record<string, string> = {
   "nelson-sullivan": "downtown video diarist",
   "jean-michel-basquiat": "artist, SAMO",
   "diego-cortez": "Mudd Club co-founder, New York/New Wave curator",
+  "al-diaz": "SAMO with Basquiat, graffiti writer",
+  "jennifer-goode": "Area's prop girl, Basquiat's girlfriend",
+  "michael-stewart": "artist, Basquiat's Defacement",
+  "rammellzee": "Beat Bop, Gothic Futurism",
+  "glenn-o-brien": "TV Party, Interview, Downtown 81",
   "annina-nosei": "SoHo dealer, Basquiat's first solo show",
   "leigh-bowery": "performer and Taboo club host",
   "thierry-mugler": "couturier",
@@ -273,6 +278,8 @@ export const SEARCH_TITLES: Record<string, string> = {
   // places and the band the film and the guests talk about, instead of "artist, SAMO".
   "jean-michel-basquiat": "Jean-Michel Basquiat: SAMO, Mudd Club, Area & Gray",
   "new-york-new-wave": "New York/New Wave 1981: Basquiat at P.S. 1",
+  "gray-band": "Gray: Basquiat and Michael Holman's band",
+  "beat-bop": "Beat Bop (1983): Rammellzee vs. K-Rob, by Basquiat",
   "trans-figured-my-journey-from-boy-to-woman-to-man": "Trans Figured (2018) – Brian Belovitch's memoir",
 };
 
@@ -321,6 +328,13 @@ export const SEARCH_DESCRIPTIONS: Record<string, string> = {
   // Netflix's Jean-Michel Basquiat came out 11 Dec 2026 (Lisa, 16 Dec 2026: "let's make sure we lift these afterparty pages
   // up"): Basquiat's own page, his friends in the film and the man who ran his club.
   "jean-michel-basquiat": "SAMO, the Mudd Club, Gray and Area, as the Night Fever guests who knew him tell it, and who's who in the 2026 Netflix film.",
+  "al-diaz": "Al Diaz made SAMO with Jean-Michel Basquiat in 1978, played on Beat Bop, and talks in Netflix's 2026 Basquiat film. His story and timeline.",
+  "jennifer-goode": "Eric Goode's sister, Area's prop girl and Jean-Michel Basquiat's girlfriend from 1984 to 1987, who talks in Netflix's 2026 Basquiat film.",
+  "michael-stewart": "Michael Stewart, the young artist who died after his 1983 arrest at a New York subway station - the death Basquiat painted in Defacement.",
+  "rammellzee": "Rammellzee: graffiti writer, painter and rapper of Gothic Futurism, whose 1983 Beat Bop with K-Rob was produced by Jean-Michel Basquiat.",
+  "glenn-o-brien": "Glenn O'Brien: TV Party, Andy Warhol's Interview and Downtown 81, the film he wrote for Jean-Michel Basquiat. His story and timeline.",
+  "gray-band": "Gray, the noise band Jean-Michel Basquiat started with Michael Holman in 1979: the Mudd Club, CBGB, Max's and Hurrah, and who played in it.",
+  "beat-bop": "Beat Bop (1983): Rammellzee vs. K-Rob, produced by Jean-Michel Basquiat in a sleeve he drew - one of the most valuable rap records.",
   "new-york-new-wave": "Diego Cortez's 1981 show at P.S. 1 (now MoMA PS1): more than 100 downtown artists, and Jean-Michel Basquiat's first big showing as SAMO.",
   "diego-cortez": "Mudd Club co-founder and curator of New York/New Wave at MoMA PS1 in 1981, the show that put Jean-Michel Basquiat's paintings on the map.",
   "annina-nosei": "The SoHo dealer who gave Jean-Michel Basquiat her basement as a studio and his first American solo show, at 100 Prince Street in 1982.",

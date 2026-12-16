@@ -43,7 +43,7 @@ const refs: Ref[] = EPISODE_REFS.flatMap(([episode, rows]) => rows.map((r) => ({
 // "(S01E07)" is kept, so each episode's on-camera look keeps its own card.
 // A few names share their plain words with another card of a different kind (the band Berlin and the city, the film
 // Morocco and the country, the film Farinelli and the singer): those keep their bracket, so each gets its own card (S04E01).
-export const OWN_CARD = new Set(["Berlin (band)", "Morocco (1930 film)", "Farinelli (1994 film)", "McQueen (2018 film)"]);
+export const OWN_CARD = new Set(["Berlin (band)", "Morocco (1930 film)", "Farinelli (1994 film)", "McQueen (2018 film)", "Gray (band)", "Basquiat (1996 film)"]);
 const clean = (n: string) =>
   n
     .replace(/\s*\(([^)]*)\)/g, (m, inner: string) =>
@@ -239,6 +239,9 @@ export const STORY_PEOPLE = [
   "David Fincher", "David Gwinnutt", "Helmut Newton", "Jackie Gleason",
   // Lisa, 16 Dec 2026 (Basquiat thread: "Amina nosei"): Basquiat's first New York dealer, named in his story.
   "Annina Nosei",
+  // Basquiat thread, 16 Dec 2026 (Lisa: "check in all people ... mentioned in that documentary"): people the Netflix film
+  // "Jean-Michel Basquiat" (2026) shows or talks about, who had no page.
+  "Al Diaz", "Jennifer Goode", "Michael Stewart", "Rammellzee", "Glenn O'Brien",
 ];
 for (const n of STORY_PEOPLE) add(n, "Person");
 

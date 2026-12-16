@@ -4838,6 +4838,47 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
     rooms: ["SoHo"],
     said: [],
   },
+  // People the Netflix Basquiat film (2026) shows (Basquiat thread, 16 Dec 2026; Lisa: "check in all people ... mentioned in
+  // that documentary"). No guest names them on the show (all 63 transcripts searched), so no quote walls.
+  // Al Diaz - Wikipedia "Al Diaz (artist)" (read 16 Dec 2026); RogerEbert.com and Blackfilm.com on the 2026 film.
+  "al-diaz": {
+    story:
+      "The New York graffiti writer who made SAMO with Jean-Michel Basquiat: from 1978 the two of them sprayed short, strange lines signed SAMO© on walls around SoHo and the Lower East Side, until \"SAMO© IS DEAD\" ended it in 1979. He plays percussion on Beat Bop and talks in Netflix's 2026 Basquiat film.",
+    timeline: [
+      ["1959", "Born 10 June at Bellevue Hospital in New York, to Puerto Rican parents"],
+      ["1971", "Starts writing graffiti at 12, as BOMB-1, after his cousin SIETE"],
+      ["1977", "Makes a school paper, Basement Blues Press, with Jean-Michel Basquiat"],
+      ["1978", "SAMO© starts; the Village Voice writes about it"],
+      ["1979", "SAMO© IS DEAD appears around the city"],
+      ["1983", "Percussion on Beat Bop, Basquiat's record with Rammellzee and K-Rob"],
+      ["2016", "Back to art: new lines cut from old New York subway signs, and SAMO© again"],
+      ["2017", "In Sara Driver's Boom for Real"],
+      ["2023", "City of Kings, his show at Howl! Happening"],
+      ["2026", "Talks in Netflix's Jean-Michel Basquiat film"],
+    ],
+    liftedUp: [],
+    rooms: ["SoHo", "Lower East Side", "Howl! Happening"],
+    also: { heading: "SAMO with", names: ["Jean-Michel Basquiat"] },
+    said: [],
+  },
+  // Jennifer Goode - Interview magazine "Jennifer Goode and Area's Heyday" (13 Feb 2017), The Art Newspaper (10 Dec 2026) and
+  // RogerEbert.com on the 2026 film. Living page: only what she has said in public herself.
+  "jennifer-goode": {
+    story:
+      "Eric Goode's sister, who bought the props for Area's changing themes as its prop girl from 1983 to 1987, and was Jean-Michel Basquiat's girlfriend from 1984 to 1987, after they met at the club. She tells their story in Netflix's 2026 Basquiat film.",
+    timeline: [
+      ["1983", "Her brothers Eric and Christopher open Area; she joins its art department as the prop girl, a new look every six weeks"],
+      ["1984", "Meets Jean-Michel Basquiat at Area"],
+      ["1984-1987", "Travels with him to Japan, Mexico, Martinique, France and Africa"],
+      ["1987", "Ends the relationship"],
+      ["2017", "Tells Interview magazine about Area's heyday; manages the B Bar in NoHo"],
+      ["2026", "Talks in Netflix's Jean-Michel Basquiat film"],
+    ],
+    liftedUp: [],
+    rooms: ["Area"],
+    also: { heading: "Her brother", names: ["Eric Goode"] },
+    said: [],
+  },
   // Victoria Tennant - Wikipedia "Victoria Tennant" (read 14 Dec 2026). Named in our Peppo Vanini story (married 1969-1976).
   "victoria-tennant": {
     story:
