@@ -4787,6 +4787,101 @@ export const MEMORIAM: Record<string, Memoriam> = {
     also: { heading: "Wrote about him", names: ["William A. Henry III"] },
     said: [],
   },
+  // Story-name pages batch 4 (daily run 16 Dec 2026). Only Jean Stein is named on the show (Cat Marnell, S03E09); the quote is
+  // the same cleaned line our Edie book page uses (src/data/item-quotes.ts).
+  // Jean Stein - Wikipedia "Jean Stein" (read 16 Dec 2026). Named in our Edie Sedgwick story (Edie, 1982).
+  "jean-stein": {
+    born: "1934",
+    died: "2017",
+    diedLine: "Died 30 April 2017 in New York, aged 83",
+    story:
+      "The oral historian who let everyone talk at once. Edie, her 1982 book with George Plimpton, told Edie Sedgwick's life in the voices of the people who knew her, and became the downtown bible.",
+    timeline: [
+      ["1934", "Born in Chicago on 9 February, daughter of Jules Stein, who founded MCA"],
+      ["1950s", "In Paris, interviews William Faulkner for The Paris Review"],
+      ["1970", "American Journey, her oral history of Robert Kennedy, with George Plimpton"],
+      ["1982", "Edie: An American Biography, with George Plimpton"],
+      ["1990-2004", "Edits the magazine Grand Street"],
+      ["2016", "West of Eden, an oral history of Los Angeles"],
+      ["2017", "Dies in New York on 30 April, aged 83"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    also: { heading: "Her book about", names: ["Edie Sedgwick"] },
+    said: [
+      { episode: "s03e09", who: "Cat Marnell", time: "00:03:27", context: "Cat on the books she bought with her first pocket money", quote: "When I was 12 years old, with my first pocket money, I went to a used bookstore in Bethesda, Maryland, where I grew up, and I got Edie, the Jean Stein book, and the Norman Mailer Marilyn. And I still have my copy here." },
+    ],
+  },
+  // Jimmy De Sana - Wikipedia "Jimmy De Sana" (read 16 Dec 2026). Named in our Terence Sellers story (the Dungeon Series).
+  "jimmy-de-sana": {
+    born: "1949",
+    died: "1990",
+    diedLine: "Died 27 July 1990 in New York, of an AIDS-related illness, aged 40",
+    aka: "Jimmy DeSana",
+    story:
+      "The downtown photographer of bodies in strange, bright light. He shot the cover of Talking Heads' More Songs About Buildings and Food, made Submission with an introduction by William S. Burroughs, and the Dungeon Series with Terence Sellers.",
+    timeline: [
+      ["1949", "Born in Detroit on 12 November"],
+      ["1972", "101 Nudes"],
+      ["1978", "The cover of Talking Heads' More Songs About Buildings and Food"],
+      ["Late 1970s", "The Dungeon Series of photographs with Terence Sellers"],
+      ["1979", "Submission, his book, introduced by William S. Burroughs"],
+      ["1980", "Starts the Suburban series, in colour"],
+      ["1985", "Learns he has HIV; starts the Remainders series"],
+      ["1990", "Dies in New York on 27 July, aged 40"],
+      ["2022", "His first museum retrospective, Submission, at the Brooklyn Museum"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    also: { heading: "Made pictures with", names: ["Terence Sellers", "Talking Heads", "William S. Burroughs"] },
+    said: [],
+  },
+  // Jonathan Larson - Wikipedia "Jonathan Larson" (read 16 Dec 2026). Named in our Area story (Superbia in Area's
+  // projection booth, Feb 1985).
+  "jonathan-larson": {
+    born: "1960",
+    died: "1996",
+    diedLine: "Died 25 January 1996 in New York, of an aortic dissection, aged 35",
+    story:
+      "The composer of Rent, who worked on his rock musical Superbia in Area's projection booth while waiting tables at the Moondance Diner. He died the night before Rent's first preview, and never saw it win the Pulitzer.",
+    timeline: [
+      ["1960", "Born in Mount Vernon, New York, on 4 February"],
+      ["1983", "Starts Superbia, a rock musical about a future without feelings"],
+      ["1985", "Works on Superbia in Area's projection booth, and waits tables at the Moondance Diner"],
+      ["1989", "Superbia as a rock concert at the Village Gate"],
+      ["1991", "tick, tick... BOOM!, his rock monologue"],
+      ["1996", "Dies on 25 January, the morning of Rent's first preview, aged 35"],
+      ["1996", "Rent on Broadway, the Pulitzer Prize for Drama and three Tonys"],
+    ],
+    liftedUp: [],
+    rooms: ["Area"],
+    said: [],
+  },
+  // Kathy Acker - Wikipedia "Kathy Acker" (read 16 Dec 2026; birth year disputed, 1947 most cited). Named in our Marcus
+  // Leatherdale story (New York 1983, her text on him).
+  "kathy-acker": {
+    born: "1947",
+    died: "1997",
+    diedLine: "Died 30 November 1997 in Tijuana, Mexico, of cancer, aged 50",
+    aka: "Karen Lehman",
+    story:
+      "The punk novelist of the East Village, who cut up other people's books into her own. She wrote the text for Marcus Leatherdale's New York 1983, and Blood and Guts in High School made her an icon.",
+    timeline: [
+      ["1947", "Born Karen Lehman in New York on 18 April"],
+      ["1972", "Politics, poems and essays that make her name in the punk scene"],
+      ["1973", "The Childlike Life of the Black Tarantula, her first novel"],
+      ["1979", "New York City in 1979, a Pushcart Prize story"],
+      ["1982", "Great Expectations"],
+      ["1983", "Writes on Marcus Leatherdale for New York 1983, and the script of the film Variety"],
+      ["1984", "Blood and Guts in High School"],
+      ["1988", "Empire of the Senseless"],
+      ["1997", "Dies in Tijuana on 30 November, aged 50"],
+    ],
+    liftedUp: [],
+    rooms: ["East Village"],
+    also: { heading: "Wrote about", names: ["Marcus Leatherdale"] },
+    said: [],
+  },
 };
 
 // Lisa, 5 Nov 2026: never more than 2 quotes from the same person on one In memoriam page.
