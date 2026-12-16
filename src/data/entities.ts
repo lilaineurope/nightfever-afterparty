@@ -43,7 +43,7 @@ const refs: Ref[] = EPISODE_REFS.flatMap(([episode, rows]) => rows.map((r) => ({
 // "(S01E07)" is kept, so each episode's on-camera look keeps its own card.
 // A few names share their plain words with another card of a different kind (the band Berlin and the city, the film
 // Morocco and the country, the film Farinelli and the singer): those keep their bracket, so each gets its own card (S04E01).
-export const OWN_CARD = new Set(["Berlin (band)", "Morocco (1930 film)", "Farinelli (1994 film)", "McQueen (2018 film)"]);
+export const OWN_CARD = new Set(["Berlin (band)", "Morocco (1930 film)", "Farinelli (1994 film)", "McQueen (2018 film)", "Gray (band)", "Basquiat (1996 film)"]);
 const clean = (n: string) =>
   n
     .replace(/\s*\(([^)]*)\)/g, (m, inner: string) =>
@@ -125,7 +125,8 @@ export const SAME_AS: Record<string, string> = {
 // Brackets are dropped from names ("Heaven (London)" is the same Heaven), except where the bracket names a different
 // place: the London Roxy is not the New York Roxy (Lisa, 22 Nov 2026). Films and plays that share a name with a place, a
 // musical or a book keep theirs too (S04E11: the Victor/Victoria film, Mae West's plays The Drag and Sex).
-const KEEP_BRACKET = new Set(["the roxy (london)", "victor/victoria (1982 film)", "the drag (mae west play)", "sex (mae west play)", "circus (london club night)"]);
+// The 2026 Netflix film about Jean-Michel Basquiat keeps its year so it is not folded into his own page (16 Dec 2026).
+const KEEP_BRACKET = new Set(["the roxy (london)", "jean-michel basquiat (2026 film)", "victor/victoria (1982 film)", "the drag (mae west play)", "sex (mae west play)", "circus (london club night)"]);
 
 // A club's nights and parties (src/data/club-parts.ts): rows about the nights as a whole fold into the club's card (Lisa,
 // 22 Nov 2026), and since 27 Nov 2026 every night has its own page again - its other rows forward to the first one, so
@@ -236,6 +237,11 @@ export const STORY_PEOPLE = [
   // Batch 3, 15 Dec 2026
   "C. Z. Guest", "Carine Roitfeld", "Chaka Khan", "Charles Wrightsman", "Chris Blackwell", "Christopher Scott",
   "David Fincher", "David Gwinnutt", "Helmut Newton", "Jackie Gleason",
+  // Lisa, 16 Dec 2026 (Basquiat thread: "Amina nosei"): Basquiat's first New York dealer, named in his story.
+  "Annina Nosei",
+  // Basquiat thread, 16 Dec 2026 (Lisa: "check in all people ... mentioned in that documentary"): people the Netflix film
+  // "Jean-Michel Basquiat" (2026) shows or talks about, who had no page.
+  "Al Diaz", "Jennifer Goode", "Michael Stewart", "Rammellzee", "Glenn O'Brien",
 ];
 for (const n of STORY_PEOPLE) add(n, "Person");
 
