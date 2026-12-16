@@ -216,6 +216,8 @@ const HAND_PLACED: EventPlace[] = [
     lng: -73.959,
     area: "Upper East Side",
   },
+  // Diego Cortez's show (16 Dec 2026, Basquiat thread): P.S. 1 is MoMA PS1 today.
+  { event: "New York/New Wave", at: "MoMA PS1", tip: "15 Feb - 5 Apr 1981" },
   {
     event: "Ross Bleckner at the Guggenheim",
     at: "Solomon R. Guggenheim Museum",

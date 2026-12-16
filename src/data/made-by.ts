@@ -1254,6 +1254,36 @@ export const OTHER_WORKS: Record<string, OtherWork[]> = {
     { title: "Leigh Bowery!, at Tate Modern", kind: "Event", role: "His retrospective, made with Nicola", year: 2025, url: "https://www.tate.org.uk/whats-on/tate-modern/leigh-bowery" },
     { title: "Fergus Greer: The Leigh Bowery Sessions, at Michael Hoppen Gallery", kind: "Event", role: "Greer's portraits of him, beside the Tate show", year: 2025, url: "https://www.michaelhoppengallery.com/exhibitions/244-fergus-greer-the-leigh-bowery-sessions-10-portland-road/" },
   ],
+  // Jean-Michel Basquiat's special page (Lisa, 16 Dec 2026: "make a really good page for basquiat", and the Netflix film).
+  // Facts: Wikipedia (Jean-Michel Basquiat, Gray (band), Beat Bop, Basquiat (film), Jean-Michel Basquiat: The Radiant Child,
+  // Boom for Real); Netflix Tudum and Tribeca on the 2026 film. Paintings are typed cards only (the estate holds the rights).
+  "Jean-Michel Basquiat": [
+    { title: "SAMO", kind: "Art", role: "Sprayed the lines with Al Diaz", year: 1978 },
+    { title: "Gray (band)", kind: "Music", role: "Started the band with Michael Holman", year: 1979 },
+    { title: "TV Party", kind: "TV", role: "On Glenn O'Brien's show", year: 1979 },
+    { title: "Rapture", kind: "Music", role: "The DJ in Blondie's video", year: 1981, card: "Music" },
+    { title: "Irony of Negro Policeman", kind: "Art", role: "Painted it", year: 1981 },
+    { title: "Untitled (Skull, 1982)", kind: "Art", role: "Painted it: $110.5 million in 2017", year: 1982 },
+    { title: "Hollywood Africans", kind: "Art", role: "Painted it; the Whitney", year: 1983 },
+    { title: "Rammellzee vs. K-Rob – 'Beat Bop'", kind: "Music", role: "Produced it and drew the sleeve", year: 1983 },
+    { title: "Defacement (The Death of Michael Stewart)", kind: "Art", role: "Painted it", year: 1983 },
+    { title: "Warhol–Basquiat show at Tony Shafrazi", kind: "Event", role: "The show he painted with Andy Warhol", year: 1985, card: "Event" },
+    { title: "Riding with Death", kind: "Art", role: "Painted it", year: 1988 },
+    { title: "Basquiat (1996 film)", kind: "Film", role: "About him: Julian Schnabel's film, story by Michael Holman", year: 1996 },
+    { title: "Jean-Michel Basquiat: The Radiant Child", kind: "Film", role: "About him: Tamra Davis's film", year: 2010 },
+    { title: "Boom for Real: The Late Teenage Years of Jean-Michel Basquiat", kind: "Film", role: "About him: Sara Driver's film", year: 2017 },
+    { title: "Jean-Michel Basquiat: King Pleasure", kind: "Event", role: "His sisters' show of his work", year: 2022, card: "Event" },
+    { title: "Jean-Michel Basquiat (2026 film)", kind: "Film", role: "About him: made with his sisters, on Netflix", year: 2026, card: "Film" },
+  ],
+  // Diego Cortez (Lisa, 16 Dec 2026, Basquiat thread): New York/New Wave gets its own page - its name also kept "New York"
+  // and "New Wave" (the music card) from linking apart in our stories. Wikipedia "New York/New Wave", "Diego Cortez".
+  "Diego Cortez": [
+    { title: "Private Elvis", kind: "Book", role: "His book of Elvis photographs he found in Germany", year: 1978 },
+    { title: "No New York", kind: "Music", role: "New York adviser on Brian Eno's record", year: 1978 },
+    { title: "New York/New Wave", kind: "Event", role: "Curated it at P.S. 1: more than 100 artists, Basquiat among them", year: 1981, card: "Event" },
+    { title: "The Pressure to Paint", kind: "Event", role: "Curated it at the Marlborough Gallery", year: 1982 },
+    { title: "Traumdeutung", kind: "Music", role: "His own album", year: 2014 },
+  ],
   "John Sex": [
     { title: "John Sex – 'Hustle with My Muscle'", kind: "Music", role: "Sang it" },
     { title: "John Sex – 'Rock Your Body'", kind: "Music", role: "Sang it" },

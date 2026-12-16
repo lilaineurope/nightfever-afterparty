@@ -77,6 +77,56 @@ const HAND: Record<string, ItemStory> = {
     since: [],
     sources: ["Wikipedia: Marlene (1984 film)", "Our Library publications (no reviews or mentions yet)"],
   },
+  // The Netflix film about Jean-Michel Basquiat (Lisa, 16 Dec 2026: "there is a new basquiat documentary, I expect lots of
+  // people watching it on Netflix and then search for references"). Facts: Netflix Tudum, Tribeca, The Art Newspaper,
+  // Wallpaper, RogerEbert.com, Colossal (Nov-Dec 2026).
+  "jean-michel-basquiat-2026-film": {
+    intro: "The first film about Jean-Michel Basquiat made with his family: his sisters Lisane Basquiat and Jeanine Heriveaux, who run his estate, open the archive - childhood photos, notebooks, paintings never shown - and his friends from SAMO, Gray and the downtown nights fill in the rest.",
+    search: "Jean-Michel Basquiat (2026): the Netflix film made with his sisters",
+    film: { id: "eLuySKwDvhM", title: "Jean-Michel Basquiat, official trailer", channel: "Netflix" },
+    reviews: [],
+    facts: [
+      { label: "Out", value: "Tribeca Festival 2026; on Netflix from 11 December 2026" },
+      { label: "Directed by", value: "Quinn Whitney Wilson and Viridiana Lieberman" },
+      { label: "Length", value: "95 minutes" },
+    ],
+    inIt: [
+      { name: "Jean-Michel Basquiat", note: "in archive interviews" },
+      { name: "Michael Holman", note: "his friend and bandmate in Gray" },
+      { name: "Kenny Scharf", note: "his friend from downtown" },
+      { name: "Fab 5 Freddy", note: "his friend from downtown" },
+    ],
+    since: [],
+    sources: ["Netflix Tudum: Jean-Michel Basquiat", "Tribeca Festival 2026", "The Art Newspaper, 10 Dec 2026", "RogerEbert.com review, Dec 2026"],
+  },
+  // Diego Cortez's show (Lisa, 16 Dec 2026, Basquiat thread). Wikipedia "New York/New Wave" (read 16 Dec 2026).
+  "new-york-new-wave": {
+    intro:
+      "Diego Cortez's show at P.S. 1 in Long Island City, now MoMA PS1, from 15 February to 5 April 1981: more than 100 artists, photographers and musicians from downtown on the walls together. It is the show that brought Jean-Michel Basquiat, still signing as SAMO, to the New York art world.",
+    search: "New York/New Wave (1981): Diego Cortez's P.S. 1 show with Basquiat",
+    reviews: [],
+    facts: [
+      { label: "When", value: "15 February to 5 April 1981" },
+      { label: "Where", value: "P.S. 1, Long Island City, Queens (now MoMA PS1)" },
+      { label: "Curated by", value: "Diego Cortez" },
+      { label: "Artists", value: "More than 100" },
+    ],
+    inIt: [
+      { name: "Diego Cortez", note: "curated it" },
+      { name: "Jean-Michel Basquiat", note: "as SAMO" },
+      { name: "Andy Warhol" },
+      { name: "Keith Haring" },
+      { name: "Kenny Scharf" },
+      { name: "Fab 5 Freddy" },
+      { name: "Futura 2000" },
+      { name: "William S. Burroughs" },
+      { name: "Stephen Sprouse" },
+      { name: "Christopher Makos" },
+      { name: "Marcus Leatherdale" },
+    ],
+    since: [],
+    sources: ["Wikipedia: New York/New Wave", "Wikipedia: Diego Cortez"],
+  },
   "marlene-dietrich-falling-in-love-again": {
     intro: "Ich bin von Kopf bis Fuß auf Liebe eingestellt: Lola Lola's song in Der blaue Engel (1930), by Friedrich Hollaender. Marlene sang it in German and English for the rest of her life, and it became her signature song.",
     film: { id: "GYXg7LlzyO8", title: "Falling in Love Again - Marlene Dietrich in The Blue Angel", channel: "MsLeCastor" },

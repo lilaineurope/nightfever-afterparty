@@ -317,6 +317,9 @@ function cardView(e: Entity): CardView {
   for (const n of [...(club?.also?.names ?? []), ...(mem?.also?.names ?? []), ...(profile?.also?.names ?? [])]) L.name(n);
   // The designer look on an In memoriam page (Lisa, 13 Dec 2026, Marlene Dietrich's dress): its story and captions link names.
   for (const t of [mem?.look?.text, ...(mem?.look?.facts ?? []).map((f) => f[1]), ...(mem?.look?.pictures ?? []).map((x) => x.caption)]) if (t) L.text(t, e.name);
+  // A new film about them (Lisa, 16 Dec 2026, Jean-Michel Basquiat on Netflix): its text and facts link names, its cast are boxes.
+  for (const t of [mem?.film?.text, ...(mem?.film?.facts ?? []).map((f) => f[1])]) if (t) L.text(t, e.name);
+  mem?.film?.cast.forEach(L.name);
   // The lookbook (Lisa, 13 Dec 2026, Leigh Bowery): each look's story, maker and where it was worn link their names.
   for (const l of mem?.looks ?? []) for (const t of [l.text, l.made, l.where]) if (t) L.text(t, e.name);
   mem?.liftedUp.forEach(L.name);
@@ -420,7 +423,7 @@ function cardView(e: Entity): CardView {
     p && workSlugs.size ? { ...p, rooms: p.rooms.filter((n) => !workSlugs.has(entityFor(n)?.slug ?? slugify(n))) } : p;
   const allConnections = item || club ? [] : connectionsOf(e, [named, onPages, inGuestStories, related], [
     ...(profile ? [...profile.liftedUp, ...profile.rooms, ...(profile.also?.names ?? []), ...houseNames(profile)] : []),
-    ...(mem ? [...mem.liftedUp, ...mem.rooms, ...(mem.also?.names ?? [])] : []),
+    ...(mem ? [...mem.liftedUp, ...mem.rooms, ...(mem.also?.names ?? []), ...(mem.film?.cast ?? [])] : []),
   ], [...workSlugs]);
   // ROOMS & NIGHTS (Lisa, 13 Dec 2026, baseline: "we should merge rooms and nights and events on all pages"): on living and
   // In memoriam pages "<first>'s rooms" and the Connections groups "Clubs & places" and "Nights & events" are ONE box,
@@ -570,7 +573,7 @@ function cardView(e: Entity): CardView {
     house: houseView(profile, e),
     faces: facesOf([
       ...(profile ? [...profile.liftedUp, ...profile.rooms, ...(profile.also?.names ?? []), ...houseNames(profile)] : []),
-      ...(mem ? [...mem.liftedUp, ...mem.rooms, ...(mem.also?.names ?? [])] : []),
+      ...(mem ? [...mem.liftedUp, ...mem.rooms, ...(mem.also?.names ?? []), ...(mem.film?.cast ?? [])] : []),
       ...(club ? [...club.stage, ...club.rooms, ...(club.also?.names ?? [])] : []),
       ...(crowd ? [...crowd.regulars, ...crowd.posters.map((p) => p.name)] : []),
       // The A–Z lists under the card show picture boxes too (Lisa, 28 Nov 2026).

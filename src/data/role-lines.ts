@@ -54,6 +54,7 @@ export const ROLE_LINES: Record<string, string> = {
   "steve-mass": "founder of the Mudd Club",
   "benjamin-liu": "Andy Warhol's assistant",
   "kenny-scharf": "painter, Club 57 and Mudd Club",
+  "michael-holman": "filmmaker, Basquiat's band Gray, Graffiti Rock",
   "meryl-streep": "actor",
   "steve-lewis": "club operator and nightlife writer",
   "gabriel-rotello": "OutWeek founder and musician",
@@ -146,6 +147,8 @@ export const ROLE_LINES: Record<string, string> = {
   "liz-smith": "gossip columnist",
   "nelson-sullivan": "downtown video diarist",
   "jean-michel-basquiat": "artist, SAMO",
+  "diego-cortez": "Mudd Club co-founder, New York/New Wave curator",
+  "annina-nosei": "SoHo dealer, Basquiat's first solo show",
   "leigh-bowery": "performer and Taboo club host",
   "thierry-mugler": "couturier",
   "brooke-astor": "philanthropist",
@@ -266,6 +269,10 @@ export const ROLE_LINES: Record<string, string> = {
  *  2026: "transfigured brian belovich" 15 impressions, no click - the memoir's 56-character full title filled the title and
  *  never named Brian Belovitch). Within 65 characters with " | Night Fever"; used before the ROLE_LINES title. */
 export const SEARCH_TITLES: Record<string, string> = {
+  // Jean-Michel Basquiat's page (Lisa, 16 Dec 2026: the Netflix film is out and people will search for the references): the
+  // places and the band the film and the guests talk about, instead of "artist, SAMO".
+  "jean-michel-basquiat": "Jean-Michel Basquiat: SAMO, Mudd Club, Area & Gray",
+  "new-york-new-wave": "New York/New Wave 1981: Basquiat at P.S. 1",
   "trans-figured-my-journey-from-boy-to-woman-to-man": "Trans Figured (2018) – Brian Belovitch's memoir",
 };
 
@@ -309,7 +316,16 @@ export const SEARCH_DESCRIPTIONS: Record<string, string> = {
   // Search pages, 14 Dec 2026 (Search Console 6-12 Dec): Steve Mass's first Google click. The line was cut after "who let
   // teenagers' ideas happen" and never said when or where. From his own page's story and timeline (White Street 1978,
   // Chi Chi Valenti on the door S6E3 00:20:33, Johnny Dynell with no records in the booth S6E3 00:05:56, Berlin 2001).
-  "steve-mass": "founder of the Mudd Club, opened in 1978 on White Street, who put Chi Chi Valenti on the door and Johnny Dynell, with no records, in the DJ booth.",
+  // 16 Dec 2026 (Basquiat on Netflix): Jean-Michel Basquiat on the dance floor too (Richard Boch, S2E11 00:24:16).
+  "steve-mass": "founder of the Mudd Club, opened in 1978 on White Street: Chi Chi Valenti on the door, Johnny Dynell DJing, Jean-Michel Basquiat dancing.",
+  // Netflix's Jean-Michel Basquiat came out 11 Dec 2026 (Lisa, 16 Dec 2026: "let's make sure we lift these afterparty pages
+  // up"): Basquiat's own page, his friends in the film and the man who ran his club.
+  "jean-michel-basquiat": "SAMO, the Mudd Club, Gray and Area, as the Night Fever guests who knew him tell it, and who's who in the 2026 Netflix film.",
+  "new-york-new-wave": "Diego Cortez's 1981 show at P.S. 1 (now MoMA PS1): more than 100 downtown artists, and Jean-Michel Basquiat's first big showing as SAMO.",
+  "diego-cortez": "Mudd Club co-founder and curator of New York/New Wave at MoMA PS1 in 1981, the show that put Jean-Michel Basquiat's paintings on the map.",
+  "annina-nosei": "The SoHo dealer who gave Jean-Michel Basquiat her basement as a studio and his first American solo show, at 100 Prince Street in 1982.",
+  "kenny-scharf": "Club 57 and Mudd Club painter, Keith Haring's classmate and Jean-Michel Basquiat's friend - he talks in Netflix's 2026 Basquiat film.",
+  "michael-holman": "Basquiat's friend and bandmate in Gray, who threw the 1979 Canal Zone party and made Graffiti Rock, the first hip-hop TV show.",
   // "andre melendez" 20 impressions, position 19.8, no click: the line opened on his childhood and never named the scene
   // or the film people know his story from. All from his In memoriam page (story, timeline: Limelight, wings, Party Monster).
   "andre-angel-melendez": "Colombian-born Limelight club kid known for his white feathered wings, killed in 1996 at 24 - the story behind Party Monster (2003).",

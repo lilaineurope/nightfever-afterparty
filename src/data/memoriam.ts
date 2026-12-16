@@ -75,6 +75,10 @@ export type Memoriam = {
   /** A designer look made for them, shown with REAL photos only (Lisa, 13 Dec 2026, Marlene Dietrich: "include elektrocouture
    *  marlene dress"): a heading, a few lines of its story (names link) and the pictures, each a file in src/assets/music-pictures
    *  with its caption and credit - the same prints and big view as "<first> in pictures" on music pages. */
+  /** A new film about them (Lisa, 16 Dec 2026, Jean-Michel Basquiat: "there is a new basquiat documentary, I expect lots of
+   *  people watching it on Netflix and then search for references"): its own box under the dates and story - what it is,
+   *  the facts, who talks in it (their pages) and the trailer, loaded only on play - linking the film's Library page `slug`. */
+  film?: { slug?: string; kicker: string; title: string; text: string; facts: [string, string][]; cast: string[]; trailer: { id: string; title: string } };
   /** "<first>'s looks" (Lisa, 13 Dec 2026, Leigh Bowery): the lookbook box, LooksBox in src/components/looks-box.tsx. */
   looks?: MemoriamLook[];
   look?: {
@@ -486,27 +490,61 @@ export const MEMORIAM: Record<string, Memoriam> = {
     ],
     wikidata: "https://www.wikidata.org/wiki/Q3337971",
   },
+  // Jean-Michel Basquiat's special page (Lisa, 16 Dec 2026: "make a really good page for basquiat"; then "there is a new
+  // basquiat documentary, I expect lots of people watching it on Netflix and then search for references"). Facts: Wikipedia
+  // (Jean-Michel Basquiat, Gray (band), Michael Holman (filmmaker)); Netflix Tudum, Tribeca, The Art Newspaper, Wallpaper,
+  // RogerEbert.com and Colossal on the 2026 film (Dec 2026); Interview magazine (Jennifer Goode, 2017; "Basquiat at Area" oral
+  // history). Quotes from the episode transcripts; max 2 per person.
   "jean-michel-basquiat": {
     born: "1960",
     died: "1988",
-    diedLine: "Died 12 August 1988 in New York, aged 27",
+    diedLine: "Died 12 August 1988 at 57 Great Jones Street, New York, aged 27",
     aka: "SAMO",
     story:
-      "Started as SAMO, spraying walls downtown, and was at the Mudd Club almost every night. Within a few years he was painting for Mary Boone and side by side with Warhol, and his paintings hung in Palladium's Michael Todd Room.",
+      "Brooklyn kid who sprayed SAMO lines across SoHo with Al Diaz, danced at the Mudd Club most nights and played in the noise band Gray with Michael Holman. By 21 he was in Documenta, by 25 he was painting side by side with Warhol, DJing his birthday at Area and hanging in Palladium's Michael Todd Room. He died at 27.",
     timeline: [
-      ["1960", "Born in Brooklyn"],
-      ["1977", "Writes SAMO on walls around SoHo and the Lower East Side"],
-      ["1979", "A regular at the Mudd Club, and in the band Gray"],
-      ["1982", "Solo shows at the Fun Gallery and with Larry Gagosian in Los Angeles"],
-      ["1984", "Joins Mary Boone's gallery"],
-      ["1985", "Shows paintings made with Andy Warhol at Tony Shafrazi, and his work hangs in Palladium's Michael Todd Room"],
-      ["1988", "Dies in his Great Jones Street studio, aged 27"],
+      ["1960", "Born 22 December in Park Slope, Brooklyn"],
+      ["1978", "Starts SAMO with Al Diaz: cryptic lines sprayed on walls around SoHo and the Lower East Side"],
+      ["1979", "Meets Michael Holman at the Canal Zone party in April; they start the band Gray. On Glenn O'Brien's TV Party"],
+      ["1979", "A Mudd Club regular, always on the dance floor and at the DJ booth, as Richard Boch remembers"],
+      ["1980", "Paints a wall at the first Danceteria, as Rudolf Piper tells it; in the Times Square Show; films Downtown 81"],
+      ["1981", "In Diego Cortez's New York/New Wave show at MoMA PS1; SAMO is on the poster of the Beyond Words show at the Mudd Club in April, which Fab 5 Freddy curated; the DJ in Blondie's Rapture video"],
+      ["1981", "Rene Ricard's essay about him in Artforum makes his name"],
+      ["1982", "First New York solo show, in Annina Nosei's gallery, where he paints in the basement; Documenta in Kassel at 21, the Fun Gallery in November, then Larry Gagosian in Los Angeles"],
+      ["1983", "Produces Beat Bop with Rammellzee and K-Rob and draws its sleeve; paints Defacement after the death of Michael Stewart"],
+      ["1984", "First show with Mary Boone; meets Jennifer Goode, Eric Goode's sister, at Area"],
+      ["1985", "Warhol and Basquiat's Paintings at Tony Shafrazi in September, the boxing-gloves poster; his 25th birthday at Area in December, where he DJs"],
+      ["1985", "His paintings hang in Palladium's Michael Todd Room"],
+      ["1988", "Dies 12 August at 57 Great Jones Street, aged 27; the memorial is at Saint Peter's Church on 3 November"],
+      ["1996", "Julian Schnabel's film Basquiat, from a story by Michael Holman"],
+      ["2010", "Tamra Davis's film about him, made from her own 1980s footage of him"],
+      ["2017", "A 1982 skull painting sells for $110.5 million; Sara Driver's Boom for Real"],
+      ["2022", "King Pleasure, the show his sisters made, opens in Chelsea"],
+      ["2026", "Jean-Michel Basquiat, the film made with his sisters, on Netflix from 11 December"],
     ],
     liftedUp: [],
-    rooms: ["Mudd Club", "Club 57", "Fun Gallery", "Palladium"],
+    rooms: ["Mudd Club", "Area", "Club 57", "Danceteria", "Palladium", "Michael Todd Room", "Fun Gallery", "Tony Shafrazi Gallery"],
+    // The new film (Lisa, 16 Dec 2026): who talks in it and the trailer, so people coming from Netflix find their way round.
+    film: {
+      slug: "jean-michel-basquiat-2026-film",
+      kicker: "New on Netflix · 11 December 2026",
+      title: "Jean-Michel Basquiat (2026)",
+      text: "The first film about Jean-Michel made with his sisters, Lisane Basquiat and Jeanine Heriveaux, who run his estate: his Brooklyn childhood, SAMO, Gray, the Mudd Club years and Warhol, told by family and friends, with notebooks and paintings never shown before.",
+      facts: [
+        ["Directed by", "Quinn Whitney Wilson and Viridiana Lieberman"],
+        ["Made with", "his sisters, Lisane Basquiat and Jeanine Heriveaux"],
+        ["Out", "Tribeca 2026, then Netflix on 11 December 2026"],
+        ["Length", "95 minutes"],
+        ["Also talking", "Al Diaz, his SAMO partner; Jennifer Goode, his girlfriend from Area; Jeffrey Wright, who played him in 1996"],
+      ],
+      cast: ["Kenny Scharf", "Michael Holman", "Fab 5 Freddy"],
+      trailer: { id: "eLuySKwDvhM", title: "Jean-Michel Basquiat, official trailer (Netflix)" },
+    },
+    also: { heading: "In the AFTERPARTY", names: ["Eric Goode", "Richard Boch", "Brad Gooch", "Joey Arias"] },
     // On film (Lisa, 13 Dec 2026: "combine 'xxx work' of people with a video box next to it, like we did with marlene. apply
-    // to all"): work beside On film. Embeddable, checked with YouTube oEmbed 13 Dec 2026.
+    // to all"): work beside On film. Embeddable, checked with YouTube oEmbed 13 Dec 2026; the Netflix trailer 16 Dec 2026.
     videos: [
+      { id: "eLuySKwDvhM", title: "Jean-Michel Basquiat (Netflix, 2026) - the trailer" },
       { id: "WivuRBy2930", title: "Jean-Michel on graffiti (1983)" },
       { id: "5k0qMxpeUSI", title: "Jean-Michel interviewed in 1985" },
       { id: "ED1fL1YpPEs", title: "A rare Jean-Michel Basquiat interview (1986)" },
@@ -518,16 +556,60 @@ export const MEMORIAM: Record<string, Memoriam> = {
     playlist: "https://www.youtube.com/playlist?list=PLSC51DC86kLk",
     workVideos: {
       "Downtown 81": "pZ6qzDnQzGI",
+      "Jean-Michel Basquiat (2026 film)": "eLuySKwDvhM",
     },
     said: [
-      { episode: "s02e11", who: "Richard Boch", time: "00:24:16", quote: "He was another one of those kids. They were still teenagers then. He was a sweet kid. He was always on the dance floor, always at the DJ booth asking what they were playing." },
+      { episode: "s02e11", who: "Richard Boch", time: "00:24:16", context: "At the Mudd Club", quote: "He was another one of those kids. They were still teenagers then. He was a sweet kid. He was always on the dance floor, always at the DJ booth asking what they were playing." },
+      { episode: "s05e05", who: "Brad Gooch", time: "00:28:47", context: "How Keith Haring found out who SAMO was", quote: "This kid comes up to him and says, can you get me in past the security guard? Because I'm not a student. When Keith comes out of class, all the halls have been covered with these crowns and cars and cryptic lines of poetry. And he realizes that was the guy who's doing SAMO." },
+      { episode: "s01e10", who: "Joey Arias", time: "00:30:17", context: "Selling his cards on the street", quote: "I remember him walking around trying to sell the little cards he scribbled. I thought, $20 is like a week's worth of food, man. I did buy one eventually." },
       { episode: "s02e11", who: "Richard Boch", time: "00:24:38", quote: "We would bum-rush him out the door because he was spray painting the bathroom. He would come back the next day with a sad face with a little smirk attached to it. We would let him back in." },
-      { episode: "s01e10", who: "Joey Arias", time: "00:30:17", quote: "I remember him walking around trying to sell the little cards he scribbled. I thought, $20 is like a week's worth of food, man. I did buy one eventually." },
-      { episode: "s01e10", who: "Joey Arias", time: "00:30:59", quote: "He was very bold about it. He didn't care. Anybody who looked like they had money, he just walked up." },
-      { episode: "s03e06", who: "Eric Goode", time: "00:06:04", quote: "That show probably had 50 artists. The notable ones today were Jean-Michel Basquiat and Keith Haring and Kenny Scharf." },
-      { episode: "s01e06", who: "Waltpaper", time: "00:27:03", quote: "I was 18 years old. My idols were Robert Mapplethorpe and Jean-Michel Basquiat." },
+      { episode: "s01e07", who: "Rudolf Piper", time: "00:20:17", context: "The first Danceteria", quote: "Jean-Michel Basquiat painted a wall inside the club. But I wanted him just to paint a wall, and it started to become artistic, and I fired him." },
+      { episode: "s05e05", who: "James St. James", time: "00:49:26", context: "Warhol and Basquiat at Tony Shafrazi, 1985", quote: "This Tony Shafrazi show, where it's Warhol and Basquiat and they do the boxing thing - I was there. In my mind, it was the most fabulous thing I'd ever seen." },
+      { episode: "s04e07", who: "Randy Barbato", time: "00:29:53", context: "Palladium", quote: "Andy was the bridge. As great as Area was, the Palladium took it to the nth degree, where you had the Michael Todd Room with those Jean-Michel Basquiats." },
+      { episode: "s03e06", who: "Eric Goode", time: "00:34:30", context: "The end of the 80s", quote: "Everyone was dying. I was going to more funerals than I ever attended in my life. I was there with Jean-Michel the night he died, actually." },
+      { episode: "s05e05", who: "Brad Gooch", time: "00:51:00", context: "Basquiat and Keith Haring", quote: "They become kind of frenemies. But they always have a feeling for each other. And Haring gave a eulogy at Jean-Michel's memorial that was really beautiful." },
+      { episode: "s01e02", who: "Michael Musto", time: "00:49:32", more: true, quote: "The artists overnight were Keith Haring, Kenny Scharf, Jean-Michel Basquiat. I think Basquiat is going to eventually be the most famous artist who ever lived." },
+      { episode: "s01e10", who: "Joey Arias", time: "00:30:59", more: true, quote: "He was very bold about it. He didn't care. Anybody who looked like they had money, he just walked up." },
+      { episode: "s03e06", who: "Eric Goode", time: "00:06:04", more: true, context: "The Lower Manhattan Drawing Show at the Mudd Club", quote: "That show probably had 50 artists. The notable ones today were Jean-Michel Basquiat and Keith Haring and Kenny Scharf." },
+      { episode: "s04e07", who: "Trey Speegle", time: "00:33:04", more: true, quote: "I remember I was going to the Jean-Michel Warhol show, their double show at Shafrazi, and I went with Ann Magnuson." },
+      { episode: "s04e09", who: "Susan Seidelman", time: "00:03:20", more: true, context: "Tagging yourself", quote: "Even like Basquiat, when he would write SAMO on the sidewalks. That was a way of tagging yourself: here's my name or here's my symbol. I exist, pay attention." },
+      { episode: "s01e06", who: "Waltpaper", time: "00:27:03", more: true, quote: "I was 18 years old. My idols were Robert Mapplethorpe and Jean-Michel Basquiat." },
     ],
     wikidata: "https://www.wikidata.org/wiki/Q155407",
+  },
+  // Diego Cortez (Lisa, 16 Dec 2026, Basquiat thread: "Diego gortez"). Facts: Wikipedia "Diego Cortez" (born James Allan
+  // Curtis 30 Sep 1946, Geneva IL; Mudd Club 1978 with Steve Mass and Anya Phillips; New York/New Wave at P.S. 1 1981; died
+  // June 2021 in Burlington NC, kidney failure, 74 - the article gives 20 and 21 June, so the page says June), the Brooklyn
+  // Rail tribute (Sept 2021: Colab, Times Square Show 1980, The Pressure to Paint 1982, New Orleans Museum of Art) and NOMA's
+  // obituary. Quotes: S2E11 + S4E7 transcripts, the only two times a guest names him. Video = his own Jukebox pick (S4E7).
+  "diego-cortez": {
+    born: "1946",
+    died: "2021",
+    diedLine: "Died in June 2021 in Burlington, North Carolina, of kidney failure, aged 74",
+    story:
+      "An artist from Illinois who came to New York in 1973, took the name Diego Cortez and became one of downtown's great connectors: a founder of the Colab artists' group and, with Steve Mass and Anya Phillips, of the Mudd Club. In 1981 his New York/New Wave show at MoMA PS1 hung Jean-Michel Basquiat's paintings in front of the whole art world, and he stayed close to Basquiat's work for the rest of his life.",
+    timeline: [
+      ["1946", "Born James Allan Curtis on 30 September in Geneva, Illinois"],
+      ["1973", "A master's from the School of the Art Institute of Chicago, then New York, as Diego Cortez; studio assistant to Vito Acconci and Dennis Oppenheim"],
+      ["Late 1970s", "One of the young artists behind Colab"],
+      ["1978", "Opens the Mudd Club with Steve Mass and Anya Phillips; Private Elvis, his book of Elvis photographs found in Germany; New York adviser on Brian Eno's No New York"],
+      ["1980", "In Colab's Times Square Show"],
+      ["1981", "Curates New York/New Wave at MoMA PS1, with Jean-Michel Basquiat's paintings at its heart"],
+      ["1982", "The Pressure to Paint at the Marlborough Gallery; Madonna asks him to be her manager, and he says no"],
+      ["1987", "Gets Trey Speegle's Andy Warhol memorial posters to Andy's brother, as Trey tells it; the poster becomes the model for Andy's grave"],
+      ["Later years", "Curates photography at the New Orleans Museum of Art, then runs the Partobject gallery in North Carolina with his sister"],
+      ["2014", "Traumdeutung, his own album"],
+      ["2017", "Talks about Basquiat at the Barbican's Boom for Real show in London"],
+      ["2021", "Dies in June in Burlington, North Carolina, aged 74"],
+    ],
+    liftedUp: ["Jean-Michel Basquiat"],
+    rooms: ["Mudd Club", "MoMA PS1"],
+    also: { heading: "The Mudd Club founders", names: ["Steve Mass", "Anya Phillips"] },
+    said: [
+      { episode: "s02e11", who: "Richard Boch", time: "00:22:39", context: "Richard on who signed the Mudd Club lease", quote: "He signed the lease with Steve Mass when they were looking for a space. He, Anya Phillips and Diego Cortez, his co-founders in the Mudd Club, and who really were just sort of muses to Steve. Steve's money opened up the Mudd Club and it was really Steve's club." },
+      { episode: "s04e07", who: "Trey Speegle", time: "00:56:14", context: "Trey on the Andy Warhol memorial poster he made in 1987", quote: "So I found out later that Diego Cortez had been given some posters, and he gave them to Andy's brother, and Andy's brother gave it to the gravestone maker. So that poster was the template for his grave. And it's the same size." },
+    ],
+    videos: [{ id: "5pNTs2Yr4Vo", title: "Barbican Meets: Diego Cortez at Basquiat: Boom for Real" }],
   },
   // Leigh Bowery's special page (Lisa, 13 Dec 2026: "let's make a really good side for leigh bowery, collect all looks,
   // projects, parties everything you can find"). Facts: Wikipedia (Leigh Bowery); Tate Modern, Leigh Bowery! exhibition guide
