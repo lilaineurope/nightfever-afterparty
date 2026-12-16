@@ -1048,7 +1048,8 @@ export const OTHER_WORKS: Record<string, OtherWork[]> = {
   // the Bronx from 1978, The Adventures of Grandmaster Flash on the Wheels of Steel 1981, The Message 1982; John Taylor: The
   // Power Station 1985, Rio 1982; Laurie Metcalf: Toy Story 1995, Lady Bird 2017 (Oscar nomination), A Doll's House, Part 2
   // 2017 (Tony); Jim Fouratt: one of the organisers of the Central Park Be-In, Easter 1967; Lil Nas X: Old Town Road 2018,
-  // Montero 2021; Jen Gatien: Chelsea on the Rocks 2008, Jack & Diane 2012), IMVDb (Danilo's hair credits: Gwen Stefani's
+  // Montero 2021; Jen Gatien: Chelsea on the Rocks 2008, Jack & Diane 2012, Men of War 2024; the Tony Awards: Laurie Metcalf's
+  // 2026 Tony for Death of a Salesman), IMVDb (Danilo's hair credits: Gwen Stefani's
   // What You Waiting For? and Rich Girl, 2004), Grazia (Kabuki: Katy Perry's E.T. look, 2011) and the episodes (Jayne
   // County on Sheila with Romy Haag, S02E02).
   "Romy Haag": [
@@ -1075,6 +1076,7 @@ export const OTHER_WORKS: Record<string, OtherWork[]> = {
     { title: "Toy Story", kind: "Film", role: "The voice of Andy's mum, in all four films", year: 1995, card: "Film" },
     { title: "Lady Bird", kind: "Film", role: "Played Marion McPherson: an Oscar nomination", year: 2017, card: "Film" },
     { title: "A Doll's House, Part 2", kind: "Play", role: "Played Nora on Broadway: the Tony for Best Actress", year: 2017 },
+    { title: "Death of a Salesman", kind: "Play", role: "On Broadway: her third Tony", year: 2026 },
   ],
   "Jim Fouratt": [
     { title: "Central Park Be-In", kind: "Event", role: "One of its organisers", year: 1967, card: "Event" },
@@ -1085,7 +1087,7 @@ export const OTHER_WORKS: Record<string, OtherWork[]> = {
   ],
   "Jen Gatien": [
     { title: "Chelsea on the Rocks", kind: "Film", role: "Produced it, her first documentary", year: 2008, card: "Film" },
-    { title: "Jack & Diane", kind: "Film", role: "Produced it", year: 2012, card: "Film" },
+    { title: "Jack & Diane", kind: "Film", role: "Produced it", year: 2012, card: "Film" },    { title: "Men of War", kind: "Film", role: "Directed it, with Billy Corben", year: 2024, card: "Film" },
   ],
   // Living people baseline, run 15 Dec 2026 (rule 6: a work their page names, without a page yet, gets one on its kind's
   // baseline). Facts: Wikipedia (Nick Cave (artist): Soundsuits from 1992, over 500; HEARD•NY with Ailey dancers in Grand

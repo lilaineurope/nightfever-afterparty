@@ -3364,25 +3364,43 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
       { episode: "s01e07", who: "Rudolf Piper", time: "00:25:26", quote: "I could bring Sade to America, which cost a fortune. It cost $3,000 at the time to bring Sade for the first American show." },
     ],
     // On film (Lisa, 28 Nov 2026: "add film box"). The band's own 1984 videos, all embeddable, checked 28 Nov 2026.
+    // Living people baseline, run 16 Dec 2026: Lisa's PUBLIC YouTube playlist, same order.
+    playlist: "https://www.youtube.com/playlist?list=PLKJn2ScTJkYs",
     videos: [
       { id: "4TYv2PhG89A", title: "Sade - Smooth Operator (1984, directed by Julien Temple)" },
       { id: "k1ljpLQ1V6Y", title: "Sade - Your Love Is King (1984)" },
       { id: "kxNJV83EMJw", title: "Sade - Hang On to Your Love (1984)" },
       { id: "SxMavpCwSMo", title: "Sade in 1984, just as Diamond Life came out - an early TV interview" },
       { id: "zwDjJP_l5AY", title: "Sade - Your Love Is King, live at Live Aid, Wembley 1985" },
+      // Living people baseline, run 16 Dec 2026: the albums' videos from the band's own channel + the Absolute Beginners trailer.
+      { id: "kcPc18SG6uA", title: "Sade - The Sweetest Taboo (1985, directed by Brian Ward)", kind: "Music video" },
+      { id: "_WcWHZc8s2I", title: "Sade - No Ordinary Love (1992, directed by Sophie Muller)", kind: "Music video" },
+      { id: "IR5_rTCi-Bo", title: "Sade - Soldier of Love (2010, directed by Sophie Muller)", kind: "Music video" },
+      { id: "4sLaCxPmsgo", title: "Absolute Beginners (1986), the trailer (Film at Lincoln Center)" },
     ],
+    workVideos: { "Sade – Diamond Life": "4TYv2PhG89A", "Sade – Promise": "kcPc18SG6uA", "Sade – Love Deluxe": "_WcWHZc8s2I", "Sade – Soldier of Love": "IR5_rTCi-Bo", "Absolute Beginners": "4sLaCxPmsgo" },
   },
   "romy-haag": {
     story:
       "The queen of West Berlin, with her own club in Schöneberg. Rudolf Piper remembers her around in his Berlin days, and Jayne County did a play with her, Romy as the pretty Hollywood starlet next door.",
     timeline: [
-      ["1951", "Born in Scheveningen, the Netherlands"],
+      ["1948", "Born on 1 January in Scheveningen, the Netherlands"],
       ["1974", "Opens her club, Chez Romy Haag, in West Berlin"],
       ["Late 1970s", "Queen of Berlin nightlife while Jayne County lives in the city"],
       ["Late 1970s", "On stage with Jayne County in the play Sheila"],
     ],
     liftedUp: [],
     rooms: ["Chez Romy Haag"],
+    // Living people baseline, run 16 Dec 2026: videos found on YouTube, each description read; `at` = the A–Z places it names.
+    // Living people baseline, run 16 Dec 2026: Lisa's PUBLIC YouTube playlist, same order.
+    playlist: "https://www.youtube.com/playlist?list=PLWsAjy-QPA0o",
+    videos: [
+      { id: "HLq9p_18sfE", title: "Romy on David Bowie and her club Chez Romy, where they met (DAS!, NDR, 2017)", at: ["Berlin"] },
+      { id: "lt4Bt_ieVnk", title: "Romy Haag - Superparadise, on Musikladen, 1978", kind: "On stage" },
+      { id: "pmEyiJDg78k", title: "Romy Haag - Showtime, on Musikladen, 1979", kind: "On stage" },
+      { id: "rrUyO4pZTXI", title: "The late night show at Chez Romy Haag, 1983", at: ["Berlin"] },
+    ],
+    workVideos: { "Chez Romy Haag": "rrUyO4pZTXI" },
     said: [
       { episode: "s01e07", who: "Rudolf Piper", time: "00:14:36", quote: "Romy Haag was around, yes." },
       { episode: "s02e02", who: "James St. James", time: "01:01:47", quote: "Going now quickly to Germany and Romy Haag. You were very good friends with her and worked with her, right?" },
@@ -3401,6 +3419,16 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
     ],
     liftedUp: ["Richie Rich"],
     rooms: [],
+    // Living people baseline, run 16 Dec 2026: videos found on YouTube, each description read; `at` = the A–Z places it names.
+    // Living people baseline, run 16 Dec 2026: Lisa's PUBLIC YouTube playlist, same order.
+    playlist: "https://www.youtube.com/playlist?list=PLVk5_lE8xVyI",
+    videos: [
+      { id: "79rMsc4KnV0", title: "Gwen Stefani and Danilo on the pink Afro that brought them together (The Hollywood Reporter)" },
+      { id: "Qr2xOlTW98I", title: "Danilo makes a Japanese-inspired look (FLARE)" },
+      { id: "f5qICl3Fr3w", title: "Gwen Stefani - What You Waiting For? (2004), hair by Danilo", kind: "Music video" },
+      { id: "9rlNpWYQunY", title: "Gwen Stefani - Rich Girl ft. Eve (2004), hair by Danilo", kind: "Music video" },
+    ],
+    workVideos: { "Gwen Stefani – 'What You Waiting For?'": "f5qICl3Fr3w", "Gwen Stefani – 'Rich Girl'": "9rlNpWYQunY" },
     said: [
       { episode: "s04e08", who: "Richie Rich", time: "00:17:24", quote: "Danilo was from San Francisco, but then he's been in New York for years with Billy Beyond and everybody. He's like, can you take work off from the salon? I'm doing this video. And so he really taught me how to airbrush wigs." },
       { episode: "s04e08", who: "James St. James", time: "00:18:28", quote: "Wait, were you there for the George Michael video? Oh my God, I can't believe you missed that." },
@@ -3422,6 +3450,15 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
     ],
     liftedUp: [],
     rooms: [],
+    // Living people baseline, run 16 Dec 2026: videos found on YouTube, each description read; `at` = the A–Z places it names.
+    // Living people baseline, run 16 Dec 2026: Lisa's PUBLIC YouTube playlist, same order.
+    playlist: "https://www.youtube.com/playlist?list=PLDddp4LplMlc",
+    videos: [
+      { id: "i9TCHqnMANg", title: "Kabuki on his work, a Make Up For Ever pro artist interview, 2015" },
+      { id: "pVInNJV1Pks", title: "Club Kid Kabuki Starshine: from the clubs to make-up (Retro Room)" },
+      { id: "t5Sd5c4o9UM", title: "Katy Perry - E.T. ft. Kanye West (2011), make-up by Kabuki", kind: "Music video" },
+    ],
+    workVideos: { "Katy Perry – 'E.T.'": "t5Sd5c4o9UM" },
     said: [
       { episode: "s04e08", who: "Richie Rich", time: "00:25:41", quote: "Kabuki Starshine, who I introduced to Patti Wilson, who's one of the biggest stylists in the world. Now he's one of the biggest make-up artists in the world, with Steven Klein." },
       { episode: "s06e09", who: "Desi Santiago", time: "00:17:01", quote: "Kabuki came a little, like, maybe a few months later, a little bit later. I think came from Florida. And then Sushi had come in around the same time too." },
@@ -3453,9 +3490,12 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
       { id: "1lHmP8xdcQU", title: "Duran Duran interviewed on Sounds, Luna Park special, 1982" },
       { id: "Ah4f62bYAcw", title: "Duran Duran - White Lines, the video by Nick Egan", kind: "Music video" },
       { id: "oJL-lCzEXgI", title: "Duran Duran - Hungry Like the Wolf", kind: "Music video" },
+      // Living people baseline, run 16 Dec 2026.
+      { id: "nTizYn3-QN0", title: "Duran Duran - Rio (1982, directed by Russell Mulcahy)", kind: "Music video" },
+      { id: "7tXD_vAvFZY", title: "The Power Station - Some Like It Hot (1985)", kind: "Music video" },
     ],
     playlist: "https://www.youtube.com/playlist?list=PLfP0AueorJgo",
-    workVideos: { "Duran Duran": "oJL-lCzEXgI" },
+    workVideos: { "Duran Duran": "oJL-lCzEXgI", "Duran Duran – Rio": "nTizYn3-QN0", "The Power Station": "7tXD_vAvFZY" },
     said: [
       { episode: "s05e04", who: "James St. James", time: "00:50:01", quote: "I believe in my heart of hearts, I will die on this hill, that Duran Duran's White Lines is better than Grandmaster Flash's. I love it so much. It's so good." },
       { episode: "s05e04", who: "Nick Egan", time: "00:50:46", quote: "Billy said to me, oh, I've just been in London. John Taylor's looking for you because he wants you to do an album cover. And I happened to be in London at the time. So we set up a meeting and I went over to John's." },
@@ -3477,6 +3517,8 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
       ],
     },
     // On film (Lisa, 28 Nov 2026: "grandmaster flash add video box"). All embeddable, checked 28 Nov 2026.
+    // Living people baseline, run 16 Dec 2026: Lisa's PUBLIC YouTube playlist, same order.
+    playlist: "https://www.youtube.com/playlist?list=PLeTmzy6mOGqM",
     videos: [
       { id: "PobrSpMwKk4", title: "Grandmaster Flash & the Furious Five - The Message (the 1982 video)" },
       { id: "F3unhUrwp68", title: "The Adventures of Grandmaster Flash on the Wheels of Steel (1981)" },
@@ -3484,7 +3526,9 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
       { id: "bIoeoOaqD6g", title: "The Furious Five's block party grounds in the Bronx" },
       { id: "KQoSAGWEuKg", title: "Grandmaster Flash explains his Quick Mix Theory at the turntables" },
       { id: "1J2HknXcl3Q", title: "Grandmaster Flash & the Furious Five enter the Rock & Roll Hall of Fame (2007)" },
+      { id: "oiojcGahgG4", title: "Grandmaster Flash interviewed by Dutch television, 1986" }, // living people baseline, run 16 Dec 2026
     ],
+    workVideos: { "The Adventures of Grandmaster Flash on the Wheels of Steel": "F3unhUrwp68", "Grandmaster Flash and the Furious Five – 'The Message'": "PobrSpMwKk4" },
     story:
       "South Bronx DJ and hip-hop pioneer. Back then Manhattan didn't know him yet, Nick Egan says, but he did. Man Parrish was making records in the same years, and James still prefers Duran Duran's White Lines.",
     timeline: [
@@ -3514,13 +3558,24 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
       ["1987", "Making Mr. Right"],
       ["1988", "Jackie in Roseanne"],
       ["2017", "Lady Bird"],
+      ["2017", "A Tony for A Doll's House, Part 2, and a second in 2018 for Three Tall Women"],
+      ["2026", "A third Tony, for Death of a Salesman"],
     ],
     liftedUp: [],
     rooms: [],
-    // On film (search pages, 29 Nov 2026): from the AFTERPARTY playlists; embeddable, checked 29 Nov 2026.
+    // On film. Living people baseline, run 16 Dec 2026: the 29 Nov Desperately Seeking Susan clip ("Take a Valium", a talk
+    // about sex) is out under the living-people rule; videos found on YouTube, each description read.
+    // Living people baseline, run 16 Dec 2026: Lisa's PUBLIC YouTube playlist, same order.
+    playlist: "https://www.youtube.com/playlist?list=PLMiJqYRJzhBg",
     videos: [
-      { id: "wt0_m5mUsbo", title: "Laurie Metcalf in Desperately Seeking Susan, 1985 - 'Take a Valium' (Movieclips)" },
+      { id: "Meo_TyU9D7c", title: "Laurie Metcalf looks back on her career, from Steppenwolf on (SAG-AFTRA Foundation, 2017)" },
+      { id: "cNi_HC839Wo", title: "Lady Bird (2017), the trailer (A24)" },
+      { id: "Lo3R-xdA4g0", title: "Laurie on Lady Bird making people call their mums (The Late Show with Stephen Colbert, 2018)" },
+      { id: "v-PjgYDrg70", title: "Toy Story (1995), the trailer" },
+      { id: "dfij43dFayY", title: "Laurie wins the 2026 Tony for Death of a Salesman", at: ["Radio City Music Hall"] },
+      { id: "XiPL42d0LmI", title: "Laurie Metcalf talks to Katie Couric, 2026" },
     ],
+    workVideos: { "Lady Bird": "cNi_HC839Wo", "Toy Story": "v-PjgYDrg70", "Death of a Salesman": "dfij43dFayY" },
     said: [
       { episode: "s04e09", who: "Susan Seidelman", time: "00:53:41", quote: "I had happened to go to the theatre and saw a Steppenwolf play called Balm in Gilead, and I was blown away by it. And that's where I first saw Laurie. John Malkovich directed it. Glenne Headly was in it. Laurie Metcalf was in it." },
       { episode: "s04e09", who: "Susan Seidelman", time: "00:54:31", quote: "I used Laurie Metcalf in Desperately Seeking Susan. And then when it came time to do Making Mr. Right, I thought, I'll use Malkovich, his wife at the time, Glenne Headly, and also Laurie Metcalf again." },
@@ -3556,12 +3611,16 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
       { episode: "s03e06", who: "Eric Goode", time: "00:37:59", quote: "Yes, I went to the other places. I wanted to know what they were doing. Yes, I always wanted to know what Rudolf was doing, what Jim Fouratt was doing, what Steve Rubell was doing." },
     ],
     // On film (Lisa, 28 Nov 2026). All embeddable, checked 28 Nov 2026.
+    // Living people baseline, run 16 Dec 2026: Lisa's PUBLIC YouTube playlist, same order.
+    playlist: "https://www.youtube.com/playlist?list=PLWUEn_V3rI8g",
     videos: [
       { id: "ulU3UEdiRwo", title: "Jim Fouratt on Danceteria's stage, 1982" },
       { id: "iFvjPmPkofs", title: "Jim Fouratt on affirmation and joy in Gay Liberation (Media Burn Archive)" },
       { id: "EZI6y3eIYPk", title: "Jim Fouratt and Tony Fletcher on New York's music scene, Strand Book Store 2009" },
       { id: "YK7BngbI8Bw", title: "Danceteria - New York in the 80s" },
+      { id: "wYKLeq1vVBM", title: "The Central Park Be-In, Easter Sunday 1967, filmed by Allan Tannenbaum", at: ["Central Park"] }, // living people baseline, run 16 Dec 2026
     ],
+    workVideos: { "Danceteria": "ulU3UEdiRwo", "Central Park Be-In": "wYKLeq1vVBM" },
   },
   "lil-nas-x": {
     first: "Lil Nas X", // living people baseline, run 16 Dec 2026: "<first>'s work" reads right
@@ -3576,6 +3635,17 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
     ],
     liftedUp: [],
     rooms: [],
+    // Living people baseline, run 16 Dec 2026: videos found on YouTube, each description read; `at` = the A–Z places it names.
+    // Living people baseline, run 16 Dec 2026: Lisa's PUBLIC YouTube playlist, same order.
+    playlist: "https://www.youtube.com/playlist?list=PLN4ZZhk3y_rY",
+    videos: [
+      { id: "r7qovpFAGrQ", title: "Lil Nas X - Old Town Road ft. Billy Ray Cyrus (official video)", kind: "Music video" },
+      { id: "EyUw4Y63G68", title: "His three gold Versace looks at the 2021 Met Gala (Variety)" },
+      { id: "0ZFarnMzRkM", title: "Lil Nas X on his three royal outfits at the 2021 Met Gala (Vogue)" },
+      { id: "U3BVFY9wnTw", title: "Lil Nas X - Sun Goes Down (2021), from Montero", kind: "Music video" },
+      { id: "CPvbY4i1Wyo", title: "Lil Nas X on music, love and fashion (The Jennifer Hudson Show, 2025)" },
+    ],
+    workVideos: { "Lil Nas X – 'Old Town Road'": "r7qovpFAGrQ", "Met Gala": "EyUw4Y63G68", "Lil Nas X – Montero": "U3BVFY9wnTw" },
     said: [
       { episode: "s02e06", who: "Michael Schmidt", time: "01:06:07", quote: "That was a collaboration with Versace. The challenge about that piece really was the fact that it's not only a golden suit of armour, but it's a tearaway suit of armour." },
       { episode: "s02e06", who: "Michael Schmidt", time: "01:04:44", quote: "Politically powerful. I like that. He's obviously very gifted and he's fearless." },
@@ -3593,13 +3663,17 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
       ["Early 1990s", "Does the guest list at her father's clubs"],
       ["1990s", "On the door with James St. James at the Limelight and the Tunnel"],
       ["2011", "Produces Limelight, the documentary about Peter Gatien"],
+      ["2024", "Directs Men of War with Billy Corben; it opens at the Toronto film festival"],
     ],
     liftedUp: [],
     rooms: ["Limelight", "Tunnel"],
-    // On film (search pages, 29 Nov 2026): from the AFTERPARTY playlists; embeddable, checked 29 Nov 2026.
+    // On film (search pages, 29 Nov 2026; living people baseline, run 16 Dec 2026): embeddable, each description read.
     videos: [
-      { id: "j3-xZy_gYag", title: "Interview: Jen Gatien - Men of War (IONCINEMA)" },
+      { id: "lRdxwKmhN_w", title: "Men of War (2024), the trailer (NEON)" },
+      { id: "j3-xZy_gYag", title: "Jen Gatien on Men of War at the Toronto film festival (IONCINEMA)", at: ["Toronto"] },
+      { id: "QDoorHYT9KQ", title: "Jen Gatien on Men of War, after its screening at the Double Exposure festival, 2025" },
     ],
+    workVideos: { "Men of War": "lRdxwKmhN_w" },
     said: [
       { episode: "s01e04", who: "James St. James", time: "00:01:13", quote: "The subject of a 2011 documentary made by his daughter, Jen Gatien." },
       { episode: "s01e04", who: "James St. James", time: "00:56:20", quote: "I remember your daughter was involved in a lot of the clubs. I did the door with her at Limelight, the door with her at Tunnel. She really grew into an amazing woman, didn't she?" },

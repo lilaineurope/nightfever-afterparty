@@ -1041,6 +1041,7 @@ const HAND: Record<string, ItemStory> = {
   // Story, Lady Bird (film), Central Park Be-In, Old Town Road, Montero (album), Chelsea on the Rocks, Jack & Diane (film)).
   "sade-diamond-life": {
     intro: "Sade's first album, made in London in late 1983 with producer Robin Millar. Smooth Operator and Your Love Is King came from it; it won the Brit Award for Best British Album and has sold more than ten million copies.",
+    film: { id: "4TYv2PhG89A", title: "Sade - Smooth Operator - Official - 1984", channel: "SadeVEVO" },
     reviews: [],
     facts: [
       { label: "Out", value: "16 July 1984 (UK); February 1985 (US)" },
@@ -1058,6 +1059,7 @@ const HAND: Record<string, ItemStory> = {
   },
   "sade-promise": {
     intro: "Sade's second album, out a year after Diamond Life, with The Sweetest Taboo and Is It a Crime?. It went to number one in both Britain and America.",
+    film: { id: "kcPc18SG6uA", title: "Sade - The Sweetest Taboo - Official - 1985", channel: "SadeVEVO" },
     reviews: [],
     facts: [
       { label: "Out", value: "4 November 1985 (UK); 15 November 1985 (US)" },
@@ -1073,6 +1075,7 @@ const HAND: Record<string, ItemStory> = {
   },
   "sade-love-deluxe": {
     intro: "Sade's fourth album, produced by the band themselves, with No Ordinary Love and Cherish the Day.",
+    film: { id: "_WcWHZc8s2I", title: "Sade - No Ordinary Love - Official - 1992", channel: "SadeVEVO" },
     reviews: [],
     facts: [
       { label: "Out", value: "26 October 1992" },
@@ -1087,6 +1090,7 @@ const HAND: Record<string, ItemStory> = {
   },
   "sade-soldier-of-love": {
     intro: "Sade's sixth album, their first in ten years. It went straight to number one in America, and the title song won a Grammy. Sophie Muller shot the cover at Monte Albán in Mexico.",
+    film: { id: "IR5_rTCi-Bo", title: "Sade - Soldier of Love - Official - 2010", channel: "SadeVEVO" },
     reviews: [],
     facts: [
       { label: "Out", value: "February 2010" },
@@ -1103,6 +1107,7 @@ const HAND: Record<string, ItemStory> = {
   },
   "absolute-beginners": {
     intro: "Julien Temple's 1986 musical of Colin MacInnes's novel: teenagers, jazz clubs and fashion in London in the summer of 1958. Sade plays the singer Athene Duncannon and sings Killer Blow; David Bowie sings the title song.",
+    film: { id: "4sLaCxPmsgo", title: "Trailer: Absolute Beginners", channel: "Film at Lincoln Center" },
     reviews: [],
     facts: [
       { label: "Out", value: "1986" },
@@ -1120,6 +1125,7 @@ const HAND: Record<string, ItemStory> = {
   },
   "gwen-stefani-what-you-waiting-for": {
     intro: "Gwen Stefani's first solo single, from Love. Angel. Music. Baby., written with Linda Perry. Francis Lawrence's video sends her down the rabbit hole as Alice; Danilo did the hair.",
+    film: { id: "f5qICl3Fr3w", title: "Gwen Stefani - What You Waiting For? (Official Music Video)", channel: "GwenStefaniVEVO" },
     reviews: [],
     facts: [
       { label: "Out", value: "2004" },
@@ -1134,6 +1140,7 @@ const HAND: Record<string, ItemStory> = {
   },
   "gwen-stefani-rich-girl": {
     intro: "Gwen Stefani and Eve's 2004 single, produced by Dr. Dre, built on If I Were a Rich Man from Fiddler on the Roof. David LaChapelle shot the video on a pirate ship, with Danilo on hair.",
+    film: { id: "9rlNpWYQunY", title: "Gwen Stefani - Rich Girl (Official Music Video) ft. Eve", channel: "GwenStefaniVEVO" },
     reviews: [],
     facts: [
       { label: "Out", value: "2004" },
@@ -1148,6 +1155,7 @@ const HAND: Record<string, ItemStory> = {
   },
   "katy-perry-e-t": {
     intro: "Katy Perry's song from Teenage Dream, out as a single with Kanye West in 2011; it spent five weeks at number one in America. Floria Sigismondi directed the space-age video, and Kabuki made Katy's look.",
+    film: { id: "t5Sd5c4o9UM", title: "Katy Perry - E.T. ft. Kanye West (Official Music Video)", channel: "KatyPerryVEVO" },
     reviews: [],
     facts: [
       { label: "Out", value: "2011, as a single with Kanye West" },
@@ -1162,6 +1170,7 @@ const HAND: Record<string, ItemStory> = {
   },
   "duran-duran-rio": {
     intro: "Duran Duran's second album, with Hungry Like the Wolf, Save a Prayer and the title song. Patrick Nagel painted the woman on the cover.",
+    film: { id: "nTizYn3-QN0", title: "Duran Duran - Rio (Official Music Video)", channel: "DuranDuranVEVO" },
     reviews: [],
     facts: [
       { label: "Out", value: "May 1982" },
@@ -1177,6 +1186,7 @@ const HAND: Record<string, ItemStory> = {
   },
   "power-station": {
     intro: "The 1985 album of the Power Station, the band John Taylor and Andy Taylor of Duran Duran made with Robert Palmer and Chic's drummer Tony Thompson, named after the New York studio where they recorded it. Chic's Bernard Edwards produced it.",
+    film: { id: "7tXD_vAvFZY", title: "The Power Station - Some Like It Hot (Official Video)", channel: "The Power Station" },
     reviews: [],
     facts: [
       { label: "Out", value: "1985" },
@@ -1190,6 +1200,7 @@ const HAND: Record<string, ItemStory> = {
   },
   "adventures-of-grandmaster-flash-on-the-wheels-of-steel": {
     intro: "Grandmaster Flash's 1981 record for Sugar Hill: seven minutes mixed live on the turntables, cutting Blondie, Queen, Chic and the Furious Five's own records into one track, the scratching and all.",
+    film: { id: "F3unhUrwp68", title: "The Adventures of Grandmaster Flash on the Wheels of Steel", channel: "Grandmaster Flash - Topic" },
     reviews: [],
     facts: [
       { label: "Out", value: "1981" },
@@ -1202,6 +1213,7 @@ const HAND: Record<string, ItemStory> = {
   },
   "grandmaster-flash-and-the-furious-five-the-message": {
     intro: "The 1982 Sugar Hill record that took hip-hop from party rhymes to life in the city ('It's like a jungle sometimes'), rapped by Melle Mel and Duke Bootee. In 2002 it was the first hip-hop record chosen for the Library of Congress's National Recording Registry.",
+    film: { id: "PobrSpMwKk4", title: "Grandmaster Flash & The Furious Five - The Message (Official Video)", channel: "Sugarhill Records" },
     reviews: [],
     facts: [
       { label: "Out", value: "1 July 1982" },
@@ -1216,6 +1228,7 @@ const HAND: Record<string, ItemStory> = {
   },
   "toy-story": {
     intro: "Pixar's 1995 film, the first feature made entirely on computers: Woody the cowboy doll and Buzz Lightyear in Andy's bedroom. Laurie Metcalf is the voice of Andy's mum, in this one and in all three sequels.",
+    film: { id: "v-PjgYDrg70", title: "Toy Story (1995) Trailer #1", channel: "Rotten Tomatoes Classic Trailers" },
     reviews: [],
     facts: [
       { label: "Out", value: "22 November 1995" },
@@ -1232,6 +1245,7 @@ const HAND: Record<string, ItemStory> = {
   },
   "lady-bird": {
     intro: "Greta Gerwig's first film as sole director, 2017: a girl in her last year of school in Sacramento and her mother, who loves her and drives her mad. Laurie Metcalf plays the mother and was nominated for an Oscar.",
+    film: { id: "cNi_HC839Wo", title: "Lady Bird | Official Trailer HD | A24", channel: "A24" },
     reviews: [],
     facts: [
       { label: "Out", value: "2017" },
@@ -1248,6 +1262,7 @@ const HAND: Record<string, ItemStory> = {
   },
   "central-park-be-in": {
     intro: "Easter Sunday 1967 in Central Park's Sheep Meadow: about ten thousand people with flowers, bells and balloons, on a budget of $250, with posters by Peter Max. Jim Fouratt was one of the organisers. Even a police car ended up covered in flowers.",
+    film: { id: "wYKLeq1vVBM", title: "Central Park Be In 1967", channel: "Allan Tannenbaum" },
     reviews: [],
     facts: [
       { label: "When", value: "26 March 1967, Easter Sunday" },
@@ -1261,6 +1276,7 @@ const HAND: Record<string, ItemStory> = {
   },
   "lil-nas-x-old-town-road": {
     intro: "Lil Nas X's country rap song, made on a $30 beat. With Billy Ray Cyrus on the remix it spent 19 weeks at number one in America, a record at the time, and won two Grammys.",
+    film: { id: "r7qovpFAGrQ", title: "Lil Nas X - Old Town Road (Official Video) ft. Billy Ray Cyrus", channel: "LilNasXVEVO" },
     reviews: [],
     facts: [
       { label: "Out", value: "3 December 2018; the remix with Billy Ray Cyrus in April 2019" },
@@ -1275,6 +1291,7 @@ const HAND: Record<string, ItemStory> = {
   },
   "lil-nas-x-montero": {
     intro: "Lil Nas X's first album, with Industry Baby and That's What I Want. It went to number two in America and was up for Album of the Year at the Grammys; the same week he wore three gold Versace looks to the Met Gala.",
+    film: { id: "U3BVFY9wnTw", title: "Lil Nas X - SUN GOES DOWN (Official Video)", channel: "LilNasXVEVO" },
     reviews: [],
     facts: [
       { label: "Out", value: "17 September 2021" },
@@ -1289,6 +1306,7 @@ const HAND: Record<string, ItemStory> = {
   },
   "chelsea-on-the-rocks": {
     intro: "Abel Ferrara's documentary about the Hotel Chelsea: the people who lived there tell its story, between scenes acted out from its past. Jen Gatien produced it; it had its first showing at Cannes in 2008.",
+    film: { id: "OZ-W96tiQlw", title: "Chelsea on the Rocks TRAILER", channel: "ChelseaOnTheRocks09" },
     reviews: [],
     facts: [
       { label: "Out", value: "Cannes, May 2008; US cinemas October 2009" },
@@ -1298,6 +1316,20 @@ const HAND: Record<string, ItemStory> = {
     inIt: [{ name: "Grace Jones" }, { name: "Ethan Hawke" }, { name: "Dennis Hopper" }, { name: "Miloš Forman" }, { name: "Gaby Hoffmann" }],
     since: [],
     sources: ["Wikipedia: Chelsea on the Rocks", "Interview Magazine: Jen Gatien Dives Into the Limelight (Again)", "Our Library publications (no reviews or mentions yet)"],
+  },
+  "men-of-war": {
+    intro: "Jen Gatien and Billy Corben's documentary about Operation Gideon: in May 2020 about sixty Venezuelan dissidents and two former US Green Berets set off by boat to remove Nicolás Maduro. It follows Jordan Goudreau, the former Green Beret whose security firm, Silvercorp USA, led the mission.",
+    film: { id: "lRdxwKmhN_w", title: "MEN OF WAR - Official Trailer", channel: "NEON" },
+    reviews: [],
+    facts: [
+      { label: "First shown", value: "Toronto International Film Festival, 6 September 2024" },
+      { label: "Directed by", value: "Jen Gatien and Billy Corben" },
+      { label: "Produced by", value: "Alfred Spellman, Jen Gatien and Billy Corben" },
+      { label: "Released by", value: "Neon: in cinemas 30 May 2025, online 9 September 2025" },
+    ],
+    inIt: [{ name: "Jen Gatien", note: "Directed it" }],
+    since: [],
+    sources: ["Wikipedia: Men of War (2024 film)", "NEON: Men of War", "Our Library publications (no reviews or mentions yet)"],
   },
   "jack-and-diane": {
     intro: "Bradley Rust Gray's 2012 film about two teenage girls who fall for each other one summer in New York, with a monster story underneath. Jen Gatien was one of its producers.",
