@@ -4197,7 +4197,7 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
       { episode: "s01e10", who: "Joey Arias", time: "00:44:47", context: "How Justine was born", quote: "The reason I got into drag was 'cause Andy Warhol had a Halloween party in drag. And that's why Justine was born." },
       { episode: "s01e10", who: "Joey Arias", time: "00:45:20", context: "Andy meets Justine", quote: "Andy was taking Polaroids. He goes, 'Oh, who are you?' I said, 'Justine.' Then he comes up to me and goes, 'Oh, are you for real?'" },
     ],
-    also: { heading: "The crowd", names: ["Joey Arias", "Andy Warhol", "Lady Bunny", "Nelson Sullivan", "Billie Holiday"] },
+    also: { heading: "The crowd", names: ["Andy Warhol", "Lady Bunny", "Nelson Sullivan", "Billie Holiday"] },
     // Living people baseline rule 4: videos of Justine on YouTube (searched 12 Dec 2026, each description read). Nelson
     // Sullivan's Wigstock tape is the only footage that names her; the Night Fever episode is on the show's own channel.
     // Lisa's YouTube playlist, same order, PUBLIC (Voting Everyone, description with the page link), made 12 Dec 2026.
@@ -4282,7 +4282,7 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
       { id: "tLfNUMsmv-o", title: "Night Fever S1E5 - Ernie Glam (Clara comes up at 28:00)" },
     ],
     workVideos: { "Disco 2000": "Ir0Y0QQQnsw" },
-    also: { heading: "Clara's flock", names: ["Ernie Glam", "James St. James", "Michael Musto", "Moby", "Amanda Lepore", "Hans Ulrich", "Clara the Chicken suit", "Peeew!", "Fabulousity"] },
+    also: { heading: "Clara's flock", names: ["James St. James", "Michael Musto", "Moby", "Amanda Lepore", "Hans Ulrich", "Clara the Chicken suit", "Peeew!", "Fabulousity"] },
   },
   // The next five top-searched pages (Search Console 31 Oct - 27 Nov 2026; Lisa, 27 Nov 2026: "yes"). Quotes follow from
   // the transcripts on Lisa's Mac.

@@ -2,6 +2,7 @@
 // every name -> card answer its links need, and sends just that (CardView, src/lib/card-view.ts). Only the server and
 // the server function in card-view.functions.ts load this file.
 import { NO_PAGE } from "@/data/no-page";
+import { CHARACTERS } from "@/data/characters";
 import { clubYears } from "@/lib/club-years";
 import { musicPicture, videoThumb } from "@/data/music-media";
 import { clubPhoto } from "@/lib/club-picture";
@@ -90,6 +91,26 @@ function connectionsOf(e: Entity, lists: Conn[][], shown: string[], workSlugs: s
     groups.set(g, list);
   }
   return GROUP_ORDER.filter((g) => groups.has(g)).map((g) => ({ heading: g, items: groups.get(g)! }));
+}
+
+/** Characters and their players (Lisa, 16 Dec 2026: "Characters need to be connected to their people pages",
+ *  src/data/characters.ts): a character's page opens its Connections with "Played by" and the person, a person's page with
+ *  "Characters" and each character that has a page. Either name leaves the other groups so it shows once. */
+function withCharacters(e: Entity, groups: CardView["connections"], L: { card: (n: string) => void }): CardView["connections"] {
+  const playedBy = CHARACTERS.filter((c) => entityFor(c.name)?.slug === e.slug).flatMap((c) => {
+    const p = entityFor(c.by);
+    return p ? [{ slug: p.slug, name: p.name }] : [];
+  });
+  const plays = CHARACTERS.filter((c) => entityFor(c.by)?.slug === e.slug).flatMap((c) => {
+    const ch = entityFor(c.name);
+    return ch && ch.slug !== e.slug ? [{ slug: ch.slug, name: ch.name }] : [];
+  });
+  if (!playedBy.length && !plays.length) return groups;
+  const extra = [...(playedBy.length ? [{ heading: "Played by", items: playedBy }] : []), ...(plays.length ? [{ heading: "Characters", items: plays }] : [])];
+  for (const g of extra) for (const x of g.items) L.card(x.slug);
+  const shown = new Set(extra.flatMap((g) => g.items.map((x) => x.slug)));
+  const rest = groups.map((g) => ({ ...g, items: g.items.filter((x) => !shown.has(x.slug)) })).filter((g) => g.items.length);
+  return [...extra, ...rest];
 }
 
 /** "Who else was there" on a club page (Lisa, 27 Nov 2026, W1): every guest who talks about the club with their biggest
@@ -428,7 +449,7 @@ function cardView(e: Entity): CardView {
   // hand-picked rooms first within each kind. Connections keeps People and Works & more.
   const MERGED = new Set(["Clubs & places", "Nights & events"]);
   const mergeRooms = !!(profile || mem);
-  const connections = mergeRooms ? allConnections.filter((g) => !MERGED.has(g.heading)) : allConnections;
+  const connections = withCharacters(e, mergeRooms ? allConnections.filter((g) => !MERGED.has(g.heading)) : allConnections, L);
   const KIND_ORDER: Record<string, number> = { Club: 0, Location: 1, Event: 2 };
   const roomsAndNights = <T extends { rooms: string[] }>(p: T | null): T | null => {
     if (!p || !mergeRooms) return p;
