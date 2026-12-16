@@ -1068,7 +1068,7 @@ export const OTHER_WORKS: Record<string, OtherWork[]> = {
     { title: "The Power Station", kind: "Music", role: "Played bass, with Robert Palmer, Andy Taylor and Tony Thompson", year: 1985, card: "Music" },
   ],
   "Grandmaster Flash": [
-    { title: "Disco Fever", kind: "Club", role: "Played there regularly from 1978", year: 1978 },
+    { title: "Disco Fever", kind: "Club", role: "Played there regularly", year: 1978 },
     { title: "The Adventures of Grandmaster Flash on the Wheels of Steel", kind: "Music", role: "Mixed it live on the turntables", year: 1981, card: "Music" },
     { title: "Grandmaster Flash and the Furious Five – 'The Message'", kind: "Music", role: "Out under his name, with the Furious Five", year: 1982, card: "Music" },
   ],
