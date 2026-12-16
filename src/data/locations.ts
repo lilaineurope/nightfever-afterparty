@@ -319,7 +319,9 @@ export const LOCATIONS: Located[] = [
   { name: "New York", lat: 40.7128, lng: -74.006, area: "New York" },
   { name: "Palladium", lat: 40.7335, lng: -73.9884, area: "Union Square" },
   { name: "Playwrights Horizons Theater School", lat: 40.7283, lng: -73.9967, area: "Greenwich Village" },
-  { name: "Pravda", lat: 40.7243, lng: -73.9967, area: "NoHo" },
+  // Pravda = Rudolf Piper's one-night club, 43 Crosby Street, 8 Nov 1979 (SoHo Memory, Allan Tannenbaum); was pinned in NoHo,
+  // where Keith McNally's later Pravda bar is (16 Dec 2026).
+  { name: "Pravda", lat: 40.7221, lng: -73.998, area: "SoHo", tip: "43 Crosby Street" },
   { name: "Pyramid Club", lat: 40.7253, lng: -73.9838, area: "East Village" },
   { name: "Régine's", lat: 40.7633, lng: -73.9711, area: "Park Avenue at 59th Street" },
   { name: "Rikers Island", lat: 40.7932, lng: -73.8860, area: "Queens" },

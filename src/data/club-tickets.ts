@@ -83,6 +83,9 @@ import blitzClub from "@/assets/club-tickets/blitz-club.webp";
 import elSombrero from "@/assets/club-tickets/el-sombrero.webp";
 import hippodrome from "@/assets/club-tickets/hippodrome.webp";
 import barDO from "@/assets/club-tickets/bar-d-o.webp";
+import chezRomyHaag from "@/assets/club-tickets/chez-romy-haag.webp";
+import discoFever from "@/assets/club-tickets/disco-fever.webp";
+import pravda from "@/assets/club-tickets/pravda.webp";
 import regines from "@/assets/club-tickets/re-gine-s.webp";
 import areaJoeDolceCardAreaNightclubMid1980s1 from "@/assets/club-tickets/area-joe-dolce-card-area-nightclub-mid-1980s.webp";
 import areaHalloweenPoster1980s2 from "@/assets/club-tickets/area-halloween-poster-1980s.webp";
@@ -727,6 +730,41 @@ export const CLUB_TICKETS: Record<string, ClubTicket> = {
     alt: "The Bedford St and One Way signs on the corner of Bedford and Downing Streets in the West Village, where Bar d'O was",
     credit: "Photo: Kidfly182, September 2022, CC BY-SA 4.0 (Wikimedia Commons), cropped",
     href: "https://commons.wikimedia.org/wiki/File:Greenwich_Village_September_2022_128.jpg",
+  },
+  // Clubs on the living people pages of 16 Dec 2026 (Romy Haag, Grandmaster Flash, Jim Fouratt) with no free photo of the
+  // club itself in its day: the building or corner today. Originals + sources sheet in the Mac archive "Places and nights
+  // out/Pictures archive (16 Dec 2026)".
+  // Chez Romy Haag, Fuggerstraße 33 at Welserstraße, Schöneberg (1974-1983; Berliner Zeitung). The Connection club today.
+  "chez-romy-haag": {
+    src: chezRomyHaag,
+    w: 600,
+    h: 800,
+    pos: "center 50%",
+    alt: "The corner door of Fuggerstraße 33 in Berlin-Schöneberg, where Chez Romy Haag was, with the Connection club's sign today",
+    credit: "Photo: Babewyn, August 2022, CC BY-SA 4.0 (Wikimedia Commons), cropped",
+    href: "https://commons.wikimedia.org/wiki/File:Connection_welser-ecke-fuggerstr_2022-08-24.png",
+  },
+  // Disco Fever, 1218 Jerome Avenue at East 167th Street, South Bronx (1976-1986; Wikipedia). Inside photos (Joe Conzo Jr.,
+  // Cornell) are not free: the corner today, looking along 167th Street to the elevated station.
+  "disco-fever": {
+    src: discoFever,
+    w: 600,
+    h: 800,
+    pos: "center 50%",
+    alt: "East 167th Street seen from Jerome Avenue in the Bronx, where Disco Fever was, with the elevated 167th Street station ahead",
+    credit: "Photo: DanTD, October 2018, CC BY-SA 4.0 (Wikimedia Commons), cropped",
+    href: "https://commons.wikimedia.org/wiki/File:167th_Street_IRT_Jerome_from_Jerome_Avenue.jpg",
+  },
+  // Pravda, 43 Crosby Street, SoHo: Rudolf Piper and Jim Fouratt's club, open one night, 8 November 1979 (SoHo Memory). Not
+  // Keith McNally's later Pravda bar on Lafayette Street. The building itself, door number 43, ground floor empty in 2022.
+  pravda: {
+    src: pravda,
+    w: 600,
+    h: 800,
+    pos: "center 50%",
+    alt: "The cast-iron and red-brick front of 43 Crosby Street in SoHo, where Pravda opened for one night in 1979",
+    credit: "Photo: Jim.henderson, August 2022, CC BY-SA 4.0 (Wikimedia Commons), cropped",
+    href: "https://commons.wikimedia.org/wiki/File:Soho_Synagogue_HDR_2022_jeh.jpg",
   },
   // Régine's (Lisa, 28 Nov 2026, picked "New card drawn with Gemini"): the only real card found is LeRoy Neiman's own member
   // card (LeRoy Neiman Foundation, ask their archivist), so this one is drawn - not a copy of it.
