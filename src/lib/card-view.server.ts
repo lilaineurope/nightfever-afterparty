@@ -191,7 +191,7 @@ function clubPartsView(e: Entity): ClubPartsView | null {
             : [],
         )
         .filter((x) => x.refs.length > 0)
-        .map((x, i) => ({ ...x, design: nightCover(x.slug, x.title, nightKind(g.heading, x.title), e.slug, i) })),
+        .map((x, i) => ({ ...x, design: nightCover(x.slug, x.title, nightKind(g.heading, x.title, e.slug), e.slug, i) })),
     }))
     .filter((g) => g.parts.length > 0 || g.intro.length > 0);
   const names = p.groups.flatMap((g) => [...(g.intro ?? []), ...g.parts.flatMap((x) => x.names)]);
@@ -249,7 +249,7 @@ function nightPageOf(e: Entity): NightPageView | null {
   });
   const films = (m.films ?? []).flatMap((id) => (cn?.footage ?? []).filter((f) => f.id === id));
   const others = NIGHT_PARTS.filter((x) => x.club === n.club && x !== n)
-    .map((x) => ({ slug: slugify(x.names[0]!), title: x.title, kind: nightKind(x.heading, x.title) }))
+    .map((x) => ({ slug: slugify(x.names[0]!), title: x.title, kind: nightKind(x.heading, x.title, x.club) }))
     .filter((x) => entityBySlug[x.slug])
     .map((x, i) => ({ ...x, design: nightCover(x.slug, x.title, x.kind, n.club, i) }));
   return {
@@ -257,7 +257,7 @@ function nightPageOf(e: Entity): NightPageView | null {
     clubName: clubE.name,
     address: c.address,
     years: clubYears(c),
-    kind: nightKind(n.heading, n.title),
+    kind: nightKind(n.heading, n.title, n.club),
     title: n.title,
     said,
     lib: PERSON_PROFILES[e.slug]?.venueLibrary === false ? null : clubLibraryOf(clubE),

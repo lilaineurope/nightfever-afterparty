@@ -439,15 +439,21 @@ export const NIGHT_PARTS: NightPart[] = Object.entries(CLUB_PARTS).flatMap(([clu
   p.groups.flatMap((g) => g.parts.map((x) => ({ club, title: x.title, heading: g.heading, names: x.names }))),
 );
 
+/** Concerts on a club's "theme nights" list are shows, not theme nights (Lisa, 16 Dec 2026, Mudd Club check: Talking Heads,
+ *  Marianne Faithfull and X played there). Keyed "<club>:<title>". */
+const LIVE_SHOWS = new Set(["mudd-club:Talking Heads", "mudd-club:Marianne Faithfull", "mudd-club:X, June 1980"]);
+
 /** The sticker on a night's page header. */
-export const nightKind = (heading: string, title: string): string =>
-  /party|birthday|benefit|ball\b|aid\b|release|opening|closing|breakfast/i.test(title)
-    ? "Party"
-    : /show|play|reading|contest|pageant|summit|concert|shoot|moma|muzak|crime|children|nasa/i.test(title)
-      ? "Show"
-      : /theme/i.test(heading)
-        ? "Theme night"
-        : "Club night";
+export const nightKind = (heading: string, title: string, club?: string): string =>
+  club && LIVE_SHOWS.has(`${club}:${title}`)
+    ? "Show"
+    : /party|birthday|benefit|ball\b|aid\b|release|opening|closing|breakfast/i.test(title)
+      ? "Party"
+      : /show|play|reading|contest|pageant|summit|concert|shoot|moma|muzak|crime|children|nasa/i.test(title)
+        ? "Show"
+        : /theme/i.test(heading)
+          ? "Theme night"
+          : "Club night";
 
 export const PART_NAMES: [string, string][] = Object.entries(CLUB_PARTS).flatMap(([club, p]) =>
   p.groups.flatMap((g) => [...(g.intro ?? []), ...g.parts.flatMap((x) => x.names)].map((n) => [n, club] as [string, string])),
