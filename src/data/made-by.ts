@@ -31,7 +31,7 @@ export const MADE_BY: Record<string, Maker[]> = {
   "Danceteria": [m("Jim Fouratt", "Opened it, with Rudolf Piper", 1980)],
   "Hurrah": [m("Jim Fouratt", "Made it the first rock disco")],
   "Peppermint Lounge": [m("Jim Fouratt", "Ran the new one, with Rudolf Piper", 1980), m("Benjamin Liu (Ming Vauze)", "On stage in drag as Ming Vauze")],
-  "Pravda": [m("Jim Fouratt", "Worked there, hired by Rudolf Piper", 1980)],
+  "Pravda": [m("Jim Fouratt", "Worked there, hired by Rudolf Piper", 1979)], // open one night, 8 Nov 1979 (SoHo Memory)
   "Area": [m("Eric Goode", "Opened it", 1983), m("Shawn Hausman", "Opened it", 1983), m("Stephan Lupino", "Photographed the nights")],
   "Standard Hotels": [place("Shawn Hausman", "Designed them")],
   "Celebrity Club": [m("Larry Tee", "Hosted it"), m("Lahoma van Zandt (John Witherspoon)", "Hosted it")],
