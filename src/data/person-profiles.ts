@@ -5181,4 +5181,114 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
     also: { heading: "In Wild Style with", names: ["Patti Astor", "Fab 5 Freddy"] },
     said: [],
   },
+  // Story-name pages batch 5, living (daily run 17 Dec 2026). No guest names any of them on the show, so no quote walls.
+  // Lindsey Buckingham - Wikipedia "Lindsey Buckingham" (read 17 Dec 2026). Named in our Stevie Nicks story.
+  "lindsey-buckingham": {
+    story:
+      "The guitarist and songwriter who brought Stevie Nicks into Fleetwood Mac with him in 1975, and made Rumours with them.",
+    timeline: [
+      ["1949", "Born in Palo Alto, California, on 3 October"],
+      ["1973", "Buckingham Nicks, his album with Stevie Nicks"],
+      ["1975", "Joins Fleetwood Mac and brings Stevie with him"],
+      ["1977", "Rumours"],
+      ["1987", "Leaves after Tango in the Night"],
+      ["1997", "Back with the band for The Dance"],
+      ["2018", "Out of Fleetwood Mac again"],
+      ["2021", "Lindsey Buckingham, his seventh solo album"],
+    ],
+    liftedUp: ["Stevie Nicks"],
+    rooms: [],
+    also: { heading: "In the band with", names: ["Stevie Nicks"] },
+    said: [],
+  },
+  // Lola Rocknrolla - Film Fatales director page and lolarocknrolla.com (read 17 Dec 2026); The Big Johnson from our own
+  // Library page (Slamdance 2025, Quad Cinema January 2026). Named in our Dean Johnson story.
+  "lola-rocknrolla": {
+    story:
+      "The New York filmmaker and rock saxophone player who made The Big Johnson, her documentary about the wild life and mysterious death of Dean Johnson.",
+    timeline: [
+      ["Early years", "Plays tenor sax in rock bands across America, which gives her her name"],
+      ["2002", "Dragzilla, her first film"],
+      ["Later", "Night of the Living Gay, Nefertitty, and Homo the Musical off Broadway"],
+      ["2025", "The Big Johnson at Slamdance"],
+      ["2026", "The Big Johnson at the Quad Cinema in New York, then online"],
+    ],
+    liftedUp: [],
+    rooms: ["New York"],
+    also: { heading: "Her film about", names: ["Dean Johnson"] },
+    said: [],
+  },
+  // Luc Besson - Wikipedia "Luc Besson" (read 17 Dec 2026); the Gaultier costumes from our Fifth Element page. Named in our
+  // Jean Paul Gaultier story.
+  "luc-besson": {
+    story:
+      "The French director of Subway, Nikita and Léon, who asked Jean Paul Gaultier to design every costume in The Fifth Element.",
+    timeline: [
+      ["1959", "Born in Paris on 18 March"],
+      ["1985", "Subway"],
+      ["1990", "Nikita"],
+      ["1994", "Léon: The Professional"],
+      ["1997", "The Fifth Element, with every costume by Jean Paul Gaultier"],
+      ["2000", "Starts EuropaCorp"],
+      ["2025", "Dracula: A Love Tale"],
+    ],
+    liftedUp: [],
+    rooms: ["Paris"],
+    also: { heading: "Dressed his film", names: ["Jean Paul Gaultier"] },
+    said: [],
+  },
+  // Pat Hackett - Wikipedia "Pat Hackett (writer)" (read 17 Dec 2026). Birth year not given; alive is an assumption (no death
+  // report; in the Netflix series in 2022). Named in our Andy Warhol Diaries page.
+  "pat-hackett": {
+    story:
+      "The Barnard student who came to the Factory in 1968 to type, and stayed to write with Andy Warhol. Every weekday morning he phoned her his diary, and she edited it into The Andy Warhol Diaries.",
+    timeline: [
+      ["1968", "Comes to the Factory to type up Warhol's tapes"],
+      ["1972", "Warhol starts phoning her his diary every morning"],
+      ["1975", "The Philosophy of Andy Warhol, from her interviews with him"],
+      ["1977", "Writes the script of Bad with Jed Johnson directing"],
+      ["1980", "POPism: The Warhol Sixties, with Warhol"],
+      ["1989", "Edits The Andy Warhol Diaries"],
+      ["2022", "In Netflix's The Andy Warhol Diaries"],
+    ],
+    liftedUp: [],
+    rooms: ["The Factory"],
+    also: { heading: "Wrote with", names: ["Andy Warhol"] },
+    said: [],
+  },
+  // Paul Monroe - LACMA Unframed, "Q&A with Paul Monroe: Life and Work of Greer Lankton" (7 Feb 2019, read 17 Dec 2026). Birth
+  // year not found; alive. Named in our Greer Lankton story.
+  "paul-monroe": {
+    story:
+      "Greer Lankton's husband, who ran Einstein's on East 7th Street, the boutique of men's dresses where her dolls filled the windows. Since 2007 he has kept her work together in the Greer Lankton Archives.",
+    timeline: [
+      ["1981", "Peter Hujar introduces him to Greer Lankton"],
+      ["1982", "His shop on East 7th Street becomes Einstein's"],
+      ["1986", "Greer opens The Doll Club gallery inside Einstein's"],
+      ["1987", "Marries Greer on the first night of spring; Peter Hujar is best man, Teri Toye maid of honour, Nan Goldin takes the pictures"],
+      ["2007", "Starts the Greer Lankton Archives Museum (G.L.A.M.)"],
+    ],
+    liftedUp: [],
+    rooms: ["East Village"],
+    also: { heading: "At the wedding", names: ["Greer Lankton", "Peter Hujar", "Teri Toye", "Nan Goldin"] },
+    said: [],
+  },
+  // Philippe Starck - Wikipedia "Philippe Starck" (read 17 Dec 2026). Named in our Les Bains Douches story.
+  "philippe-starck": {
+    story:
+      "The Paris designer who tiled Les Bains Douches black and white, then did Café Costes, the Élysée, Ian Schrager's Royalton hotel in New York and the Juicy Salif lemon squeezer.",
+    timeline: [
+      ["1949", "Born in Paris on 18 January"],
+      ["1978", "Les Bains Douches, his first big interior"],
+      ["1983", "Rooms at the Élysée Palace for President Mitterrand"],
+      ["1984", "Café Costes in Paris"],
+      ["1987", "Juicy Salif for Alessi"],
+      ["1988", "The Royalton hotel in New York"],
+      ["2000", "The Louis Ghost chair for Kartell"],
+    ],
+    liftedUp: [],
+    rooms: ["Les Bains Douches", "Paris"],
+    also: { heading: "In New York for", names: ["Ian Schrager"] },
+    said: [],
+  },
 };
