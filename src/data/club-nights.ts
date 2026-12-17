@@ -53,6 +53,15 @@ const pg: ClubNight = {
     { id: "8ApuznGVRJQ", title: "MAESTRO - The Story of Larry Levan, Paradise Garage & Dancem" },
     { id: "O14MWhjXGr8", title: "LARRY’S GARAGE  - A documentary about Larry Levan and  Parad" },
   ],
+  // Filmed at 84 King Street (daily build-out 16 Dec 2026, Lisa "publish"). Left out: a second copy of the Madonna tape,
+  // Boiler Room's "Final Night in Paradise" (a new soundtrack over the tapes), a short TV piece, New Order 1983 (sound only)
+  // and the 2017 demolition.
+  stageClips: [
+    { id: "B2IMY9zz48s", title: "Madonna sings Like a Virgin and Dress You Up at Keith Haring's Party of Life, 16 May 1984", who: ["Madonna", "Keith Haring"] },
+    { id: "2Qlgpp2iGcI", title: "Gwen Guthrie sings Seventh Heaven live at the Garage - filmed by Michael Sampson", who: ["Gwen Guthrie"] },
+    { id: "HSwCN_GHotQ", title: "Gwen Guthrie sings Padlock at the final party, September 1987 - Ralph Curtis's tape" },
+    { id: "8P4bkSv42nc", title: "The closing speech, and Larry Levan in the booth playing How Soon We Forget, September 1987 - Ralph Curtis's tape", who: ["Larry Levan"] },
+  ],
   sources: [
     { key: "A", label: "Paradise Garage Top 100 (Last Night a DJ Saved My Life, via Wikipedia)", href: "https://en.wikipedia.org/wiki/Paradise_Garage" },
     { key: "B", label: "Larry Levan, Live at the Paradise Garage (set recorded 1979)", href: "https://www.allmusic.com/album/live-at-the-paradise-garage-mw0000105029" },

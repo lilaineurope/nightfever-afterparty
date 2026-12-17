@@ -5,7 +5,7 @@
 export type ClubFilm = { id: string; title: string; start?: number };
 export type ClubFilms = {
   footage?: ClubFilm[];
-  group?: { heading: string; note: string; clips: (ClubFilm & { who?: string[] })[] };
+  group?: { heading: string; note: string; /** Words after the count under the screen (default "clips of the group"). */ sub?: string; clips: (ClubFilm & { who?: string[] })[] };
 };
 
 export const CLUB_FILMS: Record<string, ClubFilms> = {
@@ -23,6 +23,26 @@ export const CLUB_FILMS: Record<string, ClubFilms> = {
       clips: [
         { id: "8qHKpF3dYv0", title: "Larry Tee, RuPaul and Lahoma as La Palace de Beauté at Red Zone - Nelson Sullivan", start: 405, who: ["Larry Tee", "RuPaul"] },
         { id: "cr9zNp_-ttg", title: "La Palace de Beauté, \"Big Daddy\" featuring Lahoma, at the Pyramid - Nelson Sullivan" },
+      ],
+    },
+  },
+  // Club USA (daily build-out 16 Dec 2026, Lisa "publish"). The club's own TV spot of October 1992 joins On film; the tapes
+  // filmed inside go in a box beside the stage. Left out: the second commercial (Michael Alig) and a 1994 Artfag night tape
+  // (24 minutes, not watched through yet).
+  "club-usa": {
+    footage: [{ id: "4Q_J-PdzRyg", title: "Club USA's own TV spots, October 1992 - pig masks and the gold USA" }],
+    group: {
+      heading: "Filmed at Club USA",
+      sub: "tapes from inside the club",
+      note: "Tapes made inside the old Central Theatre at 47th Street and Broadway, from the opening year to the last.",
+      clips: [
+        { id: "NlXXJTXc6lQ", title: "Inside Club USA, 1992 - the stage, the lasers, the crowd (1 of 3)" },
+        { id: "_JRpNASAwc8", title: "Inside Club USA, 1992 (2 of 3)" },
+        { id: "iw8fe-Rbo1I", title: "Inside Club USA, 1992 - dancers on the stage (3 of 3)" },
+        { id: "hcW18vygoDU", title: "Stephen Sprouse's CyberGlitter fashion show at Club USA, 1993" },
+        { id: "WLbps8E2SQY", title: "DJ Corbett in the booth on a Friday, 1993-94" },
+        { id: "8CLIGY6RGIc", title: "Ricardo Alvarado sings Comin' Down On Me live at Club USA, 1994" },
+        { id: "sHcZZSGTWWU", title: "Partying at Club USA with the Club Kids, mid-1990s" },
       ],
     },
   },
