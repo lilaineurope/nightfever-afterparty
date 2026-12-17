@@ -157,8 +157,9 @@ function Fact({ k, children }: { k: string; children: ReactNode }) {
  *  moves on by itself every few seconds until a visitor touches it (never for visitors who ask for less motion). "Open this
  *  look" opens the look's own card in the lookbook below.
  *  The Instagram posts follow the photos (Lisa, 14 Dec 2026: "can't we show the pictures from instagram?"), each in Instagram's
- *  own embed - the pictures stay on Instagram, credited to the account - and, as in the old Instagram box, nothing loads from
- *  Instagram until a visitor presses: one press shows them all. The slide show only plays the photos by itself. */
+ *  own embed - the pictures stay on Instagram, credited to the account, never copied. A post's embed loads as soon as its
+ *  slide is reached (Lisa, 17 Dec 2026, picked "Load them when reached": "can't we show the actual photo?"); nothing loads
+ *  from Instagram while a visitor only looks at the photos. The slide show only plays the photos by itself. */
 type Slide =
   | { kind: "look"; l: MemoriamLook; i: number; src: string }
   | { kind: "ig"; p: InstagramPost };
@@ -167,7 +168,6 @@ function LookSlides({ looks, first, instagram, onOpen }: { looks: MemoriamLook[]
   const shown: Slide[] = [...photos, ...(instagram?.posts ?? []).map((p) => ({ kind: "ig" as const, p }))];
   const [at, setAt] = useState(0);
   const [auto, setAuto] = useState(true);
-  const [igOn, setIgOn] = useState(false);
   const strip = useRef<HTMLDivElement>(null);
   const n = shown.length;
   const np = photos.length;
@@ -204,21 +204,17 @@ function LookSlides({ looks, first, instagram, onOpen }: { looks: MemoriamLook[]
         <div className={`look-slides-frame ${cur.kind === "ig" ? "look-slides-frame-ig" : ""}`}>
           {cur.kind === "look" ? (
             <img key={cur.src} src={cur.src} alt={cur.l.picture!.alt} decoding="async" />
-          ) : igOn ? (
-            <iframe
-              key={cur.p.id}
-              src={`https://www.instagram.com/p/${cur.p.id}/embed/captioned/`}
-              title={`${cur.p.label} - a post by @${account} on Instagram`}
-              className="look-slides-ig"
-              allowTransparency
-            />
           ) : (
-            <button type="button" className="look-slides-ig-press" onClick={() => { setAuto(false); setIgOn(true); }} aria-label={`Show the Instagram posts, starting with: ${cur.p.label}`}>
-              <span className="look-slides-ig-k">Instagram · @{account}</span>
-              <span className="look-slides-ig-nm">{cur.p.label}</span>
-              <span className="look-slides-ig-go">▶ Show the posts</span>
-              <span className="look-slides-ig-note">Loads from Instagram only when you press - the pictures stay theirs.</span>
-            </button>
+            <>
+              <span className="look-slides-ig-wait" aria-hidden="true">Loading the post from Instagram…</span>
+              <iframe
+                key={cur.p.id}
+                src={`https://www.instagram.com/p/${cur.p.id}/embed/captioned/`}
+                title={`${cur.p.label} - a post by @${account} on Instagram`}
+                className="look-slides-ig"
+                allowTransparency
+              />
+            </>
           )}
           <button type="button" className="dress-arrow dress-prev" onClick={() => go(-1)} aria-label="Previous picture">←</button>
           <button type="button" className="dress-arrow dress-next" onClick={() => go(1)} aria-label="Next picture">→</button>
