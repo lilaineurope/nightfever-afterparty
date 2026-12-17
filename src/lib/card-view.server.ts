@@ -338,6 +338,8 @@ function cardView(e: Entity): CardView {
   for (const n of [...(club?.also?.names ?? []), ...(mem?.also?.names ?? []), ...(profile?.also?.names ?? [])]) L.name(n);
   // The designer look on an In memoriam page (Lisa, 13 Dec 2026, Marlene Dietrich's dress): its story and captions link names.
   for (const t of [mem?.look?.text, ...(mem?.look?.facts ?? []).map((f) => f[1]), ...(mem?.look?.pictures ?? []).map((x) => x.caption)]) if (t) L.text(t, e.name);
+  for (const x of mem?.pictures ?? []) L.text(x.caption, e.name);
+  for (const x of mem?.paintings ?? []) for (const t of [x.where, x.text]) L.text(t, e.name);
   // A new film about them (Lisa, 16 Dec 2026, Jean-Michel Basquiat on Netflix): its text and facts link names, its cast are boxes.
   for (const t of [mem?.film?.text, ...(mem?.film?.facts ?? []).map((f) => f[1])]) if (t) L.text(t, e.name);
   mem?.film?.cast.forEach(L.name);
@@ -653,6 +655,8 @@ function withLookPictures<T extends Memoriam>(m: T | null): T | null {
         return { ...l, picture: { ...l.picture, src } };
       }),
     };
+  // "<first> in pictures" (Lisa, 17 Dec 2026, Basquiat): free photos, a picture whose file is missing is left out.
+  if (m.pictures?.length) m = { ...m, pictures: m.pictures.flatMap((x) => { const src = musicPicture(x.file); return src ? [{ ...x, src }] : []; }) };
   if (!m.look) return m;
   return {
     ...m,

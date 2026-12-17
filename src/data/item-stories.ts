@@ -23,6 +23,9 @@ export type ItemStory = {
   search?: string;
   /** The film itself on YouTube, played from its chapters (loaded only when a chapter is pressed). */
   film?: { id: string; title: string; channel: string; note?: string };
+  /** More clips after `film` in its "Watch the clip" box (Lisa, 17 Dec 2026, Gray: "add a videobox"): the band's own and its
+   *  label's uploads first; a press plays one, loaded only then. */
+  clips?: { id: string; title: string; channel: string }[];
   facts: StoryFact[];
   /** People in it, as the credits name them; `note` is who they are. */
   inIt: { name: string; note?: string }[];
@@ -88,7 +91,7 @@ const HAND: Record<string, ItemStory> = {
     facts: [
       { label: "Out", value: "Tribeca Festival 2026; on Netflix from 11 December 2026" },
       { label: "Directed by", value: "Quinn Whitney Wilson and Viridiana Lieberman" },
-      { label: "Length", value: "95 minutes" },
+      { label: "Length", value: "99 minutes" },
     ],
     inIt: [
       { name: "Jean-Michel Basquiat", note: "in archive interviews" },
@@ -105,6 +108,17 @@ const HAND: Record<string, ItemStory> = {
     intro:
       "The noise band Jean-Michel Basquiat started with Michael Holman after the Canal Zone party on 29 April 1979, named after Gray's Anatomy, the book his mother gave him as a boy. They played the Mudd Club, Max's Kansas City, CBGB and Hurrah, with Shannon Dawson, Wayne Clifford, Nick Taylor and later Vincent Gallo.",
     search: "Gray (1979): Jean-Michel Basquiat and Michael Holman's band",
+    // The band's own videos (Lisa, 17 Dec 2026: "add a videobox"): its label Ubiquity Records, Michael Holman's own channel,
+    // then the press. Found on YouTube 17 Dec 2026.
+    film: { id: "VXj3xLgYl3c", title: "Gray - Eight Hour Religion", channel: "Ubiquity Records", note: "Gray's songs, put out by the band's label Ubiquity Records on Shades Of... Anthology (2019)." },
+    clips: [
+      { id: "kYTeYGckLL0", title: "Gray - Wig", channel: "Ubiquity Records" },
+      { id: "X-zojem3kWo", title: "Gray - Doktor Dhoom", channel: "Ubiquity Records" },
+      { id: "wyOKrhZaApc", title: "Gray, live at the New Museum, 2011 (trailer)", channel: "Michael Holman" },
+      { id: "jNGtRFGzwoM", title: "Basquiat's band Gray plays on (2011)", channel: "StyleCultureTV" },
+      { id: "GSoEg-591Ao", title: "Sur les traces de Basquiat #3: Gray", channel: "Télérama" },
+      { id: "pZ6qzDnQzGI", title: "Downtown 81 - trailer: Gray's Drum Mode is on its soundtrack", channel: "Metrograph" },
+    ],
     reviews: [],
     facts: [
       { label: "Started", value: "1979, New York" },
@@ -113,9 +127,12 @@ const HAND: Record<string, ItemStory> = {
       { label: "Album", value: "Shades Of... (2010)" },
     ],
     inIt: [
-      { name: "Jean-Michel Basquiat", note: "until summer 1981" },
-      { name: "Michael Holman", note: "started it with him" },
+      { name: "Jean-Michel Basquiat", note: "clarinet, guitar and synthesizer, until summer 1981" },
+      { name: "Michael Holman", note: "drums, started it with him in 1979" },
       { name: "Vincent Gallo", note: "joined later" },
+      { name: "Shannon Dawson", note: "trumpet, early on" },
+      { name: "Nick Taylor", note: "guitar, took Shannon's place; brought Gray back with Michael in 2011" },
+      { name: "Wayne Clifford", note: "keyboard, also called Justin Thyme" },
     ],
     since: [],
     sources: ["Wikipedia: Gray (band)", "Wikipedia: Michael Holman (filmmaker)"],
