@@ -13,6 +13,8 @@ const COMMON = new Set([
   "ballroom", "the ballroom", "downtown", "uptown", "the saint", "trash", "white trash", "the gallery", "gallery", "the loft", "loft", "nells",
   // A first name alone ("Joseph (Luis's friend)", S1E8) is never linked in running text (13 Dec 2026, "Born Joseph DiNicola").
   "joseph",
+  // Same for "Jennifer (James's roommate)", S1E3: Jennifer Goode on Jean-Michel Basquiat's page is someone else (16 Dec 2026).
+  "jennifer",
 ]);
 
 const SKIP_CATS = new Set(["Mood"]);
@@ -98,7 +100,7 @@ const STORY_SKIP = new Set([
   "Downtown", "Time", "Love", "Wings", "Park", "Heaven", "Punk", "Disco", "House", "Pop", "Soul", "Jazz", "Funk", "Rock",
   "Club", "The Club", "Ones", "People", "Life", "Face", "Fashion", "Drag", "Mood", "Money", "Candy", "Boy", "The Boy",
   "Madame", "Nest", "America", "Paradise", "Saint", "The Kids", "Uptown", "Ballroom", "The Ballroom", "Gallery",
-  "The Gallery", "Vogue",
+  "The Gallery", "Vogue", "Jennifer",
 ]);
 const STORY_SHORT: Record<string, string> = {
   "The Pyramid": "pyramid-club",

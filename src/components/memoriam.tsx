@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import { useState, type ReactNode } from "react";
 import { LevelList } from "@/components/level-columns";
 import { pileChunks, SplitColumns } from "@/components/split-columns";
 import { Link } from "@tanstack/react-router";
@@ -18,6 +18,7 @@ import type { OfficialSite } from "@/data/memoriam-official";
 import { OfficialSiteBox } from "@/components/official-site";
 import { InstagramBox } from "@/components/instagram-box";
 import { LooksBox } from "@/components/looks-box";
+import { NewFilmBox } from "@/components/new-film-box";
 
 import { QuoteName } from "@/components/quote-name";
 
@@ -29,6 +30,11 @@ const h = "text-xs font-semibold uppercase tracking-[0.2em] text-pink";
  *  Sits above the usual A–Z card sections. */
 export function MemoriamSections({ m, name, faces, side, polaroid, official, work, scene = [] }: { m: Memoriam; name: string; faces?: Record<string, { src: string; framed?: boolean; mast?: "light" | "dark" }>; side?: ReactNode | ReactNode[]; polaroid?: string | undefined; official?: OfficialSite | undefined; work?: ReactNode; scene?: SceneEvent[] }) {
   const first = m.first ?? name.split(" ")[0];
+  // A quote marked `more` waits behind the button so the wall stays even (as on the living pages, Lisa 13 Dec 2026, RuPaul;
+  // In memoriam since Jean-Michel Basquiat, 16 Dec 2026).
+  const [all, setAll] = useState(false);
+  const said = all ? m.said : m.said.filter((s) => !s.more);
+  const hidden = m.said.length - m.said.filter((s) => !s.more).length;
   return (
     <>
       <div className="pt-4 text-center">
@@ -38,11 +44,14 @@ export function MemoriamSections({ m, name, faces, side, polaroid, official, wor
         <p className="mx-auto mt-3 max-w-2xl text-card-foreground/85"><EntityText text={m.story} self={name} story /></p>
       </div>
 
+      {/* A new film about them, right under the story (Lisa, 16 Dec 2026, Jean-Michel Basquiat on Netflix). */}
+      {m.film && <NewFilmBox film={m.film} self={name} faces={faces} />}
+
       {m.said.length > 0 && (
         <section>
           <h2 className={`${h} text-center`}>Remembered by the guests</h2>
-          <div className={m.said.length === 1 ? "mx-auto mt-10 grid max-w-sm gap-10" : m.said.length === 2 ? "mx-auto mt-10 grid max-w-3xl gap-10 sm:grid-cols-2" : "mt-10 grid gap-10 sm:grid-cols-2 lg:grid-cols-3"}>
-            {m.said.map((s) => {
+          <div className={said.length === 1 ? "mx-auto mt-10 grid max-w-sm gap-10" : said.length === 2 ? "mx-auto mt-10 grid max-w-3xl gap-10 sm:grid-cols-2" : "mt-10 grid gap-10 sm:grid-cols-2 lg:grid-cols-3"}>
+            {said.map((s) => {
               const ep = episodeById(s.episode);
               const code = `S${ep.season}E${ep.episode}${ep.part ?? ""}`;
               const pol = polaroidThumb(s.episode, 240);
@@ -75,6 +84,13 @@ export function MemoriamSections({ m, name, faces, side, polaroid, official, wor
               );
             })}
           </div>
+          {hidden > 0 && (
+            <p className="mt-12 text-center">
+              <button type="button" className="map-btn" aria-expanded={all} onClick={() => setAll(!all)}>
+                {all ? "Fewer quotes \u2191" : hidden === 1 ? "1 more quote \u2193" : `${hidden} more quotes \u2193`}
+              </button>
+            </p>
+          )}
         </section>
       )}
 

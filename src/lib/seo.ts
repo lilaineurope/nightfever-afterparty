@@ -150,7 +150,8 @@ const EPISODE_TOPICS: Record<string, string> = {
   s01e07: "Danceteria, the Tunnel & Palladium",
   s02e03: "the Blitz, Savage & the Love Balls",
   s03e01: "her 8th Street store, House of Field & Sex and the City",
-  s03e06: "Area, the Mudd Club & MK",
+  // Basquiat on Netflix (16 Dec 2026): Eric was with him the night he died (00:34:30) and Jennifer Goode, in the film, is his sister.
+  s03e06: "Area, Basquiat, the Mudd Club & MK",
   s04e08: "Heatherette, the Club Kids & Susanne Bartsch",
   s05e06: "Andy Warhol, Man Ray & Tennessee Williams",
   s06e01: "Party Monster, Warhol & Michael Alig",
@@ -194,7 +195,8 @@ const EPISODE_TOPICS: Record<string, string> = {
   s01e09: "Mars, the Limelight & DJing in 90s New York",
   s04e02: "Paper magazine, Break the Internet & downtown New York",
   s06e09: "Desi Monster, the Club Kids, Leigh Bowery & the band Boob",
-  s05e05: "Keith Haring, Radiant, Mapplethorpe, Warhol & Club 57",
+  // Basquiat on Netflix (16 Dec 2026): Brad tells how Keith met SAMO (00:28:47) and of the Warhol-Basquiat show.
+  s05e05: "Keith Haring, Radiant, Basquiat, Warhol, Mapplethorpe & Club 57",
   s06e04: "Raja, Arena, Peanuts, Oz, RuPaul, Mathu Andersen & LA club kids in the 90s",
   s05e09: "Screamin' Rachael, Trax Records, Frankie Knuckles, the World & the Club Kids",
   s06e10: "Lil' Kenny, Patricia Field, Björk, Jenny Talia & Party Monster",
