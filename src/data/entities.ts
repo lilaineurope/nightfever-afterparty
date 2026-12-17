@@ -114,6 +114,8 @@ export const SAME_AS: Record<string, string> = {
   // 15 Dec 2026 (batch 3): the Pyramid DJ who started Channel 69 with Linda Simpson spells her name Dany (Document Journal
   // oral history, Segal Center bio); our Pyramid story had "Danny".
   "danny-johnson": "dany-johnson",
+  // 16 Dec 2026 (batch 4): baseSlug reads the ñ in Quiñones as "n-"; the page lives at the plain spelling.
+  "lee-quin-ones": "lee-quinones",
   // People data sheet clean-up (Lisa, 4 Dec 2026: "do it" - Fredrik's "start by cleaning up the data"): one person, two cards.
   "jackie-kennedy": "jacqueline-kennedy-onassis",
   "rudolph-giuliani": "rudy-giuliani",
@@ -237,6 +239,9 @@ export const STORY_PEOPLE = [
   // Batch 3, 15 Dec 2026
   "C. Z. Guest", "Carine Roitfeld", "Chaka Khan", "Charles Wrightsman", "Chris Blackwell", "Christopher Scott",
   "David Fincher", "David Gwinnutt", "Helmut Newton", "Jackie Gleason",
+  // Batch 4, 16 Dec 2026
+  "Jean Stein", "Jesse Malin", "Jimmy De Sana", "John Jesurun", "Jonathan Larson", "Jonathan Newhouse", "Kathy Acker",
+  "Kelly Klein", "Larry Gagosian", "Lee Quiñones",
   // Lisa, 16 Dec 2026 (Basquiat thread: "Amina nosei"): Basquiat's first New York dealer, named in his story.
   "Annina Nosei",
   // Basquiat thread, 16 Dec 2026 (Lisa: "check in all people ... mentioned in that documentary"): people the Netflix film
