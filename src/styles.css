@@ -1313,6 +1313,13 @@ a.jbx-srckey:hover { background: var(--pink); color: #fff; }
 .lit-story-k { font: 11px/1.6 var(--font-flyer); letter-spacing: .1em; text-transform: uppercase; border-bottom: 2px solid #111; padding-bottom: 4px; }
 .lit-story-in ul { display: grid; gap: 6px; margin-top: 10px; font-size: 14px; }
 .lit-story-note { color: #555; }
+/* Small polaroid beside each person in a story's "In it" list (Lisa, 17 Dec 2026, Gray members). */
+.lit-story-in li.has-face { display: flex; align-items: center; gap: 10px; }
+.lit-in-face { flex: none; width: 44px; height: 44px; border: 2px solid #111; background: #fff; padding: 2px; box-sizing: border-box; }
+.lit-in-face > span { display: block; width: 100%; height: 100%; overflow: hidden; position: relative; }
+.lit-in-face img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.lit-in-face.is-empty { background: #e9e4da; border-color: rgba(17,17,17,.35); }
+.lit-in-face.is-framed img { position: absolute; width: 112.5%; height: auto; max-width: none; left: -6.25%; top: -6.25%; object-fit: initial; }
 .lit-story-side { display: grid; gap: 22px; align-content: start; }
 .lit-story-cover { justify-self: center; width: min(100%, 300px); transform: none; }
 .lit-story-cover.is-square { width: min(100%, 320px); }

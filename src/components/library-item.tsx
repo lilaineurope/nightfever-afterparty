@@ -694,6 +694,7 @@ function StoryBody({ st, self, className = "lit-story mt-5" }: { st: StoryView; 
   const links = useLinks();
   const name = (n: { name: string; slug?: string | undefined }) =>
     n.slug ? <Link {...linkToSlug(links, n.slug)} className="lit-story-link">{n.name}</Link> : <span>{n.name}</span>;
+  const anyFace = st.inIt.some((p) => p.face);
   return (
     <div className={className}>
       <p className="lit-story-intro">{st.intro}</p>
@@ -718,9 +719,17 @@ function StoryBody({ st, self, className = "lit-story mt-5" }: { st: StoryView; 
               <p className="lit-story-k">{st.inItLabel}</p>
               <ul>
                 {st.inIt.map((p) => (
-                  <li key={p.name}>
-                    {name(p)}
-                    {p.note && <span className="lit-story-note"> · {p.note}</span>}
+                  <li key={p.name} className={anyFace ? "has-face" : undefined}>
+                    {anyFace && !p.face && <span className="lit-in-face is-empty" aria-hidden="true" />}
+                    {p.face && (
+                      <span className={`lit-in-face${p.framed ? " is-framed" : ""}`} aria-hidden="true">
+                        <span><img src={p.face} alt="" loading="lazy" decoding="async" /></span>
+                      </span>
+                    )}
+                    <span>
+                      {name(p)}
+                      {p.note && <span className="lit-story-note"> · {p.note}</span>}
+                    </span>
                   </li>
                 ))}
               </ul>
