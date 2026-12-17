@@ -2349,6 +2349,10 @@ import eberhardAndPhyllisKronhausenPhoto from "@/assets/people/eberhard-and-phyl
 import eberhardAndPhyllisKronhausenPolaroid from "@/assets/people/eberhard-and-phyllis-kronhausen-polaroid.webp";
 import barbaraBraathenPhoto from "@/assets/people/barbara-braathen-photo.webp";
 import barbaraBraathenPolaroid from "@/assets/people/barbara-braathen-polaroid.webp";
+import rammellzeePhoto from "@/assets/people/rammellzee-photo.webp";
+import rammellzeePolaroid from "@/assets/people/rammellzee-polaroid.webp";
+import glennOBrienPhoto from "@/assets/people/glenn-o-brien-photo.webp";
+import glennOBrienPolaroid from "@/assets/people/glenn-o-brien-polaroid.webp";
 
 export type PersonPortrait = {
   photo: string;
@@ -3566,4 +3570,6 @@ export const PERSON_PORTRAITS: Record<string, PersonPortrait> = {
   "david-fincher": { photo: davidFincherPhoto, polaroid: davidFincherPolaroid, focus: "30%", credit: "Illustration made with Gemini, not a photo" },
   "eberhard-and-phyllis-kronhausen": { photo: eberhardAndPhyllisKronhausenPhoto, polaroid: eberhardAndPhyllisKronhausenPolaroid, focus: "30%", credit: "Illustration made with Gemini, not a photo" },
   "barbara-braathen": { photo: barbaraBraathenPhoto, polaroid: barbaraBraathenPolaroid, focus: "30%", credit: "Illustration made with Gemini, not a photo" },
+  "rammellzee": { photo: rammellzeePhoto, polaroid: rammellzeePolaroid, focus: "30%", credit: "Illustration made with Gemini, not a photo" },
+  "glenn-o-brien": { photo: glennOBrienPhoto, polaroid: glennOBrienPolaroid, focus: "30%", credit: "Illustration made with Gemini, not a photo" },
 };
