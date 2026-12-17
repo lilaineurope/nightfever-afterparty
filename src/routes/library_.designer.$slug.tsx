@@ -19,7 +19,15 @@ export const Route = createFileRoute("/library_/designer/$slug")({
     const path = `/library/designer/${v.slug}`;
     const title = siteTitle([`${v.name} – ${v.tag.toLowerCase()}`, v.name]);
     const description = DESCRIPTION(v);
-    const head = pageHead({ path, title, description, image: v.photo?.src ?? v.polaroid ?? "/og/library.jpg" });
+    // A designer with a person page of their own points search engines there; a thin page is noindex (17 Dec 2026, indexingOf).
+    const head = pageHead({
+      path,
+      title,
+      description,
+      image: v.photo?.src ?? v.polaroid ?? "/og/library.jpg",
+      canonical: v.indexing.canonical,
+      noindex: v.indexing.thin,
+    });
     // Page data, as on the A–Z cards (SEO check, 8 Dec 2026).
     return { ...head, scripts: [libraryPageLd(path, title, description, { "@type": "Brand", name: v.name })] };
   },

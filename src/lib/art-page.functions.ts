@@ -4,6 +4,10 @@ import { createServerFn } from "@tanstack/react-start";
 export const getArtPage = createServerFn({ method: "GET" })
   .inputValidator((slug: unknown) => String(slug))
   .handler(async ({ data }) => {
+    // A film poster or TV title card lives on its Moving Images page (Lisa, 17 Dec 2026): the route forwards there.
+    const { artByPage } = await import("@/data/cover-art");
+    const screen = artByPage[data]?.art?.screen;
+    if (screen) return { moved: screen } as const;
     const v = (await import("./art-page.server")).artPageData(data);
     if (!v) return null;
     // Its own share picture when scripts/og-library.py has made one (SEO check, 8 Dec 2026).

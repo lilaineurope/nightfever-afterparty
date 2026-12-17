@@ -418,7 +418,12 @@ function Detail({ item: shelfItem, cat, onClose }: { item: CollectionItem; cat: 
       link={item.link || undefined}
       note={note}
       extra={
-        art ? (
+        art?.screen ? (
+          // A film poster or TV title card lives on its Moving Images page (Lisa, 17 Dec 2026, ArtPiece.screen).
+          <Link to="/library/moving-images/$slug" params={{ slug: art.screen }} className="font-semibold text-pink hover:text-foreground">
+            The {art.piece === "Title card" ? "show" : "film"}&rsquo;s own page &rarr;
+          </Link>
+        ) : art ? (
           // Its own page (Lisa, 24 Nov 2026): the artwork big, who made it, everyone credited, the guests' words, its video.
           <Link to="/library/art/$slug" params={{ slug: art.page }} className="font-semibold text-pink hover:text-foreground">
             The {art.piece.toLowerCase().startsWith("sleeve") || art.piece.length > 20 ? "artwork" : art.piece.toLowerCase()}&rsquo;s own page &rarr;

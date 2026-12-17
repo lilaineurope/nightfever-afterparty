@@ -5,8 +5,8 @@
 // the work's own credits in "The story" (item-stories), the guests' quotes (item-quotes, club quote walls) and the
 // AFTERPARTY playlists - no guesses.
 import { neighbours } from "@/lib/neighbours";
-import { artByPage, clubPieceFacts, ART_SHELVES } from "@/data/cover-art";
-import { afterpartyOf, entityFor, episodeShort, slugify } from "@/data/entities";
+import { artByPage, clubPieceFacts, clubPieceIndex, ART_SHELVES, type ClubPieceFacts } from "@/data/cover-art";
+import { afterpartyOf, entityFor, episodeShort, slugify, type Entity } from "@/data/entities";
 import { episodeById, stageName } from "@/data/episodes";
 import { ITEM_QUOTES } from "@/data/item-quotes";
 import { ITEM_STORIES } from "@/data/item-stories";
@@ -70,8 +70,12 @@ export type ArtPageView = {
     polaroid?: string | undefined;
   }[];
   videos: Trailer[];
-  /** Other pieces on the same shelf, for the strip at the bottom. */
-  more: { page: string; name: string; src: string; piece: string }[];
+  /** A club piece: the club in one line ("77 White Street, 1978-1983") and how many pieces of it hang in the Library. */
+  club?: { line: string; pieces: number; at: number; year?: { year: string; lines: string[] } | undefined } | undefined;
+  /** A club piece: the people on it, each with how they came up on the show (17 Dec 2026). */
+  people: (Named & { lines: ArtPageView["moments"] })[];
+  /** Other pieces on the same shelf - a club piece: the pieces of the same club around it - for the strip at the bottom. */
+  more: { page: string; name: string; src: string; piece: string; caption?: string | undefined }[];
 };
 
 const guestPolaroid = (episodeId: string) => polaroidThumb(episodeId, 240);
@@ -181,6 +185,62 @@ export function videosFor(slug: string, name: string, firstEpisode: string | und
   return out.slice(0, 6);
 }
 
+// ---------- Club pieces: their own words (17 Dec 2026) ----------
+// Google left ~55 Mudd Club and Pyramid Club piece pages out of its index ("crawled, not indexed"): every piece of a club
+// carried the same six quotes and the same six videos, so the pages read alike. Now each piece leads with what is its own -
+// the people on it and how they came up on the show, the quotes that name them, the pieces around it in the club's run -
+// and takes only two of the club's quotes and two of its clips, a different pair on each piece.
+
+/** The club's pieces in the order of its run (ticket, Jukebox picture, then the extras). */
+let CLUB_RUNS: Map<string, CollectionItemLike[]> | undefined;
+type CollectionItemLike = (typeof artByPage)[string];
+function clubRun(slug: string): CollectionItemLike[] {
+  if (!CLUB_RUNS) {
+    CLUB_RUNS = new Map();
+    for (const it of Object.values(artByPage)) {
+      if (it.shelf !== "club-pieces") continue;
+      const run = CLUB_RUNS.get(it.slug) ?? [];
+      run.push(it);
+      CLUB_RUNS.set(it.slug, run);
+    }
+    for (const run of CLUB_RUNS.values()) run.sort((a, b) => clubPieceIndex(a) - clubPieceIndex(b));
+  }
+  return CLUB_RUNS.get(slug) ?? [];
+}
+
+/** `n` items of a list starting at `at`, wrapping round, so neighbouring pieces get different picks. */
+const turn = <T,>(list: T[], at: number, n: number): T[] =>
+  list.length <= n ? list : Array.from({ length: n }, (_, k) => list[(at + k) % list.length]!);
+
+/** Up to two lines from the show for one person on a piece: their busiest rows first. */
+function linesOf(e: Entity): ArtPageView["moments"] {
+  return e.refs
+    .filter((r) => r.episode && r.context)
+    .sort((a, b) => b.mentions - a.mentions || a.episode!.localeCompare(b.episode!))
+    .slice(0, 2)
+    .map((r) => ({
+      episodeId: r.episode!,
+      short: episodeShort(r.episode!),
+      guest: stageName(episodeById(r.episode!).guest),
+      time: r.time,
+      context: r.context,
+      polaroid: guestPolaroid(r.episode!),
+    }));
+}
+
+function clubPeople(club: ClubPieceFacts, clubSlug: string): ArtPageView["people"] {
+  const seen = new Set<string>([clubSlug]);
+  const out: ArtPageView["people"] = [];
+  for (const n of [...club.onIt, ...club.madeBy.map((m) => m.name)]) {
+    const e = entityFor(n);
+    if (!e || seen.has(e.slug)) continue;
+    seen.add(e.slug);
+    const lines = linesOf(e);
+    if (lines.length) out.push({ ...named(n), lines });
+  }
+  return out.slice(0, 6);
+}
+
 export function artPageData(page: string): ArtPageView | null {
   const it = artByPage[page];
   if (!it?.art) return null;
@@ -218,7 +278,16 @@ export function artPageData(page: string): ArtPageView | null {
 
   // What the guests said: their own words about it (item quotes, or the club's quote wall for a club piece).
   const said = club ? (CLUB_PROFILES[it.slug]?.said ?? []) : (ITEM_QUOTES[slug] ?? []);
-  const quotes = said.slice(0, 6).map((q) => ({
+  // A club piece: the quotes that name someone on it (or that someone on it said) first, then two of the club's quotes,
+  // a different pair for each piece of the run.
+  const run = club ? clubRun(it.slug) : [];
+  const at = Math.max(0, run.findIndex((x) => x.art!.page === page));
+  const onNames = club ? [...club.onIt, ...club.madeBy.map((m) => m.name)].map((n) => entityFor(n)?.name ?? n) : [];
+  const theirs = said.filter((q) => onNames.some((n) => q.who === n || q.quote.includes(n)));
+  const picked = club
+    ? [...theirs.slice(0, 3), ...turn(said.filter((q) => !theirs.includes(q)), at * 2, theirs.length ? 1 : 2)]
+    : said.slice(0, 6);
+  const quotes = picked.map((q) => ({
     episodeId: q.episode,
     short: episodeShort(q.episode),
     who: q.who,
@@ -241,11 +310,39 @@ export function artPageData(page: string): ArtPageView | null {
           polaroid: guestPolaroid(m.episodeId),
         }));
 
-  const more = neighbours(
-    Object.values(artByPage).filter((x) => x.shelf === it.shelf),
-    (x) => x.art!.page === page,
-    8,
-  ).map((x) => ({ page: x.art!.page, name: x.name, src: x.art!.src, piece: x.art!.piece }));
+  // A club piece with four or more pieces in its club's run shows the pieces around it, captioned with what each one is.
+  const more =
+    club && run.length > 4
+      ? neighbours(run, (x) => x.art!.page === page, 8).map((x) => ({
+          page: x.art!.page,
+          name: x.name,
+          src: x.art!.src,
+          piece: x.art!.piece,
+          caption: x.art!.piece,
+        }))
+      : neighbours(
+          // Pieces that live on their Moving Images page are left out (17 Dec 2026, ArtPiece.screen).
+          Object.values(artByPage).filter((x) => x.shelf === it.shelf && !x.art?.screen),
+          (x) => x.art!.page === page,
+          8,
+        ).map((x) => ({ page: x.art!.page, name: x.name, src: x.art!.src, piece: x.art!.piece }));
+
+  const people = club ? clubPeople(club, it.slug) : [];
+  const allVideos = videosFor(slug, it.name, it.moments[0]?.episodeId);
+  // A club piece: a clip of each person on it first, then the club's own first clip and one more, turning with the run.
+  const videos = club
+    ? [
+        ...people.flatMap((p) => {
+          const pe = entityFor(p.name);
+          return pe ? videosFor(pe.slug, pe.name, p.lines[0]?.episodeId).slice(0, 1) : [];
+        }),
+        ...allVideos.slice(0, 1),
+        ...turn(allVideos.slice(1), at, 1),
+      ]
+        .filter((v, i, all) => all.findIndex((x) => x.id === v.id) === i)
+        .slice(0, 4)
+    : allVideos;
+  const profile = club ? CLUB_PROFILES[it.slug] : undefined;
 
   const [, source] = it.art.credit.split(/ - (?=[^-]+$)/);
   return {
@@ -269,7 +366,21 @@ export function artPageData(page: string): ArtPageView | null {
     onIt: (club?.onIt ?? []).map(named),
     quotes,
     moments,
-    videos: videosFor(slug, it.name, it.moments[0]?.episodeId),
+    videos,
+    club: club
+      ? {
+          line: profile ? [profile.address, profile.opened && profile.closed ? `${profile.opened}–${profile.closed}` : profile.opened].filter(Boolean).join(", ") : "",
+          pieces: run.length,
+          at: at + 1,
+          // What the club's own timeline says about the piece's year (17 Dec 2026) - the club page's words, not new ones.
+          year: (() => {
+            const y = club.date?.match(/\b(19|20)\d\d\b/)?.[0];
+            const lines = y ? (profile?.timeline ?? []).filter(([when]) => when.startsWith(y)).map(([, line]) => line.replace(/\.$/, "")) : [];
+            return y && lines.length ? { year: y, lines } : undefined;
+          })(),
+        }
+      : undefined,
+    people,
     more,
   };
 }

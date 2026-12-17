@@ -81,14 +81,22 @@ export const Route = createFileRoute("/sitemap.xml")({
         }
         for (const slug of guestLibraries) entries.push({ path: `/library/${slug}` });
         // Cover art & posters pages (/library/art/$slug, Lisa 24 Nov 2026): one per piece on the Library shelf.
-        // One page per work (13 Dec 2026): a work in ONE_PAGE_WORKS keeps only its Moving Images page.
-        for (const page of Object.keys(artByPage)) if (!ONE_PAGE_WORKS.has(page)) entries.push({ path: `/library/art/${page}` });
+        // One page per work (13 Dec 2026): a work in ONE_PAGE_WORKS keeps only its Moving Images page - and so does every
+        // film poster or TV title card of a film or show with one (17 Dec 2026, ArtPiece.screen).
+        for (const [page, it] of Object.entries(artByPage))
+          if (!ONE_PAGE_WORKS.has(page) && !it.art?.screen) entries.push({ path: `/library/art/${page}` });
         // Look pages (/library/look/$slug, Lisa 24 Nov 2026): one per look and outfit on the Fashion & outfits shelf.
         // Off while outfits are in development (Lisa, 28 Nov 2026): SHOWN_LOOKS is empty until LOOKS_SHOWN is true.
         for (const look of SHOWN_LOOKS) entries.push({ path: `/library/look/${look.slug}` });
         // Designer, label and shop pages (Lisa, 27 Nov 2026).
-        for (const d of FASHION_DESIGNERS) entries.push({ path: `/library/designer/${d.slug}` });
-        for (const x of FASHION_SHOPS) entries.push({ path: `/library/shop/${x.slug}` });
+        // Not the ones that point at a person page of their own or are too thin to index (17 Dec 2026, indexingOf).
+        const { indexingOf } = await import("@/lib/fashion-page.server");
+        const listed = (kind: "designer" | "shop", slug: string) => {
+          const x = indexingOf(kind, slug);
+          return !x.canonical && !x.thin;
+        };
+        for (const d of FASHION_DESIGNERS) if (listed("designer", d.slug)) entries.push({ path: `/library/designer/${d.slug}` });
+        for (const x of FASHION_SHOPS) if (listed("shop", x.slug)) entries.push({ path: `/library/shop/${x.slug}` });
         // Moving Images pages (/library/moving-images/$slug, Lisa 24 Nov 2026): one per film or show on the Library shelves.
         for (const slug of Object.keys(screenBySlug)) entries.push({ path: `/library/moving-images/${slug}` });
         for (const t of allTapes()) entries.push({ path: `/library/moving-images/${t.slug}` });
