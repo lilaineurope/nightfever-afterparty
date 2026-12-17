@@ -455,6 +455,20 @@ function Who({ v, toTimeline }: { v: Ap2View; toTimeline: () => void }) {
         {(
           <div>
             <OfficialSiteBox site={v.official ?? undefined} first={F} ask={livingAsk(F)} className="mb-6" />
+            {/* The characters the guest plays, each linking to its own page (Lisa, 16 Dec 2026: "Characters need to be
+                connected to their people pages"). */}
+            {v.characters.length > 0 && (
+              <>
+                <h3 className="ap2-h3">Characters</h3>
+                <ul className="ap2-wing mb-6">
+                  {v.characters.map((c) => (
+                    <li key={c.slug}>
+                      <Nm n={c} /> <span className="ap2-arr">→</span> {c.line}
+                    </li>
+                  ))}
+                </ul>
+              </>
+            )}
             {v.under.length > 0 && (
               <>
                 <h3 className="ap2-h3">Under the wing of</h3>

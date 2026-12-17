@@ -73,7 +73,10 @@ export function ConnectionsBox({ v, inside = false }: { v: Pick<CardView, "conne
   // "Connections" over the people (or the first group without a label), the kind's name over every other group. A group
   // without a label ("Works & more") keeps an empty headline line beside a labelled one, so the boxes start level too.
   if (!inside && v.connections.length > 1) {
-    const label = (heading: string, gi: number) => (noGroupLabel(heading, gi) ? (gi === 0 ? "Connections" : undefined) : heading);
+    const label = (heading: string, gi: number) => {
+      const ri = relIndex(v.connections, gi);
+      return isLead(heading) ? heading : noGroupLabel(heading, ri) ? (ri === 0 ? "Connections" : undefined) : heading;
+    };
     return (
       <section className="rounded-2xl border border-border bg-card p-6">
         <div className="grid gap-x-10 gap-y-8 md:grid-cols-2">
@@ -92,6 +95,21 @@ export function ConnectionsBox({ v, inside = false }: { v: Pick<CardView, "conne
           })}
         </div>
       </section>
+    );
+  }
+  const lead = v.connections.filter((g) => isLead(g.heading));
+  const rest = v.connections.filter((g) => !isLead(g.heading));
+  if (inside && lead.length) {
+    return (
+      <>
+        {lead.map((g) => (
+          <div key={g.heading} className="[&:not(:first-child)]:mt-6">
+            <h2 className={h}>{g.heading}</h2>
+            <div className="mt-2"><SlugPile items={g.items} faces={v.faces} boxes uniform kind="person" /></div>
+          </div>
+        ))}
+        {rest.length > 0 && <ConnectionsBox v={{ ...v, connections: rest }} inside />}
+      </>
     );
   }
   const groups = (
@@ -128,13 +146,21 @@ export function connectionBlocks(v: Pick<CardView, "connections" | "faces">): Re
   return v.connections.flatMap((g, gi) => {
     // A group without a label repeats no label either when a piece of its pile opens the other column (an empty head keeps it
     // one pile for the column balance).
-    const sub = noGroupLabel(g.heading, gi) ? <></> : <h3 className="text-[11px] font-semibold uppercase tracking-[0.18em] text-muted-foreground">{g.heading}</h3>;
+    const ri = relIndex(v.connections, gi);
+    if (ri < 0)
+      return pileChunks(g.heading, g.items, 12, <></>, (part, first) => (
+        <>
+          {first && <h2 className={`${h} mb-2`}>{g.heading}</h2>}
+          <SlugPile items={part} faces={v.faces} boxes uniform kind="person" />
+        </>
+      ));
+    const sub = noGroupLabel(g.heading, ri) ? <></> : <h3 className="text-[11px] font-semibold uppercase tracking-[0.18em] text-muted-foreground">{g.heading}</h3>;
     return pileChunks(g.heading, g.items, 12, sub, (part, first) => (
       <>
-        {first && gi === 0 && <h2 className={`${h} mb-2`}>Connections</h2>}
+        {first && ri === 0 && <h2 className={`${h} mb-2`}>Connections</h2>}
         {/* "Connections" only, no "People" subtitle under it (Lisa, 13 Dec 2026, baseline for all pages: "connections only - no
             subtitle") and no "Works & more" line (Lisa, 14 Dec 2026); the other groups keep their labels. */}
-        {first && !noGroupLabel(g.heading, gi) && sub}
+        {first && !noGroupLabel(g.heading, ri) && sub}
         <SlugPile items={part} faces={v.faces} boxes uniform kind={PILE_KIND[g.heading] ?? "work"} />
       </>
     ));
@@ -188,8 +214,17 @@ export function withoutScenePeople<T extends Pick<CardView, "connections" | "eve
 function noGroupLabel(heading: string, gi: number): boolean {
   return heading === "Works & more" || (gi === 0 && heading === "People");
 }
+/** "Played by" and "Characters" (Lisa, 16 Dec 2026: "Characters need to be connected to their people pages") lead the
+ *  Connections as headlines of their own, pink like "Connections"; the groups after them count from 0 as if they came first. */
+const LEAD = new Set(["Played by", "Characters"]);
+const isLead = (heading: string) => LEAD.has(heading);
+/** The group's place among the non-lead groups (lead groups give -1). */
+function relIndex(groups: { heading: string }[], gi: number): number {
+  if (isLead(groups[gi]!.heading)) return -1;
+  return gi - groups.slice(0, gi).filter((g) => isLead(g.heading)).length;
+}
 
-const PILE_KIND: Record<string, BlankKind> = { People: "person", "Clubs & places": "place", "Nights & events": "event", "Works & more": "work" };
+const PILE_KIND: Record<string, BlankKind> = { People: "person", "Played by": "person", Characters: "person", "Clubs & places": "place", "Nights & events": "event", "Works & more": "work" };
 
 /** Everything an A–Z card shows under its header (/explore/<slug>). A guest with an AFTERPARTY gets GuestAboutBox on the
  *  episode page instead. */
