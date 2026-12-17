@@ -1169,16 +1169,18 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
     ],
   },
   "grace-jones": {
-    // Tour dates: Bandsintown artist page + own site/news, 13 Dec 2026. Kept up to date by the weekly tour check (/mnt/project-files/tours/RUNBOOK.md, Lisa 13 Dec 2026).
+    // Tour dates: Bandsintown + own site/news, 13 Dec 2026; corrected 17 Dec 2026: Down The Rabbit Hole (De Groene Heuvels, Ewijk) runs
+    // 2-4 July 2027 and has not said her day yet (festivalinfo.nl, festapp.io, JamBase). Kept up to date by the weekly tour check
+    // (/mnt/project-files/tours/RUNBOOK.md, Lisa 13 Dec 2026).
     tour: {
       who: "Grace",
       name: "Summer 2027",
-      note: "One date announced so far: Groene Heuvels in the Netherlands.",
+      note: "One date announced so far: the Down The Rabbit Hole festival in the Netherlands, 2-4 July 2027 (her day is not out yet).",
       tickets: "https://www.bandsintown.com/a/18491-grace-jones",
       seller: "the venues",
       site: "https://gracejones.com/",
       dates: [
-        ["2027-07-01", "Beuningen, Netherlands", "Groene Heuvels"],
+        ["2027-07-02", "Ewijk, Netherlands", "Down The Rabbit Hole (2-4 July, day to be announced)"],
       ],
     },
     // Living people baseline, run 10 Dec 2026 (daily patch): videos found on YouTube 10 Dec 2026, each description read and
@@ -1219,14 +1221,22 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
     ],
   },
   "iggy-pop": {
-    // Tour dates: Bandsintown artist page + own site/news, 13 Dec 2026. Kept up to date by the weekly tour check (/mnt/project-files/tours/RUNBOOK.md, Lisa 13 Dec 2026).
+    // Tour dates: Bandsintown + own site/news, 13 Dec 2026; checked again 17 Dec 2026: six German open-air shows announced 14 Dec
+    // (Stuttgarter Zeitung, karlobag.eu; presale 16 Dec, on sale 18 Dec). Kept up to date by the weekly tour check
+    // (/mnt/project-files/tours/RUNBOOK.md, Lisa 13 Dec 2026).
     tour: {
-      name: "Summer festivals 2027",
-      note: "Rock Werchter in Belgium and Open'er in Poland, summer 2027.",
+      name: "Summer 2027",
+      note: "Six open-air shows in Germany in June 2027, plus Rock Werchter in Belgium and Open'er in Poland.",
       tickets: "https://www.iggypop.com/",
       site: "https://www.iggypop.com/",
       dates: [
+        ["2027-06-03", "Berlin, Germany", "Zitadelle Spandau"],
+        ["2027-06-08", "Hamburg, Germany", "Stadtpark Open Air"],
+        ["2027-06-11", "Ulm, Germany", "Klosterhof Wiblingen"],
+        ["2027-06-14", "Idstein, Germany", "Hessentag-Arena"],
+        ["2027-06-16", "Cologne, Germany", "Tanzbrunnen"],
         ["2027-06-19", "Werchter, Belgium", "Rock Werchter Parklife 2027"],
+        ["2027-06-22", "Hannover, Germany", "Gilde Parkbühne"],
         ["2027-07-02", "Gdynia, Poland", "Open'er Festival 2027"],
       ],
     },
@@ -2852,11 +2862,13 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
     ],
   },
   "billy-idol": {
-    // Tour dates: Bandsintown artist page + own site/news, 13 Dec 2026. Kept up to date by the weekly tour check (/mnt/project-files/tours/RUNBOOK.md, Lisa 13 Dec 2026).
+    // Tour dates: billyidol.net + Bandsintown, 13 Dec 2026; checked again 17 Dec 2026 on billyidol.net (8 new European dates; Germany
+    // in ms-aktuell.de 10 Dec, Istanbul in Türkiye Today). Sweden Rock runs 9-12 June, his day is not out yet. Kept up to date by the
+    // weekly tour check (/mnt/project-files/tours/RUNBOOK.md, Lisa 13 Dec 2026).
     tour: {
       who: "Billy",
-      name: "Australia and summer festivals 2027",
-      note: "Melbourne, Brisbane and Sydney in March and April 2027, then summer festivals in Norway, Italy, Bulgaria and Greece.",
+      name: "Australia and Europe 2027",
+      note: "Melbourne, Brisbane and Sydney in March and April 2027, then a summer in Europe: the Baltics, Sweden Rock, Germany, Norway, Italy, Croatia, Bulgaria, Greece and his first show in Istanbul.",
       tickets: "https://billyidol.net/",
       site: "https://billyidol.net/",
       dates: [
@@ -2869,11 +2881,19 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
         ["2027-04-08", "Sydney, Australia", "Hordern Pavilion"],
         ["2027-04-10", "Pokolbin, Australia", "Roche Estate"],
         ["2027-04-11", "Berry, Australia", "Berry Showgrounds"],
+        ["2027-06-08", "Tartu, Estonia", "Tartu Song Festival Grounds"],
+        ["2027-06-09", "Vilnius, Lithuania", "Kalnų Park"],
+        ["2027-06-09", "Sölvesborg, Sweden", "Sweden Rock Festival (9-12 June, day to be announced)"],
+        ["2027-06-15", "Hannover, Germany", "Gilde Parkbühne"],
         ["2027-06-17", "Oslo, Norway", "OverOslo"],
+        ["2027-06-22", "Mönchengladbach, Germany", "Sparkassenpark"],
+        ["2027-06-24", "Nuremberg, Germany", "Stadionpark"],
         ["2027-06-27", "Lido di Camaiore, Italy", "La Prima Estate 2027"],
         ["2027-06-29", "Pordenone, Italy", "Pordenone Blues Festival 2027"],
+        ["2027-07-02", "Pula, Croatia", "Pula Arena"],
         ["2027-07-04", "Sofia, Bulgaria", "Release Sofia Festival 2027"],
         ["2027-07-06", "Markopoulo Mesogeas, Greece", "Release Athens Festival 2027"],
+        ["2027-07-09", "Istanbul, Turkey", "Parkorman"],
       ],
     },
     story:
@@ -3015,11 +3035,14 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
     ],
   },
   "patti-smith": {
-    // Tour dates: Bandsintown artist page + own site/news, 13 Dec 2026. Kept up to date by the weekly tour check (/mnt/project-files/tours/RUNBOOK.md, Lisa 13 Dec 2026).
+    // Tour dates: Bandsintown + own site/news, 13 Dec 2026; checked again 17 Dec 2026 (Songkick + news): Live at Chelsea London
+    // 13 June, Roskilde (Patti Smith Quartet, 26 June-3 July, day not out yet), Open'er 1 July (ebilet.pl); Stockholm = the opening
+    // night of Gasometer. Not added (one source only): Lincoln Center 24 Jan, Pohoda. Kept up to date by the weekly tour check
+    // (/mnt/project-files/tours/RUNBOOK.md, Lisa 13 Dec 2026).
     tour: {
       who: "Patti",
       name: "Live 2027",
-      note: "Correspondence with Soundwalk Collective in Bristol and London in February 2027, then concerts and summer festivals in Europe.",
+      note: "Correspondence with Soundwalk Collective in Bristol and London in February 2027, the opening night of Stockholm's Gasometer in March, then concerts and summer festivals in Europe with her quartet.",
       tickets: "https://www.pattismith.net/",
       site: "https://www.pattismith.net/",
       dates: [
@@ -3027,7 +3050,10 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
         ["2027-02-04", "London, UK", "Royal Festival Hall"],
         ["2027-03-17", "Stockholm, Sweden", "Gasometer"],
         ["2027-06-11", "Dublin, Ireland", "IMMA"],
+        ["2027-06-13", "London, UK", "Royal Hospital Chelsea (Live at Chelsea)"],
         ["2027-06-17", "Gasteiz / Vitoria, Spain", "Recinto Mendizabala"],
+        ["2027-06-26", "Roskilde, Denmark", "Roskilde Festival (26 June-3 July, day to be announced)"],
+        ["2027-07-01", "Gdynia, Poland", "Open'er Festival 2027"],
         ["2027-07-06", "Berlin, Germany", "Zitadelle Spandau"],
       ],
     },
@@ -3541,15 +3567,18 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
   },
   "grandmaster-flash": {
     first: "Flash", // living people baseline, run 16 Dec 2026: "<first>'s work" reads right
-    // Tour dates: Bandsintown artist page + own site/news, 13 Dec 2026. Kept up to date by the weekly tour check (/mnt/project-files/tours/RUNBOOK.md, Lisa 13 Dec 2026).
+    // Tour dates: Bandsintown + own site/news, 13 Dec 2026; checked 17 Dec 2026 on Resident Advisor (ra.co/events/2600768):
+    // Soul in the Horn with Natasha Diggs, The Chocolate Factory, 70 Scott Ave, Brooklyn. Kept up to date by the weekly tour check
+    // (/mnt/project-files/tours/RUNBOOK.md, Lisa 13 Dec 2026).
     tour: {
       who: "Grandmaster Flash",
       name: "Christmas Eve 2026",
-      note: "A Christmas Eve set at The Chocolate Factory in East New York.",
-      tickets: "https://grandmasterflash.com/",
+      note: "A Christmas Eve set at Soul in the Horn with Natasha Diggs, at The Chocolate Factory in Brooklyn.",
+      tickets: "https://ra.co/events/2600768",
+      seller: "Resident Advisor",
       site: "https://grandmasterflash.com/",
       dates: [
-        ["2026-12-24", "East New York, NY", "The Chocolate Factory"],
+        ["2026-12-24", "Brooklyn, NY", "The Chocolate Factory"],
       ],
     },
     // On film (Lisa, 28 Nov 2026: "grandmaster flash add video box"). All embeddable, checked 28 Nov 2026.
@@ -3960,15 +3989,23 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
     ],
   },
   "gloria-gaynor": {
-    // Tour dates: Bandsintown artist page + own site/news, 13 Dec 2026. Kept up to date by the weekly tour check (/mnt/project-files/tours/RUNBOOK.md, Lisa 13 Dec 2026).
+    // Tour dates: gloriagaynor.com/tour + Bandsintown, 13 Dec 2026; checked again 17 Dec 2026 on gloriagaynor.com/tour (cruise,
+    // Peru, Mexico and Spain added; her site names the Spanish date "Manresa" but the Sons del Món festival is in Roses). Kept up to
+    // date by the weekly tour check (/mnt/project-files/tours/RUNBOOK.md, Lisa 13 Dec 2026).
     tour: {
       name: "Live 2027",
-      note: "Dublin's 3Arena in April 2027 and Bologna in July.",
-      tickets: "https://www.gloriagaynor.com/",
+      note: "A disco cruise from Fort Lauderdale in February 2027, Dublin's 3Arena in April, Lima in May, three Mexican cities in June, then Bologna and Spain's Sons del Món festival in July.",
+      tickets: "https://www.gloriagaynor.com/tour",
       site: "https://www.gloriagaynor.com/",
       dates: [
+        ["2027-02-21", "Fort Lauderdale, FL", "The Ultimate Disco Cruise"],
         ["2027-04-11", "Dublin, Ireland", "3Arena"],
+        ["2027-05-15", "Lima, Peru", "Círculo Militar del Perú - Sede Salaverry"],
+        ["2027-06-09", "Mexico City, Mexico", "El Foro"],
+        ["2027-06-11", "Puebla, Mexico", "Auditorio CCU BUAP"],
+        ["2027-06-13", "Querétaro, Mexico", "Auditorio Josefa Ortiz de Domínguez"],
         ["2027-07-07", "Bologna, Italy", "Sequoie Music Park - Parco Caserme Rosse"],
+        ["2027-07-10", "Roses, Spain", "Festival Sons del Món"],
       ],
     },
     first: "Gloria",
@@ -4000,13 +4037,22 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
     maxPerGuest: 4,
   },
   "todd-rundgren": {
-    // Tour dates: Bandsintown artist page + own site/news, 13 Dec 2026. Kept up to date by the weekly tour check (/mnt/project-files/tours/RUNBOOK.md, Lisa 13 Dec 2026).
+    // Tour dates: Bandsintown artist page + own site/news, 13 Dec 2026; checked again 17 Dec 2026: five New Zealand dates
+    // (aucklandnz.com, JamBase) and the '70s Rock & Romance Cruise (Ultimate Classic Rock, 10 Nov 2026) added. Not added (one
+    // source only): a second Bensalem night 28 Mar, a Portugal date 28 June. Kept up to date by the weekly tour check
+    // (/mnt/project-files/tours/RUNBOOK.md, Lisa 13 Dec 2026).
     tour: {
       name: "Damned If I Do Tour",
-      note: "Spring 2027 across the US, then UK and Irish arenas in June 2027 with Toto.",
+      note: "New Zealand over New Year, a spring 2027 run across the US, then UK and Irish arenas in June 2027 with Toto.",
       tickets: "https://www.tr-i.com/",
       site: "https://www.tr-i.com/",
       dates: [
+        ["2026-12-30", "Queenstown, New Zealand", "Yonder"],
+        ["2027-01-02", "Blackmount, New Zealand", "Revitalize Festival"],
+        ["2027-01-05", "Christchurch, New Zealand", "A Rolling Stone"],
+        ["2027-01-07", "Wellington, New Zealand", "San Fran"],
+        ["2027-01-09", "Auckland, New Zealand", "The Tuning Fork"],
+        ["2027-03-13", "Fort Lauderdale, FL", "'70s Rock & Romance Cruise (13-20 March)"],
         ["2027-03-20", "Orlando, FL", "The Plaza Live"],
         ["2027-03-22", "Ponte Vedra Beach, FL", "Ponte Vedra Concert Hall"],
         ["2027-03-24", "Annapolis, MD", "Rams Head On Stage"],
