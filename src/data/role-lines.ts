@@ -55,6 +55,8 @@ export const ROLE_LINES: Record<string, string> = {
   "benjamin-liu": "Andy Warhol's assistant",
   "kenny-scharf": "painter, Club 57 and Mudd Club",
   "michael-holman": "filmmaker, Basquiat's band Gray, Graffiti Rock",
+  // Search pages, 17 Dec 2026: his title read "Fab 5 Freddy - Person"; he talks in Netflix's 2026 Basquiat film.
+  "fab-5-freddy": "Club 57, Mudd Club hip-hop, Basquiat's friend",
   "meryl-streep": "actor",
   "steve-lewis": "club operator and nightlife writer",
   "gabriel-rotello": "OutWeek founder and musician",
@@ -283,6 +285,10 @@ export const SEARCH_TITLES: Record<string, string> = {
   "new-york-new-wave": "New York/New Wave 1981: Basquiat at P.S. 1",
   "gray-band": "Gray: Basquiat and Michael Holman's band",
   "beat-bop": "Beat Bop (1983): Rammellzee vs. K-Rob, by Basquiat",
+  // Search pages, 17 Dec 2026: Diego Cortez's role line did not fit beside his years, so the title read only "in memoriam";
+  // the Mudd Club's said "New York club" and nothing people search it for since the Netflix film.
+  "diego-cortez": "Diego Cortez (1946–2021) – Mudd Club, Basquiat, PS1",
+  "mudd-club": "Mudd Club (1978–1983): Tribeca club, Basquiat, Gray",
   "trans-figured-my-journey-from-boy-to-woman-to-man": "Trans Figured (2018) – Brian Belovitch's memoir",
 };
 
@@ -331,18 +337,25 @@ export const SEARCH_DESCRIPTIONS: Record<string, string> = {
   // Netflix's Jean-Michel Basquiat came out 11 Dec 2026 (Lisa, 16 Dec 2026: "let's make sure we lift these afterparty pages
   // up"): Basquiat's own page, his friends in the film and the man who ran his club.
   "jean-michel-basquiat": "SAMO, the Mudd Club, Gray and Area, as the Night Fever guests who knew him tell it, and who's who in the 2026 Netflix film.",
-  "al-diaz": "Al Diaz made SAMO with Jean-Michel Basquiat in 1978, played on Beat Bop, and talks in Netflix's 2026 Basquiat film. His story and timeline.",
+  // Search pages, 17 Dec 2026: the page puts "<Name>: " in front, so these six lines read "Al Diaz: Al Diaz made...",
+  // "Glenn O'Brien: Glenn O'Brien: ..." in Google. Same facts, without the name twice.
+  "al-diaz": "made SAMO with Jean-Michel Basquiat in 1978, played on Beat Bop and talks in Netflix's 2026 Basquiat film. His story, timeline and friends.",
   "jennifer-goode": "Eric Goode's sister, Area's prop girl and Jean-Michel Basquiat's girlfriend from 1984 to 1987, who talks in Netflix's 2026 Basquiat film.",
-  "michael-stewart": "Michael Stewart, the young artist who died after his 1983 arrest at a New York subway station - the death Basquiat painted in Defacement.",
-  "rammellzee": "Rammellzee: graffiti writer, painter and rapper of Gothic Futurism, whose 1983 Beat Bop with K-Rob was produced by Jean-Michel Basquiat.",
-  "glenn-o-brien": "Glenn O'Brien: TV Party, Andy Warhol's Interview and Downtown 81, the film he wrote for Jean-Michel Basquiat. His story and timeline.",
-  "gray-band": "Gray, the noise band Jean-Michel Basquiat started with Michael Holman in 1979: the Mudd Club, CBGB, Max's and Hurrah, and who played in it.",
-  "beat-bop": "Beat Bop (1983): Rammellzee vs. K-Rob, produced by Jean-Michel Basquiat in a sleeve he drew - one of the most valuable rap records.",
+  "michael-stewart": "the young artist who died after his 1983 arrest at a New York subway station - the death Jean-Michel Basquiat painted in Defacement.",
+  "rammellzee": "graffiti writer, painter and rapper of Gothic Futurism, whose 1983 Beat Bop with K-Rob was produced by Jean-Michel Basquiat.",
+  "glenn-o-brien": "TV Party, Andy Warhol's Interview and Downtown 81, the film he wrote for Jean-Michel Basquiat - later Madonna's Sex and GQ's Style Guy.",
+  "gray-band": "the noise band Jean-Michel Basquiat started with Michael Holman in 1979, named after Gray's Anatomy: the Mudd Club, CBGB, Max's, Hurrah.",
+  "beat-bop": "Rammellzee vs. K-Rob (1983), produced by Jean-Michel Basquiat on his own label in a sleeve he drew - one of the most valuable rap records.",
   "new-york-new-wave": "Diego Cortez's 1981 show at P.S. 1 (now MoMA PS1): more than 100 downtown artists, and Jean-Michel Basquiat's first big showing as SAMO.",
   "diego-cortez": "Mudd Club co-founder and curator of New York/New Wave at MoMA PS1 in 1981, the show that put Jean-Michel Basquiat's paintings on the map.",
   "annina-nosei": "The SoHo dealer who gave Jean-Michel Basquiat her basement as a studio and his first American solo show, at 100 Prince Street in 1982.",
   "kenny-scharf": "Club 57 and Mudd Club painter, Keith Haring's classmate and Jean-Michel Basquiat's friend - he talks in Netflix's 2026 Basquiat film.",
   "michael-holman": "Basquiat's friend and bandmate in Gray, who threw the 1979 Canal Zone party and made Graffiti Rock, the first hip-hop TV show.",
+  // Search pages, 17 Dec 2026 (Netflix's Jean-Michel Basquiat, out 11 Dec): the Mudd Club line never named him; Fab 5
+  // Freddy had only "Came out of Club 57." From the club page (77 White Street S2E11, Gray's story) and his episode rows
+  // (Club 57 S1E10, the hip-hop nights S2E11 01:04:08, Beyond Words S5E5 00:36:21), Basquiat's friend from his film pages.
+  "mudd-club": "New York club (1978–1983) at 77 White Street, opened by Steve Mass with Diego Cortez and Anya Phillips: Basquiat danced there, Gray played.",
+  "fab-5-freddy": "graffiti artist and hip-hop pioneer from Club 57, who curated Beyond Words at the Mudd Club in 1981 - Jean-Michel Basquiat's friend.",
   // "andre melendez" 20 impressions, position 19.8, no click: the line opened on his childhood and never named the scene
   // or the film people know his story from. All from his In memoriam page (story, timeline: Limelight, wings, Party Monster).
   // Search pages, 16 Dec 2026: the line was cut at "named, Rudolf says." Who opened it, where, and who played (its own

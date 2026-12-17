@@ -123,7 +123,8 @@ export const Route = createFileRoute("/explore/$slug")({
     // MusicRecording, an album a MusicAlbum, the rest of Music (bands, acts) a MusicGroup. Events stay "Thing": Google
     // counts an Event without a full date and place as a broken item.
     const musicType = /['‘’]|\((?:[^)]*\s)?song\)/.test(d.name) ? "MusicRecording" : /\((?:[^)]*\s)?album\)/.test(d.name) ? "MusicAlbum" : "MusicGroup";
-    const type = d.rawCategory === "Music" ? musicType : d.rawCategory === "Publication" ? "Periodical" : d.rawCategory === "Podcast" ? "PodcastSeries" : TYPES[d.rawCategory];
+    // A record whose name has no quotes or "(song)" (search pages, 17 Dec 2026: Beat Bop read as a band).
+    const type = d.slug === "beat-bop" ? "MusicRecording" : d.rawCategory === "Music" ? musicType : d.rawCategory === "Publication" ? "Periodical" : d.rawCategory === "Podcast" ? "PodcastSeries" : TYPES[d.rawCategory];
     const thing: Record<string, unknown> = { "@type": type ?? "Thing", name: d.name };
     if (/wikipedia\.org|imdb\.com/.test(d.link)) thing["sameAs"] = d.link;
     if (club?.heldAt) {

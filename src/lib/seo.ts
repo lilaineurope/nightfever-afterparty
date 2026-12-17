@@ -221,6 +221,9 @@ export const EPISODE_SEARCH_TITLES: Record<string, string> = {
   // Search pages, 16 Dec 2026 (Search Console 8-14 Dec): "peter gatien" new, 16 impressions, no click. Club King is his
   // nickname and his 2020 memoir's title (his page's story), which people search with too.
   s01e04: "Peter Gatien, Club King – Limelight & Tunnel, Night Fever S1E4",
+  // Search pages, 17 Dec 2026 (Netflix's Basquiat film): the topics line ends "& Basquiat" but the title had room only for
+  // "the Mudd Club & Steve Mass". Richard tells of the teenage Basquiat at the club (00:23:52).
+  s02e11: "Richard Boch – Night Fever S2E11: Mudd Club doorman & Basquiat",
 };
 
 /** Hand-written search descriptions for episode pages people find on Google without clicking (search pages, 8 Dec 2026),
@@ -256,13 +259,17 @@ export const EPISODE_SEARCH_DESCRIPTIONS: Record<string, string> = {
   // RuPaul from 00:00:36.
   s02e01:
     "Michelle Visage, Drag Race judge, on the House of Magnifique and her first ball, voguing at the Love Ball, Seduction's hit and meeting RuPaul.",
+  // Search pages, 17 Dec 2026: the blurb never named Basquiat or Richard's book. The Mudd Club, the book 00:01:19; Jean-Michel
+  // Basquiat 00:23:52 (still SAMO, always on the dance floor).
+  s02e11:
+    "Richard Boch, the Mudd Club's doorman and author of The Mudd Club, on Steve Mass, 77 White Street and a teenage Jean-Michel Basquiat, still SAMO, dancing.",
 };
 
 /** Library film/TV pages whose searchers ask a question the page answers (search pages, 9 Dec 2026: "when did rhony
  *  start" 16 and "when did real housewives of new york start" 10 impressions in a week, no click - the snippet never said
  *  when). The answer first, from the page itself; who brings it up after it when it fits. `alternateName` goes in the page
  *  data. Whole sentences, under 158. */
-export const SCREEN_SEARCH: Record<string, { lead: string; alternateName?: string }> = {
+export const SCREEN_SEARCH: Record<string, { lead: string; alternateName?: string; title?: string }> = {
   "real-housewives-of-new-york-city": {
     lead: "The Real Housewives of New York City (RHONY) started on Bravo on 4 March 2008, with Bethenny Frankel, Luann de Lesseps, Ramona Singer and Jill Zarin.",
     alternateName: "RHONY",
@@ -275,6 +282,33 @@ export const SCREEN_SEARCH: Record<string, { lead: string; alternateName?: strin
   },
   "sweet-charity": {
     lead: "Sweet Charity (1969), Bob Fosse's first film as director: Shirley MacLaine as a New York dance-hall hostess - and Smithereens ending on a Sweet Charity note.",
+  },
+  // Search pages, 17 Dec 2026 (Lisa, 16 Dec: Netflix's Jean-Michel Basquiat came out 11 Dec and people will search its
+  // references). The films about him said only "– film" and "cast, team and what the Night Fever guests said about it".
+  // `title` = the whole page title before " | Night Fever". Facts from each page's own story (src/data/item-stories.ts)
+  // and credits; Netflix Tudum for the new film (read 17 Dec 2026).
+  "jean-michel-basquiat-2026-film": {
+    title: "Jean-Michel Basquiat (2026) – Netflix documentary",
+    lead: "Netflix's Jean-Michel Basquiat (2026), made with his sisters, by Quinn Whitney Wilson and Viridiana Lieberman: who's who, from Michael Holman to Fab 5 Freddy.",
+  },
+  "basquiat-1996-film": {
+    title: "Basquiat (1996) – Julian Schnabel's film, Jeffrey Wright",
+    lead: "Basquiat (1996), Julian Schnabel's first film: Jeffrey Wright as Jean-Michel, David Bowie as Andy Warhol, Gary Oldman, Dennis Hopper - and Gray playing again.",
+  },
+  "jean-michel-basquiat-the-radiant-child": {
+    lead: "Tamra Davis's 2010 film around her 1986 interview with Jean-Michel Basquiat, with Fab 5 Freddy, Glenn O'Brien, Kenny Scharf, Michael Holman and Annina Nosei.",
+  },
+  "boom-for-real-the-late-teenage-years-of-jean-michel-basquiat": {
+    title: "Boom for Real (2017) – Sara Driver's film of teenage Basquiat",
+    lead: "Sara Driver's 2017 film of Jean-Michel Basquiat's teenage years, 1978-81: SAMO, Gray, TV Party, told by Al Diaz, Fab 5 Freddy, Kenny Scharf, Patricia Field.",
+  },
+  "tv-party": {
+    title: "TV Party (1978–1982) – Glenn O'Brien's show with Basquiat",
+    lead: "Glenn O'Brien's public-access show (1978-1982) with Blondie's Chris Stein: Jean-Michel Basquiat typing SAMO lines, Debbie Harry, David Byrne, Klaus Nomi.",
+  },
+  "downtown-81": {
+    title: "Downtown 81 (2001) – starring Jean-Michel Basquiat",
+    lead: "Jean-Michel Basquiat stars in Glenn O'Brien's Downtown 81, shot 1980-81, out 2001, with Debbie Harry and Fab 5 Freddy. Nora Burns brings it up in S6E5.",
   },
 };
 

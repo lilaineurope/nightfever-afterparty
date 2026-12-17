@@ -606,6 +606,7 @@ export const MEMORIAM: Record<string, Memoriam> = {
     born: "1960",
     died: "2010",
     diedLine: "Died 28 June 2010 in New York, of heart disease, aged 49",
+    wikidata: "https://www.wikidata.org/wiki/Q327840", // via DBpedia's sameAs (search pages, 17 Dec 2026)
     story:
       "A graffiti writer, painter and rapper from Far Rockaway, Queens, who turned letters into armoured warriors and called it Gothic Futurism. Beat Bop, his 1983 record against K-Rob, was produced by Jean-Michel Basquiat in a sleeve Basquiat drew.",
     timeline: [
@@ -627,6 +628,7 @@ export const MEMORIAM: Record<string, Memoriam> = {
     born: "1947",
     died: "2017",
     diedLine: "Died 7 April 2017 in New York, of complications of pneumonia, aged 70",
+    wikidata: "https://www.wikidata.org/wiki/Q5569032", // via DBpedia's sameAs (search pages, 17 Dec 2026)
     story:
       "A writer from Cleveland who was one of the first editors of Andy Warhol's Interview, made the public-access show TV Party with Chris Stein, and wrote Downtown 81 for Jean-Michel Basquiat to star in. Later he edited Madonna's Sex and was GQ's Style Guy.",
     timeline: [
