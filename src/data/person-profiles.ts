@@ -4233,7 +4233,7 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
       { episode: "s01e10", who: "Joey Arias", time: "00:44:47", context: "How Justine was born", quote: "The reason I got into drag was 'cause Andy Warhol had a Halloween party in drag. And that's why Justine was born." },
       { episode: "s01e10", who: "Joey Arias", time: "00:45:20", context: "Andy meets Justine", quote: "Andy was taking Polaroids. He goes, 'Oh, who are you?' I said, 'Justine.' Then he comes up to me and goes, 'Oh, are you for real?'" },
     ],
-    also: { heading: "The crowd", names: ["Joey Arias", "Andy Warhol", "Lady Bunny", "Nelson Sullivan", "Billie Holiday"] },
+    also: { heading: "The crowd", names: ["Andy Warhol", "Lady Bunny", "Nelson Sullivan", "Billie Holiday"] },
     // Living people baseline rule 4: videos of Justine on YouTube (searched 12 Dec 2026, each description read). Nelson
     // Sullivan's Wigstock tape is the only footage that names her; the Night Fever episode is on the show's own channel.
     // Lisa's YouTube playlist, same order, PUBLIC (Voting Everyone, description with the page link), made 12 Dec 2026.
@@ -4318,7 +4318,7 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
       { id: "tLfNUMsmv-o", title: "Night Fever S1E5 - Ernie Glam (Clara comes up at 28:00)" },
     ],
     workVideos: { "Disco 2000": "Ir0Y0QQQnsw" },
-    also: { heading: "Clara's flock", names: ["Ernie Glam", "James St. James", "Michael Musto", "Moby", "Amanda Lepore", "Hans Ulrich", "Clara the Chicken suit", "Peeew!", "Fabulousity"] },
+    also: { heading: "Clara's flock", names: ["James St. James", "Michael Musto", "Moby", "Amanda Lepore", "Hans Ulrich", "Clara the Chicken suit", "Peeew!", "Fabulousity"] },
   },
   // The next five top-searched pages (Search Console 31 Oct - 27 Nov 2026; Lisa, 27 Nov 2026: "yes"). Quotes follow from
   // the transcripts on Lisa's Mac.
@@ -4995,6 +4995,114 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
     liftedUp: [],
     rooms: ["London"],
     also: { heading: "In front of his camera", names: ["Trojan", "Leigh Bowery"] },
+    said: [],
+  },
+  // Story-name pages batch 4, living (daily run 16 Dec 2026). No guest names any of them on the show (all 63 transcripts
+  // searched), so no quote walls. Videos and playlists still to find.
+  // Jesse Malin - Wikipedia "Jesse Malin" (read 16 Dec 2026). Named in our Howie Pyro story (D Generation).
+  "jesse-malin": {
+    story:
+      "The Queens punk who fronted a hardcore band at twelve, started D Generation with Howie Pyro in 1991, and became the East Village's own songwriter. After a spinal stroke in 2023, his life became an off-Broadway musical.",
+    timeline: [
+      ["1967", "Born in Queens on 26 January"],
+      ["Late 1970s", "Fronts the hardcore band Heart Attack, aged about 12"],
+      ["1991", "Starts D Generation with Howie Pyro"],
+      ["1999", "D Generation splits after three albums"],
+      ["2002", "The Fine Art of Self Destruction, his first solo album, produced by Ryan Adams"],
+      ["2023", "A rare spinal stroke on 4 May leaves him paralysed from the waist down"],
+      ["2026", "Silver Manhattan, a musical about his life, opens off-Broadway; Hollywood Forever, his song for Howie Pyro"],
+    ],
+    liftedUp: [],
+    rooms: ["East Village"],
+    also: { heading: "In D Generation with", names: ["Howie Pyro"] },
+    said: [],
+  },
+  // John Jesurun - Wikipedia "John Jesurun" (read 16 Dec 2026); MacArthur Foundation, class of 1996. Named in our Pyramid Club
+  // story (Chang in a Void Moon, 1982).
+  "john-jesurun": {
+    story:
+      "The playwright who started Chang in a Void Moon at the Pyramid in 1982, a serial play with a new episode every week, like a live soap opera. He has kept writing episodes for forty years.",
+    timeline: [
+      ["1951", "Born in Battle Creek, Michigan"],
+      ["1982", "Chang in a Void Moon starts at the Pyramid Club"],
+      ["1985", "A Bessie Award for Chang"],
+      ["1986", "Deep Sleep"],
+      ["1996", "A MacArthur Fellowship"],
+      ["2021", "New Chang episodes at La MaMa"],
+    ],
+    liftedUp: [],
+    rooms: ["Pyramid Club", "La MaMa"],
+    said: [],
+  },
+  // Jonathan Newhouse - Wikipedia "Jonathan Newhouse" (read 16 Dec 2026). Named in our Balade de l'Amour page (his catalogue).
+  "jonathan-newhouse": {
+    story:
+      "The Condé Nast cousin who ran its magazines outside America for thirty years, and published the catalogue of Susanne Bartsch's Balade de l'Amour in Paris. Before that he was the publisher of Details.",
+    timeline: [
+      ["1952", "Born in New York on 30 March"],
+      ["1980", "Joins Condé Nast, his family's company"],
+      ["Late 1980s", "Publisher of Details"],
+      ["1989", "Takes over Condé Nast International"],
+      ["1992", "Publishes the catalogue of the Balade de l'Amour"],
+      ["2019", "Chairman of Condé Nast"],
+    ],
+    liftedUp: [],
+    rooms: ["Details", "Vogue"],
+    also: { heading: "His family's company", names: ["Si Newhouse"] },
+    said: [],
+  },
+  // Kelly Klein - AOL/Us Weekly "Where is Kelly Klein now" and Fashionista, 23 Oct 2015 (read 16 Dec 2026). Birth year not
+  // found. Named in our Calvin Klein story (Warhol's memorial, 1987).
+  "kelly-klein": {
+    story:
+      "The designer turned photographer who married Calvin Klein in 1986. She went to Andy Warhol's memorial with him, and has made six books of other people's pictures and one of her own.",
+    timeline: [
+      ["Early 1980s", "Studies at FIT, works at Ralph Lauren, then joins Calvin Klein as an assistant designer in 1981"],
+      ["1986", "Marries Calvin Klein in Rome"],
+      ["1987", "At Andy Warhol's memorial with Calvin"],
+      ["1996", "The two separate; the divorce comes in 2006"],
+      ["2015", "Photographs by Kelly Klein, 35 years of her own pictures"],
+      ["Now", "Makes ceramics, between Palm Beach and the Hamptons"],
+    ],
+    liftedUp: [],
+    rooms: ["Palm Beach"],
+    also: { heading: "Married to", names: ["Calvin Klein"] },
+    said: [],
+  },
+  // Larry Gagosian - Wikipedia "Larry Gagosian" (read 16 Dec 2026); Hypebeast, May 2026 (Barry Avrich's documentary). Named
+  // in our Jean-Michel Basquiat story (the 1982 Los Angeles show).
+  "larry-gagosian": {
+    story:
+      "The poster seller from Westwood who became the biggest art dealer in the world. In 1982 he and Annina Nosei gave Jean-Michel Basquiat a show in Los Angeles, and Basquiat painted in the studio under his house in Venice.",
+    timeline: [
+      ["1945", "Born in Los Angeles on 19 April"],
+      ["1970s", "Sells posters near UCLA, in Westwood"],
+      ["1978", "Opens his first gallery, on La Brea Avenue in West Hollywood"],
+      ["1979", "David Salle's first show, in a SoHo loft, with Annina Nosei"],
+      ["1982", "Jean-Michel Basquiat's show in Los Angeles; Basquiat paints in the studio under his Venice house"],
+      ["Mid-1980s", "Opens his New York gallery on West 23rd Street"],
+      ["2026", "Shadow Man, Barry Avrich's documentary about him"],
+    ],
+    liftedUp: ["Jean-Michel Basquiat"],
+    rooms: ["Los Angeles", "New York"],
+    said: [],
+  },
+  // Lee Quiñones - Wikipedia "Lee Quiñones" (read 16 Dec 2026). Named in our Patti Astor story (Fun Gallery, 1983).
+  "lee-quinones": {
+    story:
+      "The subway painter from the Lower East Side who covered whole trains in the 1970s, then starred as Zoro in Wild Style and showed at Patti Astor's Fun Gallery.",
+    timeline: [
+      ["1960", "Born in Ponce, Puerto Rico; grows up on the Lower East Side"],
+      ["1974", "Starts painting subway cars"],
+      ["1976", "One of the Fabulous Five, who paint one of the first whole trains to run in service"],
+      ["1978", "Howard the Duck, the first whole handball court mural"],
+      ["1979", "Shows in Rome with Fab 5 Freddy"],
+      ["1983", "Zoro in Wild Style; shows at the Fun Gallery"],
+      ["2017", "In Boom for Real, the film about young Basquiat"],
+    ],
+    liftedUp: [],
+    rooms: ["Fun Gallery", "Lower East Side"],
+    also: { heading: "In Wild Style with", names: ["Patti Astor", "Fab 5 Freddy"] },
     said: [],
   },
 };

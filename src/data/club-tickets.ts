@@ -378,6 +378,12 @@ import dtAreUModOrAreURock from "@/assets/club-tickets/danceteria-are-u-mod-or-a
 import dtDondiFunGalleryCrewParty from "@/assets/club-tickets/danceteria-dondi-fun-gallery-crew-party.webp";
 import dtReelClubSuper8 from "@/assets/club-tickets/danceteria-reel-club-super-8.webp";
 import mcArtistsSpace1979 from "@/assets/club-tickets/mudd-club-artists-space-benefit-1979.webp";
+import pgLevanBack1986 from "@/assets/club-tickets/paradise-garage-levan-birthday-1986-back.webp";
+import pgPartyOfLife1984 from "@/assets/club-tickets/paradise-garage-party-of-life-a-shirt-1984.webp";
+import pgRainDanceFlyer1985 from "@/assets/club-tickets/paradise-garage-rain-dance-flyer-1985.webp";
+import pgRainDancePoster1985 from "@/assets/club-tickets/paradise-garage-rain-dance-poster-1985.webp";
+import usaDazeCrash1994 from "@/assets/club-tickets/club-usa-daze-crash-poster-1994.webp";
+import usaGenderBenderBack1993 from "@/assets/club-tickets/club-usa-gender-bender-1993-back.webp";
 import mcScheduleMap1979 from "@/assets/club-tickets/mudd-club-schedule-and-map-1979.webp";
 import mcJoeShow1979 from "@/assets/club-tickets/mudd-club-joe-show-1979.webp";
 import mcAlteredToSuit1979 from "@/assets/club-tickets/mudd-club-altered-to-suit-1979.webp";
@@ -3551,6 +3557,64 @@ export const MORE_PIECES: Record<string, ClubTicket[]> = {
   // flyers, newsletters and calendars, 1979-82, in date order, undated ones last. Four sit on their night tiles (Burroughs,
   // Marianne Faithfull, Lower Manhattan Drawing Show, Beyond Words). Left out under the own-posters rule: the Zantees band
   // flyer (it names four venues).
+  // Paradise Garage (daily build-out 16 Dec 2026, Lisa "publish"): the club's own pieces from Gallery 98. Left out: the two
+  // Party of Life pins (Gallery 98 can't say if they were given out at the Garage or the Palladium) and the Deitch Projects
+  // pieces of 2000-01 (a gallery show about the Garage, not the club's own).
+  "paradise-garage": [
+    {
+      src: pgPartyOfLife1984,
+      w: 540,
+      h: 800,
+      alt: "A white A-shirt silk-screened with Keith Haring's figures in red, green and yellow: a favour from his First Annual Party of Life",
+      party: "Party of Life",
+      credit: "Keith Haring, First Annual Party of Life A-shirt, Paradise Garage, 16 May 1984 - Gallery 98",
+      href: "https://gallery98.org/2019/keith-haring-first-annual-party-of-life-silk-screen-a-shirt-1984/",
+    },
+    {
+      src: pgRainDanceFlyer1985,
+      w: 610,
+      h: 800,
+      alt: "Light blue flyer drawn by Keith Haring, five figures dancing under a rain cloud: Rain Dance, Paradise Garage, Wednesday 30 January 1985, a benefit for the Africa Emergency Fund",
+      credit: "Keith Haring, \"Rain Dance\" benefit flyer, Paradise Garage, 30 Jan 1985 - Gallery 98",
+      href: "https://gallery98.org/2017/keith-haring-paradise-garage-1985/",
+    },
+    {
+      src: pgRainDancePoster1985,
+      w: 565,
+      h: 800,
+      alt: "Yellow Rain Dance poster by Keith Haring for the African Emergency Relief Fund, printed with the signatures of the artists who gave work",
+      credit: "\"Rain Dance\" benefit poster, printed with the artists' signatures, Paradise Garage, 1985 - Gallery 98",
+      href: "https://gallery98.org/2022/keith-haring-andy-warhol-roy-lichtenstein-rain-dance-a-benefit-for-the-african-emergency-relief-fund-poster-printed-with-artists-signatures-paradise-garage-1985/",
+    },
+    {
+      src: pgLevanBack1986,
+      w: 800,
+      h: 527,
+      alt: "Back of the Larry Levan Birthday Bash card: Friday 18 and Saturday 19 July 1986, featuring Gwen Guthrie, doors open at midnight, showtime 4 am",
+      credit: "Larry Levan's Birthday Bash, invitation (back), Paradise Garage, July 1986 - Gallery 98",
+      href: "https://gallery98.org/2010/larry-levan-birthday-invitation-1986/",
+    },
+  ],
+  // Club USA (daily build-out 16 Dec 2026, Lisa "publish"): Gallery 98. The back of the Gender Bender card is cut above the
+  // handwritten address (it names the person it was mailed to).
+  "club-usa": [
+    {
+      src: usaDazeCrash1994,
+      w: 641,
+      h: 800,
+      alt: "Blue poster by the graffiti artists Daze and Crash: a woman's face in smoke and city shapes, \"Daze & Crash Club USA\" written on it, signed by Daze",
+      credit: "Daze & Crash, Club USA poster, 1994, signed by Daze - Gallery 98",
+      href: "https://gallery98.org/2019/daze-crash-club-u-s-a-signed-poster-1994/",
+    },
+    {
+      src: usaGenderBenderBack1993,
+      w: 800,
+      h: 560,
+      alt: "Back of the Gender Bender card: a purple eye-and-profile design, a New York postmark of June 1993 and a 29 cent Love stamp",
+      credit: "Ann Bennett and Roz Winter's Gender Bender card (back), Club USA, 1993 - Gallery 98",
+      href: "https://gallery98.org/2025/ann-bennett-roz-winter-gender-bender-club-usa-card-1993/",
+    },
+  ],
   "mudd-club": [
     {
       src: mcArtistsSpace1979,

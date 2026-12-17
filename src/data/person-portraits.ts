@@ -2349,6 +2349,10 @@ import eberhardAndPhyllisKronhausenPhoto from "@/assets/people/eberhard-and-phyl
 import eberhardAndPhyllisKronhausenPolaroid from "@/assets/people/eberhard-and-phyllis-kronhausen-polaroid.webp";
 import barbaraBraathenPhoto from "@/assets/people/barbara-braathen-photo.webp";
 import barbaraBraathenPolaroid from "@/assets/people/barbara-braathen-polaroid.webp";
+import rammellzeePhoto from "@/assets/people/rammellzee-photo.webp";
+import rammellzeePolaroid from "@/assets/people/rammellzee-polaroid.webp";
+import glennOBrienPhoto from "@/assets/people/glenn-o-brien-photo.webp";
+import glennOBrienPolaroid from "@/assets/people/glenn-o-brien-polaroid.webp";
 import kathyAckerPhoto from "@/assets/people/kathy-acker-photo.webp";
 import kathyAckerPolaroid from "@/assets/people/kathy-acker-polaroid.webp";
 import jesseMalinPhoto from "@/assets/people/jesse-malin-photo.webp";
@@ -3572,6 +3576,8 @@ export const PERSON_PORTRAITS: Record<string, PersonPortrait> = {
   "david-fincher": { photo: davidFincherPhoto, polaroid: davidFincherPolaroid, focus: "30%", credit: "Illustration made with Gemini, not a photo" },
   "eberhard-and-phyllis-kronhausen": { photo: eberhardAndPhyllisKronhausenPhoto, polaroid: eberhardAndPhyllisKronhausenPolaroid, focus: "30%", credit: "Illustration made with Gemini, not a photo" },
   "barbara-braathen": { photo: barbaraBraathenPhoto, polaroid: barbaraBraathenPolaroid, focus: "30%", credit: "Illustration made with Gemini, not a photo" },
+  "rammellzee": { photo: rammellzeePhoto, polaroid: rammellzeePolaroid, focus: "30%", credit: "Illustration made with Gemini, not a photo" },
+  "glenn-o-brien": { photo: glennOBrienPhoto, polaroid: glennOBrienPolaroid, focus: "30%", credit: "Illustration made with Gemini, not a photo" },
   "kathy-acker": { photo: kathyAckerPhoto, polaroid: kathyAckerPolaroid, focus: "30%", credit: "Illustration made with Gemini, not a photo" },
   "jesse-malin": { photo: jesseMalinPhoto, polaroid: jesseMalinPolaroid, focus: "30%", credit: "Illustration made with Gemini, not a photo" },
   "jonathan-newhouse": { photo: jonathanNewhousePhoto, polaroid: jonathanNewhousePolaroid, focus: "30%", credit: "Illustration made with Gemini, not a photo" },
