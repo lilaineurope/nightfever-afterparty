@@ -309,6 +309,12 @@ const COVERS: Record<string, Cover> = {
   "Duck Rock": { kind: "book", file: "rec-duck-rock.webp", credit: "Sleeve via the Cover Art Archive (Malcolm McLaren, 1983)" },
   "White Man in Hammersmith Palais": { kind: "book", file: "rec-white-man-in-hammersmith-palais.webp", credit: "Sleeve via the Cover Art Archive (The Clash single, 1978, yellow sleeve)" },
   "The Tea Set": { kind: "book", file: "band-the-tea-set.webp", credit: "Band photo via Punk 77 (punk77.co.uk)" },
+  // Gray, Basquiat's band (Lisa, 17 Dec 2026: "find a picture of the band"): no free band photo exists, so its record sleeve,
+  // as for all music on the site.
+  // Beat Bop (Lisa, 17 Dec 2026: "are there any pictures of his work we can use?"): the sleeve Jean-Michel drew, shown as
+  // the record's own sleeve like every LP on the site.
+  "Beat Bop": { kind: "book", file: "rec-beat-bop.webp", credit: "Sleeve via the Cover Art Archive (Rammellzee vs. K-Rob, Tartown Record Co., 1983; sleeve art by Jean-Michel Basquiat)" },
+  "Gray (band)": { kind: "book", file: "rec-gray-shades-of-anthology.webp", credit: "Sleeve via the Cover Art Archive (Gray, Shades Of... Anthology, Ubiquity Records, 2019)" },
   "Creative Vandal": { kind: "book", file: "film-creative-vandal.webp", credit: "Still from the documentary, via nickegan.com" },
 };
 
