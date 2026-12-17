@@ -1359,11 +1359,12 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
   },
   "steve-mass": {
     story:
-      "Founder and owner of the Mudd Club, who let teenagers' ideas happen, put Chi Chi on the door and Johnny in the DJ booth, and changed the door rules from his office intercom.",
+      "Founder and owner of the Mudd Club, who let teenagers' ideas happen, put Chi Chi on the door and Johnny in the DJ booth, and changed the door rules from his office intercom. Jean-Michel Basquiat danced there most nights.",
     timeline: [
       ["70s", "Part of the CBGB crowd around James Chance and Anya Phillips"],
       ["1978", "Opens the Mudd Club on White Street, with Anya Phillips and Diego Cortez as his muses"],
       ["Late 70s", "Makes Chi Chi Valenti the door and Johnny Dynell, who owns no records, the DJ"],
+      ["1979", "Jean-Michel Basquiat, still SAMO, is on the dance floor most nights, and his band Gray plays the club"],
       ["Early 80s", "Eric Goode builds a Grecian grotto in the basement; Eric and Serge Becker get their start"],
       ["1983", "The Mudd Club closes"],
       ["80s", "Opens a bowling-alley club with Eric Goode as the Mudd Club fades"],
@@ -1418,6 +1419,38 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
       { id: "UZA-OXAI8To", title: "Benjamin Liu as Ming at Lady Bunny's Wigstock (Nelson Sullivan)", at: ["Wigstock"] },
     ],
   },
+  // Michael Holman's page (Lisa, 16 Dec 2026, Basquiat thread: the people in Netflix's Jean-Michel Basquiat). Facts:
+  // Wikipedia (Michael Holman (filmmaker), Gray (band), Graffiti Rock); Red Bull Music Academy Daily, "Early Hip-Hop
+  // Evangelist Michael Holman" (2015); RogerEbert.com on the 2026 film. Videos: the films he made and is in.
+  "michael-holman": {
+    videos: [
+      { id: "eLuySKwDvhM", title: "Jean-Michel Basquiat (Netflix, 2026) - the trailer: Michael talks about Jean-Michel in the film" },
+      { id: "pZ6qzDnQzGI", title: "Downtown 81 - trailer: Gray's Drum Mode is on its soundtrack" },
+    ],
+    story:
+      "Filmmaker and hip-hop pioneer who threw the Canal Zone party in 1979, met Jean-Michel Basquiat there and started the noise band Gray with him. He went on to make Graffiti Rock, the first hip-hop TV show, and wrote the story for the 1996 film Basquiat.",
+    timeline: [
+      ["1978", "Moves to New York in May from San Francisco, after a stint with the Tubes, and works on Wall Street"],
+      ["1979", "The Canal Zone party on 29 April with Stan Peskett and Fab 5 Freddy: hip-hop for the downtown crowd. Jean-Michel Basquiat comes and paints"],
+      ["1979", "Starts Gray with Jean-Michel - first called Test Pattern, named after Gray's Anatomy - with Wayne Clifford, Shannon Dawson, Nick Taylor and later Vincent Gallo"],
+      ["1979-81", "Gray plays the Mudd Club, CBGB, Max's Kansas City and Hurrah; Drum Mode ends up on the Downtown 81 soundtrack"],
+      ["Early 80s", "With Ruza Blue, brings the South Bronx hip-hop crowd downtown, as Nick Egan remembers"],
+      ["1983", "Starts Hip Hop International and manages the New York City Breakers"],
+      ["1984", "Makes and hosts Graffiti Rock, the first hip-hop TV show, with Run-DMC; helps produce Beat Street"],
+      ["1996", "'Story by' on Julian Schnabel's film Basquiat, and in it"],
+      ["2010", "Gray comes back with Nick Taylor: the album Shades Of..."],
+      ["2016", "His archive goes to the New York Public Library"],
+      ["2026", "Talks about Jean-Michel in the Netflix film Jean-Michel Basquiat (2026 film)"],
+    ],
+    liftedUp: [],
+    rooms: ["Mudd Club", "CBGB", "Max's Kansas City", "Hurrah"],
+    said: [
+      { episode: "s02e11", who: "Richard Boch", time: "00:37:13", context: "The Mudd Club kids and Anita Sarko's nights", quote: "And, you know, I mean, Michael Holman, who is Jean's, one of Jean's best friends." },
+      { episode: "s02e11", who: "James St. James", time: "00:37:22", context: "Michael remembers Anita too", quote: "He tells that same story. They would love it when Anita was playing." },
+      { episode: "s05e04", who: "Nick Egan", time: "00:21:38", context: "Hip-hop comes downtown", quote: "People in Manhattan didn't know about Afrika Bambaataa or Grandmaster Flash. But we kind of did, because of a girl called Blue and a guy called Michael Holman, a filmmaker. He got all of the people we ended up working with, graffiti artists included, together." },
+      { episode: "s01e10", who: "Joey Arias", time: "00:04:17", context: "After Arias with a Twist", quote: "Michael Holman saw Arias with a Twist, and he looked at me and said, I can't say anything except: you're engineered to perform." },
+    ],
+  },
   "kenny-scharf": {
     // Living people baseline, run 10 Dec 2026 (daily patch): videos found on YouTube 10 Dec 2026, each description read and
     // embedding checked; `at` = the A–Z places the description names.
@@ -1431,7 +1464,7 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
     ],
     workVideos: { "Kenny Scharf: When Worlds Collide": "nDO7vVHykkc" },
     story:
-      "Painter from Los Angeles who studied at the School of Visual Arts with Keith Haring, ran between Club 57 and the Mudd Club, and painted rooms for the Palladium and the Tunnel.",
+      "Painter from Los Angeles who studied at the School of Visual Arts with Keith Haring, ran between Club 57 and the Mudd Club with Jean-Michel Basquiat, and painted rooms for the Palladium and the Tunnel.",
     timeline: [
       ["1958", "Born 23 November in Los Angeles"],
       ["1980", "BFA in painting at the School of Visual Arts, where Keith Haring and Sally Randall are in his year; shows in the Times Square Show"],
@@ -1443,6 +1476,7 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
       ["90s", "Art for Club USA; the Cosmic Cavern at the far end of the Tunnel (1996)"],
       ["2017", "His work in MoMA's Club 57 show"],
       ["2020", "When Worlds Collide, a documentary about him"],
+      ["2026", "Talks about his friend Jean-Michel Basquiat in the Netflix film Jean-Michel Basquiat (2026 film)"],
     ],
     liftedUp: [],
     rooms: ["Club 57", "Mudd Club", "Palladium", "Tunnel", "Club USA"],
@@ -1453,6 +1487,8 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
       { episode: "s04e10", who: "Ann Magnuson", time: "00:38:03", quote: "When I was managing it, that's when Keith Haring and Kenny Scharf came in. People from the School of Visual Arts." },
       { episode: "s06e07", who: "Sally Randall", time: "00:36:48", quote: "At that point, my work was more cartoony because, again, I had gone to school with Keith and Kenny, and that was sort of the flavor of things." },
       { episode: "s05e06", who: "Christopher Makos", time: "00:18:52", quote: "Keith Haring sort of emerged on the scene along with Kenny Scharf. And all of these scenes were much more fun than the literary scene." },
+      { episode: "s03e06", who: "Eric Goode", time: "00:06:04", context: "The Mudd Club drawing show", quote: "That show probably had 50 artists. The notable ones today were Jean-Michel Basquiat and Keith Haring and Kenny Scharf. And I was in there." },
+      { episode: "s05e05", who: "Brad Gooch", time: "00:25:38", context: "Keith Haring at SVA", quote: "Kenny Scharf, who was in at SVA with Keith, said to me, he just didn't wait for permission. Everyone was kind of waiting for permission to have a show." },
     ],
   },
   "meryl-streep": {
@@ -4776,6 +4812,71 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
     liftedUp: [],
     rooms: ["London"],
     also: { heading: "Who dressed her", names: ["Judy Blame"] },
+    said: [],
+  },
+  // Annina Nosei (Lisa, 16 Dec 2026, Basquiat thread: "Amina nosei"). Wikipedia "Annina Nosei" (read 16 Dec 2026: born
+  // 1939 in Rome, living; Sonnabend Paris; Fulbright 1964; Gagosian's loft at 421 West Broadway 1979; 100 Prince Street
+  // 1980; Public Address 1981; Basquiat's basement studio and first American solo show March 1982; Chelsea 1995; closed
+  // 2006; catalogues to Magazzino 2024) and Gallery 98 "Annina Nosei Gallery: a story told in art ephemera". No guest
+  // names her on the show (all 63 transcripts searched), so no quote wall.
+  "annina-nosei": {
+    story:
+      "The Rome-born dealer who gave Jean-Michel Basquiat the basement of her SoHo gallery as a studio, and in March 1982 his first solo show in America. Her Public Address show of 1981 hung him with Keith Haring, Barbara Kruger and Jenny Holzer.",
+    timeline: [
+      ["1939", "Born in Rome"],
+      ["1960s", "Doctorates in literature and philosophy at the University of Rome; works at Ileana Sonnabend's gallery in Paris"],
+      ["1964", "Comes to America on a Fulbright grant and teaches, at the University of Michigan and later UCLA"],
+      ["1979", "Shows art in Larry Gagosian's loft at 421 West Broadway"],
+      ["1980", "Opens her own gallery in SoHo, with a big basement"],
+      ["1981", "Public Address, with Jean-Michel Basquiat, Keith Haring, Barbara Kruger and Jenny Holzer; Basquiat paints in her basement"],
+      ["1982", "Basquiat's first American solo show, in March; later that year he moves on to Bruno Bischofberger"],
+      ["1995", "Moves the gallery to West 22nd Street in Chelsea; Shirin Neshat's solo show that September"],
+      ["2006", "Closes the gallery; its archive goes to NYU's Fales Library"],
+      ["2024", "Gives the gallery's catalogues to Magazzino Italian Art in Cold Spring, New York"],
+    ],
+    liftedUp: ["Jean-Michel Basquiat", "Keith Haring", "Barbara Kruger", "Jenny Holzer"],
+    rooms: ["SoHo"],
+    said: [],
+  },
+  // People the Netflix Basquiat film (2026) shows (Basquiat thread, 16 Dec 2026; Lisa: "check in all people ... mentioned in
+  // that documentary"). No guest names them on the show (all 63 transcripts searched), so no quote walls.
+  // Al Diaz - Wikipedia "Al Diaz (artist)" (read 16 Dec 2026); RogerEbert.com and Blackfilm.com on the 2026 film.
+  "al-diaz": {
+    story:
+      "The New York graffiti writer who made SAMO with Jean-Michel Basquiat: from 1978 the two of them sprayed short, strange lines signed SAMO© on walls around SoHo and the Lower East Side, until \"SAMO© IS DEAD\" ended it in 1979. He plays percussion on Beat Bop and talks in Netflix's 2026 Basquiat film.",
+    timeline: [
+      ["1959", "Born 10 June at Bellevue Hospital in New York, to Puerto Rican parents"],
+      ["1971", "Starts writing graffiti at 12, as BOMB-1, after his cousin SIETE"],
+      ["1977", "Makes a school paper, Basement Blues Press, with Jean-Michel Basquiat"],
+      ["1978", "SAMO© starts; the Village Voice writes about it"],
+      ["1979", "SAMO© IS DEAD appears around the city"],
+      ["1983", "Percussion on Beat Bop, Basquiat's record with Rammellzee and K-Rob"],
+      ["2016", "Back to art: new lines cut from old New York subway signs, and SAMO© again"],
+      ["2017", "In Sara Driver's Boom for Real"],
+      ["2023", "City of Kings, his show at Howl! Happening"],
+      ["2026", "Talks in Netflix's Jean-Michel Basquiat film"],
+    ],
+    liftedUp: [],
+    rooms: ["SoHo", "Lower East Side", "Howl! Happening"],
+    also: { heading: "SAMO with", names: ["Jean-Michel Basquiat"] },
+    said: [],
+  },
+  // Jennifer Goode - Interview magazine "Jennifer Goode and Area's Heyday" (13 Feb 2017), The Art Newspaper (10 Dec 2026) and
+  // RogerEbert.com on the 2026 film. Living page: only what she has said in public herself.
+  "jennifer-goode": {
+    story:
+      "Eric Goode's sister, who bought the props for Area's changing themes as its prop girl from 1983 to 1987, and was Jean-Michel Basquiat's girlfriend from 1984 to 1987, after they met at the club. She tells their story in Netflix's 2026 Basquiat film.",
+    timeline: [
+      ["1983", "Her brothers Eric and Christopher open Area; she joins its art department as the prop girl, a new look every six weeks"],
+      ["1984", "Meets Jean-Michel Basquiat at Area"],
+      ["1984-1987", "Travels with him to Japan, Mexico, Martinique, France and Africa"],
+      ["1987", "Ends the relationship"],
+      ["2017", "Tells Interview magazine about Area's heyday; manages the B Bar in NoHo"],
+      ["2026", "Talks in Netflix's Jean-Michel Basquiat film"],
+    ],
+    liftedUp: [],
+    rooms: ["Area"],
+    also: { heading: "Her brother", names: ["Eric Goode"] },
     said: [],
   },
   // Victoria Tennant - Wikipedia "Victoria Tennant" (read 14 Dec 2026). Named in our Peppo Vanini story (married 1969-1976).
