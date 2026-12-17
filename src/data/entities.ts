@@ -222,7 +222,12 @@ for (const g of guests) for (const s of g.scenes) if (known(s)) add(s, CARD_CATE
 for (const w of WRITTEN_BY) add(w.name, "Book");
 // Records, films and nights a person made that no guest has dropped yet, when they get a page of their own (Lisa, 27 Nov
 // 2026, Dean Johnson: "each item needs a page"; src/data/made-by.ts OTHER_WORKS `card`).
-for (const works of Object.values(OTHER_WORKS)) for (const w of works) if (w.card) add(w.title, w.card);
+// The same for works no guest row carries a link for (search pages, 17 Dec 2026, Basquiat's band and record).
+const WORK_LINKS: Record<string, string> = {
+  "Gray (band)": "https://en.wikipedia.org/wiki/Gray_(band)",
+  "Beat Bop": "https://en.wikipedia.org/wiki/Beat_Bop",
+};
+for (const works of Object.values(OTHER_WORKS)) for (const w of works) if (w.card) add(w.title, w.card, { link: WORK_LINKS[w.title] });
 // People our own story boxes name who no guest names on the show (Lisa, 12 Dec 2026: "story names without pages should be
 // moved to people list pages to do to be done"). Each gets a card and a page - In memoriam (src/data/memoriam.ts) or a
 // living person page (src/data/person-profiles.ts) - built 10 a day from /mnt/project-files/person-profiles/queue.json
@@ -248,7 +253,15 @@ export const STORY_PEOPLE = [
   // "Jean-Michel Basquiat" (2026) shows or talks about, who had no page.
   "Al Diaz", "Jennifer Goode", "Michael Stewart", "Rammellzee", "Glenn O'Brien",
 ];
-for (const n of STORY_PEOPLE) add(n, "Person");
+// Their Wikipedia pages, for the page markup only (sameAs - never a visible link): story people have no episode row to
+// carry one (search pages, 17 Dec 2026: the Netflix Basquiat film's people had none). Read 17 Dec 2026.
+const STORY_LINKS: Record<string, string> = {
+  "Al Diaz": "https://en.wikipedia.org/wiki/Al_Diaz_(artist)",
+  Rammellzee: "https://en.wikipedia.org/wiki/Rammellzee",
+  "Glenn O'Brien": "https://en.wikipedia.org/wiki/Glenn_O%27Brien",
+  "Annina Nosei": "https://en.wikipedia.org/wiki/Annina_Nosei",
+};
+for (const n of STORY_PEOPLE) add(n, "Person", { link: STORY_LINKS[n] });
 
 /** For src/data/entities-wiring.test.ts: the name and place rules the wiring below uses. */
 export const wiringRules = { clean, placesOf };
@@ -380,7 +393,12 @@ export const inSitemap = (e: Entity): boolean => !afterpartyOf(e) && !isThinCard
 
 // Cards people already find on Google are never thin either (search pages, 30 Nov 2026: "evening magazine" had 15
 // impressions in Search Console 22-28 Nov while its card was noindex). Lisa's rule: searched pages get built first.
-const SEARCHED_CARDS = new Set(["evening-magazine", "trans-figured-my-journey-from-boy-to-woman-to-man"]);
+// Search pages, 17 Dec 2026: the pages built for people coming from Netflix's Basquiat film (16 Dec) were noindex - no
+// guest drops them yet, but each has its own story, facts and people.
+const SEARCHED_CARDS = new Set([
+  "evening-magazine", "trans-figured-my-journey-from-boy-to-woman-to-man",
+  "gray-band", "beat-bop", "new-york-new-wave",
+]);
 
 // A person with a full page (living people pages, In memoriam) is never thin, even from one episode (Lisa, 24 Nov 2026).
 export const isThinCard = (e: Entity): boolean =>

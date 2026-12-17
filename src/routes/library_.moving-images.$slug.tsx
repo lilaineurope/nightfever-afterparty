@@ -32,7 +32,8 @@ export const Route = createFileRoute("/library_/moving-images/$slug")({
     // The year in the title (search pages, 7 Dec 2026: "when did rhony start" showed the RHONY page 23 times in a week
     // without a click - the title never said 2008). "TV show" keeps its capitals; a name with its year keeps it once.
     // A long tape title loses its end at a word (SEO check, 8 Dec 2026), see wordCut.
-    const title = siteTitle([...screenTitles(v.name, v.kind, v.line), wordCut(v.name, 65)]);
+    // A hand-written title first where the work's name leaves out what people search with (SCREEN_SEARCH, 17 Dec 2026).
+    const title = siteTitle([...(SCREEN_SEARCH[v.slug]?.title ? [SCREEN_SEARCH[v.slug]!.title!] : []), ...screenTitles(v.name, v.kind, v.line), wordCut(v.name, 65)]);
     // Who brings it up and where (search pages, 8 Dec 2026), else the old wording; within what Google shows. A page
     // people reach with a question gets the answer first (SCREEN_SEARCH, search pages 9 Dec 2026).
     const own = SCREEN_SEARCH[v.slug];

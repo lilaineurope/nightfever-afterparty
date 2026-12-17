@@ -131,3 +131,10 @@ test("hand-written A–Z titles fit with the short site name", () => {
     assert.ok(!t.includes("…"), `${slug} is cut`);
   }
 });
+
+// Search pages, 17 Dec 2026: card pages put "<Name>: " in front of SEARCH_DESCRIPTIONS, so a line that starts with the
+// name again reads "Al Diaz: Al Diaz made..." in Google.
+test("hand-written A–Z descriptions don't start with the page's own name", () => {
+  const slug = (t: string) => t.toLowerCase().normalize("NFD").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+  for (const [s, d] of Object.entries(SEARCH_DESCRIPTIONS)) assert.notEqual(slug(d.slice(0, s.length)), s, `${s} repeats its name`);
+});
