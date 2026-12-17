@@ -23,6 +23,8 @@ import { coverFor } from "@/data/library-covers";
 import { MADE_BY } from "@/data/made-by";
 import { cardPath } from "@/lib/card-link";
 import { polaroidThumb } from "@/lib/polaroids";
+import { PERSON_PORTRAITS } from "@/data/person-portraits";
+import { smallPic } from "@/lib/small-pic";
 import { videosFor } from "@/lib/art-page.server";
 import { allTapes, tapeBySlug, type Tape } from "@/lib/tapes.server";
 import { entities } from "@/data/entities";
@@ -43,10 +45,18 @@ const WORKS = CREDITS as unknown as Record<string, RawWork>;
 export type Person = {
   name: string;
   href?: string | undefined;
-  /** Their AFTERPARTY polaroid, when they are a guest or host. */
+  /** Their AFTERPARTY polaroid, when they are a guest or host, else their own polaroid from their A–Z page (Lisa, 17 Dec
+   *  2026, Basquiat (1996): "add polaroids of people to the who was involved box"). */
   polaroid?: string | undefined;
+  /** The polaroid is a whole polaroid card (person-portraits): drawn showing only its photo. */
+  framed?: boolean | undefined;
   /** The part they played. */
   as?: string | undefined;
+  /** The part is a real person with a page on the site (David Bowie as Andy Warhol): their page (Lisa, 17 Dec 2026,
+   *  Basquiat (1996): "check people mentioned in the movie"). Exact names only, never a guess. */
+  asHref?: string | undefined;
+  /** That real person's polaroid, drawn small beside the part. */
+  asFace?: { polaroid: string; framed?: boolean | undefined } | undefined;
   /** On the site (has an A–Z card). */
   ours?: boolean | undefined;
   /** Their own AFTERPARTY (episode id), when they are a guest. */
@@ -105,13 +115,35 @@ const KIND: Record<string, string> = {
   "music-videos": "Music video",
 };
 
+function asEntity(as: string | undefined): Entity | undefined {
+  // Full names only: a one-word part ("Gabriel" in Emily in Paris, "Magenta") is someone else with the same first name.
+  const e = as && /\s/.test(as.trim()) ? entityFor(as) : undefined;
+  return e && e.category === "Person" ? e : undefined;
+}
+function faceOfPerson(e: Entity | undefined): Person["asFace"] {
+  if (!e) return undefined;
+  const ep = afterpartyOf(e);
+  const thumb = ep ? polaroidThumb(ep, 240) : undefined;
+  if (thumb) return { polaroid: thumb };
+  const own = smallPic(PERSON_PORTRAITS[e.slug]?.polaroid);
+  return own ? { polaroid: own, framed: true } : undefined;
+}
+const asPage = (as: string | undefined) => {
+  const e = asEntity(as);
+  return e ? cardPath(e.slug) : undefined;
+};
+
 function person(name: string, as?: string): Person {
   const e = entityFor(name);
   const ep = afterpartyOf(e);
+  const own = !ep && e ? smallPic(PERSON_PORTRAITS[e.slug]?.polaroid) : undefined;
   return {
     name: e?.name ?? name,
     href: e ? cardPath(e.slug) : undefined,
-    polaroid: ep ? polaroidThumb(ep, 240) : undefined,
+    polaroid: ep ? polaroidThumb(ep, 240) : own,
+    framed: own ? true : undefined,
+    asHref: asPage(as),
+    asFace: faceOfPerson(asEntity(as)),
     as: as || undefined,
     ours: !!e,
     episode: ep ?? undefined,
@@ -288,6 +320,8 @@ export function screenPageData(slug: string): ScreenPageView | null {
       if (as && row === "Cast") {
         const have = cast.find((x) => x.name === p.name)!;
         have.as ??= as;
+        have.asHref ??= asPage(as);
+        have.asFace ??= faceOfPerson(asEntity(as));
       }
       return;
     }

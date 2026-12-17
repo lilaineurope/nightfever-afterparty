@@ -81,6 +81,12 @@ export type Memoriam = {
   film?: { slug?: string; kicker: string; title: string; text: string; facts: [string, string][]; cast: string[]; trailer: { id: string; title: string } };
   /** "<first>'s looks" (Lisa, 13 Dec 2026, Leigh Bowery): the lookbook box, LooksBox in src/components/looks-box.tsx. */
   looks?: MemoriamLook[];
+  /** "<first> in pictures" (Lisa, 17 Dec 2026, Basquiat: "can we do a picture gallery of basquiat"): free photos only (public
+   *  domain or Creative Commons, each credited), files in src/assets/music-pictures; a press opens one big. */
+  pictures?: MusicPicture[];
+  /** "<first>'s paintings" (Lisa, 17 Dec 2026, Basquiat: "a gallery of his work"): typed museum wall labels, no pictures - the
+   *  paintings are under copyright. `link` = the museum's own page for it (it shows the picture), only pages that load. */
+  paintings?: { title: string; year: string; where: string; text: string; link?: [string, string] }[];
   look?: {
     heading: string;
     text: string;
@@ -500,6 +506,28 @@ export const MEMORIAM: Record<string, Memoriam> = {
     died: "1988",
     diedLine: "Died 12 August 1988 at 57 Great Jones Street, New York, aged 27",
     aka: "SAMO",
+    // Typed labels only: the paintings are the estate's copyright. Owners from Wikipedia's list of his paintings and the
+    // museums' own pages (read 17 Dec 2026).
+    paintings: [
+      { title: "Untitled", year: "1981", where: "The Broad, Los Angeles", text: "A huge head with its insides showing, from the year he went from SAMO on the walls to the galleries.", link: ["The Broad", "https://www.thebroad.org/art/jean-michel-basquiat/untitled"] },
+      { title: "Irony of Negro Policeman", year: "1981", where: "Private collection", text: "A Black policeman boxed in by his own uniform: one of his first paintings about the police." },
+      { title: "Untitled", year: "1982", where: "Yusaku Maezawa", text: "The skull on blue that sold for $110.5 million at Sotheby's in May 2017, then the most ever paid for a work by an American artist." },
+      { title: "Obnoxious Liberals", year: "1982", where: "The Broad, Los Angeles", text: "Painted the year of his first New York solo show, in Annina Nosei's gallery.", link: ["The Broad", "https://www.thebroad.org/art/jean-michel-basquiat/obnoxious-liberals"] },
+      { title: "Hollywood Africans", year: "1983", where: "Whitney Museum of American Art, New York", text: "Jean-Michel with his friends Rammellzee and Toxic, from the winter they spent in Los Angeles.", link: ["the Whitney", "https://whitney.org/collection/works/453"] },
+      { title: "Horn Players", year: "1983", where: "The Broad, Los Angeles", text: "Charlie Parker and Dizzy Gillespie, the bebop players he loved.", link: ["The Broad", "https://www.thebroad.org/art/jean-michel-basquiat/horn-players"] },
+      { title: "Defacement (The Death of Michael Stewart)", year: "1983", where: "Nina Clemente", text: "Painted on the wall of Keith Haring's studio after Michael Stewart died in police custody in September 1983." },
+      { title: "Riding with Death", year: "1988", where: "Private collection", text: "One of his last paintings, from the year he died." },
+    ],
+    // Free photos only (Wikimedia Commons, licences read 17 Dec 2026): his paintings and most photos of him are under copyright.
+    pictures: [
+      { file: "jean-michel-basquiat-warhol-bischofberger-clemente-1984.webp", caption: "With Andy Warhol, his dealer Bruno Bischofberger and Francesco Clemente in New York, 15 September 1984, the year the three painters made the collaborations", credit: "Galerie Bruno Bischofberger, CC BY-SA 4.0, via Wikimedia Commons" },
+      { file: "jean-michel-basquiat-1984.webp", caption: "Jean-Michel in New York, September 1984", credit: "Galerie Bruno Bischofberger, CC BY-SA 4.0, via Wikimedia Commons" },
+      { file: "jean-michel-basquiat-passport-1986.webp", caption: "His passport, issued in March 1986, with his signature", credit: "public domain, via Wikimedia Commons" },
+      { file: "jean-michel-basquiat-57-great-jones-street.webp", caption: "57 Great Jones Street in NoHo, the former stable he rented from Andy Warhol and lived and worked in from 1983 until he died there in 1988", credit: "Flintmichigan, CC BY-SA 4.0, via Wikimedia Commons (2016)" },
+      { file: "jean-michel-basquiat-great-jones-plaque.webp", caption: "The plaque on 57 Great Jones Street: he lived and worked here from 1983 to 1988", credit: "Kidfly182, CC BY-SA 4.0, via Wikimedia Commons (2021)" },
+      { file: "jean-michel-basquiat-grave-green-wood.webp", caption: "His grave at Green-Wood Cemetery in Brooklyn, with what visitors leave on it", credit: "Lthomas2, CC BY-SA 4.0, via Wikimedia Commons (2015)" },
+      { file: "jean-michel-basquiat-family-tribeca-2026.webp", caption: "His sister Jeanine Heriveaux with family at the Tribeca premiere of the Netflix film Jean-Michel Basquiat, June 2026", credit: "CaseyJNewell, CC BY-SA 4.0, via Wikimedia Commons" },
+    ],
     story:
       "Brooklyn kid who sprayed SAMO lines across SoHo with Al Diaz, danced at the Mudd Club most nights and played in the noise band Gray with Michael Holman. By 21 he was in Documenta, by 25 he was painting side by side with Warhol, DJing his birthday at Area and hanging in Palladium's Michael Todd Room. He died at 27.",
     timeline: [

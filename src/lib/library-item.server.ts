@@ -245,6 +245,7 @@ export function storyView(e: Entity, withCover = false): StoryView | null {
   return {
     intro: st.intro,
     film: st.film ?? null,
+    ...(st.clips?.length ? { clips: st.clips } : {}),
     facts: st.facts,
     inIt: st.inIt.map((p) => ({ ...p, slug: card(p.name)?.slug })),
     inItLabel: st.inItLabel ?? "In it",

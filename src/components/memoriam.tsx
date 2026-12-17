@@ -164,6 +164,10 @@ export function MemoriamSections({ m, name, faces, side, polaroid, official, wor
           marlene work below marlene storyline combine it with marlene on film box"): the living people's WorkFilm pair, no line under the heading (Lisa: "take the subtitle away under marlen's work"). */}
       {work}
       {!m.noteAtBottom && <MemoriamNote m={m} name={name} polaroid={polaroid} official={official} />}
+      {/* "<first> in pictures" (Lisa, 17 Dec 2026, Basquiat: "can we do a picture gallery of basquiat"): free photos, each
+          credited; a press opens it big. */}
+      {m.pictures && m.pictures.some((p) => p.src) && <PictureGallery pictures={m.pictures} first={first!} self={name} />}
+      {m.paintings && m.paintings.length > 0 && <PaintingLabels paintings={m.paintings} first={first!} self={name} />}
       {/* "<first>'s looks" (Lisa, 13 Dec 2026, Leigh Bowery: "collect all looks"): the lookbook, right under Leave a note. */}
       {m.looks && m.looks.length > 0 && <LooksBox looks={m.looks} first={first!} self={name} instagram={m.instagram} />}
       {/* "From @<account>" (Lisa, 14 Dec 2026, Leigh Bowery): Instagram posts, loaded only when a visitor presses. */}
@@ -208,6 +212,32 @@ export function MemoriamSections({ m, name, faces, side, polaroid, official, wor
 
 /** Text where the given words link out (a new tab), the first mention of each link only, and every other name links as usual
  *  (EntityText). For a designer look's exhibitions (Lisa, 13 Dec 2026, Marlene Dietrich's dress). */
+/** "<first>'s paintings" (Lisa, 17 Dec 2026, Basquiat: "a gallery of his work"): the paintings are under copyright, so each is
+ *  a typed museum wall label - title, year, where it hangs, one line - and, where the museum has a page for it, a link to
+ *  the museum's own picture. */
+function PaintingLabels({ paintings, first, self }: { paintings: NonNullable<Memoriam["paintings"]>; first: string; self: string }) {
+  return (
+    <section aria-labelledby="paintings">
+      <h2 id="paintings" className="text-center text-xs font-semibold uppercase tracking-[0.2em] text-pink">{first}&apos;s paintings</h2>
+      <ul className="mem-labels mt-8">
+        {paintings.map((x) => (
+          <li key={x.title + x.year} className="mem-label">
+            <p className="mem-label-t"><i>{x.title}</i>, {x.year}</p>
+            <p className="mem-label-w"><EntityText text={x.where} self={self} /></p>
+            <p className="mem-label-x"><EntityText text={x.text} self={self} /></p>
+            {x.link && (
+              <a href={x.link[1]} target="_blank" rel="noopener noreferrer" className="mem-label-a">
+                See it at {x.link[0]} ↗
+              </a>
+            )}
+          </li>
+        ))}
+      </ul>
+      <p className="mem-label-fine">The paintings belong to his estate, so they are not shown here: the museums show them on their own pages.</p>
+    </section>
+  );
+}
+
 function OutLinkText({ text, self, links }: { text: string; self: string; links?: [string, string][] | undefined }) {
   if (!links || links.length === 0) return <EntityText text={text} self={self} />;
   const esc = (w: string) => w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
