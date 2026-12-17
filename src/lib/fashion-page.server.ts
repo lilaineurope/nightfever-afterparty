@@ -9,6 +9,9 @@ import { LOOK_PHOTOS, type LookPhoto } from "@/data/look-photos";
 // Outfits are off while in development (Lisa, 28 Nov 2026), so the designer and shop pages list no looks for now.
 const FASHION_LOOKS = SHOWN_LOOKS;
 import { SHOP_FACTS } from "@/data/shop-facts";
+import { DESIGNER_FACTS } from "@/data/designer-facts";
+import { PERSON_PROFILES } from "@/data/person-profiles";
+import { MEMORIAM } from "@/data/memoriam";
 import { LABEL_PICTURES, SHOP_PHOTOS, type ShopPhoto } from "@/data/shop-photos";
 import { PERSON_PORTRAITS } from "@/data/person-portraits";
 import { afterpartyOf, entityBySlug, entityFor } from "@/data/entities";
@@ -39,6 +42,8 @@ export type FashionPageView = {
   where?: string | undefined;
   when?: string | undefined;
   about?: string | undefined;
+  /** Where a designer's facts come from (src/data/designer-facts.ts). */
+  aboutSource?: string | undefined;
   band?: MapBand | null;
   /** Looks on the shelf that name this designer (or that they wore), or that were bought, worn or seen at this shop. */
   looks: { slug: string; name: string; who?: string | undefined; outfit: FashionLook["outfit"]; palette: string[]; photo?: LookPhoto | undefined }[];
@@ -47,7 +52,34 @@ export type FashionPageView = {
   moments: { episodeId: string; short: string; guest: string; time: string; context: string; polaroid?: string | undefined }[];
   /** The rest of the shelf, for the strip at the bottom. */
   more: { slug: string; name: string; polaroid?: string | undefined; photo?: string | undefined }[];
+  /** What search engines are told (17 Dec 2026), see indexingOf. */
+  indexing: Indexing;
 };
+
+/** How a designer or shop page is offered to search engines (17 Dec 2026, thread "Fix thin and doubled pages Google
+ *  skips": Google left Norma Kamali's and other thin designer and shop pages out of its index).
+ *  - `canonical`: a designer with a person page of their own (profile, In memoriam or AFTERPARTY) - that page tells the
+ *    same story and more, so it is the one search engines are pointed at. The designer page stays for visitors.
+ *  - `thin`: named in one AFTERPARTY only, with nothing of its own beyond that line (a designer: no facts or looks; a
+ *    shop: no place on the map) -
+ *    noindex and out of the sitemap, the same rule as thin A–Z cards (isThinCard). It stays on the site and in the Library. */
+export type Indexing = { canonical?: string | undefined; thin: boolean };
+
+export function indexingOf(kind: "designer" | "shop", slug: string): Indexing {
+  const it = kind === "designer" ? designerBySlug.get(slug) : shopBySlug.get(slug);
+  if (!it) return { thin: false };
+  const e = entityBySlug[slug];
+  if (kind === "designer" && e && (PERSON_PROFILES[slug] || MEMORIAM[slug] || afterpartyOf(e)))
+    return { canonical: cardPath(e.slug), thin: false };
+  const afterparties = new Set(it.moments.map((m) => m.episodeId)).size;
+  const own =
+    kind === "designer"
+      ? Boolean(DESIGNER_FACTS[slug] || photoLooksOf(slug).length || FASHION_LOOKS.some((l) => l.fashion.look?.designers.some((d) => d.slug === slug)))
+      : // A shop's own: where it stood on the map (Around the block). A picture alone doesn't count - most are drawings
+        // or another branch (Sears: "Not Musto's Sears").
+        Boolean(shopBandOf(slug, SHOP_FACTS[slug]?.pin));
+  return { thin: afterparties <= 1 && !own };
+}
 
 export const designerBySlug = new Map(FASHION_DESIGNERS.map((d) => [d.slug, d]));
 export const shopBySlug = new Map(FASHION_SHOPS.map((s) => [s.slug, s]));
@@ -144,6 +176,12 @@ export function designerPageData(slug: string): FashionPageView | null {
       .concat(FASHION_LOOKS.length ? [] : photoLooksOf(slug).map(lookCard)),
     tags: tagsOf(it, new Set([slug, maker?.slug ?? ""])),
     more: neighbours(FASHION_DESIGNERS, (d) => d.slug === slug, 12).map((d) => ({ slug: d.slug, name: d.name, polaroid: faceOf(d, 240).src })),
+    // Who or what it is, where and when (src/data/designer-facts.ts, 17 Dec 2026).
+    about: DESIGNER_FACTS[slug]?.about,
+    where: DESIGNER_FACTS[slug]?.where,
+    when: DESIGNER_FACTS[slug]?.when,
+    aboutSource: DESIGNER_FACTS[slug]?.source,
+    indexing: indexingOf("designer", slug),
   };
 }
 
@@ -165,5 +203,6 @@ export function shopPageData(slug: string): FashionPageView | null {
     looks: looks.slice(0, 24).map(lookCard),
     tags: tagsOf(it, new Set([slug])),
     more: neighbours(FASHION_SHOPS, (s) => s.slug === slug, 12).map((s) => ({ slug: s.slug, name: s.name, photo: SHOP_PHOTOS[s.slug]?.src })),
+    indexing: indexingOf("shop", slug),
   };
 }

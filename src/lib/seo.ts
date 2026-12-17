@@ -19,6 +19,7 @@ export function pageHead({
   image = "/og/home.jpg",
   type = "website",
   noindex = false,
+  canonical,
 }: {
   path: string;
   title: string;
@@ -26,6 +27,9 @@ export function pageHead({
   image?: string;
   type?: "website" | "article";
   noindex?: boolean;
+  /** Another page that tells the same story and more (a designer's own person page, 17 Dec 2026): the canonical link
+   *  points there instead of at this page. */
+  canonical?: string | undefined;
 }) {
   return {
     meta: [
@@ -45,7 +49,7 @@ export function pageHead({
       { name: "twitter:image", content: abs(image) },
       ...(noindex ? [{ name: "robots", content: "noindex, follow" }] : []),
     ],
-    links: [{ rel: "canonical", href: abs(path) }],
+    links: [{ rel: "canonical", href: abs(canonical ?? path) }],
   };
 }
 

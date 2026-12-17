@@ -126,6 +126,7 @@ export function FashionNamePage({ v }: { v: FashionPageView }) {
                   {v.kind === "shop" ? "The shop" : v.tag === "Label" ? "The label" : "The designer"}
                 </h2>
                 {v.about && <p className="mt-3 text-[15px] leading-relaxed">{v.about}</p>}
+                {v.aboutSource && <p className="mt-1 text-xs text-muted-foreground">Source: {v.aboutSource}</p>}
                 <dl className="art-credits mt-4">
                   {v.where && (
                     <div>

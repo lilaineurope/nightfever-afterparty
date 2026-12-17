@@ -10,6 +10,7 @@ import { CLUB_TICKETS, JUKEBOX_PICTURES, MORE_PIECES, type ClubTicket } from "./
 import { entityBySlug, entityFor, slugify, type Entity } from "./entities";
 import { allCovers } from "./library-covers";
 import { MADE_BY } from "./made-by";
+import { screenBySlug } from "./moving-images";
 
 /** The shelves of the category, in this order. */
 export const ART_SHELVES: Shelf[] = [
@@ -55,7 +56,10 @@ const fromCovers: CollectionItem[] = allCovers().flatMap(([name, c]) => {
   if (!e || !group) return [];
   const what =
     c.credit.match(/^(Sleeve|Poster|Title card|Sheet music cover|Podcast art)/)?.[1] ?? "Cover";
-  return [piece(e, group, { src: c.src, piece: what, credit: c.credit }, name)];
+  // A film poster or TV title card of a film or show with its own Moving Images page lives on that page (Lisa, 17 Dec 2026:
+  // the two pages said the same thing and Google indexed neither) - see ArtPiece.screen.
+  const screen = (group === "posters" || group === "title-cards") && screenBySlug[e.slug] ? e.slug : undefined;
+  return [piece(e, group, { src: c.src, piece: what, credit: c.credit, screen }, name)];
 });
 
 // Club pieces: the real flyers, tickets, cards and posters (never a photo, never a picture drawn for the AFTERPARTY).
@@ -489,4 +493,12 @@ export const clubPieceFacts = (it: CollectionItem): ClubPieceFacts | undefined =
         ? "jukebox"
         : "ticket";
   return CLUB_PIECES[`${it.slug}:${which}`];
+};
+
+/** Where a club piece sits in its club's own run: 0 the Clubs ticket, 1 the Jukebox picture, then the extra pieces in the
+ *  order MORE_PIECES lists them (mostly by date) - so a piece page can show the pieces around it (17 Dec 2026). */
+export const clubPieceIndex = (it: CollectionItem): number => {
+  const extra = (MORE_PIECES[it.slug] ?? []).findIndex((t) => t.src === it.art?.src);
+  if (extra >= 0) return 2 + extra;
+  return Object.entries(JUKEBOX_PICTURES).some(([s, t]) => s === it.slug && t.src === it.art?.src) ? 1 : 0;
 };

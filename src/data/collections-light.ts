@@ -31,6 +31,10 @@ export type ArtPiece = {
   designers: string[];
   /** Its own page: /library/art/<page> (Lisa, 24 Nov 2026). */
   page: string;
+  /** A film poster or TV title card whose film or show has its own Moving Images page: that page is the piece's page too
+   *  (Lisa, 17 Dec 2026, "Fix the pages Google skipped?" -> "Yes, both steps"). /library/art/<page> forwards there (301),
+   *  stays out of the sitemap, and every tile links to /library/moving-images/<screen>. */
+  screen?: string | undefined;
   alt?: string | undefined;
   w?: number | undefined;
   h?: number | undefined;
