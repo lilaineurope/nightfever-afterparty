@@ -197,6 +197,7 @@ import blondieAtGlastonbury from "@/assets/place-pictures/blondie-at-glastonbury
 // Nights out at a club reuse that club's own pictures (club-heads.ts).
 import cafeLuxembourg from "@/assets/place-pictures/cafe-luxembourg.webp";
 import standardHotels from "@/assets/place-pictures/standard-hotels.webp";
+import tonyShafraziGallery from "@/assets/place-pictures/tony-shafrazi-gallery.webp";
 import blondAmbition from "@/assets/place-pictures/blond-ambition-world-tour.webp";
 import wigstock from "@/assets/place-pictures/wigstock.webp";
 import areaInvite from "@/assets/club-heads/area-ticket.webp";
@@ -1368,6 +1369,16 @@ export const PLACE_PICTURES: Record<string, PlacePicture> = {
     pos: "center 50%",
     credit: "Photo: Minnaert, public domain (Wikimedia Commons) - The Standard, Hollywood",
     href: "https://commons.wikimedia.org/wiki/File:StandardHotel04.jpg",
+  },
+  // Work tile on Tony Shafrazi's page (living people baseline, run 17 Dec 2026). The gallery of Keith Haring's first show
+  // (1982) and Warhol-Basquiat (1985) was at 163 Mercer Street (address printed on the 1985 poster, V&A
+  // record O1782299). No free photo of 163 itself: a Mercer St sign of the SoHo-Cast Iron Historic District. Runner-up
+  // (159-161 Mercer, the building next door, Beyond My Ken 2011 CC BY-SA) in the Mac archive "Pictures archive (17 Dec 2026)".
+  "tony-shafrazi-gallery": {
+    src: tonyShafraziGallery,
+    pos: "center 65%",
+    credit: "Photo: Kidfly182, September 2025, CC BY 4.0 (Wikimedia Commons), cropped - a Mercer Street sign in SoHo",
+    href: "https://commons.wikimedia.org/wiki/File:SoHo_Manhattan_September_2025_130.jpg",
   },
   // Work tile on Jose Xtravaganza's and Jean Paul Gaultier's pages (7 Dec 2026): Madonna in the Gaultier cone corset, 1990.
   "blond-ambition-world-tour": {
