@@ -605,7 +605,7 @@ export const LOCATIONS: Located[] = [
   { name: "Peru", lat: -9.19, lng: -75.0152, area: "Peru" },
   { name: "Atlanta", lat: 33.749, lng: -84.388, area: "Georgia" },
   { name: "Atlanta Limelight", lat: 33.846, lng: -84.37, area: "Atlanta" },
-  { name: "Rum Bottoms", lat: 26.1224, lng: -80.1373, area: "Fort Lauderdale" },
+  { name: "Rum Bottoms", lat: 25.9812, lng: -80.1484, area: "Hallandale", tip: "Became Peter Gatien's first Limelight; burned in 1980" },
   { name: "Houston", lat: 29.7604, lng: -95.3698, area: "Texas" },
   { name: "Dallas", lat: 32.7767, lng: -96.797, area: "Texas" },
   { name: "Texas Theatre", lat: 32.7434, lng: -96.8268, area: "Dallas" },
