@@ -563,7 +563,7 @@ export const MEMORIAM: Record<string, Memoriam> = {
         ["Directed by", "Quinn Whitney Wilson and Viridiana Lieberman"],
         ["Made with", "his sisters, Lisane Basquiat and Jeanine Heriveaux"],
         ["Out", "Tribeca 2026, then Netflix on 11 December 2026"],
-        ["Length", "95 minutes"],
+        ["Length", "99 minutes"],
         ["Also talking", "Al Diaz, his SAMO partner; Jennifer Goode, his girlfriend from Area; Jeffrey Wright, who played him in 1996"],
       ],
       cast: ["Kenny Scharf", "Michael Holman", "Fab 5 Freddy"],

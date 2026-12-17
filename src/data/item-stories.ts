@@ -91,7 +91,7 @@ const HAND: Record<string, ItemStory> = {
     facts: [
       { label: "Out", value: "Tribeca Festival 2026; on Netflix from 11 December 2026" },
       { label: "Directed by", value: "Quinn Whitney Wilson and Viridiana Lieberman" },
-      { label: "Length", value: "95 minutes" },
+      { label: "Length", value: "99 minutes" },
     ],
     inIt: [
       { name: "Jean-Michel Basquiat", note: "in archive interviews" },
