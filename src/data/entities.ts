@@ -247,6 +247,9 @@ export const STORY_PEOPLE = [
   // Batch 4, 16 Dec 2026
   "Jean Stein", "Jesse Malin", "Jimmy De Sana", "John Jesurun", "Jonathan Larson", "Jonathan Newhouse", "Kathy Acker",
   "Kelly Klein", "Larry Gagosian", "Lee Quiñones",
+  // Batch 5, 17 Dec 2026
+  "Lindsey Buckingham", "Lola Rocknrolla", "Luc Besson", "Max Ernst", "Michael Todd", "Monte Proser", "Norton Simon",
+  "Pat Hackett", "Paul Monroe", "Philippe Starck",
   // Lisa, 16 Dec 2026 (Basquiat thread: "Amina nosei"): Basquiat's first New York dealer, named in his story.
   "Annina Nosei",
   // Basquiat thread, 16 Dec 2026 (Lisa: "check in all people ... mentioned in that documentary"): people the Netflix film

@@ -5062,6 +5062,97 @@ export const MEMORIAM: Record<string, Memoriam> = {
     also: { heading: "Wrote about", names: ["Marcus Leatherdale"] },
     said: [],
   },
+  // Story-name pages batch 5 (daily run 17 Dec 2026). No guest names any of them on the show (all 63 transcripts searched;
+  // the "Michael Todd room" the guests talk about is the Palladium room, its own page), so no quote walls.
+  // Max Ernst - Wikipedia "Max Ernst" (read 17 Dec 2026). Named in our Luciano Anselmino story (shown at Il Fauno).
+  "max-ernst": {
+    born: "1891",
+    died: "1976",
+    diedLine: "Died 1 April 1976 in Paris, aged 84",
+    story:
+      "The German painter who started Dada in Cologne and went on to be one of the first Surrealists. Luciano Anselmino showed him at his gallery in Turin, alongside Duchamp and Warhol.",
+    timeline: [
+      ["1891", "Born in Brühl, near Cologne, on 2 April"],
+      ["1919", "Starts the Cologne Dada group"],
+      ["1925", "Invents frottage, pictures made from pencil rubbings"],
+      ["1942", "Married to Peggy Guggenheim in New York, until 1946"],
+      ["1946", "Marries the painter Dorothea Tanning"],
+      ["1954", "The Grand Prize for painting at the Venice Biennale"],
+      ["1968", "Luciano Anselmino shows him at Galleria Il Fauno in Turin"],
+      ["1976", "Dies in Paris on 1 April, the day before his 85th birthday"],
+    ],
+    liftedUp: [],
+    rooms: ["Paris"],
+    also: { heading: "Shown with", names: ["Luciano Anselmino", "Marcel Duchamp", "Man Ray"] },
+    said: [],
+  },
+  // Michael Todd - Wikipedia "Mike Todd" (read 17 Dec 2026). Named in our Colleen Weinstein story (the Michael Todd Room at
+  // Palladium, named after his seal).
+  "michael-todd": {
+    born: "1907",
+    died: "1958",
+    diedLine: "Died 22 March 1958 in a plane crash near Grants, New Mexico, aged 50",
+    aka: "Avrom Hirsch Goldbogen",
+    story:
+      "The Broadway showman who made Around the World in 80 Days and married Elizabeth Taylor. Palladium's VIP room upstairs is named after him: Colleen Weinstein found his seal in a desk drawer in the old Academy of Music.",
+    timeline: [
+      ["1907", "Born Avrom Hirsch Goldbogen in Minneapolis on 22 June"],
+      ["1939", "The Hot Mikado on Broadway"],
+      ["1943-45", "Something for the Boys, Mexican Hayride and Up in Central Park"],
+      ["1955", "His widescreen Todd-AO process opens with Oklahoma!"],
+      ["1956", "Around the World in 80 Days, Best Picture at the Oscars"],
+      ["1957", "Marries Elizabeth Taylor"],
+      ["1958", "Dies when his plane crashes in New Mexico on 22 March, aged 50"],
+      ["1985", "Palladium opens with the Michael Todd Room upstairs, named after his seal"],
+    ],
+    liftedUp: [],
+    rooms: ["Michael Todd Room", "Broadway"],
+    also: { heading: "Married to", names: ["Elizabeth Taylor"] },
+    said: [],
+  },
+  // Monte Proser - IMDb biography (read 17 Dec 2026); Find a Grave "Monte Proser (1904-1973)"; the death in October 1973 from
+  // IMDb's marriage dates. Named in our Copacabana story.
+  "monte-proser": {
+    born: "1904",
+    died: "1973",
+    diedLine: "Died in October 1973",
+    story:
+      "The press agent turned nightclub man who opened the Copacabana by Central Park in 1940. He stood out front; Frank Costello's money stood behind him.",
+    timeline: [
+      ["1904", "Born in England"],
+      ["1930s", "Press agent for Mary Pickford, Walt Disney and Flo Ziegfeld; opens the Beachcomber clubs"],
+      ["10 Nov 1940", "Opens the Copacabana at 10 East 60th Street, with Frank Costello's money behind it"],
+      ["1945", "Marries Jane Ball, a Copacabana dancer"],
+      ["1958", "Produces Jayne Mansfield's Tropicana Holiday in Las Vegas"],
+      ["1973", "Dies in October"],
+    ],
+    liftedUp: [],
+    rooms: ["Copacabana"],
+    also: { heading: "Behind the Copa", names: ["Frank Costello", "Jayne Mansfield"] },
+    said: [],
+  },
+  // Norton Simon - Wikipedia "Norton Simon" (read 17 Dec 2026); the 1973 Halston sale from our Halston page. Named in our
+  // Halston story.
+  "norton-simon": {
+    born: "1907",
+    died: "1993",
+    diedLine: "Died 2 June 1993 in Los Angeles, of pneumonia, aged 86",
+    story:
+      "The Californian tycoon who built Hunt Foods into Norton Simon Inc., bought Halston's company and his name in 1973, and left one of America's great art collections to a museum in Pasadena.",
+    timeline: [
+      ["1907", "Born in Portland, Oregon, on 5 February"],
+      ["1927", "Buys a bankrupt orange-juice bottler, the start of Hunt Foods"],
+      ["1968", "Merges Hunt, McCall's and Canada Dry into Norton Simon Inc."],
+      ["1971", "Marries the actress Jennifer Jones"],
+      ["1973", "Buys Halston's company and his name"],
+      ["1974", "The Pasadena Art Museum becomes the Norton Simon Museum"],
+      ["1993", "Dies in Los Angeles on 2 June, aged 86"],
+    ],
+    liftedUp: [],
+    rooms: ["Pasadena"],
+    also: { heading: "Bought the name", names: ["Halston"] },
+    said: [],
+  },
 };
 
 // Lisa, 5 Nov 2026: never more than 2 quotes from the same person on one In memoriam page.
