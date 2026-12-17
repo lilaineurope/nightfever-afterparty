@@ -75,8 +75,18 @@ export type Memoriam = {
   /** A designer look made for them, shown with REAL photos only (Lisa, 13 Dec 2026, Marlene Dietrich: "include elektrocouture
    *  marlene dress"): a heading, a few lines of its story (names link) and the pictures, each a file in src/assets/music-pictures
    *  with its caption and credit - the same prints and big view as "<first> in pictures" on music pages. */
+  /** A new film about them (Lisa, 16 Dec 2026, Jean-Michel Basquiat: "there is a new basquiat documentary, I expect lots of
+   *  people watching it on Netflix and then search for references"): its own box under the dates and story - what it is,
+   *  the facts, who talks in it (their pages) and the trailer, loaded only on play - linking the film's Library page `slug`. */
+  film?: { slug?: string; kicker: string; title: string; text: string; facts: [string, string][]; cast: string[]; trailer: { id: string; title: string } };
   /** "<first>'s looks" (Lisa, 13 Dec 2026, Leigh Bowery): the lookbook box, LooksBox in src/components/looks-box.tsx. */
   looks?: MemoriamLook[];
+  /** "<first> in pictures" (Lisa, 17 Dec 2026, Basquiat: "can we do a picture gallery of basquiat"): free photos only (public
+   *  domain or Creative Commons, each credited), files in src/assets/music-pictures; a press opens one big. */
+  pictures?: MusicPicture[];
+  /** "<first>'s paintings" (Lisa, 17 Dec 2026, Basquiat: "a gallery of his work"): typed museum wall labels, no pictures - the
+   *  paintings are under copyright. `link` = the museum's own page for it (it shows the picture), only pages that load. */
+  paintings?: { title: string; year: string; where: string; text: string; link?: [string, string] }[];
   look?: {
     heading: string;
     text: string;
@@ -486,27 +496,84 @@ export const MEMORIAM: Record<string, Memoriam> = {
     ],
     wikidata: "https://www.wikidata.org/wiki/Q3337971",
   },
+  // Jean-Michel Basquiat's special page (Lisa, 16 Dec 2026: "make a really good page for basquiat"; then "there is a new
+  // basquiat documentary, I expect lots of people watching it on Netflix and then search for references"). Facts: Wikipedia
+  // (Jean-Michel Basquiat, Gray (band), Michael Holman (filmmaker)); Netflix Tudum, Tribeca, The Art Newspaper, Wallpaper,
+  // RogerEbert.com and Colossal on the 2026 film (Dec 2026); Interview magazine (Jennifer Goode, 2017; "Basquiat at Area" oral
+  // history). Quotes from the episode transcripts; max 2 per person.
   "jean-michel-basquiat": {
     born: "1960",
     died: "1988",
-    diedLine: "Died 12 August 1988 in New York, aged 27",
+    diedLine: "Died 12 August 1988 at 57 Great Jones Street, New York, aged 27",
     aka: "SAMO",
+    // Typed labels only: the paintings are the estate's copyright. Owners from Wikipedia's list of his paintings and the
+    // museums' own pages (read 17 Dec 2026).
+    paintings: [
+      { title: "Untitled", year: "1981", where: "The Broad, Los Angeles", text: "A huge head with its insides showing, from the year he went from SAMO on the walls to the galleries.", link: ["The Broad", "https://www.thebroad.org/art/jean-michel-basquiat/untitled"] },
+      { title: "Irony of Negro Policeman", year: "1981", where: "Private collection", text: "A Black policeman boxed in by his own uniform: one of his first paintings about the police." },
+      { title: "Untitled", year: "1982", where: "Yusaku Maezawa", text: "The skull on blue that sold for $110.5 million at Sotheby's in May 2017, then the most ever paid for a work by an American artist." },
+      { title: "Obnoxious Liberals", year: "1982", where: "The Broad, Los Angeles", text: "Painted the year of his first New York solo show, in Annina Nosei's gallery.", link: ["The Broad", "https://www.thebroad.org/art/jean-michel-basquiat/obnoxious-liberals"] },
+      { title: "Hollywood Africans", year: "1983", where: "Whitney Museum of American Art, New York", text: "Jean-Michel with his friends Rammellzee and Toxic, from the winter they spent in Los Angeles.", link: ["the Whitney", "https://whitney.org/collection/works/453"] },
+      { title: "Horn Players", year: "1983", where: "The Broad, Los Angeles", text: "Charlie Parker and Dizzy Gillespie, the bebop players he loved.", link: ["The Broad", "https://www.thebroad.org/art/jean-michel-basquiat/horn-players"] },
+      { title: "Defacement (The Death of Michael Stewart)", year: "1983", where: "Nina Clemente", text: "Painted on the wall of Keith Haring's studio after Michael Stewart died in police custody in September 1983." },
+      { title: "Riding with Death", year: "1988", where: "Private collection", text: "One of his last paintings, from the year he died." },
+    ],
+    // Free photos only (Wikimedia Commons, licences read 17 Dec 2026): his paintings and most photos of him are under copyright.
+    pictures: [
+      { file: "jean-michel-basquiat-warhol-bischofberger-clemente-1984.webp", caption: "With Andy Warhol, his dealer Bruno Bischofberger and Francesco Clemente in New York, 15 September 1984, the year the three painters made the collaborations", credit: "Galerie Bruno Bischofberger, CC BY-SA 4.0, via Wikimedia Commons" },
+      { file: "jean-michel-basquiat-1984.webp", caption: "Jean-Michel in New York, September 1984", credit: "Galerie Bruno Bischofberger, CC BY-SA 4.0, via Wikimedia Commons" },
+      { file: "jean-michel-basquiat-passport-1986.webp", caption: "His passport, issued in March 1986, with his signature", credit: "public domain, via Wikimedia Commons" },
+      { file: "jean-michel-basquiat-beat-bop-sleeve.webp", record: "Beat Bop", caption: "The sleeve he drew for the record he produced for Rammellzee and K-Rob, on his own label Tartown, 1983", credit: "Cover Art Archive (the record's sleeve)" },
+      { file: "jean-michel-basquiat-57-great-jones-street.webp", caption: "57 Great Jones Street in NoHo, the former stable he rented from Andy Warhol and lived and worked in from 1983 until he died there in 1988", credit: "Flintmichigan, CC BY-SA 4.0, via Wikimedia Commons (2016)" },
+      { file: "jean-michel-basquiat-great-jones-plaque.webp", caption: "The plaque on 57 Great Jones Street: he lived and worked here from 1983 to 1988", credit: "Kidfly182, CC BY-SA 4.0, via Wikimedia Commons (2021)" },
+      { file: "jean-michel-basquiat-grave-green-wood.webp", caption: "His grave at Green-Wood Cemetery in Brooklyn, with what visitors leave on it", credit: "Lthomas2, CC BY-SA 4.0, via Wikimedia Commons (2015)" },
+      { file: "jean-michel-basquiat-family-tribeca-2026.webp", caption: "His sister Jeanine Heriveaux with family at the Tribeca premiere of the Netflix film Jean-Michel Basquiat, June 2026", credit: "CaseyJNewell, CC BY-SA 4.0, via Wikimedia Commons" },
+    ],
     story:
-      "Started as SAMO, spraying walls downtown, and was at the Mudd Club almost every night. Within a few years he was painting for Mary Boone and side by side with Warhol, and his paintings hung in Palladium's Michael Todd Room.",
+      "Brooklyn kid who sprayed SAMO lines across SoHo with Al Diaz, danced at the Mudd Club most nights and played in the noise band Gray with Michael Holman. By 21 he was in Documenta, by 25 he was painting side by side with Warhol, DJing his birthday at Area and hanging in Palladium's Michael Todd Room. He died at 27.",
     timeline: [
-      ["1960", "Born in Brooklyn"],
-      ["1977", "Writes SAMO on walls around SoHo and the Lower East Side"],
-      ["1979", "A regular at the Mudd Club, and in the band Gray"],
-      ["1982", "Solo shows at the Fun Gallery and with Larry Gagosian in Los Angeles"],
-      ["1984", "Joins Mary Boone's gallery"],
-      ["1985", "Shows paintings made with Andy Warhol at Tony Shafrazi, and his work hangs in Palladium's Michael Todd Room"],
-      ["1988", "Dies in his Great Jones Street studio, aged 27"],
+      ["1960", "Born 22 December in Park Slope, Brooklyn"],
+      ["1978", "Starts SAMO with Al Diaz: cryptic lines sprayed on walls around SoHo and the Lower East Side"],
+      ["1979", "Meets Michael Holman at the Canal Zone party in April; they start the band Gray. On Glenn O'Brien's TV Party"],
+      ["1979", "A Mudd Club regular, always on the dance floor and at the DJ booth, as Richard Boch remembers"],
+      ["1980", "Paints a wall at the first Danceteria, as Rudolf Piper tells it; in the Times Square Show; films Downtown 81"],
+      ["1981", "In Diego Cortez's New York/New Wave show at MoMA PS1; SAMO is on the poster of the Beyond Words show at the Mudd Club in April, which Fab 5 Freddy curated; the DJ in Blondie's Rapture video"],
+      ["1981", "Rene Ricard's essay about him in Artforum makes his name"],
+      ["1982", "First New York solo show, in Annina Nosei's gallery, where he paints in the basement; Documenta in Kassel at 21, the Fun Gallery in November, then Larry Gagosian in Los Angeles"],
+      ["1983", "Produces Beat Bop with Rammellzee and K-Rob and draws its sleeve; paints Defacement after the death of Michael Stewart"],
+      ["1984", "First show with Mary Boone; meets Jennifer Goode, Eric Goode's sister, at Area"],
+      ["1985", "Warhol and Basquiat's Paintings at Tony Shafrazi in September, the boxing-gloves poster; his 25th birthday at Area in December, where he DJs"],
+      ["1985", "His paintings hang in Palladium's Michael Todd Room"],
+      ["1988", "Dies 12 August at 57 Great Jones Street, aged 27; the memorial is at Saint Peter's Church on 3 November"],
+      ["1996", "Julian Schnabel's film Basquiat, from a story by Michael Holman"],
+      ["2010", "Tamra Davis's film about him, made from her own 1980s footage of him"],
+      ["2017", "A 1982 skull painting sells for $110.5 million; Sara Driver's Boom for Real"],
+      ["2022", "King Pleasure, the show his sisters made, opens in Chelsea"],
+      ["2026", "Jean-Michel Basquiat, the film made with his sisters, on Netflix from 11 December"],
     ],
     liftedUp: [],
-    rooms: ["Mudd Club", "Club 57", "Fun Gallery", "Palladium"],
+    rooms: ["Mudd Club", "Area", "Club 57", "Danceteria", "Palladium", "Michael Todd Room", "Fun Gallery", "Tony Shafrazi Gallery"],
+    // The new film (Lisa, 16 Dec 2026): who talks in it and the trailer, so people coming from Netflix find their way round.
+    film: {
+      slug: "jean-michel-basquiat-2026-film",
+      kicker: "New on Netflix · 11 December 2026",
+      title: "Jean-Michel Basquiat (2026)",
+      text: "The first film about Jean-Michel made with his sisters, Lisane Basquiat and Jeanine Heriveaux, who run his estate: his Brooklyn childhood, SAMO, Gray, the Mudd Club years and Warhol, told by family and friends, with notebooks and paintings never shown before.",
+      facts: [
+        ["Directed by", "Quinn Whitney Wilson and Viridiana Lieberman"],
+        ["Made with", "his sisters, Lisane Basquiat and Jeanine Heriveaux"],
+        ["Out", "Tribeca 2026, then Netflix on 11 December 2026"],
+        ["Length", "99 minutes"],
+        ["Also talking", "Al Diaz, his SAMO partner; Jennifer Goode, his girlfriend from Area; Jeffrey Wright, who played him in 1996"],
+      ],
+      cast: ["Kenny Scharf", "Michael Holman", "Fab 5 Freddy"],
+      trailer: { id: "eLuySKwDvhM", title: "Jean-Michel Basquiat, official trailer (Netflix)" },
+    },
+    also: { heading: "In the AFTERPARTY", names: ["Eric Goode", "Richard Boch", "Brad Gooch", "Joey Arias"] },
     // On film (Lisa, 13 Dec 2026: "combine 'xxx work' of people with a video box next to it, like we did with marlene. apply
-    // to all"): work beside On film. Embeddable, checked with YouTube oEmbed 13 Dec 2026.
+    // to all"): work beside On film. Embeddable, checked with YouTube oEmbed 13 Dec 2026; the Netflix trailer 16 Dec 2026.
     videos: [
+      { id: "eLuySKwDvhM", title: "Jean-Michel Basquiat (Netflix, 2026) - the trailer" },
       { id: "WivuRBy2930", title: "Jean-Michel on graffiti (1983)" },
       { id: "5k0qMxpeUSI", title: "Jean-Michel interviewed in 1985" },
       { id: "ED1fL1YpPEs", title: "A rare Jean-Michel Basquiat interview (1986)" },
@@ -518,16 +585,129 @@ export const MEMORIAM: Record<string, Memoriam> = {
     playlist: "https://www.youtube.com/playlist?list=PLSC51DC86kLk",
     workVideos: {
       "Downtown 81": "pZ6qzDnQzGI",
+      "Jean-Michel Basquiat (2026 film)": "eLuySKwDvhM",
     },
     said: [
-      { episode: "s02e11", who: "Richard Boch", time: "00:24:16", quote: "He was another one of those kids. They were still teenagers then. He was a sweet kid. He was always on the dance floor, always at the DJ booth asking what they were playing." },
+      { episode: "s02e11", who: "Richard Boch", time: "00:24:16", context: "At the Mudd Club", quote: "He was another one of those kids. They were still teenagers then. He was a sweet kid. He was always on the dance floor, always at the DJ booth asking what they were playing." },
+      { episode: "s05e05", who: "Brad Gooch", time: "00:28:47", context: "How Keith Haring found out who SAMO was", quote: "This kid comes up to him and says, can you get me in past the security guard? Because I'm not a student. When Keith comes out of class, all the halls have been covered with these crowns and cars and cryptic lines of poetry. And he realizes that was the guy who's doing SAMO." },
+      { episode: "s01e10", who: "Joey Arias", time: "00:30:17", context: "Selling his cards on the street", quote: "I remember him walking around trying to sell the little cards he scribbled. I thought, $20 is like a week's worth of food, man. I did buy one eventually." },
       { episode: "s02e11", who: "Richard Boch", time: "00:24:38", quote: "We would bum-rush him out the door because he was spray painting the bathroom. He would come back the next day with a sad face with a little smirk attached to it. We would let him back in." },
-      { episode: "s01e10", who: "Joey Arias", time: "00:30:17", quote: "I remember him walking around trying to sell the little cards he scribbled. I thought, $20 is like a week's worth of food, man. I did buy one eventually." },
-      { episode: "s01e10", who: "Joey Arias", time: "00:30:59", quote: "He was very bold about it. He didn't care. Anybody who looked like they had money, he just walked up." },
-      { episode: "s03e06", who: "Eric Goode", time: "00:06:04", quote: "That show probably had 50 artists. The notable ones today were Jean-Michel Basquiat and Keith Haring and Kenny Scharf." },
-      { episode: "s01e06", who: "Waltpaper", time: "00:27:03", quote: "I was 18 years old. My idols were Robert Mapplethorpe and Jean-Michel Basquiat." },
+      { episode: "s01e07", who: "Rudolf Piper", time: "00:20:17", context: "The first Danceteria", quote: "Jean-Michel Basquiat painted a wall inside the club. But I wanted him just to paint a wall, and it started to become artistic, and I fired him." },
+      { episode: "s05e05", who: "James St. James", time: "00:49:26", context: "Warhol and Basquiat at Tony Shafrazi, 1985", quote: "This Tony Shafrazi show, where it's Warhol and Basquiat and they do the boxing thing - I was there. In my mind, it was the most fabulous thing I'd ever seen." },
+      { episode: "s04e07", who: "Randy Barbato", time: "00:29:53", context: "Palladium", quote: "Andy was the bridge. As great as Area was, the Palladium took it to the nth degree, where you had the Michael Todd Room with those Jean-Michel Basquiats." },
+      { episode: "s03e06", who: "Eric Goode", time: "00:34:30", context: "The end of the 80s", quote: "Everyone was dying. I was going to more funerals than I ever attended in my life. I was there with Jean-Michel the night he died, actually." },
+      { episode: "s05e05", who: "Brad Gooch", time: "00:51:00", context: "Basquiat and Keith Haring", quote: "They become kind of frenemies. But they always have a feeling for each other. And Haring gave a eulogy at Jean-Michel's memorial that was really beautiful." },
+      { episode: "s01e02", who: "Michael Musto", time: "00:49:32", more: true, quote: "The artists overnight were Keith Haring, Kenny Scharf, Jean-Michel Basquiat. I think Basquiat is going to eventually be the most famous artist who ever lived." },
+      { episode: "s01e10", who: "Joey Arias", time: "00:30:59", more: true, quote: "He was very bold about it. He didn't care. Anybody who looked like they had money, he just walked up." },
+      { episode: "s03e06", who: "Eric Goode", time: "00:06:04", more: true, context: "The Lower Manhattan Drawing Show at the Mudd Club", quote: "That show probably had 50 artists. The notable ones today were Jean-Michel Basquiat and Keith Haring and Kenny Scharf." },
+      { episode: "s04e07", who: "Trey Speegle", time: "00:33:04", more: true, quote: "I remember I was going to the Jean-Michel Warhol show, their double show at Shafrazi, and I went with Ann Magnuson." },
+      { episode: "s04e09", who: "Susan Seidelman", time: "00:03:20", more: true, context: "Tagging yourself", quote: "Even like Basquiat, when he would write SAMO on the sidewalks. That was a way of tagging yourself: here's my name or here's my symbol. I exist, pay attention." },
+      { episode: "s01e06", who: "Waltpaper", time: "00:27:03", more: true, quote: "I was 18 years old. My idols were Robert Mapplethorpe and Jean-Michel Basquiat." },
     ],
     wikidata: "https://www.wikidata.org/wiki/Q155407",
+  },
+  // People the Netflix Basquiat film (2026) shows (Basquiat thread, 16 Dec 2026). No guest names them on the show (all 63
+  // transcripts searched), so no quote walls.
+  // Michael Stewart - Wikipedia "Death of Michael Stewart" (read 16 Dec 2026). Facts only, as the court record has them.
+  "michael-stewart": {
+    born: "1958",
+    died: "1983",
+    diedLine: "Died 28 September 1983 in New York, after 13 days in a coma that followed his arrest by transit police, aged 25",
+    story:
+      "A young artist and model, a Pratt student who worked at the Pyramid Club, as his girlfriend Suzanne Mallouk tells it. Transit police arrested him at the First Avenue subway station in September 1983, saying he was writing graffiti; he went into a coma and died 13 days later. Jean-Michel Basquiat painted Defacement for him, and Keith Haring painted him too.",
+    timeline: [
+      ["1958", "Born 9 May"],
+      ["Early 1980s", "Studies at Pratt, models, makes art, and works at the Pyramid Club with Suzanne Mallouk, as she tells it"],
+      ["1983", "Arrested at the First Avenue station early on 15 September; dies on 28 September without waking"],
+      ["1983", "Basquiat paints Defacement (The Death of Michael Stewart) on a wall of Keith Haring's studio"],
+      ["1985", "Keith Haring's painting Michael Stewart - USA for Africa"],
+      ["1985", "On 24 November an all-white jury acquits the six officers"],
+      ["2019", "The Guggenheim shows Basquiat's Defacement"],
+      ["2026", "His story is in Netflix's Jean-Michel Basquiat film"],
+    ],
+    liftedUp: [],
+    rooms: ["Pyramid Club", "Pratt Institute"],
+    also: { heading: "Painted for him", names: ["Jean-Michel Basquiat", "Keith Haring"] },
+    said: [],
+  },
+  // Rammellzee - Wikipedia "Rammellzee" and "Beat Bop" (read 16 Dec 2026).
+  rammellzee: {
+    born: "1960",
+    died: "2010",
+    diedLine: "Died 28 June 2010 in New York, of heart disease, aged 49",
+    wikidata: "https://www.wikidata.org/wiki/Q327840", // via DBpedia's sameAs (search pages, 17 Dec 2026)
+    story:
+      "A graffiti writer, painter and rapper from Far Rockaway, Queens, who turned letters into armoured warriors and called it Gothic Futurism. Beat Bop, his 1983 record against K-Rob, was produced by Jean-Michel Basquiat in a sleeve Basquiat drew.",
+    timeline: [
+      ["1960", "Born 15 December in Far Rockaway, Queens"],
+      ["Late 1970s", "Paints subway trains and works out Gothic Futurism, a war of letters against the alphabet"],
+      ["1982", "In Charlie Ahearn's Wild Style"],
+      ["1983", "Beat Bop with K-Rob, produced by Jean-Michel Basquiat; it becomes the theme of Style Wars"],
+      ["1980s-1990s", "The Battle Station, his Tribeca loft at 46 Laight Street, full of his Letter Racers and suits"],
+      ["2010", "Dies in New York on 28 June, aged 49"],
+      ["2018", "Racing for Thunder, his retrospective at Red Bull Arts New York"],
+    ],
+    liftedUp: [],
+    rooms: ["Tribeca", "Far Rockaway"],
+    also: { heading: "Beat Bop with", names: ["Jean-Michel Basquiat", "Al Diaz"] },
+    said: [],
+  },
+  // Glenn O'Brien - Wikipedia "Glenn O'Brien" and "TV Party" (read 16 Dec 2026).
+  "glenn-o-brien": {
+    born: "1947",
+    died: "2017",
+    diedLine: "Died 7 April 2017 in New York, of complications of pneumonia, aged 70",
+    wikidata: "https://www.wikidata.org/wiki/Q5569032", // via DBpedia's sameAs (search pages, 17 Dec 2026)
+    story:
+      "A writer from Cleveland who was one of the first editors of Andy Warhol's Interview, made the public-access show TV Party with Chris Stein, and wrote Downtown 81 for Jean-Michel Basquiat to star in. Later he edited Madonna's Sex and was GQ's Style Guy.",
+    timeline: [
+      ["1947", "Born 2 March in Cleveland, Ohio"],
+      ["1972", "Managing editor of Andy Warhol's Interview, until 1973; he comes back as editor more than once"],
+      ["1978", "TV Party starts on public-access cable, with Chris Stein of Blondie; it runs to 1982"],
+      ["1980", "Writes New York Beat for Jean-Michel Basquiat to star in; it comes out in 2000 as Downtown 81"],
+      ["1992", "Edits Madonna's Sex"],
+      ["2000s", "GQ's Style Guy, answering readers' questions on how to dress"],
+      ["2010", "Co-writes a big book on Basquiat"],
+      ["2017", "Dies in New York on 7 April, aged 70"],
+    ],
+    liftedUp: ["Jean-Michel Basquiat"],
+    rooms: ["Interview magazine", "GQ"],
+    also: { heading: "On TV Party", names: ["Chris Stein", "Debbie Harry", "David Byrne", "Klaus Nomi", "Fab 5 Freddy"] },
+    said: [],
+  },
+  // Diego Cortez (Lisa, 16 Dec 2026, Basquiat thread: "Diego gortez"). Facts: Wikipedia "Diego Cortez" (born James Allan
+  // Curtis 30 Sep 1946, Geneva IL; Mudd Club 1978 with Steve Mass and Anya Phillips; New York/New Wave at P.S. 1 1981; died
+  // June 2021 in Burlington NC, kidney failure, 74 - the article gives 20 and 21 June, so the page says June), the Brooklyn
+  // Rail tribute (Sept 2021: Colab, Times Square Show 1980, The Pressure to Paint 1982, New Orleans Museum of Art) and NOMA's
+  // obituary. Quotes: S2E11 + S4E7 transcripts, the only two times a guest names him. Video = his own Jukebox pick (S4E7).
+  "diego-cortez": {
+    born: "1946",
+    died: "2021",
+    diedLine: "Died in June 2021 in Burlington, North Carolina, of kidney failure, aged 74",
+    story:
+      "An artist from Illinois who came to New York in 1973, took the name Diego Cortez and became one of downtown's great connectors: a founder of the Colab artists' group and, with Steve Mass and Anya Phillips, of the Mudd Club. In 1981 his New York/New Wave show at MoMA PS1 hung Jean-Michel Basquiat's paintings in front of the whole art world, and he stayed close to Basquiat's work for the rest of his life.",
+    timeline: [
+      ["1946", "Born James Allan Curtis on 30 September in Geneva, Illinois"],
+      ["1973", "A master's from the School of the Art Institute of Chicago, then New York, as Diego Cortez; studio assistant to Vito Acconci and Dennis Oppenheim"],
+      ["Late 1970s", "One of the young artists behind Colab"],
+      ["1978", "Opens the Mudd Club with Steve Mass and Anya Phillips; Private Elvis, his book of Elvis photographs found in Germany; New York adviser on Brian Eno's No New York"],
+      ["1980", "In Colab's Times Square Show"],
+      ["1981", "Curates New York/New Wave at MoMA PS1, with Jean-Michel Basquiat's paintings at its heart"],
+      ["1982", "The Pressure to Paint at the Marlborough Gallery; Madonna asks him to be her manager, and he says no"],
+      ["1987", "Gets Trey Speegle's Andy Warhol memorial posters to Andy's brother, as Trey tells it; the poster becomes the model for Andy's grave"],
+      ["Later years", "Curates photography at the New Orleans Museum of Art, then runs the Partobject gallery in North Carolina with his sister"],
+      ["2014", "Traumdeutung, his own album"],
+      ["2017", "Talks about Basquiat at the Barbican's Boom for Real show in London"],
+      ["2021", "Dies in June in Burlington, North Carolina, aged 74"],
+    ],
+    liftedUp: ["Jean-Michel Basquiat"],
+    rooms: ["Mudd Club", "MoMA PS1"],
+    also: { heading: "The Mudd Club founders", names: ["Steve Mass", "Anya Phillips"] },
+    said: [
+      { episode: "s02e11", who: "Richard Boch", time: "00:22:39", context: "Richard on who signed the Mudd Club lease", quote: "He signed the lease with Steve Mass when they were looking for a space. He, Anya Phillips and Diego Cortez, his co-founders in the Mudd Club, and who really were just sort of muses to Steve. Steve's money opened up the Mudd Club and it was really Steve's club." },
+      { episode: "s04e07", who: "Trey Speegle", time: "00:56:14", context: "Trey on the Andy Warhol memorial poster he made in 1987", quote: "So I found out later that Diego Cortez had been given some posters, and he gave them to Andy's brother, and Andy's brother gave it to the gravestone maker. So that poster was the template for his grave. And it's the same size." },
+    ],
+    videos: [{ id: "5pNTs2Yr4Vo", title: "Barbican Meets: Diego Cortez at Basquiat: Boom for Real" }],
   },
   // Leigh Bowery's special page (Lisa, 13 Dec 2026: "let's make a really good side for leigh bowery, collect all looks,
   // projects, parties everything you can find"). Facts: Wikipedia (Leigh Bowery); Tate Modern, Leigh Bowery! exhibition guide
@@ -1944,6 +2124,282 @@ export const MEMORIAM: Record<string, Memoriam> = {
       { id: "FaQ6ZlGR11U", title: "Salvador and Gala Dalí interviewed" },
       { id: "klkUiEQ4bb0", title: "The strangest love story in the history of art: Gala and Dalí" },
     ],
+  },
+  // In memoriam round 2, batch 4 (15 Dec 2026, daily run). A–Z pages turned into In memoriam pages, keeping what was on
+  // them. Facts: Wikipedia, read 15 Dec 2026; Gabriel Trupin: San Francisco Chronicle, 23 Jun 2016, and IMDb.
+  // Quotes: the episode transcripts, max 2 per person.
+  "tina-turner": {
+    born: "1939",
+    died: "2023",
+    diedLine: "Died 24 May 2023 at home in Küsnacht, Switzerland, aged 83",
+    aka: "Anna Mae Bullock",
+    first: "Tina",
+    story:
+      "The singer born Anna Mae Bullock in Tennessee, who left Ike in 1976 and came back on her own with Private Dancer. Michael Schmidt made her a crystal dress she first turned down, until Herb Ritts said he would pay for it, and then she loved it. His love for her goes back to Kansas City, where at 16 he put up posters all over town for her Topeka show in exchange for two tickets.",
+    timeline: [
+      ["1939", "Born Anna Mae Bullock on 26 November in Brownsville, Tennessee"],
+      ["1960s", "Lead singer of the Ike & Tina Turner Revue"],
+      ["1971", "Proud Mary"],
+      ["1976", "Leaves Ike in July"],
+      ["Early 1980s", "On a small tour after leaving Ike; 16-year-old Michael Schmidt makes posters for her Topeka show and gets two tickets"],
+      ["1984", "Private Dancer and What's Love Got to Do with It"],
+      ["1990s", "Michael Schmidt's crystal dress, photographed by Herb Ritts"],
+      ["2013", "Becomes a Swiss citizen"],
+      ["2023", "Dies on 24 May at home in Küsnacht, Switzerland, aged 83"],
+    ],
+    liftedUp: ["Michael Schmidt", "Herb Ritts"],
+    rooms: [],
+    also: { heading: "Around her", names: ["Cher", "Ike Turner", "Larry Tee", "Nelson Sullivan"] },
+    said: [
+      { episode: "s02e06", who: "Michael Schmidt", time: "00:30:36", context: "Michael on the Herb Ritts picture she signed for him", quote: "She signed it. She said, Michael, a great body deserves a great dress. Love Tina. And she's so right." },
+      { episode: "s02e06", who: "Michael Schmidt", time: "00:29:37", context: "The crystal dress she didn't want at first", quote: "We told Tina about it and she said, oh, no, I don't want to do that. I've done a million of those. So Herb took me aside and he said, listen, just do it. I will pay for it. I believe in you." },
+    ],
+    videos: [{ id: "VthniDxdNNM", title: "From the archives: Tina Turner on a life of suffering and triumph" }],
+  },
+  "brigid-berlin": {
+    born: "1939",
+    died: "2020",
+    diedLine: "Died 17 July 2020 in Manhattan, aged 80",
+    aka: "Brigid Polk",
+    first: "Brigid",
+    story:
+      "The daughter of Hearst chairman Richard E. Berlin who became one of Andy Warhol's closest superstars, and who taped and photographed everything. Her phone calls with Andy became the play Pork, with Cherry Vanilla in the part based on her; Jayne County says she was furious that her private talks about her mother were used. Years later Cherry met her doing needlepoint at a charity event, a fine Upper East Side lady.",
+    timeline: [
+      ["1939", "Born on 6 September in Manhattan, daughter of Hearst chairman Richard E. Berlin"],
+      ["1966", "Chelsea Girls"],
+      ["1971", "Pork, made from her taped phone calls with Andy, plays La MaMa and then London"],
+      ["1972", "Her tape of the Velvet Underground comes out as Live at Max's Kansas City"],
+      ["1975", "Starts at Interview magazine, transcribing tapes, until long after Andy's death"],
+      ["1987", "In the front pew at Andy Warhol's memorial"],
+      ["1998", "A small part in John Waters's Pecker"],
+      ["2020", "Dies on 17 July in Manhattan, aged 80"],
+    ],
+    liftedUp: ["Andy Warhol"],
+    rooms: ["Max's Kansas City"],
+    also: { heading: "Around her", names: ["Pork", "Cherry Vanilla", "Jayne County", "Tony Ingrassia", "Viva", "Interview magazine"] },
+    said: [
+      { episode: "s03e05", who: "Cherry Vanilla", time: "00:41:15", context: "Cherry played the Pork part based on her", quote: "When I met her years later and she was doing her needlepoint at a charity event, I was like, my God, she's a fine Upper East Side lady. But she had been wild, of course, in the Warhol days." },
+      { episode: "s02e02", who: "Jayne County", time: "00:25:39", context: "Fenton asks if Brigid was angry about Pork", quote: "She was furious. He'd taken a whole bunch of conversations with her talking about her mother. He'd taken all her private conversations." },
+    ],
+    videos: [
+      { id: "sM7irUBlP3s", title: "Brigid Berlin | Artifacts" },
+      { id: "_d7KNUnJF4o", title: "Pie in the Sky: The Brigid Berlin Story (trailer)" },
+    ],
+  },
+  "gabriel-trupin": {
+    born: "1969",
+    died: "1995",
+    diedLine: "Died in 1995 of AIDS, aged 26",
+    first: "Gabriel",
+    story:
+      "The San Francisco dancer on Madonna's Blond Ambition tour. In Truth or Dare, Luis Xtravaganza Camacho dared Slam to kiss him, and that kiss became, as Luis puts it, a watershed moment and the bane of Gabriel's existence. He had asked Madonna not to use it; he and two other dancers later sued over the film and settled. He died before the dancers told their story again in Strike a Pose.",
+    timeline: [
+      ["1969", "Born"],
+      ["1990", "Dances on Madonna's Blond Ambition World Tour"],
+      ["1990", "On tour, Luis Xtravaganza Camacho dares Slam to kiss him in a game of truth or dare, filmed for the documentary"],
+      ["1991", "Truth or Dare comes out with his kiss with Slam, which he had asked her not to use"],
+      ["1992", "Sues over the film with two other dancers; the case is settled"],
+      ["1995", "Dies of AIDS, aged 26"],
+      ["2016", "Strike a Pose tells the dancers' story; his mother takes part"],
+    ],
+    liftedUp: ['Luis "Xtravaganza" Camacho', 'Salim "Slam" Gauwloos'],
+    rooms: [],
+    also: { heading: "Around him", names: ["Madonna", "Truth or Dare", "Strike a Pose", "Blond Ambition World Tour"] },
+    said: [
+      { episode: "s01e08", who: "Luis Xtravaganza Camacho", time: "00:47:05", context: "Luis on the kiss in Truth or Dare", quote: "The thing that became Gabriel's, you know, the bane of his existence was really this watershed moment where you see these two beautiful humans, just beautiful, beautiful boys." },
+      { episode: "s01e08", who: "Luis Xtravaganza Camacho", time: "00:48:11", context: "Luis on Gabriel's mother", quote: "Even his mom today was like, as much as I hate that moment for my son, I now acknowledge that that moment was a really important moment. And I only hope that Gabriel saw that and realized that before he passed." },
+      { episode: "s01e08", who: "James St. James", time: "00:45:51", context: "James on what the kiss meant in pop culture", quote: "It was one of the first times you saw two men just kissing and having fun." },
+    ],
+    videos: [{ id: "Dvn20lamOzM", title: "Lawsuit against Madonna by dancers for Truth or Dare (Entertainment Tonight, January 1992)" }],
+  },
+  "ethel-merman": {
+    born: "1908",
+    died: "1984",
+    diedLine: "Died 15 February 1984 at home in Manhattan, aged 76",
+    aka: "Ethel Agnes Zimmermann",
+    first: "Ethel",
+    story:
+      "The Broadway belter from Astoria, Queens, star of Anything Goes, Annie Get Your Gun and Gypsy, who made a disco album at 71. Richard Boch saw her at the Ballroom on West Broadway, his first bartending job: a bar, a restaurant and a cabaret, SoHo's own Reno Sweeney, where, he says, it just seemed natural that Ethel would walk in.",
+    timeline: [
+      ["1908", "Born Ethel Agnes Zimmermann on 16 January in Astoria, Queens"],
+      ["1934", "Reno Sweeney in Cole Porter's Anything Goes"],
+      ["1946", "Annie Oakley in Annie Get Your Gun"],
+      ["1959", "Rose in Gypsy"],
+      ["1979", "The Ethel Merman Disco Album"],
+      ["Late 1970s", "Comes to see shows at the Ballroom on West Broadway, where Richard Boch tends bar"],
+      ["1984", "Dies on 15 February at home in Manhattan, aged 76"],
+    ],
+    liftedUp: ["Richard Boch"],
+    rooms: ["The Ballroom (SoHo)", "Reno Sweeney"],
+    said: [
+      { episode: "s02e11", who: "Richard Boch", time: "00:10:35", context: "Richard on the Ballroom", quote: "So we're talking about an anything goes kind of time. So Ethel Merman being loud or even Ethel Merman being there, it just seemed natural that Ethel would walk into the bar. She was supposed to be there." },
+      { episode: "s02e11", who: "Richard Boch", time: "00:11:00", context: "Not a regular, Richard adds", quote: "But yes, Ethel Merman made appearances at the Ballroom to see different shows or different revues, whatever was happening there." },
+      { episode: "s02e11", who: "James St. James", time: "00:08:58", context: "James on Richard's first job", quote: "I can't believe I'm two degrees of separation from someone who saw Ethel Merman." },
+    ],
+    videos: [{ id: "TFLM1z4v1pI", title: "Ethel Merman: There's No Business Like Show Business (The Ed Sullivan Show)" }],
+  },
+  "jayne-mansfield": {
+    born: "1933",
+    died: "1967",
+    diedLine: "Died 29 June 1967 in a car crash in Louisiana, aged 34",
+    aka: "Vera Jayne Palmer",
+    first: "Jayne",
+    story:
+      "The Hollywood blonde of The Girl Can't Help It, who lived in a pink palace on Sunset Boulevard. Downtown loved her for being trashier than Marilyn: John Sex preferred her, Club 57 ran her movies, Keni Valenti was obsessed with her and saw her in the young Amanda Lepore, and Rudolf and Michael Musto both compared Dianne Brill to her.",
+    timeline: [
+      ["1933", "Born Vera Jayne Palmer on 19 April in Bryn Mawr, Pennsylvania"],
+      ["1955", "Rita Marlowe in Will Success Spoil Rock Hunter? on Broadway"],
+      ["1956", "The Girl Can't Help It"],
+      ["1957", "Buys the Pink Palace on Sunset Boulevard"],
+      ["1964", "Her daughter Mariska Hargitay is born"],
+      ["1967", "Dies on 29 June in a car crash on the way to New Orleans, aged 34"],
+      ["Late 1970s", "Her movies run in Tom Scully's film programme at Club 57"],
+    ],
+    liftedUp: ["Dianne Brill", "Amanda Lepore"],
+    rooms: ["Club 57"],
+    also: { heading: "Who loved her", names: ["John Sex", "April Palmieri", "Keni Valenti", "Chi Chi Valenti & Johnny Dynell", "Tom Scully", "Ann Magnuson", "Michael Musto", "Rudolf Piper", "Marilyn Monroe", "The Girl Can't Help It"] },
+    said: [
+      { episode: "s05e08", who: "April Palmieri", time: "00:14:07", context: "April on John Sex's platinum look", quote: "So I said to him, do you like Marilyn Monroe? And he said, I prefer Jayne Mansfield. She's so much trashier. So he was more of a campy person." },
+      { episode: "s06e03", who: "Chi Chi Valenti", time: "00:17:29", context: "Chi Chi on Keni Valenti and the young Amanda Lepore", quote: "I remember that Keni was obsessed by Jayne Mansfield, and he saw in Amanda the seeds of what she would later become." },
+      { episode: "s04e10", who: "Ann Magnuson", time: "00:36:09", context: "Ann on Tom Scully's film nights at Club 57", quote: "That moved into Jayne Mansfield movies and Russ Meyer and also the Monster Movie Club, which was every Tuesday." },
+    ],
+    videos: [{ id: "O7RmQbzhfcI", title: "Jayne Mansfield interview clip, 1960" }],
+  },
+  "anthony-perkins": {
+    born: "1932",
+    died: "1992",
+    diedLine: "Died 12 September 1992 in Los Angeles, of AIDS-related causes, aged 60",
+    first: "Perkins",
+    story:
+      "The Manhattan-born actor who played Norman Bates in Hitchcock's Psycho. When Christopher Makos first came to New York he dated him for four or five years, while Tony's partner was the dancer Grover Dale, and started travelling to Paris with him, which Makos calls a wonderful education about life. In 1973 Perkins married the photographer Berry Berenson.",
+    timeline: [
+      ["1932", "Born on 4 April in Manhattan"],
+      ["1958", "Tony nomination for Look Homeward, Angel"],
+      ["1960", "Norman Bates in Psycho"],
+      ["1964", "Starts a seven-year relationship with the dancer Grover Dale"],
+      ["1973", "Marries the photographer Berry Berenson"],
+      ["1983", "Psycho II"],
+      ["1992", "Dies on 12 September in Los Angeles, of AIDS-related causes, aged 60"],
+    ],
+    liftedUp: ["Christopher Makos"],
+    rooms: [],
+    also: { heading: "Around him", names: ["Grover Dale"] },
+    said: [
+      { episode: "s05e06", who: "Christopher Makos", time: "00:19:35", context: "Makos on moving from the literary crowd to the art crowd", quote: "There's a big transition there too, because I dated Tony Perkins, the actor, for like four or five years. And that's when I first came to New York." },
+      { episode: "s05e06", who: "Christopher Makos", time: "00:20:07", context: "What those years gave him", quote: "That's how I had this wonderful education about life, 'cause that's when I really started traveling to Paris, 'cause he was a movie star." },
+    ],
+    videos: [{ id: "NCeVBIEPZDQ", title: "Anthony Perkins on playing Norman Bates in Psycho (The Tonight Show)" }],
+  },
+  "billie-holiday": {
+    born: "1915",
+    died: "1959",
+    diedLine: "Died 17 July 1959 in New York City, aged 44",
+    aka: "Eleanora Fagan",
+    first: "Billie",
+    story:
+      "Lady Day, the Philadelphia-born jazz singer of Strange Fruit. Patricia Field sat on the floor at her feet when she was the guest on a friend's mother's Harlem radio show. Joey Arias sang like her in private as a kid, Andy Warhol was told he had to hear it, and in 1986 Joey came out as Billie at the Limelight.",
+    timeline: [
+      ["1915", "Born Eleanora Fagan on 7 April in Philadelphia"],
+      ["1939", "Records Strange Fruit"],
+      ["1948", "Sold-out comeback concert at Carnegie Hall"],
+      ["1950s", "A guest on a Harlem radio show, with the young Patricia Field sitting at her feet"],
+      ["1956", "Her autobiography, Lady Sings the Blues"],
+      ["1959", "Dies on 17 July in New York, aged 44"],
+    ],
+    liftedUp: ["Joey Arias", "Patricia Field"],
+    rooms: ["Limelight", "Carnegie Hall"],
+    also: { heading: "Who carried her on", names: ["Andy Warhol", "Wigstock"] },
+    said: [
+      { episode: "s03e01", who: "Patricia Field", time: "00:06:18", context: "Pat on going up to Harlem as a teenager", quote: "The mother of one of these friends had a radio show that she broadcasted out of Harlem. One time her guest was Billie Holiday. I was sitting on the floor at her feet. It was unbelievable. I could never forget that." },
+      { episode: "s01e10", who: "Joey Arias", time: "00:42:46", context: "James asks how Joey knew Billie was inside him", quote: "That voice, I want that voice. I want that sound. So I used to listen to the way she carried on." },
+      { episode: "s01e10", who: "Joey Arias", time: "00:42:57", context: "Joey's first years in New York", quote: "It was very private. That was when I was a kid, and I come to New York and I remember somebody said to Andy, Andy, you should hear Joey sing like Billie Holiday." },
+    ],
+    videos: [{ id: "88x5vdh8nQY", title: "Rare Billie Holiday interview, part 1" }],
+  },
+  "jacqueline-kennedy-onassis": {
+    born: "1929",
+    died: "1994",
+    diedLine: "Died 19 May 1994 at home in Manhattan, aged 64",
+    aka: "Jacqueline Lee Bouvier",
+    first: "Jackie",
+    story:
+      "The First Lady who came back to New York, married Aristotle Onassis, became a book editor and led the fight to save Grand Central Terminal. Joey Arias was her stylist at Fiorucci, James St. James says a Garbo sighting at Bloomingdale's was like seeing her, and to William Norwich she was always Mrs. Onassis: she never said call me Jackie.",
+    timeline: [
+      ["1929", "Born Jacqueline Lee Bouvier on 28 July in Southampton, New York"],
+      ["1953", "Marries John F. Kennedy"],
+      ["1961", "First Lady, until November 1963"],
+      ["1968", "Marries Aristotle Onassis on Skorpios"],
+      ["1970s", "Leads the campaign to save Grand Central Terminal"],
+      ["Late 1970s", "A book editor at Viking, then Doubleday; Joey Arias styles her at Fiorucci"],
+      ["1994", "Dies on 19 May at home in Manhattan, aged 64"],
+    ],
+    liftedUp: ["Joey Arias", "William Norwich"],
+    rooms: ["Fiorucci"],
+    also: { heading: "Around her", names: ["Brooke Astor", "Greta Garbo", "Bloomingdale's", "Calvin Klein", "Gloria Vanderbilt"] },
+    said: [
+      { episode: "s01e10", who: "Joey Arias", time: "00:12:10", context: "Joey's job at Fiorucci", quote: "And so I became a stylist to Jackie Onassis. And I remember like Calvin Klein coming in there looking what the hip jeans were, because he was looking for jeans." },
+      { episode: "s06e08", who: "William Norwich", time: "00:26:00", context: "William on the grand ladies of New York society", quote: "Mrs. Astor never said call me Brooke. And same thing with Mrs. Onassis. Mrs. Onassis never said call me Jackie." },
+    ],
+    videos: [
+      { id: "NS9ZfsjjN6I", title: "Jackie Kennedy interview (24 March 1961)" },
+      { id: "Iabms-SJZlU", title: "Biography: Jacqueline Kennedy Onassis" },
+    ],
+  },
+  "janis-joplin": {
+    born: "1943",
+    died: "1970",
+    diedLine: "Died 4 October 1970 in Los Angeles, aged 27",
+    first: "Janis",
+    story:
+      "The Port Arthur, Texas singer who came out of San Francisco with Big Brother and the Holding Company and broke through at Monterey in 1967. In New York she sat at the round table in the back room at Max's Kansas City, where Jayne County watched her sign for everyone's food and drinks, and she once lived in the middle one of the Hotel Chelsea rooms that are now Susanne Bartsch's home.",
+    timeline: [
+      ["1943", "Born on 19 January in Port Arthur, Texas"],
+      ["1966", "Joins Big Brother and the Holding Company in San Francisco"],
+      ["1967", "Monterey Pop Festival"],
+      ["1968", "Cheap Thrills goes to number one"],
+      ["Late 1960s", "At the round table in the back room of Max's Kansas City, Jayne County remembers"],
+      ["1969", "Woodstock"],
+      ["1970", "Dies on 4 October in Los Angeles, aged 27"],
+      ["1971", "Pearl and Me and Bobby McGee go to number one"],
+    ],
+    liftedUp: ["Susanne Bartsch", "Jayne County"],
+    rooms: ["Max's Kansas City", "Hotel Chelsea", "Ninth Circle"],
+    also: { heading: "Around her", names: ["Dustin Pittman", "Jim Morrison", "Lou Reed"] },
+    said: [
+      { episode: "s02e03", who: "Susanne Bartsch", time: "00:02:47", context: "James asks if Bailey's bedroom was once Janis's", quote: "Janis Joplin lived in the middle room. I have four apartments. And a nurse used to live next to her, which is now Bailey's bedroom. And the nurse used to complain because Janis was so loud and had loads of parties." },
+      { episode: "s02e02", who: "Jayne County", time: "00:31:49", context: "Jayne on the round table at Max's", quote: "I sat at the table one night when Janis Joplin was there and people kept ordering food and drinks and everything. And then when the check came, the table was practically empty, and Janis just reached out and signed a piece of paper and that was it." },
+    ],
+    videos: [
+      { id: "SCngPse1iiI", title: "Big Brother & The Holding Company, Janis Joplin: Piece of My Heart" },
+      { id: "bdrw59bILVE", title: "Dreaming Walls: Inside the Chelsea Hotel, Janis Joplin's apartment" },
+    ],
+  },
+  "karl-lagerfeld": {
+    born: "1933",
+    died: "2019",
+    diedLine: "Died 19 February 2019 in Neuilly-sur-Seine, near Paris, aged 85",
+    first: "Lagerfeld",
+    story:
+      "The Hamburg-born designer who ran Fendi from 1965 and Chanel from 1983 until he died. At the Brooklyn Academy of Music he sniffed at James St. James and Lisa Edelstein's outfits, James says, then put a laced dress and a white fur bolero in his next Chanel collection. Lauren Ezersky found him a naturally nice person once they hit it off, Chi Chi Valenti went to Studio 54 for his party, and Lincoln Palsgrove IV ran into him at Beige.",
+    timeline: [
+      ["1933", "Born on 10 September in Hamburg"],
+      ["1965", "Starts at Fendi, where he stays the rest of his life"],
+      ["Late 1970s", "His party at Studio 54, one of the two nights Chi Chi Valenti ever went"],
+      ["1983", "Creative director of Chanel"],
+      ["1984", "Launches his own label"],
+      ["1980s", "Sniffs at James and Lisa Edelstein at the Brooklyn Academy of Music, then puts their look in his next Chanel collection, James says"],
+      ["1990s", "Lincoln Palsgrove IV meets him at Beige, Erich Conrad's Tuesday night at B Bar"],
+      ["2019", "Dies on 19 February in Neuilly-sur-Seine, aged 85"],
+    ],
+    liftedUp: ["James St. James", "Lisa Edelstein"],
+    rooms: ["Studio 54", "Beige"],
+    also: { heading: "Around him", names: ["Chanel", "Lauren Ezersky", "Paper", "Visionaire", "Zaldy", "Thierry Mugler", "Chi Chi Valenti & Johnny Dynell", "Lincoln Palsgrove IV", "Vivienne Westwood", "Nick Egan"] },
+    said: [
+      { episode: "s01e03", who: "James St. James", time: "00:28:45", context: "James and Lisa Edelstein scandalize the Brooklyn Academy of Music", quote: "He took one look at us and he sort of sniffed in the air. What in the hell is this? But then, by God, his next collection had a dress that was cut down to there, laced up, and he had a white fur bolero in the next Chanel collection. He might have been nasty to us, but he stole our damn look." },
+      { episode: "s04e06", who: "Lauren Ezersky", time: "00:42:31", context: "James asks if he was hard to talk to", quote: "I had an interview with him for Paper Magazine, and when he got in there, there was this energy and you can just tell, don't ask stupid questions. But then we just kind of hit it off. He was just like a naturally nice person." },
+      { episode: "s06e06", who: "Lincoln Palsgrove IV", time: "01:08:04", context: "Lincoln on Tuesday nights at Beige", quote: "It would always be a mix of people. I remember meeting Karl Lagerfeld there and thinking like, what's he doing here? And it just was a really fun night." },
+    ],
+    videos: [{ id: "wjVCBewCOgg", title: "The Big Interview: Karl Lagerfeld" }],
   },
   // Batch 3 (6 Nov 2026). Facts: Wikipedia; Dean Johnson also NYU Fales finding aid MSS.335; James Revson: NYT obituary 12 Jul 1991.
   "steve-rubell": {
@@ -3612,6 +4068,7 @@ export const MEMORIAM: Record<string, Memoriam> = {
       { id: "3JWTaaS7LdU", title: "Whitney Houston - I Will Always Love You" },
       { id: "9tfemzaMkoU", title: "I Wanna Dance with Somebody (2022) - trailer" },
     ],
+    playlist: "https://www.youtube.com/playlist?list=PLFZTA_KWrwUQ",
     workVideos: {
       "The Bodyguard": "4JFRdJTszRM",
       "Whitney Houston – 'I Wanna Dance with Somebody'": "eH3giaIzONA",
@@ -3654,6 +4111,7 @@ export const MEMORIAM: Record<string, Memoriam> = {
       { id: "KXfx_T4_eNI", title: "Ethyl Eichelberger speaks out (Performance Space New York)" },
       { id: "Gd1KWXrajsI", title: "Coffeehouse Chronicles: Ethyl Eichelberger (La MaMa)" },
     ],
+    playlist: "https://www.youtube.com/playlist?list=PLM4pHyGMSwEk",
     said: [
       { episode: "s04e07", who: "Trey Speegle", time: "00:21:10", quote: "We kind of shifted into having, like, wet underwear contests. I would MC with Ethyl Eichelberger, who was a famous drag queen performance artist who would play the accordion." },
       { episode: "s02e09", who: "Fenton Bailey", time: "00:16:28", quote: "It was make the audience laugh. Comedy ruled. I think of Dean Johnson, Ethyl Eichelberger, John Kelly, Sister Dimension, Hapi Phace. So many of those people, I remember every single show, the off-kilter nuttiness of it all." },
@@ -3796,6 +4254,7 @@ export const MEMORIAM: Record<string, Memoriam> = {
       { id: "c8b_hVpN55Q", title: "Henry Geldzahler: curator and influencer (Christie's)" },
       { id: "0ptMY3nGTAg", title: "Henry Geldzahler, undated (Duke University Libraries)" },
     ],
+    playlist: "https://www.youtube.com/playlist?list=PLXBqdk1XoEmk",
     said: [
       { episode: "s01e03", who: "James St. James", time: "00:43:47", quote: "Other people who were there: George Plimpton, Lou Reed, Beverly Johnson, Stephen Sprouse, Henry Geldzahler, Robert Mapplethorpe, Lynn Wyatt, Carolina Herrera, Tina Chow. It just goes on and on and on." },
     ],
@@ -3820,6 +4279,16 @@ export const MEMORIAM: Record<string, Memoriam> = {
     ],
     liftedUp: ["James St. James"],
     rooms: ["Dark Shadows"],
+    // On film (Lisa, 13 Dec 2026: "combine 'xxx work' ... apply
+    // to all"): work beside On film. Embeddable, checked with YouTube oEmbed 15 Dec 2026.
+    videos: [
+      { id: "QaN32QTuK2Y", title: "Lara Parker explains the Dark Shadows acting style" },
+      { id: "kmZ5NWY7H60", title: "Lara Parker, Angelique in Dark Shadows, remembers Jonathan Frid (Geek Radio America)" },
+      { id: "JRrHMj1LMSo", title: "Lara Parker on Sci-Fi Trader, 1995" },
+      { id: "onnbpAC_JOA", title: "Lara Parker radio interview, 2013 (DuFoeNet)" },
+    ],
+    playlist: "https://www.youtube.com/playlist?list=PLSW9eZQmeXOk",
+    workVideos: { "Dark Shadows": "QaN32QTuK2Y" },
     said: [
       { episode: "s06e01", who: "James St. James", time: "00:14:31", quote: "I did have some amazing professors. One was Jayne Houdyshell, who has won the Tony. And the other was Lara Parker, who was on Dark Shadows. She was Angelique on Dark Shadows. She was my teacher and I was just obsessed with her." },
     ],
@@ -3865,6 +4334,16 @@ export const MEMORIAM: Record<string, Memoriam> = {
     ],
     liftedUp: [],
     rooms: ["Paris Is Burning", "Christopher Street Piers"],
+    // On film (Lisa, 13 Dec 2026: "combine 'xxx work' ... apply
+    // to all"): work beside On film. Embeddable, checked with YouTube oEmbed 15 Dec 2026.
+    videos: [
+      { id: "eRMrDqo9a0E", title: "Getting to Know Octavia: an honest interview (The Callback Project)" },
+      { id: "MM-wQi3Wlt0", title: "Octavia St. Laurent, 'Queen of the Underground', at the 2010 Pill Awards" },
+      { id: "chX69btOBzY", title: "I Am Octavia (feat. Octavia St. Laurent)" },
+      { id: "9SqvD1-0odY", title: "Paris Is Burning (1990) - trailer" },
+    ],
+    playlist: "https://www.youtube.com/playlist?list=PLd29r2tl21U0",
+    workVideos: { "Paris Is Burning": "9SqvD1-0odY" },
     said: [
       { episode: "s02e01", who: "Michelle Visage", time: "00:15:54", quote: "It was like, come on over, we've got food here. Even if we went to McDonald's, we'd all share. It's just kind of the way it was. Mother Angie Xtravaganza, Octavia St. Laurent, they were all there." },
     ],
@@ -3916,6 +4395,18 @@ export const MEMORIAM: Record<string, Memoriam> = {
     ],
     liftedUp: ["Fab 5 Freddy", "Futura 2000", "Kenny Scharf", "Jean-Michel Basquiat", "Keith Haring"],
     rooms: ["Fun Gallery", "Wild Style"],
+    // On film (Lisa, 13 Dec 2026: "combine 'xxx work' ... apply
+    // to all"): work beside On film. Embeddable, checked with YouTube oEmbed 15 Dec 2026.
+    videos: [
+      { id: "vMDTy8QFy4Y", title: "Patti Astor: Charlie Ahearn wanted Debbie Harry for her Wild Style role" },
+      { id: "TaRdX-xL9EI", title: "Patti Astor on Fab 5 Freddy, and how the Fun Gallery began by accident" },
+      { id: "kSEAyxs6MEQ", title: "Patti Astor, Fab 5 Freddy and Jean-Michel Basquiat: Art in the Streets (MOCAtv)" },
+      { id: "wf9HfC32nzw", title: "Patti Astor's Fun Gallery" },
+      { id: "pa8LBtaOsxs", title: "Patti Astor and Fab 5 Freddy on the Fun Gallery (Paul Tschinkel)" },
+      { id: "tI-1PSTw9AU", title: "Patti Astor reads from her Fun Gallery book" },
+    ],
+    playlist: "https://www.youtube.com/playlist?list=PLIRVSp9ZT13g",
+    workVideos: { "Wild Style": "vMDTy8QFy4Y" },
     said: [
       { episode: "s01e02", who: "Michael Musto", time: "00:50:26", quote: "I think the Fun Gallery that Patti Astor had in the East Village, that was the most fun gallery. It really was. She brought together the money people and the graffiti artists, and everything was incredible." },
     ],
@@ -3940,6 +4431,11 @@ export const MEMORIAM: Record<string, Memoriam> = {
     ],
     liftedUp: [],
     rooms: ["Mudd Club"],
+    // On film (Lisa, 13 Dec 2026: "combine 'xxx work' ... apply
+    // to all"): work beside On film. Embeddable, checked with YouTube oEmbed 15 Dec 2026.
+    videos: [
+      { id: "snK3uyf_RW4", title: "Psychic TV - Thee Degenerate (For Terence Sellers)" },
+    ],
     said: [
       { episode: "s06e03", who: "Johnny Dynell", time: "00:18:21", quote: "Like at the Mudd Club with Anya and Terence Sellers. I mean, there was a whole... very, very dark. Leathery S&M." },
     ],
@@ -4032,6 +4528,14 @@ export const MEMORIAM: Record<string, Memoriam> = {
     ],
     liftedUp: ["Madonna", "Beastie Boys"],
     rooms: ["Danceteria"],
+    // On film (Lisa, 13 Dec 2026: "combine 'xxx work' ... apply
+    // to all"): work beside On film. Embeddable, checked with YouTube oEmbed 15 Dec 2026.
+    videos: [
+      { id: "3Qms4Xl-mvA", title: "Mark Kamins, Madonna's first producer, interviewed" },
+      { id: "ttJBJTcnroc", title: "Madonna - Everybody, live at Danceteria" },
+    ],
+    playlist: "https://www.youtube.com/playlist?list=PLV6JmY2SQc64",
+    workVideos: { "Madonna – 'Everybody'": "ttJBJTcnroc" },
     said: [],
     // Not named by a guest; his A–Z card comes from the Danceteria timeline and has no link, so point the name card at Wikipedia.
     readMore: { label: "on Wikipedia", href: "https://en.wikipedia.org/wiki/Mark_Kamins" },
@@ -4053,6 +4557,18 @@ export const MEMORIAM: Record<string, Memoriam> = {
     ],
     liftedUp: [],
     rooms: ["House of Dupree", "Paris Is Burning"],
+    // On film (Lisa, 13 Dec 2026: "combine 'xxx work' ... apply
+    // to all"): work beside On film. Embeddable, checked with YouTube oEmbed 15 Dec 2026.
+    videos: [
+      { id: "yMggFxR3YaM", title: "Paris Dupree explains the history of the Harlem drag ball scene" },
+      { id: "2gEi8XvRTBI", title: "Paris Dupree creates house and ball culture (Black Gay History Channel)" },
+      { id: "I1bodznA4nY", title: "Paris Dupree's Paris Is Burning ball, 1991" },
+      { id: "npvwlomrQr8", title: "The Paris Dupree ball, around 2000" },
+      { id: "Rv3DzPt4mkk", title: "Paris Dupree's 30th anniversary ball, 2010 - trailer" },
+      { id: "9SqvD1-0odY", title: "Paris Is Burning (1990) - trailer" },
+    ],
+    playlist: "https://www.youtube.com/playlist?list=PLepjb5350FbI",
+    workVideos: { "Paris Is Burning": "9SqvD1-0odY" },
     said: [
       { episode: "s01e08", who: "Luis Xtravaganza Camacho", time: "00:21:46", quote: "She was of that class that Dorian Corey was from, and Pepper LaBeija was from, and, you know, Paris Dupree, all those girls. They were the old school, like pearls and feathers and big costumes, before butch queens started coming to the balls." },
     ],
@@ -4079,6 +4595,17 @@ export const MEMORIAM: Record<string, Memoriam> = {
     ],
     liftedUp: ["Waltpaper", "Jenny Dembrow aka Jenny Talia", "Richie Rich", "Ernie Glam", "Christopher Comp", "Amanda Lepore"],
     rooms: ["Danceteria", "Area", "Limelight", "Disco 2000", "The Tunnel", "Club USA", "Project X"],
+    // On film (Lisa, 13 Dec 2026: "combine 'xxx work' ... apply
+    // to all"): work beside On film. Embeddable, checked with YouTube oEmbed 15 Dec 2026.
+    videos: [
+      { id: "ZeNAT7leHnE", title: "Party Monster: The Shockumentary - trailer (World of Wonder)" },
+      { id: "-KkFVTX5fhs", title: "Party Monster: behind the scenes with James St. James and Fenton Bailey (World of Wonder)" },
+      { id: "z5gxjvYDPJQ", title: "Party Monster (2003) - trailer" },
+      { id: "7qTJ10Tz9eY", title: "Michael Alig and the club kids on Geraldo, 1992" },
+      { id: "NYucs0tLAlw", title: "Michael Alig and DJ Keoki interviewed, December 1988" },
+      { id: "eI9gXWKOkIo", title: "Michael Alig's outlaw party at McDonald's, Times Square" },
+    ],
+    workVideos: { "Party Monster (2003)": "z5gxjvYDPJQ", "Party Monster: The Shockumentary": "ZeNAT7leHnE" },
     said: [
       { episode: "s01e02", who: "Michael Musto", time: "00:32:51", quote: "To me, Michael Alig was amoral in many ways, but there were things we were all attracted to. The fact that he liked to shake things up, the fact that he wouldn't tolerate boredom." },
       { episode: "s01e09", who: "Moby", time: "00:15:34", quote: "At that time it was just this sort of celebratory, everything felt weirdly exciting and joyful, and he was the architect of it." },
@@ -4211,6 +4738,13 @@ export const MEMORIAM: Record<string, Memoriam> = {
     ],
     liftedUp: ["Michael Musto", "Eric Goode", "Lisa Edelstein"],
     rooms: ["Limelight", "The Library (Limelight)", "Mudd Club", "Palladium", "Club with No Name"],
+    // On film (Lisa, 13 Dec 2026: "combine 'xxx work' ... apply
+    // to all"): work beside On film. Embeddable, checked with YouTube oEmbed 15 Dec 2026.
+    videos: [
+      { id: "IBz4IWUsOoI", title: "Nelson Sullivan talks with Stephen Saban" },
+      { id: "x-Xuk1WtLCw", title: "When columnists collide: Stephen Saban, Michael Musto and Beauregard Houston-Montgomery (Nelson Sullivan)" },
+    ],
+    playlist: "https://www.youtube.com/playlist?list=PLCBgGXPsIKwo",
     said: [
       { episode: "s01e02", who: "Michael Musto", time: "00:42:27", quote: "Stephen Saban was a mentor to me, starting at the SoHo News." },
       { episode: "s06e01", who: "James St. James", time: "00:28:51", quote: "Before Michael Musto and Stephen Saban, I thought that writers were sort of like mousy little boring people scribbling away in back rooms." },
@@ -4707,6 +5241,192 @@ export const MEMORIAM: Record<string, Memoriam> = {
     liftedUp: [],
     rooms: [],
     also: { heading: "Wrote about him", names: ["William A. Henry III"] },
+    said: [],
+  },
+  // Story-name pages batch 4 (daily run 16 Dec 2026). Only Jean Stein is named on the show (Cat Marnell, S03E09); the quote is
+  // the same cleaned line our Edie book page uses (src/data/item-quotes.ts).
+  // Jean Stein - Wikipedia "Jean Stein" (read 16 Dec 2026). Named in our Edie Sedgwick story (Edie, 1982).
+  "jean-stein": {
+    born: "1934",
+    died: "2017",
+    diedLine: "Died 30 April 2017 in New York, aged 83",
+    story:
+      "The oral historian who let everyone talk at once. Edie, her 1982 book with George Plimpton, told Edie Sedgwick's life in the voices of the people who knew her, and became the downtown bible.",
+    timeline: [
+      ["1934", "Born in Chicago on 9 February, daughter of Jules Stein, who founded MCA"],
+      ["1950s", "In Paris, interviews William Faulkner for The Paris Review"],
+      ["1970", "American Journey, her oral history of Robert Kennedy, with George Plimpton"],
+      ["1982", "Edie: An American Biography, with George Plimpton"],
+      ["1990-2004", "Edits the magazine Grand Street"],
+      ["2016", "West of Eden, an oral history of Los Angeles"],
+      ["2017", "Dies in New York on 30 April, aged 83"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    also: { heading: "Her book about", names: ["Edie Sedgwick"] },
+    said: [
+      { episode: "s03e09", who: "Cat Marnell", time: "00:03:27", context: "Cat on the books she bought with her first pocket money", quote: "When I was 12 years old, with my first pocket money, I went to a used bookstore in Bethesda, Maryland, where I grew up, and I got Edie, the Jean Stein book, and the Norman Mailer Marilyn. And I still have my copy here." },
+    ],
+  },
+  // Jimmy De Sana - Wikipedia "Jimmy De Sana" (read 16 Dec 2026). Named in our Terence Sellers story (the Dungeon Series).
+  "jimmy-de-sana": {
+    born: "1949",
+    died: "1990",
+    diedLine: "Died 27 July 1990 in New York, of an AIDS-related illness, aged 40",
+    aka: "Jimmy DeSana",
+    story:
+      "The downtown photographer of bodies in strange, bright light. He shot the cover of Talking Heads' More Songs About Buildings and Food, made Submission with an introduction by William S. Burroughs, and the Dungeon Series with Terence Sellers.",
+    timeline: [
+      ["1949", "Born in Detroit on 12 November"],
+      ["1972", "101 Nudes"],
+      ["1978", "The cover of Talking Heads' More Songs About Buildings and Food"],
+      ["Late 1970s", "The Dungeon Series of photographs with Terence Sellers"],
+      ["1979", "Submission, his book, introduced by William S. Burroughs"],
+      ["1980", "Starts the Suburban series, in colour"],
+      ["1985", "Learns he has HIV; starts the Remainders series"],
+      ["1990", "Dies in New York on 27 July, aged 40"],
+      ["2022", "His first museum retrospective, Submission, at the Brooklyn Museum"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    also: { heading: "Made pictures with", names: ["Terence Sellers", "Talking Heads", "William S. Burroughs"] },
+    said: [],
+  },
+  // Jonathan Larson - Wikipedia "Jonathan Larson" (read 16 Dec 2026). Named in our Area story (Superbia in Area's
+  // projection booth, Feb 1985).
+  "jonathan-larson": {
+    born: "1960",
+    died: "1996",
+    diedLine: "Died 25 January 1996 in New York, of an aortic dissection, aged 35",
+    story:
+      "The composer of Rent, who worked on his rock musical Superbia in Area's projection booth while waiting tables at the Moondance Diner. He died the night before Rent's first preview, and never saw it win the Pulitzer.",
+    timeline: [
+      ["1960", "Born in Mount Vernon, New York, on 4 February"],
+      ["1983", "Starts Superbia, a rock musical about a future without feelings"],
+      ["1985", "Works on Superbia in Area's projection booth, and waits tables at the Moondance Diner"],
+      ["1989", "Superbia as a rock concert at the Village Gate"],
+      ["1991", "tick, tick... BOOM!, his rock monologue"],
+      ["1996", "Dies on 25 January, the morning of Rent's first preview, aged 35"],
+      ["1996", "Rent on Broadway, the Pulitzer Prize for Drama and three Tonys"],
+    ],
+    liftedUp: [],
+    rooms: ["Area"],
+    said: [],
+  },
+  // Kathy Acker - Wikipedia "Kathy Acker" (read 16 Dec 2026; birth year disputed, 1947 most cited). Named in our Marcus
+  // Leatherdale story (New York 1983, her text on him).
+  "kathy-acker": {
+    born: "1947",
+    died: "1997",
+    diedLine: "Died 30 November 1997 in Tijuana, Mexico, of cancer, aged 50",
+    aka: "Karen Lehman",
+    story:
+      "The punk novelist of the East Village, who cut up other people's books into her own. She wrote the text for Marcus Leatherdale's New York 1983, and Blood and Guts in High School made her an icon.",
+    timeline: [
+      ["1947", "Born Karen Lehman in New York on 18 April"],
+      ["1972", "Politics, poems and essays that make her name in the punk scene"],
+      ["1973", "The Childlike Life of the Black Tarantula, her first novel"],
+      ["1979", "New York City in 1979, a Pushcart Prize story"],
+      ["1982", "Great Expectations"],
+      ["1983", "Writes on Marcus Leatherdale for New York 1983, and the script of the film Variety"],
+      ["1984", "Blood and Guts in High School"],
+      ["1988", "Empire of the Senseless"],
+      ["1997", "Dies in Tijuana on 30 November, aged 50"],
+    ],
+    liftedUp: [],
+    rooms: ["East Village"],
+    also: { heading: "Wrote about", names: ["Marcus Leatherdale"] },
+    said: [],
+  },
+  // Story-name pages batch 5 (daily run 17 Dec 2026). No guest names any of them on the show (all 63 transcripts searched;
+  // the "Michael Todd room" the guests talk about is the Palladium room, its own page), so no quote walls.
+  // Max Ernst - Wikipedia "Max Ernst" (read 17 Dec 2026). Named in our Luciano Anselmino story (shown at Il Fauno).
+  "max-ernst": {
+    born: "1891",
+    died: "1976",
+    diedLine: "Died 1 April 1976 in Paris, aged 84",
+    story:
+      "The German painter who started Dada in Cologne and went on to be one of the first Surrealists. Luciano Anselmino showed him at his gallery in Turin, alongside Duchamp and Warhol.",
+    timeline: [
+      ["1891", "Born in Brühl, near Cologne, on 2 April"],
+      ["1919", "Starts the Cologne Dada group"],
+      ["1925", "Invents frottage, pictures made from pencil rubbings"],
+      ["1942", "Married to Peggy Guggenheim in New York, until 1946"],
+      ["1946", "Marries the painter Dorothea Tanning"],
+      ["1954", "The Grand Prize for painting at the Venice Biennale"],
+      ["1968", "Luciano Anselmino shows him at Galleria Il Fauno in Turin"],
+      ["1976", "Dies in Paris on 1 April, the day before his 85th birthday"],
+    ],
+    liftedUp: [],
+    rooms: ["Paris"],
+    also: { heading: "Shown with", names: ["Luciano Anselmino", "Marcel Duchamp", "Man Ray"] },
+    said: [],
+  },
+  // Michael Todd - Wikipedia "Mike Todd" (read 17 Dec 2026). Named in our Colleen Weinstein story (the Michael Todd Room at
+  // Palladium, named after his seal).
+  "michael-todd": {
+    born: "1907",
+    died: "1958",
+    diedLine: "Died 22 March 1958 in a plane crash near Grants, New Mexico, aged 50",
+    aka: "Avrom Hirsch Goldbogen",
+    story:
+      "The Broadway showman who made Around the World in 80 Days and married Elizabeth Taylor. Palladium's VIP room upstairs is named after him: Colleen Weinstein found his seal in a desk drawer in the old Academy of Music.",
+    timeline: [
+      ["1907", "Born Avrom Hirsch Goldbogen in Minneapolis on 22 June"],
+      ["1939", "The Hot Mikado on Broadway"],
+      ["1943-45", "Something for the Boys, Mexican Hayride and Up in Central Park"],
+      ["1955", "His widescreen Todd-AO process opens with Oklahoma!"],
+      ["1956", "Around the World in 80 Days, Best Picture at the Oscars"],
+      ["1957", "Marries Elizabeth Taylor"],
+      ["1958", "Dies when his plane crashes in New Mexico on 22 March, aged 50"],
+      ["1985", "Palladium opens with the Michael Todd Room upstairs, named after his seal"],
+    ],
+    liftedUp: [],
+    rooms: ["Michael Todd Room", "Broadway"],
+    also: { heading: "Married to", names: ["Elizabeth Taylor"] },
+    said: [],
+  },
+  // Monte Proser - IMDb biography (read 17 Dec 2026); Find a Grave "Monte Proser (1904-1973)"; the death in October 1973 from
+  // IMDb's marriage dates. Named in our Copacabana story.
+  "monte-proser": {
+    born: "1904",
+    died: "1973",
+    diedLine: "Died in October 1973",
+    story:
+      "The press agent turned nightclub man who opened the Copacabana by Central Park in 1940. He stood out front; Frank Costello's money stood behind him.",
+    timeline: [
+      ["1904", "Born in England"],
+      ["1930s", "Press agent for Mary Pickford, Walt Disney and Flo Ziegfeld; opens the Beachcomber clubs"],
+      ["10 Nov 1940", "Opens the Copacabana at 10 East 60th Street, with Frank Costello's money behind it"],
+      ["1945", "Marries Jane Ball, a Copacabana dancer"],
+      ["1958", "Produces Jayne Mansfield's Tropicana Holiday in Las Vegas"],
+      ["1973", "Dies in October"],
+    ],
+    liftedUp: [],
+    rooms: ["Copacabana"],
+    also: { heading: "Behind the Copa", names: ["Frank Costello", "Jayne Mansfield"] },
+    said: [],
+  },
+  // Norton Simon - Wikipedia "Norton Simon" (read 17 Dec 2026); the 1973 Halston sale from our Halston page. Named in our
+  // Halston story.
+  "norton-simon": {
+    born: "1907",
+    died: "1993",
+    diedLine: "Died 2 June 1993 in Los Angeles, of pneumonia, aged 86",
+    story:
+      "The Californian tycoon who built Hunt Foods into Norton Simon Inc., bought Halston's company and his name in 1973, and left one of America's great art collections to a museum in Pasadena.",
+    timeline: [
+      ["1907", "Born in Portland, Oregon, on 5 February"],
+      ["1927", "Buys a bankrupt orange-juice bottler, the start of Hunt Foods"],
+      ["1968", "Merges Hunt, McCall's and Canada Dry into Norton Simon Inc."],
+      ["1971", "Marries the actress Jennifer Jones"],
+      ["1973", "Buys Halston's company and his name"],
+      ["1974", "The Pasadena Art Museum becomes the Norton Simon Museum"],
+      ["1993", "Dies in Los Angeles on 2 June, aged 86"],
+    ],
+    liftedUp: [],
+    rooms: ["Pasadena"],
+    also: { heading: "Bought the name", names: ["Halston"] },
     said: [],
   },
 };

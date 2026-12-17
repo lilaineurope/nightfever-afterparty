@@ -31,7 +31,7 @@ export const MADE_BY: Record<string, Maker[]> = {
   "Danceteria": [m("Jim Fouratt", "Opened it, with Rudolf Piper", 1980)],
   "Hurrah": [m("Jim Fouratt", "Made it the first rock disco")],
   "Peppermint Lounge": [m("Jim Fouratt", "Ran the new one, with Rudolf Piper", 1980), m("Benjamin Liu (Ming Vauze)", "On stage in drag as Ming Vauze")],
-  "Pravda": [m("Jim Fouratt", "Worked there, hired by Rudolf Piper", 1980)],
+  "Pravda": [m("Jim Fouratt", "Worked there, hired by Rudolf Piper", 1979)], // open one night, 8 Nov 1979 (SoHo Memory)
   "Area": [m("Eric Goode", "Opened it", 1983), m("Shawn Hausman", "Opened it", 1983), m("Stephan Lupino", "Photographed the nights")],
   "Standard Hotels": [place("Shawn Hausman", "Designed them")],
   "Celebrity Club": [m("Larry Tee", "Hosted it"), m("Lahoma van Zandt (John Witherspoon)", "Hosted it")],
@@ -552,6 +552,57 @@ const WROTE_FOR: [string, string, MadeRole, number?][] = [
 ];
 for (const [who, paper, role, year] of WROTE_FOR) (MADE_BY[paper] ??= []).push(m(who, role, year));
 
+// Living people baseline, run 16 Dec 2026 (daily patch): the work these pages tell, as tiles in their work box. Sources:
+// Into The Gloss, Oct 2015 (Danilo: did the B-52's big 1980s hair while at John Dellaria's salon in SoHo, after a band
+// member came in); Grazia and Paper (Kabuki: walked Mugler's Fall 1995 couture show; Sex and the City's make-up through
+// Patricia Field, about two years; Party Monster, Macaulay Culkin's look); Wikipedia (John Taylor: Duran Duran recorded
+// the Bond theme A View to a Kill, 1985; Laurie Metcalf: a charter member of the Steppenwolf Theatre Company, the 1984
+// Obie for Balm in Gilead; Jim Fouratt: co-founded the Yippies in 1967 with Abbie Hoffman, Jerry Rubin and Paul Krassner,
+// worked at Studio 54; Lil Nas X: three gold Versace looks at the 2021 Met Gala, the gold armour among them) and the
+// episodes (Michael Schmidt made the tearaway gold armour with Versace, S02E06; Jim Fouratt and Rudolf Piper at the
+// reopened Studio 54, S01E07).
+const RUN_16DEC: [string, string, MadeRole, number?][] = [
+  ["Danilo", "The B-52's", "Did their big 1980s hair"],
+  ["Kabuki Starshine", "House of Mugler", "Walked its Fall 1995 couture show", 1995],
+  ["Kabuki Starshine", "Sex and the City", "Did the make-up, brought in by Patricia Field"],
+  ["Kabuki Starshine", "Party Monster (2003)", "Did the make-up, Macaulay Culkin's look too", 2003],
+  ["John Taylor", "A View to a Kill", "Played bass on Duran Duran's theme song", 1985],
+  ["Laurie Metcalf", "Steppenwolf Theatre Company", "One of its first actors"],
+  ["Laurie Metcalf", "Balm in Gilead", "In it: the Obie Award for Best Actress", 1984],
+  ["Jim Fouratt", "Yippies", "Started them, with Abbie Hoffman, Jerry Rubin and Paul Krassner", 1967],
+  ["Jim Fouratt", "Studio 54", "Worked at the reopened club, with Rudolf Piper", 1981],
+  ["Lil Nas X", "Met Gala", "Three gold Versace looks, with Michael Schmidt's tearaway armour", 2021],
+];
+for (const [who, work, role, year] of RUN_16DEC) (MADE_BY[work] ??= []).push(m(who, role, year));
+
+// Living people baseline, run 17 Dec 2026 (daily patch): the work these pages tell, as tiles in their work box. Sources:
+// Wikipedia (Linda Evangelista: George Michael's Freedom! '90 video, 1990; the record for most Vogue Italia covers; Vogue's
+// 100th anniversary cover, 1992. Tony Shafrazi: his first New York gallery in 1979, in his apartment; Warhol and Basquiat's
+// "Warhol, TKO in 16 rounds" show, 1985. Andre Walker: his own show at the Palladium, 1986; And Re Walker, a women's line
+// for Comme des Garçons' Dover Street Market. John Galliano: Givenchy 1995, Dior 1996-2011, Maison Margiela 2014-2024.
+// Steven Tyler: Aerosmith from 1970. Todd Rundgren: produced the New York Dolls' first album, 1973), artnet "The Lost
+// Masterpieces of New York's Palladium Nightclub" (Clemente's art there with Haring, Basquiat and Scharf) and the episodes
+// (Brad Gooch on Keith Haring's first show at Tony Shafrazi, S05E05; Richie Rich on Kelly Osbourne at Heatherette, S04E08).
+const RUN_17DEC: [string, string, MadeRole, number?][] = [
+  ["Linda Evangelista", "George Michael – 'Freedom! '90'", "In the video, with Naomi, Christy, Cindy and Tatjana", 1990],
+  ["Linda Evangelista", "Vogue Italia", "On more of its covers than any other model"],
+  ["Linda Evangelista", "Vogue magazine", "On the cover of its 100th anniversary issue", 1992],
+  ["Tony Shafrazi", "Keith Haring's first show at Tony Shafrazi", "Gave Keith Haring his first one-man show", 1982],
+  ["Tony Shafrazi", "Warhol–Basquiat show at Tony Shafrazi", "Put it on: Warhol, TKO in 16 rounds", 1985],
+  ["Francesco Clemente", "Palladium", "His art hung there, with Basquiat, Haring and Kenny Scharf", 1985],
+  ["Andre Walker", "Palladium", "Put on his own fashion show there", 1986],
+  ["Andre Walker", "Comme des Garçons", "And Re Walker, a women's line for its Dover Street Market"],
+  ["John Galliano", "Givenchy", "Head designer", 1995],
+  ["John Galliano", "Dior", "Head designer, to 2011", 1996],
+  ["John Galliano", "Maison Margiela", "Creative director, to 2024", 2014],
+  ["Kelly Osbourne", "Heatherette", "Walked in its show, with Naomi Campbell"],
+  ["Steven Tyler", "Aerosmith", "Its singer, from the start", 1970],
+  ["Todd Rundgren", "New York Dolls", "Produced their first album, in eight days", 1973],
+];
+for (const [who, work, role, year] of RUN_17DEC) (MADE_BY[work] ??= []).push(m(who, role, year));
+// Tony Shafrazi's own gallery is a place he made (living people baseline, run 17 Dec 2026; Wikipedia: Tony Shafrazi).
+(MADE_BY["Tony Shafrazi Gallery"] ??= []).push(place("Tony Shafrazi", "Opened it, first in his own apartment", 1979));
+
 // Living people baseline, run 15 Dec 2026 (daily patch): the work these pages tell, as tiles in their work box. Sources:
 // Wikipedia (Kate Moss: Corinne Day's "The 3rd Summer of Love" for The Face, 1990, at 16; Calvin Klein from 1992, first with
 // Mark Wahlberg; 30 British Vogue covers. Tracey Norman (Tracey Africa): Irving Penn for Vogue Italia, 1975; the Clairol Born
@@ -932,12 +983,15 @@ export const OTHER_WORKS: Record<string, OtherWork[]> = {
     { title: "Klaus Nomi", kind: "Music", role: "Made it", year: 1981 },
     { title: "Simple Man", kind: "Music", role: "Made it", year: 1982 },
   ],
-  // Sade's work box (Lisa, 28 Nov 2026: "add libary"): the band's albums her page names.
+  // Sade's work box (Lisa, 28 Nov 2026: "add libary"): the band's albums her page names. Each got its own page in the living
+  // people baseline, run 16 Dec 2026 (rule 6), plus Absolute Beginners (Wikipedia: Sade (singer), the four albums, Absolute
+  // Beginners (film)).
   "Sade": [
-    { title: "Diamond Life", kind: "Music", role: "Sang it", year: 1984 },
-    { title: "Promise", kind: "Music", role: "Sang it", year: 1985 },
-    { title: "Love Deluxe", kind: "Music", role: "Sang it", year: 1992 },
-    { title: "Soldier of Love", kind: "Music", role: "Sang it", year: 2010 },
+    { title: "Sade – Diamond Life", kind: "Music", role: "Sang it", year: 1984, card: "Music" },
+    { title: "Sade – Promise", kind: "Music", role: "Sang it", year: 1985, card: "Music" },
+    { title: "Sade – Love Deluxe", kind: "Music", role: "Sang it", year: 1992, card: "Music" },
+    { title: "Sade – Soldier of Love", kind: "Music", role: "Sang it", year: 2010, card: "Music" },
+    { title: "Absolute Beginners", kind: "Film", role: "Played Athene Duncannon and sang on the soundtrack", year: 1986, card: "Film" },
   ],
   "Nico": [
     { title: "Chelsea Girl", kind: "Music", role: "Made it", year: 1967 },
@@ -1016,6 +1070,97 @@ export const OTHER_WORKS: Record<string, OtherWork[]> = {
     { title: "Screamin' Rachael – 'Give Me My Freedom (Murder in Clubland)'", kind: "Music", role: "Sang it" }, // S05E09
     { title: "Screamin' Rachael – 'The Real Thing'", kind: "Music", role: "Sang it" }, // S05E09: video shot at the World
     { title: "Trax Records", kind: "Music", role: "Runs it" },
+  ],
+  // Living people baseline, run 17 Dec 2026 (rule 6: a work their page names, without a page yet, gets one on its kind's
+  // baseline). Facts: Wikipedia (Too Funky; The Super Models; The Puppy Episode; The Ellen DeGeneres Show; Finding Nemo;
+  // Francesco Clemente: Hanuman Books with Raymond Foye, 1986-1993; Andre Walker (designer): WilliWear 1989; John Galliano:
+  // Les Incroyables, 1984; The Osbournes; Fashion Police; Papa Don't Preach (Kelly Osbourne's 2002 cover); Changes (Black
+  // Sabbath song: the 2003 duet); Dream On (Aerosmith song); Walk This Way (Run-DMC, 1986); I Don't Want to Miss a Thing;
+  // Never Can Say Goodbye (Gloria Gaynor, 1974); Testimony (Gloria Gaynor album); Something/Anything?; Bat Out of Hell;
+  // Skylarking).
+  "Linda Evangelista": [
+    { title: "George Michael – 'Too Funky'", kind: "Music", role: "On the catwalk in the video, made with Thierry Mugler", year: 1992, card: "Music" },
+    { title: "The Super Models", kind: "TV", role: "Tells her story in it, and one of its executive producers", year: 2023, card: "TV" },
+  ],
+  "Ellen DeGeneres": [
+    { title: "The Puppy Episode", kind: "TV", role: "Came out on screen as Ellen Morgan: the first openly gay lead on American network TV", year: 1997, card: "TV" },
+    { title: "Finding Nemo", kind: "Film", role: "The voice of Dory, and again in Finding Dory", year: 2003, card: "Film" },
+    { title: "The Ellen DeGeneres Show", kind: "TV", role: "Hosted it, 19 seasons, to 2022", year: 2003, card: "TV" },
+  ],
+  "Francesco Clemente": [
+    { title: "Hanuman Books", kind: "Book", role: "Started it with Raymond Foye: 50 small books, printed and sewn by hand in India", year: 1986 },
+  ],
+  "Andre Walker": [
+    { title: "WilliWear", kind: "Fashion", role: "Designed its women's collection", year: 1989 },
+  ],
+  "John Galliano": [
+    { title: "Les Incroyables", kind: "Fashion", role: "His graduate collection at Central Saint Martins, bought whole by Browns", year: 1984 },
+  ],
+  "Kelly Osbourne": [
+    { title: "The Osbournes", kind: "TV", role: "Herself, at home with Ozzy, Sharon and Jack on MTV", year: 2002, card: "TV" },
+    { title: "Kelly Osbourne – 'Papa Don't Preach'", kind: "Music", role: "Sang it, her first single", year: 2002, card: "Music" },
+    { title: "Ozzy & Kelly Osbourne – 'Changes'", kind: "Music", role: "Sang it with her father: UK number one", year: 2003, card: "Music" },
+    { title: "Fashion Police", kind: "TV", role: "On the panel with Joan Rivers, to 2015", year: 2010, card: "TV" },
+  ],
+  "Steven Tyler": [
+    { title: "Aerosmith – 'Dream On'", kind: "Music", role: "Wrote it, sang it and played the keyboards", year: 1973, card: "Music" },
+    { title: "Run-DMC – 'Walk This Way'", kind: "Music", role: "Wrote it with Joe Perry; sang it with Run-DMC and broke through the wall in the video", year: 1986, card: "Music" },
+    { title: "Aerosmith – 'I Don't Want to Miss a Thing'", kind: "Music", role: "Sang it, for Armageddon, with his daughter Liv in the film", year: 1998, card: "Music" },
+  ],
+  "Gloria Gaynor": [
+    { title: "Gloria Gaynor – 'Never Can Say Goodbye'", kind: "Music", role: "Sang it: number one on the first Billboard disco chart", year: 1974, card: "Music" },
+    { title: "Gloria Gaynor – Testimony", kind: "Music", role: "Made it: a Grammy for Best Roots Gospel Album", year: 2019, card: "Music" },
+  ],
+  "Todd Rundgren": [
+    { title: "Todd Rundgren – Something/Anything?", kind: "Music", role: "Made it, playing every instrument on three of its four sides", year: 1972, card: "Music" },
+    { title: "Meat Loaf – Bat Out of Hell", kind: "Music", role: "Produced it and played the guitar", year: 1977, card: "Music" },
+    { title: "XTC – Skylarking", kind: "Music", role: "Produced it, at his Utopia Sound Studio in Woodstock", year: 1986, card: "Music" },
+  ],
+  // Living people baseline, run 16 Dec 2026 (rule 6: a work their page names, without a page yet, gets one on its kind's
+  // baseline). Facts: Wikipedia (Romy Haag: Chez Romy Haag in Schöneberg, 1974, sold 1983; Grandmaster Flash: Disco Fever in
+  // the Bronx from 1978, The Adventures of Grandmaster Flash on the Wheels of Steel 1981, The Message 1982; John Taylor: The
+  // Power Station 1985, Rio 1982; Laurie Metcalf: Toy Story 1995, Lady Bird 2017 (Oscar nomination), A Doll's House, Part 2
+  // 2017 (Tony); Jim Fouratt: one of the organisers of the Central Park Be-In, Easter 1967; Lil Nas X: Old Town Road 2018,
+  // Montero 2021; Jen Gatien: Chelsea on the Rocks 2008, Jack & Diane 2012, Men of War 2024; the Tony Awards: Laurie Metcalf's
+  // 2026 Tony for Death of a Salesman), IMVDb (Danilo's hair credits: Gwen Stefani's
+  // What You Waiting For? and Rich Girl, 2004), Grazia (Kabuki: Katy Perry's E.T. look, 2011) and the episodes (Jayne
+  // County on Sheila with Romy Haag, S02E02).
+  "Romy Haag": [
+    { title: "Chez Romy Haag", kind: "Club", role: "Opened it in Schöneberg, ran it to 1983", year: 1974 },
+    { title: "Sheila", kind: "Play", role: "Played the Hollywood starlet next door, with Jayne County" },
+  ],
+  "Danilo": [
+    { title: "Gwen Stefani – 'What You Waiting For?'", kind: "Music", role: "Did the hair in the video", year: 2004, card: "Music" },
+    { title: "Gwen Stefani – 'Rich Girl'", kind: "Music", role: "Did the hair in the video", year: 2004, card: "Music" },
+  ],
+  "Kabuki Starshine": [
+    { title: "Katy Perry – 'E.T.'", kind: "Music", role: "Did Katy Perry's make-up in the video", year: 2011, card: "Music" },
+  ],
+  "John Taylor": [
+    { title: "Duran Duran – Rio", kind: "Music", role: "Played bass", year: 1982, card: "Music" },
+    { title: "The Power Station", kind: "Music", role: "Played bass, with Robert Palmer, Andy Taylor and Tony Thompson", year: 1985, card: "Music" },
+  ],
+  "Grandmaster Flash": [
+    { title: "Disco Fever", kind: "Club", role: "Played there regularly", year: 1978 },
+    { title: "The Adventures of Grandmaster Flash on the Wheels of Steel", kind: "Music", role: "Mixed it live on the turntables", year: 1981, card: "Music" },
+    { title: "Grandmaster Flash and the Furious Five – 'The Message'", kind: "Music", role: "Out under his name, with the Furious Five", year: 1982, card: "Music" },
+  ],
+  "Laurie Metcalf": [
+    { title: "Toy Story", kind: "Film", role: "The voice of Andy's mum, in all four films", year: 1995, card: "Film" },
+    { title: "Lady Bird", kind: "Film", role: "Played Marion McPherson: an Oscar nomination", year: 2017, card: "Film" },
+    { title: "A Doll's House, Part 2", kind: "Play", role: "Played Nora on Broadway: the Tony for Best Actress", year: 2017 },
+    { title: "Death of a Salesman", kind: "Play", role: "On Broadway: her third Tony", year: 2026 },
+  ],
+  "Jim Fouratt": [
+    { title: "Central Park Be-In", kind: "Event", role: "One of its organisers", year: 1967, card: "Event" },
+  ],
+  "Lil Nas X": [
+    { title: "Lil Nas X – 'Old Town Road'", kind: "Music", role: "Made it: 19 weeks at number one in America", year: 2018, card: "Music" },
+    { title: "Lil Nas X – Montero", kind: "Music", role: "Made it, his first album", year: 2021, card: "Music" },
+  ],
+  "Jen Gatien": [
+    { title: "Chelsea on the Rocks", kind: "Film", role: "Produced it, her first documentary", year: 2008, card: "Film" },
+    { title: "Jack & Diane", kind: "Film", role: "Produced it", year: 2012, card: "Film" },    { title: "Men of War", kind: "Film", role: "Directed it, with Billy Corben", year: 2024, card: "Film" },
   ],
   // Living people baseline, run 15 Dec 2026 (rule 6: a work their page names, without a page yet, gets one on its kind's
   // baseline). Facts: Wikipedia (Nick Cave (artist): Soundsuits from 1992, over 500; HEARD•NY with Ailey dancers in Grand
@@ -1253,6 +1398,51 @@ export const OTHER_WORKS: Record<string, OtherWork[]> = {
     { title: "Life & Looks: Leigh Bowery and Taboo, at Charleston", kind: "Event", role: "Talk with Sue Tilley, Daniel Lismore and NJ Stevenson", year: 2024, url: "https://www.charleston.org.uk/event/life-looks-leigh-bowery-and-taboo/" },
     { title: "Leigh Bowery!, at Tate Modern", kind: "Event", role: "His retrospective, made with Nicola", year: 2025, url: "https://www.tate.org.uk/whats-on/tate-modern/leigh-bowery" },
     { title: "Fergus Greer: The Leigh Bowery Sessions, at Michael Hoppen Gallery", kind: "Event", role: "Greer's portraits of him, beside the Tate show", year: 2025, url: "https://www.michaelhoppengallery.com/exhibitions/244-fergus-greer-the-leigh-bowery-sessions-10-portland-road/" },
+  ],
+  // Jean-Michel Basquiat's special page (Lisa, 16 Dec 2026: "make a really good page for basquiat", and the Netflix film).
+  // Facts: Wikipedia (Jean-Michel Basquiat, Gray (band), Beat Bop, Basquiat (film), Jean-Michel Basquiat: The Radiant Child,
+  // Boom for Real); Netflix Tudum and Tribeca on the 2026 film. Paintings are typed cards only (the estate holds the rights).
+  "Jean-Michel Basquiat": [
+    { title: "SAMO", kind: "Art", role: "Sprayed the lines with Al Diaz", year: 1978 },
+    { title: "Gray (band)", kind: "Music", role: "Started the band with Michael Holman", year: 1979, card: "Music" },
+    { title: "TV Party", kind: "TV", role: "On Glenn O'Brien's show", year: 1979, card: "TV" },
+    { title: "Rapture", kind: "Music", role: "The DJ in Blondie's video", year: 1981, card: "Music" },
+    { title: "Irony of Negro Policeman", kind: "Art", role: "Painted it", year: 1981 },
+    { title: "Untitled (Skull, 1982)", kind: "Art", role: "Painted it: $110.5 million in 2017", year: 1982 },
+    { title: "Hollywood Africans", kind: "Art", role: "Painted it; the Whitney", year: 1983 },
+    { title: "Beat Bop", kind: "Music", role: "Produced it for Rammellzee and K-Rob and drew the sleeve", year: 1983, card: "Music" },
+    { title: "Defacement (The Death of Michael Stewart)", kind: "Art", role: "Painted it", year: 1983 },
+    { title: "Warhol–Basquiat show at Tony Shafrazi", kind: "Event", role: "The show he painted with Andy Warhol", year: 1985, card: "Event" },
+    { title: "Riding with Death", kind: "Art", role: "Painted it", year: 1988 },
+    { title: "Basquiat (1996 film)", kind: "Film", role: "About him: Julian Schnabel's film, Jeffrey Wright plays him", year: 1996, card: "Film" },
+    { title: "Jean-Michel Basquiat: The Radiant Child", kind: "Film", role: "About him: Tamra Davis's film", year: 2010, card: "Film" },
+    { title: "Boom for Real: The Late Teenage Years of Jean-Michel Basquiat", kind: "Film", role: "About him: Sara Driver's film", year: 2017, card: "Film" },
+    { title: "Jean-Michel Basquiat: King Pleasure", kind: "Event", role: "His sisters' show of his work", year: 2022, card: "Event" },
+    { title: "Jean-Michel Basquiat (2026 film)", kind: "Film", role: "About him: made with his sisters, on Netflix", year: 2026, card: "Film" },
+  ],
+  // People the Netflix Basquiat film (2026) shows, new pages 16 Dec 2026 (Basquiat thread). Wikipedia "Al Diaz (artist)",
+  // "Rammellzee", "Beat Bop", "Glenn O'Brien", "TV Party", "Downtown 81" (read 16 Dec 2026).
+  "Al Diaz": [
+    { title: "SAMO", kind: "Art", role: "Sprayed the lines with Jean-Michel Basquiat", year: 1978 },
+    { title: "Beat Bop", kind: "Music", role: "Percussion on Basquiat's record", year: 1983, card: "Music" },
+  ],
+  Rammellzee: [
+    { title: "Beat Bop", kind: "Music", role: "Raps it, against K-Rob; Basquiat produced it", year: 1983, card: "Music" },
+    { title: "Racing for Thunder", kind: "Event", role: "His retrospective at Red Bull Arts New York", year: 2018 },
+  ],
+  "Glenn O'Brien": [
+    { title: "TV Party", kind: "TV", role: "Made and hosted it, with Chris Stein", year: 1978, card: "TV" },
+    { title: "Downtown 81", kind: "Film", role: "Wrote it, as New York Beat, and produced it", year: 1981, card: "Film" },
+    { title: "Sex (Madonna book)", kind: "Book", role: "Edited it", year: 1992 },
+  ],
+  // Diego Cortez (Lisa, 16 Dec 2026, Basquiat thread): New York/New Wave gets its own page - its name also kept "New York"
+  // and "New Wave" (the music card) from linking apart in our stories. Wikipedia "New York/New Wave", "Diego Cortez".
+  "Diego Cortez": [
+    { title: "Private Elvis", kind: "Book", role: "His book of Elvis photographs he found in Germany", year: 1978 },
+    { title: "No New York", kind: "Music", role: "New York adviser on Brian Eno's record", year: 1978 },
+    { title: "New York/New Wave", kind: "Event", role: "Curated it at P.S. 1: more than 100 artists, Basquiat among them", year: 1981, card: "Event" },
+    { title: "The Pressure to Paint", kind: "Event", role: "Curated it at the Marlborough Gallery", year: 1982 },
+    { title: "Traumdeutung", kind: "Music", role: "His own album", year: 2014 },
   ],
   "John Sex": [
     { title: "John Sex – 'Hustle with My Muscle'", kind: "Music", role: "Sang it" },

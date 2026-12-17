@@ -32,7 +32,8 @@ export const Route = createFileRoute("/library_/moving-images/$slug")({
     // The year in the title (search pages, 7 Dec 2026: "when did rhony start" showed the RHONY page 23 times in a week
     // without a click - the title never said 2008). "TV show" keeps its capitals; a name with its year keeps it once.
     // A long tape title loses its end at a word (SEO check, 8 Dec 2026), see wordCut.
-    const title = siteTitle([...screenTitles(v.name, v.kind, v.line), wordCut(v.name, 65)]);
+    // A hand-written title first where the work's name leaves out what people search with (SCREEN_SEARCH, 17 Dec 2026).
+    const title = siteTitle([...(SCREEN_SEARCH[v.slug]?.title ? [SCREEN_SEARCH[v.slug]!.title!] : []), ...screenTitles(v.name, v.kind, v.line), wordCut(v.name, 65)]);
     // Who brings it up and where (search pages, 8 Dec 2026), else the old wording; within what Google shows. A page
     // people reach with a question gets the answer first (SCREEN_SEARCH, search pages 9 Dec 2026).
     const own = SCREEN_SEARCH[v.slug];
@@ -60,13 +61,27 @@ function Name({ p }: { p: Person }) {
   );
 }
 
+/** The small face before a name: their AFTERPARTY polaroid, or - for someone with an A–Z page - the photo part of their
+ *  own polaroid card (40-680 px of the 720 px card, as in the name piles). */
+function Face({ p }: { p: Person }) {
+  if (!p.polaroid) return null;
+  if (!p.framed) return <img src={p.polaroid} alt="" className="art-face" width={240} height={240} loading="lazy" />;
+  return (
+    <span className="art-face scr-face-framed" aria-hidden="true">
+      <span>
+        <img src={p.polaroid} alt="" loading="lazy" decoding="async" />
+      </span>
+    </span>
+  );
+}
+
 function People({ people }: { people: Person[] }) {
   return (
     <>
       {people.map((p, i) => (
         <span key={p.name}>
           {i > 0 && (i === people.length - 1 ? " and " : ", ")}
-          {p.polaroid && <img src={p.polaroid} alt="" className="art-face" width={240} height={240} loading="lazy" />}
+          <Face p={p} />
           <Name p={p} />
         </span>
       ))}
@@ -330,10 +345,23 @@ function Cast({ v }: { v: ScreenPageView }) {
     <ul className="scr-cast mt-3">
       {shown.map((p, i) => (
         <li key={p.name} className={[i < v.leads ? "scr-lead" : "", p.said?.length ? "scr-cast-said" : ""].filter(Boolean).join(" ") || undefined}>
-          {p.polaroid && <img src={p.polaroid} alt="" className="art-face" width={240} height={240} loading="lazy" />}
+          <Face p={p} />
           <span>
             <Name p={p} />
-            {p.as && <span className="scr-as"> as {p.as}</span>}
+            {p.as && (
+              <span className="scr-as">
+                {" "}
+                as{" "}
+                {p.asHref ? (
+                  <a href={p.asHref} className="art-name scr-as-real">
+                    {p.asFace && <Face p={{ name: p.as, ...p.asFace }} />}
+                    {p.as}
+                  </a>
+                ) : (
+                  p.as
+                )}
+              </span>
+            )}
             <SaidLines people={[p]} />
           </span>
         </li>

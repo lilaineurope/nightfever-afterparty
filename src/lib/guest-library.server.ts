@@ -104,6 +104,8 @@ function screenPeople(): Map<string, Map<string, string>> {
 }
 
 function linkOf(it: CollectionItem): TileLink {
+  // A film poster or TV title card opens its Moving Images page (17 Dec 2026, ArtPiece.screen).
+  if (it.art?.screen) return { to: "/library/moving-images/$slug", slug: it.art.screen };
   if (it.art) return { to: "/library/art/$slug", slug: it.art.page };
   if (isFashionItem(it)) {
     if (it.fashion.kind === "designer") return { to: "/library/designer/$slug", slug: it.slug };
@@ -168,6 +170,11 @@ export function guestLibraryData(slug: string): GuestLibraryView | null {
   const inEp = (it: CollectionItem) =>
     episode ? it.moments.filter((m) => m.episodeId === episode).length : 0;
 
+  // How many pieces each club has on the Cover art & posters shelf (one tile per club below).
+  const clubPieces = new Map<string, number>();
+  for (const cat of LIBRARY_CATEGORIES)
+    for (const it of cat.items) if (it.shelf === "club-pieces") clubPieces.set(it.slug, (clubPieces.get(it.slug) ?? 0) + 1);
+
   const categories: GuestCategory[] = LIBRARY_CATEGORIES.map((cat) => {
     const own: GuestTile[] = [];
     const dropped: GuestTile[] = [];
@@ -199,6 +206,24 @@ export function guestLibraryData(slug: string): GuestLibraryView | null {
         seen.add(key);
         own.push({ key, name: it.name, link, design: coverDesign(it, own.length), why });
       } else if (inEp(it) > 0) {
+        // A club's flyers, tickets and posters were all "dropped" when the guest named the club, so every guest who named
+        // Area listed the same 102 Area cards and the 63 Library pages read 85-95% alike (17 Dec 2026, Google skipped
+        // them as doubles). One tile per club instead - its first piece, the count, and the club's own page with them all.
+        if (it.shelf === "club-pieces") {
+          const clubKey = `club:${it.slug}`;
+          const n = clubPieces.get(it.slug) ?? 0;
+          if (!seen.has(clubKey)) {
+            seen.add(clubKey);
+            dropped.push({
+              key: clubKey,
+              name: it.name,
+              link: { to: "/explore/$slug", slug: it.slug },
+              design: coverDesign(it, dropped.length),
+              why: n > 1 ? `${n} flyers, tickets & posters on the club's page` : undefined,
+            });
+          }
+          return;
+        }
         seen.add(key);
         dropped.push({ key, name: it.name, link, design: coverDesign(it, dropped.length) });
       }
@@ -206,6 +231,8 @@ export function guestLibraryData(slug: string): GuestLibraryView | null {
     // Publications keep libraryOf's order (most dropped on the AFTERPARTY first); the rest sort the same way.
     if (cat.key !== "publications") {
       const n = new Map(cat.items.map((it) => [linkOf(it).slug, inEp(it)]));
+      // The one-per-club tiles link to the club: rank them by the club's own mentions on the AFTERPARTY.
+      for (const it of cat.items) if (it.shelf === "club-pieces") n.set(it.slug, inEp(it));
       dropped.sort((a, b) => (n.get(b.link.slug) ?? 0) - (n.get(a.link.slug) ?? 0));
     } else {
       const order = new Map(picks.map((p, i) => [p.slug, i]));

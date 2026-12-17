@@ -1,4 +1,5 @@
 import { entities, entityFor, OWN_CARD, type Entity, type Ref } from "../data/entities";
+import { CHARACTERS } from "@/data/characters";
 import { registerFullLinks } from "./link-index";
 
 // Cross-connects the cards: a known name written inside another card's text (context or fashion note)
@@ -13,6 +14,8 @@ const COMMON = new Set([
   "ballroom", "the ballroom", "downtown", "uptown", "the saint", "trash", "white trash", "the gallery", "gallery", "the loft", "loft", "nells",
   // A first name alone ("Joseph (Luis's friend)", S1E8) is never linked in running text (13 Dec 2026, "Born Joseph DiNicola").
   "joseph",
+  // Same for "Jennifer (James's roommate)", S1E3: Jennifer Goode on Jean-Michel Basquiat's page is someone else (16 Dec 2026).
+  "jennifer",
 ]);
 
 const SKIP_CATS = new Set(["Mood"]);
@@ -98,7 +101,7 @@ const STORY_SKIP = new Set([
   "Downtown", "Time", "Love", "Wings", "Park", "Heaven", "Punk", "Disco", "House", "Pop", "Soul", "Jazz", "Funk", "Rock",
   "Club", "The Club", "Ones", "People", "Life", "Face", "Fashion", "Drag", "Mood", "Money", "Candy", "Boy", "The Boy",
   "Madame", "Nest", "America", "Paradise", "Saint", "The Kids", "Uptown", "Ballroom", "The Ballroom", "Gallery",
-  "The Gallery", "Vogue",
+  "The Gallery", "Vogue", "Jennifer",
 ]);
 const STORY_SHORT: Record<string, string> = {
   "The Pyramid": "pyramid-club",
@@ -124,6 +127,8 @@ const STORY_SHORT: Record<string, string> = {
   "John McLoughlin": "john-sex",
   "Ming Vauze": "benjamin-liu",
   "Allan Solomon": "allan-carr",
+  // Characters with no page of their own link to the person who plays them (Lisa, 16 Dec 2026, src/data/characters.ts):
+  // added below from CHARACTERS.
   // Marlene Dietrich's songs (Lisa, 13 Dec 2026): the cards carry her name in front.
   "Falling in Love Again": "marlene-dietrich-falling-in-love-again",
   "Lili Marleen": "marlene-dietrich-lili-marleen",
@@ -141,6 +146,7 @@ const storyLinkable: { text: string; slug: string; lower?: string }[] = (() => {
   }
   // Short forms a story uses for a page's name (the full name links by itself).
   for (const [text, slug] of Object.entries(STORY_SHORT)) if (!out.has(text) && entityFor(slug)) out.set(text, entityFor(slug)!.slug);
+  for (const c of CHARACTERS) if (!out.has(c.name) && entityFor(c.by)) out.set(c.name, entityFor(c.by)!.slug);
   return [...out.entries()]
     .map(([text, slug]) => ({ text, slug, ...(text.startsWith("The ") ? { lower: `t${text.slice(1)}` } : {}) }))
     .sort((a, b) => b.text.length - a.text.length);

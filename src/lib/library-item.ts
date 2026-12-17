@@ -63,8 +63,10 @@ export type LibraryItemView = {
 export type StoryView = {
   intro: string;
   film: { id: string; title: string; channel: string; note?: string | undefined } | null;
+  /** More clips in the film's "Watch the clip" box. */
+  clips?: { id: string; title: string; channel: string }[] | undefined;
   facts: { label: string; value: string }[];
-  inIt: { name: string; note?: string | undefined; slug?: string | undefined }[];
+  inIt: { name: string; note?: string | undefined; slug?: string | undefined; face?: string | undefined; framed?: boolean | undefined }[];
   inItLabel: string;
   chapters: { at: string; secs: number; title: string; slug?: string | undefined; cover?: string | undefined }[];
   since: { when: string; what: string; source: string; episode?: string | undefined; time?: string | undefined }[];

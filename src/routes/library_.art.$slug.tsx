@@ -23,6 +23,8 @@ export const Route = createFileRoute("/library_/art/$slug")({
       throw redirect({ to: "/library/moving-images/$slug", params: { slug: params.slug }, statusCode: 301 });
     const v = await getArtPage({ data: params.slug });
     if (!v) throw notFound();
+    // A film poster or TV title card: one page per film or show (Lisa, 17 Dec 2026), see ArtPiece.screen.
+    if ("moved" in v) throw redirect({ to: "/library/moving-images/$slug", params: { slug: v.moved }, statusCode: 301 });
     return v;
   },
   head: ({ loaderData }) => {
@@ -145,6 +147,22 @@ function ArtPage() {
               )}
             </h1>
             <p className="art-for">{v.forWhat}</p>
+            {v.club && v.club.pieces > 1 && (
+              // Where the piece sits in its club's run (17 Dec 2026): the club in one line and the count.
+              <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+                Piece {v.club.at} of {v.club.pieces} from{" "}
+                <a href={v.href} className="art-name">
+                  {v.name}
+                </a>{" "}
+                in the Library{v.club.line ? ` - ${v.club.line}` : ""}.
+                {v.club.year && (
+                  <>
+                    {" "}
+                    {v.club.year.year} at {v.name}: {v.club.year.lines.join("; ")}.
+                  </>
+                )}
+              </p>
+            )}
             {v.intro && (
               <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{v.intro}</p>
             )}
@@ -252,6 +270,36 @@ function ArtPage() {
           </section>
         )}
 
+        {/* A club piece: the people on it, and how each came up on the show (17 Dec 2026) - what this piece has that the
+            club's other pieces don't. */}
+        {v.people.length > 0 && (
+          <section className="mt-12" aria-labelledby="art-people">
+            <h2 id="art-people" className={h}>
+              Who&rsquo;s on it, on the show
+            </h2>
+            <ul className="art-moments mt-4">
+              {v.people.map((p) => (
+                <li key={p.name}>
+                  {p.polaroid && (
+                    <img src={p.polaroid} alt="" width={240} height={240} loading="lazy" decoding="async" className="art-face" />
+                  )}
+                  <div>
+                    <Name n={p} />
+                    {p.lines.map((m) => (
+                      <p key={m.episodeId + m.time} className="mt-1 text-[14px] leading-relaxed text-muted-foreground">
+                        <Link to={episodePath(m.episodeId as never)} className="art-name">
+                          {m.short} · {m.guest}
+                        </Link>{" "}
+                        <Timestamp episodeId={m.episodeId} time={m.time} /> {m.context}
+                      </p>
+                    ))}
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
+
         {/* Guests who name it without a quote yet: how it came up, with the moment to play (episode mention lines rule). */}
         {v.moments.length > 0 && (
           <section className="mt-12" aria-labelledby="art-came-up">
@@ -296,7 +344,7 @@ function ArtPage() {
         {v.more.length > 0 && (
           <section className="mt-14" aria-labelledby="art-more">
             <h2 id="art-more" className={h}>
-              More {v.kind.toLowerCase()}s
+              {v.club && v.club.pieces > 4 ? `More from ${v.name}` : `More ${v.kind.toLowerCase()}s`}
             </h2>
             <ul className="art-more mt-5">
               {v.more.map((m) => (
@@ -310,7 +358,7 @@ function ArtPage() {
                         decoding="async"
                       />
                     </span>
-                    <span className="art-name">{m.name}</span>
+                    <span className="art-name">{m.caption ?? m.name}</span>
                   </Link>
                 </li>
               ))}

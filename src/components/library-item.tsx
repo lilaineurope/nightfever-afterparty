@@ -694,6 +694,7 @@ function StoryBody({ st, self, className = "lit-story mt-5" }: { st: StoryView; 
   const links = useLinks();
   const name = (n: { name: string; slug?: string | undefined }) =>
     n.slug ? <Link {...linkToSlug(links, n.slug)} className="lit-story-link">{n.name}</Link> : <span>{n.name}</span>;
+  const anyFace = st.inIt.some((p) => p.face);
   return (
     <div className={className}>
       <p className="lit-story-intro">{st.intro}</p>
@@ -718,9 +719,17 @@ function StoryBody({ st, self, className = "lit-story mt-5" }: { st: StoryView; 
               <p className="lit-story-k">{st.inItLabel}</p>
               <ul>
                 {st.inIt.map((p) => (
-                  <li key={p.name}>
-                    {name(p)}
-                    {p.note && <span className="lit-story-note"> · {p.note}</span>}
+                  <li key={p.name} className={anyFace ? "has-face" : undefined}>
+                    {anyFace && !p.face && <span className="lit-in-face is-empty" aria-hidden="true" />}
+                    {p.face && (
+                      <span className={`lit-in-face${p.framed ? " is-framed" : ""}`} aria-hidden="true">
+                        <span><img src={p.face} alt="" loading="lazy" decoding="async" /></span>
+                      </span>
+                    )}
+                    <span>
+                      {name(p)}
+                      {p.note && <span className="lit-story-note"> · {p.note}</span>}
+                    </span>
                   </li>
                 ))}
               </ul>
@@ -735,8 +744,12 @@ function StoryBody({ st, self, className = "lit-story mt-5" }: { st: StoryView; 
 export function Story({ st, name: self, inWall = false }: { st: StoryView | null; name: string; inWall?: boolean }) {
   const links = useLinks();
   const [at, setAt] = useState<number | null>(null);
+  const [pick, setPick] = useState(0);
   if (!st) return null;
   const film = st.film;
+  // The film first, then its more clips (Lisa, 17 Dec 2026, Gray: "add a videobox").
+  const clips = film ? [{ id: film.id, title: film.title, channel: film.channel }, ...(st.clips ?? []).filter((c) => c.id !== film.id)] : [];
+  const clip = clips[pick] ?? clips[0]!;
   // Lisa, 12 Dec 2026 (City Poet: "put it next to each other"): without a film in between, the story and "Since it came
   // out" stand side by side in one row instead of one under the other.
   const pair = !inWall && !film && st.since.length > 0;
@@ -807,26 +820,38 @@ export function Story({ st, name: self, inWall = false }: { st: StoryView | null
       )}
       {film && st.chapters.length === 0 && (
         <section aria-labelledby="watch-the-clip">
-          <h2 id="watch-the-clip" className={h}>Watch the clip</h2>
+          <h2 id="watch-the-clip" className={h}>{clips.length > 1 ? "Watch the clips" : "Watch the clip"}</h2>
           <div className="lit-jbx lit-story-film mt-6">
             <div className="lit-jbx-l">
               <p className="lit-jbx-kicker">The Night Fever</p>
-              <p className="lit-jbx-title">Cl<b>ip</b></p>
+              <p className="lit-jbx-title">Cl<b>ip{clips.length > 1 ? "s" : ""}</b></p>
               <div className="lit-jbx-screen">
                 {at !== null ? (
-                  <VideoScreen key={at} vid={film.id} title={film.title} start={at} onEnd={() => setAt(null)} onFail={() => setAt(null)} />
+                  <VideoScreen key={`${clip.id}-${at}`} vid={clip.id} title={clip.title} start={at} onEnd={() => setAt(null)} onFail={() => setAt(null)} />
                 ) : (
-                  <button type="button" className="lit-jbx-press" onClick={() => setAt(0)} aria-label={`Play the clip: ${film.title}`}>
-                    <span className="lit-jbx-k">The clip</span>
+                  <button type="button" className="lit-jbx-press" onClick={() => setAt(0)} aria-label={`Play the clip: ${clip.title}`}>
+                    <span className="lit-jbx-k">{clips.length > 1 ? `Clip ${pick + 1} of ${clips.length}` : "The clip"}</span>
                     <span className="lit-jbx-play" aria-hidden>▶</span>
-                    <span className="lit-jbx-nm">{film.title}</span>
+                    <span className="lit-jbx-nm">{clip.title}</span>
                   </button>
                 )}
               </div>
             </div>
             <div className="lit-jbx-r">
               {film.note && <p className="lit-story-clip-note"><EntityText text={film.note} self={self} /></p>}
-              <p className="lit-jbx-fine">Plays from {film.channel} on YouTube, loaded only when you press ▶ - same as the Jukebox.</p>
+              {clips.length > 1 && (
+                <ol className="lit-story-clips">
+                  {clips.map((c, k) => (
+                    <li key={c.id} aria-current={k === pick || undefined}>
+                      <button type="button" onClick={() => { setPick(k); setAt(0); }} aria-label={`Play: ${c.title}`}>
+                        <span className="ts-play" aria-hidden>▶</span> {c.title}
+                        <span className="lit-story-clip-ch"> · {c.channel}</span>
+                      </button>
+                    </li>
+                  ))}
+                </ol>
+              )}
+              <p className="lit-jbx-fine">{clips.length > 1 ? "Plays" : `Plays from ${clip.channel}`} on YouTube, loaded only when you press ▶ - same as the Jukebox.</p>
             </div>
             <div className="lit-jbx-grille" aria-hidden />
           </div>

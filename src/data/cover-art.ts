@@ -10,6 +10,7 @@ import { CLUB_TICKETS, JUKEBOX_PICTURES, MORE_PIECES, type ClubTicket } from "./
 import { entityBySlug, entityFor, slugify, type Entity } from "./entities";
 import { allCovers } from "./library-covers";
 import { MADE_BY } from "./made-by";
+import { screenBySlug } from "./moving-images";
 
 /** The shelves of the category, in this order. */
 export const ART_SHELVES: Shelf[] = [
@@ -55,7 +56,10 @@ const fromCovers: CollectionItem[] = allCovers().flatMap(([name, c]) => {
   if (!e || !group) return [];
   const what =
     c.credit.match(/^(Sleeve|Poster|Title card|Sheet music cover|Podcast art)/)?.[1] ?? "Cover";
-  return [piece(e, group, { src: c.src, piece: what, credit: c.credit }, name)];
+  // A film poster or TV title card of a film or show with its own Moving Images page lives on that page (Lisa, 17 Dec 2026:
+  // the two pages said the same thing and Google indexed neither) - see ArtPiece.screen.
+  const screen = (group === "posters" || group === "title-cards") && screenBySlug[e.slug] ? e.slug : undefined;
+  return [piece(e, group, { src: c.src, piece: what, credit: c.credit, screen }, name)];
 });
 
 // Club pieces: the real flyers, tickets, cards and posters (never a photo, never a picture drawn for the AFTERPARTY).
@@ -402,6 +406,12 @@ export const CLUB_PIECES: Record<string, ClubPieceFacts> = {
   "palladium:jukebox": { forWhat: "The Palladium, 23 November 1985 - his brushstroke poster", date: "23 Nov 1985", madeBy: [{ role: "Made the poster", name: "Roy Lichtenstein" }], onIt: [] },
   "boy-bar:jukebox": { forWhat: "The opening party of Boybar at 15 St. Marks Place - the back of the card is his photograph of the bar", date: "1984", madeBy: [{ role: "Took the photo", name: "Georges Piette" }], onIt: [] },
   "club-57:jukebox": { forWhat: "John Savas's (later Johnny Dynell) disco performance and dance party at Club 57", date: "1979", madeBy: [], onIt: ["Johnny Dynell"] },
+  "paradise-garage:extra1": { forWhat: "A party favour from Keith Haring's First Annual Party of Life, his birthday party at the Paradise Garage, where Madonna sang", date: "16 May 1984", madeBy: [{ role: "Made it", name: "Keith Haring" }], onIt: [] },
+  "paradise-garage:extra2": { forWhat: "Rain Dance, a benefit for the U.S. Committee for UNICEF's Africa Emergency Fund at the Paradise Garage, 84 King Street, presented by the Garage, Keith Haring and Larry Levan - with an exhibition of donated art at 292 Lafayette Street, 2-23 February", date: "30 Jan 1985", madeBy: [{ role: "Drew it", name: "Keith Haring" }], onIt: ["Larry Levan", "Andy Warhol", "Jean-Michel Basquiat", "Roy Lichtenstein", "Yoko Ono", "Kenny Scharf", "Cindy Sherman"] },
+  "paradise-garage:extra3": { forWhat: "The Rain Dance benefit for the African Emergency Relief Fund at the Paradise Garage - the poster printed with the signatures of the artists who gave work", date: "1985", madeBy: [{ role: "Drew it", name: "Keith Haring" }], onIt: ["Andy Warhol", "Roy Lichtenstein", "Yoko Ono"] },
+  "paradise-garage:extra4": { forWhat: "Larry Levan's Birthday Bash at the Paradise Garage, Friday 18 and Saturday 19 July - featuring Gwen Guthrie, showtime 4 am", date: "Jul 1986", madeBy: [{ role: "Made the drawing on the front", name: "Keith Haring" }], onIt: ["Larry Levan", "Gwen Guthrie"] },
+  "club-usa:extra1": { forWhat: "A poster for Club USA by the graffiti artists Daze and Crash", date: "1994", madeBy: [{ role: "Made it", name: "Daze" }, { role: "Made it", name: "Crash" }], onIt: [] },
+  "club-usa:extra2": { forWhat: "Gender Bender, Ann Bennett and Roz Winter's audio-visual night in the men's and women's bathroom at Club USA - the back of the mailed card", date: "Jun 1993", madeBy: [{ role: "Made it", name: "Ann Bennett" }, { role: "Made it", name: "Roz Winter" }], onIt: [] },
   "mudd-club:extra1": { forWhat: "Artists Space's sixth anniversary benefit party, dancing at the Mudd Club", date: "25 Oct 1979", madeBy: [], onIt: [] },
   "mudd-club:extra2": { forWhat: "The club's schedule with a drawn map of the way to 77 White Street", date: "1979", madeBy: [], onIt: ["Punk Magazine"] },
   "mudd-club:extra3": { forWhat: "The Joe Show, a cartoon show by John Holmstrom of Punk Magazine", date: "1979", madeBy: [], onIt: ["John Holmstrom"] },
@@ -483,4 +493,12 @@ export const clubPieceFacts = (it: CollectionItem): ClubPieceFacts | undefined =
         ? "jukebox"
         : "ticket";
   return CLUB_PIECES[`${it.slug}:${which}`];
+};
+
+/** Where a club piece sits in its club's own run: 0 the Clubs ticket, 1 the Jukebox picture, then the extra pieces in the
+ *  order MORE_PIECES lists them (mostly by date) - so a piece page can show the pieces around it (17 Dec 2026). */
+export const clubPieceIndex = (it: CollectionItem): number => {
+  const extra = (MORE_PIECES[it.slug] ?? []).findIndex((t) => t.src === it.art?.src);
+  if (extra >= 0) return 2 + extra;
+  return Object.entries(JUKEBOX_PICTURES).some(([s, t]) => s === it.slug && t.src === it.art?.src) ? 1 : 0;
 };

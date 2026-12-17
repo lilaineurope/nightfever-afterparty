@@ -1169,16 +1169,18 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
     ],
   },
   "grace-jones": {
-    // Tour dates: Bandsintown artist page + own site/news, 13 Dec 2026. Kept up to date by the weekly tour check (/mnt/project-files/tours/RUNBOOK.md, Lisa 13 Dec 2026).
+    // Tour dates: Bandsintown + own site/news, 13 Dec 2026; corrected 17 Dec 2026: Down The Rabbit Hole (De Groene Heuvels, Ewijk) runs
+    // 2-4 July 2027 and has not said her day yet (festivalinfo.nl, festapp.io, JamBase). Kept up to date by the weekly tour check
+    // (/mnt/project-files/tours/RUNBOOK.md, Lisa 13 Dec 2026).
     tour: {
       who: "Grace",
       name: "Summer 2027",
-      note: "One date announced so far: Groene Heuvels in the Netherlands.",
+      note: "One date announced so far: the Down The Rabbit Hole festival in the Netherlands, 2-4 July 2027 (her day is not out yet).",
       tickets: "https://www.bandsintown.com/a/18491-grace-jones",
       seller: "the venues",
       site: "https://gracejones.com/",
       dates: [
-        ["2027-07-01", "Beuningen, Netherlands", "Groene Heuvels"],
+        ["2027-07-02", "Ewijk, Netherlands", "Down The Rabbit Hole (2-4 July, day to be announced)"],
       ],
     },
     // Living people baseline, run 10 Dec 2026 (daily patch): videos found on YouTube 10 Dec 2026, each description read and
@@ -1219,14 +1221,22 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
     ],
   },
   "iggy-pop": {
-    // Tour dates: Bandsintown artist page + own site/news, 13 Dec 2026. Kept up to date by the weekly tour check (/mnt/project-files/tours/RUNBOOK.md, Lisa 13 Dec 2026).
+    // Tour dates: Bandsintown + own site/news, 13 Dec 2026; checked again 17 Dec 2026: six German open-air shows announced 14 Dec
+    // (Stuttgarter Zeitung, karlobag.eu; presale 16 Dec, on sale 18 Dec). Kept up to date by the weekly tour check
+    // (/mnt/project-files/tours/RUNBOOK.md, Lisa 13 Dec 2026).
     tour: {
-      name: "Summer festivals 2027",
-      note: "Rock Werchter in Belgium and Open'er in Poland, summer 2027.",
+      name: "Summer 2027",
+      note: "Six open-air shows in Germany in June 2027, plus Rock Werchter in Belgium and Open'er in Poland.",
       tickets: "https://www.iggypop.com/",
       site: "https://www.iggypop.com/",
       dates: [
+        ["2027-06-03", "Berlin, Germany", "Zitadelle Spandau"],
+        ["2027-06-08", "Hamburg, Germany", "Stadtpark Open Air"],
+        ["2027-06-11", "Ulm, Germany", "Klosterhof Wiblingen"],
+        ["2027-06-14", "Idstein, Germany", "Hessentag-Arena"],
+        ["2027-06-16", "Cologne, Germany", "Tanzbrunnen"],
         ["2027-06-19", "Werchter, Belgium", "Rock Werchter Parklife 2027"],
+        ["2027-06-22", "Hannover, Germany", "Gilde Parkbühne"],
         ["2027-07-02", "Gdynia, Poland", "Open'er Festival 2027"],
       ],
     },
@@ -1359,11 +1369,12 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
   },
   "steve-mass": {
     story:
-      "Founder and owner of the Mudd Club, who let teenagers' ideas happen, put Chi Chi on the door and Johnny in the DJ booth, and changed the door rules from his office intercom.",
+      "Founder and owner of the Mudd Club, who let teenagers' ideas happen, put Chi Chi on the door and Johnny in the DJ booth, and changed the door rules from his office intercom. Jean-Michel Basquiat danced there most nights.",
     timeline: [
       ["70s", "Part of the CBGB crowd around James Chance and Anya Phillips"],
       ["1978", "Opens the Mudd Club on White Street, with Anya Phillips and Diego Cortez as his muses"],
       ["Late 70s", "Makes Chi Chi Valenti the door and Johnny Dynell, who owns no records, the DJ"],
+      ["1979", "Jean-Michel Basquiat, still SAMO, is on the dance floor most nights, and his band Gray plays the club"],
       ["Early 80s", "Eric Goode builds a Grecian grotto in the basement; Eric and Serge Becker get their start"],
       ["1983", "The Mudd Club closes"],
       ["80s", "Opens a bowling-alley club with Eric Goode as the Mudd Club fades"],
@@ -1371,6 +1382,15 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
     ],
     liftedUp: ["Johnny Dynell", "Chi Chi Valenti", "Eric Goode", "Serge Becker", "Richard Boch"],
     rooms: ["Mudd Club", "CBGB"],
+    // On film (Lisa, 13 Dec 2026: "combine 'xxx work' ... apply
+    // to all"): work beside On film. Embeddable, checked with YouTube oEmbed 15 Dec 2026.
+    videos: [
+      { id: "bL72v2PIuaw", title: "Making the Mudd Club with Steve Mass (Steven Hager)", at: ["Mudd Club"] },
+      { id: "f_iI7ft2OFU", title: "Mudd Club reunion highlights", at: ["Mudd Club"] },
+      { id: "X5q0rWcEkzI", title: "The Mudd Club in 1980, with John Waters (Footage File)", at: ["Mudd Club"] },
+    ],
+    playlist: "https://www.youtube.com/playlist?list=PLIRrVzW3GZ-g",
+    workVideos: { "Mudd Club": "bL72v2PIuaw" },
     said: [
       { episode: "s02e11", who: "Richard Boch", time: "00:18:13", quote: "What was great about Steve was he allowed so much to happen. If one of these kids, Howie Pyro, Phoebe Fitch, any of these people, presented Steve with an idea, Steve would go, oh, yeah, let's do that." },
       { episode: "s02e11", who: "Richard Boch", time: "00:19:04", quote: "Steve being a wild man, it was all up here. It wasn't in a physical kind of way. I can honestly say I've never seen Steve on a dance floor." },
@@ -1409,6 +1429,38 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
       { id: "UZA-OXAI8To", title: "Benjamin Liu as Ming at Lady Bunny's Wigstock (Nelson Sullivan)", at: ["Wigstock"] },
     ],
   },
+  // Michael Holman's page (Lisa, 16 Dec 2026, Basquiat thread: the people in Netflix's Jean-Michel Basquiat). Facts:
+  // Wikipedia (Michael Holman (filmmaker), Gray (band), Graffiti Rock); Red Bull Music Academy Daily, "Early Hip-Hop
+  // Evangelist Michael Holman" (2015); RogerEbert.com on the 2026 film. Videos: the films he made and is in.
+  "michael-holman": {
+    videos: [
+      { id: "eLuySKwDvhM", title: "Jean-Michel Basquiat (Netflix, 2026) - the trailer: Michael talks about Jean-Michel in the film" },
+      { id: "pZ6qzDnQzGI", title: "Downtown 81 - trailer: Gray's Drum Mode is on its soundtrack" },
+    ],
+    story:
+      "Filmmaker and hip-hop pioneer who threw the Canal Zone party in 1979, met Jean-Michel Basquiat there and started the noise band Gray with him. He went on to make Graffiti Rock, the first hip-hop TV show, and wrote the story for the 1996 film Basquiat.",
+    timeline: [
+      ["1978", "Moves to New York in May from San Francisco, after a stint with the Tubes, and works on Wall Street"],
+      ["1979", "The Canal Zone party on 29 April with Stan Peskett and Fab 5 Freddy: hip-hop for the downtown crowd. Jean-Michel Basquiat comes and paints"],
+      ["1979", "Starts Gray with Jean-Michel - first called Test Pattern, named after Gray's Anatomy - with Wayne Clifford, Shannon Dawson, Nick Taylor and later Vincent Gallo"],
+      ["1979-81", "Gray plays the Mudd Club, CBGB, Max's Kansas City and Hurrah; Drum Mode ends up on the Downtown 81 soundtrack"],
+      ["Early 80s", "With Ruza Blue, brings the South Bronx hip-hop crowd downtown, as Nick Egan remembers"],
+      ["1983", "Starts Hip Hop International and manages the New York City Breakers"],
+      ["1984", "Makes and hosts Graffiti Rock, the first hip-hop TV show, with Run-DMC; helps produce Beat Street"],
+      ["1996", "'Story by' on Julian Schnabel's film Basquiat, and in it"],
+      ["2010", "Gray comes back with Nick Taylor: the album Shades Of..."],
+      ["2016", "His archive goes to the New York Public Library"],
+      ["2026", "Talks about Jean-Michel in the Netflix film Jean-Michel Basquiat (2026 film)"],
+    ],
+    liftedUp: [],
+    rooms: ["Mudd Club", "CBGB", "Max's Kansas City", "Hurrah"],
+    said: [
+      { episode: "s02e11", who: "Richard Boch", time: "00:37:13", context: "The Mudd Club kids and Anita Sarko's nights", quote: "And, you know, I mean, Michael Holman, who is Jean's, one of Jean's best friends." },
+      { episode: "s02e11", who: "James St. James", time: "00:37:22", context: "Michael remembers Anita too", quote: "He tells that same story. They would love it when Anita was playing." },
+      { episode: "s05e04", who: "Nick Egan", time: "00:21:38", context: "Hip-hop comes downtown", quote: "People in Manhattan didn't know about Afrika Bambaataa or Grandmaster Flash. But we kind of did, because of a girl called Blue and a guy called Michael Holman, a filmmaker. He got all of the people we ended up working with, graffiti artists included, together." },
+      { episode: "s01e10", who: "Joey Arias", time: "00:04:17", context: "After Arias with a Twist", quote: "Michael Holman saw Arias with a Twist, and he looked at me and said, I can't say anything except: you're engineered to perform." },
+    ],
+  },
   "kenny-scharf": {
     // Living people baseline, run 10 Dec 2026 (daily patch): videos found on YouTube 10 Dec 2026, each description read and
     // embedding checked; `at` = the A–Z places the description names.
@@ -1422,7 +1474,7 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
     ],
     workVideos: { "Kenny Scharf: When Worlds Collide": "nDO7vVHykkc" },
     story:
-      "Painter from Los Angeles who studied at the School of Visual Arts with Keith Haring, ran between Club 57 and the Mudd Club, and painted rooms for the Palladium and the Tunnel.",
+      "Painter from Los Angeles who studied at the School of Visual Arts with Keith Haring, ran between Club 57 and the Mudd Club with Jean-Michel Basquiat, and painted rooms for the Palladium and the Tunnel.",
     timeline: [
       ["1958", "Born 23 November in Los Angeles"],
       ["1980", "BFA in painting at the School of Visual Arts, where Keith Haring and Sally Randall are in his year; shows in the Times Square Show"],
@@ -1434,6 +1486,7 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
       ["90s", "Art for Club USA; the Cosmic Cavern at the far end of the Tunnel (1996)"],
       ["2017", "His work in MoMA's Club 57 show"],
       ["2020", "When Worlds Collide, a documentary about him"],
+      ["2026", "Talks about his friend Jean-Michel Basquiat in the Netflix film Jean-Michel Basquiat (2026 film)"],
     ],
     liftedUp: [],
     rooms: ["Club 57", "Mudd Club", "Palladium", "Tunnel", "Club USA"],
@@ -1444,6 +1497,8 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
       { episode: "s04e10", who: "Ann Magnuson", time: "00:38:03", quote: "When I was managing it, that's when Keith Haring and Kenny Scharf came in. People from the School of Visual Arts." },
       { episode: "s06e07", who: "Sally Randall", time: "00:36:48", quote: "At that point, my work was more cartoony because, again, I had gone to school with Keith and Kenny, and that was sort of the flavor of things." },
       { episode: "s05e06", who: "Christopher Makos", time: "00:18:52", quote: "Keith Haring sort of emerged on the scene along with Kenny Scharf. And all of these scenes were much more fun than the literary scene." },
+      { episode: "s03e06", who: "Eric Goode", time: "00:06:04", context: "The Mudd Club drawing show", quote: "That show probably had 50 artists. The notable ones today were Jean-Michel Basquiat and Keith Haring and Kenny Scharf. And I was in there." },
+      { episode: "s05e05", who: "Brad Gooch", time: "00:25:38", context: "Keith Haring at SVA", quote: "Kenny Scharf, who was in at SVA with Keith, said to me, he just didn't wait for permission. Everyone was kind of waiting for permission to have a show." },
     ],
   },
   "meryl-streep": {
@@ -2807,11 +2862,13 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
     ],
   },
   "billy-idol": {
-    // Tour dates: Bandsintown artist page + own site/news, 13 Dec 2026. Kept up to date by the weekly tour check (/mnt/project-files/tours/RUNBOOK.md, Lisa 13 Dec 2026).
+    // Tour dates: billyidol.net + Bandsintown, 13 Dec 2026; checked again 17 Dec 2026 on billyidol.net (8 new European dates; Germany
+    // in ms-aktuell.de 10 Dec, Istanbul in Türkiye Today). Sweden Rock runs 9-12 June, his day is not out yet. Kept up to date by the
+    // weekly tour check (/mnt/project-files/tours/RUNBOOK.md, Lisa 13 Dec 2026).
     tour: {
       who: "Billy",
-      name: "Australia and summer festivals 2027",
-      note: "Melbourne, Brisbane and Sydney in March and April 2027, then summer festivals in Norway, Italy, Bulgaria and Greece.",
+      name: "Australia and Europe 2027",
+      note: "Melbourne, Brisbane and Sydney in March and April 2027, then a summer in Europe: the Baltics, Sweden Rock, Germany, Norway, Italy, Croatia, Bulgaria, Greece and his first show in Istanbul.",
       tickets: "https://billyidol.net/",
       site: "https://billyidol.net/",
       dates: [
@@ -2824,11 +2881,19 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
         ["2027-04-08", "Sydney, Australia", "Hordern Pavilion"],
         ["2027-04-10", "Pokolbin, Australia", "Roche Estate"],
         ["2027-04-11", "Berry, Australia", "Berry Showgrounds"],
+        ["2027-06-08", "Tartu, Estonia", "Tartu Song Festival Grounds"],
+        ["2027-06-09", "Vilnius, Lithuania", "Kalnų Park"],
+        ["2027-06-09", "Sölvesborg, Sweden", "Sweden Rock Festival (9-12 June, day to be announced)"],
+        ["2027-06-15", "Hannover, Germany", "Gilde Parkbühne"],
         ["2027-06-17", "Oslo, Norway", "OverOslo"],
+        ["2027-06-22", "Mönchengladbach, Germany", "Sparkassenpark"],
+        ["2027-06-24", "Nuremberg, Germany", "Stadionpark"],
         ["2027-06-27", "Lido di Camaiore, Italy", "La Prima Estate 2027"],
         ["2027-06-29", "Pordenone, Italy", "Pordenone Blues Festival 2027"],
+        ["2027-07-02", "Pula, Croatia", "Pula Arena"],
         ["2027-07-04", "Sofia, Bulgaria", "Release Sofia Festival 2027"],
         ["2027-07-06", "Markopoulo Mesogeas, Greece", "Release Athens Festival 2027"],
+        ["2027-07-09", "Istanbul, Turkey", "Parkorman"],
       ],
     },
     story:
@@ -2970,11 +3035,14 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
     ],
   },
   "patti-smith": {
-    // Tour dates: Bandsintown artist page + own site/news, 13 Dec 2026. Kept up to date by the weekly tour check (/mnt/project-files/tours/RUNBOOK.md, Lisa 13 Dec 2026).
+    // Tour dates: Bandsintown + own site/news, 13 Dec 2026; checked again 17 Dec 2026 (Songkick + news): Live at Chelsea London
+    // 13 June, Roskilde (Patti Smith Quartet, 26 June-3 July, day not out yet), Open'er 1 July (ebilet.pl); Stockholm = the opening
+    // night of Gasometer. Not added (one source only): Lincoln Center 24 Jan, Pohoda. Kept up to date by the weekly tour check
+    // (/mnt/project-files/tours/RUNBOOK.md, Lisa 13 Dec 2026).
     tour: {
       who: "Patti",
       name: "Live 2027",
-      note: "Correspondence with Soundwalk Collective in Bristol and London in February 2027, then concerts and summer festivals in Europe.",
+      note: "Correspondence with Soundwalk Collective in Bristol and London in February 2027, the opening night of Stockholm's Gasometer in March, then concerts and summer festivals in Europe with her quartet.",
       tickets: "https://www.pattismith.net/",
       site: "https://www.pattismith.net/",
       dates: [
@@ -2982,7 +3050,10 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
         ["2027-02-04", "London, UK", "Royal Festival Hall"],
         ["2027-03-17", "Stockholm, Sweden", "Gasometer"],
         ["2027-06-11", "Dublin, Ireland", "IMMA"],
+        ["2027-06-13", "London, UK", "Royal Hospital Chelsea (Live at Chelsea)"],
         ["2027-06-17", "Gasteiz / Vitoria, Spain", "Recinto Mendizabala"],
+        ["2027-06-26", "Roskilde, Denmark", "Roskilde Festival (26 June-3 July, day to be announced)"],
+        ["2027-07-01", "Gdynia, Poland", "Open'er Festival 2027"],
         ["2027-07-06", "Berlin, Germany", "Zitadelle Spandau"],
       ],
     },
@@ -3055,6 +3126,8 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
     liftedUp: [],
     rooms: ["Kansas City Art Institute"],
     // Living people baseline, run 15 Dec 2026: videos found on YouTube, each description read; `at` = the A–Z places it names.
+    // Lisa's YouTube playlist of these videos, PUBLIC (15 Dec 2026), Voting Everyone.
+    playlist: "https://www.youtube.com/playlist?list=PLXFf5reoXM20",
     videos: [
       { id: "uDUa1K7fJGk", title: "Nick on his first Soundsuit, made in 1992 (Smithsonian American Art Museum)" },
       { id: "OZnv-2WWnEo", title: "HEARD•NY: thirty Soundsuit horses in Grand Central, 2013 (Blouin Artinfo)", at: ["Grand Central"] },
@@ -3083,6 +3156,8 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
     liftedUp: [],
     rooms: ["i-D", "The Face", "Vogue", "Calvin Klein"],
     // Living people baseline, run 15 Dec 2026: videos found on YouTube, each description read; `at` = the A–Z places it names.
+    // Lisa's YouTube playlist of these videos, PUBLIC (15 Dec 2026), Voting Everyone.
+    playlist: "https://www.youtube.com/playlist?list=PLRm6KMHh_3aM",
     videos: [
       { id: "iR7l__Florc", title: "Primal Scream and Kate Moss, 'Some Velvet Morning' (official video)" },
       { id: "pspJAkTq3sk", title: "Kate talks to Nick Knight about Corinne Day and The Face cover, 1990 (SHOWstudio)" },
@@ -3109,6 +3184,8 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
     liftedUp: [],
     rooms: ["House of Africa", "Clairol", "Paris"],
     // Living people baseline, run 15 Dec 2026: videos found on YouTube, each description read; `at` = the A–Z places it names.
+    // Lisa's YouTube playlist of these videos, PUBLIC (15 Dec 2026), Voting Everyone.
+    playlist: "https://www.youtube.com/playlist?list=PLN6KC84cW9ZU",
     videos: [
       { id: "e267baYqc0k", title: "Tracey Norman with Carol Jenkins on her career and her return as the face of Clairol (CUNY TV, Black America)" },
       { id: "eA8LBWs9w9w", title: "Real Color Stories with Tracey Norman, for Clairol Nice 'n Easy" },
@@ -3133,6 +3210,8 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
     liftedUp: [],
     rooms: ["Details", "Vanity Fair", "The Oprah Winfrey Show"],
     // Living people baseline, run 15 Dec 2026: videos found on YouTube, each description read; `at` = the A–Z places it names.
+    // Lisa's YouTube playlist of these videos, PUBLIC (15 Dec 2026), Voting Everyone.
+    playlist: "https://www.youtube.com/playlist?list=PLL8FctwSnxVo",
     videos: [
       { id: "bOYGfjARZeM", title: "Saoirse Ronan and her stylist Elizabeth Saltzman (The Hollywood Reporter)" },
       { id: "wM_XV1Bm2ow", title: "Elizabeth Saltzman on Norma Kamali's podcast, 2025" },
@@ -3157,6 +3236,8 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
     liftedUp: ["Lauren Ezersky"],
     rooms: ["Anne Klein", "DKNY", "Love Ball", "Paper"],
     // Living people baseline, run 15 Dec 2026: videos found on YouTube, each description read; `at` = the A–Z places it names.
+    // Lisa's YouTube playlist of these videos, PUBLIC (15 Dec 2026), Voting Everyone.
+    playlist: "https://www.youtube.com/playlist?list=PLZDY-ijX9i2Y",
     videos: [
       { id: "AZLRZ8I_hQA", title: "Donna Karan on her life in fashion (Vogue Voices)" },
       { id: "Y5chtE1CWIg", title: "Welcome to Donna Karan's Urban Zen (ELLE)" },
@@ -3180,6 +3261,8 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
     liftedUp: ["Nick Egan"],
     rooms: ["Mud Club", "Blitz Club"],
     // Living people baseline, run 15 Dec 2026: videos found on YouTube, each description read; `at` = the A–Z places it names.
+    // Lisa's YouTube playlist of these videos, PUBLIC (15 Dec 2026), Voting Everyone.
+    playlist: "https://www.youtube.com/playlist?list=PLTzGf9us3-nE",
     videos: [
       { id: "FgR8G-Ec2N0", title: "Unfiltered with Philip Sallon: stories from the club legend (In The Know Podcast)" },
       { id: "SF8T61p82lg", title: "Philip Sallon's Soho stories, an evening talk at Soho House" },
@@ -3206,6 +3289,8 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
     liftedUp: [],
     rooms: ["Vogue", "Condé Nast", "Met Gala"],
     // Living people baseline, run 15 Dec 2026: videos found on YouTube, each description read; `at` = the A–Z places it names.
+    // Lisa's YouTube playlist of these videos, PUBLIC (15 Dec 2026), Voting Everyone.
+    playlist: "https://www.youtube.com/playlist?list=PLXleZSxNXEds",
     videos: [
       { id: "xp8iIyKDOtk", title: "The September Issue, official US trailer, 2009" },
       { id: "MhXwO_mkdzQ", title: "73 Questions with Anna Wintour (Vogue)" },
@@ -3231,6 +3316,8 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
     liftedUp: ["Cherry Vanilla", "Jayne County"],
     rooms: ["MainMan"],
     // Living people baseline, run 15 Dec 2026: videos found on YouTube, each description read; `at` = the A–Z places it names.
+    // Lisa's YouTube playlist of these videos, PUBLIC (15 Dec 2026), Voting Everyone.
+    playlist: "https://www.youtube.com/playlist?list=PLPdlfJ8k6RIg",
     videos: [
       { id: "YWAd9K0QL1M", title: "An Afternoon with Tony Defries, a short film by his daughter Tatiana" },
       { id: "2H8m9hN2nB0", title: "The MainMan Podcast, episode 1: how MainMan began" },
@@ -3271,6 +3358,8 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
     liftedUp: [],
     rooms: ["Mudd Club"],
     // Living people baseline, run 15 Dec 2026: videos found on YouTube, each description read; `at` = the A–Z places it names.
+    // Lisa's YouTube playlist of these videos, PUBLIC (15 Dec 2026), Voting Everyone.
+    playlist: "https://www.youtube.com/playlist?list=PLdmjPxRocBhk",
     videos: [
       { id: "-nBE9U7q1Uc", title: "Philip Glass plays 'Opening' from Glassworks, Brooklyn, 2021 (official video)" },
       { id: "tDW-1JIa2gI", title: "Koyaanisqatsi (1982), trailer" },
@@ -3298,6 +3387,8 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
     liftedUp: ["Peter Gatien"],
     rooms: ["Studio 54", "Palladium", "Morgans", "Royalton Hotel", "Paramount", "Club USA"],
     // Living people baseline, run 15 Dec 2026: videos found on YouTube, each description read; `at` = the A–Z places it names.
+    // Lisa's YouTube playlist of these videos, PUBLIC (15 Dec 2026), Voting Everyone.
+    playlist: "https://www.youtube.com/playlist?list=PLLTH-nApRNds",
     videos: [
       { id: "QVcR2CKmVIg", title: "Ian Schrager on creating 'luxury for all' (CBS Mornings)" },
       { id: "ypWXA5MMGy0", title: "Ian Schrager on Public, his hotel at 215 Chrystie Street (Dezeen)" },
@@ -3335,25 +3426,43 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
       { episode: "s01e07", who: "Rudolf Piper", time: "00:25:26", quote: "I could bring Sade to America, which cost a fortune. It cost $3,000 at the time to bring Sade for the first American show." },
     ],
     // On film (Lisa, 28 Nov 2026: "add film box"). The band's own 1984 videos, all embeddable, checked 28 Nov 2026.
+    // Living people baseline, run 16 Dec 2026: Lisa's PUBLIC YouTube playlist, same order.
+    playlist: "https://www.youtube.com/playlist?list=PLKJn2ScTJkYs",
     videos: [
       { id: "4TYv2PhG89A", title: "Sade - Smooth Operator (1984, directed by Julien Temple)" },
       { id: "k1ljpLQ1V6Y", title: "Sade - Your Love Is King (1984)" },
       { id: "kxNJV83EMJw", title: "Sade - Hang On to Your Love (1984)" },
       { id: "SxMavpCwSMo", title: "Sade in 1984, just as Diamond Life came out - an early TV interview" },
       { id: "zwDjJP_l5AY", title: "Sade - Your Love Is King, live at Live Aid, Wembley 1985" },
+      // Living people baseline, run 16 Dec 2026: the albums' videos from the band's own channel + the Absolute Beginners trailer.
+      { id: "kcPc18SG6uA", title: "Sade - The Sweetest Taboo (1985, directed by Brian Ward)", kind: "Music video" },
+      { id: "_WcWHZc8s2I", title: "Sade - No Ordinary Love (1992, directed by Sophie Muller)", kind: "Music video" },
+      { id: "IR5_rTCi-Bo", title: "Sade - Soldier of Love (2010, directed by Sophie Muller)", kind: "Music video" },
+      { id: "4sLaCxPmsgo", title: "Absolute Beginners (1986), the trailer (Film at Lincoln Center)" },
     ],
+    workVideos: { "Sade – Diamond Life": "4TYv2PhG89A", "Sade – Promise": "kcPc18SG6uA", "Sade – Love Deluxe": "_WcWHZc8s2I", "Sade – Soldier of Love": "IR5_rTCi-Bo", "Absolute Beginners": "4sLaCxPmsgo" },
   },
   "romy-haag": {
     story:
       "The queen of West Berlin, with her own club in Schöneberg. Rudolf Piper remembers her around in his Berlin days, and Jayne County did a play with her, Romy as the pretty Hollywood starlet next door.",
     timeline: [
-      ["1951", "Born in Scheveningen, the Netherlands"],
+      ["1948", "Born on 1 January in Scheveningen, the Netherlands"],
       ["1974", "Opens her club, Chez Romy Haag, in West Berlin"],
       ["Late 1970s", "Queen of Berlin nightlife while Jayne County lives in the city"],
       ["Late 1970s", "On stage with Jayne County in the play Sheila"],
     ],
     liftedUp: [],
     rooms: ["Chez Romy Haag"],
+    // Living people baseline, run 16 Dec 2026: videos found on YouTube, each description read; `at` = the A–Z places it names.
+    // Living people baseline, run 16 Dec 2026: Lisa's PUBLIC YouTube playlist, same order.
+    playlist: "https://www.youtube.com/playlist?list=PLWsAjy-QPA0o",
+    videos: [
+      { id: "HLq9p_18sfE", title: "Romy on David Bowie and her club Chez Romy, where they met (DAS!, NDR, 2017)", at: ["Berlin"] },
+      { id: "lt4Bt_ieVnk", title: "Romy Haag - Superparadise, on Musikladen, 1978", kind: "On stage" },
+      { id: "pmEyiJDg78k", title: "Romy Haag - Showtime, on Musikladen, 1979", kind: "On stage" },
+      { id: "rrUyO4pZTXI", title: "The late night show at Chez Romy Haag, 1983", at: ["Berlin"] },
+    ],
+    workVideos: { "Chez Romy Haag": "rrUyO4pZTXI" },
     said: [
       { episode: "s01e07", who: "Rudolf Piper", time: "00:14:36", quote: "Romy Haag was around, yes." },
       { episode: "s02e02", who: "James St. James", time: "01:01:47", quote: "Going now quickly to Germany and Romy Haag. You were very good friends with her and worked with her, right?" },
@@ -3372,6 +3481,16 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
     ],
     liftedUp: ["Richie Rich"],
     rooms: [],
+    // Living people baseline, run 16 Dec 2026: videos found on YouTube, each description read; `at` = the A–Z places it names.
+    // Living people baseline, run 16 Dec 2026: Lisa's PUBLIC YouTube playlist, same order.
+    playlist: "https://www.youtube.com/playlist?list=PLVk5_lE8xVyI",
+    videos: [
+      { id: "79rMsc4KnV0", title: "Gwen Stefani and Danilo on the pink Afro that brought them together (The Hollywood Reporter)" },
+      { id: "Qr2xOlTW98I", title: "Danilo makes a Japanese-inspired look (FLARE)" },
+      { id: "f5qICl3Fr3w", title: "Gwen Stefani - What You Waiting For? (2004), hair by Danilo", kind: "Music video" },
+      { id: "9rlNpWYQunY", title: "Gwen Stefani - Rich Girl ft. Eve (2004), hair by Danilo", kind: "Music video" },
+    ],
+    workVideos: { "Gwen Stefani – 'What You Waiting For?'": "f5qICl3Fr3w", "Gwen Stefani – 'Rich Girl'": "9rlNpWYQunY" },
     said: [
       { episode: "s04e08", who: "Richie Rich", time: "00:17:24", quote: "Danilo was from San Francisco, but then he's been in New York for years with Billy Beyond and everybody. He's like, can you take work off from the salon? I'm doing this video. And so he really taught me how to airbrush wigs." },
       { episode: "s04e08", who: "James St. James", time: "00:18:28", quote: "Wait, were you there for the George Michael video? Oh my God, I can't believe you missed that." },
@@ -3393,6 +3512,15 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
     ],
     liftedUp: [],
     rooms: [],
+    // Living people baseline, run 16 Dec 2026: videos found on YouTube, each description read; `at` = the A–Z places it names.
+    // Living people baseline, run 16 Dec 2026: Lisa's PUBLIC YouTube playlist, same order.
+    playlist: "https://www.youtube.com/playlist?list=PLDddp4LplMlc",
+    videos: [
+      { id: "i9TCHqnMANg", title: "Kabuki on his work, a Make Up For Ever pro artist interview, 2015" },
+      { id: "pVInNJV1Pks", title: "Club Kid Kabuki Starshine: from the clubs to make-up (Retro Room)" },
+      { id: "t5Sd5c4o9UM", title: "Katy Perry - E.T. ft. Kanye West (2011), make-up by Kabuki", kind: "Music video" },
+    ],
+    workVideos: { "Katy Perry – 'E.T.'": "t5Sd5c4o9UM" },
     said: [
       { episode: "s04e08", who: "Richie Rich", time: "00:25:41", quote: "Kabuki Starshine, who I introduced to Patti Wilson, who's one of the biggest stylists in the world. Now he's one of the biggest make-up artists in the world, with Steven Klein." },
       { episode: "s06e09", who: "Desi Santiago", time: "00:17:01", quote: "Kabuki came a little, like, maybe a few months later, a little bit later. I think came from Florida. And then Sushi had come in around the same time too." },
@@ -3416,6 +3544,20 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
     ],
     liftedUp: [],
     rooms: [],
+    // On film (Lisa, 13 Dec 2026: "combine 'xxx work' ... apply
+    // to all"): work beside On film. Embeddable, checked with YouTube oEmbed 15 Dec 2026.
+    videos: [
+      { id: "u9McVLpAloc", title: "John Taylor talks about his life and career" },
+      { id: "B_dQQsSRpOs", title: "John Taylor on Duran Duran's secret to lasting (Allison Hagendorf)" },
+      { id: "1lHmP8xdcQU", title: "Duran Duran interviewed on Sounds, Luna Park special, 1982" },
+      { id: "Ah4f62bYAcw", title: "Duran Duran - White Lines, the video by Nick Egan", kind: "Music video" },
+      { id: "oJL-lCzEXgI", title: "Duran Duran - Hungry Like the Wolf", kind: "Music video" },
+      // Living people baseline, run 16 Dec 2026.
+      { id: "nTizYn3-QN0", title: "Duran Duran - Rio (1982, directed by Russell Mulcahy)", kind: "Music video" },
+      { id: "7tXD_vAvFZY", title: "The Power Station - Some Like It Hot (1985)", kind: "Music video" },
+    ],
+    playlist: "https://www.youtube.com/playlist?list=PLfP0AueorJgo",
+    workVideos: { "Duran Duran": "oJL-lCzEXgI", "Duran Duran – Rio": "nTizYn3-QN0", "The Power Station": "7tXD_vAvFZY" },
     said: [
       { episode: "s05e04", who: "James St. James", time: "00:50:01", quote: "I believe in my heart of hearts, I will die on this hill, that Duran Duran's White Lines is better than Grandmaster Flash's. I love it so much. It's so good." },
       { episode: "s05e04", who: "Nick Egan", time: "00:50:46", quote: "Billy said to me, oh, I've just been in London. John Taylor's looking for you because he wants you to do an album cover. And I happened to be in London at the time. So we set up a meeting and I went over to John's." },
@@ -3424,18 +3566,24 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
     ],
   },
   "grandmaster-flash": {
-    // Tour dates: Bandsintown artist page + own site/news, 13 Dec 2026. Kept up to date by the weekly tour check (/mnt/project-files/tours/RUNBOOK.md, Lisa 13 Dec 2026).
+    first: "Flash", // living people baseline, run 16 Dec 2026: "<first>'s work" reads right
+    // Tour dates: Bandsintown + own site/news, 13 Dec 2026; checked 17 Dec 2026 on Resident Advisor (ra.co/events/2600768):
+    // Soul in the Horn with Natasha Diggs, The Chocolate Factory, 70 Scott Ave, Brooklyn. Kept up to date by the weekly tour check
+    // (/mnt/project-files/tours/RUNBOOK.md, Lisa 13 Dec 2026).
     tour: {
       who: "Grandmaster Flash",
       name: "Christmas Eve 2026",
-      note: "A Christmas Eve set at The Chocolate Factory in East New York.",
-      tickets: "https://grandmasterflash.com/",
+      note: "A Christmas Eve set at Soul in the Horn with Natasha Diggs, at The Chocolate Factory in Brooklyn.",
+      tickets: "https://ra.co/events/2600768",
+      seller: "Resident Advisor",
       site: "https://grandmasterflash.com/",
       dates: [
-        ["2026-12-24", "East New York, NY", "The Chocolate Factory"],
+        ["2026-12-24", "Brooklyn, NY", "The Chocolate Factory"],
       ],
     },
     // On film (Lisa, 28 Nov 2026: "grandmaster flash add video box"). All embeddable, checked 28 Nov 2026.
+    // Living people baseline, run 16 Dec 2026: Lisa's PUBLIC YouTube playlist, same order.
+    playlist: "https://www.youtube.com/playlist?list=PLeTmzy6mOGqM",
     videos: [
       { id: "PobrSpMwKk4", title: "Grandmaster Flash & the Furious Five - The Message (the 1982 video)" },
       { id: "F3unhUrwp68", title: "The Adventures of Grandmaster Flash on the Wheels of Steel (1981)" },
@@ -3443,7 +3591,9 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
       { id: "bIoeoOaqD6g", title: "The Furious Five's block party grounds in the Bronx" },
       { id: "KQoSAGWEuKg", title: "Grandmaster Flash explains his Quick Mix Theory at the turntables" },
       { id: "1J2HknXcl3Q", title: "Grandmaster Flash & the Furious Five enter the Rock & Roll Hall of Fame (2007)" },
+      { id: "oiojcGahgG4", title: "Grandmaster Flash interviewed by Dutch television, 1986" }, // living people baseline, run 16 Dec 2026
     ],
+    workVideos: { "The Adventures of Grandmaster Flash on the Wheels of Steel": "F3unhUrwp68", "Grandmaster Flash and the Furious Five – 'The Message'": "PobrSpMwKk4" },
     story:
       "South Bronx DJ and hip-hop pioneer. Back then Manhattan didn't know him yet, Nick Egan says, but he did. Man Parrish was making records in the same years, and James still prefers Duran Duran's White Lines.",
     timeline: [
@@ -3473,13 +3623,24 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
       ["1987", "Making Mr. Right"],
       ["1988", "Jackie in Roseanne"],
       ["2017", "Lady Bird"],
+      ["2017", "A Tony for A Doll's House, Part 2, and a second in 2018 for Three Tall Women"],
+      ["2026", "A third Tony, for Death of a Salesman"],
     ],
     liftedUp: [],
     rooms: [],
-    // On film (search pages, 29 Nov 2026): from the AFTERPARTY playlists; embeddable, checked 29 Nov 2026.
+    // On film. Living people baseline, run 16 Dec 2026: the 29 Nov Desperately Seeking Susan clip ("Take a Valium", a talk
+    // about sex) is out under the living-people rule; videos found on YouTube, each description read.
+    // Living people baseline, run 16 Dec 2026: Lisa's PUBLIC YouTube playlist, same order.
+    playlist: "https://www.youtube.com/playlist?list=PLMiJqYRJzhBg",
     videos: [
-      { id: "wt0_m5mUsbo", title: "Laurie Metcalf in Desperately Seeking Susan, 1985 - 'Take a Valium' (Movieclips)" },
+      { id: "Meo_TyU9D7c", title: "Laurie Metcalf looks back on her career, from Steppenwolf on (SAG-AFTRA Foundation, 2017)" },
+      { id: "cNi_HC839Wo", title: "Lady Bird (2017), the trailer (A24)" },
+      { id: "Lo3R-xdA4g0", title: "Laurie on Lady Bird making people call their mums (The Late Show with Stephen Colbert, 2018)" },
+      { id: "v-PjgYDrg70", title: "Toy Story (1995), the trailer" },
+      { id: "dfij43dFayY", title: "Laurie wins the 2026 Tony for Death of a Salesman", at: ["Radio City Music Hall"] },
+      { id: "XiPL42d0LmI", title: "Laurie Metcalf talks to Katie Couric, 2026" },
     ],
+    workVideos: { "Lady Bird": "cNi_HC839Wo", "Toy Story": "v-PjgYDrg70", "Death of a Salesman": "dfij43dFayY" },
     said: [
       { episode: "s04e09", who: "Susan Seidelman", time: "00:53:41", quote: "I had happened to go to the theatre and saw a Steppenwolf play called Balm in Gilead, and I was blown away by it. And that's where I first saw Laurie. John Malkovich directed it. Glenne Headly was in it. Laurie Metcalf was in it." },
       { episode: "s04e09", who: "Susan Seidelman", time: "00:54:31", quote: "I used Laurie Metcalf in Desperately Seeking Susan. And then when it came time to do Making Mr. Right, I thought, I'll use Malkovich, his wife at the time, Glenne Headly, and also Laurie Metcalf again." },
@@ -3515,14 +3676,19 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
       { episode: "s03e06", who: "Eric Goode", time: "00:37:59", quote: "Yes, I went to the other places. I wanted to know what they were doing. Yes, I always wanted to know what Rudolf was doing, what Jim Fouratt was doing, what Steve Rubell was doing." },
     ],
     // On film (Lisa, 28 Nov 2026). All embeddable, checked 28 Nov 2026.
+    // Living people baseline, run 16 Dec 2026: Lisa's PUBLIC YouTube playlist, same order.
+    playlist: "https://www.youtube.com/playlist?list=PLWUEn_V3rI8g",
     videos: [
       { id: "ulU3UEdiRwo", title: "Jim Fouratt on Danceteria's stage, 1982" },
       { id: "iFvjPmPkofs", title: "Jim Fouratt on affirmation and joy in Gay Liberation (Media Burn Archive)" },
       { id: "EZI6y3eIYPk", title: "Jim Fouratt and Tony Fletcher on New York's music scene, Strand Book Store 2009" },
       { id: "YK7BngbI8Bw", title: "Danceteria - New York in the 80s" },
+      { id: "wYKLeq1vVBM", title: "The Central Park Be-In, Easter Sunday 1967, filmed by Allan Tannenbaum", at: ["Central Park"] }, // living people baseline, run 16 Dec 2026
     ],
+    workVideos: { "Danceteria": "ulU3UEdiRwo", "Central Park Be-In": "wYKLeq1vVBM" },
   },
   "lil-nas-x": {
+    first: "Lil Nas X", // living people baseline, run 16 Dec 2026: "<first>'s work" reads right
     story:
       "The rapper who came out at the top of the charts. Michael Schmidt made him a golden tearaway suit of armour with Versace, and Randy sees his freedom from shame as part of what Michelangelo Signorile fought for.",
     timeline: [
@@ -3534,6 +3700,17 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
     ],
     liftedUp: [],
     rooms: [],
+    // Living people baseline, run 16 Dec 2026: videos found on YouTube, each description read; `at` = the A–Z places it names.
+    // Living people baseline, run 16 Dec 2026: Lisa's PUBLIC YouTube playlist, same order.
+    playlist: "https://www.youtube.com/playlist?list=PLN4ZZhk3y_rY",
+    videos: [
+      { id: "r7qovpFAGrQ", title: "Lil Nas X - Old Town Road ft. Billy Ray Cyrus (official video)", kind: "Music video" },
+      { id: "EyUw4Y63G68", title: "His three gold Versace looks at the 2021 Met Gala (Variety)" },
+      { id: "0ZFarnMzRkM", title: "Lil Nas X on his three royal outfits at the 2021 Met Gala (Vogue)" },
+      { id: "U3BVFY9wnTw", title: "Lil Nas X - Sun Goes Down (2021), from Montero", kind: "Music video" },
+      { id: "CPvbY4i1Wyo", title: "Lil Nas X on music, love and fashion (The Jennifer Hudson Show, 2025)" },
+    ],
+    workVideos: { "Lil Nas X – 'Old Town Road'": "r7qovpFAGrQ", "Met Gala": "EyUw4Y63G68", "Lil Nas X – Montero": "U3BVFY9wnTw" },
     said: [
       { episode: "s02e06", who: "Michael Schmidt", time: "01:06:07", quote: "That was a collaboration with Versace. The challenge about that piece really was the fact that it's not only a golden suit of armour, but it's a tearaway suit of armour." },
       { episode: "s02e06", who: "Michael Schmidt", time: "01:04:44", quote: "Politically powerful. I like that. He's obviously very gifted and he's fearless." },
@@ -3551,13 +3728,17 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
       ["Early 1990s", "Does the guest list at her father's clubs"],
       ["1990s", "On the door with James St. James at the Limelight and the Tunnel"],
       ["2011", "Produces Limelight, the documentary about Peter Gatien"],
+      ["2024", "Directs Men of War with Billy Corben; it opens at the Toronto film festival"],
     ],
     liftedUp: [],
     rooms: ["Limelight", "Tunnel"],
-    // On film (search pages, 29 Nov 2026): from the AFTERPARTY playlists; embeddable, checked 29 Nov 2026.
+    // On film (search pages, 29 Nov 2026; living people baseline, run 16 Dec 2026): embeddable, each description read.
     videos: [
-      { id: "j3-xZy_gYag", title: "Interview: Jen Gatien - Men of War (IONCINEMA)" },
+      { id: "lRdxwKmhN_w", title: "Men of War (2024), the trailer (NEON)" },
+      { id: "j3-xZy_gYag", title: "Jen Gatien on Men of War at the Toronto film festival (IONCINEMA)", at: ["Toronto"] },
+      { id: "QDoorHYT9KQ", title: "Jen Gatien on Men of War, after its screening at the Double Exposure festival, 2025" },
     ],
+    workVideos: { "Men of War": "lRdxwKmhN_w" },
     said: [
       { episode: "s01e04", who: "James St. James", time: "00:01:13", quote: "The subject of a 2011 documentary made by his daughter, Jen Gatien." },
       { episode: "s01e04", who: "James St. James", time: "00:56:20", quote: "I remember your daughter was involved in a lot of the clubs. I did the door with her at Limelight, the door with her at Tunnel. She really grew into an amazing woman, didn't she?" },
@@ -3575,13 +3756,20 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
       ["1990", "Says the supermodels don't wake up for less than $10,000 a day"],
       ["1990", "In George Michael's Freedom! '90 video"],
       ["Early 1990s", "At Love Machine every week with Christy Turlington and Naomi Campbell"],
+      ["1992", "On the catwalk in George Michael's Too Funky video, made with Thierry Mugler"],
+      ["2023", "The Super Models, her story with Naomi, Cindy and Christy on Apple TV+"],
     ],
     liftedUp: [],
     rooms: ["Love Machine", "Roxy"],
     // On film (search pages, 29 Nov 2026): from the AFTERPARTY playlists; embeddable, checked 29 Nov 2026.
+    // Living people baseline, run 17 Dec 2026: videos found on YouTube, each one checked as embeddable (oEmbed); `at` = the A–Z places it names.
     videos: [
       { id: "V7fnYIgVpno", title: "Linda Evangelista, a 1990 interview (Videofashion)" },
+      { id: "diYAc7gB-0A", title: "George Michael - Freedom! '90 (1990), with Linda among the supermodels", kind: "Music video" },
+      { id: "JQ2DVwSVIIo", title: "George Michael - Too Funky (1992), made with Thierry Mugler", kind: "Music video" },
+      { id: "G59GvtrbFtQ", title: "The Super Models (2023), the trailer (Apple TV)" },
     ],
+    workVideos: { "George Michael – 'Freedom! '90'": "diYAc7gB-0A", "George Michael – 'Too Funky'": "JQ2DVwSVIIo", "The Super Models": "G59GvtrbFtQ" },
     said: [
       { episode: "s03e08", who: "Larry Tee", time: "00:24:57", quote: "The supermodels, you know, they would come as a cluster. I call it a supermodel cluster, with Linda, Christy and Naomi every week, and they would stand under this light in the basement." },
       { episode: "s03e08", who: "Larry Tee", time: "00:25:22", quote: "Clearly, it was these three most famous models of all time. And living in the meat market, they used to shoot all the winter issues of Vogue. So all the time we would run down with cigarettes and we would feed Linda Evangelista." },
@@ -3614,6 +3802,14 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
     ],
     liftedUp: [],
     rooms: [],
+    // Living people baseline, run 17 Dec 2026: videos found on YouTube, each one checked as embeddable (oEmbed); `at` = the A–Z places it names.
+    videos: [
+      { id: "xlzR4sBMUx8", title: "Ellen on coming out in The Puppy Episode, 1997 (Entertainment Tonight)" },
+      { id: "MOc-r2STjJ0", title: "Ellen's first monologue on The Ellen DeGeneres Show, 2003 (TheEllenShow)" },
+      { id: "Xi3xJqvvJB4", title: "Finding Nemo (2003), the trailer: Ellen is Dory" },
+      { id: "byKpl-C30Eg", title: "Ellen receives the Presidential Medal of Freedom, 2016 (ABC News)", at: ["White House"] },
+    ],
+    workVideos: { "The Puppy Episode": "xlzR4sBMUx8", "The Ellen DeGeneres Show": "MOc-r2STjJ0", "Finding Nemo": "Xi3xJqvvJB4" },
     said: [
       { episode: "s01e02", who: "Michael Musto", time: "00:24:22", quote: "Ellen and Anne, remember Ellen DeGeneres and Anne Heche? They showed up hand in hand at a premiere, and the media just wrote, oh, good friends, Ellen and Anne. It's like, no, not good friends, they're holding hands." },
       { episode: "s02e08", who: "James St. James", time: "00:53:48", quote: "Around that time there were those posters all over the East Village and West Village, and it was Rosie and Ellen." },
@@ -3636,6 +3832,12 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
     ],
     liftedUp: ["Keith Haring", "Jean-Michel Basquiat", "Kenny Scharf"],
     rooms: ["Area"],
+    // Living people baseline, run 17 Dec 2026: videos found on YouTube, each one checked as embeddable (oEmbed); `at` = the A–Z places it names.
+    videos: [
+      { id: "0tnMoZYcn5Y", title: "Keith Haring's 20th anniversary show at the Tony Shafrazi Gallery (Hrag Vartanian)", at: ["Tony Shafrazi Gallery"] },
+      { id: "vPzrViiWNCk", title: "Tony Shafrazi speaks at the Children of Armenia Fund gala (COAF)" },
+    ],
+    workVideos: { "Tony Shafrazi Gallery": "0tnMoZYcn5Y" },
     said: [
       { episode: "s01e03", who: "James St. James", time: "00:20:03", quote: "We were going to breakfast at 103, and as we're walking out, Andy Warhol is walking in with Tony Shafrazi. Tony Shafrazi was the great art gallery owner, he made or broke artists, Jean-Michel Basquiat and Keith Haring. Very, very imposing. We introduced ourselves to Tony, and then Tony ditches Andy and says he's going to come to breakfast with you and me at 103." },
       { episode: "s05e05", who: "Brad Gooch", time: "00:45:12", quote: "Finally, he goes with Tony Shafrazi, has his first one-person show. And the show is enough unlike any other that it's covered on the CBS Evening News with Dan Rather." },
@@ -3659,6 +3861,14 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
     ],
     liftedUp: [],
     rooms: ["Area", "Palladium"],
+    // On film (Lisa, 13 Dec 2026: "combine 'xxx work' ... apply
+    // to all"): work beside On film. Embeddable, checked with YouTube oEmbed 15 Dec 2026.
+    videos: [
+      { id: "xR_FnrMMgns", title: "Artist Corner: Francesco Clemente (Nita Mukesh Ambani Cultural Centre)" },
+      { id: "W-iVvfPqqYU", title: "Francesco Clemente: Sleep of Reason (Art Basel)" },
+      { id: "_BPENkbxHG8", title: "Francesco Clemente at the Schirn Kunsthalle Frankfurt" },
+    ],
+    playlist: "https://www.youtube.com/playlist?list=PLSC8L_RpGpy0",
     said: [
       { episode: "s03e06", who: "Eric Goode", time: "00:18:59", quote: "I don't think there's ever been a photo that I know of in New York where all of those people came together: Francesco Clemente and Julian Schnabel and Keith Haring and Kenny Scharf and Jean-Michel Basquiat, where you had that many people together that didn't necessarily all like one another." },
       { episode: "s03e06", who: "Eric Goode", time: "00:22:49", quote: "He did the Mike Todd Room with Jean-Michel Basquiat and the Keith Haring on the dance floor and the Kenny Scharf and the Francesco Clemente. And so he set a bigger, better mousetrap." },
@@ -3681,9 +3891,14 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
       ["1989", "Designs the women's collection at WilliWear"],
       ["1991-1995", "Five collections in Paris"],
       ["2017", "Shows at the Musee des Arts Decoratifs in Paris, from his 1982-1986 clothes"],
+      ["2025", "The Isabel Toledo Board of Directors' Tribute at the CFDA Fashion Awards"],
     ],
     liftedUp: [],
     rooms: ["Susanne Bartsch", "Paper", "Palladium"],
+    // Living people baseline, run 17 Dec 2026: videos found on YouTube, each one checked as embeddable (oEmbed); `at` = the A–Z places it names.
+    videos: [
+      { id: "kRqI4xbFnsQ", title: "Andre Walker receives the Isabel Toledo Board of Directors' Tribute, CFDA Fashion Awards 2025 (CFDA)" },
+    ],
     said: [
       { episode: "s02e03", who: "Susanne Bartsch", time: "00:13:44", quote: "Like Andre Walker, his mother used to call. She knew he would be at my store. Every day Andre Walker would come hang out. He was at school and then he didn't go home. And the mother would call, is Andre here? She worried about him." },
       { episode: "s02e05", who: "James St. James", time: "00:28:19", quote: "You were working at Pat Field's when your modelling first started taking off. And I think your first one was Andre Walker, right?" },
@@ -3704,6 +3919,13 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
     ],
     liftedUp: [],
     rooms: ["Nag Nag Nag", "Dior", "Maison Margiela"],
+    // Living people baseline, run 17 Dec 2026: videos found on YouTube, each one checked as embeddable (oEmbed); `at` = the A–Z places it names.
+    videos: [
+      { id: "_CcKquo8ft4", title: "John Galliano's Dior debut, Spring 1997 haute couture (Videofashion)" },
+      { id: "FG5plhDrHsM", title: "Givenchy by John Galliano, Fall 1996 couture, Paris (Fashion Channel)", at: ["Paris"] },
+      { id: "lmkjYQ1fkEM", title: "Maison Margiela Artisanal by John Galliano, Spring 2024, the whole show (FF Channel)" },
+    ],
+    workVideos: { "Dior": "_CcKquo8ft4", "Givenchy": "FG5plhDrHsM", "Maison Margiela": "lmkjYQ1fkEM" },
     said: [
       { episode: "s04e06", who: "Lauren Ezersky", time: "00:01:24", quote: "Today I'm wearing Margiela, which is designed by Galliano, who I'm still obsessed with." },
       { episode: "s04e06", who: "Lauren Ezersky", time: "00:03:53", quote: "Everybody wants to interview McQueen. Everybody wants to interview Galliano. So I just went through him. He told me where he was staying. I called him up every hour on the hour at the hotel. I said, I'm coming over with a camera. And we just did a really great interview." },
@@ -3756,13 +3978,21 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
     timeline: [
       ["1984", "Born 27 October in London"],
       ["2002", "The Osbournes starts on MTV, and her first single, Papa Don't Preach"],
+      ["2003", "Changes, a duet with her father Ozzy, goes to number one in the UK"],
       ["2000s", "Walks for Heatherette in New York, with Naomi Campbell"],
       ["2010", "Joins Fashion Police with Joan Rivers"],
     ],
     liftedUp: [],
     rooms: ["Heatherette"],
     also: { heading: "In the Heatherette show", names: ["Naomi Campbell", "Miss Piggy", "Richie Rich"] },
-    videos: [{ id: "w15conCdvWQ", title: "Boy George joins a very colourful camp show by Heatherette (AP Archive)" }],
+    // Living people baseline, run 17 Dec 2026: videos found on YouTube, each one checked as embeddable (oEmbed); `at` = the A–Z places it names.
+    videos: [
+      { id: "w15conCdvWQ", title: "Boy George joins a very colourful camp show by Heatherette (AP Archive)" },
+      { id: "DunbWiCEvgU", title: "Kelly Osbourne - Papa Don't Preach (2002)", kind: "Music video" },
+      { id: "ZLyWIkMdoS4", title: "Ozzy & Kelly Osbourne - Changes (2003)", kind: "Music video" },
+      { id: "dSmpj4yAfuA", title: "The Osbournes on MTV, the opening and the first episode, 2002" },
+    ],
+    workVideos: { "Heatherette": "w15conCdvWQ", "Kelly Osbourne – 'Papa Don't Preach'": "DunbWiCEvgU", "Ozzy & Kelly Osbourne – 'Changes'": "ZLyWIkMdoS4", "The Osbournes": "dSmpj4yAfuA" },
     said: [
       { episode: "s04e08", who: "Richie Rich", time: "00:48:50", quote: "And then Kelly Osbourne and Sharon Osbourne called me backstage because she was in London. And Kelly was with me. And we were actually interviewing with Naomi and Miss Piggy because Miss Piggy had no voice. So I told Naomi and Kelly, I'm like, Piggy can't talk." },
       { episode: "s04e08", who: "Richie Rich", time: "00:49:54", quote: "Kelly's like, I don't understand. Naomi got the memo. And so we're on Entertainment Tonight. It's like, and Heatherette's here with Miss Piggy." },
@@ -3783,15 +4013,21 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
       ["1986", "Walk This Way again, with Run-DMC"],
       ["Late 1980s", "Michael Schmidt makes his stage clothes in LA"],
       ["1991", "It becomes public that he is Liv's father"],
+      ["1998", "I Don't Want to Miss a Thing, for Armageddon with Liv in the film: number one in America"],
       ["2001", "Rock and Roll Hall of Fame with Aerosmith"],
     ],
     liftedUp: [],
     rooms: ["Aerosmith"],
     also: { heading: "Family and friends on the show", names: ["Bebe Buell", "Liv Tyler", "Todd Rundgren", "Michael Schmidt"] },
+    // Living people baseline, run 17 Dec 2026: videos found on YouTube, each one checked as embeddable (oEmbed); `at` = the A–Z places it names.
     videos: [
       { id: "HJ37txjGOGE", title: "Steven Tyler and Bebe Buell: Train Kept A-Rollin'" },
       { id: "Kuw4unET_7Y", title: "Aerosmith" },
+      { id: "4B_UYYPb-Gk", title: "Run-DMC - Walk This Way ft. Aerosmith (1986): Steven breaks through the wall", kind: "Music video" },
+      { id: "JkK8g6FMEXE", title: "Aerosmith - I Don't Want to Miss a Thing (1998), from Armageddon", kind: "Music video" },
+      { id: "aU44W5W9lqg", title: "Aerosmith - Dream On, live in Sunrise, Florida, 2004", kind: "On stage" },
     ],
+    workVideos: { "Aerosmith": "Kuw4unET_7Y", "Aerosmith – 'Dream On'": "aU44W5W9lqg", "Run-DMC – 'Walk This Way'": "4B_UYYPb-Gk", "Aerosmith – 'I Don't Want to Miss a Thing'": "JkK8g6FMEXE" },
     said: [
       { episode: "s02e06", who: "Michael Schmidt", time: "00:27:30", quote: "So I moved to LA and start doing clothing for all of the big rockers of the day. And this is like Steven Tyler. This is Guns N' Roses." },
       { episode: "s04e03", who: "James St. James", time: "00:00:09", context: "James introduces Bebe Buell", quote: "Steven Tyler of Aerosmith, with whom she has a lovely daughter, Liv." },
@@ -3800,15 +4036,23 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
     ],
   },
   "gloria-gaynor": {
-    // Tour dates: Bandsintown artist page + own site/news, 13 Dec 2026. Kept up to date by the weekly tour check (/mnt/project-files/tours/RUNBOOK.md, Lisa 13 Dec 2026).
+    // Tour dates: gloriagaynor.com/tour + Bandsintown, 13 Dec 2026; checked again 17 Dec 2026 on gloriagaynor.com/tour (cruise,
+    // Peru, Mexico and Spain added; her site names the Spanish date "Manresa" but the Sons del Món festival is in Roses). Kept up to
+    // date by the weekly tour check (/mnt/project-files/tours/RUNBOOK.md, Lisa 13 Dec 2026).
     tour: {
       name: "Live 2027",
-      note: "Dublin's 3Arena in April 2027 and Bologna in July.",
-      tickets: "https://www.gloriagaynor.com/",
+      note: "A disco cruise from Fort Lauderdale in February 2027, Dublin's 3Arena in April, Lima in May, three Mexican cities in June, then Bologna and Spain's Sons del Món festival in July.",
+      tickets: "https://www.gloriagaynor.com/tour",
       site: "https://www.gloriagaynor.com/",
       dates: [
+        ["2027-02-21", "Fort Lauderdale, FL", "The Ultimate Disco Cruise"],
         ["2027-04-11", "Dublin, Ireland", "3Arena"],
+        ["2027-05-15", "Lima, Peru", "Círculo Militar del Perú - Sede Salaverry"],
+        ["2027-06-09", "Mexico City, Mexico", "El Foro"],
+        ["2027-06-11", "Puebla, Mexico", "Auditorio CCU BUAP"],
+        ["2027-06-13", "Querétaro, Mexico", "Auditorio Josefa Ortiz de Domínguez"],
         ["2027-07-07", "Bologna, Italy", "Sequoie Music Park - Parco Caserme Rosse"],
+        ["2027-07-10", "Roses, Spain", "Festival Sons del Món"],
       ],
     },
     first: "Gloria",
@@ -3821,14 +4065,19 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
       ["1978", "I Will Survive"],
       ["1980", "Grammy for Best Disco Recording"],
       ["1983", "I Am What I Am, with Man Parrish on keyboards"],
+      ["2020", "A Grammy for Testimony, Best Roots Gospel Album"],
     ],
     liftedUp: [],
     rooms: ["Rum Bottoms"],
     also: { heading: "On the show with her", names: ["Peter Gatien", "Man Parrish", "Grace Jones", "Sister Sledge"] },
+    // Living people baseline, run 17 Dec 2026: videos found on YouTube, each one checked as embeddable (oEmbed); `at` = the A–Z places it names.
     videos: [
       { id: "6dYWe1c3OyU", title: "Gloria Gaynor: I Will Survive" },
       { id: "zreTvtpTeoU", title: "Gloria Gaynor: I Am What I Am" },
+      { id: "CBFuEBWnV_s", title: "Gloria Gaynor - Never Can Say Goodbye (1974, the single)" },
+      { id: "Yr17c7mKegU", title: "Gloria Gaynor on her gospel album Testimony (LifeMinute)" },
     ],
+    workVideos: { "Gloria Gaynor – 'I Will Survive'": "6dYWe1c3OyU", "Gloria Gaynor – 'I Am What I Am'": "zreTvtpTeoU", "Gloria Gaynor – 'Never Can Say Goodbye'": "CBFuEBWnV_s", "Gloria Gaynor – Testimony": "Yr17c7mKegU" },
     said: [
       { episode: "s01e04", who: "James St. James", time: "00:13:50", context: "James to Peter Gatien about his Florida club", quote: "And you had Grace Jones and Sister Sledge. Gloria Gaynor came down there." },
       { episode: "s03e04", who: "James St. James", time: "00:24:42", quote: "There's also a lot of disco stars going in there where you have Gloria Gaynor and you did I Am What I Am, the great disco classic." },
@@ -3840,13 +4089,22 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
     maxPerGuest: 4,
   },
   "todd-rundgren": {
-    // Tour dates: Bandsintown artist page + own site/news, 13 Dec 2026. Kept up to date by the weekly tour check (/mnt/project-files/tours/RUNBOOK.md, Lisa 13 Dec 2026).
+    // Tour dates: Bandsintown artist page + own site/news, 13 Dec 2026; checked again 17 Dec 2026: five New Zealand dates
+    // (aucklandnz.com, JamBase) and the '70s Rock & Romance Cruise (Ultimate Classic Rock, 10 Nov 2026) added. Not added (one
+    // source only): a second Bensalem night 28 Mar, a Portugal date 28 June. Kept up to date by the weekly tour check
+    // (/mnt/project-files/tours/RUNBOOK.md, Lisa 13 Dec 2026).
     tour: {
       name: "Damned If I Do Tour",
-      note: "Spring 2027 across the US, then UK and Irish arenas in June 2027 with Toto.",
+      note: "New Zealand over New Year, a spring 2027 run across the US, then UK and Irish arenas in June 2027 with Toto.",
       tickets: "https://www.tr-i.com/",
       site: "https://www.tr-i.com/",
       dates: [
+        ["2026-12-30", "Queenstown, New Zealand", "Yonder"],
+        ["2027-01-02", "Blackmount, New Zealand", "Revitalize Festival"],
+        ["2027-01-05", "Christchurch, New Zealand", "A Rolling Stone"],
+        ["2027-01-07", "Wellington, New Zealand", "San Fran"],
+        ["2027-01-09", "Auckland, New Zealand", "The Tuning Fork"],
+        ["2027-03-13", "Fort Lauderdale, FL", "'70s Rock & Romance Cruise (13-20 March)"],
         ["2027-03-20", "Orlando, FL", "The Plaza Live"],
         ["2027-03-22", "Ponte Vedra Beach, FL", "Ponte Vedra Concert Hall"],
         ["2027-03-24", "Annapolis, MD", "Rams Head On Stage"],
@@ -3886,12 +4144,21 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
       ["1973", "Produces the New York Dolls' first album"],
       ["1974", "Jams with Eric Clapton at Madison Square Garden"],
       ["1977", "Produces Meat Loaf's Bat Out of Hell; Liv is born and raised as his daughter"],
+      ["1986", "Produces XTC's Skylarking at his studio in Woodstock"],
       ["2021", "Rock and Roll Hall of Fame"],
     ],
     liftedUp: [],
     rooms: ["Max's Kansas City", "Radio City Music Hall", "Madison Square Garden"],
     also: { heading: "On the show with him", names: ["Bebe Buell", "Liv Tyler", "Steven Tyler", "David Bowie", "John Lennon", "Eric Clapton"] },
-    videos: [{ id: "XGcqnb0LFTw", title: "Hello It's Me: Todd Rundgren on The Midnight Special" }],
+    // Living people baseline, run 17 Dec 2026: videos found on YouTube, each one checked as embeddable (oEmbed); `at` = the A–Z places it names.
+    videos: [
+      { id: "XGcqnb0LFTw", title: "Hello It's Me: Todd Rundgren on The Midnight Special" },
+      { id: "xoX52Sua8Oc", title: "Todd Rundgren - I Saw the Light (1972)" },
+      { id: "HmCOXpEELa8", title: "The making of Something/Anything? (Rock Essentials With Tim)" },
+      { id: "3QGMCSCFoKA", title: "Meat Loaf - Bat Out of Hell (1977), produced by Todd" },
+      { id: "7iMrS8O_c_g", title: "Todd Rundgren goes into the Rock and Roll Hall of Fame, 2021 (Tuning in With Thom Jennings)" },
+    ],
+    workVideos: { "Todd Rundgren – Something/Anything?": "HmCOXpEELa8", "Meat Loaf – Bat Out of Hell": "3QGMCSCFoKA" },
     said: [
       { episode: "s04e03", who: "Bebe Buell", time: "00:10:27", context: "Bebe's first dinner at Max's Kansas City", quote: "And I just remember, as I left, I looked to the left, and I saw this red room. And I went, Oh, I belong in there. So I turned around and went back to the table. And I said to Todd, shouldn't we be sitting back there? And he goes, Well, no, we're eating. That's where you sit if you want to hang out." },
       { episode: "s04e03", who: "Bebe Buell", time: "00:29:59", quote: "And when I finally saw Ziggy Stardust and the Spiders from Mars at Radio City Music Hall, I was in the second row with Angela and Cyrinda Foxe and Todd. It was us four. And I'll never forget it." },
@@ -4149,7 +4416,7 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
       { episode: "s01e10", who: "Joey Arias", time: "00:44:47", context: "How Justine was born", quote: "The reason I got into drag was 'cause Andy Warhol had a Halloween party in drag. And that's why Justine was born." },
       { episode: "s01e10", who: "Joey Arias", time: "00:45:20", context: "Andy meets Justine", quote: "Andy was taking Polaroids. He goes, 'Oh, who are you?' I said, 'Justine.' Then he comes up to me and goes, 'Oh, are you for real?'" },
     ],
-    also: { heading: "The crowd", names: ["Joey Arias", "Andy Warhol", "Lady Bunny", "Nelson Sullivan", "Billie Holiday"] },
+    also: { heading: "The crowd", names: ["Andy Warhol", "Lady Bunny", "Nelson Sullivan", "Billie Holiday"] },
     // Living people baseline rule 4: videos of Justine on YouTube (searched 12 Dec 2026, each description read). Nelson
     // Sullivan's Wigstock tape is the only footage that names her; the Night Fever episode is on the show's own channel.
     // Lisa's YouTube playlist, same order, PUBLIC (Voting Everyone, description with the page link), made 12 Dec 2026.
@@ -4234,7 +4501,7 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
       { id: "tLfNUMsmv-o", title: "Night Fever S1E5 - Ernie Glam (Clara comes up at 28:00)" },
     ],
     workVideos: { "Disco 2000": "Ir0Y0QQQnsw" },
-    also: { heading: "Clara's flock", names: ["Ernie Glam", "James St. James", "Michael Musto", "Moby", "Amanda Lepore", "Hans Ulrich", "Clara the Chicken suit", "Peeew!", "Fabulousity"] },
+    also: { heading: "Clara's flock", names: ["James St. James", "Michael Musto", "Moby", "Amanda Lepore", "Hans Ulrich", "Clara the Chicken suit", "Peeew!", "Fabulousity"] },
   },
   // The next five top-searched pages (Search Console 31 Oct - 27 Nov 2026; Lisa, 27 Nov 2026: "yes"). Quotes follow from
   // the transcripts on Lisa's Mac.
@@ -4730,6 +4997,71 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
     also: { heading: "Who dressed her", names: ["Judy Blame"] },
     said: [],
   },
+  // Annina Nosei (Lisa, 16 Dec 2026, Basquiat thread: "Amina nosei"). Wikipedia "Annina Nosei" (read 16 Dec 2026: born
+  // 1939 in Rome, living; Sonnabend Paris; Fulbright 1964; Gagosian's loft at 421 West Broadway 1979; 100 Prince Street
+  // 1980; Public Address 1981; Basquiat's basement studio and first American solo show March 1982; Chelsea 1995; closed
+  // 2006; catalogues to Magazzino 2024) and Gallery 98 "Annina Nosei Gallery: a story told in art ephemera". No guest
+  // names her on the show (all 63 transcripts searched), so no quote wall.
+  "annina-nosei": {
+    story:
+      "The Rome-born dealer who gave Jean-Michel Basquiat the basement of her SoHo gallery as a studio, and in March 1982 his first solo show in America. Her Public Address show of 1981 hung him with Keith Haring, Barbara Kruger and Jenny Holzer.",
+    timeline: [
+      ["1939", "Born in Rome"],
+      ["1960s", "Doctorates in literature and philosophy at the University of Rome; works at Ileana Sonnabend's gallery in Paris"],
+      ["1964", "Comes to America on a Fulbright grant and teaches, at the University of Michigan and later UCLA"],
+      ["1979", "Shows art in Larry Gagosian's loft at 421 West Broadway"],
+      ["1980", "Opens her own gallery in SoHo, with a big basement"],
+      ["1981", "Public Address, with Jean-Michel Basquiat, Keith Haring, Barbara Kruger and Jenny Holzer; Basquiat paints in her basement"],
+      ["1982", "Basquiat's first American solo show, in March; later that year he moves on to Bruno Bischofberger"],
+      ["1995", "Moves the gallery to West 22nd Street in Chelsea; Shirin Neshat's solo show that September"],
+      ["2006", "Closes the gallery; its archive goes to NYU's Fales Library"],
+      ["2024", "Gives the gallery's catalogues to Magazzino Italian Art in Cold Spring, New York"],
+    ],
+    liftedUp: ["Jean-Michel Basquiat", "Keith Haring", "Barbara Kruger", "Jenny Holzer"],
+    rooms: ["SoHo"],
+    said: [],
+  },
+  // People the Netflix Basquiat film (2026) shows (Basquiat thread, 16 Dec 2026; Lisa: "check in all people ... mentioned in
+  // that documentary"). No guest names them on the show (all 63 transcripts searched), so no quote walls.
+  // Al Diaz - Wikipedia "Al Diaz (artist)" (read 16 Dec 2026); RogerEbert.com and Blackfilm.com on the 2026 film.
+  "al-diaz": {
+    story:
+      "The New York graffiti writer who made SAMO with Jean-Michel Basquiat: from 1978 the two of them sprayed short, strange lines signed SAMO© on walls around SoHo and the Lower East Side, until \"SAMO© IS DEAD\" ended it in 1979. He plays percussion on Beat Bop and talks in Netflix's 2026 Basquiat film.",
+    timeline: [
+      ["1959", "Born 10 June at Bellevue Hospital in New York, to Puerto Rican parents"],
+      ["1971", "Starts writing graffiti at 12, as BOMB-1, after his cousin SIETE"],
+      ["1977", "Makes a school paper, Basement Blues Press, with Jean-Michel Basquiat"],
+      ["1978", "SAMO© starts; the Village Voice writes about it"],
+      ["1979", "SAMO© IS DEAD appears around the city"],
+      ["1983", "Percussion on Beat Bop, Basquiat's record with Rammellzee and K-Rob"],
+      ["2016", "Back to art: new lines cut from old New York subway signs, and SAMO© again"],
+      ["2017", "In Sara Driver's Boom for Real"],
+      ["2023", "City of Kings, his show at Howl! Happening"],
+      ["2026", "Talks in Netflix's Jean-Michel Basquiat film"],
+    ],
+    liftedUp: [],
+    rooms: ["SoHo", "Lower East Side", "Howl! Happening"],
+    also: { heading: "SAMO with", names: ["Jean-Michel Basquiat"] },
+    said: [],
+  },
+  // Jennifer Goode - Interview magazine "Jennifer Goode and Area's Heyday" (13 Feb 2017), The Art Newspaper (10 Dec 2026) and
+  // RogerEbert.com on the 2026 film. Living page: only what she has said in public herself.
+  "jennifer-goode": {
+    story:
+      "Eric Goode's sister, who bought the props for Area's changing themes as its prop girl from 1983 to 1987, and was Jean-Michel Basquiat's girlfriend from 1984 to 1987, after they met at the club. She tells their story in Netflix's 2026 Basquiat film.",
+    timeline: [
+      ["1983", "Her brothers Eric and Christopher open Area; she joins its art department as the prop girl, a new look every six weeks"],
+      ["1984", "Meets Jean-Michel Basquiat at Area"],
+      ["1984-1987", "Travels with him to Japan, Mexico, Martinique, France and Africa"],
+      ["1987", "Ends the relationship"],
+      ["2017", "Tells Interview magazine about Area's heyday; manages the B Bar in NoHo"],
+      ["2026", "Talks in Netflix's Jean-Michel Basquiat film"],
+    ],
+    liftedUp: [],
+    rooms: ["Area"],
+    also: { heading: "Her brother", names: ["Eric Goode"] },
+    said: [],
+  },
   // Victoria Tennant - Wikipedia "Victoria Tennant" (read 14 Dec 2026). Named in our Peppo Vanini story (married 1969-1976).
   "victoria-tennant": {
     story:
@@ -4846,6 +5178,224 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
     liftedUp: [],
     rooms: ["London"],
     also: { heading: "In front of his camera", names: ["Trojan", "Leigh Bowery"] },
+    said: [],
+  },
+  // Story-name pages batch 4, living (daily run 16 Dec 2026). No guest names any of them on the show (all 63 transcripts
+  // searched), so no quote walls. Videos and playlists still to find.
+  // Jesse Malin - Wikipedia "Jesse Malin" (read 16 Dec 2026). Named in our Howie Pyro story (D Generation).
+  "jesse-malin": {
+    story:
+      "The Queens punk who fronted a hardcore band at twelve, started D Generation with Howie Pyro in 1991, and became the East Village's own songwriter. After a spinal stroke in 2023, his life became an off-Broadway musical.",
+    timeline: [
+      ["1967", "Born in Queens on 26 January"],
+      ["Late 1970s", "Fronts the hardcore band Heart Attack, aged about 12"],
+      ["1991", "Starts D Generation with Howie Pyro"],
+      ["1999", "D Generation splits after three albums"],
+      ["2002", "The Fine Art of Self Destruction, his first solo album, produced by Ryan Adams"],
+      ["2023", "A rare spinal stroke on 4 May leaves him paralysed from the waist down"],
+      ["2026", "Silver Manhattan, a musical about his life, opens off-Broadway; Hollywood Forever, his song for Howie Pyro"],
+    ],
+    liftedUp: [],
+    rooms: ["East Village"],
+    also: { heading: "In D Generation with", names: ["Howie Pyro"] },
+    said: [],
+  },
+  // John Jesurun - Wikipedia "John Jesurun" (read 16 Dec 2026); MacArthur Foundation, class of 1996. Named in our Pyramid Club
+  // story (Chang in a Void Moon, 1982).
+  "john-jesurun": {
+    story:
+      "The playwright who started Chang in a Void Moon at the Pyramid in 1982, a serial play with a new episode every week, like a live soap opera. He has kept writing episodes for forty years.",
+    timeline: [
+      ["1951", "Born in Battle Creek, Michigan"],
+      ["1982", "Chang in a Void Moon starts at the Pyramid Club"],
+      ["1985", "A Bessie Award for Chang"],
+      ["1986", "Deep Sleep"],
+      ["1996", "A MacArthur Fellowship"],
+      ["2021", "New Chang episodes at La MaMa"],
+    ],
+    liftedUp: [],
+    rooms: ["Pyramid Club", "La MaMa"],
+    said: [],
+  },
+  // Jonathan Newhouse - Wikipedia "Jonathan Newhouse" (read 16 Dec 2026). Named in our Balade de l'Amour page (his catalogue).
+  "jonathan-newhouse": {
+    story:
+      "The Condé Nast cousin who ran its magazines outside America for thirty years, and published the catalogue of Susanne Bartsch's Balade de l'Amour in Paris. Before that he was the publisher of Details.",
+    timeline: [
+      ["1952", "Born in New York on 30 March"],
+      ["1980", "Joins Condé Nast, his family's company"],
+      ["Late 1980s", "Publisher of Details"],
+      ["1989", "Takes over Condé Nast International"],
+      ["1992", "Publishes the catalogue of the Balade de l'Amour"],
+      ["2019", "Chairman of Condé Nast"],
+    ],
+    liftedUp: [],
+    rooms: ["Details", "Vogue"],
+    also: { heading: "His family's company", names: ["Si Newhouse"] },
+    said: [],
+  },
+  // Kelly Klein - AOL/Us Weekly "Where is Kelly Klein now" and Fashionista, 23 Oct 2015 (read 16 Dec 2026). Birth year not
+  // found. Named in our Calvin Klein story (Warhol's memorial, 1987).
+  "kelly-klein": {
+    story:
+      "The designer turned photographer who married Calvin Klein in 1986. She went to Andy Warhol's memorial with him, and has made six books of other people's pictures and one of her own.",
+    timeline: [
+      ["Early 1980s", "Studies at FIT, works at Ralph Lauren, then joins Calvin Klein as an assistant designer in 1981"],
+      ["1986", "Marries Calvin Klein in Rome"],
+      ["1987", "At Andy Warhol's memorial with Calvin"],
+      ["1996", "The two separate; the divorce comes in 2006"],
+      ["2015", "Photographs by Kelly Klein, 35 years of her own pictures"],
+      ["Now", "Makes ceramics, between Palm Beach and the Hamptons"],
+    ],
+    liftedUp: [],
+    rooms: ["Palm Beach"],
+    also: { heading: "Married to", names: ["Calvin Klein"] },
+    said: [],
+  },
+  // Larry Gagosian - Wikipedia "Larry Gagosian" (read 16 Dec 2026); Hypebeast, May 2026 (Barry Avrich's documentary). Named
+  // in our Jean-Michel Basquiat story (the 1982 Los Angeles show).
+  "larry-gagosian": {
+    story:
+      "The poster seller from Westwood who became the biggest art dealer in the world. In 1982 he and Annina Nosei gave Jean-Michel Basquiat a show in Los Angeles, and Basquiat painted in the studio under his house in Venice.",
+    timeline: [
+      ["1945", "Born in Los Angeles on 19 April"],
+      ["1970s", "Sells posters near UCLA, in Westwood"],
+      ["1978", "Opens his first gallery, on La Brea Avenue in West Hollywood"],
+      ["1979", "David Salle's first show, in a SoHo loft, with Annina Nosei"],
+      ["1982", "Jean-Michel Basquiat's show in Los Angeles; Basquiat paints in the studio under his Venice house"],
+      ["Mid-1980s", "Opens his New York gallery on West 23rd Street"],
+      ["2026", "Shadow Man, Barry Avrich's documentary about him"],
+    ],
+    liftedUp: ["Jean-Michel Basquiat"],
+    rooms: ["Los Angeles", "New York"],
+    said: [],
+  },
+  // Lee Quiñones - Wikipedia "Lee Quiñones" (read 16 Dec 2026). Named in our Patti Astor story (Fun Gallery, 1983).
+  "lee-quinones": {
+    story:
+      "The subway painter from the Lower East Side who covered whole trains in the 1970s, then starred as Zoro in Wild Style and showed at Patti Astor's Fun Gallery.",
+    timeline: [
+      ["1960", "Born in Ponce, Puerto Rico; grows up on the Lower East Side"],
+      ["1974", "Starts painting subway cars"],
+      ["1976", "One of the Fabulous Five, who paint one of the first whole trains to run in service"],
+      ["1978", "Howard the Duck, the first whole handball court mural"],
+      ["1979", "Shows in Rome with Fab 5 Freddy"],
+      ["1983", "Zoro in Wild Style; shows at the Fun Gallery"],
+      ["2017", "In Boom for Real, the film about young Basquiat"],
+    ],
+    liftedUp: [],
+    rooms: ["Fun Gallery", "Lower East Side"],
+    also: { heading: "In Wild Style with", names: ["Patti Astor", "Fab 5 Freddy"] },
+    said: [],
+  },
+  // Story-name pages batch 5, living (daily run 17 Dec 2026). No guest names any of them on the show, so no quote walls.
+  // Lindsey Buckingham - Wikipedia "Lindsey Buckingham" (read 17 Dec 2026). Named in our Stevie Nicks story.
+  "lindsey-buckingham": {
+    story:
+      "The guitarist and songwriter who brought Stevie Nicks into Fleetwood Mac with him in 1975, and made Rumours with them.",
+    timeline: [
+      ["1949", "Born in Palo Alto, California, on 3 October"],
+      ["1973", "Buckingham Nicks, his album with Stevie Nicks"],
+      ["1975", "Joins Fleetwood Mac and brings Stevie with him"],
+      ["1977", "Rumours"],
+      ["1987", "Leaves after Tango in the Night"],
+      ["1997", "Back with the band for The Dance"],
+      ["2018", "Out of Fleetwood Mac again"],
+      ["2021", "Lindsey Buckingham, his seventh solo album"],
+    ],
+    liftedUp: ["Stevie Nicks"],
+    rooms: [],
+    also: { heading: "In the band with", names: ["Stevie Nicks"] },
+    said: [],
+  },
+  // Lola Rocknrolla - Film Fatales director page and lolarocknrolla.com (read 17 Dec 2026); The Big Johnson from our own
+  // Library page (Slamdance 2025, Quad Cinema January 2026). Named in our Dean Johnson story.
+  "lola-rocknrolla": {
+    story:
+      "The New York filmmaker and rock saxophone player who made The Big Johnson, her documentary about the wild life and mysterious death of Dean Johnson.",
+    timeline: [
+      ["Early years", "Plays tenor sax in rock bands across America, which gives her her name"],
+      ["2002", "Dragzilla, her first film"],
+      ["Later", "Night of the Living Gay, Nefertitty, and Homo the Musical off Broadway"],
+      ["2025", "The Big Johnson at Slamdance"],
+      ["2026", "The Big Johnson at the Quad Cinema in New York, then online"],
+    ],
+    liftedUp: [],
+    rooms: ["New York"],
+    also: { heading: "Her film about", names: ["Dean Johnson"] },
+    said: [],
+  },
+  // Luc Besson - Wikipedia "Luc Besson" (read 17 Dec 2026); the Gaultier costumes from our Fifth Element page. Named in our
+  // Jean Paul Gaultier story.
+  "luc-besson": {
+    story:
+      "The French director of Subway, Nikita and Léon, who asked Jean Paul Gaultier to design every costume in The Fifth Element.",
+    timeline: [
+      ["1959", "Born in Paris on 18 March"],
+      ["1985", "Subway"],
+      ["1990", "Nikita"],
+      ["1994", "Léon: The Professional"],
+      ["1997", "The Fifth Element, with every costume by Jean Paul Gaultier"],
+      ["2000", "Starts EuropaCorp"],
+      ["2025", "Dracula: A Love Tale"],
+    ],
+    liftedUp: [],
+    rooms: ["Paris"],
+    also: { heading: "Dressed his film", names: ["Jean Paul Gaultier"] },
+    said: [],
+  },
+  // Pat Hackett - Wikipedia "Pat Hackett (writer)" (read 17 Dec 2026). Birth year not given; alive is an assumption (no death
+  // report; in the Netflix series in 2022). Named in our Andy Warhol Diaries page.
+  "pat-hackett": {
+    story:
+      "The Barnard student who came to the Factory in 1968 to type, and stayed to write with Andy Warhol. Every weekday morning he phoned her his diary, and she edited it into The Andy Warhol Diaries.",
+    timeline: [
+      ["1968", "Comes to the Factory to type up Warhol's tapes"],
+      ["1972", "Warhol starts phoning her his diary every morning"],
+      ["1975", "The Philosophy of Andy Warhol, from her interviews with him"],
+      ["1977", "Writes the script of Bad with Jed Johnson directing"],
+      ["1980", "POPism: The Warhol Sixties, with Warhol"],
+      ["1989", "Edits The Andy Warhol Diaries"],
+      ["2022", "In Netflix's The Andy Warhol Diaries"],
+    ],
+    liftedUp: [],
+    rooms: ["The Factory"],
+    also: { heading: "Wrote with", names: ["Andy Warhol"] },
+    said: [],
+  },
+  // Paul Monroe - LACMA Unframed, "Q&A with Paul Monroe: Life and Work of Greer Lankton" (7 Feb 2019, read 17 Dec 2026). Birth
+  // year not found; alive. Named in our Greer Lankton story.
+  "paul-monroe": {
+    story:
+      "Greer Lankton's husband, who ran Einstein's on East 7th Street, the boutique of men's dresses where her dolls filled the windows. Since 2007 he has kept her work together in the Greer Lankton Archives.",
+    timeline: [
+      ["1981", "Peter Hujar introduces him to Greer Lankton"],
+      ["1982", "His shop on East 7th Street becomes Einstein's"],
+      ["1986", "Greer opens The Doll Club gallery inside Einstein's"],
+      ["1987", "Marries Greer on the first night of spring; Peter Hujar is best man, Teri Toye maid of honour, Nan Goldin takes the pictures"],
+      ["2007", "Starts the Greer Lankton Archives Museum (G.L.A.M.)"],
+    ],
+    liftedUp: [],
+    rooms: ["East Village"],
+    also: { heading: "At the wedding", names: ["Greer Lankton", "Peter Hujar", "Teri Toye", "Nan Goldin"] },
+    said: [],
+  },
+  // Philippe Starck - Wikipedia "Philippe Starck" (read 17 Dec 2026). Named in our Les Bains Douches story.
+  "philippe-starck": {
+    story:
+      "The Paris designer who tiled Les Bains Douches black and white, then did Café Costes, the Élysée, Ian Schrager's Royalton hotel in New York and the Juicy Salif lemon squeezer.",
+    timeline: [
+      ["1949", "Born in Paris on 18 January"],
+      ["1978", "Les Bains Douches, his first big interior"],
+      ["1983", "Rooms at the Élysée Palace for President Mitterrand"],
+      ["1984", "Café Costes in Paris"],
+      ["1987", "Juicy Salif for Alessi"],
+      ["1988", "The Royalton hotel in New York"],
+      ["2000", "The Louis Ghost chair for Kartell"],
+    ],
+    liftedUp: [],
+    rooms: ["Les Bains Douches", "Paris"],
+    also: { heading: "In New York for", names: ["Ian Schrager"] },
     said: [],
   },
 };

@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import { useState, type ReactNode } from "react";
 import { LevelList } from "@/components/level-columns";
 import { pileChunks, SplitColumns } from "@/components/split-columns";
 import { Link } from "@tanstack/react-router";
@@ -18,6 +18,7 @@ import type { OfficialSite } from "@/data/memoriam-official";
 import { OfficialSiteBox } from "@/components/official-site";
 import { InstagramBox } from "@/components/instagram-box";
 import { LooksBox } from "@/components/looks-box";
+import { NewFilmBox } from "@/components/new-film-box";
 
 import { QuoteName } from "@/components/quote-name";
 
@@ -29,6 +30,11 @@ const h = "text-xs font-semibold uppercase tracking-[0.2em] text-pink";
  *  Sits above the usual A–Z card sections. */
 export function MemoriamSections({ m, name, faces, side, polaroid, official, work, scene = [] }: { m: Memoriam; name: string; faces?: Record<string, { src: string; framed?: boolean; mast?: "light" | "dark" }>; side?: ReactNode | ReactNode[]; polaroid?: string | undefined; official?: OfficialSite | undefined; work?: ReactNode; scene?: SceneEvent[] }) {
   const first = m.first ?? name.split(" ")[0];
+  // A quote marked `more` waits behind the button so the wall stays even (as on the living pages, Lisa 13 Dec 2026, RuPaul;
+  // In memoriam since Jean-Michel Basquiat, 16 Dec 2026).
+  const [all, setAll] = useState(false);
+  const said = all ? m.said : m.said.filter((s) => !s.more);
+  const hidden = m.said.length - m.said.filter((s) => !s.more).length;
   return (
     <>
       <div className="pt-4 text-center">
@@ -38,11 +44,14 @@ export function MemoriamSections({ m, name, faces, side, polaroid, official, wor
         <p className="mx-auto mt-3 max-w-2xl text-card-foreground/85"><EntityText text={m.story} self={name} story /></p>
       </div>
 
+      {/* A new film about them, right under the story (Lisa, 16 Dec 2026, Jean-Michel Basquiat on Netflix). */}
+      {m.film && <NewFilmBox film={m.film} self={name} faces={faces} />}
+
       {m.said.length > 0 && (
         <section>
           <h2 className={`${h} text-center`}>Remembered by the guests</h2>
-          <div className={m.said.length === 1 ? "mx-auto mt-10 grid max-w-sm gap-10" : m.said.length === 2 ? "mx-auto mt-10 grid max-w-3xl gap-10 sm:grid-cols-2" : "mt-10 grid gap-10 sm:grid-cols-2 lg:grid-cols-3"}>
-            {m.said.map((s) => {
+          <div className={said.length === 1 ? "mx-auto mt-10 grid max-w-sm gap-10" : said.length === 2 ? "mx-auto mt-10 grid max-w-3xl gap-10 sm:grid-cols-2" : "mt-10 grid gap-10 sm:grid-cols-2 lg:grid-cols-3"}>
+            {said.map((s) => {
               const ep = episodeById(s.episode);
               const code = `S${ep.season}E${ep.episode}${ep.part ?? ""}`;
               const pol = polaroidThumb(s.episode, 240);
@@ -75,6 +84,13 @@ export function MemoriamSections({ m, name, faces, side, polaroid, official, wor
               );
             })}
           </div>
+          {hidden > 0 && (
+            <p className="mt-12 text-center">
+              <button type="button" className="map-btn" aria-expanded={all} onClick={() => setAll(!all)}>
+                {all ? "Fewer quotes \u2191" : hidden === 1 ? "1 more quote \u2193" : `${hidden} more quotes \u2193`}
+              </button>
+            </p>
+          )}
         </section>
       )}
 
@@ -148,6 +164,10 @@ export function MemoriamSections({ m, name, faces, side, polaroid, official, wor
           marlene work below marlene storyline combine it with marlene on film box"): the living people's WorkFilm pair, no line under the heading (Lisa: "take the subtitle away under marlen's work"). */}
       {work}
       {!m.noteAtBottom && <MemoriamNote m={m} name={name} polaroid={polaroid} official={official} />}
+      {/* "<first> in pictures" (Lisa, 17 Dec 2026, Basquiat: "can we do a picture gallery of basquiat"): free photos, each
+          credited; a press opens it big. */}
+      {m.pictures && m.pictures.some((p) => p.src) && <PictureGallery pictures={m.pictures} first={first!} self={name} />}
+      {m.paintings && m.paintings.length > 0 && <PaintingLabels paintings={m.paintings} first={first!} self={name} />}
       {/* "<first>'s looks" (Lisa, 13 Dec 2026, Leigh Bowery: "collect all looks"): the lookbook, right under Leave a note. */}
       {m.looks && m.looks.length > 0 && <LooksBox looks={m.looks} first={first!} self={name} instagram={m.instagram} />}
       {/* "From @<account>" (Lisa, 14 Dec 2026, Leigh Bowery): Instagram posts, loaded only when a visitor presses. */}
@@ -192,6 +212,32 @@ export function MemoriamSections({ m, name, faces, side, polaroid, official, wor
 
 /** Text where the given words link out (a new tab), the first mention of each link only, and every other name links as usual
  *  (EntityText). For a designer look's exhibitions (Lisa, 13 Dec 2026, Marlene Dietrich's dress). */
+/** "<first>'s paintings" (Lisa, 17 Dec 2026, Basquiat: "a gallery of his work"): the paintings are under copyright, so each is
+ *  a typed museum wall label - title, year, where it hangs, one line - and, where the museum has a page for it, a link to
+ *  the museum's own picture. */
+function PaintingLabels({ paintings, first, self }: { paintings: NonNullable<Memoriam["paintings"]>; first: string; self: string }) {
+  return (
+    <section aria-labelledby="paintings">
+      <h2 id="paintings" className="text-center text-xs font-semibold uppercase tracking-[0.2em] text-pink">{first}&apos;s paintings</h2>
+      <ul className="mem-labels mt-8">
+        {paintings.map((x) => (
+          <li key={x.title + x.year} className="mem-label">
+            <p className="mem-label-t"><i>{x.title}</i>, {x.year}</p>
+            <p className="mem-label-w"><EntityText text={x.where} self={self} /></p>
+            <p className="mem-label-x"><EntityText text={x.text} self={self} /></p>
+            {x.link && (
+              <a href={x.link[1]} target="_blank" rel="noopener noreferrer" className="mem-label-a">
+                See it at {x.link[0]} ↗
+              </a>
+            )}
+          </li>
+        ))}
+      </ul>
+      <p className="mem-label-fine">The paintings belong to his estate, so they are not shown here: the museums show them on their own pages.</p>
+    </section>
+  );
+}
+
 function OutLinkText({ text, self, links }: { text: string; self: string; links?: [string, string][] | undefined }) {
   if (!links || links.length === 0) return <EntityText text={text} self={self} />;
   const esc = (w: string) => w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");

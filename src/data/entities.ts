@@ -43,7 +43,7 @@ const refs: Ref[] = EPISODE_REFS.flatMap(([episode, rows]) => rows.map((r) => ({
 // "(S01E07)" is kept, so each episode's on-camera look keeps its own card.
 // A few names share their plain words with another card of a different kind (the band Berlin and the city, the film
 // Morocco and the country, the film Farinelli and the singer): those keep their bracket, so each gets its own card (S04E01).
-export const OWN_CARD = new Set(["Berlin (band)", "Morocco (1930 film)", "Farinelli (1994 film)", "McQueen (2018 film)"]);
+export const OWN_CARD = new Set(["Berlin (band)", "Morocco (1930 film)", "Farinelli (1994 film)", "McQueen (2018 film)", "Gray (band)", "Basquiat (1996 film)"]);
 const clean = (n: string) =>
   n
     .replace(/\s*\(([^)]*)\)/g, (m, inner: string) =>
@@ -114,6 +114,8 @@ export const SAME_AS: Record<string, string> = {
   // 15 Dec 2026 (batch 3): the Pyramid DJ who started Channel 69 with Linda Simpson spells her name Dany (Document Journal
   // oral history, Segal Center bio); our Pyramid story had "Danny".
   "danny-johnson": "dany-johnson",
+  // 16 Dec 2026 (batch 4): baseSlug reads the ñ in Quiñones as "n-"; the page lives at the plain spelling.
+  "lee-quin-ones": "lee-quinones",
   // People data sheet clean-up (Lisa, 4 Dec 2026: "do it" - Fredrik's "start by cleaning up the data"): one person, two cards.
   "jackie-kennedy": "jacqueline-kennedy-onassis",
   "rudolph-giuliani": "rudy-giuliani",
@@ -125,7 +127,8 @@ export const SAME_AS: Record<string, string> = {
 // Brackets are dropped from names ("Heaven (London)" is the same Heaven), except where the bracket names a different
 // place: the London Roxy is not the New York Roxy (Lisa, 22 Nov 2026). Films and plays that share a name with a place, a
 // musical or a book keep theirs too (S04E11: the Victor/Victoria film, Mae West's plays The Drag and Sex).
-const KEEP_BRACKET = new Set(["the roxy (london)", "victor/victoria (1982 film)", "the drag (mae west play)", "sex (mae west play)", "circus (london club night)"]);
+// The 2026 Netflix film about Jean-Michel Basquiat keeps its year so it is not folded into his own page (16 Dec 2026).
+const KEEP_BRACKET = new Set(["the roxy (london)", "jean-michel basquiat (2026 film)", "victor/victoria (1982 film)", "the drag (mae west play)", "sex (mae west play)", "circus (london club night)"]);
 
 // A club's nights and parties (src/data/club-parts.ts): rows about the nights as a whole fold into the club's card (Lisa,
 // 22 Nov 2026), and since 27 Nov 2026 every night has its own page again - its other rows forward to the first one, so
@@ -219,7 +222,12 @@ for (const g of guests) for (const s of g.scenes) if (known(s)) add(s, CARD_CATE
 for (const w of WRITTEN_BY) add(w.name, "Book");
 // Records, films and nights a person made that no guest has dropped yet, when they get a page of their own (Lisa, 27 Nov
 // 2026, Dean Johnson: "each item needs a page"; src/data/made-by.ts OTHER_WORKS `card`).
-for (const works of Object.values(OTHER_WORKS)) for (const w of works) if (w.card) add(w.title, w.card);
+// The same for works no guest row carries a link for (search pages, 17 Dec 2026, Basquiat's band and record).
+const WORK_LINKS: Record<string, string> = {
+  "Gray (band)": "https://en.wikipedia.org/wiki/Gray_(band)",
+  "Beat Bop": "https://en.wikipedia.org/wiki/Beat_Bop",
+};
+for (const works of Object.values(OTHER_WORKS)) for (const w of works) if (w.card) add(w.title, w.card, { link: WORK_LINKS[w.title] });
 // People our own story boxes name who no guest names on the show (Lisa, 12 Dec 2026: "story names without pages should be
 // moved to people list pages to do to be done"). Each gets a card and a page - In memoriam (src/data/memoriam.ts) or a
 // living person page (src/data/person-profiles.ts) - built 10 a day from /mnt/project-files/person-profiles/queue.json
@@ -236,8 +244,27 @@ export const STORY_PEOPLE = [
   // Batch 3, 15 Dec 2026
   "C. Z. Guest", "Carine Roitfeld", "Chaka Khan", "Charles Wrightsman", "Chris Blackwell", "Christopher Scott",
   "David Fincher", "David Gwinnutt", "Helmut Newton", "Jackie Gleason",
+  // Batch 4, 16 Dec 2026
+  "Jean Stein", "Jesse Malin", "Jimmy De Sana", "John Jesurun", "Jonathan Larson", "Jonathan Newhouse", "Kathy Acker",
+  "Kelly Klein", "Larry Gagosian", "Lee Quiñones",
+  // Batch 5, 17 Dec 2026
+  "Lindsey Buckingham", "Lola Rocknrolla", "Luc Besson", "Max Ernst", "Michael Todd", "Monte Proser", "Norton Simon",
+  "Pat Hackett", "Paul Monroe", "Philippe Starck",
+  // Lisa, 16 Dec 2026 (Basquiat thread: "Amina nosei"): Basquiat's first New York dealer, named in his story.
+  "Annina Nosei",
+  // Basquiat thread, 16 Dec 2026 (Lisa: "check in all people ... mentioned in that documentary"): people the Netflix film
+  // "Jean-Michel Basquiat" (2026) shows or talks about, who had no page.
+  "Al Diaz", "Jennifer Goode", "Michael Stewart", "Rammellzee", "Glenn O'Brien",
 ];
-for (const n of STORY_PEOPLE) add(n, "Person");
+// Their Wikipedia pages, for the page markup only (sameAs - never a visible link): story people have no episode row to
+// carry one (search pages, 17 Dec 2026: the Netflix Basquiat film's people had none). Read 17 Dec 2026.
+const STORY_LINKS: Record<string, string> = {
+  "Al Diaz": "https://en.wikipedia.org/wiki/Al_Diaz_(artist)",
+  Rammellzee: "https://en.wikipedia.org/wiki/Rammellzee",
+  "Glenn O'Brien": "https://en.wikipedia.org/wiki/Glenn_O%27Brien",
+  "Annina Nosei": "https://en.wikipedia.org/wiki/Annina_Nosei",
+};
+for (const n of STORY_PEOPLE) add(n, "Person", { link: STORY_LINKS[n] });
 
 /** For src/data/entities-wiring.test.ts: the name and place rules the wiring below uses. */
 export const wiringRules = { clean, placesOf };
@@ -369,7 +396,12 @@ export const inSitemap = (e: Entity): boolean => !afterpartyOf(e) && !isThinCard
 
 // Cards people already find on Google are never thin either (search pages, 30 Nov 2026: "evening magazine" had 15
 // impressions in Search Console 22-28 Nov while its card was noindex). Lisa's rule: searched pages get built first.
-const SEARCHED_CARDS = new Set(["evening-magazine", "trans-figured-my-journey-from-boy-to-woman-to-man"]);
+// Search pages, 17 Dec 2026: the pages built for people coming from Netflix's Basquiat film (16 Dec) were noindex - no
+// guest drops them yet, but each has its own story, facts and people.
+const SEARCHED_CARDS = new Set([
+  "evening-magazine", "trans-figured-my-journey-from-boy-to-woman-to-man",
+  "gray-band", "beat-bop", "new-york-new-wave",
+]);
 
 // A person with a full page (living people pages, In memoriam) is never thin, even from one episode (Lisa, 24 Nov 2026).
 export const isThinCard = (e: Entity): boolean =>

@@ -208,6 +208,7 @@ const HAND_PLACED: EventPlace[] = [
   { event: "Versace fashion show in Milan", at: "Milan" },
   { event: "Manila International Film Festival", at: "Manila Film Center" },
   { event: "HEARD•NY", at: "Grand Central" }, // Vanderbilt Hall, 2013 (living people baseline, run 15 Dec 2026)
+  { event: "Central Park Be-In", at: "Central Park" }, // Sheep Meadow, Easter 1967 (living people baseline, run 16 Dec 2026)
   // ...and at well-known venues that have no card of their own yet, on their own coordinates
   {
     event: "Nick Cave: Forothermore",
@@ -216,6 +217,8 @@ const HAND_PLACED: EventPlace[] = [
     lng: -73.959,
     area: "Upper East Side",
   },
+  // Diego Cortez's show (16 Dec 2026, Basquiat thread): P.S. 1 is MoMA PS1 today.
+  { event: "New York/New Wave", at: "MoMA PS1", tip: "15 Feb - 5 Apr 1981" },
   {
     event: "Ross Bleckner at the Guggenheim",
     at: "Solomon R. Guggenheim Museum",

@@ -110,10 +110,14 @@ function band(
     const e = entityFor(x.slug)!;
     return { slug: x.slug, name: x.name, metres, line: lineOf(e) };
   };
+  // Events pinned only to a whole city or neighbourhood (New York, Tribeca, SoHo: a pin whose name is its own area) are not
+  // next door to anything (Lisa, 16 Dec 2026, Mudd Club check: "New York City fiscal crisis" showed as "8 min walk").
+  const areaOnly = new Set(pins().filter((p) => p.name === p.area).map((p) => p.slug));
   const all = pinnedEvents().filter((x) => x.slug !== self);
   const hereEvents = all.filter((x) => metresBetween(x.at, here) < SAME_DOOR).map((x) => ev(x));
   const nearBy = new Map(near.map((n) => [n.slug, n.metres]));
   const nextDoor = all
+    .filter((x) => !(x.venue && areaOnly.has(x.venue)))
     .filter((x) => metresBetween(x.at, here) >= SAME_DOOR && metresBetween(x.at, here) <= 900)
     .map((x) => ({
       x,

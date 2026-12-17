@@ -19,6 +19,7 @@ export function pageHead({
   image = "/og/home.jpg",
   type = "website",
   noindex = false,
+  canonical,
 }: {
   path: string;
   title: string;
@@ -26,6 +27,9 @@ export function pageHead({
   image?: string;
   type?: "website" | "article";
   noindex?: boolean;
+  /** Another page that tells the same story and more (a designer's own person page, 17 Dec 2026): the canonical link
+   *  points there instead of at this page. */
+  canonical?: string | undefined;
 }) {
   return {
     meta: [
@@ -45,7 +49,7 @@ export function pageHead({
       { name: "twitter:image", content: abs(image) },
       ...(noindex ? [{ name: "robots", content: "noindex, follow" }] : []),
     ],
-    links: [{ rel: "canonical", href: abs(path) }],
+    links: [{ rel: "canonical", href: abs(canonical ?? path) }],
   };
 }
 
@@ -150,7 +154,8 @@ const EPISODE_TOPICS: Record<string, string> = {
   s01e07: "Danceteria, the Tunnel & Palladium",
   s02e03: "the Blitz, Savage & the Love Balls",
   s03e01: "her 8th Street store, House of Field & Sex and the City",
-  s03e06: "Area, the Mudd Club & MK",
+  // Basquiat on Netflix (16 Dec 2026): Eric was with him the night he died (00:34:30) and Jennifer Goode, in the film, is his sister.
+  s03e06: "Area, Basquiat, the Mudd Club & MK",
   s04e08: "Heatherette, the Club Kids & Susanne Bartsch",
   s05e06: "Andy Warhol, Man Ray & Tennessee Williams",
   s06e01: "Party Monster, Warhol & Michael Alig",
@@ -194,7 +199,8 @@ const EPISODE_TOPICS: Record<string, string> = {
   s01e09: "Mars, the Limelight & DJing in 90s New York",
   s04e02: "Paper magazine, Break the Internet & downtown New York",
   s06e09: "Desi Monster, the Club Kids, Leigh Bowery & the band Boob",
-  s05e05: "Keith Haring, Radiant, Mapplethorpe, Warhol & Club 57",
+  // Basquiat on Netflix (16 Dec 2026): Brad tells how Keith met SAMO (00:28:47) and of the Warhol-Basquiat show.
+  s05e05: "Keith Haring, Radiant, Basquiat, Warhol, Mapplethorpe & Club 57",
   s06e04: "Raja, Arena, Peanuts, Oz, RuPaul, Mathu Andersen & LA club kids in the 90s",
   s05e09: "Screamin' Rachael, Trax Records, Frankie Knuckles, the World & the Club Kids",
   s06e10: "Lil' Kenny, Patricia Field, Björk, Jenny Talia & Party Monster",
@@ -216,6 +222,12 @@ const EPISODE_TOPICS: Record<string, string> = {
  *  Velvet Ropes"). Within 65 characters; episodeHead uses it before episodeTitle(). */
 export const EPISODE_SEARCH_TITLES: Record<string, string> = {
   s04e06: "Lauren Ezersky – Behind the Velvet Ropes host, Night Fever S4E6",
+  // Search pages, 16 Dec 2026 (Search Console 8-14 Dec): "peter gatien" new, 16 impressions, no click. Club King is his
+  // nickname and his 2020 memoir's title (his page's story), which people search with too.
+  s01e04: "Peter Gatien, Club King – Limelight & Tunnel, Night Fever S1E4",
+  // Search pages, 17 Dec 2026 (Netflix's Basquiat film): the topics line ends "& Basquiat" but the title had room only for
+  // "the Mudd Club & Steve Mass". Richard tells of the teenage Basquiat at the club (00:23:52).
+  s02e11: "Richard Boch – Night Fever S2E11: Mudd Club doorman & Basquiat",
 };
 
 /** Hand-written search descriptions for episode pages people find on Google without clicking (search pages, 8 Dec 2026),
@@ -225,8 +237,18 @@ export const EPISODE_SEARCH_DESCRIPTIONS: Record<string, string> = {
     "Tish & Snooky, the Bronx sisters behind Manic Panic: backing vocals in the first Blondie, the Sic F*cks and their St. Marks Place shop, opened in 1977.",
   s02e10:
     "Brian Belovitch, author of the memoir Trans Figured, on life as Tish Gervais, the Gilded Grape, Fellini's pink carpet, Antonio Lopez and army-wife days.",
+  // Search pages, 16 Dec 2026: "lauren ezersky" 684 impressions in a week (557 the week before), still no click. Her show
+  // came to WOW Presents Plus (src/data/on-wow.ts, checked 13 Dec) - news nobody else's result says yet.
   s04e06:
-    "Lauren Ezersky, host of the fashion TV show Behind the Velvet Ropes, on interviewing McQueen in bed, opening night at Studio 54 and Le Jardin.",
+    "Lauren Ezersky, host of Behind the Velvet Ropes, now on WOW Presents Plus, on interviewing McQueen in bed, Studio 54's opening night and Le Jardin.",
+  // "peter gatien" new (16 impressions, no click): the blurb was cut after "Whitney Houston singing." and never said which
+  // clubs were his. All from his page's story (Rush in Cornwall, the church on Sixth Avenue, the Tunnel's Sunday hip-hop).
+  s01e04:
+    "Peter Gatien, Club King of the Limelight, the Tunnel, Palladium and Club USA, on booking Rush in Cornwall, a church turned club and hip-hop Sundays.",
+  // Bing, 14 Dec 2026: "rudolf pieper danceteria" at position 10 - the other spelling of his name (Dangerous Minds, Red
+  // Bull Music Academy). The old snippet was the "All 149 names" fallback. From his page's story and Danceteria's page.
+  s01e07:
+    "Rudolf Piper (or Pieper), who opened Danceteria with Jim Fouratt, on Berlin's 24-hour bunker club, Madonna, Keith Haring, the Tunnel, Palladium and Mars.",
   // Search pages, 11 Dec 2026 (Search Console 3-9 Dec): "zaldy" new with 8 impressions, no click - the blurb was cut after
   // "twin looks with Mathu Andersen." and never said what he is known for. Who he is first (his guest line and the
   // Emmy row, 00:00:28), then the episode's stories. Three Emmys: 2017, 2018, 2019 (Wikipedia "Zaldy").
@@ -241,13 +263,17 @@ export const EPISODE_SEARCH_DESCRIPTIONS: Record<string, string> = {
   // RuPaul from 00:00:36.
   s02e01:
     "Michelle Visage, Drag Race judge, on the House of Magnifique and her first ball, voguing at the Love Ball, Seduction's hit and meeting RuPaul.",
+  // Search pages, 17 Dec 2026: the blurb never named Basquiat or Richard's book. The Mudd Club, the book 00:01:19; Jean-Michel
+  // Basquiat 00:23:52 (still SAMO, always on the dance floor).
+  s02e11:
+    "Richard Boch, the Mudd Club's doorman and author of The Mudd Club, on Steve Mass, 77 White Street and a teenage Jean-Michel Basquiat, still SAMO, dancing.",
 };
 
 /** Library film/TV pages whose searchers ask a question the page answers (search pages, 9 Dec 2026: "when did rhony
  *  start" 16 and "when did real housewives of new york start" 10 impressions in a week, no click - the snippet never said
  *  when). The answer first, from the page itself; who brings it up after it when it fits. `alternateName` goes in the page
  *  data. Whole sentences, under 158. */
-export const SCREEN_SEARCH: Record<string, { lead: string; alternateName?: string }> = {
+export const SCREEN_SEARCH: Record<string, { lead: string; alternateName?: string; title?: string }> = {
   "real-housewives-of-new-york-city": {
     lead: "The Real Housewives of New York City (RHONY) started on Bravo on 4 March 2008, with Bethenny Frankel, Luann de Lesseps, Ramona Singer and Jill Zarin.",
     alternateName: "RHONY",
@@ -260,6 +286,33 @@ export const SCREEN_SEARCH: Record<string, { lead: string; alternateName?: strin
   },
   "sweet-charity": {
     lead: "Sweet Charity (1969), Bob Fosse's first film as director: Shirley MacLaine as a New York dance-hall hostess - and Smithereens ending on a Sweet Charity note.",
+  },
+  // Search pages, 17 Dec 2026 (Lisa, 16 Dec: Netflix's Jean-Michel Basquiat came out 11 Dec and people will search its
+  // references). The films about him said only "– film" and "cast, team and what the Night Fever guests said about it".
+  // `title` = the whole page title before " | Night Fever". Facts from each page's own story (src/data/item-stories.ts)
+  // and credits; Netflix Tudum for the new film (read 17 Dec 2026).
+  "jean-michel-basquiat-2026-film": {
+    title: "Jean-Michel Basquiat (2026) – Netflix documentary",
+    lead: "Netflix's Jean-Michel Basquiat (2026), made with his sisters, by Quinn Whitney Wilson and Viridiana Lieberman: who's who, from Michael Holman to Fab 5 Freddy.",
+  },
+  "basquiat-1996-film": {
+    title: "Basquiat (1996) – Julian Schnabel's film, Jeffrey Wright",
+    lead: "Basquiat (1996), Julian Schnabel's first film: Jeffrey Wright as Jean-Michel, David Bowie as Andy Warhol, Gary Oldman, Dennis Hopper - and Gray playing again.",
+  },
+  "jean-michel-basquiat-the-radiant-child": {
+    lead: "Tamra Davis's 2010 film around her 1986 interview with Jean-Michel Basquiat, with Fab 5 Freddy, Glenn O'Brien, Kenny Scharf, Michael Holman and Annina Nosei.",
+  },
+  "boom-for-real-the-late-teenage-years-of-jean-michel-basquiat": {
+    title: "Boom for Real (2017) – Sara Driver's film of teenage Basquiat",
+    lead: "Sara Driver's 2017 film of Jean-Michel Basquiat's teenage years, 1978-81: SAMO, Gray, TV Party, told by Al Diaz, Fab 5 Freddy, Kenny Scharf, Patricia Field.",
+  },
+  "tv-party": {
+    title: "TV Party (1978–1982) – Glenn O'Brien's show with Basquiat",
+    lead: "Glenn O'Brien's public-access show (1978-1982) with Blondie's Chris Stein: Jean-Michel Basquiat typing SAMO lines, Debbie Harry, David Byrne, Klaus Nomi.",
+  },
+  "downtown-81": {
+    title: "Downtown 81 (2001) – starring Jean-Michel Basquiat",
+    lead: "Jean-Michel Basquiat stars in Glenn O'Brien's Downtown 81, shot 1980-81, out 2001, with Debbie Harry and Fab 5 Freddy. Nora Burns brings it up in S6E5.",
   },
 };
 
@@ -386,6 +439,8 @@ function guestPerson(id: string, name: string) {
  *  only with pages checked to be about them. */
 export const GUEST_SAME_AS: Record<string, string[]> = {
   s04e06: ["https://en.wikipedia.org/wiki/Lauren_Ezersky", "https://www.wikidata.org/wiki/Q6500208"],
+  // Search pages, 16 Dec 2026 ("peter gatien" new). Wikidata id from DBpedia's owl:sameAs for the Wikipedia page.
+  s01e04: ["https://en.wikipedia.org/wiki/Peter_Gatien", "https://www.wikidata.org/wiki/Q7174188"],
 };
 
 export function episodeHead(id: string, references: number) {

@@ -14,8 +14,9 @@ export const KIND_CHANGED: Record<PageKind, string> = {
   episode: "2026-12-08",
   // Stage-name cards, room links and "Also on the show" (PR #392) and club/In memoriam descriptions, 8 Dec 2026.
   card: "2026-12-08",
-  // Film/TV snippets (PR #382, #385) and the SEO check's page data, titles and breadcrumbs, 8 Dec 2026.
-  library: "2026-12-08",
+  // Thin and doubled Library pages (17 Dec 2026): film posters folded into their Moving Images pages, club pieces with
+  // their own text, guest Libraries one tile per club, designer facts.
+  library: "2026-12-17",
   // Random night out at the bottom of every page (PR #336), 5 Dec 2026.
   page: "2026-12-05",
 };

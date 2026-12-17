@@ -2,6 +2,7 @@
 // every name -> card answer its links need, and sends just that (CardView, src/lib/card-view.ts). Only the server and
 // the server function in card-view.functions.ts load this file.
 import { NO_PAGE } from "@/data/no-page";
+import { CHARACTERS } from "@/data/characters";
 import { clubYears } from "@/lib/club-years";
 import { musicPicture, videoThumb } from "@/data/music-media";
 import { clubPhoto } from "@/lib/club-picture";
@@ -90,6 +91,26 @@ function connectionsOf(e: Entity, lists: Conn[][], shown: string[], workSlugs: s
     groups.set(g, list);
   }
   return GROUP_ORDER.filter((g) => groups.has(g)).map((g) => ({ heading: g, items: groups.get(g)! }));
+}
+
+/** Characters and their players (Lisa, 16 Dec 2026: "Characters need to be connected to their people pages",
+ *  src/data/characters.ts): a character's page opens its Connections with "Played by" and the person, a person's page with
+ *  "Characters" and each character that has a page. Either name leaves the other groups so it shows once. */
+function withCharacters(e: Entity, groups: CardView["connections"], L: { card: (n: string) => void }): CardView["connections"] {
+  const playedBy = CHARACTERS.filter((c) => entityFor(c.name)?.slug === e.slug).flatMap((c) => {
+    const p = entityFor(c.by);
+    return p ? [{ slug: p.slug, name: p.name }] : [];
+  });
+  const plays = CHARACTERS.filter((c) => entityFor(c.by)?.slug === e.slug).flatMap((c) => {
+    const ch = entityFor(c.name);
+    return ch && ch.slug !== e.slug ? [{ slug: ch.slug, name: ch.name }] : [];
+  });
+  if (!playedBy.length && !plays.length) return groups;
+  const extra = [...(playedBy.length ? [{ heading: "Played by", items: playedBy }] : []), ...(plays.length ? [{ heading: "Characters", items: plays }] : [])];
+  for (const g of extra) for (const x of g.items) L.card(x.slug);
+  const shown = new Set(extra.flatMap((g) => g.items.map((x) => x.slug)));
+  const rest = groups.map((g) => ({ ...g, items: g.items.filter((x) => !shown.has(x.slug)) })).filter((g) => g.items.length);
+  return [...extra, ...rest];
 }
 
 /** "Who else was there" on a club page (Lisa, 27 Nov 2026, W1): every guest who talks about the club with their biggest
@@ -191,7 +212,7 @@ function clubPartsView(e: Entity): ClubPartsView | null {
             : [],
         )
         .filter((x) => x.refs.length > 0)
-        .map((x, i) => ({ ...x, design: nightCover(x.slug, x.title, nightKind(g.heading, x.title), e.slug, i) })),
+        .map((x, i) => ({ ...x, design: nightCover(x.slug, x.title, nightKind(g.heading, x.title, e.slug), e.slug, i) })),
     }))
     .filter((g) => g.parts.length > 0 || g.intro.length > 0);
   const names = p.groups.flatMap((g) => [...(g.intro ?? []), ...g.parts.flatMap((x) => x.names)]);
@@ -249,7 +270,7 @@ function nightPageOf(e: Entity): NightPageView | null {
   });
   const films = (m.films ?? []).flatMap((id) => (cn?.footage ?? []).filter((f) => f.id === id));
   const others = NIGHT_PARTS.filter((x) => x.club === n.club && x !== n)
-    .map((x) => ({ slug: slugify(x.names[0]!), title: x.title, kind: nightKind(x.heading, x.title) }))
+    .map((x) => ({ slug: slugify(x.names[0]!), title: x.title, kind: nightKind(x.heading, x.title, x.club) }))
     .filter((x) => entityBySlug[x.slug])
     .map((x, i) => ({ ...x, design: nightCover(x.slug, x.title, x.kind, n.club, i) }));
   return {
@@ -257,7 +278,7 @@ function nightPageOf(e: Entity): NightPageView | null {
     clubName: clubE.name,
     address: c.address,
     years: clubYears(c),
-    kind: nightKind(n.heading, n.title),
+    kind: nightKind(n.heading, n.title, n.club),
     title: n.title,
     said,
     lib: PERSON_PROFILES[e.slug]?.venueLibrary === false ? null : clubLibraryOf(clubE),
@@ -317,6 +338,11 @@ function cardView(e: Entity): CardView {
   for (const n of [...(club?.also?.names ?? []), ...(mem?.also?.names ?? []), ...(profile?.also?.names ?? [])]) L.name(n);
   // The designer look on an In memoriam page (Lisa, 13 Dec 2026, Marlene Dietrich's dress): its story and captions link names.
   for (const t of [mem?.look?.text, ...(mem?.look?.facts ?? []).map((f) => f[1]), ...(mem?.look?.pictures ?? []).map((x) => x.caption)]) if (t) L.text(t, e.name);
+  for (const x of mem?.pictures ?? []) L.text(x.caption, e.name);
+  for (const x of mem?.paintings ?? []) for (const t of [x.where, x.text]) L.text(t, e.name);
+  // A new film about them (Lisa, 16 Dec 2026, Jean-Michel Basquiat on Netflix): its text and facts link names, its cast are boxes.
+  for (const t of [mem?.film?.text, ...(mem?.film?.facts ?? []).map((f) => f[1])]) if (t) L.text(t, e.name);
+  mem?.film?.cast.forEach(L.name);
   // The lookbook (Lisa, 13 Dec 2026, Leigh Bowery): each look's story, maker and where it was worn link their names.
   for (const l of mem?.looks ?? []) for (const t of [l.text, l.made, l.where]) if (t) L.text(t, e.name);
   mem?.liftedUp.forEach(L.name);
@@ -420,7 +446,7 @@ function cardView(e: Entity): CardView {
     p && workSlugs.size ? { ...p, rooms: p.rooms.filter((n) => !workSlugs.has(entityFor(n)?.slug ?? slugify(n))) } : p;
   const allConnections = item || club ? [] : connectionsOf(e, [named, onPages, inGuestStories, related], [
     ...(profile ? [...profile.liftedUp, ...profile.rooms, ...(profile.also?.names ?? []), ...houseNames(profile)] : []),
-    ...(mem ? [...mem.liftedUp, ...mem.rooms, ...(mem.also?.names ?? [])] : []),
+    ...(mem ? [...mem.liftedUp, ...mem.rooms, ...(mem.also?.names ?? []), ...(mem.film?.cast ?? [])] : []),
   ], [...workSlugs]);
   // ROOMS & NIGHTS (Lisa, 13 Dec 2026, baseline: "we should merge rooms and nights and events on all pages"): on living and
   // In memoriam pages "<first>'s rooms" and the Connections groups "Clubs & places" and "Nights & events" are ONE box,
@@ -428,7 +454,7 @@ function cardView(e: Entity): CardView {
   // hand-picked rooms first within each kind. Connections keeps People and Works & more.
   const MERGED = new Set(["Clubs & places", "Nights & events"]);
   const mergeRooms = !!(profile || mem);
-  const connections = mergeRooms ? allConnections.filter((g) => !MERGED.has(g.heading)) : allConnections;
+  const connections = withCharacters(e, mergeRooms ? allConnections.filter((g) => !MERGED.has(g.heading)) : allConnections, L);
   const KIND_ORDER: Record<string, number> = { Club: 0, Location: 1, Event: 2 };
   const roomsAndNights = <T extends { rooms: string[] }>(p: T | null): T | null => {
     if (!p || !mergeRooms) return p;
@@ -570,7 +596,7 @@ function cardView(e: Entity): CardView {
     house: houseView(profile, e),
     faces: facesOf([
       ...(profile ? [...profile.liftedUp, ...profile.rooms, ...(profile.also?.names ?? []), ...houseNames(profile)] : []),
-      ...(mem ? [...mem.liftedUp, ...mem.rooms, ...(mem.also?.names ?? [])] : []),
+      ...(mem ? [...mem.liftedUp, ...mem.rooms, ...(mem.also?.names ?? []), ...(mem.film?.cast ?? [])] : []),
       ...(club ? [...club.stage, ...club.rooms, ...(club.also?.names ?? [])] : []),
       ...(crowd ? [...crowd.regulars, ...crowd.posters.map((p) => p.name)] : []),
       // The A–Z lists under the card show picture boxes too (Lisa, 28 Nov 2026).
@@ -629,6 +655,8 @@ function withLookPictures<T extends Memoriam>(m: T | null): T | null {
         return { ...l, picture: { ...l.picture, src } };
       }),
     };
+  // "<first> in pictures" (Lisa, 17 Dec 2026, Basquiat): free photos, a picture whose file is missing is left out.
+  if (m.pictures?.length) m = { ...m, pictures: m.pictures.flatMap((x) => { const src = musicPicture(x.file); return src ? [{ ...x, src }] : []; }) };
   if (!m.look) return m;
   return {
     ...m,

@@ -19,6 +19,7 @@ import { BOOK_FACTS_EXTRA } from "@/data/book-facts-extra";
 import { episodeById, stageName } from "@/data/episodes";
 import { polaroidThumb } from "@/lib/polaroids";
 import { PERSON_PORTRAITS } from "@/data/person-portraits";
+import { smallPic } from "@/lib/small-pic";
 import { namedOn } from "@/lib/name-links";
 import type { AlsoOn, Connection, DroppedBy, LibraryItemView, PressView, ShelfMate, StoryView, Trailer, WriterView } from "@/lib/library-item";
 import { PUB_SHELVES } from "@/lib/library-item";
@@ -242,11 +243,24 @@ export function storyView(e: Entity, withCover = false): StoryView | null {
     const c = entityFor(name);
     return c && c.slug !== e.slug ? c : undefined;
   };
+  // The people in a story's "In it" list show their small polaroid (Lisa, 17 Dec 2026, Gray: "polaroids of members"):
+  // a guest's AFTERPARTY polaroid, else their own polaroid card (photo part only, framed).
+  const faceOf = (c: Entity): { face?: string; framed?: boolean } => {
+    const ep = afterpartyOf(c);
+    const thumb = ep ? polaroidThumb(ep, 240) : undefined;
+    if (thumb) return { face: thumb };
+    const own = smallPic(PERSON_PORTRAITS[c.slug]?.polaroid);
+    return own ? { face: own, framed: true } : {};
+  };
   return {
     intro: st.intro,
     film: st.film ?? null,
+    ...(st.clips?.length ? { clips: st.clips } : {}),
     facts: st.facts,
-    inIt: st.inIt.map((p) => ({ ...p, slug: card(p.name)?.slug })),
+    inIt: st.inIt.map((p) => {
+      const c = card(p.name);
+      return { ...p, slug: c?.slug, ...(c?.category === "Person" ? faceOf(c) : {}) };
+    }),
     inItLabel: st.inItLabel ?? "In it",
     chapters: (st.chapters ?? []).map((c) => {
       const to = c.card ? card(c.card) : undefined;
