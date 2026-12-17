@@ -575,6 +575,34 @@ const RUN_16DEC: [string, string, MadeRole, number?][] = [
 ];
 for (const [who, work, role, year] of RUN_16DEC) (MADE_BY[work] ??= []).push(m(who, role, year));
 
+// Living people baseline, run 17 Dec 2026 (daily patch): the work these pages tell, as tiles in their work box. Sources:
+// Wikipedia (Linda Evangelista: George Michael's Freedom! '90 video, 1990; the record for most Vogue Italia covers; Vogue's
+// 100th anniversary cover, 1992. Tony Shafrazi: his first New York gallery in 1979, in his apartment; Warhol and Basquiat's
+// "Warhol, TKO in 16 rounds" show, 1985. Andre Walker: his own show at the Palladium, 1986; And Re Walker, a women's line
+// for Comme des Garçons' Dover Street Market. John Galliano: Givenchy 1995, Dior 1996-2011, Maison Margiela 2014-2024.
+// Steven Tyler: Aerosmith from 1970. Todd Rundgren: produced the New York Dolls' first album, 1973), artnet "The Lost
+// Masterpieces of New York's Palladium Nightclub" (Clemente's art there with Haring, Basquiat and Scharf) and the episodes
+// (Brad Gooch on Keith Haring's first show at Tony Shafrazi, S05E05; Richie Rich on Kelly Osbourne at Heatherette, S04E08).
+const RUN_17DEC: [string, string, MadeRole, number?][] = [
+  ["Linda Evangelista", "George Michael – 'Freedom! '90'", "In the video, with Naomi, Christy, Cindy and Tatjana", 1990],
+  ["Linda Evangelista", "Vogue Italia", "On more of its covers than any other model"],
+  ["Linda Evangelista", "Vogue magazine", "On the cover of its 100th anniversary issue", 1992],
+  ["Tony Shafrazi", "Keith Haring's first show at Tony Shafrazi", "Gave Keith Haring his first one-man show", 1982],
+  ["Tony Shafrazi", "Warhol–Basquiat show at Tony Shafrazi", "Put it on: Warhol, TKO in 16 rounds", 1985],
+  ["Francesco Clemente", "Palladium", "His art hung there, with Basquiat, Haring and Kenny Scharf", 1985],
+  ["Andre Walker", "Palladium", "Put on his own fashion show there", 1986],
+  ["Andre Walker", "Comme des Garçons", "And Re Walker, a women's line for its Dover Street Market"],
+  ["John Galliano", "Givenchy", "Head designer", 1995],
+  ["John Galliano", "Dior", "Head designer, to 2011", 1996],
+  ["John Galliano", "Maison Margiela", "Creative director, to 2024", 2014],
+  ["Kelly Osbourne", "Heatherette", "Walked in its show, with Naomi Campbell"],
+  ["Steven Tyler", "Aerosmith", "Its singer, from the start", 1970],
+  ["Todd Rundgren", "New York Dolls", "Produced their first album, in eight days", 1973],
+];
+for (const [who, work, role, year] of RUN_17DEC) (MADE_BY[work] ??= []).push(m(who, role, year));
+// Tony Shafrazi's own gallery is a place he made (living people baseline, run 17 Dec 2026; Wikipedia: Tony Shafrazi).
+(MADE_BY["Tony Shafrazi Gallery"] ??= []).push(place("Tony Shafrazi", "Opened it, first in his own apartment", 1979));
+
 // Living people baseline, run 15 Dec 2026 (daily patch): the work these pages tell, as tiles in their work box. Sources:
 // Wikipedia (Kate Moss: Corinne Day's "The 3rd Summer of Love" for The Face, 1990, at 16; Calvin Klein from 1992, first with
 // Mark Wahlberg; 30 British Vogue covers. Tracey Norman (Tracey Africa): Irving Penn for Vogue Italia, 1975; the Clairol Born
@@ -1042,6 +1070,51 @@ export const OTHER_WORKS: Record<string, OtherWork[]> = {
     { title: "Screamin' Rachael – 'Give Me My Freedom (Murder in Clubland)'", kind: "Music", role: "Sang it" }, // S05E09
     { title: "Screamin' Rachael – 'The Real Thing'", kind: "Music", role: "Sang it" }, // S05E09: video shot at the World
     { title: "Trax Records", kind: "Music", role: "Runs it" },
+  ],
+  // Living people baseline, run 17 Dec 2026 (rule 6: a work their page names, without a page yet, gets one on its kind's
+  // baseline). Facts: Wikipedia (Too Funky; The Super Models; The Puppy Episode; The Ellen DeGeneres Show; Finding Nemo;
+  // Francesco Clemente: Hanuman Books with Raymond Foye, 1986-1993; Andre Walker (designer): WilliWear 1989; John Galliano:
+  // Les Incroyables, 1984; The Osbournes; Fashion Police; Papa Don't Preach (Kelly Osbourne's 2002 cover); Changes (Black
+  // Sabbath song: the 2003 duet); Dream On (Aerosmith song); Walk This Way (Run-DMC, 1986); I Don't Want to Miss a Thing;
+  // Never Can Say Goodbye (Gloria Gaynor, 1974); Testimony (Gloria Gaynor album); Something/Anything?; Bat Out of Hell;
+  // Skylarking).
+  "Linda Evangelista": [
+    { title: "George Michael – 'Too Funky'", kind: "Music", role: "On the catwalk in the video, made with Thierry Mugler", year: 1992, card: "Music" },
+    { title: "The Super Models", kind: "TV", role: "Tells her story in it, and one of its executive producers", year: 2023, card: "TV" },
+  ],
+  "Ellen DeGeneres": [
+    { title: "The Puppy Episode", kind: "TV", role: "Came out on screen as Ellen Morgan: the first openly gay lead on American network TV", year: 1997, card: "TV" },
+    { title: "Finding Nemo", kind: "Film", role: "The voice of Dory, and again in Finding Dory", year: 2003, card: "Film" },
+    { title: "The Ellen DeGeneres Show", kind: "TV", role: "Hosted it, 19 seasons, to 2022", year: 2003, card: "TV" },
+  ],
+  "Francesco Clemente": [
+    { title: "Hanuman Books", kind: "Book", role: "Started it with Raymond Foye: 50 small books, printed and sewn by hand in India", year: 1986 },
+  ],
+  "Andre Walker": [
+    { title: "WilliWear", kind: "Fashion", role: "Designed its women's collection", year: 1989 },
+  ],
+  "John Galliano": [
+    { title: "Les Incroyables", kind: "Fashion", role: "His graduate collection at Central Saint Martins, bought whole by Browns", year: 1984 },
+  ],
+  "Kelly Osbourne": [
+    { title: "The Osbournes", kind: "TV", role: "Herself, at home with Ozzy, Sharon and Jack on MTV", year: 2002, card: "TV" },
+    { title: "Kelly Osbourne – 'Papa Don't Preach'", kind: "Music", role: "Sang it, her first single", year: 2002, card: "Music" },
+    { title: "Ozzy & Kelly Osbourne – 'Changes'", kind: "Music", role: "Sang it with her father: UK number one", year: 2003, card: "Music" },
+    { title: "Fashion Police", kind: "TV", role: "On the panel with Joan Rivers, to 2015", year: 2010, card: "TV" },
+  ],
+  "Steven Tyler": [
+    { title: "Aerosmith – 'Dream On'", kind: "Music", role: "Wrote it, sang it and played the keyboards", year: 1973, card: "Music" },
+    { title: "Run-DMC – 'Walk This Way'", kind: "Music", role: "Wrote it with Joe Perry; sang it with Run-DMC and broke through the wall in the video", year: 1986, card: "Music" },
+    { title: "Aerosmith – 'I Don't Want to Miss a Thing'", kind: "Music", role: "Sang it, for Armageddon, with his daughter Liv in the film", year: 1998, card: "Music" },
+  ],
+  "Gloria Gaynor": [
+    { title: "Gloria Gaynor – 'Never Can Say Goodbye'", kind: "Music", role: "Sang it: number one on the first Billboard disco chart", year: 1974, card: "Music" },
+    { title: "Gloria Gaynor – Testimony", kind: "Music", role: "Made it: a Grammy for Best Roots Gospel Album", year: 2019, card: "Music" },
+  ],
+  "Todd Rundgren": [
+    { title: "Todd Rundgren – Something/Anything?", kind: "Music", role: "Made it, playing every instrument on three of its four sides", year: 1972, card: "Music" },
+    { title: "Meat Loaf – Bat Out of Hell", kind: "Music", role: "Produced it and played the guitar", year: 1977, card: "Music" },
+    { title: "XTC – Skylarking", kind: "Music", role: "Produced it, at his Utopia Sound Studio in Woodstock", year: 1986, card: "Music" },
   ],
   // Living people baseline, run 16 Dec 2026 (rule 6: a work their page names, without a page yet, gets one on its kind's
   // baseline). Facts: Wikipedia (Romy Haag: Chez Romy Haag in Schöneberg, 1974, sold 1983; Grandmaster Flash: Disco Fever in

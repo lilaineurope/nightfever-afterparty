@@ -3727,13 +3727,20 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
       ["1990", "Says the supermodels don't wake up for less than $10,000 a day"],
       ["1990", "In George Michael's Freedom! '90 video"],
       ["Early 1990s", "At Love Machine every week with Christy Turlington and Naomi Campbell"],
+      ["1992", "On the catwalk in George Michael's Too Funky video, made with Thierry Mugler"],
+      ["2023", "The Super Models, her story with Naomi, Cindy and Christy on Apple TV+"],
     ],
     liftedUp: [],
     rooms: ["Love Machine", "Roxy"],
     // On film (search pages, 29 Nov 2026): from the AFTERPARTY playlists; embeddable, checked 29 Nov 2026.
+    // Living people baseline, run 17 Dec 2026: videos found on YouTube, each one checked as embeddable (oEmbed); `at` = the A–Z places it names.
     videos: [
       { id: "V7fnYIgVpno", title: "Linda Evangelista, a 1990 interview (Videofashion)" },
+      { id: "diYAc7gB-0A", title: "George Michael - Freedom! '90 (1990), with Linda among the supermodels", kind: "Music video" },
+      { id: "JQ2DVwSVIIo", title: "George Michael - Too Funky (1992), made with Thierry Mugler", kind: "Music video" },
+      { id: "G59GvtrbFtQ", title: "The Super Models (2023), the trailer (Apple TV)" },
     ],
+    workVideos: { "George Michael – 'Freedom! '90'": "diYAc7gB-0A", "George Michael – 'Too Funky'": "JQ2DVwSVIIo", "The Super Models": "G59GvtrbFtQ" },
     said: [
       { episode: "s03e08", who: "Larry Tee", time: "00:24:57", quote: "The supermodels, you know, they would come as a cluster. I call it a supermodel cluster, with Linda, Christy and Naomi every week, and they would stand under this light in the basement." },
       { episode: "s03e08", who: "Larry Tee", time: "00:25:22", quote: "Clearly, it was these three most famous models of all time. And living in the meat market, they used to shoot all the winter issues of Vogue. So all the time we would run down with cigarettes and we would feed Linda Evangelista." },
@@ -3766,6 +3773,14 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
     ],
     liftedUp: [],
     rooms: [],
+    // Living people baseline, run 17 Dec 2026: videos found on YouTube, each one checked as embeddable (oEmbed); `at` = the A–Z places it names.
+    videos: [
+      { id: "xlzR4sBMUx8", title: "Ellen on coming out in The Puppy Episode, 1997 (Entertainment Tonight)" },
+      { id: "MOc-r2STjJ0", title: "Ellen's first monologue on The Ellen DeGeneres Show, 2003 (TheEllenShow)" },
+      { id: "Xi3xJqvvJB4", title: "Finding Nemo (2003), the trailer: Ellen is Dory" },
+      { id: "byKpl-C30Eg", title: "Ellen receives the Presidential Medal of Freedom, 2016 (ABC News)", at: ["White House"] },
+    ],
+    workVideos: { "The Puppy Episode": "xlzR4sBMUx8", "The Ellen DeGeneres Show": "MOc-r2STjJ0", "Finding Nemo": "Xi3xJqvvJB4" },
     said: [
       { episode: "s01e02", who: "Michael Musto", time: "00:24:22", quote: "Ellen and Anne, remember Ellen DeGeneres and Anne Heche? They showed up hand in hand at a premiere, and the media just wrote, oh, good friends, Ellen and Anne. It's like, no, not good friends, they're holding hands." },
       { episode: "s02e08", who: "James St. James", time: "00:53:48", quote: "Around that time there were those posters all over the East Village and West Village, and it was Rosie and Ellen." },
@@ -3788,6 +3803,12 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
     ],
     liftedUp: ["Keith Haring", "Jean-Michel Basquiat", "Kenny Scharf"],
     rooms: ["Area"],
+    // Living people baseline, run 17 Dec 2026: videos found on YouTube, each one checked as embeddable (oEmbed); `at` = the A–Z places it names.
+    videos: [
+      { id: "0tnMoZYcn5Y", title: "Keith Haring's 20th anniversary show at the Tony Shafrazi Gallery (Hrag Vartanian)", at: ["Tony Shafrazi Gallery"] },
+      { id: "vPzrViiWNCk", title: "Tony Shafrazi speaks at the Children of Armenia Fund gala (COAF)" },
+    ],
+    workVideos: { "Tony Shafrazi Gallery": "0tnMoZYcn5Y" },
     said: [
       { episode: "s01e03", who: "James St. James", time: "00:20:03", quote: "We were going to breakfast at 103, and as we're walking out, Andy Warhol is walking in with Tony Shafrazi. Tony Shafrazi was the great art gallery owner, he made or broke artists, Jean-Michel Basquiat and Keith Haring. Very, very imposing. We introduced ourselves to Tony, and then Tony ditches Andy and says he's going to come to breakfast with you and me at 103." },
       { episode: "s05e05", who: "Brad Gooch", time: "00:45:12", quote: "Finally, he goes with Tony Shafrazi, has his first one-person show. And the show is enough unlike any other that it's covered on the CBS Evening News with Dan Rather." },
@@ -3841,9 +3862,14 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
       ["1989", "Designs the women's collection at WilliWear"],
       ["1991-1995", "Five collections in Paris"],
       ["2017", "Shows at the Musee des Arts Decoratifs in Paris, from his 1982-1986 clothes"],
+      ["2025", "The Isabel Toledo Board of Directors' Tribute at the CFDA Fashion Awards"],
     ],
     liftedUp: [],
     rooms: ["Susanne Bartsch", "Paper", "Palladium"],
+    // Living people baseline, run 17 Dec 2026: videos found on YouTube, each one checked as embeddable (oEmbed); `at` = the A–Z places it names.
+    videos: [
+      { id: "kRqI4xbFnsQ", title: "Andre Walker receives the Isabel Toledo Board of Directors' Tribute, CFDA Fashion Awards 2025 (CFDA)" },
+    ],
     said: [
       { episode: "s02e03", who: "Susanne Bartsch", time: "00:13:44", quote: "Like Andre Walker, his mother used to call. She knew he would be at my store. Every day Andre Walker would come hang out. He was at school and then he didn't go home. And the mother would call, is Andre here? She worried about him." },
       { episode: "s02e05", who: "James St. James", time: "00:28:19", quote: "You were working at Pat Field's when your modelling first started taking off. And I think your first one was Andre Walker, right?" },
@@ -3864,6 +3890,13 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
     ],
     liftedUp: [],
     rooms: ["Nag Nag Nag", "Dior", "Maison Margiela"],
+    // Living people baseline, run 17 Dec 2026: videos found on YouTube, each one checked as embeddable (oEmbed); `at` = the A–Z places it names.
+    videos: [
+      { id: "_CcKquo8ft4", title: "John Galliano's Dior debut, Spring 1997 haute couture (Videofashion)" },
+      { id: "FG5plhDrHsM", title: "Givenchy by John Galliano, Fall 1996 couture, Paris (Fashion Channel)", at: ["Paris"] },
+      { id: "lmkjYQ1fkEM", title: "Maison Margiela Artisanal by John Galliano, Spring 2024, the whole show (FF Channel)" },
+    ],
+    workVideos: { "Dior": "_CcKquo8ft4", "Givenchy": "FG5plhDrHsM", "Maison Margiela": "lmkjYQ1fkEM" },
     said: [
       { episode: "s04e06", who: "Lauren Ezersky", time: "00:01:24", quote: "Today I'm wearing Margiela, which is designed by Galliano, who I'm still obsessed with." },
       { episode: "s04e06", who: "Lauren Ezersky", time: "00:03:53", quote: "Everybody wants to interview McQueen. Everybody wants to interview Galliano. So I just went through him. He told me where he was staying. I called him up every hour on the hour at the hotel. I said, I'm coming over with a camera. And we just did a really great interview." },
@@ -3916,13 +3949,21 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
     timeline: [
       ["1984", "Born 27 October in London"],
       ["2002", "The Osbournes starts on MTV, and her first single, Papa Don't Preach"],
+      ["2003", "Changes, a duet with her father Ozzy, goes to number one in the UK"],
       ["2000s", "Walks for Heatherette in New York, with Naomi Campbell"],
       ["2010", "Joins Fashion Police with Joan Rivers"],
     ],
     liftedUp: [],
     rooms: ["Heatherette"],
     also: { heading: "In the Heatherette show", names: ["Naomi Campbell", "Miss Piggy", "Richie Rich"] },
-    videos: [{ id: "w15conCdvWQ", title: "Boy George joins a very colourful camp show by Heatherette (AP Archive)" }],
+    // Living people baseline, run 17 Dec 2026: videos found on YouTube, each one checked as embeddable (oEmbed); `at` = the A–Z places it names.
+    videos: [
+      { id: "w15conCdvWQ", title: "Boy George joins a very colourful camp show by Heatherette (AP Archive)" },
+      { id: "DunbWiCEvgU", title: "Kelly Osbourne - Papa Don't Preach (2002)", kind: "Music video" },
+      { id: "ZLyWIkMdoS4", title: "Ozzy & Kelly Osbourne - Changes (2003)", kind: "Music video" },
+      { id: "dSmpj4yAfuA", title: "The Osbournes on MTV, the opening and the first episode, 2002" },
+    ],
+    workVideos: { "Heatherette": "w15conCdvWQ", "Kelly Osbourne – 'Papa Don't Preach'": "DunbWiCEvgU", "Ozzy & Kelly Osbourne – 'Changes'": "ZLyWIkMdoS4", "The Osbournes": "dSmpj4yAfuA" },
     said: [
       { episode: "s04e08", who: "Richie Rich", time: "00:48:50", quote: "And then Kelly Osbourne and Sharon Osbourne called me backstage because she was in London. And Kelly was with me. And we were actually interviewing with Naomi and Miss Piggy because Miss Piggy had no voice. So I told Naomi and Kelly, I'm like, Piggy can't talk." },
       { episode: "s04e08", who: "Richie Rich", time: "00:49:54", quote: "Kelly's like, I don't understand. Naomi got the memo. And so we're on Entertainment Tonight. It's like, and Heatherette's here with Miss Piggy." },
@@ -3943,15 +3984,21 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
       ["1986", "Walk This Way again, with Run-DMC"],
       ["Late 1980s", "Michael Schmidt makes his stage clothes in LA"],
       ["1991", "It becomes public that he is Liv's father"],
+      ["1998", "I Don't Want to Miss a Thing, for Armageddon with Liv in the film: number one in America"],
       ["2001", "Rock and Roll Hall of Fame with Aerosmith"],
     ],
     liftedUp: [],
     rooms: ["Aerosmith"],
     also: { heading: "Family and friends on the show", names: ["Bebe Buell", "Liv Tyler", "Todd Rundgren", "Michael Schmidt"] },
+    // Living people baseline, run 17 Dec 2026: videos found on YouTube, each one checked as embeddable (oEmbed); `at` = the A–Z places it names.
     videos: [
       { id: "HJ37txjGOGE", title: "Steven Tyler and Bebe Buell: Train Kept A-Rollin'" },
       { id: "Kuw4unET_7Y", title: "Aerosmith" },
+      { id: "4B_UYYPb-Gk", title: "Run-DMC - Walk This Way ft. Aerosmith (1986): Steven breaks through the wall", kind: "Music video" },
+      { id: "JkK8g6FMEXE", title: "Aerosmith - I Don't Want to Miss a Thing (1998), from Armageddon", kind: "Music video" },
+      { id: "aU44W5W9lqg", title: "Aerosmith - Dream On, live in Sunrise, Florida, 2004", kind: "On stage" },
     ],
+    workVideos: { "Aerosmith": "Kuw4unET_7Y", "Aerosmith – 'Dream On'": "aU44W5W9lqg", "Run-DMC – 'Walk This Way'": "4B_UYYPb-Gk", "Aerosmith – 'I Don't Want to Miss a Thing'": "JkK8g6FMEXE" },
     said: [
       { episode: "s02e06", who: "Michael Schmidt", time: "00:27:30", quote: "So I moved to LA and start doing clothing for all of the big rockers of the day. And this is like Steven Tyler. This is Guns N' Roses." },
       { episode: "s04e03", who: "James St. James", time: "00:00:09", context: "James introduces Bebe Buell", quote: "Steven Tyler of Aerosmith, with whom she has a lovely daughter, Liv." },
@@ -3981,14 +4028,19 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
       ["1978", "I Will Survive"],
       ["1980", "Grammy for Best Disco Recording"],
       ["1983", "I Am What I Am, with Man Parrish on keyboards"],
+      ["2020", "A Grammy for Testimony, Best Roots Gospel Album"],
     ],
     liftedUp: [],
     rooms: ["Rum Bottoms"],
     also: { heading: "On the show with her", names: ["Peter Gatien", "Man Parrish", "Grace Jones", "Sister Sledge"] },
+    // Living people baseline, run 17 Dec 2026: videos found on YouTube, each one checked as embeddable (oEmbed); `at` = the A–Z places it names.
     videos: [
       { id: "6dYWe1c3OyU", title: "Gloria Gaynor: I Will Survive" },
       { id: "zreTvtpTeoU", title: "Gloria Gaynor: I Am What I Am" },
+      { id: "CBFuEBWnV_s", title: "Gloria Gaynor - Never Can Say Goodbye (1974, the single)" },
+      { id: "Yr17c7mKegU", title: "Gloria Gaynor on her gospel album Testimony (LifeMinute)" },
     ],
+    workVideos: { "Gloria Gaynor – 'I Will Survive'": "6dYWe1c3OyU", "Gloria Gaynor – 'I Am What I Am'": "zreTvtpTeoU", "Gloria Gaynor – 'Never Can Say Goodbye'": "CBFuEBWnV_s", "Gloria Gaynor – Testimony": "Yr17c7mKegU" },
     said: [
       { episode: "s01e04", who: "James St. James", time: "00:13:50", context: "James to Peter Gatien about his Florida club", quote: "And you had Grace Jones and Sister Sledge. Gloria Gaynor came down there." },
       { episode: "s03e04", who: "James St. James", time: "00:24:42", quote: "There's also a lot of disco stars going in there where you have Gloria Gaynor and you did I Am What I Am, the great disco classic." },
@@ -4046,12 +4098,21 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
       ["1973", "Produces the New York Dolls' first album"],
       ["1974", "Jams with Eric Clapton at Madison Square Garden"],
       ["1977", "Produces Meat Loaf's Bat Out of Hell; Liv is born and raised as his daughter"],
+      ["1986", "Produces XTC's Skylarking at his studio in Woodstock"],
       ["2021", "Rock and Roll Hall of Fame"],
     ],
     liftedUp: [],
     rooms: ["Max's Kansas City", "Radio City Music Hall", "Madison Square Garden"],
     also: { heading: "On the show with him", names: ["Bebe Buell", "Liv Tyler", "Steven Tyler", "David Bowie", "John Lennon", "Eric Clapton"] },
-    videos: [{ id: "XGcqnb0LFTw", title: "Hello It's Me: Todd Rundgren on The Midnight Special" }],
+    // Living people baseline, run 17 Dec 2026: videos found on YouTube, each one checked as embeddable (oEmbed); `at` = the A–Z places it names.
+    videos: [
+      { id: "XGcqnb0LFTw", title: "Hello It's Me: Todd Rundgren on The Midnight Special" },
+      { id: "xoX52Sua8Oc", title: "Todd Rundgren - I Saw the Light (1972)" },
+      { id: "HmCOXpEELa8", title: "The making of Something/Anything? (Rock Essentials With Tim)" },
+      { id: "3QGMCSCFoKA", title: "Meat Loaf - Bat Out of Hell (1977), produced by Todd" },
+      { id: "7iMrS8O_c_g", title: "Todd Rundgren goes into the Rock and Roll Hall of Fame, 2021 (Tuning in With Thom Jennings)" },
+    ],
+    workVideos: { "Todd Rundgren – Something/Anything?": "HmCOXpEELa8", "Meat Loaf – Bat Out of Hell": "3QGMCSCFoKA" },
     said: [
       { episode: "s04e03", who: "Bebe Buell", time: "00:10:27", context: "Bebe's first dinner at Max's Kansas City", quote: "And I just remember, as I left, I looked to the left, and I saw this red room. And I went, Oh, I belong in there. So I turned around and went back to the table. And I said to Todd, shouldn't we be sitting back there? And he goes, Well, no, we're eating. That's where you sit if you want to hang out." },
       { episode: "s04e03", who: "Bebe Buell", time: "00:29:59", quote: "And when I finally saw Ziggy Stardust and the Spiders from Mars at Radio City Music Hall, I was in the second row with Angela and Cyrinda Foxe and Todd. It was us four. And I'll never forget it." },
