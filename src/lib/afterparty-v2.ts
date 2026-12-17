@@ -267,6 +267,8 @@ export type Ap2View = {
   slug: string;
   /** The guest's own website for the box beside "Who is <first>" (Lisa, 13 Dec 2026, option B); null = the "Know a site?" box. */
   official: OfficialSite | null;
+  /** Characters the guest plays that have a page of their own (Lisa, 16 Dec 2026, src/data/characters.ts). */
+  characters: { name: string; slug: string; line: string }[];
   cutout?: string | undefined;
   clips: Ap2Clip[];
   episodeVideo?: string | undefined;

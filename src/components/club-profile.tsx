@@ -118,11 +118,14 @@ export function ClubProfileSections({ c, name, slug, night, storyInHead, wall, s
       {/* On the club's stage, with the stage clips or "sounded like this" box beside it (Palladium baseline, Lisa 5 Dec 2026).
           Every name on the stage gets a box, with or without a polaroid (Lisa, 4 Dec 2026, Palladium). */}
       {(c.stage.length > 0 || stageSide) && (
-        <div className={`mx-auto grid w-full max-w-5xl items-start gap-8 ${c.stage.length > 0 && stageSide ? "md:grid-cols-2" : ""}`}>
+        <div
+          data-level={c.stage.length > 0 && stageSide ? "" : undefined}
+          className={`mx-auto grid w-full max-w-5xl items-start gap-8 ${c.stage.length > 0 && stageSide ? "md:grid-cols-2" : ""}`}
+        >
           {c.stage.length > 0 && (
             <section data-box="stage" className="rounded-2xl border-2 border-[#111] bg-card p-6 shadow-[6px_7px_0_#111]">
               <h2 className={h}>On {possessive(name)} stage</h2>
-              <NamePile names={c.stage} faces={faces} boxes play={stagePlay} />
+              <NamePile names={c.stage} faces={faces} boxes play={stagePlay} level={!!stageSide} />
             </section>
           )}
           {stageSide}

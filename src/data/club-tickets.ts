@@ -83,6 +83,9 @@ import blitzClub from "@/assets/club-tickets/blitz-club.webp";
 import elSombrero from "@/assets/club-tickets/el-sombrero.webp";
 import hippodrome from "@/assets/club-tickets/hippodrome.webp";
 import barDO from "@/assets/club-tickets/bar-d-o.webp";
+import chezRomyHaag from "@/assets/club-tickets/chez-romy-haag.webp";
+import discoFever from "@/assets/club-tickets/disco-fever.webp";
+import pravda from "@/assets/club-tickets/pravda.webp";
 import regines from "@/assets/club-tickets/re-gine-s.webp";
 import areaJoeDolceCardAreaNightclubMid1980s1 from "@/assets/club-tickets/area-joe-dolce-card-area-nightclub-mid-1980s.webp";
 import areaHalloweenPoster1980s2 from "@/assets/club-tickets/area-halloween-poster-1980s.webp";
@@ -375,6 +378,12 @@ import dtAreUModOrAreURock from "@/assets/club-tickets/danceteria-are-u-mod-or-a
 import dtDondiFunGalleryCrewParty from "@/assets/club-tickets/danceteria-dondi-fun-gallery-crew-party.webp";
 import dtReelClubSuper8 from "@/assets/club-tickets/danceteria-reel-club-super-8.webp";
 import mcArtistsSpace1979 from "@/assets/club-tickets/mudd-club-artists-space-benefit-1979.webp";
+import pgLevanBack1986 from "@/assets/club-tickets/paradise-garage-levan-birthday-1986-back.webp";
+import pgPartyOfLife1984 from "@/assets/club-tickets/paradise-garage-party-of-life-a-shirt-1984.webp";
+import pgRainDanceFlyer1985 from "@/assets/club-tickets/paradise-garage-rain-dance-flyer-1985.webp";
+import pgRainDancePoster1985 from "@/assets/club-tickets/paradise-garage-rain-dance-poster-1985.webp";
+import usaDazeCrash1994 from "@/assets/club-tickets/club-usa-daze-crash-poster-1994.webp";
+import usaGenderBenderBack1993 from "@/assets/club-tickets/club-usa-gender-bender-1993-back.webp";
 import mcScheduleMap1979 from "@/assets/club-tickets/mudd-club-schedule-and-map-1979.webp";
 import mcJoeShow1979 from "@/assets/club-tickets/mudd-club-joe-show-1979.webp";
 import mcAlteredToSuit1979 from "@/assets/club-tickets/mudd-club-altered-to-suit-1979.webp";
@@ -727,6 +736,41 @@ export const CLUB_TICKETS: Record<string, ClubTicket> = {
     alt: "The Bedford St and One Way signs on the corner of Bedford and Downing Streets in the West Village, where Bar d'O was",
     credit: "Photo: Kidfly182, September 2022, CC BY-SA 4.0 (Wikimedia Commons), cropped",
     href: "https://commons.wikimedia.org/wiki/File:Greenwich_Village_September_2022_128.jpg",
+  },
+  // Clubs on the living people pages of 16 Dec 2026 (Romy Haag, Grandmaster Flash, Jim Fouratt) with no free photo of the
+  // club itself in its day: the building or corner today. Originals + sources sheet in the Mac archive "Places and nights
+  // out/Pictures archive (16 Dec 2026)".
+  // Chez Romy Haag, Fuggerstraße 33 at Welserstraße, Schöneberg (1974-1983; Berliner Zeitung). The Connection club today.
+  "chez-romy-haag": {
+    src: chezRomyHaag,
+    w: 600,
+    h: 800,
+    pos: "center 50%",
+    alt: "The corner door of Fuggerstraße 33 in Berlin-Schöneberg, where Chez Romy Haag was, with the Connection club's sign today",
+    credit: "Photo: Babewyn, August 2022, CC BY-SA 4.0 (Wikimedia Commons), cropped",
+    href: "https://commons.wikimedia.org/wiki/File:Connection_welser-ecke-fuggerstr_2022-08-24.png",
+  },
+  // Disco Fever, 1218 Jerome Avenue at East 167th Street, South Bronx (1976-1986; Wikipedia). Inside photos (Joe Conzo Jr.,
+  // Cornell) are not free: the corner today, looking along 167th Street to the elevated station.
+  "disco-fever": {
+    src: discoFever,
+    w: 600,
+    h: 800,
+    pos: "center 50%",
+    alt: "East 167th Street seen from Jerome Avenue in the Bronx, where Disco Fever was, with the elevated 167th Street station ahead",
+    credit: "Photo: DanTD, October 2018, CC BY-SA 4.0 (Wikimedia Commons), cropped",
+    href: "https://commons.wikimedia.org/wiki/File:167th_Street_IRT_Jerome_from_Jerome_Avenue.jpg",
+  },
+  // Pravda, 43 Crosby Street, SoHo: Rudolf Piper and Jim Fouratt's club, open one night, 8 November 1979 (SoHo Memory). Not
+  // Keith McNally's later Pravda bar on Lafayette Street. The building itself, door number 43, ground floor empty in 2022.
+  pravda: {
+    src: pravda,
+    w: 600,
+    h: 800,
+    pos: "center 50%",
+    alt: "The cast-iron and red-brick front of 43 Crosby Street in SoHo, where Pravda opened for one night in 1979",
+    credit: "Photo: Jim.henderson, August 2022, CC BY-SA 4.0 (Wikimedia Commons), cropped",
+    href: "https://commons.wikimedia.org/wiki/File:Soho_Synagogue_HDR_2022_jeh.jpg",
   },
   // Régine's (Lisa, 28 Nov 2026, picked "New card drawn with Gemini"): the only real card found is LeRoy Neiman's own member
   // card (LeRoy Neiman Foundation, ask their archivist), so this one is drawn - not a copy of it.
@@ -3513,6 +3557,64 @@ export const MORE_PIECES: Record<string, ClubTicket[]> = {
   // flyers, newsletters and calendars, 1979-82, in date order, undated ones last. Four sit on their night tiles (Burroughs,
   // Marianne Faithfull, Lower Manhattan Drawing Show, Beyond Words). Left out under the own-posters rule: the Zantees band
   // flyer (it names four venues).
+  // Paradise Garage (daily build-out 16 Dec 2026, Lisa "publish"): the club's own pieces from Gallery 98. Left out: the two
+  // Party of Life pins (Gallery 98 can't say if they were given out at the Garage or the Palladium) and the Deitch Projects
+  // pieces of 2000-01 (a gallery show about the Garage, not the club's own).
+  "paradise-garage": [
+    {
+      src: pgPartyOfLife1984,
+      w: 540,
+      h: 800,
+      alt: "A white A-shirt silk-screened with Keith Haring's figures in red, green and yellow: a favour from his First Annual Party of Life",
+      party: "Party of Life",
+      credit: "Keith Haring, First Annual Party of Life A-shirt, Paradise Garage, 16 May 1984 - Gallery 98",
+      href: "https://gallery98.org/2019/keith-haring-first-annual-party-of-life-silk-screen-a-shirt-1984/",
+    },
+    {
+      src: pgRainDanceFlyer1985,
+      w: 610,
+      h: 800,
+      alt: "Light blue flyer drawn by Keith Haring, five figures dancing under a rain cloud: Rain Dance, Paradise Garage, Wednesday 30 January 1985, a benefit for the Africa Emergency Fund",
+      credit: "Keith Haring, \"Rain Dance\" benefit flyer, Paradise Garage, 30 Jan 1985 - Gallery 98",
+      href: "https://gallery98.org/2017/keith-haring-paradise-garage-1985/",
+    },
+    {
+      src: pgRainDancePoster1985,
+      w: 565,
+      h: 800,
+      alt: "Yellow Rain Dance poster by Keith Haring for the African Emergency Relief Fund, printed with the signatures of the artists who gave work",
+      credit: "\"Rain Dance\" benefit poster, printed with the artists' signatures, Paradise Garage, 1985 - Gallery 98",
+      href: "https://gallery98.org/2022/keith-haring-andy-warhol-roy-lichtenstein-rain-dance-a-benefit-for-the-african-emergency-relief-fund-poster-printed-with-artists-signatures-paradise-garage-1985/",
+    },
+    {
+      src: pgLevanBack1986,
+      w: 800,
+      h: 527,
+      alt: "Back of the Larry Levan Birthday Bash card: Friday 18 and Saturday 19 July 1986, featuring Gwen Guthrie, doors open at midnight, showtime 4 am",
+      credit: "Larry Levan's Birthday Bash, invitation (back), Paradise Garage, July 1986 - Gallery 98",
+      href: "https://gallery98.org/2010/larry-levan-birthday-invitation-1986/",
+    },
+  ],
+  // Club USA (daily build-out 16 Dec 2026, Lisa "publish"): Gallery 98. The back of the Gender Bender card is cut above the
+  // handwritten address (it names the person it was mailed to).
+  "club-usa": [
+    {
+      src: usaDazeCrash1994,
+      w: 641,
+      h: 800,
+      alt: "Blue poster by the graffiti artists Daze and Crash: a woman's face in smoke and city shapes, \"Daze & Crash Club USA\" written on it, signed by Daze",
+      credit: "Daze & Crash, Club USA poster, 1994, signed by Daze - Gallery 98",
+      href: "https://gallery98.org/2019/daze-crash-club-u-s-a-signed-poster-1994/",
+    },
+    {
+      src: usaGenderBenderBack1993,
+      w: 800,
+      h: 560,
+      alt: "Back of the Gender Bender card: a purple eye-and-profile design, a New York postmark of June 1993 and a 29 cent Love stamp",
+      credit: "Ann Bennett and Roz Winter's Gender Bender card (back), Club USA, 1993 - Gallery 98",
+      href: "https://gallery98.org/2025/ann-bennett-roz-winter-gender-bender-club-usa-card-1993/",
+    },
+  ],
   "mudd-club": [
     {
       src: mcArtistsSpace1979,

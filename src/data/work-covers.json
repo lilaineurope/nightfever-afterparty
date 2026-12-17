@@ -309,6 +309,166 @@
   "file": "work-femme-fatale-jackie-curtis.webp",
   "credit": "Cover designed by the AFTERPARTY - no picture of the real one found"
  },
+ "Sheila": {
+  "kind": "book",
+  "file": "work-sheila-romy-haag.webp",
+  "credit": "Cover designed by the AFTERPARTY - no picture of the real one found"
+ },
+ "A Doll's House, Part 2": {
+  "kind": "book",
+  "file": "work-a-dolls-house-part-2.webp",
+  "credit": "Cover designed by the AFTERPARTY - no picture of the real one found"
+ },
+ "Balm in Gilead": {
+  "kind": "book",
+  "file": "work-balm-in-gilead.webp",
+  "credit": "Cover designed by the AFTERPARTY - no picture of the real one found"
+ },
+ "Yippies": {
+  "kind": "book",
+  "file": "work-yippies.webp",
+  "credit": "Cover designed by the AFTERPARTY - no picture of the real one found"
+ },
+ "Steppenwolf Theatre Company": {
+  "kind": "book",
+  "file": "work-steppenwolf-theatre-company.webp",
+  "credit": "Cover designed by the AFTERPARTY - no picture of the real one found"
+ },
+ "House of Mugler": {
+  "kind": "book",
+  "file": "work-house-of-mugler.webp",
+  "credit": "Cover designed by the AFTERPARTY - no picture of the real one found"
+ },
+ "Central Park Be-In": {
+  "kind": "book",
+  "file": "work-central-park-be-in.webp",
+  "credit": "Cover designed by the AFTERPARTY - no picture of the real one found"
+ },
+ "Sade – Diamond Life": {
+  "kind": "book",
+  "file": "work-sade-diamond-life.webp",
+  "credit": "Sleeve via Wikipedia (Sade, 1984)"
+ },
+ "Sade – Promise": {
+  "kind": "book",
+  "file": "work-sade-promise.webp",
+  "credit": "Sleeve via Wikipedia (Sade, 1985)"
+ },
+ "Sade – Love Deluxe": {
+  "kind": "book",
+  "file": "work-sade-love-deluxe.webp",
+  "credit": "Cover designed by the AFTERPARTY - no picture of the real one found"
+ },
+ "Sade – Soldier of Love": {
+  "kind": "book",
+  "file": "work-sade-soldier-of-love.webp",
+  "credit": "Sleeve via Wikipedia (Sade, 2010)"
+ },
+ "Absolute Beginners": {
+  "kind": "book",
+  "file": "work-absolute-beginners.webp",
+  "credit": "Poster via Wikipedia (Palace Pictures, 1986)"
+ },
+ "Gwen Stefani – 'What You Waiting For?'": {
+  "kind": "book",
+  "file": "work-gwen-stefani-what-you-waiting-for.webp",
+  "credit": "Single sleeve via Wikipedia (Interscope, 2004)"
+ },
+ "Gwen Stefani – 'Rich Girl'": {
+  "kind": "book",
+  "file": "work-gwen-stefani-rich-girl.webp",
+  "credit": "Single sleeve via Wikipedia (Interscope, 2004)"
+ },
+ "Katy Perry – 'E.T.'": {
+  "kind": "book",
+  "file": "work-katy-perry-e-t.webp",
+  "credit": "Single sleeve via Wikipedia (Capitol, 2011)"
+ },
+ "Duran Duran – Rio": {
+  "kind": "book",
+  "file": "work-duran-duran-rio.webp",
+  "credit": "Sleeve via Wikipedia (Duran Duran, 1982; painting by Patrick Nagel)"
+ },
+ "The Power Station": {
+  "kind": "book",
+  "file": "work-the-power-station.webp",
+  "credit": "Sleeve via Wikipedia (The Power Station, 1985)"
+ },
+ "The Adventures of Grandmaster Flash on the Wheels of Steel": {
+  "kind": "book",
+  "file": "work-grandmaster-flash-wheels-of-steel.webp",
+  "credit": "Record label via Wikipedia (Sugar Hill Records, 1981)"
+ },
+ "Grandmaster Flash and the Furious Five – 'The Message'": {
+  "kind": "book",
+  "file": "work-grandmaster-flash-the-message.webp",
+  "credit": "Record label via Wikipedia (Sugar Hill Records, 1982)"
+ },
+ "Toy Story": {
+  "kind": "book",
+  "file": "work-toy-story.webp",
+  "credit": "Poster via Wikipedia (Buena Vista Pictures, 1995)"
+ },
+ "Lady Bird": {
+  "kind": "book",
+  "file": "work-lady-bird.webp",
+  "credit": "Poster via Wikipedia (A24, 2017)"
+ },
+ "Roseanne": {
+  "kind": "book",
+  "file": "work-roseanne.webp",
+  "credit": "Cover designed by the AFTERPARTY - no picture of the real one found"
+ },
+ "Death of a Salesman": {
+  "kind": "book",
+  "file": "work-death-of-a-salesman-2026.webp",
+  "credit": "Cover designed by the AFTERPARTY - no picture of the real one found"
+ },
+ "Lil Nas X – 'Old Town Road'": {
+  "kind": "book",
+  "file": "work-lil-nas-x-old-town-road.webp",
+  "credit": "Single sleeve via Wikipedia (Lil Nas X, 2018)"
+ },
+ "Lil Nas X – Montero": {
+  "kind": "book",
+  "file": "work-lil-nas-x-montero.webp",
+  "credit": "Cover designed by the AFTERPARTY - no picture of the real one found"
+ },
+ "Chelsea on the Rocks": {
+  "kind": "book",
+  "file": "work-chelsea-on-the-rocks.webp",
+  "credit": "Poster via Wikipedia (2008)"
+ },
+ "Jack & Diane": {
+  "kind": "book",
+  "file": "work-jack-and-diane.webp",
+  "credit": "Cover designed by the AFTERPARTY - no picture of the real one found"
+ },
+ "Men of War": {
+  "kind": "book",
+  "file": "work-men-of-war.webp",
+  "credit": "Poster via Wikipedia (Neon, 2024)"
+ },
+ "In the Pleasure Groove": {
+  "kind": "book",
+  "file": "work-in-the-pleasure-groove.webp",
+  "credit": "Cover via Open Library (Dutton, 2012)"
+ },
+ "The Adventures of Grandmaster Flash (book)": {
+  "kind": "book",
+  "file": "work-adventures-of-grandmaster-flash-book.webp",
+  "credit": "Cover via Open Library (Broadway Books, 2008)"
+ },
+ "C Is for Country": {
+  "kind": "book",
+  "file": "work-c-is-for-country.webp",
+  "credit": "Cover via Open Library (Random House, 2021)"
+ },
+ "Eine Frau und mehr": {
+  "kind": "book",
+  "file": "work-eine-frau-und-mehr.webp",
+  "credit": "Cover designed by the AFTERPARTY - no picture of the real one found"
+ },
  "HEARD•NY": {
   "kind": "book",
   "file": "work-heard-ny.webp",

@@ -1,4 +1,5 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
+import { LevelMore, useLevelFit } from "@/components/level-columns";
 import { Link } from "@tanstack/react-router";
 import { Timestamp } from "@/components/episode-player";
 import { EntityLink } from "@/components/entity-link";
@@ -353,6 +354,7 @@ export function ClubLibrary({
   return (
     <section
       aria-labelledby="club-library"
+      data-level={side ? "" : undefined}
       className={
         side
           ? "grid items-start gap-10 md:grid-cols-[2fr_3fr]"
@@ -370,11 +372,7 @@ export function ClubLibrary({
         <div className={side ? "min-w-0" : "mx-auto w-full max-w-2xl"}>
           <p className={h}>{leads.length > 1 ? "The posters" : "The poster"}</p>
           {/* Stacked, so the diary beside them runs longer (Lisa, 4 Dec 2026: "poster lichtenstein underneath dianne brill"). */}
-          <div className="mt-5 grid items-start gap-8">
-            {leads.map((p) => (
-              <PosterFigure key={p.page} poster={p} className="" compact={side} />
-            ))}
-          </div>
+          <LeadPosters leads={leads} side={side} />
         </div>
       )}
       {poster && !wall && (
@@ -434,6 +432,27 @@ export function EventLibrary({ v, name }: { v: NonNullable<CardView["eventLib"]>
           <p className={`${h} mb-6 text-center`}>{v.venue.name} in the Library</p>
           <ClubLibrary v={v.venue.lib} name={v.venue.name} grid />
         </div>
+      )}
+    </>
+  );
+}
+
+/** The club's own big posters beside the reading. Balanced columns (Lisa, 14 Dec 2026; Mudd Club check 16 Dec 2026): when
+ *  they run longer than the reading beside them, the ones past its end wait behind "+ N more", which opens them in place. */
+function LeadPosters({ leads, side }: { leads: Poster[]; side: boolean }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const fit = useLevelFit(ref, leads.length, "figure", { enabled: side && leads.length > 1 });
+  const [all, setAll] = useState(false);
+  const cut = fit != null && fit < leads.length && !all;
+  return (
+    <>
+      <div ref={ref} className="mt-5 grid items-start gap-8">
+        {(cut ? leads.slice(0, fit) : leads).map((p) => (
+          <PosterFigure key={p.page} poster={p} className="" compact={side} />
+        ))}
+      </div>
+      {fit != null && fit < leads.length && (
+        <LevelMore all={all} hidden={leads.length - fit} onClick={() => setAll((a) => !a)} className="level-more mt-4" />
       )}
     </>
   );

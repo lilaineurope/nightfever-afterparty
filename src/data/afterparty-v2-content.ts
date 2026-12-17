@@ -819,7 +819,7 @@ export const AP2_CONTENT: Record<string, Ap2Content> = {
   s01e07: {
     pronoun: "his",
     intro: [
-      "Rudolf Piper opened his first club, Park, in a World War II bunker in Berlin, six floors underground and open 24 hours.",
+      "Rudolf Piper (also written Pieper) opened his first club, Park, in a World War II bunker in Berlin, six floors underground and open 24 hours.",
       "In New York he opened Danceteria, first as an illegal after-hours club on 37th Street and then on 21st Street, where Madonna, Sade and Keith Haring passed through.",
       "He went on to run the Tunnel, where the Club Kids started in the basement, then Palladium, Mars and Quick.",
       "He and Dianne Brill were downtown's ruling couple, and he founded what became the New York Nightlife Association.",
