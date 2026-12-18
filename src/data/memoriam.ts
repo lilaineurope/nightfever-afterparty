@@ -5429,6 +5429,63 @@ export const MEMORIAM: Record<string, Memoriam> = {
     also: { heading: "Bought the name", names: ["Halston"] },
     said: [],
   },
+  // Princess Diana - historic tie-in page (runbook: outside figures get a short page). Dates from Wikipedia "Diana, Princess
+  // of Wales"; the Testino sitting from our Mario Testino page and made-by.ts (Vanity Fair, 1997). Named in our Mario Testino story.
+  "princess-diana": {
+    born: "1961",
+    died: "1997",
+    diedLine: "Died 31 August 1997 in Paris, after a car crash, aged 36",
+    first: "Diana",
+    story:
+      "The Princess of Wales, the most photographed woman in the world. Her last portraits were Mario Testino's, for Vanity Fair in 1997, months before the crash in Paris.",
+    timeline: [
+      ["1961", "Born Diana Spencer at Park House, Sandringham, on 1 July"],
+      ["1981", "Marries Charles, heir to the throne, at St Paul's Cathedral on 29 July"],
+      ["1996", "The divorce becomes final"],
+      ["1997", "Mario Testino photographs her for Vanity Fair"],
+      ["1997", "Dies in Paris on 31 August after a car crash in a tunnel by the Seine, aged 36"],
+    ],
+    liftedUp: [],
+    rooms: ["London", "Paris"],
+    also: { heading: "Her last portraits", names: ["Mario Testino"] },
+    said: [],
+  },
+  // Steven Venizelos - Wikipedia "The World (nightclub)" (read 18 Dec 2026): co-owner, found shot three times in the balcony on
+  // 27 June 1991, never solved; no birth year in any source. Named in our World story.
+  "steven-venizelos": {
+    born: "",
+    died: "1991",
+    diedLine: "Found shot dead in the World's balcony on 27 June 1991; the killing was never solved",
+    story:
+      "Co-owner of the World, the old catering hall on East 2nd Street where house music, the voguing houses and the first Club Kids came together. He was found shot in its balcony in June 1991, and the club never opened again.",
+    timeline: [
+      ["1980s", "Co-owner of the World at 254 East 2nd Street"],
+      ["27 Jun 1991", "Found shot three times in the balcony; the World closes for good"],
+    ],
+    liftedUp: [],
+    rooms: ["The World", "East Village"],
+    also: { heading: "At the World", names: ["Frankie Knuckles", "Madonna", "Prince"] },
+    said: [],
+  },
+  // Todd Smith - Far Out Magazine, "The moment Sid Vicious assaulted Patti Smith's brother, Todd"; Rolling Stone, "The Rolling
+  // Stone Interview: Patti Smith" (1996): her road manager, died of a stroke a few weeks after Fred Smith (4 Nov 1994). Birth year
+  // and exact death date not found. Named in our Hurrah story.
+  "todd-smith": {
+    born: "",
+    died: "1994",
+    diedLine: "Died of a stroke in late 1994, a few weeks after his sister Patti lost her husband",
+    story:
+      "Patti Smith's younger brother and road manager. At Hurrah in December 1978 Sid Vicious smashed a beer bottle in his face, and Sid went to Rikers Island for it.",
+    timeline: [
+      ["1970s", "Road manager for his sister Patti Smith"],
+      ["9 Dec 1978", "Working a Skafish show at Hurrah, Sid Vicious smashes a bottle in his face; Sid is arrested and spends 55 days on Rikers Island"],
+      ["1994", "Dies of a stroke, a few weeks after Patti's husband Fred Smith"],
+    ],
+    liftedUp: [],
+    rooms: ["Hurrah"],
+    also: { heading: "Family and that night", names: ["Patti Smith", "Sid Vicious"] },
+    said: [],
+  },
 };
 
 // Lisa, 5 Nov 2026: never more than 2 quotes from the same person on one In memoriam page.
