@@ -5398,4 +5398,128 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
     also: { heading: "In New York for", names: ["Ian Schrager"] },
     said: [],
   },
+  // Ron Delsener - QNS (Dec 2026, read 18 Dec 2026): born 15 July 1936, grew up in Flushing, Beatles at Forest Hills 1964,
+  // Schaefer festival, Simon & Garfunkel 1981; Pollstar 13 Oct 2022 (retires); 1966 Rheingold festival from our Hilly Kristal page.
+  // Alive. Named in our Hilly Kristal story.
+  "ron-delsener": {
+    story:
+      "New York's concert promoter for six decades: the Beatles at Forest Hills, the summer shows at Wollman Rink in Central Park, Simon & Garfunkel's reunion on the Great Lawn.",
+    timeline: [
+      ["1936", "Born in New York on 15 July; grows up in Astoria and Flushing"],
+      ["1964", "Helps bring the Beatles to the Forest Hills tennis stadium"],
+      ["1966", "Starts the Rheingold Central Park Music Festival with Hilly Kristal, later the Schaefer festival at Wollman Rink"],
+      ["1981", "Simon & Garfunkel's concert in Central Park"],
+      ["2022", "Retires as chairman of Live Nation New York"],
+    ],
+    liftedUp: [],
+    rooms: ["Central Park", "Wollman Rink"],
+    also: { heading: "In the park with", names: ["Hilly Kristal", "Bob Dylan"] },
+    said: [],
+  },
+  // Rusty Egan - Wikipedia "Rusty Egan" (read 18 Dec 2026). Alive. Named in our Steve Strange story.
+  "rusty-egan": {
+    story:
+      "The drummer turned DJ who ran the Blitz with Steve Strange, played the electronic records the New Romantics dressed up for, and co-founded Visage.",
+    timeline: [
+      ["1957", "Born in London on 19 September"],
+      ["1977", "Drummer in the Rich Kids"],
+      ["1978", "Bowie nights at Billy's in Soho with Steve Strange"],
+      ["1979", "DJ at the Blitz in Covent Garden, to 1981; Visage starts"],
+      ["1982", "Opens the Camden Palace with Steve Strange"],
+      ["2017", "His album Welcome to the Dancefloor"],
+      ["2025", "His autobiography"],
+    ],
+    liftedUp: [],
+    rooms: ["Covent Garden", "London"],
+    also: { heading: "Ran the nights with", names: ["Steve Strange", "Boy George"] },
+    said: [],
+  },
+  // Sarah Burton - Wikipedia "Sarah Burton" (read 18 Dec 2026). Alive. Named in our Alexander McQueen story.
+  "sarah-burton": {
+    story:
+      "Lee McQueen's right hand for fourteen years, who took over his label after he died, made the Duchess of Cambridge's wedding dress and now designs Givenchy.",
+    timeline: [
+      ["1974", "Born in Macclesfield, Cheshire"],
+      ["1997", "Joins Alexander McQueen full-time from Central Saint Martins"],
+      ["2000", "Head of womenswear"],
+      ["2010", "Creative director of Alexander McQueen, in May"],
+      ["2011", "The wedding dress for Catherine Middleton, 29 April"],
+      ["2023", "Leaves McQueen after 26 years"],
+      ["2024", "Creative director of Givenchy"],
+    ],
+    liftedUp: [],
+    rooms: ["London"],
+    also: { heading: "Took over from", names: ["Alexander McQueen", "Givenchy"] },
+    said: [],
+  },
+  // Scarlett Cannon - Dazed, "Iconic Blitz Kid Scarlett Cannon reflects on 40 years of fearless style" (12 Aug 2019, read 18 Dec
+  // 2026). Alive (56 in 2019). Named in our Judy Blame story.
+  "scarlett-cannon": {
+    story:
+      "A Blitz Kid who started the Cha-Cha Club in the back bar of Heaven with Judy Blame and Michael Hardy, then walked for Mugler and Gaultier and sat for Nick Knight and Derek Jarman.",
+    timeline: [
+      ["1979", "A face at the Blitz in Covent Garden"],
+      ["1981", "Starts the Cha-Cha Club at Heaven with Judy Blame and Michael Hardy"],
+      ["1980s", "Walks for Thierry Mugler and Jean Paul Gaultier; in i-D and Blitz magazine"],
+      ["1990s", "Goes to Riga's Untamed Fashion Assembly with Andrew Logan"],
+      ["2019", "Scarlett Woman, an exhibition of her looks in Liverpool"],
+    ],
+    liftedUp: [],
+    rooms: ["Heaven", "Covent Garden"],
+    also: { heading: "Cha-Cha crowd", names: ["Judy Blame", "Leigh Bowery", "Andrew Logan"] },
+    said: [],
+  },
+  // Shalom Harlow - Wikipedia "Shalom Harlow" (read 18 Dec 2026). Alive. Named in our Alexander McQueen story.
+  "shalom-harlow": {
+    story:
+      "The Canadian model in the white dress that two robot arms spray-painted at the end of Alexander McQueen's No. 13 show.",
+    timeline: [
+      ["1973", "Born in Oshawa, Ontario, on 5 December"],
+      ["1989", "Spotted at a Cure concert in Toronto, aged 15"],
+      ["1995", "First Vogue/VH1 Model of the Year"],
+      ["1996", "Co-hosts MTV's House of Style, to 1997"],
+      ["1998", "McQueen's No. 13 show in London: the robot arms"],
+      ["2001", "Vanilla Sky"],
+      ["2018", "Back on the runway for Versace in Milan"],
+    ],
+    liftedUp: [],
+    rooms: ["London"],
+    also: { heading: "Walked for", names: ["Alexander McQueen", "Gianni Versace"] },
+    said: [],
+  },
+  // Sophie Fiennes - Wikipedia "Sophie Fiennes" (read 18 Dec 2026). Alive. Named in our Grace Jones story.
+  "sophie-fiennes": {
+    story:
+      "The English documentary maker who filmed Grace Jones at home in Jamaica, in the studio and on stage for Grace Jones: Bloodlight and Bami.",
+    timeline: [
+      ["1967", "Born in Ipswich on 12 February"],
+      ["2003", "Hoover Street Revival, her first feature"],
+      ["2006", "The Pervert's Guide to Cinema, with Slavoj Žižek"],
+      ["2010", "Over Your Cities Grass Will Grow, in Anselm Kiefer's studio"],
+      ["2017", "Grace Jones: Bloodlight and Bami"],
+      ["2022", "Four Quartets, with her brother Ralph"],
+    ],
+    liftedUp: [],
+    rooms: ["London"],
+    also: { heading: "Filmed", names: ["Grace Jones"] },
+    said: [],
+  },
+  // Tim Burton - Wikipedia "Tim Burton" (well-documented filmography). Alive (assumption: no death found). Named in our Lara
+  // Parker story (her cameo in his Dark Shadows).
+  "tim-burton": {
+    story:
+      "The Burbank film director of Batman, Edward Scissorhands and Beetlejuice, who made Dark Shadows into a film in 2012 and gave the old cast cameos.",
+    timeline: [
+      ["1958", "Born in Burbank, California, on 25 August"],
+      ["1988", "Beetlejuice"],
+      ["1989", "Batman"],
+      ["1990", "Edward Scissorhands, with Johnny Depp"],
+      ["1994", "Ed Wood"],
+      ["2012", "Dark Shadows, with cameos from the TV cast"],
+    ],
+    liftedUp: [],
+    rooms: ["Burbank"],
+    also: { heading: "Worked with", names: ["Johnny Depp", "Lara Parker"] },
+    said: [],
+  },
 };
