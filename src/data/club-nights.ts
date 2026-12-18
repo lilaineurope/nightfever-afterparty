@@ -1055,6 +1055,14 @@ const mx: ClubNight = {
     { id: "kH8TuI2uzvo", title: "Johnny Thunders and the Heartbreakers play Pipeline at Max's, 1979" },
     { id: "K7FXzQFmNr4", title: "Interview with Peter Crowley, who booked Max's (WFMU)" },
   ],
+  // Daily build-out 17 Dec 2026 (Lisa "yes to your picks", 19 Dec): C1-C4 of the Max's list. Left out C5-C8 (maybe sound
+  // over stills), C9 (sound only); the Bad Brains super 8 of 16 Dec 1979 is no longer on YouTube.
+  stageClips: [
+    { id: "Ukhf2TQdzLI", title: "Talking Heads live at Max's Kansas City, 8 October 1976 - 16mm film", who: ["Talking Heads"] },
+    { id: "rFHKz6OjdNM", title: "Ramones live at Max's Kansas City, 8 October 1976", who: ["Ramones"] },
+    { id: "xOQfo3406XE", title: "Bruce Springsteen - Henry Boy, at Max's Kansas City, 1972", who: ["Bruce Springsteen"] },
+    { id: "HGkH2n7ITic", title: "Teenage Jesus and the Jerks live at Max's Kansas City, 1978 - five songs", who: ["Lydia Lunch"] },
+  ],
   sources: [
     { key: "A", label: "Wikipedia: Max's Kansas City", href: "https://en.wikipedia.org/wiki/Max%27s_Kansas_City" },
     { key: "B", label: "Wikipedia: Live at Max's Kansas City (the Velvet Underground, taped 23 Aug 1970)", href: "https://en.wikipedia.org/wiki/Live_at_Max%27s_Kansas_City" },

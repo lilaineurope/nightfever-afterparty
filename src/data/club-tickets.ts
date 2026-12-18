@@ -384,6 +384,17 @@ import pgRainDanceFlyer1985 from "@/assets/club-tickets/paradise-garage-rain-dan
 import pgRainDancePoster1985 from "@/assets/club-tickets/paradise-garage-rain-dance-poster-1985.webp";
 import usaDazeCrash1994 from "@/assets/club-tickets/club-usa-daze-crash-poster-1994.webp";
 import usaGenderBenderBack1993 from "@/assets/club-tickets/club-usa-gender-bender-1993-back.webp";
+import mxOffenders1979 from "@/assets/club-tickets/max-s-kansas-city-offenders-flyer-1979.webp";
+import mxAlbum1976 from "@/assets/club-tickets/max-s-kansas-city-1976-album-sleeve.webp";
+import roxyEsg1982 from "@/assets/club-tickets/roxy-esg-afrika-islam-flyer-1982.webp";
+import roxyStreetHeat1983 from "@/assets/club-tickets/roxy-212-street-heat-1983.webp";
+import roxyMusclesPostcard from "@/assets/club-tickets/roxy-muscles-on-wheels-postcard-back.webp";
+import roxyMuscleCard from "@/assets/club-tickets/roxy-muscle-on-wheels-card-back.webp";
+import roxyMaxRodriguez from "@/assets/club-tickets/roxy-max-rodriguez-inside.webp";
+import roxyLeslieFront1991 from "@/assets/club-tickets/roxy-robbie-leslie-1991-front.webp";
+import roxyLeslieInside1991 from "@/assets/club-tickets/roxy-robbie-leslie-1991-inside.webp";
+import roxyNomad1991 from "@/assets/club-tickets/roxy-nomad-1991-inside.webp";
+import roxyVh12000 from "@/assets/club-tickets/roxy-vh1-fashion-awards-after-party-2000.webp";
 import mcScheduleMap1979 from "@/assets/club-tickets/mudd-club-schedule-and-map-1979.webp";
 import mcJoeShow1979 from "@/assets/club-tickets/mudd-club-joe-show-1979.webp";
 import mcAlteredToSuit1979 from "@/assets/club-tickets/mudd-club-altered-to-suit-1979.webp";
@@ -3597,6 +3608,104 @@ export const MORE_PIECES: Record<string, ClubTicket[]> = {
   ],
   // Club USA (daily build-out 16 Dec 2026, Lisa "publish"): Gallery 98. The back of the Gender Bender card is cut above the
   // handwritten address (it names the person it was mailed to).
+  // Max's Kansas City (daily build-out 17 Dec 2026, Lisa "yes to your picks", 19 Dec): the club's own pieces. Gallery 98
+  // dates the Offenders flyer 1980, but its first night, Tuesday 17 April, fits 1979. The album sleeve photo is Nesster's
+  // (CC BY-SA 2.0); its picture of the crowd outside Max's is the album's own cover. Theoretical Girls is the ticket.
+  "max-s-kansas-city": [
+    {
+      src: mxAlbum1976,
+      w: 800,
+      h: 800,
+      alt: "Sleeve of the album Max's Kansas City 1976: a black and white photo of the crowd outside Max's on Park Avenue South, the bands' names in a black band on top",
+      credit: "Max's Kansas City 1976, album sleeve (Ram Records), photo by Nesster / Flickr, CC BY-SA 2.0",
+      href: "https://www.flickr.com/photos/nesster/2717703397/",
+    },
+    {
+      src: mxOffenders1979,
+      w: 503,
+      h: 800,
+      alt: "Flyer: B Movies presents The Offenders, a film serial by Scott B & Beth B, two parts every Tuesday nite at Max's Kansas City, 213 Park Avenue, 11:30 and 12:30, with a still of four men in leather jackets",
+      credit: "Scott B and Beth B, The Offenders, flyer, Max's Kansas City, 1979 - Gallery 98",
+      href: "https://gallery98.org/2021/maxs-kansas-city-scott-b-and-beth-b-the-offenders-flyer-1980/",
+    },
+  ],
+  // Roxy (daily build-out 17 Dec 2026, Lisa "yes to your picks", 19 Dec): Gallery 98. The Knockout Night and Saturdays
+  // membership cards are in the header. Picture sides left out (nudity or near it): both Muscle on Wheels fronts, the
+  // Max Rodriguez and NOMAD fronts (bare torso, underwear) and the VH1 front (lingerie) - their text sides are here.
+  roxy: [
+    {
+      src: roxyEsg1982,
+      w: 800,
+      h: 620,
+      alt: "Xerox flyer, Wheels of Soulsteel: Afrika Islam, Wanda D & Mr. Magic and one night only ESG perform, 12 am Friday Nov. 26, Roxy, 515 W. 18th & 10th Ave., the Sureshot Place",
+      credit: "Roxy, ESG, Afrika Islam, Wanda D & Mr. Magic, xerox flyer, 1982 - Gallery 98",
+      href: "https://gallery98.org/2021/roxy-esg-afrika-islam-wanda-d-mr-magic-xerox-flyer-1982/",
+    },
+    {
+      src: roxyStreetHeat1983,
+      w: 800,
+      h: 616,
+      alt: "Black card with hot pink graffiti lettering: Feel the heat of the street, 212 Magazine's Street Heat, Wednesday August 17, 9 pm, Roxy, 515 W. 18 St., complimentary",
+      credit: "Roxy, 212 Magazine, Street Heat, card, c. 1983 - Gallery 98",
+      href: "https://gallery98.org/2021/the-roxy-212-magazine-street-heat-card-c-1983/",
+    },
+    {
+      src: roxyMusclesPostcard,
+      w: 597,
+      h: 800,
+      alt: "Typed card: John Blair presents Muscle on Wheels, mens rollerskating at the Roxy, 515 W 18th Street, every Tuesday nite, prices by the hour, any gym ID $8",
+      credit: "John Blair presents Muscle on Wheels, postcard (back), Roxy, 1980s - Gallery 98",
+      href: "https://gallery98.org/2018/roxy-john-blair-presents-muscles-wheels/",
+    },
+    {
+      src: roxyMuscleCard,
+      w: 580,
+      h: 800,
+      alt: "Card: John Blair presents Muscle on Wheels, mens rollerskating every Tuesday nite, rollerblades available, skating lessons at 6:30 pm, at the Roxy",
+      credit: "John Blair presents Muscle on Wheels, card (back), Roxy, 1980s - Gallery 98",
+      href: "https://gallery98.org/2025/roxy-john-blair-presents-muscle-on-wheels-card-1980s/",
+    },
+    {
+      src: roxyMaxRodriguez,
+      w: 800,
+      h: 559,
+      alt: "Inside of a folded card: John Blair in association with Greg Jones presents the music of DJ Max Rodriguez, Saturday March 28th, at Roxy, 515 W. 18th St., doors open 10 pm",
+      credit: "John Blair presents the Music of DJ Max Rodriguez, folded card (inside), Roxy - Gallery 98",
+      href: "https://gallery98.org/2025/roxy-john-blair-presents-the-music-of-dj-max-rodriguez-photo-by-sean-kahlil-folded-card-1980s/",
+    },
+    {
+      src: roxyLeslieFront1991,
+      w: 569,
+      h: 800,
+      alt: "Front of a folded card: black and white photo of a young man with dark hair in an open white shirt",
+      credit: "John Blair invites you to Roxy, DJ Robbie Leslie, front of the folded card, 1991 - Gallery 98",
+      href: "https://gallery98.org/2024/john-blair-invites-you-to-roxy-featuring-dj-robbie-leslie-roxy-folded-card-1991/",
+    },
+    {
+      src: roxyLeslieInside1991,
+      w: 800,
+      h: 555,
+      alt: "Inside: John Blair invites you to Roxy featuring DJ Robbie Leslie, Saturday July 27th 1991, where the New York gym crowd goes on Saturday nights",
+      credit: "John Blair invites you to Roxy, DJ Robbie Leslie, inside of the folded card, 1991 - Gallery 98",
+      href: "https://gallery98.org/2024/john-blair-invites-you-to-roxy-featuring-dj-robbie-leslie-roxy-folded-card-1991/",
+    },
+    {
+      src: roxyNomad1991,
+      w: 800,
+      h: 551,
+      alt: "Inside of a card: John Blair invites you to Roxy, presenting Nomad live performing their hit single I Wanna Give You Devotion, Saturday July 13, 1991",
+      credit: "John Blair presents NOMAD, card (inside), Roxy, 1991 - Gallery 98",
+      href: "https://gallery98.org/2018/roxy-john-blair-presents-nomad-card-1991/",
+    },
+    {
+      src: roxyVh12000,
+      w: 800,
+      h: 541,
+      alt: "Cream card: Friday October 20th 2000, you are invited to the VH1 Fashion Awards after party, featuring a midnight fashion show by Anti-Flirt Paris, Roxy, 515 West 18th Street",
+      credit: "VH1 Fashion Awards after party, card (back), Roxy, 2000 - Gallery 98",
+      href: "https://gallery98.org/2021/roxy-vh1-fashion-awards-after-party-card-2000/",
+    },
+  ],
   "club-usa": [
     {
       src: usaDazeCrash1994,

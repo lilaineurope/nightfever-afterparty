@@ -9,6 +9,16 @@ export type ClubFilms = {
 };
 
 export const CLUB_FILMS: Record<string, ClubFilms> = {
+  // Roxy (daily build-out 17 Dec 2026, Lisa "yes to your picks", 19 Dec): the one tape found from inside the rink in its
+  // hip-hop years, Kool Lady Blue's Friday nights.
+  roxy: {
+    group: {
+      heading: "Filmed at the Roxy",
+      sub: "tape from inside the club",
+      note: "Friday nights at the Roxy in 1983, when Kool Lady Blue's hip-hop party filled the old roller rink.",
+      clips: [{ id: "1NRV9mXo_JI", title: "Rock Steady Crew and Wayne Blizz at the Roxy, 1983", who: ["Rock Steady Crew"] }],
+    },
+  },
   // La Palace de Beauté (Lisa, 13 Dec 2026: "do we have pictures, videos? turn it into a real club page"). No tape from
   // the club under its new name has turned up; Nelson Sullivan filmed Love Machine's opening night in the same rooms a
   // year before, when they were still the Underground (title card 27 Jun 1989), and the group the club was named after.
