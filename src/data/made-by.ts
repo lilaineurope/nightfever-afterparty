@@ -603,6 +603,22 @@ for (const [who, work, role, year] of RUN_17DEC) (MADE_BY[work] ??= []).push(m(w
 // Tony Shafrazi's own gallery is a place he made (living people baseline, run 17 Dec 2026; Wikipedia: Tony Shafrazi).
 (MADE_BY["Tony Shafrazi Gallery"] ??= []).push(place("Tony Shafrazi", "Opened it, first in his own apartment", 1979));
 
+// Living people baseline, run 18 Dec 2026 (the last row of the daily patch): Serge Becker's clubs and rooms that have a page.
+// Sources: Wikipedia "Serge Becker" (Area's art director 1983-1987; with Eric Goode MK 1988, Club USA and the Tunnel for Peter
+// Gatien 1992, B Bar & Grill 1994, the master plan of the Mercer Hotel; Joe's Pub at the Public Theater 1998), Chandelier
+// Creative, 10 Oct 2017 (he asked Area for a DJ job and was made art director) and BroadwayWorld's Joe's Pub tour, 2012
+// ("original designer and Joe's Pub, LLC partner Serge Becker", who led its renovation).
+const RUN_18DEC: [string, string, MadeRole, number?][] = [
+  ["Serge Becker", "Area", "Art director to 1987: he asked for a DJ job and got the installations", 1983],
+  ["Serge Becker", "MK", "Opened it with Eric Goode, in an old bank on Fifth Avenue", 1988],
+  ["Serge Becker", "Club USA", "Designed it with Eric Goode, for Peter Gatien", 1992],
+  ["Serge Becker", "Tunnel", "Designed it with Eric Goode, for Peter Gatien", 1992],
+];
+for (const [who, work, role, year] of RUN_18DEC) (MADE_BY[work] ??= []).push(m(who, role, year));
+(MADE_BY["Bowery Bar"] ??= []).push(place("Serge Becker", "Opened it with Eric Goode, as B Bar & Grill", 1994));
+(MADE_BY["The Mercer Hotel"] ??= []).push(place("Serge Becker", "Master-planned it, with Eric Goode"));
+(MADE_BY["Joe's Pub"] ??= []).push(place("Serge Becker", "Designed it and became a partner in it; led its 2012 redo", 1998));
+
 // Living people baseline, run 15 Dec 2026 (daily patch): the work these pages tell, as tiles in their work box. Sources:
 // Wikipedia (Kate Moss: Corinne Day's "The 3rd Summer of Love" for The Face, 1990, at 16; Calvin Klein from 1992, first with
 // Mark Wahlberg; 30 British Vogue covers. Tracey Norman (Tracey Africa): Irving Penn for Vogue Italia, 1975; the Clairol Born
@@ -1115,6 +1131,30 @@ export const OTHER_WORKS: Record<string, OtherWork[]> = {
     { title: "Todd Rundgren – Something/Anything?", kind: "Music", role: "Made it, playing every instrument on three of its four sides", year: 1972, card: "Music" },
     { title: "Meat Loaf – Bat Out of Hell", kind: "Music", role: "Produced it and played the guitar", year: 1977, card: "Music" },
     { title: "XTC – Skylarking", kind: "Music", role: "Produced it, at his Utopia Sound Studio in Woodstock", year: 1986, card: "Music" },
+  ],
+  // Living people baseline, run 18 Dec 2026 (the last row; rule 6). Facts: Wikipedia "Serge Becker" (BC in Los Angeles 1989
+  // with André Balazs and Bret Witke; Time Café and Fez 1990; List magazine 2000; Volume 2004 with Derek Sanders, Thomas
+  // Sandbichler and Jeff Gompertz; La Esquina 2005; The Box 2007 with Simon Hammerstein and Richard Kimmel; Café Select 2008
+  // with Oliver Stumm and Dominique Clausen; Miss Lily's 2011, then 7A, Dubai and Negril; Bodega Negra London 2012 with Will
+  // Ricker and Eddie Spencer-Churchill, New York 2014, Doha 2019; creative and artistic director of the Museum of Sex 2016-2020;
+  // LMNO with Stephen Starr 2021), Chandelier Creative, 10 Oct 2017 (List: lists only, with Lisa Ano and Derek Sanders),
+  // Wikipedia "Broken (Nine Inch Nails EP)" + the band's own upload (Pinion and Help Me I Am in Hell "directed by Eric Goode
+  // and Serge Becker") and IMVDb (Terrorvision's Oblivion, 1994, directed by Serge Becker and Eric Goode).
+  "Serge Becker": [
+    { title: "BC (Los Angeles)", kind: "Club", role: "Designed it with Eric Goode, André Balazs and Bret Witke", year: 1989 },
+    { title: "Time Café and Fez", kind: "Place", role: "Designed them with Eric Goode", year: 1990 },
+    { title: "Nine Inch Nails – 'Pinion'", kind: "Music", role: "Directed the video with Eric Goode", year: 1992, card: "Music" },
+    { title: "Nine Inch Nails – 'Help Me I Am in Hell'", kind: "Music", role: "Directed the video with Eric Goode", year: 1992, card: "Music" },
+    { title: "Terrorvision – 'Oblivion'", kind: "Music", role: "Directed the video with Eric Goode", year: 1994, card: "Music" },
+    { title: "List (magazine)", kind: "Magazine", role: "Started it with Lisa Ano and Derek Sanders: a magazine of nothing but lists", year: 2000 },
+    { title: "Volume (Williamsburg)", kind: "Club", role: "Opened it with Derek Sanders and the artists Thomas Sandbichler and Jeff Gompertz", year: 2004 },
+    { title: "La Esquina", kind: "Place", role: "Opened it", year: 2005 },
+    { title: "The Box (New York)", kind: "Place", role: "Opened it with Simon Hammerstein and Richard Kimmel: a theatre of variety acts", year: 2007 },
+    { title: "Café Select", kind: "Place", role: "Opened it with Oliver Stumm and Dominique Clausen", year: 2008 },
+    { title: "Miss Lily's", kind: "Place", role: "Opened it; then 7A in the East Village, Dubai and Negril", year: 2011 },
+    { title: "Bodega Negra", kind: "Place", role: "Opened it in London with Will Ricker and Eddie Spencer-Churchill, then New York and Doha", year: 2012 },
+    { title: "Museum of Sex", kind: "Place", role: "Creative and artistic director to 2020: two buildings, eight galleries", year: 2016 },
+    { title: "LMNO", kind: "Place", role: "Opened it in Philadelphia with Stephen Starr", year: 2021 },
   ],
   // Living people baseline, run 16 Dec 2026 (rule 6: a work their page names, without a page yet, gets one on its kind's
   // baseline). Facts: Wikipedia (Romy Haag: Chez Romy Haag in Schöneberg, 1974, sold 1983; Grandmaster Flash: Disco Fever in

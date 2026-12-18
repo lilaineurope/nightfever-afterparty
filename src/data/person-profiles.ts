@@ -4702,16 +4702,45 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
     also: { heading: "At her tables", names: ["Keith McNally", "Nell Campbell"] },
     said: [],
   },
+  // Living people baseline, run 18 Dec 2026 (the last row): story and timeline from Wikipedia "Serge Becker" (born 1961 in
+  // Paris, raised in Zurich from 8, graphic design at the Kunstgewerbeschule 1977-1982 while DJing at night, New York 1982),
+  // Chandelier Creative 10 Oct 2017 and BroadwayWorld 2012 (Joe's Pub); the works are in made-by.ts (RUN_18DEC, OTHER_WORKS).
   "serge-becker": {
     story:
-      "Eric Goode's collaborator from the Area years. Together they built MK in an old bank on Fifth Avenue - the supper club Andy Warhol wanted to be a partner in - and Peter Gatien's Club USA in Times Square, with its giant slide.",
+      "Zurich-trained designer and DJ who came to New York in 1982 and became Area's art director. With Eric Goode he built MK in an old bank on Fifth Avenue - the supper club Andy Warhol wanted to be a partner in - and Peter Gatien's Club USA in Times Square, with its giant slide; later came Joe's Pub, La Esquina, The Box and Miss Lily's.",
     timeline: [
-      ["1983", "Works with Eric Goode at Area"],
+      ["1961", "Born in Paris; grows up in Zurich from the age of eight"],
+      ["1977-1982", "Studies graphic design at the Kunstgewerbeschule Zurich, DJing in the city's clubs at night"],
+      ["1982", "Moves to New York"],
+      ["1983", "Art director at Area to 1987, the start of 15 years with Eric Goode"],
       ["Mar 1988", "Opens MK with Eric Goode at 204 Fifth Avenue"],
-      ["1992", "Builds Club USA for Peter Gatien with Eric Goode"],
+      ["1989", "BC in Los Angeles, with Eric Goode, André Balazs and Bret Witke"],
+      ["1990", "Time Café and Fez, with Eric Goode"],
+      ["1992", "Builds Club USA and the Tunnel for Peter Gatien with Eric Goode"],
+      ["1992", "Directs Nine Inch Nails' Pinion and Help Me I Am in Hell videos with Eric Goode"],
+      ["1994", "B Bar & Grill on the Bowery, with Eric Goode; Terrorvision's Oblivion video"],
+      ["1998", "Opens Joe's Pub at the Public Theater"],
+      ["2000", "List, a magazine of lists, with Lisa Ano and Derek Sanders"],
+      ["2004", "Volume, an art and music club in Williamsburg"],
+      ["2005", "Opens La Esquina"],
+      ["2007", "The Box, with Simon Hammerstein and Richard Kimmel"],
+      ["2008", "Café Select, with Oliver Stumm and Dominique Clausen"],
+      ["2011", "Opens Miss Lily's"],
+      ["2012", "Bodega Negra in London, then New York (2014) and Doha (2019)"],
+      ["2016-2020", "Creative and artistic director of the Museum of Sex"],
+      ["2021", "LMNO in Philadelphia, with Stephen Starr"],
     ],
     liftedUp: [],
     rooms: ["Area", "MK", "Club USA", "Mudd Club"],
+    // Living people baseline, run 18 Dec 2026: videos found on YouTube, each one checked as embeddable (oEmbed); `at` = the A–Z
+    // places it names. Left out: the two Nine Inch Nails videos (dark Broken-era imagery, a bound,
+    // blindfolded figure in Pinion; MTV pulled it) - their work pages carry the story without the clip.
+    videos: [
+      { id: "fcklKW4QHtw", title: "A tour of the renovated Joe's Pub, led by its original designer, 2012 (BroadwayWorld)", at: ["Joe's Pub"] },
+      { id: "NBbVRUHJQxY", title: "Behind the scenes at Miss Lily's, 2011 (LargeUp)" },
+      { id: "5RIlRhXXQjg", title: "Terrorvision - Oblivion (1994), directed with Eric Goode", kind: "Music video" },
+    ],
+    workVideos: { "Joe's Pub": "fcklKW4QHtw", "Miss Lily's": "NBbVRUHJQxY", "Terrorvision – 'Oblivion'": "5RIlRhXXQjg" },
     also: { heading: "Who he built them with", names: ["Eric Goode", "Shawn Hausman", "Peter Gatien", "Richard Boch"] },
     said: [
       { episode: "s02e11", who: "Richard Boch", time: "00:17:10", context: "James first credits Serge with the Mudd Club basement; Richard, who had just been talking to Serge, sets it straight", quote: "Serge actually, I was just talking to him the other day and he was saying that, yeah, Steve Mass, the owner of the Mudd Club, gave Eric and Shawn their start, really." },
