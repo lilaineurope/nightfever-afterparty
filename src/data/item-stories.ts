@@ -1502,6 +1502,56 @@ const HAND: Record<string, ItemStory> = {
     since: [],
     sources: ["Wikipedia: Skylarking", "Our Library publications (no reviews or mentions yet)"],
   },
+  // Living people baseline, run 18 Dec 2026 (the last row, Serge Becker; rule 6). Facts from Wikipedia (Broken (Nine Inch Nails
+  // EP); Oblivion (Terrorvision song)), nin.wiki (Pinion: the video's release, MTV, Alternative Nation), the band's own upload
+  // of Help Me I Am in Hell ("Directed by Eric Goode and Serge Becker") and IMVDb (Oblivion: directors, producer, company).
+  // The two Nine Inch Nails clips are left off these pages (living-people rule: dark imagery), so no `film`.
+  "nine-inch-nails-pinion": {
+    intro: "A one-minute piece of Nine Inch Nails' Broken EP. Eric Goode and Serge Becker made its black-and-white video: the camera follows the water from a flushed toilet down through the pipes into a white room.",
+    reviews: [],
+    facts: [
+      { label: "On", value: "Broken, out 22 September 1992 (Nothing, TVT, Interscope)" },
+      { label: "Produced by", value: "Trent Reznor and Flood" },
+      { label: "Video", value: "Directed by Eric Goode and Serge Becker, out 5 November 1992" },
+      { label: "On TV", value: "MTV showed it only late at night, then dropped it; part of its ending became the opening of MTV's Alternative Nation" },
+      { label: "Since", value: "The band opened its Woodstock '94 set with it; the video is on Closure (1997)" },
+    ],
+    inItLabel: "Made by",
+    inIt: [{ name: "Nine Inch Nails" }, { name: "Trent Reznor", note: "Wrote it" }, { name: "Eric Goode", note: "Directed the video" }, { name: "Serge Becker", note: "Directed the video" }],
+    since: [],
+    sources: ["Wikipedia: Broken (Nine Inch Nails EP)", "nin.wiki: Pinion", "Our Library publications (no reviews or mentions yet)"],
+  },
+  "nine-inch-nails-help-me-i-am-in-hell": {
+    intro: "The instrumental on Nine Inch Nails' Broken EP. Its video is the second Eric Goode and Serge Becker made for the band from the same record.",
+    reviews: [],
+    facts: [
+      { label: "On", value: "Broken, out 22 September 1992 (Nothing, TVT, Interscope)" },
+      { label: "Produced by", value: "Trent Reznor and Flood" },
+      { label: "Video", value: "Directed by Eric Goode and Serge Becker" },
+      { label: "Broken", value: "Number 7 on the Billboard 200; Wish from it won the Grammy for Best Metal Performance" },
+    ],
+    inItLabel: "Made by",
+    inIt: [{ name: "Nine Inch Nails" }, { name: "Trent Reznor", note: "Wrote it" }, { name: "Eric Goode", note: "Directed the video" }, { name: "Serge Becker", note: "Directed the video" }],
+    since: [],
+    sources: ["Wikipedia: Broken (Nine Inch Nails EP)", "Nine Inch Nails on YouTube (the video's credits)", "Our Library publications (no reviews or mentions yet)"],
+  },
+  "terrorvision-oblivion": {
+    intro: "Terrorvision's single, the first from their second album, How to Make Friends and Influence People. Serge Becker and Eric Goode directed the video.",
+    film: { id: "5RIlRhXXQjg", title: "Terrorvision - Oblivion", channel: "fratelllo" },
+    reviews: [],
+    facts: [
+      { label: "Out", value: "28 March 1994" },
+      { label: "Label", value: "Total Vegas, EMI" },
+      { label: "Produced by", value: "Gil Norton" },
+      { label: "Album", value: "How to Make Friends and Influence People, 18 April 1994" },
+      { label: "Charts", value: "UK number 21" },
+      { label: "Video", value: "Directed by Serge Becker and Eric Goode, produced by Steve Willis (O Pictures)" },
+    ],
+    inItLabel: "Made by",
+    inIt: [{ name: "Terrorvision" }, { name: "Serge Becker", note: "Directed the video" }, { name: "Eric Goode", note: "Directed the video" }],
+    since: [],
+    sources: ["Wikipedia: Oblivion (Terrorvision song)", "IMVDb: Terrorvision - Oblivion", "Our Library publications (no reviews or mentions yet)"],
+  },
   // Living people baseline, run 16 Dec 2026 (rule 6: a work without a page gets one on its kind's baseline). Facts from
   // Wikipedia (Diamond Life, Promise (Sade album), Love Deluxe, Soldier of Love (album), Absolute Beginners (film), What You
   // Waiting For?, Rich Girl (Gwen Stefani song), E.T. (Katy Perry song), Rio (Duran Duran album), The Power Station (album),
