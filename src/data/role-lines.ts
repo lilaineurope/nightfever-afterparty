@@ -322,7 +322,9 @@ export const SEARCH_DESCRIPTIONS: Record<string, string> = {
   "fabulous-pop-tarts": "Fenton Bailey and Randy Barbato's band at the Pyramid and Danceteria; no label would sign them, so they started one: World of Wonder.",
   // /explore/cbgb, 60 impressions without a click (2-8 Dec): the line opened on country, bluegrass and blues. What people
   // search it for first - punk, the Bowery, the bands - from the club page's own timeline and its "Told us about it" list.
-  cbgb: "the punk club at 315 Bowery (1973–2006) where Television, the Ramones, Blondie and Patti Smith started out - and Night Fever guests' own nights there.",
+  // Search pages, 18 Dec 2026: "cbgb-omfug" new (10 impressions, no click, Search Console 10-16 Dec) - the full name on the
+  // awning was only in the page's schema, not in what Google shows.
+  cbgb: "the punk club at 315 Bowery (1973–2006), CBGB & OMFUG on its awning, where Television, the Ramones, Blondie and Patti Smith started out.",
   // Search pages, 11 Dec 2026: the line was "Started as a Paper intern - Mickey calls him the grandson to Kim's mum." (S4E2
   // 00:44:53). Who he became, from his own page's timeline (Break the Internet, Paper, Nov 2014) and Wikipedia (MAC, 2019).
   "drew-elliott": "Paper intern turned chief creative officer, behind Kim Kardashian's 2014 Break the Internet cover; later MAC's global creative director.",

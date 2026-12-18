@@ -339,6 +339,10 @@ export const ART_TITLES: Record<string, string> = {
   // Dream · Card with Envelope, Area, 5 Feb 1985" - the kind part in the middle, the year at the very end.
   "area-party-for-werner-herzog-s-where-the-green-ants-dream-card-with-envelope-are":
     "Werner Herzog party card, Area 1985 – Where the Green Ants Dream",
+  // Search pages, 18 Dec 2026: first click (Search Console 10-16 Dec), but the title read "Details Magazine at AREA, Area,
+  // 1 Nov 1983" - the dealer's name for the piece already says AREA, and the club went in again.
+  "area-details-magazine-at-area-6-page-miniature-magazine-with-miniature-magnifyin":
+    "Details magazine at Area, 1 Nov 1983 – miniature magazine",
 };
 
 /** Library art pages that Google sends visitors to, whose description only repeated the title ("Area: Party for Werner
@@ -352,6 +356,10 @@ export const ART_DESCRIPTIONS: Record<string, string> = {
   // Gallery 98's card, dated 1991; the page doesn't say more about the screening, so neither does this.
   "limelight-dancing-into-pride-weekend-with-the-one-nation-under-god-screening-car":
     "A 1991 Limelight club card: Dancing into Pride Weekend, with a screening of One Nation Under God - and what Night Fever guests remember of the Limelight.",
+  // Gallery 98's listing (read 18 Dec 2026): "Details Magazine at AREA, 6-Page Miniature Magazine with Miniature Magnifying
+  // glass for viewing", 1 Nov 1983, no maker named - so neither does this.
+  "area-details-magazine-at-area-6-page-miniature-magazine-with-miniature-magnifyin":
+    "Details Magazine at AREA, 1 November 1983: a 6-page miniature magazine with its own tiny magnifying glass for reading it - and Area on Night Fever.",
 };
 
 /** "Sweet Charity (1969) – film", "The Real Housewives of New York City (2008) – TV show": longest first, for siteTitle. */

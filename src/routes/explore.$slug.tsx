@@ -47,6 +47,7 @@ import { guestBySlug } from "@/data/guests";
 import { episodePath } from "@/data/episodes";
 import { getCardPage } from "@/lib/card-view.functions";
 import { ROLE_LINES, SEARCH_DESCRIPTIONS, SEARCH_TITLES } from "@/data/role-lines";
+import { sameAsAllowed } from "@/data/not-same-as";
 import { ALTERNATE_NAMES } from "@/data/alternate-names";
 import { LinkDataProvider } from "@/lib/link-index";
 import { MEMORIAM_OFFICIAL } from "@/data/memoriam-official";
@@ -126,7 +127,8 @@ export const Route = createFileRoute("/explore/$slug")({
     // A record whose name has no quotes or "(song)" (search pages, 17 Dec 2026: Beat Bop read as a band).
     const type = d.slug === "beat-bop" ? "MusicRecording" : d.rawCategory === "Music" ? musicType : d.rawCategory === "Publication" ? "Periodical" : d.rawCategory === "Podcast" ? "PodcastSeries" : TYPES[d.rawCategory];
     const thing: Record<string, unknown> = { "@type": type ?? "Thing", name: d.name };
-    if (/wikipedia\.org|imdb\.com/.test(d.link)) thing["sameAs"] = d.link;
+    // Only when the link is a page about this very thing - not its club, band, writer or show (search pages, 18 Dec 2026).
+    if (/wikipedia\.org|imdb\.com/.test(d.link) && sameAsAllowed(d.slug, d.rawCategory)) thing["sameAs"] = d.link;
     if (club?.heldAt) {
       // A party: no street address or founding date of its own (it is a "Thing", like every other event).
       thing["description"] = club.story;
