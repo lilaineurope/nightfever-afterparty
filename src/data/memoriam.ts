@@ -1313,7 +1313,15 @@ export const MEMORIAM: Record<string, Memoriam> = {
     videos: [
       { id: "oOKWF3IHu0I", title: "Starman, live on Top of the Pops (1972)" },
       { id: "_ZtHxP4EMV0", title: "An interview from 1973" },
+      { id: "iYYRH4apXDo", title: "Space Oddity (1969)" },
+      { id: "lXgkuM2NhYI", title: "\"Heroes\" (1977)" },
+      { id: "HyMm4rJemtI", title: "Ashes to Ashes (1980), with Steve Strange and the Blitz Kids" },
     ],
+    workVideos: {
+      "David Bowie – 'Space Oddity'": "iYYRH4apXDo",
+      "David Bowie – 'Heroes'": "lXgkuM2NhYI",
+      "David Bowie – 'Ashes to Ashes'": "HyMm4rJemtI",
+    },
   },
   "leee-black-childers": {
     born: "1945",
@@ -1341,7 +1349,12 @@ export const MEMORIAM: Record<string, Memoriam> = {
       { episode: "s03e05", who: "Cherry Vanilla", time: "01:08:33", context: "Why Cherry left New York for London", quote: "Leee Childers was already over there managing the Heartbreakers, and he kept calling me and saying, you gotta get over here, this is a scene, it's happening, it's history." },
       { episode: "s04e03", who: "Bebe Buell", time: "00:23:14", context: "The night Bowie first came to Max's as Ziggy", quote: "That was a night when everybody was there, but nobody knew he was coming. He came in with Leee Childers." },
     ],
-    videos: [{ id: "Dcg1LRLdj9g", title: "The Vinyl Factory presents Leee Black Childers" }],
+    videos: [
+      { id: "Dcg1LRLdj9g", title: "The Vinyl Factory presents Leee Black Childers" },
+      { id: "RV-cXCpFkp4", title: "Punk rock in the 1970s, as Leee tells it (Paul Tschinkel)" },
+      { id: "y39juQaCizw", title: "Leee and Angela Bowie on Videowave (1994)" },
+      { id: "z7z0olymCsI", title: "Leee on Jackie Curtis's grandmother Slugger Ann (Craig Highberger)" },
+    ],
   },
   "salvador-dali": {
     born: "1904",
@@ -1377,7 +1390,12 @@ export const MEMORIAM: Record<string, Memoriam> = {
       { id: "iXT2E9Ccc8A", title: "On What's My Line?" },
       { id: "A3FAy0teMNo", title: "On The Dick Cavett Show" },
       { id: "MwNpYVcEC7o", title: "A Soft Self-Portrait (1969)" },
+      { id: "JyPe1Jahyfo", title: "His dream sequence for Hitchcock's Spellbound (1945)" },
+      { id: "F1eLeIocAcU", title: "Dreams of Dalí, a 360° video (The Dalí Museum)" },
     ],
+    workVideos: {
+      "Spellbound": "JyPe1Jahyfo",
+    },
   },
   "federico-fellini": {
     born: "1920",
@@ -1405,7 +1423,17 @@ export const MEMORIAM: Record<string, Memoriam> = {
       { episode: "s02e10", who: "James St. James", time: "00:05:44", context: "Walking out of the Museum of Modern Art", quote: "There was a pink carpet going down 53rd Street that we all walked with Fellini. Every single one of us was done to the T because we all wanted to be in a Fellini movie. And then they had roped off Fifth Avenue, and there was a pink carpet walking us up Fifth Avenue, with the paparazzi going bananas." },
       { episode: "s03e06", who: "Eric Goode", time: "00:29:35", context: "Area's theme parties", quote: "We had a Fellini party that I remember more than the Malcolm McLaren party." },
     ],
-    videos: [{ id: "K1NmsEUqf0I", title: "Federico Fellini: Don't interrupt an emotion" }],
+    videos: [
+      { id: "K1NmsEUqf0I", title: "Federico Fellini: Don't interrupt an emotion" },
+      { id: "CucHyXsxCU8", title: "La Strada (1954), trailer" },
+      { id: "OO6EmDhi2X0", title: "Nights of Cabiria (1957), trailer" },
+      { id: "BtG9ZM-ZHnY", title: "Amarcord (1973), trailer" },
+    ],
+    workVideos: {
+      "La Strada": "CucHyXsxCU8",
+      "Nights of Cabiria": "OO6EmDhi2X0",
+      "Amarcord": "BtG9ZM-ZHnY",
+    },
   },
   liberace: {
     born: "1919",
@@ -1432,7 +1460,15 @@ export const MEMORIAM: Record<string, Memoriam> = {
       { episode: "s05e08", who: "Randy Barbato", time: "00:05:19", context: "Randy chimes in", quote: "I do have to chime in about the Liberace, because I remember those Liberace Radio City Music Hall sold-out shows." },
       { episode: "s05e08", who: "James St. James", time: "00:06:14", context: "If John Sex were still here", quote: "I'd like to think that if John was still around, he would be the Liberace, he would be doing the candelabras and he'd have the salt and pepper hair, sky high of course." },
     ],
-    videos: [{ id: "laiML0Evfzk", title: "Liberace on his love for soap operas, The Tonight Show" }],
+    videos: [
+      { id: "laiML0Evfzk", title: "Liberace on his love for soap operas, The Tonight Show" },
+      { id: "0tlafm4lxC4", title: "The Liberace Show, opening (1952)" },
+      { id: "q9nO9Ro_kd4", title: "Boogie Woogie on his show (1969)" },
+      { id: "dioRwB4RvrQ", title: "His stage entrance (1981)" },
+    ],
+    workVideos: {
+      "The Liberace Show": "0tlafm4lxC4",
+    },
   },
   "michael-jackson": {
     born: "1958",
@@ -1458,7 +1494,17 @@ export const MEMORIAM: Record<string, Memoriam> = {
       { episode: "s03e04", who: "Man Parrish", time: "00:53:40", context: "Michael's bodyguards bring Man Parrish down to meet him after a show", quote: "He said, would you like to do a remix? I'm doing a new album. He wanted to change his sound and he was experimenting with electro and hip hop. He said, I have a new album and a track on it called Speed Demon. Would you like to do it? And I said, yes." },
       { episode: "s03e04", who: "Man Parrish", time: "00:54:10", context: "What happened next", quote: "I thought, this is never going to happen. About two weeks later, I got a call from Quincy Jones, and they sent the tracks over." },
     ],
-    videos: [{ id: "GySTdFb4K-w", title: "A look inside the This Is It costumes" }],
+    videos: [
+      { id: "GySTdFb4K-w", title: "A look inside the This Is It costumes" },
+      { id: "5X-Mrc2l1d0", title: "Rock with You (1979)" },
+      { id: "Zi_XLOBDo_Y", title: "Billie Jean (1983)" },
+      { id: "sOnqjkJTMaA", title: "Thriller (1983)" },
+    ],
+    workVideos: {
+      "Michael Jackson – 'Rock with You'": "5X-Mrc2l1d0",
+      "Michael Jackson – 'Billie Jean'": "Zi_XLOBDo_Y",
+      "Michael Jackson – 'Thriller'": "sOnqjkJTMaA",
+    },
   },
   sylvester: {
     born: "1947",
@@ -1489,7 +1535,15 @@ export const MEMORIAM: Record<string, Memoriam> = {
     videos: [
       { id: "gD6cPE2BHic", title: "You Make Me Feel (Mighty Real)" },
       { id: "P7TMZlGBAPs", title: "Dance (Disco Heat), live with Two Tons o' Fun (1978)" },
+      { id: "O5dhV_EQy4Y", title: "Do Ya Wanna Funk, with Patrick Cowley (1982)" },
+      { id: "VKKsI2seeTM", title: "Dick Clark talks to him on American Bandstand (1978)" },
+      { id: "KUW53d3U-4k", title: "On Joan Rivers's show" },
     ],
+    workVideos: {
+      "Sylvester – 'Dance (Disco Heat)'": "P7TMZlGBAPs",
+      "Patrick Cowley – 'Do Ya Wanna Funk'": "O5dhV_EQy4Y",
+      "Sylvester – 'You Make Me Feel (Mighty Real)'": "gD6cPE2BHic",
+    },
   },
   "truman-capote": {
     born: "1924",
@@ -1521,7 +1575,12 @@ export const MEMORIAM: Record<string, Memoriam> = {
       { id: "qbKYVWC5Gts", title: "On natural stage talent, The Dick Cavett Show" },
       { id: "atPaVIilEqk", title: "On In Cold Blood, The Tonight Show" },
       { id: "mFAWdvloFlE", title: "Truman and Groucho talk about animals" },
+      { id: "4LHTtJuF9i4", title: "Candice Bergen on his Black and White Ball (CBS Sunday Morning)" },
+      { id: "ad_b70UgYsc", title: "Truman Capote Tells All, with David Susskind" },
     ],
+    workVideos: {
+      "Black and White Ball": "4LHTtJuF9i4",
+    },
   },
   "bert-savoy": {
     born: "c. 1888",
@@ -1569,7 +1628,13 @@ export const MEMORIAM: Record<string, Memoriam> = {
       { episode: "s02e08", who: "Michelangelo Signorile", time: "00:50:41", context: "Why Michelangelo wrote the OutWeek story", quote: "I was working on the Malcolm Forbes story for a few weeks, because what really enraged me was, after he died, he was being held up by William F. Buckley Jr. and these other conservatives as this icon of capitalism and conservatism. And that's where my gasket exploded." },
       { episode: "s02e08", who: "Michelangelo Signorile", time: "00:54:22", context: "How the story got out", quote: "It took a period of weeks for it to actually get reported on. At first, the Daily News had said, we heard you're doing this story, and we would like to be the first ones to run it after. We gave them the exclusive. And then they chickened out at the last minute." },
     ],
-    videos: [{ id: "jx0VMU4pglY", title: "The Forbes 70th birthday party in Tangier (1989)" }],
+    videos: [
+      { id: "jx0VMU4pglY", title: "The Forbes 70th birthday party in Tangier (1989)" },
+      { id: "mvCuwKHtFMM", title: "Interview at Ball State University (1980)" },
+    ],
+    workVideos: {
+      "Malcolm Forbes's 70th birthday party": "jx0VMU4pglY",
+    },
   },
   // In memoriam round 2, batch 2 (13 Dec 2026, daily run). A–Z pages turned into In memoriam pages, keeping what was on
   // them. Facts: Wikipedia and obituaries, read 13 Dec 2026. Quotes: the episode transcripts, max 2 per person.

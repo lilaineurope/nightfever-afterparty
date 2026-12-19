@@ -635,6 +635,14 @@ const RUN_STORY_19DEC: [string, string, MadeRole, number?][] = [
 ];
 for (const [who, work, role, year] of RUN_STORY_19DEC) (MADE_BY[work] ??= []).push(m(who, role, year));
 (MADE_BY["Mr Chow"] ??= []).push(place("Michael Chow", "Opened it in Knightsbridge; then Beverly Hills and New York", 1968));
+// In memoriam roll-out catch-up, run 1 (Lisa 19 Dec 2026): work of In memoriam batch 1 on cards that already exist.
+// Wikipedia (Leee Black Childers: stage manager and photographer of Warhol's Pork at the Roundhouse, London; MainMan, Bowie's
+// Ziggy Stardust tour photographer; tour manager for Johnny Thunders. Bert Savoy: The Greenwich Village Follies of 1920, with
+// Jay Brennan).
+(MADE_BY["MainMan"] ??= []).push(m("Leee Black Childers", "Worked there; Bowie's photographer on the Ziggy Stardust tour"));
+(MADE_BY["Pork"] ??= []).push(m("Leee Black Childers", "Stage manager and photographer, at the Roundhouse in London"));
+(MADE_BY["Johnny Thunders and the Heartbreakers"] ??= []).push(m("Leee Black Childers", "Tour manager"));
+(MADE_BY["Greenwich Village Follies"] ??= []).push(m("Bert Savoy", "On stage with Jay Brennan", 1920));
 
 // Living people baseline, run 15 Dec 2026 (daily patch): the work these pages tell, as tiles in their work box. Sources:
 // Wikipedia (Kate Moss: Corinne Day's "The 3rd Summer of Love" for The Face, 1990, at 16; Calvin Klein from 1992, first with
@@ -921,6 +929,56 @@ export type OtherWork = {
 };
 
 export const OTHER_WORKS: Record<string, OtherWork[]> = {
+  // In memoriam roll-out catch-up, run 1 (Lisa, 19 Dec 2026: "do the roll out for new people by default. real people and in
+  // memoriam"): the work of In memoriam batch 1 that had no tile yet. Facts from Wikipedia (David Bowie, Space Oddity
+  // (song), "Heroes" (David Bowie song), Ashes to Ashes (David Bowie song), Michael Jackson, Rock with You, Billie Jean,
+  // Thriller (song), Sylvester (singer), Dance (Disco Heat), Do Ya Wanna Funk, Salvador Dalí, Un Chien Andalou, Spellbound
+  // (1945 film), The Persistence of Memory, Dalí Theatre-Museum, Federico Fellini, La Strada, Nights of Cabiria, Amarcord,
+  // Liberace, Sincerely Yours (film), Behind the Candelabra, Truman Capote, Black and White Ball, Leee Black Childers,
+  // Malcolm Forbes) and MoMA's collection page for The Persistence of Memory.
+  "David Bowie": [
+    { title: "David Bowie – 'Space Oddity'", kind: "Music", role: "Wrote it and sang it", year: 1969, card: "Music" },
+    { title: "David Bowie – 'Heroes'", kind: "Music", role: "Wrote it with Brian Eno, sang it", year: 1977, card: "Music" },
+    { title: "David Bowie – 'Ashes to Ashes'", kind: "Music", role: "Wrote it and sang it", year: 1980, card: "Music" },
+  ],
+  "Michael Jackson": [
+    { title: "Michael Jackson – 'Rock with You'", kind: "Music", role: "Sang it", year: 1979, card: "Music" },
+    { title: "Michael Jackson – 'Billie Jean'", kind: "Music", role: "Wrote it and sang it", year: 1983, card: "Music" },
+    { title: "Michael Jackson – 'Thriller'", kind: "Music", role: "Sang it", year: 1983, card: "Music" },
+  ],
+  Sylvester: [
+    { title: "Sylvester – 'Dance (Disco Heat)'", kind: "Music", role: "Sang it", year: 1978, card: "Music" },
+    { title: "Patrick Cowley – 'Do Ya Wanna Funk'", kind: "Music", role: "Sang it", year: 1982, card: "Music" },
+  ],
+  "Salvador Dalí": [
+    { title: "Un Chien Andalou", kind: "Film", role: "Made it with Luis Buñuel", year: 1929, card: "Film" },
+    { title: "The Persistence of Memory", kind: "Art", role: "Painted it", year: 1931, url: "https://www.moma.org/collection/works/79018" },
+    { title: "Spellbound", kind: "Film", role: "Designed the dream sequence, for Alfred Hitchcock", year: 1945, card: "Film" },
+    { title: "Dalí Theatre-Museum", kind: "Place", role: "Made it, in his home town Figueres", year: 1974, url: "https://www.salvador-dali.org/en/museums/dali-theatre-museum-in-figueres/" },
+  ],
+  "Federico Fellini": [
+    { title: "La Strada", kind: "Film", role: "Directed it", year: 1954, card: "Film" },
+    { title: "Nights of Cabiria", kind: "Film", role: "Directed it", year: 1957, card: "Film" },
+    { title: "Amarcord", kind: "Film", role: "Directed it", year: 1973, card: "Film" },
+  ],
+  Liberace: [
+    { title: "The Liberace Show", kind: "TV", role: "His own show", year: 1952, card: "TV" },
+    { title: "Sincerely Yours", kind: "Film", role: "Starred in it", year: 1955, card: "Film" },
+    { title: "Behind the Candelabra", kind: "Film", role: "About him: Michael Douglas plays him", year: 2013, card: "Film" },
+  ],
+  "Truman Capote": [
+    { title: "Other Voices, Other Rooms", kind: "Book", role: "Wrote it, his first novel", year: 1948 },
+    { title: "Breakfast at Tiffany's", kind: "Book", role: "Wrote it", year: 1958 },
+    { title: "In Cold Blood", kind: "Book", role: "Wrote it", year: 1966 },
+    { title: "Black and White Ball", kind: "Event", role: "Threw it, at the Plaza", year: 1966, card: "Event" },
+  ],
+  "Leee Black Childers": [
+    { title: "Drag Queens, Rent Boys, Pick Pockets, Junkies, Rockstars and Punks", kind: "Book", role: "His photographs", year: 2012 },
+  ],
+  "Malcolm Forbes": [
+    { title: "Forbes", kind: "Magazine", role: "Ran it from 1957, sole control from 1964", year: 1957 },
+    { title: "Malcolm Forbes's 70th birthday party", kind: "Event", role: "Threw it, in Tangier", year: 1989, card: "Event" },
+  ],
   // Marlene Dietrich's In memoriam page (Lisa, 13 Dec 2026: "special attention on marlene dietrich"): the films and songs her
   // story names, from Wikipedia (Marlene Dietrich, The Blue Angel, Destry Rides Again, Witness for the Prosecution (1957 film),
   // Just a Gigolo (1978 film), Falling in Love Again, Lili Marleen, Marlene (1984 film)). The Blue Angel keeps its German title:
