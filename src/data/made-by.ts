@@ -619,6 +619,74 @@ for (const [who, work, role, year] of RUN_18DEC) (MADE_BY[work] ??= []).push(m(w
 (MADE_BY["The Mercer Hotel"] ??= []).push(place("Serge Becker", "Master-planned it, with Eric Goode"));
 (MADE_BY["Joe's Pub"] ??= []).push(place("Serge Becker", "Designed it and became a partner in it; led its 2012 redo", 1998));
 
+// Living people baseline, catch-up batch A (Lisa, 19 Dec 2026: "do them now and remember to do the roll out for new people by
+// default"): pages made after the 5 Dec queue. Sources: Wikipedia (Tim Burton: Batman, 1989; David Fincher: the videos of
+// George Michael's Freedom! '90 and Madonna's Vogue, 1990; Rusty Egan: DJ at the Blitz with Steve Strange 1979-1981, Visage;
+// "Fade to Grey (Visage song)", 14 Nov 1980, produced by Midge Ure and Visage; Joey Dee and the Starliters: house band of the
+// Peppermint Lounge from 1960), Dazed, 12 Aug 2019 (Scarlett Cannon started the Cha-Cha Club in 1981 with Judy Blame and Michael
+// Hardy, who worked at Heaven) and Wikipedia "Fun Gallery" (Lee Quiñones among the graffiti artists it showed).
+const RUN_19DEC_A: [string, string, MadeRole, number?][] = [
+  ["Tim Burton", "Batman", "Directed it", 1989],
+  ["David Fincher", "George Michael – 'Freedom! '90'", "Directed the video", 1990],
+  ["David Fincher", "Vogue", "Directed the video, in black and white", 1990],
+  ["Rusty Egan", "Blitz Club", "Ran it with Steve Strange, and played the records", 1979],
+  ["Rusty Egan", "Fade to Grey", "In Visage, the band that made it", 1980],
+  ["Scarlett Cannon", "Heaven", "Started the Cha-Cha Club in its back bar, with Judy Blame and Michael Hardy", 1981],
+  ["Joey Dee", "Peppermint Lounge", "House band with the Starliters, booked for one weekend and kept on for over a year", 1960],
+  ["Lee Quiñones", "Fun Gallery", "Showed his paintings there, with Fab 5 Freddy, Futura 2000 and Lady Pink"],
+];
+for (const [who, work, role, year] of RUN_19DEC_A) (MADE_BY[work] ??= []).push(m(who, role, year));
+
+// Living people baseline, catch-up batch B (19 Dec 2026). Sources: the stories on these pages (Koshin Satoh's show at the
+// Tunnel, 17 Feb 1987; Annina Nosei and Larry Gagosian's Basquiat show in Los Angeles, 1982; Al Diaz in Boom for Real 2017 and
+// the 2026 Netflix film; Jennifer Goode, Interview magazine 13 Feb 2017: prop girl at Area 1983-1987, manages the B Bar;
+// John Jesurun: Chang in a Void Moon at the Pyramid from 1982, new episodes at La MaMa 2021), Wikipedia "Nightclubbing
+// (Grace Jones album)" (produced by Chris Blackwell and Alex Sadkin at Compass Point, 1981), "Carine Roitfeld" (the Gucci
+// campaigns with Tom Ford and Mario Testino) and "D Generation" (Jesse Malin, lead vocals).
+const RUN_19DEC_B: [string, string, MadeRole, number?][] = [
+  ["Koshin Satoh", "Fashion show at the Tunnel", "His show: Andy Warhol and Miles Davis walked his runway, Benjamin Liu ran it", 1987],
+  ["Annina Nosei", "Jean-Michel Basquiat at Gagosian, Los Angeles", "Put it on with Larry Gagosian", 1982],
+  ["Al Diaz", "Boom for Real: The Late Teenage Years of Jean-Michel Basquiat", "In it, on SAMO and the young Basquiat", 2017],
+  ["Al Diaz", "Jean-Michel Basquiat (2026 film)", "Talks in it", 2026],
+  ["Jennifer Goode", "Area", "Prop girl in its art department, buying the props for a new theme every six weeks", 1983],
+  ["Jennifer Goode", "Jean-Michel Basquiat (2026 film)", "Talks in it, about their years together", 2026],
+  ["Chris Blackwell", "Grace Jones – Nightclubbing", "Produced it with Alex Sadkin, at his Compass Point Studios", 1981],
+  ["Carine Roitfeld", "Gucci", "Styled its campaigns with Tom Ford and Mario Testino"],
+  ["Jesse Malin", "D Generation", "Started it with Howie Pyro, and sang", 1991],
+  ["Jesse Malin", "D Generation – 'No Way Out'", "Sang it", 1993],
+  ["Jesse Malin", "D Generation – 'Wasted Years'", "Sang it", 1993],
+  ["Jesse Malin", "D Generation – D Generation", "Sang on it", 1994],
+  ["Jesse Malin", "D Generation – No Lunch", "Sang on it", 1996],
+  ["Jesse Malin", "D Generation – Through the Darkness", "Sang on it", 1999],
+  ["John Jesurun", "Pyramid Club", "Started Chang in a Void Moon there, a new episode of his serial play every week", 1982],
+  ["John Jesurun", "La MaMa", "New episodes of Chang in a Void Moon", 2021],
+];
+for (const [who, work, role, year] of RUN_19DEC_B) (MADE_BY[work] ??= []).push(m(who, role, year));
+
+// Living people baseline, catch-up batch C (19 Dec 2026). Sources: the stories on these pages (Jonathan Newhouse: publisher of
+// Details, Condé Nast International from 1989, the Balade de l'Amour catalogue 1992; Kelly Klein: assistant designer at Calvin
+// Klein from 1981; Lola Rocknrolla: The Big Johnson; Philippe Starck: Les Bains Douches 1978, the Royalton 1988; Ron Delsener:
+// the Rheingold and Schaefer summer concerts at Wollman Rink from 1966; Sarah Burton: Givenchy 2024; Luc Besson: our Fifth
+// Element page; Sophie Fiennes: our Bloodlight and Bami page) and Wikipedia "Bad (1977 film)" (written by Pat Hackett and
+// George Abagnalo), "Rumours (album)" (Lindsey Buckingham's guitar, songs and singing).
+const RUN_19DEC_C: [string, string, MadeRole, number?][] = [
+  ["Jonathan Newhouse", "Details", "Its publisher, in the late 1980s"],
+  ["Jonathan Newhouse", "Condé Nast", "Ran Condé Nast International from 1989; chairman of Condé Nast from 2019", 1989],
+  ["Jonathan Newhouse", "Balade de l'Amour", "Published its catalogue", 1992],
+  ["Kelly Klein", "Calvin Klein Inc.", "Assistant designer from 1981", 1981],
+  ["Lindsey Buckingham", "Fleetwood Mac – Rumours", "Guitar and singing; wrote Go Your Own Way, Never Going Back Again and Second Hand News", 1977],
+  ["Lola Rocknrolla", "The Big Johnson", "Made it, her documentary about Dean Johnson", 2025],
+  ["Luc Besson", "The Fifth Element", "Directed it and wrote it with Robert Mark Kamen", 1997],
+  ["Pat Hackett", "Bad (Andy Warhol's)", "Wrote the script with George Abagnalo", 1977],
+  ["Philippe Starck", "Les Bains Douches", "Designed it, in black and white tiles: his first big interior", 1978],
+  ["Philippe Starck", "Royalton Hotel", "Designed it for Ian Schrager", 1988],
+  ["Ron Delsener", "Wollman Rink", "Put on the summer concerts there, first the Rheingold festival, then the Schaefer", 1966],
+  ["Sarah Burton", "Givenchy", "Creative director", 2024],
+  ["Sophie Fiennes", "Grace Jones: Bloodlight and Bami", "Directed it", 2017],
+];
+for (const [who, work, role, year] of RUN_19DEC_C) (MADE_BY[work] ??= []).push(m(who, role, year));
+
+
 // Story-name pages batch 7, 19 Dec 2026 (full roll-out at creation, Lisa 19 Dec 2026): their work in pieces that have a page.
 // Sources: Wikipedia (Tom Verlaine; Willi Smith; Wilson Cruz), RBMA 2019 + DJ History 2024 (Tony Smith: Xenon 1979-1982, the
 // Limelight, the Palladium with Jellybean), our Leigh Bowery page (Minty 1993, the birth at Kinky Gerlinky 1990), our
@@ -1350,6 +1418,158 @@ export const OTHER_WORKS: Record<string, OtherWork[]> = {
     { title: "Museum of Sex", kind: "Place", role: "Creative and artistic director to 2020: two buildings, eight galleries", year: 2016 },
     { title: "LMNO", kind: "Place", role: "Opened it in Philadelphia with Stephen Starr", year: 2021 },
   ],
+  // Living people baseline, catch-up batch A (Lisa, 19 Dec 2026). Facts: Wikipedia (Buffalo Stance, 28 Nov 1988, written by
+  // Neneh Cherry, Cameron McVey, Jamie Morgan and Phil Ramacon; Raw Like Sushi, 5 Jun 1989; 7 Seconds, 7 Jun 1994, written by
+  // Youssou N'Dour and Neneh Cherry with Cameron McVey and Jonathan Sharp; Tell Me Something Good, 1974, by Stevie Wonder;
+  // I'm Every Woman, 26 Sep 1978; Ain't Nobody, 4 Nov 1983; I Feel for You, 1984, Prince's song; Beetlejuice 1988; Edward
+  // Scissorhands 1990; Dark Shadows 2012; Express Yourself, 9 May 1989, video by David Fincher; Seven 1995; Fight Club 1999;
+  // Larry Gagosian: first gallery on La Brea Avenue, West Hollywood, 1978, Basquiat show with Annina Nosei in Los Angeles 1982;
+  // Shalom Harlow: No. 13 finale, Sep 1998, Unzipped 1995, In & Out 1997 as Sonya; Rusty Egan: Rich Kids drummer 1977-1978,
+  // Camden Palace 1982 with Steve Strange and Kevin Millins; Lee Quiñones: Wild Style 1983 as Zoro, Howard the Duck handball
+  // court mural, spring 1978; Joey Dee: Peppermint Twist 1961, number one in early 1962; Hey, Let's Twist!, 1961, Paramount),
+  // Dazed, 12 Aug 2019 (Scarlett Woman, The Gallery Liverpool, 2019).
+  "Neneh Cherry": [
+    { title: "Neneh Cherry – 'Buffalo Stance'", kind: "Music", role: "Sang it and wrote it, with Cameron McVey, Jamie Morgan and Phil Ramacon", year: 1988, card: "Music" },
+    { title: "Neneh Cherry – Raw Like Sushi", kind: "Music", role: "Her first album", year: 1989, card: "Music" },
+    { title: "Youssou N'Dour – '7 Seconds'", kind: "Music", role: "Wrote it with Youssou N'Dour and sang it with him, in English, French and Wolof", year: 1994, card: "Music" },
+  ],
+  "Chaka Khan": [
+    { title: "Rufus and Chaka Khan – 'Tell Me Something Good'", kind: "Music", role: "Sang it with Rufus; Stevie Wonder wrote it", year: 1974, card: "Music" },
+    { title: "Chaka Khan – 'I'm Every Woman'", kind: "Music", role: "Sang it: her first single on her own", year: 1978, card: "Music" },
+    { title: "Rufus and Chaka Khan – 'Ain't Nobody'", kind: "Music", role: "Sang it with Rufus", year: 1983, card: "Music" },
+    { title: "Chaka Khan – 'I Feel for You'", kind: "Music", role: "Sang Prince's song, with Melle Mel rapping and Stevie Wonder on harmonica", year: 1984, card: "Music" },
+  ],
+  "Tim Burton": [
+    { title: "Beetlejuice", kind: "Film", role: "Directed it", year: 1988, card: "Film" },
+    { title: "Edward Scissorhands", kind: "Film", role: "Directed it and wrote the story, with Johnny Depp", year: 1990, card: "Film" },
+    { title: "Dark Shadows (2012 film)", kind: "Film", role: "Directed it, with cameos for the old TV cast", year: 2012, card: "Film" },
+  ],
+  "David Fincher": [
+    { title: "Madonna – 'Express Yourself'", kind: "Music", role: "Directed the video", year: 1989, card: "Music" },
+    { title: "Se7en", kind: "Film", role: "Directed it", year: 1995, card: "Film" },
+    { title: "Fight Club", kind: "Film", role: "Directed it", year: 1999, card: "Film" },
+  ],
+  "Larry Gagosian": [
+    { title: "Gagosian", kind: "Place", role: "Opened his first gallery on La Brea Avenue in West Hollywood; then New York, London and the world", year: 1978 },
+    { title: "Jean-Michel Basquiat at Gagosian, Los Angeles", kind: "Event", role: "Put it on with Annina Nosei; Basquiat painted in the studio under his Venice house", year: 1982, card: "Event" },
+  ],
+  "Shalom Harlow": [
+    { title: "Alexander McQueen – No. 13", kind: "Event", role: "The finale: two robot arms spray-painted her white dress", year: 1998, card: "Event" },
+    { title: "Unzipped", kind: "Film", role: "Herself, on Isaac Mizrahi's runway", year: 1995, card: "Film" },
+    { title: "In & Out", kind: "Film", role: "Played Sonya", year: 1997, card: "Film" },
+  ],
+  "Rusty Egan": [
+    { title: "Rich Kids – Ghosts of Princes in Towers", kind: "Music", role: "On drums, with Glen Matlock and Midge Ure", year: 1978, card: "Music" },
+    { title: "Camden Palace", kind: "Club", role: "Opened it with Steve Strange and Kevin Millins", year: 1982 },
+  ],
+  "Scarlett Cannon": [
+    { title: "Scarlett Woman", kind: "Event", role: "Her own exhibition, at The Gallery Liverpool", year: 2019, card: "Event" },
+  ],
+  "Lee Quiñones": [
+    { title: "Wild Style", kind: "Film", role: "Starred as Zoro", year: 1983, card: "Film" },
+    { title: "Howard the Duck (mural)", kind: "Art", role: "The first whole handball-court mural, outside Corlears Junior High School 56", year: 1978 },
+  ],
+  "Joey Dee": [
+    { title: "Joey Dee and the Starliters – 'Peppermint Twist'", kind: "Music", role: "Wrote it with Henry Glover and sang it: number one in America", year: 1961, card: "Music" },
+    { title: "Hey, Let's Twist!", kind: "Film", role: "Starred in it with the Starliters, the story of the Peppermint Lounge", year: 1961, card: "Film" },
+  ],
+  // Catch-up batch B (19 Dec 2026). Sources: Wikipedia ("Annina Nosei": her gallery at 100 Prince Street 1980, Public Address
+  // 1981, Basquiat's first American solo show March 1982; "Al Diaz (artist)": City of Kings at Howl! Happening 2023; "Victoria
+  // Tennant", "The Winds of War (miniseries)" (ABC, Dan Curtis, 1983), "All of Me (1984 film)" (Carl Reiner, Universal, 21
+  // Sep 1984), "L.A. Story" (Mick Jackson, written by Steve Martin, Tri-Star, 8 Feb 1991); "Carine Roitfeld": Vogue Paris
+  // 2001-2011, CR Fashion Book 2012; "Chris Blackwell": Island 1959, Compass Point 1977, The Islander 2022; "Catch a Fire"
+  // (13 Apr 1973, produced by Bob Marley and Chris Blackwell); "My Boy Lollipop" (Millie Small 1964, produced by Blackwell, UK
+  // and US number 2, over 7 million sold); "David Gwinnutt"; "The Fine Art of Self Destruction" (Artemis, produced by Ryan
+  // Adams, UK 24 Dec 2002, US 28 Jan 2003); "John Jesurun": Deep Sleep 1986), Cohen Media Group (Mademoiselle C, Fabien
+  // Constant, 2013), the National Portrait Gallery (Trojan; Leigh Bowery, 1983; Before We Were Men, 2017) and ABC News (Silver
+  // Manhattan, 2026).
+  "Annina Nosei": [
+    { title: "Annina Nosei Gallery", kind: "Place", role: "Opened it in SoHo, with a big basement where Basquiat painted", year: 1980 },
+    { title: "Public Address", kind: "Event", role: "Her group show: Basquiat with Keith Haring, Barbara Kruger and Jenny Holzer", year: 1981, card: "Event" },
+    { title: "Jean-Michel Basquiat at Annina Nosei", kind: "Event", role: "Basquiat's first solo show in America", year: 1982, card: "Event" },
+  ],
+  "Victoria Tennant": [
+    { title: "The Winds of War", kind: "TV", role: "Played Pamela Tudsbury", year: 1983, card: "TV" },
+    { title: "All of Me (1984 film)", kind: "Film", role: "Played Terry Hoskins, with Steve Martin and Lily Tomlin", year: 1984, card: "Film" },
+    { title: "L.A. Story", kind: "Film", role: "Played Sara, with Steve Martin", year: 1991, card: "Film" },
+    { title: "Irina Baronova and the Ballets Russes de Monte Carlo", kind: "Book", role: "Wrote it, her mother's life", year: 2014 },
+  ],
+  "Carine Roitfeld": [
+    { title: "Vogue Paris", kind: "Magazine", role: "Editor-in-chief for ten years", year: 2001 },
+    { title: "CR Fashion Book", kind: "Magazine", role: "Started it, and edits it", year: 2012 },
+    { title: "Mademoiselle C", kind: "Film", role: "The film about her, by Fabien Constant", year: 2013, card: "Film" },
+  ],
+  "Chris Blackwell": [
+    { title: "Island Records", kind: "Music", role: "Started it in Jamaica", year: 1959 },
+    { title: "Millie Small – 'My Boy Lollipop'", kind: "Music", role: "Found the song and produced it", year: 1964, card: "Music" },
+    { title: "Bob Marley and the Wailers – Catch a Fire", kind: "Music", role: "Produced it with Bob Marley: the Wailers' first album on Island", year: 1973, card: "Music" },
+    { title: "Compass Point Studios", kind: "Place", role: "Built it in Nassau, the Bahamas", year: 1977 },
+    { title: "The Islander", kind: "Book", role: "Wrote it, his memoir, with Paul Morley", year: 2022 },
+  ],
+  "David Gwinnutt": [
+    { title: "Trojan; Leigh Bowery", kind: "Photo", role: "Photographed them at their Whitechapel flat; now in the National Portrait Gallery", year: 1983 },
+    { title: "The Visitor", kind: "Event", role: "His 1980s and 90s portraits, at the Fine Art Society", year: 2000 },
+    { title: "Before We Were Men", kind: "Event", role: "His first solo display at the National Portrait Gallery", year: 2017 },
+    { title: "The White Camera Diaries", kind: "Book", role: "His book", year: 2017 },
+  ],
+  "Jesse Malin": [
+    { title: "Jesse Malin – The Fine Art of Self Destruction", kind: "Music", role: "His first solo album, produced by Ryan Adams", year: 2002, card: "Music" },
+    { title: "Silver Manhattan", kind: "Play", role: "The off-Broadway musical about his life, with his songs", year: 2026 },
+  ],
+  "John Jesurun": [
+    { title: "Chang in a Void Moon", kind: "Play", role: "Wrote, directed and designed it: a live serial, a new episode every week", year: 1982, card: "Event" },
+    { title: "Deep Sleep", kind: "Play", role: "Wrote and directed it", year: 1986 },
+  ],
+  // Catch-up batch C (19 Dec 2026). Sources: Wikipedia ("Buckingham Nicks", Polydor, 5 Sep 1973, produced by Keith Olsen;
+  // "Go Your Own Way", 20 Dec 1976, written and sung by Lindsey Buckingham; "Tango in the Night", 13 Apr 1987; "Subway (film)",
+  // 10 Apr 1985; "La Femme Nikita (film)", 21 Feb 1990; "Léon: The Professional", 14 Sep 1994; "The Philosophy of Andy Warhol",
+  // 1975, ghostwritten by Pat Hackett and Bob Colacello; "Philippe Starck"; "Juicy Salif", 1990; "The Concert in Central
+  // Park", 19 Sep 1981, out 16 Feb 1982; "The Pervert's Guide to Cinema", 2006; "Over Your Cities Grass Will Grow", Cannes
+  // 2010; "Sarah Burton": creative director of Alexander McQueen 2010-2023, the wedding dress 2011), Rizzoli (Kelly Klein's
+  // Pools 1992, Horse, Pools: Reflections 2012, Photographs by Kelly Klein 2015), Film Fatales (Lola Rocknrolla: Dragzilla
+  // 2002, Homo the Musical), LACMA Unframed 7 Feb 2019 (Paul Monroe: Einstein's on East 7th Street, the Greer Lankton
+  // Archives Museum 2007) and Abramorama (Ron Delsener Presents, the documentary).
+  "Kelly Klein": [
+    { title: "Pools", kind: "Book", role: "Made it: swimming pools around the world", year: 1992 },
+    { title: "Horse", kind: "Book", role: "Made it: horses by great photographers" },
+    { title: "Pools: Reflections", kind: "Book", role: "Made it, twenty years after Pools", year: 2012 },
+    { title: "Photographs by Kelly Klein", kind: "Book", role: "Her own pictures, from 35 years", year: 2015 },
+  ],
+  "Lindsey Buckingham": [
+    { title: "Buckingham Nicks", kind: "Music", role: "The album he made with Stevie Nicks before Fleetwood Mac", year: 1973, card: "Music" },
+    { title: "Fleetwood Mac – 'Go Your Own Way'", kind: "Music", role: "Wrote it and sang it: the band's first US top ten", year: 1976, card: "Music" },
+    { title: "Fleetwood Mac – Tango in the Night", kind: "Music", role: "Guitar, singing and production; he left after it", year: 1987, card: "Music" },
+  ],
+  "Lola Rocknrolla": [
+    { title: "Dragzilla", kind: "Film", role: "Her first film", year: 2002 },
+    { title: "Homo the Musical", kind: "Play", role: "Her musical, off-Broadway" },
+  ],
+  "Luc Besson": [
+    { title: "Subway (1985 film)", kind: "Film", role: "Directed it, with Isabelle Adjani and Christopher Lambert", year: 1985, card: "Film" },
+    { title: "Nikita (1990 film)", kind: "Film", role: "Wrote and directed it, with Anne Parillaud", year: 1990, card: "Film" },
+    { title: "Léon: The Professional", kind: "Film", role: "Wrote and directed it, with Jean Reno, Gary Oldman and Natalie Portman", year: 1994, card: "Film" },
+  ],
+  "Pat Hackett": [
+    { title: "The Philosophy of Andy Warhol", kind: "Book", role: "Wrote it for Warhol with Bob Colacello, from their talks with him", year: 1975 },
+  ],
+  "Paul Monroe": [
+    { title: "Einstein's", kind: "Place", role: "Ran it, the boutique of men's dresses with Greer's dolls in the windows", year: 1982 },
+    { title: "Greer Lankton Archives Museum", kind: "Place", role: "Started it, to keep Greer's work together", year: 2007 },
+  ],
+  "Philippe Starck": [
+    { title: "Juicy Salif", kind: "Art", role: "Designed it for Alessi: the lemon squeezer in MoMA and the Met", year: 1990 },
+  ],
+  "Ron Delsener": [
+    { title: "Simon & Garfunkel – The Concert in Central Park", kind: "Music", role: "Put on the concert, for half a million people on the Great Lawn", year: 1981, card: "Music" },
+    { title: "Ron Delsener Presents", kind: "Film", role: "The documentary about him" },
+  ],
+  "Sarah Burton": [
+    { title: "Alexander McQueen (label)", kind: "Fashion", role: "Creative director after Lee died, to 2023", year: 2010 },
+  ],
+  "Sophie Fiennes": [
+    { title: "The Pervert's Guide to Cinema", kind: "Film", role: "Directed it, with Slavoj Žižek", year: 2006, card: "Film" },
+    { title: "Over Your Cities Grass Will Grow", kind: "Film", role: "Directed it, in Anselm Kiefer's studio at Barjac", year: 2010, card: "Film" },
+  ],
   // Living people baseline, run 16 Dec 2026 (rule 6: a work their page names, without a page yet, gets one on its kind's
   // baseline). Facts: Wikipedia (Romy Haag: Chez Romy Haag in Schöneberg, 1974, sold 1983; Grandmaster Flash: Disco Fever in
   // the Bronx from 1978, The Adventures of Grandmaster Flash on the Wheels of Steel 1981, The Message 1982; John Taylor: The
@@ -1659,6 +1879,8 @@ export const OTHER_WORKS: Record<string, OtherWork[]> = {
   "Al Diaz": [
     { title: "SAMO", kind: "Art", role: "Sprayed the lines with Jean-Michel Basquiat", year: 1978 },
     { title: "Beat Bop", kind: "Music", role: "Percussion on Basquiat's record", year: 1983, card: "Music" },
+    // Catch-up batch B (19 Dec 2026): Wikipedia "Al Diaz (artist)", Howl! Happening's own video of the show's panel.
+    { title: "City of Kings", kind: "Event", role: "His show at Howl! Happening, with a panel of first-generation New York writers", year: 2023 },
   ],
   Rammellzee: [
     { title: "Beat Bop", kind: "Music", role: "Raps it, against K-Rob; Basquiat produced it", year: 1983, card: "Music" },
