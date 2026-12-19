@@ -12,7 +12,7 @@ import { BOOK_FACTS } from "../src/data/library-facts";
 import { libraryShareCover } from "../src/lib/library-share";
 
 const rows = [
-  ...Object.entries(MEMORIAM).map(([slug, m]) => ({ slug, kind: "memoriam", years: `${m.born}–${m.died}`, pic: PERSON_PORTRAITS[slug] })),
+  ...Object.entries(MEMORIAM).map(([slug, m]) => ({ slug, kind: "memoriam", years: m.born ? `${m.born}–${m.died}` : `Died ${m.died}`, pic: PERSON_PORTRAITS[slug] })),
   ...Object.entries(CLUB_PROFILES).map(([slug, c]) => ({ slug, kind: "club", years: `${c.opened}–${c.closed}`, pic: c.portrait })),
   // Living-person pages with a polaroid (Lisa, 27 Nov 2026, "A5"): the kicker is who they are (src/data/role-lines.ts).
   ...Object.keys(PERSON_PROFILES).map((slug) => ({ slug, kind: "person", years: (ROLE_LINES[slug] ?? "Night Fever AFTERPARTY").toUpperCase(), pic: PERSON_PORTRAITS[slug] })),
