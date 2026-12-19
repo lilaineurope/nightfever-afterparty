@@ -6075,6 +6075,6047 @@ export const MEMORIAM: Record<string, Memoriam> = {
     videos: [{ id: "lW0WHc8ZJwo", title: "I Love Lucy - Lucy and Ethel order 700 pounds of beef" }],
     workVideos: { "I Love Lucy": "lW0WHc8ZJwo" },
   },
+  // nancy-reagan - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia "Nancy Reagan" (read 19 Dec 2026); quotes from the episode transcripts.
+  "nancy-reagan": {
+    born: "1921",
+    died: "2016",
+    diedLine: "Died 6 March 2016 in Los Angeles, aged 94",
+    story:
+      "The actress who became First Lady while her husband Ronald Reagan was president, 1981 to 1989. On the show she comes up through Jerry Zipkin, her walker, and through William Norwich, who says society women got her to listen on AIDS.",
+    timeline: [
+      ["1921", "Born Anne Frances Robbins on 6 July in New York"],
+      ["1952", "Marries Ronald Reagan"],
+      ["1981", "First Lady, to 1989; Jerry Zipkin is her walker, as James tells it"],
+      ["2016", "Dies on 6 March in Los Angeles, aged 94"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [
+      { episode: "s04e01", who: "James St. James", time: "00:33:49", context: "James on Jerry Zipkin", quote: "Jerry Zipkin was Nancy Reagan's great walker, if I recall, and Betsy Bloomingdale's. A lot of times, women of a certain age, their husbands did not want to go to these fancy balls. So it was safe to call someone like Jerry Zipkin." },
+      { episode: "s06e08", who: "William Norwich", time: "00:34:18", context: "Society women and AIDS work", quote: "Judy Peabody got through to Mrs. Reagan." },
+    ],
+  },
+  // sharon-tate - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia "Sharon Tate" (read 19 Dec 2026); quotes from the episode transcripts.
+  "sharon-tate": {
+    born: "1943",
+    died: "1969",
+    diedLine: "Killed on 9 August 1969 in Los Angeles, aged 26",
+    story:
+      "The actress and model from Dallas, in Valley of the Dolls, killed in Los Angeles in 1969. On the show she comes up through Miss Guy, who came to a ball as her ghost, as James remembers it.",
+    timeline: [
+      ["1943", "Born on 24 January in Dallas"],
+      ["1967", "Valley of the Dolls"],
+      ["1969", "Killed on 9 August in Los Angeles, aged 26"],
+      ["1980s", "Miss Guy comes to a ball as her ghost, as James remembers it"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [],
+  },
+  // fiorello-la-guardia - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia "Fiorello La Guardia" (read 19 Dec 2026); quotes from the episode transcripts.
+  "fiorello-la-guardia": {
+    born: "1882",
+    died: "1947",
+    diedLine: "Died 20 September 1947, aged 64",
+    story:
+      "The mayor of New York from 1934 to 1945. Rudolf Piper calls him the most repressive of them all, and Elyssa Maxx Goodman tells how he banned drag between 14th and 72nd Street.",
+    timeline: [
+      ["1882", "Born on 11 December in New York"],
+      ["1934", "Becomes mayor of New York, to 1945"],
+      ["1930s", "Bans drag between 14th Street and 72nd Street, as Elyssa Maxx Goodman tells it"],
+      ["1947", "Dies on 20 September in New York, aged 64"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [
+      { episode: "s04e11", who: "Elyssa Maxx Goodman", time: "00:51:23", context: "Drag in the 1930s", quote: "In the mid-1930s, Mayor Fiorello LaGuardia banned drag between 14th Street and 72nd Street. So drag could be above 72nd Street or it could be below 14th Street. So you could still get permits in those locations." },
+    ],
+  },
+  // ruby-lynn-reyner - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia "Ruby Lynn Reyner" (read 19 Dec 2026); quotes from the episode transcripts.
+  "ruby-lynn-reyner": {
+    born: "1948",
+    died: "2024",
+    diedLine: "Died 10 March 2024, aged 76",
+    story:
+      "The star of the Playhouse of the Ridiculous who led the glam rock band Ruby and the Rednecks at Max's Kansas City and CBGB. Jayne County remembers her keeping Burgess Meredith's party guests entertained.",
+    timeline: [
+      ["1948", "Born on 27 January"],
+      ["1970s", "Leads Ruby and the Rednecks at Max's Kansas City and CBGB"],
+      ["1970s", "Keeps Burgess Meredith's party guests busy while Jayne, Jackie and Patti hide in a closet, as Jayne County tells it"],
+      ["2024", "Dies on 10 March, aged 76"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [],
+  },
+  // mickey-ruskin - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia "Mickey Ruskin" (read 19 Dec 2026); quotes from the episode transcripts.
+  "mickey-ruskin": {
+    born: "1933",
+    died: "1983",
+    diedLine: "Died 16 May 1983, aged 50",
+    first: "Mickey",
+    story:
+      "The man who opened Max's Kansas City in 1965 and stood at its door. Jayne County DJed in its first run under him, Dustin Pittman says you had to be accepted by Mickey, and Richard Boch ran the dining room at his last restaurant.",
+    timeline: [
+      ["1933", "Born on 8 May"],
+      ["1965", "Opens Max's Kansas City"],
+      ["1975", "Sells Max's and opens the Lower Manhattan Ocean Club"],
+      ["Early 1980s", "One University Place, his last restaurant; Richard Boch runs the dining room"],
+      ["1983", "Dies on 16 May, aged 50"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [
+      { episode: "s04e05", who: "Dustin Pittman", time: "00:03:46", context: "The door at Max's", quote: "Usually Mickey Ruskin, who was the owner, was at the door. And in the beginning, you had to really be accepted, entrance by Mickey. And especially the back room." },
+      { episode: "s02e11", who: "Richard Boch", time: "00:52:59", context: "After the Mudd Club", quote: "I was working as the dining room manager at One University Place, Mickey Ruskin's last restaurant. Mickey Ruskin was the founder of Max's Kansas City in 1965. And then in '75, when he sold Max's, he opened the Lower Manhattan Ocean Club on Chambers Street, way ahead of his time." },
+      { episode: "s02e02", who: "Jayne County", time: "00:34:41", context: "DJing at Max's", quote: "I was the DJ there during the first run of Max's and the second run of Max's. The first run under Mickey Ruskin and the second run under Tommy Dean. It was kind of a rock and roll DJ. It was a rock disco kind of atmosphere." },
+    ],
+  },
+  // greta-garbo - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia "Greta Garbo" (read 19 Dec 2026); quotes from the episode transcripts.
+  "greta-garbo": {
+    born: "1905",
+    died: "1990",
+    diedLine: "Died 15 April 1990, aged 84",
+    story:
+      "The Swedish film star who left Hollywood at 36 and spent fifty years walking New York alone. James remembers spotting her at the Bloomingdale's perfume counter with Connie Girl.",
+    timeline: [
+      ["1905", "Born Greta Gustafsson on 18 September in Stockholm"],
+      ["1925", "Moves to Hollywood"],
+      ["1941", "Makes her last film, then lives quietly in New York"],
+      ["1980s", "Spotted at the Bloomingdale's perfume counter, as James remembers it"],
+      ["1990", "Dies on 15 April in New York, aged 84"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [
+      { episode: "s02e05", who: "James St. James", time: "00:43:07", context: "James to Connie, on their day at Bloomingdale's", quote: "Don't remember Garbo? Yeah, Garbo was there." },
+      { episode: "s02e06", who: "Michael Schmidt", time: "00:38:58", context: "On Eartha Kitt's love of walking the city", quote: "She really liked it. She was very Garbo-esque in that way." },
+    ],
+  },
+  // richard-lewis - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia "Richard Lewis (comedian)" (read 19 Dec 2026); quotes from the episode transcripts.
+  "richard-lewis": {
+    born: "1947",
+    died: "2024",
+    diedLine: "Died 27 February 2024, aged 76",
+    story:
+      "The comedian of the neurotic 1980s stand-up, and Ann Magnuson's co-star in Anything but Love. Ann says he was at their friend Richard Frank's hospital bed more than anybody.",
+    timeline: [
+      ["1947", "Born on 29 June in Brooklyn"],
+      ["1989", "Anything but Love with Jamie Lee Curtis and Ann Magnuson, to 1992"],
+      ["2024", "Dies on 27 February, aged 76"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [
+      { episode: "s04e10", who: "Ann Magnuson", time: "00:59:58", context: "On Anything but Love", quote: "We laughed so much. And Richard Frank, who played my assistant, he was Juilliard trained. He was a wonderful actor. We became very close, and he died of AIDS, and we all were taking turns at the hospital. And Richard Lewis was there more than anybody sitting there." },
+    ],
+  },
+  // martha-graham - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia "Martha Graham" (read 19 Dec 2026); quotes from the episode transcripts.
+  "martha-graham": {
+    born: "1894",
+    died: "1991",
+    diedLine: "Died 1 April 1991, aged 96",
+    story:
+      "The mother of modern dance, who danced and taught for seventy years. Michelangelo Signorile covered the luncheon for her at Halston's, and she is on James's fantasy dinner-party list.",
+    timeline: [
+      ["1894", "Born on 11 May in Pennsylvania"],
+      ["1926", "Starts her own dance company in New York"],
+      ["1980s", "Guest of honour at a Halston luncheon, as Michelangelo Signorile tells it"],
+      ["1991", "Dies on 1 April in New York, aged 96"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [
+      { episode: "s02e08", who: "Michelangelo Signorile", time: "01:00:02", context: "His column days", quote: "I was covering this, it was a luncheon for Martha Graham at Halston's apartment." },
+    ],
+  },
+  // james-brown - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia "James Brown" (read 19 Dec 2026); quotes from the episode transcripts.
+  "james-brown": {
+    born: "1933",
+    died: "2006",
+    diedLine: "Died 25 December 2006, aged 73",
+    story:
+      "The Godfather of Soul. His records were in every downtown DJ's box, from David Azarch to Anita Sarko, and Richard Boch went uptown to Studio 54 to see him play.",
+    timeline: [
+      ["1933", "Born on 3 May in South Carolina"],
+      ["1965", "Papa's Got a Brand New Bag"],
+      ["1970s", "Plays Studio 54; Richard Boch goes uptown to see him"],
+      ["2006", "Dies on 25 December in Atlanta, aged 73"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [
+      { episode: "s06e03", who: "Johnny Dynell", time: "00:07:21", context: "DJing at the Mudd Club", quote: "Back then, we would play maybe a reggae song followed by James Brown, followed by a disco song, and then Ian Dury and the Blockheads." },
+      { episode: "s02e11", who: "Richard Boch", time: "00:44:13", context: "Going up to Studio 54", quote: "Unless there was like one night James Brown played there, I went for that. But basically I stayed downtown." },
+    ],
+  },
+  // robert-rauschenberg - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia "Robert Rauschenberg" (read 19 Dec 2026); quotes from the episode transcripts.
+  "robert-rauschenberg": {
+    born: "1925",
+    died: "2008",
+    diedLine: "Died 12 May 2008, aged 82",
+    story:
+      "The painter of the Combines, who mixed paint with everyday things. He hung out at One University Place and the Mudd Club, and Nick Egan used his collage style for a Duran Duran cover.",
+    timeline: [
+      ["1925", "Born on 22 October in Texas"],
+      ["1954", "Starts his Combines, to 1964"],
+      ["Late 1970s", "At One University Place and the Mudd Club, as Richard Boch remembers it"],
+      ["2008", "Dies on 12 May in Florida, aged 82"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [
+      { episode: "s05e04", who: "Nick Egan", time: "00:51:48", context: "Designing Duran Duran's cover", quote: "Wedding pictures tend to be kitsch, and so I used the influence of Robert Rauschenberg, the great American pop artist, to sort of put these colours, these things into making them so art." },
+    ],
+  },
+  // francis-renault - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia "Francis Renault" (read 19 Dec 2026); quotes from the episode transcripts.
+  "francis-renault": {
+    born: "1893",
+    died: "1955",
+    diedLine: "Died 29 May 1955 in New York",
+    story:
+      "A drag artist with a career of several decades, one of the first to play Carnegie Hall, in one of its smaller rooms. Elyssa Maxx Goodman says he was influenced by Julian Eltinge and got a two-line New York Times obituary.",
+    timeline: [
+      ["1893", "Born Antonio Auriemma, around 1893"],
+      ["1910s", "Starts performing as a female impersonator in vaudeville"],
+      ["1955", "Dies on 29 May in New York"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [
+      { episode: "s04e11", who: "Elyssa Maxx Goodman", time: "00:23:27", context: "Drag history", quote: "Renault was very much influenced by Julian Eltinge. And Francis Renault is a very interesting person because he had a career in drag for several decades. He was one of the first drag artists to perform at Carnegie Hall, not in the main room, but in one of its smaller theaters." },
+    ],
+  },
+  // mae-west - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia "Mae West" (read 19 Dec 2026); quotes from the episode transcripts.
+  "mae-west": {
+    born: "1893",
+    died: "1980",
+    diedLine: "Died 22 November 1980, aged 87",
+    story:
+      "The actress and playwright of the double entendre. Elyssa Maxx Goodman tells how she started as a male impersonator on Coney Island, borrowed from Bert Savoy and cast Village men in her play The Drag.",
+    timeline: [
+      ["1893", "Born on 17 August in Brooklyn"],
+      ["1900s", "Starts out as a male impersonator on Coney Island, as Elyssa Maxx Goodman tells it"],
+      ["1927", "Her play The Drag"],
+      ["1933", "She Done Him Wrong"],
+      ["1980", "Dies on 22 November in Los Angeles, aged 87"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [
+      { episode: "s04e11", who: "Elyssa Maxx Goodman", time: "00:43:26", context: "Where Mae West came from", quote: "One of the things she did early in her career was she was a male impersonator. One of the first places she performed was on Coney Island, and she performed with these drag artists in dive bar saloon cabaret situations with a young performer named Jimmy Durante. So these were her people. This is what she knew." },
+      { episode: "s04e11", who: "James St. James", time: "00:42:11", context: "James on Bert Savoy", quote: "I think we talked about how Mae West sort of got a lot of it from Bert Savoy, got a lot of who she was and the way she presented herself." },
+    ],
+  },
+  // tomata-du-plenty - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia "Tomata du Plenty" (read 19 Dec 2026); quotes from the episode transcripts.
+  "tomata-du-plenty": {
+    born: "1948",
+    died: "2000",
+    diedLine: "Died 21 August 2000, aged 52",
+    story:
+      "The singer of the Los Angeles electropunk band the Screamers and founder of Seattle's Ze Whiz Kidz. With Gorilla Rose he got Debbie Harry and Chris Stein to come and see Tish & Snooky, which is how the sisters joined Blondie.",
+    timeline: [
+      ["1948", "Born David Harrigan on 28 May"],
+      ["1970s", "Brings Debbie Harry and Chris Stein to see Tish & Snooky, as the sisters tell it"],
+      ["1977", "The Screamers in Los Angeles"],
+      ["2000", "Dies on 21 August, aged 52"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [],
+  },
+  // peter-allen - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia "Peter Allen (musician)" (read 19 Dec 2026); quotes from the episode transcripts.
+  "peter-allen": {
+    born: "1944",
+    died: "1992",
+    diedLine: "Died 18 June 1992 in San Diego, aged 48",
+    story:
+      "The Australian songwriter and showman, Liza Minnelli's first husband. Michael Musto saw him dancing shirtless at the Roxy, though he wouldn't come out on the record.",
+    timeline: [
+      ["1944", "Born on 10 February in Australia"],
+      ["1967", "Marries Liza Minnelli"],
+      ["1980s", "Dances shirtless at the Roxy, as Michael Musto remembers it"],
+      ["1992", "Dies on 18 June in San Diego, aged 48"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [
+      { episode: "s01e02", who: "Michael Musto", time: "00:25:54", context: "Coming out in the columns", quote: "I would see Peter Allen... He would be at the Roxy dancing around with his shirt off. And then it became like dominoes once the first person came out." },
+    ],
+  },
+  // tom-of-finland - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia "Tom of Finland" (read 19 Dec 2026); quotes from the episode transcripts.
+  "tom-of-finland": {
+    born: "1920",
+    died: "1991",
+    diedLine: "Died 7 November 1991, aged 71",
+    story:
+      "The Finnish artist whose drawings of leathermen and truckers shaped gay culture. On the show his name stands for the hardcore Chelsea crowd and for the trucker look.",
+    timeline: [
+      ["1920", "Born Touko Laaksonen on 8 May in Finland"],
+      ["1957", "First drawings published in the US as Tom of Finland"],
+      ["1991", "Dies on 7 November in Helsinki, aged 71"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [
+      { episode: "s06e05", who: "Nora Burns", time: "00:13:37", context: "On David's looks", quote: "He cosplayed, you know, like a trucker. He was a Tom of Finland." },
+    ],
+  },
+  // derek-jarman - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia "Derek Jarman" (read 19 Dec 2026); quotes from the episode transcripts.
+  "derek-jarman": {
+    born: "1942",
+    died: "1994",
+    diedLine: "Died 19 February 1994, aged 52",
+    story:
+      "The English painter and film-maker of new queer cinema and the punk film Jubilee, which Jayne County is in.",
+    timeline: [
+      ["1942", "Born on 31 January in England"],
+      ["1978", "Jubilee, with Jayne County"],
+      ["1986", "Caravaggio"],
+      ["1994", "Dies on 19 February in London, aged 52"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [
+      { episode: "s02e02", who: "Jayne County", time: "00:51:08", context: "Being in Jubilee", quote: "Derek Jarman. Yeah, Derek Jarman's Jubilee. Very punk rock, a very famous punk rock movie." },
+    ],
+  },
+  // pete-burns - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia "Pete Burns" (read 19 Dec 2026); quotes from the episode transcripts.
+  "pete-burns": {
+    born: "1959",
+    died: "2016",
+    diedLine: "Died 23 October 2016, aged 57",
+    story:
+      "The Liverpool singer of Dead or Alive. As a teenager he sat in the front row whenever Jayne County played Liverpool, and James met him at the Party Monster premiere party.",
+    timeline: [
+      ["1959", "Born on 5 August in England"],
+      ["1970s", "In the front row whenever Jayne County plays Liverpool, as she tells it"],
+      ["1980", "Forms Dead or Alive"],
+      ["1985", "You Spin Me Round (Like a Record)"],
+      ["2016", "Dies on 23 October in London, aged 57"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [
+      { episode: "s02e02", who: "Jayne County", time: "00:53:20", context: "Her fans in Liverpool", quote: "In Liverpool, there was a bunch of teenagers. Pete Burns was a big fan. And he hung out. And he sat on the front row. Every time I played Liverpool, Pete Burns came to see me. And Holly Johnson too." },
+    ],
+  },
+  // re-gine - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia "Regine" (read 19 Dec 2026); Wikipedia "Régine (singer)"; quotes from the episode transcripts.
+  "re-gine": {
+    born: "1929",
+    died: "2022",
+    diedLine: "Died 1 May 2022 in Paris, aged 92",
+    story:
+      "The queen of the night, with clubs from Paris to Rio and Régine's in New York. Nikki Haskell says their friendship was on and off, more on than off.",
+    timeline: [
+      ["1929", "Born Regina Zylberberg on 26 December in Belgium"],
+      ["1950s", "Runs her first clubs in Paris"],
+      ["1976", "Opens Régine's in New York"],
+      ["2022", "Dies on 1 May in Paris, aged 92"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [
+      { episode: "s02e04", who: "Nikki Haskell", time: "00:45:32", context: "Nikki on Régine", quote: "I had sort of a strange relationship with Regine. When she first opened, I was there every night. I used to go to Paris all the time. Jimmy'z was one of my favorite in Monte Carlo. I mean, that's one of the great discotheques of all times." },
+      { episode: "s02e04", who: "James St. James", time: "00:44:48", context: "James's first job", quote: "My first job as a student, out of school, was working in Régine's in London." },
+    ],
+  },
+  // john-f-kennedy-jr - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia "John F. Kennedy Jr." (read 19 Dec 2026); quotes from the episode transcripts.
+  "john-f-kennedy-jr": {
+    born: "1960",
+    died: "1999",
+    diedLine: "Died 16 July 1999 in a plane crash off Martha's Vineyard, aged 38",
+    story:
+      "The son of President Kennedy and Jacqueline Kennedy Onassis, a lawyer who started the magazine George. On the show he turns up at Squeezebox, at the Palladium and at Patricia Field's shop.",
+    timeline: [
+      ["1960", "Born on 25 November in Washington"],
+      ["1990s", "Comes to Squeezebox one night, as Miss Guy and Michael Schmidt remember it"],
+      ["1995", "Starts George magazine"],
+      ["1999", "Dies on 16 July in a plane crash, aged 38"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [
+      { episode: "s02e06", who: "Michael Schmidt", time: "00:57:36", context: "Squeezebox", quote: "One night I was standing there and I'd turn around, I'd bump into this guy. I look up and I say, excuse me, and it was John Kennedy Jr. You would just turn around and there would be like, oh, there's Veruschka." },
+      { episode: "s03e10", who: "Miss Guy", time: "00:40:53", context: "Squeezebox", quote: "Crazy celebrities started coming, like Mick Jagger. Well, he only came once. But Veruschka came. JFK Jr. came one night." },
+    ],
+  },
+  // phil-donahue - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia "Phil Donahue" (read 19 Dec 2026); quotes from the episode transcripts.
+  "phil-donahue": {
+    born: "1935",
+    died: "2024",
+    diedLine: "Died 18 August 2024, aged 88",
+    story:
+      "The talk-show host who gave the studio audience the microphone. The Club Kids did his show, and James says he refused to speak to them afterwards.",
+    timeline: [
+      ["1935", "Born on 21 December in Cleveland"],
+      ["1967", "The Phil Donahue Show starts"],
+      ["1990s", "The Club Kids on Donahue, with Jenny Talia and Michael Alig"],
+      ["2024", "Dies on 18 August, aged 88"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [
+      { episode: "s02e07", who: "James St. James", time: "00:11:26", context: "The Club Kids on Donahue", quote: "One of the highlights of the Phil Donahue show, when the audience started turning against us, was when Phil said to you, Jenny, are you drug free? And Michael said, yes, all of Jenny's drugs are for free. And the audience started booing. And from that moment on, we lost everybody." },
+      { episode: "s02e07", who: "James St. James", time: "00:11:57", context: "After the show", quote: "The director came backstage afterwards and said it was the first time in the 30-year history of Phil Donahue that he did not go backstage and thank everybody for coming. He hated us that much." },
+    ],
+  },
+  // allen-ginsberg - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia "Allen Ginsberg" (read 19 Dec 2026); quotes from the episode transcripts.
+  "allen-ginsberg": {
+    born: "1926",
+    died: "1997",
+    diedLine: "Died 5 April 1997, aged 70",
+    story:
+      "The Beat poet of Howl. He came to the Mudd Club to see William Burroughs read, and several other times, as Richard Boch remembers it.",
+    timeline: [
+      ["1926", "Born on 3 June in New Jersey"],
+      ["1956", "Howl"],
+      ["Late 1970s", "At the Mudd Club for Burroughs's reading, with Peter Orlovsky"],
+      ["1997", "Dies on 5 April in New York, aged 70"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [
+      { episode: "s02e11", who: "Richard Boch", time: "00:31:03", context: "Readings at the Mudd Club", quote: "William Burroughs did a reading at the Mudd Club and Ginsberg and Peter Orlovsky, his boyfriend, were there to see that. And Allen had come to the Mudd Club several other times, as did Gregory Corso, one of the other beats." },
+    ],
+  },
+  // nancy-mitford - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia "Nancy Mitford" (read 19 Dec 2026); quotes from the episode transcripts.
+  "nancy-mitford": {
+    born: "1904",
+    died: "1973",
+    diedLine: "Died 30 June 1973, aged 68",
+    story:
+      "The novelist of The Pursuit of Love and Love in a Cold Climate, eldest of the six Mitford sisters and Daphne Guinness's great-aunt.",
+    timeline: [
+      ["1904", "Born on 28 November in London"],
+      ["1945", "The Pursuit of Love"],
+      ["1949", "Love in a Cold Climate"],
+      ["1973", "Dies on 30 June in Versailles, aged 68"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [
+      { episode: "s04e01", who: "Daphne Guinness", time: "00:24:10", context: "Her great-aunt", quote: "She was an extraordinary woman. Nancy died in, I think, 1973, so I probably only met her as a very tiny person." },
+    ],
+  },
+  // jerry-zipkin - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia "Jerry Zipkin" (read 19 Dec 2026); quotes from the episode transcripts.
+  "jerry-zipkin": {
+    born: "1914",
+    died: "1995",
+    diedLine: "Died 8 June 1995, aged 80",
+    story:
+      "The society walker who escorted Nancy Reagan and Betsy Bloomingdale to the balls. Daphne Guinness thinks he got her onto the Best Dressed list.",
+    timeline: [
+      ["1914", "Born on 18 December in New York"],
+      ["1980s", "Nancy Reagan's walker"],
+      ["1995", "Dies on 8 June, aged 80"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [
+      { episode: "s04e01", who: "James St. James", time: "00:33:29", context: "Daphne names him", quote: "Oh my god, Jerry Zipkin, I have not heard that name in twenty five years." },
+      { episode: "s04e01", who: "James St. James", time: "00:33:49", context: "What a walker was", quote: "Jerry Zipkin was Nancy Reagan's great walker, if I recall, and Betsy Bloomingdale's. A lot of times, women of a certain age, their husbands did not want to go to these fancy balls. So it was safe to call someone like Jerry Zipkin." },
+    ],
+  },
+  // eileen-ford - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia "Eileen Ford" (read 19 Dec 2026); quotes from the episode transcripts.
+  "eileen-ford": {
+    born: "1922",
+    died: "2014",
+    diedLine: "Died 9 July 2014, aged 92",
+    story:
+      "The founder, with her husband Jerry, of Ford Models. She saw Bebe Buell's pictures and brought her to New York.",
+    timeline: [
+      ["1922", "Born on 25 March in New York"],
+      ["1946", "Starts Ford Models with Jerry Ford"],
+      ["1970s", "Brings Bebe Buell to New York, as Bebe tells it"],
+      ["2014", "Dies on 9 July, aged 92"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [
+      { episode: "s04e03", who: "Bebe Buell", time: "00:09:54", context: "Coming to New York", quote: "I got to New York because Eileen responded to the photographs and she wanted to meet me immediately." },
+    ],
+  },
+  // gene-malin - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia "Gene Malin" (read 19 Dec 2026); quotes from the episode transcripts.
+  "gene-malin": {
+    born: "1908",
+    died: "1933",
+    diedLine: "Died 10 August 1933, aged 25",
+    story:
+      "One of the kings of the pansy craze, among the first openly gay performers of the speakeasy years. Elyssa Maxx Goodman tells how he went from drag to a tuxedo and was brought uptown.",
+    timeline: [
+      ["1908", "Born on 30 June in New York"],
+      ["1930", "King of the pansy craze in the speakeasies"],
+      ["1933", "Dies on 10 August, aged 25"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [
+      { episode: "s04e11", who: "Elyssa Maxx Goodman", time: "00:25:14", context: "The pansy craze", quote: "The pansy craze was born in queer spaces and then was carried uptown, to the high society mainstream straight spaces. And one of the kings of the pansy craze was a performer named Gene Malin. And Gene had actually started doing drag, but then transitioned into what became known as pansy performance." },
+    ],
+  },
+  // prince - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia "Prince (musician)" (read 19 Dec 2026); quotes from the episode transcripts.
+  "prince": {
+    born: "1958",
+    died: "2016",
+    diedLine: "Died 21 April 2016, aged 57",
+    story:
+      "The singer, songwriter and guitarist from Minneapolis. A regular at Nell's, he performed at Peter Gatien's clubs and came to the World the night Screamin' Rachael sang there.",
+    timeline: [
+      ["1958", "Born on 7 June in Minneapolis"],
+      ["1984", "Purple Rain"],
+      ["1980s", "A regular at Nell's, as James tells it; he plays there once"],
+      ["2016", "Dies on 21 April in Minnesota, aged 57"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [
+      { episode: "s01e04", who: "James St. James", time: "00:55:42", context: "Who performed at Peter's clubs", quote: "Prince performed, Red Hot Chili Peppers..." },
+    ],
+  },
+  // gloria-vanderbilt - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia "Gloria Vanderbilt" (read 19 Dec 2026); quotes from the episode transcripts.
+  "gloria-vanderbilt": {
+    born: "1924",
+    died: "2019",
+    diedLine: "Died 17 June 2019, aged 95",
+    story:
+      "The heiress, artist and designer of the jeans. Joey Arias sold her stretch jeans at Fiorucci, and months later came her own.",
+    timeline: [
+      ["1924", "Born on 20 February in New York"],
+      ["1934", "The custody trial over her"],
+      ["1970s", "Joey Arias sells her stretch jeans at Fiorucci, as he tells it"],
+      ["1976", "Her own designer jeans"],
+      ["2019", "Dies on 17 June in New York, aged 95"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [
+      { episode: "s01e10", who: "Joey Arias", time: "00:12:10", context: "Working at Fiorucci", quote: "And also Gloria Vanderbilt. I showed her the stretch jeans that were brand new. And she was like, oh, stretch jeans? So I sold her 15 pairs of them. But six months later, Gloria Vanderbilt in her new stretch jeans." },
+    ],
+  },
+  // elvis-presley - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia "Elvis Presley" (read 19 Dec 2026); quotes from the episode transcripts.
+  "elvis-presley": {
+    born: "1935",
+    died: "1977",
+    diedLine: "Died 16 August 1977, aged 42",
+    story:
+      "The King of Rock and Roll. Joey Arias and Klaus Nomi bonded over him and Maria Callas the day they met.",
+    timeline: [
+      ["1935", "Born on 8 January in Mississippi"],
+      ["1956", "Heartbreak Hotel"],
+      ["1977", "Dies on 16 August in Memphis, aged 42"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [
+      { episode: "s01e10", who: "Joey Arias", time: "00:17:52", context: "Meeting Klaus Nomi", quote: "He was talking about opera and what he was doing. I love Maria Callas and Elvis Presley. And it was that day that we literally bonded and never stopped talking." },
+    ],
+  },
+  // burgess-meredith - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia "Burgess Meredith" (read 19 Dec 2026); quotes from the episode transcripts.
+  "burgess-meredith": {
+    born: "1907",
+    died: "1997",
+    diedLine: "Died 9 September 1997, aged 89",
+    story:
+      "The actor who was the Penguin on Batman and Mickey in Rocky. In the late 1960s he threw a party that wanted freaks to entertain the guests, and Jayne County went.",
+    timeline: [
+      ["1907", "Born on 16 November in Cleveland"],
+      ["1966", "The Penguin on Batman"],
+      ["Late 1960s", "Jayne County and friends go to his party, as she tells it"],
+      ["1976", "Mickey in Rocky"],
+      ["1997", "Dies on 9 September in California, aged 89"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [
+      { episode: "s02e02", who: "Jayne County", time: "00:02:42", context: "James asks about the party", quote: "We heard about this party that Burgess Meredith threw. They knew we were coming. Basically, they wanted a bunch of freaks to come and entertain them. So we were the freaks and we accepted that." },
+    ],
+  },
+  // mick-ronson - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia "Mick Ronson" (read 19 Dec 2026); quotes from the episode transcripts.
+  "mick-ronson": {
+    born: "1946",
+    died: "1993",
+    diedLine: "Died 29 April 1993, aged 46",
+    story:
+      "David Bowie's guitarist in the Spiders from Mars, and a producer. He was meant to produce Jayne County in London, and his wife Suzi Ronson styled Bowie, as Bebe Buell points out.",
+    timeline: [
+      ["1946", "Born on 26 May in Hull"],
+      ["1972", "The Spiders from Mars with David Bowie"],
+      ["1970s", "Set to produce Jayne County in London after Wayne at the Trucks; it is called off"],
+      ["1993", "Dies on 29 April in London, aged 46"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [
+      { episode: "s04e03", who: "Bebe Buell", time: "00:25:15", context: "Who made Bowie's look", quote: "There's a lot of people that get overlooked when it comes to his look, like Suzi Ronson, for instance, who was Mick Ronson's wife, but she was also his stylist." },
+    ],
+  },
+  // ferdinand-marcos - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia "Ferdinand Marcos" (read 19 Dec 2026); quotes from the episode transcripts.
+  "ferdinand-marcos": {
+    born: "1917",
+    died: "1989",
+    diedLine: "Died 28 September 1989, aged 72",
+    story:
+      "The president of the Philippines from 1965 to 1986, who ruled under martial law. Nikki Haskell, who became close to his wife Imelda, says he asked why she only ever wanted to interview Imelda.",
+    timeline: [
+      ["1917", "Born on 11 September in the Philippines"],
+      ["1965", "Becomes president of the Philippines"],
+      ["1972", "Martial law, to 1981"],
+      ["1986", "Leaves the country after the People Power revolution"],
+      ["1989", "Dies on 28 September in Honolulu, aged 72"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [],
+  },
+  // margaux-hemingway - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia "Margaux Hemingway" (read 19 Dec 2026); quotes from the episode transcripts.
+  "margaux-hemingway": {
+    born: "1954",
+    died: "1996",
+    diedLine: "Died 1 July 1996, aged 42",
+    story:
+      "The supermodel and actress, granddaughter of Ernest Hemingway. She was at Studio 54's opening night, at the Hurrah party and at Nikki Haskell's Stringfellows birthday.",
+    timeline: [
+      ["1954", "Born on 16 February in Portland, Oregon"],
+      ["1975", "The first million-dollar model contract, for Fabergé's Babe"],
+      ["1977", "At Studio 54's opening night, as Nikki Haskell remembers it"],
+      ["1996", "Dies on 1 July in Santa Monica, aged 42"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [
+      { episode: "s02e04", who: "Nikki Haskell", time: "00:14:48", context: "Studio 54's opening night", quote: "And Margaux Hemingway and maybe another hundred people. And I was there when they dropped the first record." },
+    ],
+  },
+  // swifty-lazar - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia "Irving Paul Lazar" (read 19 Dec 2026); quotes from the episode transcripts.
+  "swifty-lazar": {
+    born: "1907",
+    died: "1993",
+    diedLine: "Died 30 December 1993, aged 86",
+    story:
+      "The Hollywood agent and dealmaker whose Oscar parties were the place to be. Nikki Haskell went with Allan Carr, and Larry Tee jokes that Los Angeles needs a new Swifty Lazar: him.",
+    timeline: [
+      ["1907", "Born Samuel Lazar on 28 March in New York"],
+      ["1960s", "His Oscar-night parties start"],
+      ["1993", "Dies on 30 December in Beverly Hills, aged 86"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [
+      { episode: "s02e04", who: "Nikki Haskell", time: "00:42:48", context: "On Allan Carr", quote: "I miss him to death. And I used to go with him to Swifty's party. I'm not saying I went to every party with him, but I went to a lot of them." },
+      { episode: "s03e08", who: "Larry Tee", time: "00:01:26", context: "Larry on living in Los Angeles", quote: "Swifty Lazar passed away, and I just thought there must be an opening for a Swifty Lazar in Los Angeles. Me, I am the one. Me." },
+    ],
+  },
+  // larry-kramer - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia "Larry Kramer" (read 19 Dec 2026); quotes from the episode transcripts.
+  "larry-kramer": {
+    born: "1935",
+    died: "2020",
+    diedLine: "Died 27 May 2020, aged 84",
+    story:
+      "The playwright of The Normal Heart, who started Gay Men's Health Crisis and ACT UP. Michelangelo Signorile says even Larry wouldn't go on the record for one of his outing stories.",
+    timeline: [
+      ["1935", "Born on 25 June in Connecticut"],
+      ["1982", "Starts Gay Men's Health Crisis with friends"],
+      ["1985", "The Normal Heart"],
+      ["1987", "Starts ACT UP"],
+      ["2020", "Dies on 27 May in New York, aged 84"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [],
+  },
+  // natalie-schafer - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia "Natalie Schafer" (read 19 Dec 2026); quotes from the episode transcripts.
+  "natalie-schafer": {
+    born: "1900",
+    died: "1991",
+    diedLine: "Died 10 April 1991, aged 90",
+    story:
+      "The actress who played Lovey Howell on Gilligan's Island. As James tells it, everyone at a Halston luncheon lost it when she rang the doorbell.",
+    timeline: [
+      ["1900", "Born on 5 November in New Jersey"],
+      ["1964", "Lovey Howell on Gilligan's Island, to 1967"],
+      ["1980s", "Rings the doorbell at Halston's luncheon, as James tells it"],
+      ["1991", "Dies on 10 April in Los Angeles, aged 90"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [
+      { episode: "s02e08", who: "James St. James", time: "01:00:07", context: "The Halston luncheon", quote: "That fabulous white apartment. The doorbell rings, and it's Natalie Schafer, who played Lovey Howell on Gilligan's Island. And Bianca and Liza and Andy lose their shit because Lovey Howell has joined them." },
+    ],
+  },
+  // sid-vicious - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia "Sid Vicious" (read 19 Dec 2026); quotes from the episode transcripts.
+  "sid-vicious": {
+    born: "1957",
+    died: "1979",
+    diedLine: "Died 2 February 1979, aged 21",
+    story:
+      "The second bassist of the Sex Pistols, who died in New York at 21. Man Parrish says Sid showed him chords in the hotel, and he ended up wherever Iggy Pop and Mick Jagger did.",
+    timeline: [
+      ["1957", "Born on 10 May in London"],
+      ["1977", "Joins the Sex Pistols"],
+      ["1978", "Moves to New York with Nancy Spungen"],
+      ["1979", "Dies on 2 February in New York, aged 21"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [],
+  },
+  // marianne-faithfull - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia "Marianne Faithfull" (read 19 Dec 2026); quotes from the episode transcripts.
+  "marianne-faithfull": {
+    born: "1946",
+    died: "2025",
+    diedLine: "Died 30 January 2025, aged 78",
+    story:
+      "The singer of As Tears Go By and Broken English. Her Mudd Club night after Broken English drew crowds from nine; as James and Richard Boch tell it, she didn't last the set.",
+    timeline: [
+      ["1946", "Born on 29 December in London"],
+      ["1964", "As Tears Go By"],
+      ["1979", "Broken English; her Mudd Club night"],
+      ["2025", "Dies on 30 January in London, aged 78"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [
+      { episode: "s06e03", who: "Johnny Dynell", time: "00:30:07", context: "The Mudd Club crowd", quote: "Mudd Club was kind of dark, a little bit scary. You know, Marianne Faithfull, Nico." },
+      { episode: "s04e03", who: "James St. James", time: "00:03:36", context: "James to Bebe Buell", quote: "There were other women of the time like Anita Pallenberg, Marianne Faithfull, Jerry Hall, Pattie Boyd, that maybe you fit in more with." },
+    ],
+  },
+  // kenneth-anger - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia "Kenneth Anger" (read 19 Dec 2026); quotes from the episode transcripts.
+  "kenneth-anger": {
+    born: "1927",
+    died: "2023",
+    diedLine: "Died 11 May 2023, aged 96",
+    story:
+      "The underground film-maker of Scorpio Rising and Hollywood Babylon. He gave a film show at the Mudd Club, and at the Pyramid he wanted the dance floor silenced for Scorpio Rising, as Trey Speegle tells it.",
+    timeline: [
+      ["1927", "Born on 3 February in California"],
+      ["1963", "Scorpio Rising"],
+      ["1980s", "Shows Scorpio Rising at Straight to Hell Night at the Pyramid"],
+      ["2023", "Dies on 11 May, aged 96"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [
+      { episode: "s04e07", who: "Trey Speegle", time: "00:20:31", context: "Straight to Hell Night at the Pyramid", quote: "So Kenneth Anger brought Scorpio Rising. He wanted to show Scorpio Rising, which is 45 minutes. So he wanted to turn the music off on the dance floor and show a movie for 45 minutes. And I was like, it's not my club, but we kind of can't do that. So I think we compromised and we showed the movie." },
+      { episode: "s02e11", who: "Richard Boch", time: "00:55:51", context: "The Mudd Club", quote: "We had William Burroughs there, we had Kenneth Anger do a film presentation there. We had serious people. We had artists that I studied when I was in school." },
+    ],
+  },
+  // kansai-yamamoto - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia (read 19 Dec 2026); Wikipedia "Kansai Yamamoto"; quotes from the episode transcripts.
+  "kansai-yamamoto": {
+    born: "1944",
+    died: "2020",
+    diedLine: "Died 21 July 2020 in Tokyo, aged 76",
+    story:
+      "The Japanese designer who dressed David Bowie as Ziggy Stardust. Man Parrish's dancers wore his graffiti jackets, and Man wore his corduroy jumpsuit.",
+    timeline: [
+      ["1944", "Born on 8 February in Yokohama"],
+      ["1971", "His first show in London"],
+      ["1973", "Costumes for David Bowie's Ziggy Stardust tour"],
+      ["1980s", "Man Parrish's dancers wear his graffiti jackets"],
+      ["2020", "Dies on 21 July in Tokyo, aged 76"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [
+      { episode: "s03e04", who: "Man Parrish", time: "00:49:41", context: "Watching his old video", quote: "I had a Kansai Yamamoto jumpsuit, which is thick corduroy. We were into Star Wars and Dark Crystal." },
+    ],
+  },
+  // farrah-fawcett - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia (read 19 Dec 2026); Wikipedia "Farrah Fawcett"; quotes from the episode transcripts.
+  "farrah-fawcett": {
+    born: "1947",
+    died: "2009",
+    diedLine: "Died 25 June 2009 in Santa Monica, aged 62",
+    story:
+      "The star of Charlie's Angels and its poster. Steve Rubell brought her to Area, and Lil' Kenny says she signed his bootleg Charlie's Angels T-shirts in the back of Pat Field's store.",
+    timeline: [
+      ["1947", "Born on 2 February in Texas"],
+      ["1976", "Charlie's Angels and the red swimsuit poster"],
+      ["1980s", "At Area with Steve Rubell, as Eric Goode tells it"],
+      ["2009", "Dies on 25 June in Santa Monica, aged 62"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [
+      { episode: "s06e10", who: "Kenneth Hash aka Lil' Kenny", time: "00:17:00", context: "Working at Patricia Field's", quote: "One day, Farrah Fawcett came into Pat's store and I had bootleg T-shirts, little tiny T-shirts from Charlie's Angels, and she told me that I own the rights to that and I'm not getting paid. So I gave her a Sharpie. And she went into the hair salon in the back and signed all the T-shirts, and we went through two dozen T-shirts in this store." },
+      { episode: "s03e06", who: "Eric Goode", time: "00:22:05", context: "Steve Rubell at Area", quote: "I felt like Steve Rubell was my head of PR, because he brought everyone down to Area: Farrah Fawcett and Andy Warhol and Ryan O'Neal." },
+    ],
+  },
+  // francesco-scavullo - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia (read 19 Dec 2026); Wikipedia "Francesco Scavullo"; quotes from the episode transcripts.
+  "francesco-scavullo": {
+    born: "1921",
+    died: "2004",
+    diedLine: "Died 6 January 2004 in New York, aged 82",
+    story:
+      "The fashion photographer of decades of Cosmopolitan covers. Lauren Ezersky's first Behind the Velvet Ropes interview was with him, and Mickey Boardman applied to intern at his studio.",
+    timeline: [
+      ["1921", "Born on 16 January in Staten Island"],
+      ["1965", "Starts shooting the Cosmopolitan covers"],
+      ["1990s", "Lauren Ezersky's first Behind the Velvet Ropes interview"],
+      ["2004", "Dies on 6 January in New York, aged 82"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [],
+  },
+  // marcel-duchamp - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia "Marcel Duchamp" (read 19 Dec 2026); quotes from the episode transcripts.
+  "marcel-duchamp": {
+    born: "1887",
+    died: "1968",
+    diedLine: "Died 2 October 1968, aged 81",
+    story:
+      "The artist of the readymades, who spent his last 25 years in New York. His Rrose Sélavy pictures with Man Ray inspired Christopher Makos's pictures of Andy Warhol in drag.",
+    timeline: [
+      ["1887", "Born on 28 July in France"],
+      ["1917", "Fountain"],
+      ["1921", "Rrose Sélavy, photographed by Man Ray"],
+      ["1968", "Dies on 2 October in France, aged 81"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [
+      { episode: "s05e06", who: "Christopher Makos", time: "00:30:36", context: "His Altered Image pictures of Andy", quote: "They're based on the collaboration of Marcel Duchamp and Man Ray from 1921, which was called Rrose Sélavy. There's nothing more surreal than a drag queen." },
+    ],
+  },
+  // george-michael - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia "George Michael" (read 19 Dec 2026); quotes from the episode transcripts.
+  "george-michael": {
+    born: "1963",
+    died: "2016",
+    diedLine: "Died 25 December 2016, aged 53",
+    story:
+      "The singer of Wham! and Faith. Larry Tee saw him in the Limelight chapel, and Richie Rich turned down three days on his Too Funky video to keep his salon job.",
+    timeline: [
+      ["1963", "Born on 25 June in London"],
+      ["1987", "Faith"],
+      ["1992", "Too Funky; Richie Rich turns down the video shoot, as he tells it"],
+      ["2016", "Dies on 25 December in England, aged 53"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [],
+  },
+  // deborah-cavendish-duchess-of-devonshire - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia "Deborah Cavendish, Duchess of Devonshire" (read 19 Dec 2026); quotes from the episode transcripts.
+  "deborah-cavendish-duchess-of-devonshire": {
+    born: "1920",
+    died: "2014",
+    diedLine: "Died 24 September 2014, aged 94",
+    first: "Debo",
+    story:
+      "The youngest of the six Mitford sisters, Duchess of Devonshire and mistress of Chatsworth, and Daphne Guinness's great-aunt Debo.",
+    timeline: [
+      ["1920", "Born on 31 March in England"],
+      ["1950", "Becomes Duchess of Devonshire; later opens Chatsworth to the public"],
+      ["2014", "Dies on 24 September, aged 94"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [
+      { episode: "s04e01", who: "James St. James", time: "00:23:58", context: "James to Daphne", quote: "Did you know your other aunt, Debo, the Duchess of Devonshire? And you went to Chatsworth and fed the chickens? Because she's an extraordinary woman." },
+    ],
+  },
+  // jessica-mitford - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia "Jessica Mitford" (read 19 Dec 2026); quotes from the episode transcripts.
+  "jessica-mitford": {
+    born: "1917",
+    died: "1996",
+    diedLine: "Died 23 July 1996, aged 78",
+    first: "Decca",
+    story:
+      "The Mitford sister who became a communist and moved to America, author of Hons and Rebels and The American Way of Death. Daphne Guinness met her aunt Decca once.",
+    timeline: [
+      ["1917", "Born on 11 September in England"],
+      ["1960", "Hons and Rebels"],
+      ["1963", "The American Way of Death"],
+      ["1996", "Dies on 23 July in California, aged 78"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [
+      { episode: "s04e01", who: "James St. James", time: "00:29:31", context: "The Mitford sisters", quote: "There was Diana who was fascist, Jessica who became communist, Debo, who was the duchess, Nancy the writer, Pamela, the sort of homebody, and then Unity." },
+    ],
+  },
+  // walter-guinness-1st-baron-moyne - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia "Walter Guinness, 1st Baron Moyne" (read 19 Dec 2026); quotes from the episode transcripts.
+  "walter-guinness-1st-baron-moyne": {
+    born: "1880",
+    died: "1944",
+    diedLine: "Killed on 6 November 1944 in Cairo, aged 64",
+    first: "Lord Moyne",
+    story:
+      "The British politician and businessman, Daphne Guinness's great-grandfather. He was the British minister in the Middle East when he was killed in Cairo in 1944.",
+    timeline: [
+      ["1880", "Born on 29 March in Dublin"],
+      ["1932", "Becomes Lord Moyne"],
+      ["1944", "Killed on 6 November in Cairo, aged 64"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [],
+  },
+  // anna-piaggi - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia "Anna Piaggi" (read 19 Dec 2026); quotes from the episode transcripts.
+  "anna-piaggi": {
+    born: "1931",
+    died: "2012",
+    diedLine: "Died 7 August 2012, aged 81",
+    story:
+      "The Italian fashion writer of the blue hair and the hats, one of the great characters Lauren Ezersky misses and James always looked up to.",
+    timeline: [
+      ["1931", "Born on 22 March in Milan"],
+      ["1988", "Her Doppie Pagine pages in Vogue Italia start"],
+      ["2012", "Dies on 7 August in Milan, aged 81"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [
+      { episode: "s04e01", who: "James St. James", time: "00:45:39", context: "Fashion independents", quote: "There's so many fashion independents out there. We've lost Anna Piaggi, who was someone that I always used to love. And Isabella Blow, so many people like that." },
+      { episode: "s04e06", who: "Lauren Ezersky", time: "00:11:50", context: "James asks where the characters are", quote: "Oh, Anna Piaggi. Oh, gosh, I miss it." },
+    ],
+  },
+  // levon-helm - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia "Levon Helm" (read 19 Dec 2026); quotes from the episode transcripts.
+  "levon-helm": {
+    born: "1940",
+    died: "2012",
+    diedLine: "Died 19 April 2012, aged 71",
+    story:
+      "The drummer and one of the singers of The Band. Bebe Buell says that when she was stranded at the Riot House in Los Angeles in 1974, it was Levon Helm who paid for her room.",
+    timeline: [
+      ["1940", "Born on 26 May in Arkansas"],
+      ["1968", "Music from Big Pink with The Band"],
+      ["1974", "Pays for Bebe Buell's room at the Riot House, as she tells it"],
+      ["2012", "Dies on 19 April in New York, aged 71"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [
+      { episode: "s04e03", who: "Bebe Buell", time: "00:52:09", context: "Stranded at the Riot House in 1974", quote: "No, Levon Helm paid for my room." },
+    ],
+  },
+  // annie-hindle - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia "Annie Hindle" (read 19 Dec 2026); quotes from the episode transcripts.
+  "annie-hindle": {
+    born: "1840s",
+    died: "1904",
+    diedLine: "Died 1904",
+    story:
+      "One of the first male impersonators on the American stage. She came to New York from England in 1868 and played in solo acts and minstrel shows until 1886. Elyssa Maxx Goodman names her with Ella Wesner as the drag kings of the 19th century.",
+    timeline: [
+      ["1840s", "Born in England"],
+      ["1868", "Arrives in New York and goes on stage as a male impersonator"],
+      ["1886", "Leaves the stage"],
+      ["1904", "Dies"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [],
+  },
+  // william-dorsey-swann - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia "William Dorsey Swann" (read 19 Dec 2026); quotes from the episode transcripts.
+  "william-dorsey-swann": {
+    born: "1860",
+    died: "1925",
+    diedLine: "Died around 23 December 1925, aged 65",
+    story:
+      "Born into slavery in Maryland, he threw drag balls in his Washington houses in the 1880s and 1890s and called himself the queen of drag, the first person known to do so. The police raided his balls again and again.",
+    timeline: [
+      ["1860", "Born on 4 November in Maryland"],
+      ["1880s", "Throws drag balls in Washington"],
+      ["1888", "Arrested at one of his balls; he stands up to the police"],
+      ["1925", "Dies around 23 December, aged 65"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [],
+  },
+  // lillyn-brown - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia "Lillyn Brown" (read 19 Dec 2026); quotes from the episode transcripts.
+  "lillyn-brown": {
+    born: "1885",
+    died: "1969",
+    diedLine: "Died 8 June 1969, aged 84",
+    story:
+      "A blues singer and male impersonator with a career of some 70 years. She started as a child in minstrel shows and then toured with her husband as Brown and DeMont, in top hats and tails, as Elyssa Maxx Goodman tells it.",
+    timeline: [
+      ["1885", "Born Lillian Thomas on 24 April"],
+      ["1908", "Says she is the first to sing the blues on stage"],
+      ["1910s", "Brown and DeMont, with her husband William DeMont Evans"],
+      ["1969", "Dies on 8 June, aged 84"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [
+      { episode: "s04e11", who: "Elyssa Maxx Goodman", time: "00:56:21", context: "How Lillyn Brown started", quote: "So she started in minstrelsy. She was known as I think the world's youngest interlocutor with the Queen City Minstrels when she was very, very young. She was then able to transition out of that, but her performance was with her husband, William DeMont Evans, and they were known as Brown and DeMont." },
+    ],
+  },
+  // issey-miyake - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia (read 19 Dec 2026); obituaries Aug 2022; quotes from the episode transcripts.
+  "issey-miyake": {
+    born: "1938",
+    died: "2022",
+    diedLine: "Died 5 August 2022 in Tokyo, aged 84",
+    story:
+      "The Japanese designer of pleated clothes and Pleats Please. Nell Campbell bought his clothes at the sales, and on the show his suits are part of how a fashionable New Yorker dressed in the 1980s.",
+    timeline: [
+      ["1938", "Born on 22 April in Hiroshima"],
+      ["1971", "Starts his own label"],
+      ["1993", "Pleats Please"],
+      ["2022", "Dies on 5 August in Tokyo, aged 84"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [],
+  },
+  // afrika-bambaataa - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia (read 19 Dec 2026); NPR obituary 10 Apr 2026; quotes from the episode transcripts.
+  "afrika-bambaataa": {
+    born: "1957",
+    died: "2026",
+    diedLine: "Died 9 April 2026",
+    story:
+      "The DJ from the South Bronx behind Planet Rock and the Universal Zulu Nation. Nick Egan remembers that Manhattan didn't know his name yet, and Christina Visca went to the Roxy when he played there.",
+    timeline: [
+      ["1957", "Born in New York"],
+      ["1973", "Starts the Universal Zulu Nation in the Bronx"],
+      ["1982", "Planet Rock"],
+      ["1980s", "Plays the Roxy"],
+      ["2026", "Dies on 9 April"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [],
+  },
+  // jay-b-ross - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia (read 19 Dec 2026); Reel Chicago tribute, 6 Mar 2018; quotes from the episode transcripts.
+  "jay-b-ross": {
+    born: "",
+    died: "2018",
+    diedLine: "Died 1 March 2018",
+    first: "Jay",
+    story:
+      "The Chicago entertainment lawyer for James Brown, Ray Charles and Muddy Waters. He was Screamin' Rachael's first manager and sent her to sing Fantasy.",
+    timeline: [
+      ["1969", "Starts his law firm in Chicago"],
+      ["1984", "Manages Screamin' Rachael when she sings Fantasy"],
+      ["2018", "Dies on 1 March"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [
+      { episode: "s05e09", who: "Screamin' Rachael Cain", time: "00:15:50", context: "Her first manager", quote: "For that, my manager was J.B. Ross, who was the attorney for James Brown." },
+    ],
+  },
+  // phyllis-diller - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia (read 19 Dec 2026); obituaries Aug 2012; quotes from the episode transcripts.
+  "phyllis-diller": {
+    born: "1917",
+    died: "2012",
+    diedLine: "Died 20 August 2012 in Los Angeles, aged 95",
+    story:
+      "The stand-up comedian with the wild hair and the cackle. She was one of Lil' Kenny's childhood icons, and he says his own look was more Phyllis Diller than futuristic.",
+    timeline: [
+      ["1917", "Born on 17 July in Ohio"],
+      ["1955", "First stand-up shows in San Francisco"],
+      ["1960s", "On television and in films with Bob Hope"],
+      ["2012", "Dies on 20 August in Los Angeles, aged 95"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [],
+  },
+  // doris-day - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia "Doris Day" (read 19 Dec 2026); quotes from the episode transcripts.
+  "doris-day": {
+    born: "1922",
+    died: "2019",
+    diedLine: "Died 13 May 2019 in California, aged 97",
+    story:
+      "The singer and Hollywood star of the 1950s. Rudolf compared Dianne Brill to her, and Miss Guy's first lip sync at Boy Bar was her Hooray for Hollywood.",
+    timeline: [
+      ["1922", "Born on 3 April in Cincinnati"],
+      ["1945", "Sentimental Journey"],
+      ["1956", "Que Sera, Sera"],
+      ["1959", "Pillow Talk"],
+      ["2019", "Dies on 13 May in California, aged 97"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [],
+  },
+  // dolly-parton - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia "Dolly Parton" (read 19 Dec 2026); obituaries 25 Aug 2026; quotes from the episode transcripts.
+  "dolly-parton": {
+    born: "1946",
+    died: "2026",
+    diedLine: "Died August 2026, aged 80",
+    story:
+      "The Queen of Country. She came to Dianne Brill's New Millionaires Club party, and someone told Michael Schmidt she came through Squeezebox one night.",
+    timeline: [
+      ["1946", "Born on 19 January in Tennessee"],
+      ["1974", "Jolene and I Will Always Love You"],
+      ["1980", "9 to 5"],
+      ["1980s", "At Dianne Brill's New Millionaires Club party"],
+      ["2026", "Dies in August, aged 80"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [
+      { episode: "s01e01", who: "Dianne Brill", time: "00:39:26", context: "The New Millionaires Club party", quote: "Oh my God. That was so incredible. I mean, Dolly Parton was there." },
+      { episode: "s02e06", who: "Michael Schmidt", time: "00:57:56", context: "At Squeezebox?", quote: "You know, somebody told me Dolly Parton came through there one night. I don't believe it because I never saw it." },
+    ],
+  },
+  // anne-heche - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia "Anne Heche" (read 19 Dec 2026); quotes from the episode transcripts.
+  "anne-heche": {
+    born: "1969",
+    died: "2022",
+    diedLine: "Died 11 August 2022 in Los Angeles, aged 53",
+    story:
+      "The actor in Donnie Brasco, Volcano and Six Days, Seven Nights. Michael Musto remembers how the press called her and Ellen DeGeneres good friends.",
+    timeline: [
+      ["1969", "Born on 25 May in Ohio"],
+      ["1997", "Comes to a premiere hand in hand with Ellen DeGeneres"],
+      ["1998", "Six Days, Seven Nights"],
+      ["2022", "Dies on 11 August after a car crash, aged 53"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [
+      { episode: "s01e02", who: "Michael Musto", time: "00:24:14", context: "Coming out in the press", quote: "Remember Ellen DeGeneres and Anne [Heche], they showed up hand in hand at a premiere and the media just wrote, oh, good friends, Ellen and Anne." },
+    ],
+  },
+  // raquel-welch - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia "Raquel Welch" (read 19 Dec 2026); quotes from the episode transcripts.
+  "raquel-welch": {
+    born: "1940",
+    died: "2023",
+    diedLine: "Died 15 February 2023 in Los Angeles, aged 82",
+    story:
+      "The film star of Fantastic Voyage and One Million Years B.C. She made a fabulous exit from Andy Warhol's memorial, and Sally Randall let her in at the Palladium door.",
+    timeline: [
+      ["1940", "Born on 5 September in Chicago"],
+      ["1966", "One Million Years B.C."],
+      ["1987", "At Andy Warhol's memorial"],
+      ["1997", "Victor/Victoria on Broadway"],
+      ["2023", "Dies on 15 February, aged 82"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [
+      { episode: "s06e07", who: "Sally Randall", time: "00:40:44", context: "The Palladium door", quote: "You were letting in, you know, Raquel Welch and you were letting in JFK Jr." },
+    ],
+  },
+  // jocelyn-wildenstein - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia (read 19 Dec 2026); obituaries Jan 2025; quotes from the episode transcripts.
+  "jocelyn-wildenstein": {
+    born: "",
+    died: "2024",
+    diedLine: "Died 31 December 2024 in Paris",
+    story:
+      "The New York socialite. Michael Musto lists her among the self-made creatures he loves, and James St. James remembers her as a sweet woman and a close friend of Amanda Lepore.",
+    timeline: [
+      ["1978", "Marries Alec Wildenstein"],
+      ["1990s", "A fixture of New York society"],
+      ["2024", "Dies on 31 December in Paris"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [
+      { episode: "s01e02", who: "Michael Musto", time: "00:37:53", context: "Self-made creatures", quote: "I like those self-made creatures. I like Jocelyn Wildenstein." },
+      { episode: "s05e03", who: "James St. James", time: "00:55:43", context: "Remembering her", quote: "The world lost a gorgeous soul recently, and one of your friends, Jocelyn Wildenstein. And she was such a sweet, sweet woman." },
+    ],
+  },
+  // claus-von-bu-low - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia (read 19 Dec 2026); obituaries May 2019; quotes from the episode transcripts.
+  "claus-von-bu-low": {
+    born: "1926",
+    died: "2019",
+    diedLine: "Died 25 May 2019 in London, aged 92",
+    story:
+      "The Danish-born British socialite. He was tried twice in the 1980s over his wife's coma and acquitted at the second trial. James St. James saw him take communion at Andy Warhol's memorial in 1987.",
+    timeline: [
+      ["1926", "Born on 11 August in Copenhagen"],
+      ["1982", "Found guilty at his first trial"],
+      ["1985", "Acquitted at the retrial"],
+      ["1987", "At Andy Warhol's memorial"],
+      ["2019", "Dies on 25 May in London, aged 92"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [],
+  },
+  // mary-mcfadden - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia (read 19 Dec 2026); Philadelphia Inquirer obituary 17 Sep 2024; CFDA; quotes from the episode transcripts.
+  "mary-mcfadden": {
+    born: "1938",
+    died: "2024",
+    diedLine: "Died September 2024, aged 85",
+    story:
+      "The New York designer of pleated, shimmering gowns. She was a judge at the Grand Street ball, came to the party after Andy Warhol's memorial, and is the mother of Justine Harari.",
+    timeline: [
+      ["1938", "Born on 1 October in New York"],
+      ["1976", "Starts her own label"],
+      ["1987", "At the party after Andy Warhol's memorial"],
+      ["1989", "Judges the Grand Street ball"],
+      ["2024", "Dies in September, aged 85"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [
+      { episode: "s03e01", who: "James St. James", time: "00:36:11", context: "The Grand Street ball judges", quote: "André Leon Talley and Dianne Brill and Malcolm McLaren and Mary McFadden, you brought in a lot of fashion people to be judges. And the fashion community was meeting the voguing community for the first time." },
+    ],
+  },
+  // george-plimpton - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia "George Plimpton" (read 19 Dec 2026); quotes from the episode transcripts.
+  "george-plimpton": {
+    born: "1927",
+    died: "2003",
+    diedLine: "Died 25 September 2003, aged 76",
+    story:
+      "The writer who started The Paris Review and put together the book Edie with Jean Stein. He came to Andy Warhol's memorial, and James St. James tells how Plimpton said Edie was meant to be a cautionary tale.",
+    timeline: [
+      ["1927", "Born on 18 March in New York"],
+      ["1953", "Starts The Paris Review"],
+      ["1982", "Edie: An American Biography, with Jean Stein"],
+      ["1987", "At Andy Warhol's memorial"],
+      ["2003", "Dies on 25 September in New York, aged 76"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [
+      { episode: "s03e09", who: "Fenton Bailey", time: "00:09:10", context: "Wanting to be Edie", quote: "James, you were telling the Plimpton story about how he was horrified that people found Edie, wanted to be Edie from his book." },
+    ],
+  },
+  // clive-davis - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia "Clive Davis" (read 19 Dec 2026); quotes from the episode transcripts.
+  "clive-davis": {
+    born: "1932",
+    died: "2026",
+    diedLine: "Died 22 June 2026, aged 94",
+    story:
+      "The record man who ran Columbia and started Arista and J Records, and who signed Whitney Houston. Peter Gatien remembers talking to him the night she sang at the Limelight, and Nikki Haskell counts him among her best friends.",
+    timeline: [
+      ["1932", "Born on 4 April in Brooklyn"],
+      ["1967", "President of Columbia Records"],
+      ["1974", "Starts Arista Records"],
+      ["1983", "Signs Whitney Houston"],
+      ["2026", "Dies on 22 June, aged 94"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [
+      { episode: "s02e04", who: "Nikki Haskell", time: "00:38:34", context: "The Abraham Lincoln award", quote: "Okay, I was with Clive Davis and he received the Abraham Lincoln Award. It was given at the Ford Theater, which was sort of cool. I'd never been to the Ford Theater." },
+    ],
+  },
+  // diahann-carroll - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia "Diahann Carroll" (read 19 Dec 2026); quotes from the episode transcripts.
+  "diahann-carroll": {
+    born: "1935",
+    died: "2019",
+    diedLine: "Died 4 October 2019, aged 84",
+    story:
+      "The singer and actor who won a Tony for No Strings, starred in Julia and played Dominique Deveraux in Dynasty. Waltpaper thought RuPaul was her the first time he saw Ru at Wigstock.",
+    timeline: [
+      ["1935", "Born on 17 July in the Bronx"],
+      ["1962", "Tony award for No Strings"],
+      ["1968", "Julia on television"],
+      ["1984", "Dominique Deveraux in Dynasty"],
+      ["2019", "Dies on 4 October in Los Angeles, aged 84"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [
+      { episode: "s01e06", who: "Waltpaper", time: "00:18:32", context: "Seeing RuPaul at Wigstock", quote: "Diahann Carroll from Dynasty. And we were like, oh my God, Diahann Carroll's here. And we were so excited. And it took me a while after I met Linda Simpson and saw Ru perform at Pyramid. I was like, oh, it's not Diahann Carroll." },
+    ],
+  },
+  // mark-fleischman - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia "Mark Fleischman" (read 19 Dec 2026); quotes from the episode transcripts.
+  "mark-fleischman": {
+    born: "1940",
+    died: "2022",
+    diedLine: "Died 13 July 2022 in Switzerland, aged 82",
+    story:
+      "The hotel man who owned Studio 54 after Steve Rubell and Ian Schrager. Later he and Rudolf Piper ran Tatou, the club for the uptown crowd, in New York, Beverly Hills and Aspen.",
+    timeline: [
+      ["1940", "Born on 1 February"],
+      ["1981", "Takes over Studio 54"],
+      ["1990s", "Tatou with Rudolf Piper"],
+      ["2022", "Dies on 13 July, aged 82"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [
+      { episode: "s01e07", who: "Rudolf Piper", time: "00:05:46", context: "After New York changed", quote: "I just felt that my time, my stint in New York was over. And I became partners with Mark Fleischman at Tatou, which was that club for yuppies and uptowners." },
+    ],
+  },
+  // seymour-stein - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia "Seymour Stein" (read 19 Dec 2026); quotes from the episode transcripts.
+  "seymour-stein": {
+    born: "1942",
+    died: "2023",
+    diedLine: "Died 2 April 2023, aged 80",
+    story:
+      "The man behind Sire Records, who signed the Ramones, Talking Heads and the Pretenders. Rudolf Piper remembers him coming to Madonna's third show at Danceteria and signing her first record deal.",
+    timeline: [
+      ["1942", "Born on 18 April in Brooklyn"],
+      ["1966", "Starts Sire Records"],
+      ["1975", "Signs the Ramones"],
+      ["1982", "Signs Madonna after seeing her at Danceteria"],
+      ["2023", "Dies on 2 April in Los Angeles, aged 80"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [],
+  },
+  // howard-stein - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia "Xenon (nightclub)" (read 19 Dec 2026); Avenue magazine "Notorious: Howard Stein"; quotes from the episode transcripts.
+  "howard-stein": {
+    born: "",
+    died: "2007",
+    diedLine: "Died 2007, aged 62",
+    first: "Howard",
+    story:
+      "The promoter who opened Xenon on West 43rd Street in 1978, the club with the spaceship. Nikki Haskell liked him a lot and did many of her shows from Xenon.",
+    timeline: [
+      ["1978", "Opens Xenon in the old Henry Miller's Theatre"],
+      ["1980s", "Nikki Haskell films her show at Xenon"],
+      ["1984", "Xenon closes"],
+      ["2007", "Dies, aged 62"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [],
+  },
+  // paul-reubens - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia "Paul Reubens" (read 19 Dec 2026); quotes from the episode transcripts.
+  "paul-reubens": {
+    born: "1952",
+    died: "2023",
+    diedLine: "Died 30 July 2023, aged 70",
+    story:
+      "The comedian who made Pee-wee Herman. He came up at the Groundlings in Los Angeles, where they told Joey Arias he was the new Joey.",
+    timeline: [
+      ["1952", "Born on 27 August in Peekskill, New York"],
+      ["1970s", "The Groundlings in Los Angeles"],
+      ["1985", "Pee-wee's Big Adventure"],
+      ["1986", "Pee-wee's Playhouse"],
+      ["2023", "Dies on 30 July in Los Angeles, aged 70"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [
+      { episode: "s01e10", who: "Joey Arias", time: "00:08:03", context: "At the Groundlings", quote: "And then all of a sudden they would say, he's got this character named Pee Wee." },
+    ],
+  },
+  // teena-marie - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia "Teena Marie" (read 19 Dec 2026); quotes from the episode transcripts.
+  "teena-marie": {
+    born: "1956",
+    died: "2010",
+    diedLine: "Died 26 December 2010, aged 54",
+    story:
+      "The soul singer Lady T, signed to Motown. She is Michelle Visage's favourite singer, and Michelle sang her Déjà Vu at the audition.",
+    timeline: [
+      ["1956", "Born Mary Christine Brockert on 5 March in Santa Monica"],
+      ["1979", "Wild and Peaceful, her first album on Motown"],
+      ["1984", "Lovergirl"],
+      ["2010", "Dies on 26 December in Pasadena, aged 54"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [
+      { episode: "s02e01", who: "Michelle Visage", time: "00:43:38", context: "The audition", quote: "Oh, Deja Vu by Teena Marie. Teena Marie has been my favorite artist for such a long time, vocally, still. I'm such a huge Lady T fan." },
+    ],
+  },
+  // gary-collins - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia "Gary Collins (actor)" (read 19 Dec 2026); quotes from the episode transcripts.
+  "gary-collins": {
+    born: "1938",
+    died: "2012",
+    diedLine: "Died 13 October 2012, aged 74",
+    story:
+      "The actor and television host who presented Miss America and Hour Magazine. James St. James says he was the hardest working man in showbiz, and that Michelle Visage has taken his crown.",
+    timeline: [
+      ["1938", "Born on 30 April in Venice, California"],
+      ["1980", "Hour Magazine"],
+      ["1982", "Hosts Miss America, to 1990"],
+      ["2012", "Dies on 13 October, aged 74"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [
+      { episode: "s02e01", who: "James St. James", time: "00:49:47", context: "The hardest working man", quote: "If there was like a rose parade, he was the head of it. He would judge every Miss America contest. And I think that you have replaced Gary Collins as the hardest working man." },
+    ],
+  },
+  // jim-morrison - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia "Jim Morrison" (read 19 Dec 2026); quotes from the episode transcripts.
+  "jim-morrison": {
+    born: "1943",
+    died: "1971",
+    diedLine: "Died 3 July 1971, aged 27",
+    story:
+      "The singer of the Doors. He was one of the stars at Max's Kansas City, and Nick Egan puts Michael Hutchence in his league.",
+    timeline: [
+      ["1943", "Born on 8 December in Melbourne, Florida"],
+      ["1967", "The Doors' first album"],
+      ["Late 1960s", "At Max's Kansas City"],
+      ["1971", "Dies on 3 July in Paris, aged 27"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [
+      { episode: "s02e02", who: "James St. James", time: "00:33:12", context: "Signing the check at Max's", quote: "And a lot of times like people like Jim Morrison and stuff, they would sign the check knowing they were so famous that nobody would ever cash the check." },
+    ],
+  },
+  // jimi-hendrix - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia "Jimi Hendrix" (read 19 Dec 2026); quotes from the episode transcripts.
+  "jimi-hendrix": {
+    born: "1942",
+    died: "1970",
+    diedLine: "Died 18 September 1970, aged 27",
+    story:
+      "The guitarist. He was part of the Max's Kansas City crowd, and Dustin Pittman remembers him at Nobody's on Bleecker Street before Electric Lady was built.",
+    timeline: [
+      ["1942", "Born on 27 November in Seattle"],
+      ["1967", "Are You Experienced"],
+      ["1970", "Electric Lady Studios opens in Greenwich Village"],
+      ["1970", "Dies on 18 September in London, aged 27"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [
+      { episode: "s04e05", who: "Dustin Pittman", time: "00:05:07", context: "Nobody's on Bleecker Street", quote: "Hendrix would hang out there, Jimmy Page would hang out there, all the musicians hang out there, and absolutely no boundaries whatsoever." },
+    ],
+  },
+  // poly-styrene - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia "Poly Styrene" (read 19 Dec 2026); quotes from the episode transcripts.
+  "poly-styrene": {
+    born: "1957",
+    died: "2011",
+    diedLine: "Died 25 April 2011, aged 53",
+    story:
+      "The singer of X-Ray Spex, one of the first women at the front of a punk band. She came to Patricia Field's shop right at the start; Jayne County remembers her as unfriendly.",
+    timeline: [
+      ["1957", "Born on 3 July in Bromley"],
+      ["1977", "Oh Bondage Up Yours! with X-Ray Spex"],
+      ["1978", "Germfree Adolescents"],
+      ["2011", "Dies on 25 April, aged 53"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [],
+  },
+  // robert-evans - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia "Robert Evans" (read 19 Dec 2026); quotes from the episode transcripts.
+  "robert-evans": {
+    born: "1930",
+    died: "2019",
+    diedLine: "Died 26 October 2019, aged 89",
+    story:
+      "The producer who ran Paramount in the years of Rosemary's Baby, The Godfather and Chinatown. Nikki Haskell is putting her hour-long interview with him back on the air.",
+    timeline: [
+      ["1930", "Born on 29 June in New York"],
+      ["1966", "Head of production at Paramount"],
+      ["1974", "Produces Chinatown"],
+      ["2002", "The Kid Stays in the Picture"],
+      ["2019", "Dies on 26 October in Los Angeles, aged 89"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [
+      { episode: "s02e04", who: "Nikki Haskell", time: "00:43:21", context: "Her old interview", quote: "Except on my show on Bob Evans, and now Bob Evans is really hot again." },
+    ],
+  },
+  // tony-bennett - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia "Tony Bennett" (read 19 Dec 2026); quotes from the episode transcripts.
+  "tony-bennett": {
+    born: "1926",
+    died: "2023",
+    diedLine: "Died 21 July 2023, aged 96",
+    story:
+      "The singer of I Left My Heart in San Francisco. Nikki Haskell met him at the Cloister, and he is one of the Copacabana acts James St. James lists.",
+    timeline: [
+      ["1926", "Born on 3 August in Queens"],
+      ["1950s", "Sings at the Copacabana"],
+      ["1962", "I Left My Heart in San Francisco"],
+      ["2023", "Dies on 21 July in New York, aged 96"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [
+      { episode: "s02e04", who: "Nikki Haskell", time: "00:05:05", context: "Where they met", quote: "That's where I met Tony Bennett. It was Tony Bennett's birthday yesterday. I met him at the Cloister." },
+    ],
+  },
+  // mr-blackwell - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia "Richard Blackwell" (read 19 Dec 2026); quotes from the episode transcripts.
+  "mr-blackwell": {
+    born: "1922",
+    died: "2008",
+    diedLine: "Died 19 October 2008, aged 86",
+    story:
+      "The fashion critic of the Ten Worst Dressed Women list, who started out as a designer. His label on a 1950s party dress at the Antique Boutique made Connie Fleming and David answer in unison and become friends.",
+    timeline: [
+      ["1922", "Born Richard Selzer on 29 August in Brooklyn"],
+      ["1958", "Starts his own label"],
+      ["1960", "His first Worst Dressed list"],
+      ["2008", "Dies on 19 October in Los Angeles, aged 86"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [
+      { episode: "s02e05", who: "Connie Fleming", time: "00:08:03", context: "The dress at the Antique Boutique", quote: "She looked at the label and it said Mr. Blackwell. And she said, oh, I wonder if it's the Mr. Blackwell. And we both in unison turned around and said, yes, Mr. Blackwell used to be a designer." },
+    ],
+  },
+  // william-f-buckley-jr - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia "William F. Buckley Jr." (read 19 Dec 2026); quotes from the episode transcripts.
+  "william-f-buckley-jr": {
+    born: "1925",
+    died: "2008",
+    diedLine: "Died 27 February 2008, aged 82",
+    story:
+      "The conservative writer who started National Review and hosted Firing Line, Pat Buckley's husband. Michelangelo Signorile says Buckley held up Malcolm Forbes as an icon after he died, and William Norwich remembers his remark about tattooing people with AIDS.",
+    timeline: [
+      ["1925", "Born on 24 November in New York"],
+      ["1955", "Starts National Review"],
+      ["1966", "Firing Line"],
+      ["1986", "His column on tattooing people with AIDS"],
+      ["2008", "Dies on 27 February in Stamford, aged 82"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [
+      { episode: "s02e08", who: "Michelangelo Signorile", time: "00:50:41", context: "Why he wrote about Forbes", quote: "After he died, he was being held up by William F. Buckley Jr. and these other conservatives as this icon of capitalism and conservatism." },
+    ],
+  },
+  // juan-botas - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia (read 19 Dec 2026); Wikipedia "Juan Suárez Botas" via WebFetch; quotes from the episode transcripts.
+  "juan-botas": {
+    born: "1958",
+    died: "1992",
+    diedLine: "Died 24 August 1992 in New York, aged 34",
+    first: "Juan",
+    story:
+      "The Spanish illustrator whose drawings were on the covers of Time and in Vogue. His illness was a big part of why his friend Jonathan Demme made Philadelphia. He is in Linda Simpson's photos, and Trey Speegle made his memorial poster.",
+    timeline: [
+      ["1958", "Born on 3 April in Gijón, Spain"],
+      ["1977", "Moves to the United States"],
+      ["1980s", "Covers for Time and Fortune"],
+      ["1992", "Dies of AIDS on 24 August in New York, aged 34, while making a film about his treatment group"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [
+      { episode: "s02e09", who: "James St. James", time: "00:50:22", context: "Linda's photos", quote: "There's a couple pictures of Juan Suárez Botas, I think, who was the Antonio Banderas character in Philadelphia. It was based on him. Such a beautiful, beautiful boy." },
+      { episode: "s04e07", who: "Trey Speegle", time: "00:58:00", context: "His posters", quote: "I did a Dalí poster as well as a Juan Botas poster." },
+    ],
+  },
+  // marsha-p-johnson - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia "Marsha P. Johnson" (read 19 Dec 2026); quotes from the episode transcripts.
+  "marsha-p-johnson": {
+    born: "1945",
+    died: "1992",
+    diedLine: "Died 3 July 1992, aged 46",
+    story:
+      "The activist and performer called the saint of Christopher Street, at the front of the fight after Stonewall and a founder of STAR with Sylvia Rivera. Brian Belovitch knew her, mostly in the Village.",
+    timeline: [
+      ["1945", "Born on 24 August in New Jersey"],
+      ["1969", "At the Stonewall uprising"],
+      ["1970", "Starts STAR with Sylvia Rivera"],
+      ["1992", "Dies in early July in New York, aged 46; she is found in the Hudson River on 6 July"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [],
+  },
+  // stormy-delarverie - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia "Stormé DeLarverie" (read 19 Dec 2026); quotes from the episode transcripts.
+  "stormy-delarverie": {
+    born: "1920",
+    died: "2014",
+    diedLine: "Died 24 May 2014 in Brooklyn, aged 93",
+    story:
+      "The singer and male impersonator of the Jewel Box Revue, often named as the one who started the fight at Stonewall. She worked the coat check at the 220 and was Brian Belovitch's good friend.",
+    timeline: [
+      ["1920", "Born around 24 December in New Orleans"],
+      ["1955", "The Jewel Box Revue"],
+      ["1969", "At the Stonewall uprising"],
+      ["1980s", "Coat check and bouncer at the 220"],
+      ["2014", "Dies on 24 May in Brooklyn, aged 93"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [
+      { episode: "s02e10", who: "Brian Belovitch", time: "00:28:20", context: "At the 220", quote: "But Stormy, she was sort of the coat check person, but also ... you went to her and she would just toss them right out ... I mean, she was a tough, tough woman." },
+    ],
+  },
+  // victor-hugo - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia "Victor Hugo (artist and window dresser)" (read 19 Dec 2026); Wikipedia "Victor Hugo (artist and window dresser)" via WebFetch; quotes from the episode transcripts.
+  "victor-hugo": {
+    born: "1948",
+    died: "1994",
+    diedLine: "Died 1994 in New York",
+    first: "Victor",
+    story:
+      "The Venezuelan-born artist who made the windows of Halston's Madison Avenue shop, and Halston's partner. He staged a play at the Mudd Club that brought Halston, Steve Rubell and Roy Cohn downtown, James St. James says.",
+    timeline: [
+      ["1948", "Born Victor Rojas in Caracas"],
+      ["1970s", "Windows for Halston's Madison Avenue shop"],
+      ["Late 1970s", "A play at the Mudd Club"],
+      ["1994", "Dies of AIDS in New York"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [
+      { episode: "s02e11", who: "James St. James", time: "00:42:33", context: "The play at the Mudd Club", quote: "I think Victor Hugo was doing a play at the Mudd Club. And that was the time that Halston and Steve Rubell and Roy Cohn came." },
+    ],
+  },
+  // john-belushi - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia "John Belushi" (read 19 Dec 2026); quotes from the episode transcripts.
+  "john-belushi": {
+    born: "1949",
+    died: "1982",
+    diedLine: "Died 5 March 1982, aged 33",
+    story:
+      "The comedian of Saturday Night Live and The Blues Brothers. With Dan Aykroyd he ran a hole-in-the-wall Blues Brothers bar near Canal Street, and he was a fan of the Sic F*cks, Tish and Snooky's band.",
+    timeline: [
+      ["1949", "Born on 24 January in Chicago"],
+      ["1975", "The first season of Saturday Night Live"],
+      ["1978", "Animal House; the Blues Brothers bar downtown"],
+      ["1980", "The Blues Brothers film"],
+      ["1982", "Dies on 5 March in Los Angeles, aged 33"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [
+      { episode: "s02e11", who: "Richard Boch", time: "00:28:24", context: "The Blues Brothers bar", quote: "And we went down to the Blues Brothers Bar on Varick or Hudson Street, wherever the hell it was, right above Canal Street. They had that hole in the wall bar for a while, Belushi and Dan." },
+    ],
+  },
+  // johann-sebastian-bach - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia "Johann Sebastian Bach" (read 19 Dec 2026); quotes from the episode transcripts.
+  "johann-sebastian-bach": {
+    born: "1685",
+    died: "1750",
+    diedLine: "Died 28 July 1750 in Leipzig, aged 65",
+    first: "Bach",
+    story:
+      "The German composer of the Baroque. Anita Sarko would follow twenty minutes of bird noises with Bach at the Palladium, and Daphne Guinness names Bach and Beethoven as her real influences.",
+    timeline: [
+      ["1685", "Born on 31 March in Eisenach"],
+      ["1721", "The Brandenburg Concertos"],
+      ["1723", "Moves to Leipzig"],
+      ["1750", "Dies on 28 July in Leipzig, aged 65"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [
+      { episode: "s02e11", who: "James St. James", time: "00:36:29", context: "Anita Sarko's DJ sets", quote: "I remember at the Palladium that she would play like 20 minutes of bird noises and then there'd be like some Bach and then there'd be like a speech from like Martin Luther King. And then there would be like James Brown." },
+      { episode: "s04e01", who: "Daphne Guinness", time: "00:11:42", context: "Her influences", quote: "My influence is Beethoven and Bach and I'm a sort of Baroque person." },
+    ],
+  },
+  // harvey-milk - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia (read 19 Dec 2026); Wikipedia "Harvey Milk"; quotes from the episode transcripts.
+  "harvey-milk": {
+    born: "1930",
+    died: "1978",
+    diedLine: "Died 27 November 1978 in San Francisco, aged 48",
+    story:
+      "The first openly gay man elected to office in California, on the San Francisco Board of Supervisors. Martha Wash knew of him in San Francisco but not personally.",
+    timeline: [
+      ["1930", "Born on 22 May in New York"],
+      ["1972", "Moves to the Castro in San Francisco"],
+      ["1977", "Elected to the Board of Supervisors"],
+      ["1978", "Killed on 27 November at City Hall, aged 48"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [
+      { episode: "s03e02", who: "Martha Wash", time: "00:08:34", context: "Did she know him?", quote: "I didn't know Harvey personally. Naturally, I knew of him." },
+    ],
+  },
+  // nancy-spungen - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia (read 19 Dec 2026); Wikipedia "Nancy Spungen"; quotes from the episode transcripts.
+  "nancy-spungen": {
+    born: "1958",
+    died: "1978",
+    diedLine: "Died 12 October 1978 at the Chelsea Hotel, aged 20",
+    first: "Nancy",
+    story:
+      "Sid Vicious's girlfriend, from Philadelphia. Susan Seidelman says she partly based Wren in Smithereens on her, a girl from near her hometown who was not a survivor.",
+    timeline: [
+      ["1958", "Born on 27 February in Philadelphia"],
+      ["1977", "With Sid Vicious in London"],
+      ["1978", "Moves into the Chelsea Hotel with Sid"],
+      ["1978", "Dies on 12 October at the Chelsea Hotel, aged 20"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [
+      { episode: "s04e09", who: "Fenton Bailey", time: "00:09:29", context: "Smithereens and Desperately Seeking Susan", quote: "I sort of suppose I see a continuity between Smithereens and Desperately Seeking Susan because Wren is kind of Madonna, you know?" },
+    ],
+  },
+  // carmen-miranda - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia (read 19 Dec 2026); Wikipedia "Carmen Miranda"; quotes from the episode transcripts.
+  "carmen-miranda": {
+    born: "1909",
+    died: "1955",
+    diedLine: "Died 5 August 1955 in Beverly Hills, aged 46",
+    story:
+      "The Brazilian singer with the fruit turbans. Cherry Vanilla has flashes of seeing her at the Copacabana as a child, her head wrapped in a turban, something exotic for a girl from Queens.",
+    timeline: [
+      ["1909", "Born on 9 February in Portugal; grows up in Rio"],
+      ["1939", "Comes to Broadway"],
+      ["1943", "The Gang's All Here"],
+      ["1950s", "Sings at the Copacabana in New York"],
+      ["1955", "Dies on 5 August, aged 46"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [],
+  },
+  // yul-brynner - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia (read 19 Dec 2026); Wikipedia "Yul Brynner"; quotes from the episode transcripts.
+  "yul-brynner": {
+    born: "1920",
+    died: "1985",
+    diedLine: "Died 10 October 1985 in New York, aged 65",
+    first: "Yul",
+    story:
+      "The star of The King and I. He was at the opening of Area's fashion night, and Eric Goode remembers his advice: if he had one regret, it was smoking.",
+    timeline: [
+      ["1920", "Born on 11 July in Vladivostok"],
+      ["1951", "The King and I on Broadway"],
+      ["1956", "Oscar for The King and I"],
+      ["1980s", "Meets Eric Goode at Area"],
+      ["1985", "Dies on 10 October in New York, aged 65"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [
+      { episode: "s03e06", who: "Eric Goode", time: "00:16:32", context: "His advice", quote: "He gave me some advice. He said, if I had one regret, I would never have smoked. And I remember just smoking. We all smoked back then." },
+    ],
+  },
+  // dee-dee-ramone - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia "Dee Dee Ramone" (read 19 Dec 2026); quotes from the episode transcripts.
+  "dee-dee-ramone": {
+    born: "1951",
+    died: "2002",
+    diedLine: "Died 5 June 2002, aged 50",
+    story:
+      "The bass player and songwriter of the Ramones. He came to Squeezebox to see the Toilet Boys and wrote about them in his book, Miss Guy says.",
+    timeline: [
+      ["1951", "Born Douglas Colvin on 18 September in Virginia"],
+      ["1974", "Starts the Ramones"],
+      ["1989", "Leaves the Ramones"],
+      ["1990s", "Comes to Squeezebox to see the Toilet Boys"],
+      ["2002", "Dies on 5 June in Los Angeles, aged 50"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [
+      { episode: "s03e10", who: "Miss Guy", time: "00:42:41", context: "The Toilet Boys' fans", quote: "People started coming to see us play, like Debbie and Joey Ramone and Dee Dee Ramone. And Dee Dee Ramone wrote about us in his book." },
+    ],
+  },
+  // charles-james - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia "Charles James (designer)" (read 19 Dec 2026); quotes from the episode transcripts.
+  "charles-james": {
+    born: "1906",
+    died: "1978",
+    diedLine: "Died 23 September 1978, aged 72",
+    story:
+      "The English-American designer of sculpted ballgowns. James St. James thinks John Galliano is Charles James reborn, and Christopher Makos saw his gowns in R. Couri Hay's townhouse.",
+    timeline: [
+      ["1906", "Born on 18 July in England"],
+      ["1940s", "His ballgowns in New York"],
+      ["1978", "Dies on 23 September in New York, aged 72"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [],
+  },
+  // wallis-simpson - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia "Wallis Simpson" (read 19 Dec 2026); quotes from the episode transcripts.
+  "wallis-simpson": {
+    born: "1896",
+    died: "1986",
+    diedLine: "Died 24 April 1986, aged 89",
+    first: "Wallis",
+    story:
+      "The American who married King Edward VIII after he gave up the throne. Daphne Guinness met the Duchess of Windsor once, near the end of her life; Mickey Boardman finds her chic but is not a big fan.",
+    timeline: [
+      ["1896", "Born on 19 June in Pennsylvania"],
+      ["1936", "Edward VIII gives up the throne to marry her"],
+      ["1937", "Marries him in France"],
+      ["1986", "Dies on 24 April in Paris, aged 89"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [
+      { episode: "s04e01", who: "Daphne Guinness", time: "00:21:05", context: "Meeting her", quote: "I met the Duchess of Windsor once." },
+    ],
+  },
+  // oscar-wilde - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia "Oscar Wilde" (read 19 Dec 2026); quotes from the episode transcripts.
+  "oscar-wilde": {
+    born: "1854",
+    died: "1900",
+    diedLine: "Died 30 November 1900, aged 46",
+    story:
+      "The Irish writer of The Picture of Dorian Gray and The Importance of Being Earnest. He was Bebe Buell's first pick of people to meet, Quentin Crisp held court at his birthday as if Wilde had come back, and Napoleon Sarony took the famous photos of him.",
+    timeline: [
+      ["1854", "Born on 16 October in Dublin"],
+      ["1882", "Photographed by Napoleon Sarony in New York"],
+      ["1890", "The Picture of Dorian Gray"],
+      ["1895", "The Importance of Being Earnest; sent to prison"],
+      ["1900", "Dies on 30 November in Paris, aged 46"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [],
+  },
+  // barney-rosset - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia "Barney Rosset" (read 19 Dec 2026); quotes from the episode transcripts.
+  "barney-rosset": {
+    born: "1922",
+    died: "2012",
+    diedLine: "Died 21 February 2012, aged 89",
+    story:
+      "The publisher of Grove Press and the Evergreen Review, who fought the censors. Dustin Pittman says he loved experimental film and put a screening room in his building at Bleecker and Mercer.",
+    timeline: [
+      ["1922", "Born on 28 May in Chicago"],
+      ["1951", "Buys Grove Press"],
+      ["1957", "Starts the Evergreen Review"],
+      ["1960s", "Brings I Am Curious (Yellow) to America"],
+      ["2012", "Dies on 21 February in New York, aged 89"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [],
+  },
+  // elsa-klensch - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia "Elsa Klensch" (read 19 Dec 2026); quotes from the episode transcripts.
+  "elsa-klensch": {
+    born: "1930",
+    died: "2022",
+    diedLine: "Died 4 March 2022, aged 92",
+    story:
+      "CNN's fashion reporter, with Style with Elsa Klensch. Back in the day it was Elsa and Lauren Ezersky covering the shows, as James St. James says.",
+    timeline: [
+      ["1930", "Born on 21 February in Sydney"],
+      ["1980", "Style with Elsa Klensch on CNN"],
+      ["2001", "The show ends"],
+      ["2022", "Dies on 4 March, aged 92"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [
+      { episode: "s04e06", who: "Lauren Ezersky", time: "00:08:40", context: "Fashion on TV", quote: "There was me. There was Elsa Klensch, Jeannie Becker, and then there was Fashion File." },
+    ],
+  },
+  // al-goldstein - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia "Al Goldstein" (read 19 Dec 2026); quotes from the episode transcripts.
+  "al-goldstein": {
+    born: "1936",
+    died: "2013",
+    diedLine: "Died 19 December 2013, aged 77",
+    story:
+      "The publisher of Screw and host of Midnight Blue, one of the late-night faces of Manhattan Cable. Susan Seidelman and Nora Burns name him with Robin Byrd.",
+    timeline: [
+      ["1936", "Born on 10 January in Brooklyn"],
+      ["1968", "Starts Screw"],
+      ["1974", "Midnight Blue on Manhattan Cable"],
+      ["2013", "Dies on 19 December in Brooklyn, aged 77"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [],
+  },
+  // polly-bergen - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia "Polly Bergen" (read 19 Dec 2026); quotes from the episode transcripts.
+  "polly-bergen": {
+    born: "1930",
+    died: "2014",
+    diedLine: "Died 20 September 2014, aged 84",
+    story:
+      "The actor and singer who won an Emmy as Helen Morgan. She plays Ann Magnuson's mother in Making Mr. Right, and James St. James calls her crazy and fun in it.",
+    timeline: [
+      ["1930", "Born on 14 July in Tennessee"],
+      ["1958", "Emmy for Helen Morgan"],
+      ["1962", "Cape Fear"],
+      ["1987", "Making Mr. Right"],
+      ["2014", "Dies on 20 September, aged 84"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [
+      { episode: "s04e10", who: "James St. James", time: "00:59:23", context: "Making Mr. Right", quote: "And Polly Bergen. Polly Bergen is so crazy in it too. She's very fun." },
+    ],
+  },
+  // sergio-leone - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia "Sergio Leone" (read 19 Dec 2026); quotes from the episode transcripts.
+  "sergio-leone": {
+    born: "1929",
+    died: "1989",
+    diedLine: "Died 30 April 1989, aged 60",
+    story:
+      "The Italian director of the spaghetti westerns. Ann Magnuson met him when he was casting Once Upon a Time in America; she didn't get the part.",
+    timeline: [
+      ["1929", "Born on 3 January in Rome"],
+      ["1964", "A Fistful of Dollars"],
+      ["1966", "The Good, the Bad and the Ugly"],
+      ["1984", "Once Upon a Time in America"],
+      ["1989", "Dies on 30 April in Rome, aged 60"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [
+      { episode: "s04e10", who: "Ann Magnuson", time: "00:53:36", context: "The casting", quote: "I didn't get the part, but it was exciting to meet Sergio Leone." },
+    ],
+  },
+  // tallulah-bankhead - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia "Tallulah Bankhead" (read 19 Dec 2026); quotes from the episode transcripts.
+  "tallulah-bankhead": {
+    born: "1902",
+    died: "1968",
+    diedLine: "Died 12 December 1968, aged 66",
+    story:
+      "The stage star with the deep voice and a big camp following. She judged the Harlem drag balls, and James St. James compares Bert Savoy's following to hers.",
+    timeline: [
+      ["1902", "Born on 31 January in Alabama"],
+      ["1939", "The Little Foxes on Broadway"],
+      ["1944", "Lifeboat"],
+      ["1968", "Dies on 12 December in New York, aged 66"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [
+      { episode: "s04e11", who: "James St. James", time: "00:48:56", context: "Judges at the balls", quote: "There are people like Beatrice Lillie and Tallulah Bankhead, who were judges at these things. And at one point, there's 6,000 people at one of them." },
+    ],
+  },
+  // anne-bancroft - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia "Anne Bancroft" (read 19 Dec 2026); quotes from the episode transcripts.
+  "anne-bancroft": {
+    born: "1931",
+    died: "2005",
+    diedLine: "Died 6 June 2005, aged 73",
+    story:
+      "The actor of The Miracle Worker and The Graduate. She was in Great Expectations with Nell Campbell.",
+    timeline: [
+      ["1931", "Born on 17 September in the Bronx"],
+      ["1962", "Oscar for The Miracle Worker"],
+      ["1967", "Mrs. Robinson in The Graduate"],
+      ["1998", "Great Expectations"],
+      ["2005", "Dies on 6 June in New York, aged 73"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [],
+  },
+  // rainer-werner-fassbinder - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia (read 19 Dec 2026); Wikipedia "Rainer Werner Fassbinder"; quotes from the episode transcripts.
+  "rainer-werner-fassbinder": {
+    born: "1945",
+    died: "1982",
+    diedLine: "Died 10 June 1982 in Munich, aged 37",
+    first: "Fassbinder",
+    story:
+      "The German director of The Marriage of Maria Braun and Querelle. He came to New York's downtown night places, and Brad Gooch wrote an homage to one of his films that a friend handed to him.",
+    timeline: [
+      ["1945", "Born on 31 May in Bavaria"],
+      ["1974", "Ali: Fear Eats the Soul"],
+      ["1979", "The Marriage of Maria Braun"],
+      ["1982", "Dies on 10 June in Munich, aged 37"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [],
+  },
+  // juan-dubose - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia (read 19 Dec 2026); POZ "Remembering legendary artist Keith Haring"; quotes from the episode transcripts.
+  "juan-dubose": {
+    born: "",
+    died: "1980s",
+    diedLine: "Died of AIDS in the late 1980s",
+    first: "Juan",
+    story:
+      "The DJ who was Keith Haring's boyfriend in the early 1980s. He played in the basement at Keith's first show at Tony Shafrazi's gallery, and Christopher Makos photographed him and Keith at the piers.",
+    timeline: [
+      ["1980s", "With Keith Haring"],
+      ["1982", "DJs at Keith's opening at Tony Shafrazi"],
+      ["1980s", "Dies of AIDS, before Keith"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [],
+  },
+  // rock-hudson - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia "Rock Hudson" (read 19 Dec 2026); quotes from the episode transcripts.
+  "rock-hudson": {
+    born: "1925",
+    died: "1985",
+    diedLine: "Died 2 October 1985, aged 59",
+    story:
+      "The Hollywood star of Giant and Pillow Talk, the first big star known to have AIDS. Brad Gooch remembers the time he was dying, and Christopher Makos names him and Roddy McDowall as Hollywood pals.",
+    timeline: [
+      ["1925", "Born on 17 November in Illinois"],
+      ["1956", "Giant"],
+      ["1959", "Pillow Talk with Doris Day"],
+      ["1985", "Says he has AIDS in July"],
+      ["1985", "Dies on 2 October in Beverly Hills, aged 59"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [],
+  },
+  // roddy-mcdowall - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia "Roddy McDowall" (read 19 Dec 2026); quotes from the episode transcripts.
+  "roddy-mcdowall": {
+    born: "1928",
+    died: "1998",
+    diedLine: "Died 3 October 1998, aged 70",
+    story:
+      "The child star of How Green Was My Valley who became Cornelius in Planet of the Apes, and a photographer too. Christopher Makos names him and Rock Hudson as Hollywood pals.",
+    timeline: [
+      ["1928", "Born on 17 September in London"],
+      ["1941", "How Green Was My Valley"],
+      ["1968", "Planet of the Apes"],
+      ["1998", "Dies on 3 October in Los Angeles, aged 70"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [],
+  },
+  // larry-sherman - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia "Larry Sherman" (read 19 Dec 2026); quotes from the episode transcripts.
+  "larry-sherman": {
+    born: "",
+    died: "2020",
+    diedLine: "Died 8 April 2020",
+    first: "Larry",
+    story:
+      "The Chicago businessman who owned the Precision record pressing plant and started Trax Records, the label of early house music. Screamin' Rachael says she named the label, and years later, in Cannes, he asked her back and made her president of Trax.",
+    timeline: [
+      ["1980s", "Owns Precision Record Pressing in Chicago"],
+      ["1984", "Starts Trax Records"],
+      ["Later", "Meets Screamin' Rachael again in Cannes and makes her president of Trax"],
+      ["2020", "Dies on 8 April"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [],
+  },
+  // judy-tenuta - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia "Judy Tenuta" (read 19 Dec 2026); quotes from the episode transcripts.
+  "judy-tenuta": {
+    born: "1949",
+    died: "2022",
+    diedLine: "Died 6 October 2022, aged 72",
+    story:
+      "The comedian who called herself the Love Goddess and played the accordion. She performed with Tish and Snooky.",
+    timeline: [
+      ["1949", "Born on 7 November in Illinois"],
+      ["1980s", "The Love Goddess on stage and TV"],
+      ["1987", "Wins a Comedy Award"],
+      ["2022", "Dies on 6 October, aged 72"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [],
+  },
+  // arnold-arnie-baskin - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia (read 19 Dec 2026); amNY obituary, 22 Oct 2019; quotes from the episode transcripts.
+  "arnold-arnie-baskin": {
+    born: "",
+    died: "2019",
+    diedLine: "Died 24 September 2019",
+    first: "Arnie",
+    story:
+      "The NYU film teacher who taught Sight and Sound to every first-year student for some 40 years. He moved Randy Barbato into Fenton Bailey's class, and that is how the two became friends.",
+    timeline: [
+      ["1980s", "Teaches film at NYU's Tisch School of the Arts"],
+      ["1980s", "Moves Randy into Fenton's class"],
+      ["1998", "NYU's distinguished teaching medal"],
+      ["2019", "Dies on 24 September"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [
+      { episode: "s06e01", who: "Fenton Bailey", time: "00:45:06", context: "How Fenton and Randy met", quote: "And really we owe it to Arnie Baskin that we even really sort of became friends because we were initially in different film classes." },
+    ],
+  },
+  // meat-loaf - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia "Meat Loaf" (read 19 Dec 2026); quotes from the episode transcripts.
+  "meat-loaf": {
+    born: "1947",
+    died: "2022",
+    diedLine: "Died 20 January 2022, aged 74",
+    story:
+      "The singer of Bat Out of Hell, and Eddie in The Rocky Horror Picture Show. Johnny Dynell jokes that he was the one exception to Steve Mass's door rules.",
+    timeline: [
+      ["1947", "Born on 27 September in Dallas"],
+      ["1975", "Eddie in The Rocky Horror Picture Show"],
+      ["1977", "Bat Out of Hell"],
+      ["2022", "Dies on 20 January, aged 74"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [],
+  },
+  // joseph-cornell - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia (read 19 Dec 2026); Wikipedia "Joseph Cornell"; quotes from the episode transcripts.
+  "joseph-cornell": {
+    born: "1903",
+    died: "1972",
+    diedLine: "Died 29 December 1972 in Queens, aged 69",
+    story:
+      "The artist who made boxes of found things from his house in Queens. Sally Randall saw new work that looked like a giant Cornell, by someone who had never heard of him.",
+    timeline: [
+      ["1903", "Born on 24 December in New York"],
+      ["1936", "In MoMA's Fantastic Art, Dada, Surrealism show"],
+      ["1940s", "His shadow boxes"],
+      ["1972", "Dies on 29 December in Queens, aged 69"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [
+      { episode: "s06e07", who: "Sally Randall", time: "00:59:57", context: "Lost history", quote: "It looked like a giant Joseph Cornell. I don't think the person had any idea who Joseph Cornell was." },
+    ],
+  },
+  // p-t-barnum - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia (read 19 Dec 2026); Wikipedia "P. T. Barnum"; quotes from the episode transcripts.
+  "p-t-barnum": {
+    born: "1810",
+    died: "1891",
+    diedLine: "Died 7 April 1891 in Connecticut, aged 80",
+    first: "Barnum",
+    story:
+      "The showman of the American Museum and the circus. William Norwich uses his name for Donald Trump's showmanship in the 1980s.",
+    timeline: [
+      ["1810", "Born on 5 July in Connecticut"],
+      ["1841", "Barnum's American Museum in New York"],
+      ["1871", "Starts his circus"],
+      ["1891", "Dies on 7 April, aged 80"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [
+      { episode: "s06e08", who: "William Norwich", time: "00:31:42", context: "Donald Trump in the 1980s", quote: "He was a P.T. Barnum." },
+    ],
+  },
+  // timothy-leary - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia "Timothy Leary" (read 19 Dec 2026); quotes from the episode transcripts.
+  "timothy-leary": {
+    born: "1920",
+    died: "1996",
+    diedLine: "Died 31 May 1996 in Los Angeles, aged 75",
+    story:
+      "The Harvard psychologist of the 1960s counterculture. Dianne Brill gives her older friend as an example of how age didn't matter in the scene, and he came to the party after Andy Warhol's memorial.",
+    timeline: [
+      ["1920", "Born on 22 October in Massachusetts"],
+      ["1960s", "Harvard and the counterculture"],
+      ["1987", "At the party after Andy Warhol's memorial"],
+      ["1996", "Dies on 31 May in Los Angeles, aged 75"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [],
+  },
+  // diana-dors - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia (read 19 Dec 2026); Wikipedia "Diana Dors"; quotes from the episode transcripts.
+  "diana-dors": {
+    born: "1931",
+    died: "1984",
+    diedLine: "Died 4 May 1984 in England, aged 52",
+    story:
+      "The English blonde film star of the 1950s. Rudolf Piper compared Dianne Brill to her, and Amanda Lepore names her among her screen idols.",
+    timeline: [
+      ["1931", "Born on 23 October in Swindon"],
+      ["1956", "Yield to the Night"],
+      ["1984", "Dies on 4 May, aged 52"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [],
+  },
+  // sidney-lumet - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia (read 19 Dec 2026); Wikipedia "Sidney Lumet"; quotes from the episode transcripts.
+  "sidney-lumet": {
+    born: "1924",
+    died: "2011",
+    diedLine: "Died 9 April 2011 in New York, aged 86",
+    story:
+      "The director of 12 Angry Men, Dog Day Afternoon, Network and The Wiz. Michael Musto tells how he was thrown out of Lumet's Hamptons house.",
+    timeline: [
+      ["1924", "Born on 25 June in Philadelphia"],
+      ["1957", "12 Angry Men"],
+      ["1975", "Dog Day Afternoon"],
+      ["1978", "The Wiz"],
+      ["2011", "Dies on 9 April in New York, aged 86"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [
+      { episode: "s01e02", who: "Michael Musto", time: "00:19:09", context: "Thrown out", quote: "I was thrown out of Sidney Lumet's Hamptons estate. I was hanging with Jenny and Amy, the daughters, and word came that Sidney Lumet wants me and my other gay friend out of there." },
+    ],
+  },
+  // anne-bass - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia "Anne Hendricks Bass" (read 19 Dec 2026); quotes from the episode transcripts.
+  "anne-bass": {
+    born: "1941",
+    died: "2020",
+    diedLine: "Died 2 April 2020, aged 78",
+    story:
+      "The Texas collector and patron of the arts, and of ballet. She was at Keith Haring's memorial, and James St. James loves her.",
+    timeline: [
+      ["1941", "Born in Indiana"],
+      ["1990", "At Keith Haring's memorial"],
+      ["2010", "Dancing Across Borders, her film"],
+      ["2020", "Dies on 2 April, aged 78"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [],
+  },
+  // pat-buckley - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia "Patricia Buckley" (read 19 Dec 2026); Wikipedia "Pat Buckley"; quotes from the episode transcripts.
+  "pat-buckley": {
+    born: "1926",
+    died: "2007",
+    diedLine: "Died 15 April 2007, aged 80",
+    first: "Pat",
+    story:
+      "The New York society fundraiser, married to William F. Buckley Jr. James St. James calls her a princess of uptown society, and William Norwich tells how she stood against her husband's remark about people with AIDS.",
+    timeline: [
+      ["1926", "Born on 1 July in Vancouver"],
+      ["1950", "Marries William F. Buckley Jr."],
+      ["1980s", "Raises money for the Met and for AIDS research"],
+      ["2007", "Dies on 15 April, aged 80"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [],
+  },
+  // tammy-faye-bakker - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia (read 19 Dec 2026); Wikipedia "Tammy Faye Messner"; quotes from the episode transcripts.
+  "tammy-faye-bakker": {
+    born: "1942",
+    died: "2007",
+    diedLine: "Died 20 July 2007 in Kansas, aged 65",
+    first: "Tammy Faye",
+    story:
+      "The TV evangelist of the PTL Club, with Heritage USA, the park she ran with Jim Bakker. World of Wonder later made The Eyes of Tammy Faye about her.",
+    timeline: [
+      ["1942", "Born on 7 March in Minnesota"],
+      ["1974", "The PTL Club with Jim Bakker"],
+      ["1978", "Heritage USA opens"],
+      ["2000", "The Eyes of Tammy Faye, by World of Wonder"],
+      ["2007", "Dies on 20 July, aged 65"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [
+      { episode: "s01e02", who: "James St. James", time: "01:00:30", context: "Heritage USA", quote: "This was Tammy Faye and Jim Bakker's amusement park." },
+    ],
+  },
+  // andrew-wyeth - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia (read 19 Dec 2026); Wikipedia "Andrew Wyeth"; quotes from the episode transcripts.
+  "andrew-wyeth": {
+    born: "1917",
+    died: "2009",
+    diedLine: "Died 16 January 2009 in Pennsylvania, aged 91",
+    story:
+      "The painter of Christina's World. To James St. James's surprise, he was at Andy Warhol's memorial.",
+    timeline: [
+      ["1917", "Born on 12 July in Pennsylvania"],
+      ["1948", "Christina's World"],
+      ["1987", "At Andy Warhol's memorial"],
+      ["2009", "Dies on 16 January, aged 91"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [],
+  },
+  // elizabeth-swados - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia (read 19 Dec 2026); Wikipedia "Elizabeth Swados"; quotes from the episode transcripts.
+  "elizabeth-swados": {
+    born: "1951",
+    died: "2016",
+    diedLine: "Died 5 January 2016 in New York, aged 64",
+    first: "Liz",
+    story:
+      "The composer and theatre maker of Runaways. Her class made Lisa Edelstein realise she had something to say.",
+    timeline: [
+      ["1951", "Born on 5 February in Buffalo"],
+      ["1978", "Runaways on Broadway"],
+      ["1980s", "Teaches young actors in New York"],
+      ["2016", "Dies on 5 January, aged 64"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [],
+  },
+  // derek-khan - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia (read 19 Dec 2026); Wikipedia "Derek Khan" via WebFetch; quotes from the episode transcripts.
+  "derek-khan": {
+    born: "1957",
+    died: "2021",
+    diedLine: "Died 15 February 2021 in Dubai, aged 63",
+    first: "Derek",
+    story:
+      "The stylist from Trinidad who dressed hip-hop stars in the 1990s. He came to World of Wonder's office on Varick Street with Luis and José Xtravaganza, as Fenton Bailey remembers.",
+    timeline: [
+      ["1957", "Born on 21 August in Trinidad"],
+      ["1990s", "Styles hip-hop stars"],
+      ["1990s", "At World of Wonder's office with the Xtravaganzas"],
+      ["2021", "Dies on 15 February in Dubai, aged 63"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [
+      { episode: "s01e08", who: "Fenton Bailey", time: "00:49:55", context: "At World of Wonder", quote: "It was at our office. It was at Eighty Varick Street and we were doing this film about Wigstock for the BBC and you came in, you and Jose with Derek Khan." },
+    ],
+  },
+  // herman-melville - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia "Herman Melville" (read 19 Dec 2026); quotes from the episode transcripts.
+  "herman-melville": {
+    born: "1819",
+    died: "1891",
+    diedLine: "Died 28 September 1891, aged 72",
+    story:
+      "The writer of Moby-Dick. Moby's name comes from him, and Moby's agent joked that if you claim Melville in the family you have to at least try to write the book yourself.",
+    timeline: [
+      ["1819", "Born on 1 August in New York"],
+      ["1851", "Moby-Dick"],
+      ["1891", "Dies on 28 September in New York, aged 72"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [],
+  },
+  // o-j-simpson - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia "O. J. Simpson" (read 19 Dec 2026); quotes from the episode transcripts.
+  "o-j-simpson": {
+    born: "1947",
+    died: "2024",
+    diedLine: "Died 10 April 2024, aged 76",
+    first: "O.J.",
+    story:
+      "The football star and actor. Moby says he was one of the 30 people at his second live solo show, with Madonna.",
+    timeline: [
+      ["1947", "Born on 9 July in San Francisco"],
+      ["1973", "Runs 2,000 yards in one season"],
+      ["1980s", "Moby's early live show"],
+      ["1995", "Acquitted at his murder trial"],
+      ["2024", "Dies on 10 April, aged 76"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [
+      { episode: "s01e09", who: "Moby", time: "00:52:53", context: "His second live show", quote: "I think 30 people showed up, but two of the 30 people in the audience were OJ Simpson and Madonna." },
+    ],
+  },
+  // david-lynch - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia "David Lynch" (read 19 Dec 2026); quotes from the episode transcripts.
+  "david-lynch": {
+    born: "1946",
+    died: "2025",
+    diedLine: "Died 16 January 2025, aged 78",
+    story:
+      "The director of Eraserhead, Blue Velvet and Twin Peaks. He talks with Moby in Moby Doc, and Eric Goode's Area team member Michael J. Anderson later became one of his characters.",
+    timeline: [
+      ["1946", "Born on 20 January in Montana"],
+      ["1977", "Eraserhead"],
+      ["1986", "Blue Velvet"],
+      ["1990", "Twin Peaks"],
+      ["2025", "Dies on 16 January, aged 78"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [],
+  },
+  // walt-disney - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia "Walt Disney" (read 19 Dec 2026); quotes from the episode transcripts.
+  "walt-disney": {
+    born: "1901",
+    died: "1966",
+    diedLine: "Died 15 December 1966, aged 65",
+    first: "Walt",
+    story:
+      "The man behind Mickey Mouse and Snow White. Klaus Nomi wanted his life story to open like a Disney pop-up book, Joey Arias says, and Ann Magnuson jokes that Disney turned kids on to psychedelia.",
+    timeline: [
+      ["1901", "Born on 5 December in Chicago"],
+      ["1928", "Mickey Mouse"],
+      ["1937", "Snow White and the Seven Dwarfs"],
+      ["1955", "Disneyland opens"],
+      ["1966", "Dies on 15 December, aged 65"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [
+      { episode: "s01e10", who: "Joey Arias", time: "00:59:27", context: "Klaus's story", quote: "I want it to be like a fairy tale book. Like the Walt Disney movies when you open up like Snow White and Cinderella. He wanted it to open up like that." },
+      { episode: "s04e10", who: "Ann Magnuson", time: "00:17:27", context: "Growing up", quote: "When you're a kid, it tells you everything's possible. You're exposed to Walt Disney, who's turning you on to psychedelia, whether they know it or not." },
+    ],
+  },
+  // paul-morrissey - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia "Paul Morrissey" (read 19 Dec 2026); quotes from the episode transcripts.
+  "paul-morrissey": {
+    born: "1938",
+    died: "2024",
+    diedLine: "Died 28 October 2024, aged 86",
+    story:
+      "The director of the Warhol films Flesh, Trash and Heat. He came to Pork a lot with Andy, in London too, Jayne County says.",
+    timeline: [
+      ["1938", "Born on 23 February in New York"],
+      ["1968", "Flesh"],
+      ["1971", "Pork in London"],
+      ["1972", "Heat"],
+      ["2024", "Dies on 28 October in New York, aged 86"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [],
+  },
+  // charles-ludlam - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia "Charles Ludlam" (read 19 Dec 2026); quotes from the episode transcripts.
+  "charles-ludlam": {
+    born: "1943",
+    died: "1987",
+    diedLine: "Died 28 May 1987, aged 44",
+    story:
+      "The playwright and actor of the Ridiculous Theatrical Company. He brought his whole company to the Sewer after a show, as Jayne County remembers.",
+    timeline: [
+      ["1943", "Born on 12 April in New York"],
+      ["1967", "Starts the Ridiculous Theatrical Company"],
+      ["1984", "The Mystery of Irma Vep"],
+      ["1987", "Dies of AIDS on 28 May, aged 44"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [],
+  },
+  // bob-hope - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia "Bob Hope" (read 19 Dec 2026); quotes from the episode transcripts.
+  "bob-hope": {
+    born: "1903",
+    died: "2003",
+    diedLine: "Died 27 July 2003, aged 100",
+    story:
+      "The comedian of the Road films and the USO shows. He judged the Hollywood twist contest that teenage Nikki Haskell won.",
+    timeline: [
+      ["1903", "Born on 29 May in London"],
+      ["1940", "Road to Singapore"],
+      ["1960s", "Judges the twist contest Nikki Haskell wins"],
+      ["2003", "Dies on 27 July, aged 100"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [
+      { episode: "s02e04", who: "Nikki Haskell", time: "00:02:18", context: "The twist contest", quote: "And Bob Hope and Joan Collins and several other people judged the twist contest, and I won." },
+    ],
+  },
+  // frank-sinatra - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia "Frank Sinatra" (read 19 Dec 2026); quotes from the episode transcripts.
+  "frank-sinatra": {
+    born: "1915",
+    died: "1998",
+    diedLine: "Died 14 May 1998, aged 82",
+    first: "Sinatra",
+    story:
+      "The singer and actor, Ol' Blue Eyes. He was a regular at the Daisy in Beverly Hills when Nikki Haskell was going there in the early 1960s.",
+    timeline: [
+      ["1915", "Born on 12 December in Hoboken"],
+      ["1953", "Oscar for From Here to Eternity"],
+      ["1960s", "A regular at the Daisy"],
+      ["1969", "My Way"],
+      ["1998", "Dies on 14 May in Los Angeles, aged 82"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [],
+  },
+  // tony-curtis - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia "Tony Curtis" (read 19 Dec 2026); quotes from the episode transcripts.
+  "tony-curtis": {
+    born: "1925",
+    died: "2010",
+    diedLine: "Died 29 September 2010, aged 85",
+    story:
+      "The film star of Some Like It Hot. He took Nikki Haskell to the opening night of the Coconut Palace and came to her birthday party at Stringfellows.",
+    timeline: [
+      ["1925", "Born on 3 June in New York"],
+      ["1959", "Some Like It Hot"],
+      ["1980s", "Nikki Haskell's date for the Coconut Palace opening"],
+      ["2010", "Dies on 29 September in Las Vegas, aged 85"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [
+      { episode: "s02e04", who: "Nikki Haskell", time: "00:50:41", context: "Her birthday at Stringfellows", quote: "I had a big birthday party there. Tony Curtis was there." },
+    ],
+  },
+  // sun-myung-moon - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia "Sun Myung Moon" (read 19 Dec 2026); quotes from the episode transcripts.
+  "sun-myung-moon": {
+    born: "1920",
+    died: "2012",
+    diedLine: "Died 3 September 2012, aged 92",
+    first: "Moon",
+    story:
+      "The Korean founder of the Unification Church. He paid for the film Inchon, and flew Nikki Haskell to the Cannes Film Festival to cover it.",
+    timeline: [
+      ["1920", "Born on 6 January in Korea"],
+      ["1954", "Starts the Unification Church"],
+      ["1981", "Inchon shown at Cannes"],
+      ["2012", "Dies on 3 September in Korea, aged 92"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [
+      { episode: "s02e04", who: "Nikki Haskell", time: "00:29:57", context: "Inchon at Cannes", quote: "Reverend Moon had this movie called Inchon, and they flew me over there to cover that. That was fabulous." },
+    ],
+  },
+  // nicole-duchess-of-bedford - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia "Nicole Russell, Duchess of Bedford" (read 19 Dec 2026); quotes from the episode transcripts.
+  "nicole-duchess-of-bedford": {
+    born: "1920",
+    died: "2012",
+    diedLine: "Died 6 September 2012, aged 92",
+    first: "the Duchess",
+    story:
+      "The French television producer who married the Duke of Bedford and helped open Woburn Abbey to the public. Nikki Haskell was engaged to her son and gave a seated dinner for the Duke and Duchess at Xenon.",
+    timeline: [
+      ["1920", "Born on 29 June in France"],
+      ["1960", "Marries the Duke of Bedford"],
+      ["Late 1970s", "Nikki Haskell's dinner for them at Xenon"],
+      ["2012", "Dies on 6 September, aged 92"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [
+      { episode: "s02e04", who: "Nikki Haskell", time: "00:47:49", context: "Dinner at Xenon", quote: "The Duke and Duchess of Bedford were coming to New York. A seated dinner for them at Xenon. This is before the show." },
+    ],
+  },
+  // ike-turner - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia "Ike Turner" (read 19 Dec 2026); quotes from the episode transcripts.
+  "ike-turner": {
+    born: "1931",
+    died: "2007",
+    diedLine: "Died 12 December 2007, aged 76",
+    story:
+      "The bandleader and producer of the Ike & Tina Turner Revue. Tina had just left him when Michael Schmidt saw her play Topeka.",
+    timeline: [
+      ["1931", "Born on 5 November in Mississippi"],
+      ["1951", "Rocket 88"],
+      ["1960", "Ike & Tina Turner"],
+      ["1976", "Tina leaves him"],
+      ["2007", "Dies on 12 December in California, aged 76"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [],
+  },
+  // albert-einstein - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia "Albert Einstein" (read 19 Dec 2026); quotes from the episode transcripts.
+  "albert-einstein": {
+    born: "1879",
+    died: "1955",
+    diedLine: "Died 18 April 1955, aged 76",
+    first: "Einstein",
+    story:
+      "The physicist of the theory of relativity. Eartha Kitt told a story of a date with him, and he was number two on Bebe Buell's list of people to meet.",
+    timeline: [
+      ["1879", "Born on 14 March in Germany"],
+      ["1905", "Special relativity"],
+      ["1921", "Nobel Prize in Physics"],
+      ["1933", "Moves to Princeton"],
+      ["1955", "Dies on 18 April in Princeton, aged 76"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [],
+  },
+  // joseph-ratzinger - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia "Pope Benedict XVI" (read 19 Dec 2026); quotes from the episode transcripts.
+  "joseph-ratzinger": {
+    born: "1927",
+    died: "2022",
+    diedLine: "Died 31 December 2022, aged 95",
+    first: "Ratzinger",
+    story:
+      "The German cardinal who became Pope Benedict XVI. When he spoke in New York in 1988, Michelangelo Signorile jumped up and shouted at him and was arrested: his first protest.",
+    timeline: [
+      ["1927", "Born on 16 April in Bavaria"],
+      ["1981", "Head of the Vatican's office on doctrine"],
+      ["1988", "Speaks in New York; Michelangelo Signorile's first protest"],
+      ["2005", "Becomes Pope Benedict XVI"],
+      ["2022", "Dies on 31 December in the Vatican, aged 95"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [],
+  },
+  // judy-garland - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia "Judy Garland" (read 19 Dec 2026); quotes from the episode transcripts.
+  "judy-garland": {
+    born: "1922",
+    died: "1969",
+    diedLine: "Died 22 June 1969, aged 47",
+    story:
+      "The singer and star of The Wizard of Oz and A Star Is Born. The old-school West Village queens lip-synced to her, Linda Simpson says, and she came to Aux Puces.",
+    timeline: [
+      ["1922", "Born on 10 June in Minnesota"],
+      ["1939", "The Wizard of Oz"],
+      ["1954", "A Star Is Born"],
+      ["1961", "Judy at Carnegie Hall"],
+      ["1969", "Dies on 22 June in London, aged 47"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [],
+  },
+  // diane-arbus - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia "Diane Arbus" (read 19 Dec 2026); quotes from the episode transcripts.
+  "diane-arbus": {
+    born: "1923",
+    died: "1971",
+    diedLine: "Died 26 July 1971, aged 48",
+    story:
+      "The New York photographer of people on the edges. James St. James compares Linda Simpson's photos to hers.",
+    timeline: [
+      ["1923", "Born on 14 March in New York"],
+      ["1960s", "Her pictures of New York"],
+      ["1971", "Dies on 26 July in New York, aged 48"],
+      ["1972", "Her show at MoMA"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [],
+  },
+  // yves-saint-laurent - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia "Yves Saint Laurent (designer)" (read 19 Dec 2026); quotes from the episode transcripts.
+  "yves-saint-laurent": {
+    born: "1936",
+    died: "2008",
+    diedLine: "Died 1 June 2008, aged 71",
+    story:
+      "The French designer of Le Smoking. Potassa wore his couture, and Paul Bricker copied his label for Tish's fantasy look, as Brian Belovitch tells it.",
+    timeline: [
+      ["1936", "Born on 1 August in Algeria"],
+      ["1961", "Starts his own house"],
+      ["1966", "Le Smoking"],
+      ["2002", "Retires"],
+      ["2008", "Dies on 1 June in Paris, aged 71"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [],
+  },
+  // liz-eden - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia (read 19 Dec 2026); Wikipedia "Elizabeth Eden" via WebFetch; quotes from the episode transcripts.
+  "liz-eden": {
+    born: "1946",
+    died: "1987",
+    diedLine: "Died 29 September 1987 in Rochester, New York, aged 41",
+    first: "Liz",
+    story:
+      "The woman behind Dog Day Afternoon: the 1972 bank robbery in Brooklyn was done in her name, and the film's Leon is loosely based on her. She was a friend of Brian Belovitch.",
+    timeline: [
+      ["1946", "Born on 19 August in Queens"],
+      ["1971", "Her wedding to John Wojtowicz"],
+      ["1972", "The bank robbery in Gravesend"],
+      ["1975", "Dog Day Afternoon"],
+      ["1987", "Dies of AIDS on 29 September, aged 41"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [
+      { episode: "s02e10", who: "Brian Belovitch", time: "00:44:47", context: "Marriages", quote: "I know Liz Eden had a marriage, but it wasn't legal." },
+    ],
+  },
+  // wilhelmina-ross - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia (read 19 Dec 2026); Zagria blog "Wilhelmina Ross, performer"; quotes from the episode transcripts.
+  "wilhelmina-ross": {
+    born: "",
+    died: "1991",
+    diedLine: "Died 1991",
+    first: "Wilhelmina",
+    story:
+      "The performer who sat most often for Andy Warhol's Ladies and Gentlemen in 1974. She played with the Hot Peaches and was Brian Belovitch's upstairs neighbour at the Albert Hotel; Brian helped her pick her name.",
+    timeline: [
+      ["1968", "In Jackie Curtis's play Amerika Cleopatra"],
+      ["1973", "Joins the Hot Peaches"],
+      ["1974", "Andy Warhol's Ladies and Gentlemen"],
+      ["1991", "Dies"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [
+      { episode: "s02e10", who: "Brian Belovitch", time: "00:40:49", context: "Ladies and Gentlemen", quote: "And Monique and Wilhelmina, they're in the book. They were in the Andy Warhol ... that series, the drag series that he did. And Wilhelmina lived, she was my neighbor upstairs at the Albert Hotel." },
+    ],
+  },
+  // christine-jorgensen - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia "Christine Jorgensen" (read 19 Dec 2026); quotes from the episode transcripts.
+  "christine-jorgensen": {
+    born: "1926",
+    died: "1989",
+    diedLine: "Died 3 May 1989, aged 62",
+    story:
+      "The first trans woman to become widely known in America, after her surgery in Copenhagen made headlines in 1952. Brian Belovitch says Lucy Hicks came before her, in the 1940s.",
+    timeline: [
+      ["1926", "Born on 30 May in the Bronx"],
+      ["1952", "Her story makes the front pages"],
+      ["1953", "Goes on stage as a singer and actor"],
+      ["1989", "Dies on 3 May in California, aged 62"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [
+      { episode: "s02e10", who: "Brian Belovitch", time: "00:45:39", context: "Lucy Hicks", quote: "Before Christine Jorgensen, this was in the 40s." },
+    ],
+  },
+  // anita-pallenberg - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia "Anita Pallenberg" (read 19 Dec 2026); quotes from the episode transcripts.
+  "anita-pallenberg": {
+    born: "1942",
+    died: "2017",
+    diedLine: "Died 13 June 2017, aged 75",
+    story:
+      "The actor, model and It girl of the 1960s, in Performance and Barbarella, close to the Rolling Stones. James St. James puts Bebe Buell with her, Marianne Faithfull and Jerry Hall.",
+    timeline: [
+      ["1942", "Born on 6 April in Rome"],
+      ["1968", "Barbarella"],
+      ["1970", "Performance"],
+      ["2017", "Dies on 13 June in England, aged 75"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [
+      { episode: "s04e03", who: "James St. James", time: "00:03:36", context: "Women of the time", quote: "There were other women of the time like Anita Pallenberg, Marianne Faithfull, Jerry Hall, Pattie Boyd, that maybe you fit in more with." },
+    ],
+  },
+  // roy-lichtenstein - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia "Roy Lichtenstein" (read 19 Dec 2026); quotes from the episode transcripts.
+  "roy-lichtenstein": {
+    born: "1923",
+    died: "1997",
+    diedLine: "Died 29 September 1997, aged 73",
+    story:
+      "The pop artist of the comic-book paintings. He was one of the artists at One University Place before the clubs, and he came to Keith Haring's first show at Tony Shafrazi's.",
+    timeline: [
+      ["1923", "Born on 27 October in New York"],
+      ["1961", "His first comic-book paintings"],
+      ["1963", "Whaam!"],
+      ["1982", "At Keith Haring's first show at Tony Shafrazi"],
+      ["1997", "Dies on 29 September in New York, aged 73"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [],
+  },
+  // carolyn-bessette-kennedy - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia (read 19 Dec 2026); Wikipedia "Carolyn Bessette-Kennedy"; quotes from the episode transcripts.
+  "carolyn-bessette-kennedy": {
+    born: "1966",
+    died: "1999",
+    diedLine: "Died 16 July 1999 in a plane crash off Martha's Vineyard, aged 33",
+    first: "Carolyn",
+    story:
+      "The Calvin Klein publicist who married John F. Kennedy Jr. She lived up the block from Patricia Field's shop and shopped there while John waited outside.",
+    timeline: [
+      ["1966", "Born on 7 January in New York"],
+      ["1990s", "Works for Calvin Klein"],
+      ["1996", "Marries John F. Kennedy Jr."],
+      ["1999", "Dies on 16 July with John, aged 33"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [
+      { episode: "s03e01", who: "James St. James", time: "00:18:25", context: "At the shop", quote: "So he had to stand outside while Carolyn was shopping." },
+    ],
+  },
+  // harvey-fuqua - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia (read 19 Dec 2026); Wikipedia "Harvey Fuqua"; quotes from the episode transcripts.
+  "harvey-fuqua": {
+    born: "1929",
+    died: "2010",
+    diedLine: "Died 6 July 2010 in Detroit, aged 80",
+    first: "Harvey",
+    story:
+      "The singer of the Moonglows and a Motown producer who worked with Sylvester. He suggested that Martha Wash and Izora Armstead make records of their own, as Two Tons o' Fun.",
+    timeline: [
+      ["1929", "Born on 27 July in Kentucky"],
+      ["1950s", "The Moonglows"],
+      ["1970s", "Produces Sylvester"],
+      ["1980", "Two Tons o' Fun"],
+      ["2010", "Dies on 6 July in Detroit, aged 80"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [
+      { episode: "s03e02", who: "Martha Wash", time: "00:14:10", context: "Two Tons o' Fun", quote: "Because Harvey was the one who suggested it, Harvey Fuqua, our producer." },
+    ],
+  },
+  // moi-renee - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia (read 19 Dec 2026); Wikipedia "Moi Renée" via WebFetch; quotes from the episode transcripts.
+  "moi-renee": {
+    born: "",
+    died: "1997",
+    diedLine: "Died 1997",
+    first: "Renée",
+    story:
+      "The singer from Jamaica of Miss Honey, a 1992 ballroom record played at every ball and tea dance. Beyoncé used it on Renaissance, and Kevin Aviance cried hearing her at the end of the same track as his.",
+    timeline: [
+      ["1992", "Miss Honey"],
+      ["1997", "Dies"],
+      ["2022", "Beyoncé samples Miss Honey on Renaissance"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [
+      { episode: "s03e03", who: "Kevin Aviance", time: "00:43:04", context: "Renaissance", quote: "Because Renée, if she was around, she would live for it. She would have been like, yes, darling, you in the front, and me on the end, darling. It's perfect. I can hear her." },
+    ],
+  },
+  // quincy-jones - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia (read 19 Dec 2026); Wikipedia "Quincy Jones"; quotes from the episode transcripts.
+  "quincy-jones": {
+    born: "1933",
+    died: "2024",
+    diedLine: "Died 3 November 2024 in Los Angeles, aged 91",
+    first: "Quincy",
+    story:
+      "The producer of Thriller. He sent Man Parrish the Speed Demon tracks to remix.",
+    timeline: [
+      ["1933", "Born on 14 March in Chicago"],
+      ["1982", "Thriller with Michael Jackson"],
+      ["1987", "Bad"],
+      ["2024", "Dies on 3 November, aged 91"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [
+      { episode: "s03e04", who: "Man Parrish", time: "00:54:10", context: "Speed Demon", quote: "About two weeks later, I got a call from Quincy Jones, Q West, and they sent the tracks over." },
+    ],
+  },
+  // rudolf-nureyev - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia (read 19 Dec 2026); Wikipedia "Rudolf Nureyev"; quotes from the episode transcripts.
+  "rudolf-nureyev": {
+    born: "1938",
+    died: "1993",
+    diedLine: "Died 6 January 1993 in Paris, aged 54",
+    first: "Nureyev",
+    story:
+      "The Russian ballet star who defected in 1961. He came to Aux Puces, as James St. James says.",
+    timeline: [
+      ["1938", "Born on 17 March in Russia"],
+      ["1961", "Defects in Paris"],
+      ["1962", "Partners Margot Fonteyn"],
+      ["1983", "Director of the Paris Opera Ballet"],
+      ["1993", "Dies on 6 January in Paris, aged 54"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [],
+  },
+  // jimmy-durante - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia (read 19 Dec 2026); Wikipedia "Jimmy Durante"; quotes from the episode transcripts.
+  "jimmy-durante": {
+    born: "1893",
+    died: "1980",
+    diedLine: "Died 29 January 1980 in California, aged 86",
+    story:
+      "The comedian with the big nose and the gravel voice. He played the Copacabana in the 1950s, and as a young man he was on the Coney Island bill when Mae West started out.",
+    timeline: [
+      ["1893", "Born on 10 February in New York"],
+      ["1910s", "Plays Coney Island"],
+      ["1950s", "At the Copacabana"],
+      ["1980", "Dies on 29 January, aged 86"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [],
+  },
+  // dash-snow - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia "Dash Snow" (read 19 Dec 2026); quotes from the episode transcripts.
+  "dash-snow": {
+    born: "1981",
+    died: "2009",
+    diedLine: "Died 13 July 2009, aged 27",
+    story:
+      "The downtown artist and photographer. The Dash Snow crowd was part of the scene Cat Marnell came up in.",
+    timeline: [
+      ["1981", "Born on 27 July in New York"],
+      ["2000s", "Downtown artist and photographer"],
+      ["2009", "Dies on 13 July in New York, aged 27"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [],
+  },
+  // tura-satana - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia "Tura Satana" (read 19 Dec 2026); quotes from the episode transcripts.
+  "tura-satana": {
+    born: "1938",
+    died: "2011",
+    diedLine: "Died 4 February 2011, aged 72",
+    story:
+      "The actor of Faster, Pussycat! Kill! Kill! She came to Squeezebox on the same night as Goldie Hawn.",
+    timeline: [
+      ["1938", "Born on 10 July in Japan"],
+      ["1965", "Faster, Pussycat! Kill! Kill!"],
+      ["1990s", "At Squeezebox"],
+      ["2011", "Dies on 4 February in Reno, aged 72"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [
+      { episode: "s03e10", who: "James St. James", time: "00:41:04", context: "At Squeezebox", quote: "Goldie Hawn came and Tura Satana. It was like Goldie Hawn and Tura Satana in the same room." },
+    ],
+  },
+  // queen-elizabeth-the-queen-mother - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia "Queen Elizabeth the Queen Mother" (read 19 Dec 2026); quotes from the episode transcripts.
+  "queen-elizabeth-the-queen-mother": {
+    born: "1900",
+    died: "2002",
+    diedLine: "Died 30 March 2002, aged 101",
+    first: "the Queen Mother",
+    story:
+      "The wife of King George VI and mother of Queen Elizabeth II. She was at Daphne Guinness's grandmother's 90th birthday party at Claridge's.",
+    timeline: [
+      ["1900", "Born on 4 August"],
+      ["1936", "Becomes queen"],
+      ["1952", "Queen Mother"],
+      ["2002", "Dies on 30 March, aged 101"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [],
+  },
+  // barry-white - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia "Barry White" (read 19 Dec 2026); quotes from the episode transcripts.
+  "barry-white": {
+    born: "1944",
+    died: "2003",
+    diedLine: "Died 4 July 2003, aged 58",
+    story:
+      "The soul singer with the deep voice. One of Kim Hastreiter's favourite early Paper covers was Barry White, Mickey Boardman says.",
+    timeline: [
+      ["1944", "Born on 12 September in Texas"],
+      ["1974", "Can't Get Enough of Your Love, Babe"],
+      ["Early days", "On one of Paper's first covers"],
+      ["2003", "Dies on 4 July in Los Angeles, aged 58"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [],
+  },
+  // marcel-marceau - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia "Marcel Marceau" (read 19 Dec 2026); quotes from the episode transcripts.
+  "marcel-marceau": {
+    born: "1923",
+    died: "2007",
+    diedLine: "Died 22 September 2007, aged 84",
+    first: "Marceau",
+    story:
+      "The French mime artist of Bip the Clown. Bebe Buell counts him, Jayne County and Andy Warhol among David Bowie's real influences.",
+    timeline: [
+      ["1923", "Born on 22 March in Strasbourg"],
+      ["1947", "Creates Bip the Clown"],
+      ["1960s", "Tours the world"],
+      ["2007", "Dies on 22 September in France, aged 84"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [
+      { episode: "s04e03", who: "Bebe Buell", time: "00:24:12", context: "Bowie's influences", quote: "Well, I think the influences were more Marcel Marceau, Jayne County, Andy Warhol." },
+    ],
+  },
+  // eberhard-and-phyllis-kronhausen - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia "Eberhard and Phyllis Kronhausen" (read 19 Dec 2026); quotes from the episode transcripts.
+  "eberhard-and-phyllis-kronhausen": {
+    born: "1915",
+    died: "2012",
+    diedLine: "Eberhard died 2009, Phyllis 2012",
+    first: "the Kronhausens",
+    story:
+      "The husband-and-wife writers and collectors, active in the 1960s and 1970s. Dustin Pittman names them in his story of the Grove Press film festival.",
+    timeline: [
+      ["1915", "Eberhard born"],
+      ["1929", "Phyllis born"],
+      ["1960s", "Their books and art collection"],
+      ["2009", "Eberhard dies"],
+      ["2012", "Phyllis dies"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [],
+  },
+  // david-johansen - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia "David Johansen" (read 19 Dec 2026); quotes from the episode transcripts.
+  "david-johansen": {
+    born: "1950",
+    died: "2025",
+    diedLine: "Died 28 February 2025, aged 75",
+    story:
+      "The singer of the New York Dolls, who also sang as Buster Poindexter. He was a rock friend of Dustin Pittman's from the struggling days and wrote the foreword to Dustin's book.",
+    timeline: [
+      ["1950", "Born on 9 January on Staten Island"],
+      ["1971", "The New York Dolls"],
+      ["1987", "Hot Hot Hot, as Buster Poindexter"],
+      ["2025", "Dies on 28 February in New York, aged 75"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [],
+  },
+  // blossom-dearie - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia "Blossom Dearie" (read 19 Dec 2026); quotes from the episode transcripts.
+  "blossom-dearie": {
+    born: "1924",
+    died: "2009",
+    diedLine: "Died 7 February 2009, aged 84",
+    story:
+      "The jazz singer and pianist with the light, girlish voice. Dustin Pittman loved seeing her cabaret act, and James St. James loves her too.",
+    timeline: [
+      ["1924", "Born on 28 April in New York State"],
+      ["1950s", "Sings in Paris and New York"],
+      ["1970s", "Plays the New York cabarets"],
+      ["2009", "Dies on 7 February in New York, aged 84"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [
+      { episode: "s04e05", who: "James St. James", time: "00:47:47", context: "Her cabaret act", quote: "I love Blossom Dearie." },
+    ],
+  },
+  // betty-ford - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia "Betty Ford" (read 19 Dec 2026); quotes from the episode transcripts.
+  "betty-ford": {
+    born: "1918",
+    died: "2011",
+    diedLine: "Died 8 July 2011, aged 93",
+    first: "Betty",
+    story:
+      "The First Lady who spoke openly about breast cancer and started the Betty Ford Center. She was one of the people at the Studio 54 tables, as James St. James lists them.",
+    timeline: [
+      ["1918", "Born on 8 April in Chicago"],
+      ["1974", "Becomes First Lady"],
+      ["1982", "Opens the Betty Ford Center"],
+      ["2011", "Dies on 8 July in California, aged 93"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [
+      { episode: "s04e06", who: "James St. James", time: "00:13:28", context: "Studio 54", quote: "Did you dance with Liza and talk to Betty Ford and Grace Jones and all of the tables?" },
+    ],
+  },
+  // larry-legaspi - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia "Larry LeGaspi" (read 19 Dec 2026); quotes from the episode transcripts.
+  "larry-legaspi": {
+    born: "1950",
+    died: "2001",
+    diedLine: "Died 26 April 2001, aged 50",
+    story:
+      "The designer behind the space-age looks of Labelle, Kiss, Grace Jones and Funkadelic. Lauren Ezersky went to his showroom with a couple of hundred dollars, and he gave her a top, a skirt and a cocoon she lived in. A legend, she says.",
+    timeline: [
+      ["1950", "Born on 25 June"],
+      ["1974", "Dresses Labelle"],
+      ["1970s", "Kiss and Funkadelic"],
+      ["2001", "Dies on 26 April, aged 50"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [],
+  },
+  // john-bates - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia "John Bates (designer)" (read 19 Dec 2026); quotes from the episode transcripts.
+  "john-bates": {
+    born: "1935",
+    died: "2022",
+    diedLine: "Died 5 June 2022, aged 87",
+    story:
+      "The British designer of the 1960s who dressed Diana Rigg in The Avengers, working as Jean Varon. Lauren Ezersky talked her way into his New York showroom and bought a dress wholesale.",
+    timeline: [
+      ["1935", "Born on 11 January in England"],
+      ["1965", "Dresses Diana Rigg in The Avengers"],
+      ["1960s", "The Jean Varon label"],
+      ["2022", "Dies on 5 June, aged 87"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [
+      { episode: "s04e06", who: "Lauren Ezersky", time: "00:16:12", context: "The Avengers designer", quote: "There was a guy, oh my God, he did all the clothing for, what's the Avengers? Do you remember Diana Rigg? John Bates, he was British, John Bates." },
+    ],
+  },
+  // bill-blass - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia "Bill Blass" (read 19 Dec 2026); quotes from the episode transcripts.
+  "bill-blass": {
+    born: "1922",
+    died: "2002",
+    diedLine: "Died 12 June 2002, aged 79",
+    story:
+      "The New York designer of polished American clothes. Trey Speegle borrowed a $5,000 sequin Bill Blass dress from the Vogue closet, and William Norwich says he started the Fête de Famille AIDS street fair with Glenn Bernbaum.",
+    timeline: [
+      ["1922", "Born on 22 June in Indiana"],
+      ["1970", "Buys the company and puts his name on it"],
+      ["1980s", "Starts the Fête de Famille for AIDS research"],
+      ["2002", "Dies on 12 June in Connecticut, aged 79"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [
+      { episode: "s04e07", who: "Trey Speegle", time: "00:17:20", context: "Looking good", quote: "I would borrow like a $5,000 sequin Bill Blass dress and, you know, do my makeup and have, you know, earrings and gold lizard shoes on." },
+    ],
+  },
+  // h-r-giger - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia "H. R. Giger" (read 19 Dec 2026); quotes from the episode transcripts.
+  "h-r-giger": {
+    born: "1940",
+    died: "2014",
+    diedLine: "Died 12 May 2014, aged 74",
+    first: "Giger",
+    story:
+      "The Swiss artist who designed the creature in Alien. He did a room at Club USA and some of its furniture.",
+    timeline: [
+      ["1940", "Born on 5 February in Switzerland"],
+      ["1979", "Alien"],
+      ["1992", "The Giger room at Club USA"],
+      ["2014", "Dies on 12 May in Zurich, aged 74"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [
+      { episode: "s06e02", who: "Christina Visca", time: "00:36:31", context: "Club USA", quote: "You had the Mugler room upstairs that Thierry Mugler designed. You had the Gaultier room that he designed. You had H.R. Giger designed some of the furniture." },
+    ],
+  },
+  // jack-lemmon - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia "Jack Lemmon" (read 19 Dec 2026); quotes from the episode transcripts.
+  "jack-lemmon": {
+    born: "1925",
+    died: "2001",
+    diedLine: "Died 27 June 2001, aged 76",
+    story:
+      "The actor of Some Like It Hot and The Apartment. He starred in Missing, and The Out of Towners with him gave Ann Magnuson one of her first pictures of New York.",
+    timeline: [
+      ["1925", "Born on 8 February in Boston"],
+      ["1959", "Some Like It Hot"],
+      ["1970", "The Out of Towners"],
+      ["1982", "Missing"],
+      ["2001", "Dies on 27 June in Los Angeles, aged 76"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [
+      { episode: "s04e10", who: "Ann Magnuson", time: "00:13:56", context: "First impressions of New York", quote: "One of my first impressions of New York was from that movie The Out of Towners with Jack Lemmon." },
+    ],
+  },
+  // carrie-fisher - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia "Carrie Fisher" (read 19 Dec 2026); quotes from the episode transcripts.
+  "carrie-fisher": {
+    born: "1956",
+    died: "2016",
+    diedLine: "Died 27 December 2016, aged 60",
+    story:
+      "Princess Leia in Star Wars, and a writer. She was at Madonna's wedding, where Susan Seidelman's date spent the day flirting with her, and Nell Campbell thinks she was at the AIDS benefit night.",
+    timeline: [
+      ["1956", "Born on 21 October in Beverly Hills"],
+      ["1977", "Star Wars"],
+      ["1985", "At Madonna's wedding"],
+      ["1987", "Postcards from the Edge"],
+      ["2016", "Dies on 27 December, aged 60"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [
+      { episode: "s04e09", who: "Susan Seidelman", time: "00:44:52", context: "Madonna's wedding", quote: "I was probably star struck, oh there's Tom Cruise, you know. Cher, I think she was there too, you know. Princess Leia, who my date was busy..." },
+    ],
+  },
+  // helen-keller - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia "Helen Keller" (read 19 Dec 2026); quotes from the episode transcripts.
+  "helen-keller": {
+    born: "1880",
+    died: "1968",
+    diedLine: "Died 1 June 1968, aged 87",
+    first: "Helen",
+    story:
+      "The deafblind author and activist. Ann Magnuson played her in The Miracle Worker in community theatre, to rave reviews.",
+    timeline: [
+      ["1880", "Born on 27 June in Alabama"],
+      ["1904", "Graduates from Radcliffe"],
+      ["1959", "The Miracle Worker on Broadway"],
+      ["1968", "Dies on 1 June in Connecticut, aged 87"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [
+      { episode: "s04e10", who: "Ann Magnuson", time: "00:05:06", context: "Community theatre", quote: "I played Helen Keller in The Miracle Worker to rave reviews. And that was a great part for a teenage girl." },
+    ],
+  },
+  // marjorie-gross - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia "Marjorie Gross" (read 19 Dec 2026); quotes from the episode transcripts.
+  "marjorie-gross": {
+    born: "1956",
+    died: "1996",
+    diedLine: "Died 7 June 1996, aged 40",
+    story:
+      "The stand-up comic who became a writer for Seinfeld and The Larry Sanders Show. She was the one comic Ann Magnuson liked when she scouted uptown clubs for a Club 57 comedy night; they became friends, and she told Marc Shaiman and Scott Wittman about the club.",
+    timeline: [
+      ["1956", "Born on 18 April in Toronto"],
+      ["1980", "Ann Magnuson finds her at an uptown comedy club"],
+      ["1990s", "Writes for Seinfeld"],
+      ["1996", "Dies on 7 June in Los Angeles, aged 40"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [
+      { episode: "s04e10", who: "Ann Magnuson", time: "00:42:47", context: "Scouting talent", quote: "And I thought all of it was completely square, and they were mostly guys. But this woman, Marge Gross, appeared and she was hilarious." },
+    ],
+  },
+  // tony-scott - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia "Tony Scott" (read 19 Dec 2026); quotes from the episode transcripts.
+  "tony-scott": {
+    born: "1944",
+    died: "2012",
+    diedLine: "Died 19 August 2012, aged 68",
+    story:
+      "The British director of The Hunger, Top Gun and True Romance. He cast Ann Magnuson in The Hunger.",
+    timeline: [
+      ["1944", "Born on 21 June in England"],
+      ["1983", "The Hunger"],
+      ["1986", "Top Gun"],
+      ["1993", "True Romance"],
+      ["2012", "Dies on 19 August in Los Angeles, aged 68"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [],
+  },
+  // akira-kurosawa - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia "Akira Kurosawa" (read 19 Dec 2026); quotes from the episode transcripts.
+  "akira-kurosawa": {
+    born: "1910",
+    died: "1998",
+    diedLine: "Died 6 September 1998, aged 88",
+    first: "Kurosawa",
+    story:
+      "The Japanese director of Seven Samurai and Ran. His films in the Janus catalogue opened up cinema for Ann Magnuson before college.",
+    timeline: [
+      ["1910", "Born on 23 March in Tokyo"],
+      ["1950", "Rashomon"],
+      ["1954", "Seven Samurai"],
+      ["1985", "Ran"],
+      ["1998", "Dies on 6 September in Tokyo, aged 88"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [],
+  },
+  // ella-wesner - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia "Ella Wesner" (read 19 Dec 2026); quotes from the episode transcripts.
+  "ella-wesner": {
+    born: "1841",
+    died: "1917",
+    diedLine: "Died 10 November 1917, aged 76",
+    story:
+      "A celebrated male impersonator of the Gilded Age. Napoleon Sarony photographed her as the face of Little Beauty cigarettes, Elyssa Maxx Goodman says.",
+    timeline: [
+      ["1841", "Born on 29 May in Philadelphia"],
+      ["1870s", "Star male impersonator in vaudeville"],
+      ["1917", "Dies on 10 November, aged 76"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [],
+  },
+  // napoleon-sarony - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia "Napoléon Sarony" (read 19 Dec 2026); quotes from the episode transcripts.
+  "napoleon-sarony": {
+    born: "1821",
+    died: "1896",
+    diedLine: "Died 9 November 1896, aged 75",
+    first: "Sarony",
+    story:
+      "The Union Square portrait photographer of the 1800s, the Mark Seliger of his time as Elyssa Maxx Goodman puts it. He took the famous photos of Oscar Wilde and of Ella Wesner.",
+    timeline: [
+      ["1821", "Born on 9 March in Quebec"],
+      ["1866", "Opens his studio in New York"],
+      ["1882", "Photographs Oscar Wilde"],
+      ["1896", "Dies on 9 November in New York, aged 75"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [],
+  },
+  // j-edgar-hoover - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia "J. Edgar Hoover" (read 19 Dec 2026); quotes from the episode transcripts.
+  "j-edgar-hoover": {
+    born: "1895",
+    died: "1972",
+    diedLine: "Died 2 May 1972, aged 77",
+    first: "Hoover",
+    story:
+      "The first director of the FBI, from 1935 to 1972. James St. James links the Lavender Scare, which wiped drag out of the clubs, to him and Roy Cohn.",
+    timeline: [
+      ["1895", "Born on 1 January in Washington"],
+      ["1935", "First director of the FBI"],
+      ["1950s", "The Lavender Scare"],
+      ["1972", "Dies on 2 May in Washington, aged 77"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [
+      { episode: "s04e11", who: "James St. James", time: "00:24:12", context: "The Lavender Scare", quote: "There was the pansy craze of the 20s and 30s, but then there was the lavender scare that comes with J. Edgar Hoover." },
+    ],
+  },
+  // don-rickles - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia "Don Rickles" (read 19 Dec 2026); quotes from the episode transcripts.
+  "don-rickles": {
+    born: "1926",
+    died: "2017",
+    diedLine: "Died 6 April 2017, aged 90",
+    story:
+      "The insult comic. Gene Malin's act was even more like a Don Rickles, Elyssa Maxx Goodman says.",
+    timeline: [
+      ["1926", "Born on 8 May in Queens"],
+      ["1950s", "His insult act in Las Vegas"],
+      ["2017", "Dies on 6 April in Beverly Hills, aged 90"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [
+      { episode: "s04e11", who: "Elyssa Maxx Goodman", time: "00:27:11", context: "Gene Malin", quote: "It's even more like a Don Rickles, you know." },
+    ],
+  },
+  // sepia-gloria-swanson - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia (read 19 Dec 2026); Zagria blog "Gloria Swanson (1906-1940) performer"; quotes from the episode transcripts.
+  "sepia-gloria-swanson": {
+    born: "1906",
+    died: "1940",
+    diedLine: "Died 1940, aged 33",
+    first: "Gloria",
+    story:
+      "A performer who called herself the Sepia Gloria Swanson and lived as a woman. She won prizes at the Chicago balls in the 1920s, then headlined at the Theatrical Grill and the Ubangi Club in Harlem.",
+    timeline: [
+      ["1906", "Born in Atlanta"],
+      ["1920s", "Prizes at the Chicago drag balls"],
+      ["1933", "Moves to Harlem; headlines the Theatrical Grill"],
+      ["1937", "The Ubangi Club closes"],
+      ["1940", "Dies, aged 33; over 200 people come to the funeral"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [],
+  },
+  // freddie-mercury - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia (read 19 Dec 2026); Wikipedia "Freddie Mercury"; quotes from the episode transcripts.
+  "freddie-mercury": {
+    born: "1946",
+    died: "1991",
+    diedLine: "Died 24 November 1991 in London, aged 45",
+    first: "Freddie",
+    story:
+      "The singer of Queen. Before the band made it, he ran the stall opposite Nell Campbell's at Kensington Market, in tight bright trousers, talking about his band.",
+    timeline: [
+      ["1946", "Born on 5 September in Zanzibar"],
+      ["1970", "Starts Queen; a stall at Kensington Market"],
+      ["1975", "Bohemian Rhapsody"],
+      ["1991", "Dies on 24 November in London, aged 45"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [
+      { episode: "s05e01", who: "Nell Campbell", time: "00:03:23", context: "Kensington Market", quote: "I got this job selling frocks in Kensington Market. And there was this hilarious queen ... who had the stall opposite and he used to wear such tight trousers in bright colours usually. And we would natter away and he kept banging on about his band." },
+    ],
+  },
+  // ruby-keeler - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia (read 19 Dec 2026); Wikipedia "Ruby Keeler"; quotes from the episode transcripts.
+  "ruby-keeler": {
+    born: "1909",
+    died: "1993",
+    diedLine: "Died 28 February 1993 in California, aged 83",
+    first: "Ruby",
+    story:
+      "The tap-dancing star of 42nd Street. Nell Campbell did a Ruby Keeler look as Columbia in The Rocky Horror Picture Show.",
+    timeline: [
+      ["1909", "Born on 25 August in Canada"],
+      ["1933", "42nd Street"],
+      ["1971", "Back on Broadway in No, No, Nanette"],
+      ["1993", "Dies on 28 February, aged 83"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [
+      { episode: "s05e01", who: "James St. James", time: "00:08:39", context: "Rocky Horror", quote: "The look of Rocky Horror, of all the actors in it, you said that you were doing like a Ruby Keeler thing." },
+    ],
+  },
+  // amy-winehouse - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia (read 19 Dec 2026); Wikipedia "Amy Winehouse"; quotes from the episode transcripts.
+  "amy-winehouse": {
+    born: "1983",
+    died: "2011",
+    diedLine: "Died 23 July 2011 in London, aged 27",
+    first: "Amy",
+    story:
+      "The singer of Back to Black. She was Jodie Harsh's best friend in the Camden years; they lived close and were always at each other's houses.",
+    timeline: [
+      ["1983", "Born on 14 September in London"],
+      ["2003", "Frank"],
+      ["2006", "Back to Black"],
+      ["2000s", "Camden, with Jodie Harsh"],
+      ["2011", "Dies on 23 July in London, aged 27"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [
+      { episode: "s05e02", who: "Jodie Harsh", time: "00:38:57", context: "In Camden", quote: "And I actually lived quite close to her as well. So we'd see each other all the time." },
+      { episode: "s05e02", who: "Jodie Harsh", time: "00:40:47", context: "Who she was", quote: "Yeah, very sweet, very caring." },
+    ],
+  },
+  // yvonne-craig - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia (read 19 Dec 2026); Wikipedia "Yvonne Craig"; quotes from the episode transcripts.
+  "yvonne-craig": {
+    born: "1937",
+    died: "2015",
+    diedLine: "Died 17 August 2015 in California, aged 78",
+    first: "Yvonne",
+    story:
+      "The actor who was Batgirl on the 1960s Batman show. The Club Kids gave her one of their nightlife awards, as James St. James remembers.",
+    timeline: [
+      ["1937", "Born on 16 May in Illinois"],
+      ["1967", "Batgirl on Batman"],
+      ["1990s", "Gets a Club Kid nightlife award"],
+      ["2015", "Dies on 17 August, aged 78"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [
+      { episode: "s05e03", who: "James St. James", time: "00:38:29", context: "The nightlife awards", quote: "They would do the nightlife awards where they would get some like TV star from the 50s or 60s or something like that, and they'd come and give them an award. And there was like Batgirl, I remember Yvonne Craig did it once." },
+    ],
+  },
+  // cliff-raven - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia (read 19 Dec 2026); Wikipedia "Cliff Raven"; quotes from the episode transcripts.
+  "cliff-raven": {
+    born: "1932",
+    died: "2001",
+    diedLine: "Died 2001",
+    first: "Cliff",
+    story:
+      "A legendary tattoo artist, one of the first to bring Japanese-style work to American tattooing. Nick Egan got his first tattoo at his shop on the Sunset Strip.",
+    timeline: [
+      ["1932", "Born"],
+      ["1960s", "Tattoos in Chicago"],
+      ["1970s", "His shop on the Sunset Strip"],
+      ["2001", "Dies"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [
+      { episode: "s05e04", who: "Nick Egan", time: "00:04:48", context: "His first tattoo", quote: "And right across the street was Cliff Raven tattoos. And Cliff Raven is a legendary tattoo artist." },
+    ],
+  },
+  // sam-wagstaff - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia (read 19 Dec 2026); Wikipedia "Sam Wagstaff"; quotes from the episode transcripts.
+  "sam-wagstaff": {
+    born: "1921",
+    died: "1987",
+    diedLine: "Died 14 January 1987 in New York, aged 65",
+    first: "Sam",
+    story:
+      "The curator and collector who championed photography as art, Robert Mapplethorpe's partner and patron. He is in Fenton Bailey and Randy Barbato's Mapplethorpe film; Fenton says Sam was the nicer one.",
+    timeline: [
+      ["1921", "Born on 4 November in New York"],
+      ["1972", "Meets Robert Mapplethorpe"],
+      ["1970s", "Builds his photography collection"],
+      ["1987", "Dies of AIDS on 14 January, aged 65"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [],
+  },
+  // john-ashbery - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia (read 19 Dec 2026); Wikipedia "John Ashbery"; quotes from the episode transcripts.
+  "john-ashbery": {
+    born: "1927",
+    died: "2017",
+    diedLine: "Died 3 September 2017 in New York State, aged 90",
+    first: "Ashbery",
+    story:
+      "The poet of Self-Portrait in a Convex Mirror. He was at the dinner with Joe Brainard and James Schuyler that Brad Gooch went to at 19, where no one spoke.",
+    timeline: [
+      ["1927", "Born on 28 July in Rochester"],
+      ["1975", "Self-Portrait in a Convex Mirror"],
+      ["1976", "Pulitzer Prize"],
+      ["2017", "Dies on 3 September, aged 90"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [],
+  },
+  // charles-osgood - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia (read 19 Dec 2026); Wikipedia "Charles Osgood"; quotes from the episode transcripts.
+  "charles-osgood": {
+    born: "1933",
+    died: "2024",
+    diedLine: "Died 23 January 2024 in New Jersey, aged 91",
+    story:
+      "The CBS newsman with the bow tie. He narrated the CBS piece on Keith Haring's first show.",
+    timeline: [
+      ["1933", "Born on 8 January in the Bronx"],
+      ["1971", "Joins CBS News"],
+      ["1982", "The CBS piece on Keith Haring"],
+      ["1994", "Hosts CBS Sunday Morning"],
+      ["2024", "Dies on 23 January, aged 91"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [],
+  },
+  // jessye-norman - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia (read 19 Dec 2026); Wikipedia "Jessye Norman"; quotes from the episode transcripts.
+  "jessye-norman": {
+    born: "1945",
+    died: "2019",
+    diedLine: "Died 30 September 2019 in New York, aged 74",
+    first: "Jessye",
+    story:
+      "The opera singer. She sang at Keith Haring's memorial in 1990.",
+    timeline: [
+      ["1945", "Born on 15 September in Augusta, Georgia"],
+      ["1969", "Opera debut in Berlin"],
+      ["1983", "At the Met"],
+      ["1990", "Sings at Keith Haring's memorial"],
+      ["2019", "Dies on 30 September, aged 74"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [
+      { episode: "s05e05", who: "James St. James", time: "01:12:32", context: "Keith's memorial", quote: "Jessye Norman, I mean, it's like that's huge. It's like bigger than Warhol's memorial." },
+    ],
+  },
+  // gore-vidal - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia "Gore Vidal" (read 19 Dec 2026); quotes from the episode transcripts.
+  "gore-vidal": {
+    born: "1925",
+    died: "2012",
+    diedLine: "Died 31 July 2012, aged 86",
+    story:
+      "The novelist and essayist of Myra Breckinridge. He was part of the literary circle Christopher Makos fell into when he first came to New York.",
+    timeline: [
+      ["1925", "Born on 3 October at West Point"],
+      ["1948", "The City and the Pillar"],
+      ["1968", "Myra Breckinridge"],
+      ["2012", "Dies on 31 July in Los Angeles, aged 86"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [],
+  },
+  // pier-paolo-pasolini - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia "Pier Paolo Pasolini" (read 19 Dec 2026); quotes from the episode transcripts.
+  "pier-paolo-pasolini": {
+    born: "1922",
+    died: "1975",
+    diedLine: "Died 2 November 1975, aged 53",
+    first: "Pasolini",
+    story:
+      "The Italian poet and director of The Gospel According to St. Matthew and Salò. Christopher Makos took his portrait not long before he was killed in 1975.",
+    timeline: [
+      ["1922", "Born on 5 March in Bologna"],
+      ["1964", "The Gospel According to St. Matthew"],
+      ["1975", "Photographed by Christopher Makos"],
+      ["1975", "Killed on 2 November near Rome, aged 53"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [],
+  },
+  // arturo-vega - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia "Arturo Vega" (read 19 Dec 2026); quotes from the episode transcripts.
+  "arturo-vega": {
+    born: "1947",
+    died: "2013",
+    diedLine: "Died 8 June 2013, aged 65",
+    story:
+      "The artist who designed the Ramones' logo and ran their lights. He turned Tish and Snooky on to a shop on 14th Street full of 1950s and 1960s sharkskin suits with the tags still on.",
+    timeline: [
+      ["1947", "Born on 13 October in Mexico"],
+      ["1975", "Designs the Ramones' logo"],
+      ["1970s", "Lighting man for the Ramones"],
+      ["2013", "Dies on 8 June in New York, aged 65"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [
+      { episode: "s05e10", who: "Tish & Snooky", time: "00:12:17", context: "The 14th Street shop", quote: "Arturo Vega, who did the lighting for the Ramones. He was the one who turned us on to this place on Fourteenth Street." },
+    ],
+  },
+  // donald-suggs - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia (read 19 Dec 2026); Gay City News "Donald Suggs is Dead at 51"; quotes from the episode transcripts.
+  "donald-suggs": {
+    born: "",
+    died: "2012",
+    diedLine: "Died 7 October 2012, aged 51",
+    first: "Donald",
+    story:
+      "The writer and activist, a Village Voice editor and associate director of GLAAD. His Village Voice piece on voguing and the balls came out alongside Chi Chi Valenti's; they were researching at the same balls.",
+    timeline: [
+      ["1980s", "Writes for the Village Voice"],
+      ["Late 1980s", "His Village Voice piece on voguing and the balls"],
+      ["1990s", "GLAAD"],
+      ["2012", "Dies on 7 October, aged 51"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [],
+  },
+  // lucian-freud - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia (read 19 Dec 2026); Wikipedia "Lucian Freud"; quotes from the episode transcripts.
+  "lucian-freud": {
+    born: "1922",
+    died: "2011",
+    diedLine: "Died 20 July 2011 in London, aged 88",
+    first: "Freud",
+    story:
+      "The British painter of portraits and nudes. Towards the end of his life Leigh Bowery was modelling for him, and Desi Santiago thinks Leigh would have crossed over to the art world.",
+    timeline: [
+      ["1922", "Born on 8 December in Berlin"],
+      ["1933", "Moves to England"],
+      ["1990", "Starts painting Leigh Bowery"],
+      ["2011", "Dies on 20 July in London, aged 88"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [
+      { episode: "s06e09", who: "Desi Santiago", time: "00:21:08", context: "Leigh Bowery", quote: "Towards the end, he was modeling with like Lucian Freud, right?" },
+    ],
+  },
+  // bob-mackie - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia (read 19 Dec 2026); Wikipedia "Bob Mackie" via WebFetch; quotes from the episode transcripts.
+  "bob-mackie": {
+    born: "1939",
+    died: "2026",
+    diedLine: "Died 14 September 2026 in Palm Springs, aged 87",
+    first: "Bob",
+    story:
+      "The designer of Cher's and Carol Burnett's famous outfits. Lil' Kenny says he is a direct result of Bob Mackie, and wrote him a letter for The Artist's Way.",
+    timeline: [
+      ["1939", "Born on 24 March in California"],
+      ["1967", "The Carol Burnett Show"],
+      ["1971", "Dresses Cher for The Sonny & Cher Comedy Hour"],
+      ["1974", "Cher's Met Gala dress"],
+      ["2026", "Dies on 14 September, aged 87"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [
+      { episode: "s06e10", who: "Kenneth Hash aka Lil' Kenny", time: "00:15:26", context: "His childhood hero", quote: "He was my thing. And when I did The Artist's Way, you have to write a letter to someone that changed their childhood. And so I have a letter that I wrote for The Artist's Way to Bob Mackie." },
+    ],
+  },
+  // humphrey-bogart - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia "Humphrey Bogart" (read 19 Dec 2026); quotes from the episode transcripts.
+  "humphrey-bogart": {
+    born: "1899",
+    died: "1957",
+    diedLine: "Died 14 January 1957 in Los Angeles, aged 57",
+    story:
+      "The film star of Casablanca and The Maltese Falcon. Dianne Brill uses him for the trench-coated Belgian of her story.",
+    timeline: [
+      ["1899", "Born on 25 December in New York"],
+      ["1941", "The Maltese Falcon"],
+      ["1942", "Casablanca"],
+      ["1957", "Dies on 14 January, aged 57"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [],
+  },
+  // william-holden - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia (read 19 Dec 2026); Wikipedia "William Holden"; quotes from the episode transcripts.
+  "william-holden": {
+    born: "1918",
+    died: "1981",
+    diedLine: "Died 12 November 1981 in California, aged 63",
+    story:
+      "The film star of Sunset Boulevard. Michael Musto felt like him in Sunset Boulevard, out on the town with Sylvia Miles.",
+    timeline: [
+      ["1918", "Born on 17 April in Illinois"],
+      ["1950", "Sunset Boulevard"],
+      ["1953", "Oscar for Stalag 17"],
+      ["1976", "Network"],
+      ["1981", "Dies on 12 November, aged 63"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [
+      { episode: "s01e02", who: "Michael Musto", time: "00:09:07", context: "Out with Sylvia Miles", quote: "Nobody worked a room like Sylvia and she knew everyone and she introduced me to Bob Colacello. As a result, I started writing for Interview. The only downside was I started to feel like William Holden in Sunset Boulevard." },
+    ],
+  },
+  // john-simon - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia (read 19 Dec 2026); Wikipedia "John Simon (critic)"; quotes from the episode transcripts.
+  "john-simon": {
+    born: "1925",
+    died: "2019",
+    diedLine: "Died 24 November 2019 in New York, aged 94",
+    story:
+      "The theatre and film critic of New York magazine, known for harsh reviews. Sylvia Miles dumped a plate of pasta on him for calling her a gatecrasher.",
+    timeline: [
+      ["1925", "Born on 12 May in Yugoslavia"],
+      ["1968", "Theatre critic at New York magazine"],
+      ["1970s", "Sylvia Miles and the plate of pasta"],
+      ["2019", "Dies on 24 November, aged 94"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [],
+  },
+  // mitzi-gaynor - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia (read 19 Dec 2026); Wikipedia "Mitzi Gaynor"; quotes from the episode transcripts.
+  "mitzi-gaynor": {
+    born: "1931",
+    died: "2024",
+    diedLine: "Died 17 October 2024 in Los Angeles, aged 93",
+    first: "Mitzi",
+    story:
+      "The singer and dancer of South Pacific. Michael Musto compares Dianne Brill to her.",
+    timeline: [
+      ["1931", "Born on 4 September in Chicago"],
+      ["1958", "South Pacific"],
+      ["1960s", "Her TV specials and Las Vegas shows"],
+      ["2024", "Dies on 17 October, aged 93"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [],
+  },
+  // richard-burton - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia (read 19 Dec 2026); Wikipedia "Richard Burton"; quotes from the episode transcripts.
+  "richard-burton": {
+    born: "1925",
+    died: "1984",
+    diedLine: "Died 5 August 1984 in Switzerland, aged 58",
+    story:
+      "The Welsh actor of Cleopatra and Who's Afraid of Virginia Woolf?, twice married to Elizabeth Taylor. Michael Musto mentions a photo of him with Taylor.",
+    timeline: [
+      ["1925", "Born on 10 November in Wales"],
+      ["1963", "Cleopatra"],
+      ["1964", "Marries Elizabeth Taylor"],
+      ["1966", "Who's Afraid of Virginia Woolf?"],
+      ["1984", "Dies on 5 August, aged 58"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [],
+  },
+  // lena-horne - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia (read 19 Dec 2026); Wikipedia "Lena Horne"; quotes from the episode transcripts.
+  "lena-horne": {
+    born: "1917",
+    died: "2010",
+    diedLine: "Died 9 May 2010 in New York, aged 92",
+    first: "Lena",
+    story:
+      "The singer and actor of Stormy Weather. She told Lisa Edelstein she looked fabulous in James St. James's red dress, at a party in the basement of the Tunnel.",
+    timeline: [
+      ["1917", "Born on 30 June in Brooklyn"],
+      ["1943", "Stormy Weather"],
+      ["1981", "Lena Horne: The Lady and Her Music on Broadway"],
+      ["1980s", "At the party at the Tunnel"],
+      ["2010", "Dies on 9 May, aged 92"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [],
+  },
+  // claudette-colbert - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia (read 19 Dec 2026); Wikipedia "Claudette Colbert"; quotes from the episode transcripts.
+  "claudette-colbert": {
+    born: "1903",
+    died: "1996",
+    diedLine: "Died 30 July 1996 in Barbados, aged 92",
+    story:
+      "The film star of It Happened One Night. She was at Andy Warhol's memorial in 1987.",
+    timeline: [
+      ["1903", "Born on 13 September in France"],
+      ["1934", "Oscar for It Happened One Night"],
+      ["1987", "At Andy Warhol's memorial"],
+      ["1996", "Dies on 30 July, aged 92"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [],
+  },
+  // irene-worth - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia (read 19 Dec 2026); Wikipedia "Irene Worth"; quotes from the episode transcripts.
+  "irene-worth": {
+    born: "1916",
+    died: "2002",
+    diedLine: "Died 9 March 2002 in New York, aged 85",
+    first: "Irene",
+    story:
+      "The stage star, with three Tony awards. She was at Andy Warhol's memorial in 1987.",
+    timeline: [
+      ["1916", "Born on 23 June in Nebraska"],
+      ["1965", "Tony for Tiny Alice"],
+      ["1987", "At Andy Warhol's memorial"],
+      ["2002", "Dies on 9 March, aged 85"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [],
+  },
+  // dominick-dunne - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia (read 19 Dec 2026); Wikipedia "Dominick Dunne"; quotes from the episode transcripts.
+  "dominick-dunne": {
+    born: "1925",
+    died: "2009",
+    diedLine: "Died 26 August 2009 in New York, aged 83",
+    story:
+      "The Vanity Fair writer who covered the big trials and society. He was at the party after Andy Warhol's memorial.",
+    timeline: [
+      ["1925", "Born on 29 October in Connecticut"],
+      ["1984", "Starts writing for Vanity Fair"],
+      ["1987", "At the party after Andy Warhol's memorial"],
+      ["2009", "Dies on 26 August, aged 83"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [],
+  },
+  // monique-van-vooren - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia (read 19 Dec 2026); Wikipedia "Monique van Vooren"; quotes from the episode transcripts.
+  "monique-van-vooren": {
+    born: "1927",
+    died: "2020",
+    diedLine: "Died 24 January 2020 in New York, aged 92",
+    first: "Monique",
+    story:
+      "The Belgian actor and singer of Flesh for Frankenstein. She was at the party after Andy Warhol's memorial.",
+    timeline: [
+      ["1927", "Born on 25 March in Brussels"],
+      ["1973", "Flesh for Frankenstein"],
+      ["1987", "At the party after Andy Warhol's memorial"],
+      ["2020", "Dies on 24 January, aged 92"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [],
+  },
+  // ahmet-ertegun - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia "Ahmet Ertegun" (read 19 Dec 2026); quotes from the episode transcripts.
+  "ahmet-ertegun": {
+    born: "1923",
+    died: "2006",
+    diedLine: "Died 14 December 2006, aged 83",
+    first: "Ahmet",
+    story:
+      "The founder of Atlantic Records and one of the men behind the Rock and Roll Hall of Fame. He was at Andy Warhol's memorial.",
+    timeline: [
+      ["1923", "Born on 31 July in Istanbul"],
+      ["1947", "Starts Atlantic Records"],
+      ["1987", "At Andy Warhol's memorial"],
+      ["2006", "Dies on 14 December in New York, aged 83"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [],
+  },
+  // ivan-boesky - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia "Ivan Boesky" (read 19 Dec 2026); quotes from the episode transcripts.
+  "ivan-boesky": {
+    born: "1937",
+    died: "2024",
+    diedLine: "Died 20 May 2024, aged 87",
+    story:
+      "The Wall Street trader at the centre of the 1980s insider trading scandal. Fenton Bailey remembers Rudolph Giuliani prosecuting him.",
+    timeline: [
+      ["1937", "Born on 6 March in Detroit"],
+      ["1986", "Pleads guilty to insider trading"],
+      ["2024", "Dies on 20 May in San Diego, aged 87"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [
+      { episode: "s01e04", who: "Fenton Bailey", time: "00:40:42", context: "Giuliani", quote: "Because I know about Rudolph Giuliani from his days as the district attorney, going against Ivan Boesky and Michael Milken and all those Wall Street characters." },
+    ],
+  },
+  // ed-sullivan - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia "Ed Sullivan" (read 19 Dec 2026); quotes from the episode transcripts.
+  "ed-sullivan": {
+    born: "1901",
+    died: "1974",
+    diedLine: "Died 13 October 1974, aged 73",
+    story:
+      "The TV host of The Ed Sullivan Show. Peter Gatien felt like the plate-spinner on his show, running between his four clubs.",
+    timeline: [
+      ["1901", "Born on 28 September in New York"],
+      ["1948", "The Ed Sullivan Show starts"],
+      ["1964", "The Beatles on his show"],
+      ["1974", "Dies on 13 October, aged 73"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [],
+  },
+  // gloria-steinem - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia "Gloria Steinem" (read 19 Dec 2026); quotes from the episode transcripts.
+  "gloria-steinem": {
+    born: "1934",
+    died: "2026",
+    diedLine: "Died 2 September 2026, aged 92",
+    first: "Gloria",
+    story:
+      "The journalist and feminist leader who started Ms. magazine. Waltpaper describes the witch who ran the occult shop in Norfolk as a Gloria Steinem type of witch.",
+    timeline: [
+      ["1934", "Born on 25 March in Ohio"],
+      ["1963", "A Bunny's Tale"],
+      ["1972", "Starts Ms. magazine"],
+      ["2026", "Dies on 2 September, aged 92"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [
+      { episode: "s01e06", who: "Waltpaper", time: "00:11:01", context: "The occult shop", quote: "There was a witch who ran the store. You know, she was sort of like a Gloria Steinem type of witch. She was really beautiful." },
+    ],
+  },
+  // eve-babitz - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia "Eve Babitz" (read 19 Dec 2026); quotes from the episode transcripts.
+  "eve-babitz": {
+    born: "1943",
+    died: "2021",
+    diedLine: "Died 17 December 2021, aged 78",
+    story:
+      "The Los Angeles writer and It girl of the 1960s and 1970s. Rudolf Piper has just found her book about Fiorucci, which he says reads like science fiction today.",
+    timeline: [
+      ["1943", "Born on 13 May in Hollywood"],
+      ["1974", "Eve's Hollywood"],
+      ["1979", "Sex and Rage"],
+      ["2021", "Dies on 17 December in Los Angeles, aged 78"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [
+      { episode: "s01e07", who: "Rudolf Piper", time: "00:18:17", context: "Her Fiorucci book", quote: "I just discovered this book by Eve Babitz. She is an LA journalist. She used to be an it girl in LA in the 60s and 70s. Then she became a writer." },
+    ],
+  },
+  // wilhelm-reich - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia "Wilhelm Reich" (read 19 Dec 2026); quotes from the episode transcripts.
+  "wilhelm-reich": {
+    born: "1897",
+    died: "1957",
+    diedLine: "Died 3 November 1957, aged 60",
+    first: "Reich",
+    story:
+      "The Austrian psychoanalyst, a follower of Freud. Rudolf Piper cites his writing on repression as a conservative tool when he talks about New York's mayors.",
+    timeline: [
+      ["1897", "Born on 24 March in Austria"],
+      ["1933", "The Mass Psychology of Fascism"],
+      ["1939", "Moves to the United States"],
+      ["1957", "Dies on 3 November in prison in Pennsylvania, aged 60"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [],
+  },
+  // sigmund-freud - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia "Sigmund Freud" (read 19 Dec 2026); quotes from the episode transcripts.
+  "sigmund-freud": {
+    born: "1856",
+    died: "1939",
+    diedLine: "Died 23 September 1939, aged 83",
+    first: "Freud",
+    story:
+      "The Austrian founder of psychoanalysis. Rudolf Piper names him through his follower Wilhelm Reich.",
+    timeline: [
+      ["1856", "Born on 6 May in Moravia"],
+      ["1899", "The Interpretation of Dreams"],
+      ["1938", "Leaves Vienna for London"],
+      ["1939", "Dies on 23 September in London, aged 83"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [],
+  },
+  // henri-de-toulouse-lautrec - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia "Henri de Toulouse-Lautrec" (read 19 Dec 2026); quotes from the episode transcripts.
+  "henri-de-toulouse-lautrec": {
+    born: "1864",
+    died: "1901",
+    diedLine: "Died 9 September 1901, aged 36",
+    first: "Toulouse-Lautrec",
+    story:
+      "The French painter of the Moulin Rouge and Paris nightlife. Rudolf Piper names him to show that art movements are made at night.",
+    timeline: [
+      ["1864", "Born on 24 November in Albi"],
+      ["1889", "The Moulin Rouge opens; he paints it"],
+      ["1891", "His first Moulin Rouge poster"],
+      ["1901", "Dies on 9 September, aged 36"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [
+      { episode: "s01e07", who: "Rudolf Piper", time: "00:59:35", context: "Art made at night", quote: "Basically most trends are created at night, and even our artistic movements, right?" },
+    ],
+  },
+  // ann-miller - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia "Ann Miller" (read 19 Dec 2026); quotes from the episode transcripts.
+  "ann-miller": {
+    born: "1923",
+    died: "2004",
+    diedLine: "Died 22 January 2004, aged 80",
+    story:
+      "The tap-dancing star of the MGM musicals and Sugar Babies. Fenton Bailey calls Joey Arias the Ann Miller of drag: wind him up and watch him go.",
+    timeline: [
+      ["1923", "Born on 12 April in Texas"],
+      ["1948", "Easter Parade"],
+      ["1979", "Sugar Babies on Broadway"],
+      ["2001", "Mulholland Drive"],
+      ["2004", "Dies on 22 January, aged 80"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [],
+  },
+  // phil-hartman - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia "Phil Hartman" (read 19 Dec 2026); quotes from the episode transcripts.
+  "phil-hartman": {
+    born: "1948",
+    died: "1998",
+    diedLine: "Died 28 May 1998, aged 49",
+    story:
+      "The comedian of Saturday Night Live and The Simpsons, who also designed album covers. He joined the Groundlings while Joey Arias was there.",
+    timeline: [
+      ["1948", "Born on 24 September in Canada"],
+      ["1970s", "Joins the Groundlings"],
+      ["1986", "Saturday Night Live"],
+      ["1998", "Dies on 28 May in Los Angeles, aged 49"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [
+      { episode: "s01e10", who: "Joey Arias", time: "00:07:33", context: "The Groundlings", quote: "And eventually, Phil Hartman joined. These people joined when I was there." },
+    ],
+  },
+  // maria-callas - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia "Maria Callas" (read 19 Dec 2026); quotes from the episode transcripts.
+  "maria-callas": {
+    born: "1923",
+    died: "1977",
+    diedLine: "Died 16 September 1977, aged 53",
+    first: "Callas",
+    story:
+      "The opera soprano. Klaus Nomi and Joey Arias bonded over her on the day they met.",
+    timeline: [
+      ["1923", "Born on 2 December in New York"],
+      ["1949", "Becomes a star in Italy"],
+      ["1958", "Leaves the Met"],
+      ["1977", "Dies on 16 September in Paris, aged 53"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [
+      { episode: "s01e10", who: "Joey Arias", time: "00:17:52", context: "Meeting Klaus", quote: "He was talking about opera and what he was doing. I love Maria Callas and Elvis Presley. And so we just, it was that day that we literally bonded and never stopped talking." },
+    ],
+  },
+  // alan-midgette - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia (read 19 Dec 2026); Wikipedia "Allen Midgette" via WebFetch; quotes from the episode transcripts.
+  "alan-midgette": {
+    born: "1939",
+    died: "2021",
+    diedLine: "Died 16 June 2021 in Woodstock, New York, aged 82",
+    first: "Allen",
+    story:
+      "The actor Andy Warhol sent on a college lecture tour in his place in 1967. He was one of the Andy lookalikes at the birthday party Joey Arias remembers.",
+    timeline: [
+      ["1939", "Born in February in Camden, New Jersey"],
+      ["1967", "Tours colleges as Andy Warhol"],
+      ["1980s", "At the birthday party as another Andy"],
+      ["2021", "Dies on 16 June in Woodstock, aged 82"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [
+      { episode: "s01e10", who: "Joey Arias", time: "00:41:52", context: "The Andy lookalikes", quote: "It was Allen Midgette and Andy too. It was a whole bunch of us." },
+    ],
+  },
+  // elio-fiorucci - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia "Elio Fiorucci" (read 19 Dec 2026); quotes from the episode transcripts.
+  "elio-fiorucci": {
+    born: "1935",
+    died: "2015",
+    diedLine: "Died 19 July 2015, aged 80",
+    first: "Fiorucci",
+    story:
+      "The Italian designer whose shop was the daytime Studio 54. He and his crowd were at the front when Studio 54 opened, Joey Arias remembers.",
+    timeline: [
+      ["1935", "Born on 10 June in Milan"],
+      ["1967", "Opens his first shop in Milan"],
+      ["1976", "Fiorucci opens in New York"],
+      ["1977", "At Studio 54's opening"],
+      ["2015", "Dies on 19 July in Milan, aged 80"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [],
+  },
+  // wilford-brimley - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia "Wilford Brimley" (read 19 Dec 2026); quotes from the episode transcripts.
+  "wilford-brimley": {
+    born: "1934",
+    died: "2020",
+    diedLine: "Died 1 August 2020, aged 85",
+    story:
+      "The actor of Cocoon and the oatmeal ads. Michelle Visage was doing a newscast with him at the Copa when RuPaul burst in.",
+    timeline: [
+      ["1934", "Born on 27 September in Salt Lake City"],
+      ["1985", "Cocoon"],
+      ["1980s", "At the Copa with Michelle Visage"],
+      ["2020", "Dies on 1 August, aged 85"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [
+      { episode: "s02e01", who: "Michelle Visage", time: "00:29:11", context: "First meeting RuPaul", quote: "One day I was doing a newscast, and I think it was with Wilford Brimley. Yeah, him. ... And RuPaul had two drinks in her hand, busted into the room, didn't know we were filming." },
+    ],
+  },
+  // anna-nicole-smith - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia "Anna Nicole Smith" (read 19 Dec 2026); quotes from the episode transcripts.
+  "anna-nicole-smith": {
+    born: "1967",
+    died: "2007",
+    diedLine: "Died 8 February 2007, aged 39",
+    story:
+      "The model and TV star. She was a guest on The RuPaul Show.",
+    timeline: [
+      ["1967", "Born on 28 November in Houston"],
+      ["1993", "Playmate of the Year"],
+      ["1996", "On The RuPaul Show"],
+      ["2007", "Dies on 8 February in Florida, aged 39"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [],
+  },
+  // esther-rolle - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia "Esther Rolle" (read 19 Dec 2026); quotes from the episode transcripts.
+  "esther-rolle": {
+    born: "1920",
+    died: "1998",
+    diedLine: "Died 17 November 1998, aged 78",
+    story:
+      "The actor who was Florida Evans in Maude and Good Times. She was a guest on The RuPaul Show.",
+    timeline: [
+      ["1920", "Born on 8 November in Florida"],
+      ["1974", "Good Times"],
+      ["1990s", "On The RuPaul Show"],
+      ["1998", "Dies on 17 November, aged 78"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [
+      { episode: "s02e01", who: "Michelle Visage", time: "00:46:39", context: "The RuPaul Show guests", quote: "There's a lot of legends that cross those paths. You know, there was a lot. Millie Jackson, Cher, Esther Rolle." },
+    ],
+  },
+  // laura-branigan - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia "Laura Branigan" (read 19 Dec 2026); quotes from the episode transcripts.
+  "laura-branigan": {
+    born: "1952",
+    died: "2004",
+    diedLine: "Died 26 August 2004, aged 52",
+    story:
+      "The singer of Gloria. She was a guest on The RuPaul Show.",
+    timeline: [
+      ["1952", "Born on 3 July in New York State"],
+      ["1982", "Gloria"],
+      ["1984", "Self Control"],
+      ["2004", "Dies on 26 August, aged 52"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [
+      { episode: "s02e01", who: "James St. James", time: "00:46:50", context: "The RuPaul Show guests", quote: "Menudo, Linda Blair, Laura Branigan. I would have died." },
+    ],
+  },
+  // michel-roux - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia (read 19 Dec 2026); Beverage Information Group, 6 May 2019; quotes from the episode transcripts.
+  "michel-roux": {
+    born: "",
+    died: "2019",
+    diedLine: "Died 30 April 2019 in Florida, aged 78",
+    first: "Michel",
+    story:
+      "The importer who made Absolut a world brand with the bottle ads by Andy Warhol, Keith Haring and many more. He gave $50,000 to the first Love Ball, Susanne Bartsch remembers.",
+    timeline: [
+      ["1979", "The first Absolut bottle ad"],
+      ["1985", "Andy Warhol paints Absolut"],
+      ["1989", "Gives $50,000 to the first Love Ball"],
+      ["2019", "Dies on 30 April, aged 78"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [],
+  },
+  // audrey-hepburn - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia "Audrey Hepburn" (read 19 Dec 2026); quotes from the episode transcripts.
+  "audrey-hepburn": {
+    born: "1929",
+    died: "1993",
+    diedLine: "Died 20 January 1993, aged 63",
+    story:
+      "The star of Roman Holiday and Breakfast at Tiffany's. She shopped at Jax in Beverly Hills, as Nikki Haskell remembers.",
+    timeline: [
+      ["1929", "Born on 4 May in Brussels"],
+      ["1953", "Roman Holiday"],
+      ["1961", "Breakfast at Tiffany's"],
+      ["1988", "UNICEF ambassador"],
+      ["1993", "Dies on 20 January in Switzerland, aged 63"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [
+      { episode: "s02e04", who: "Nikki Haskell", time: "00:03:04", context: "Jax", quote: "And everybody shopped there from Audrey Hepburn, everyone. It was the chicest, mix and match, fabulous." },
+    ],
+  },
+  // bobby-darin - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia "Bobby Darin" (read 19 Dec 2026); quotes from the episode transcripts.
+  "bobby-darin": {
+    born: "1936",
+    died: "1973",
+    diedLine: "Died 20 December 1973, aged 37",
+    story:
+      "The singer of Mack the Knife. He sang on the opening night of the Cloister, Nikki Haskell's favourite club.",
+    timeline: [
+      ["1936", "Born on 14 May in the Bronx"],
+      ["1959", "Mack the Knife"],
+      ["1960s", "Sings on the opening night of the Cloister in Los Angeles"],
+      ["1973", "Dies on 20 December, aged 37"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [
+      { episode: "s02e04", who: "Nikki Haskell", time: "00:04:51", context: "The Cloister", quote: "The Cloister was my favorite. The Cloister, the opening night was Bobby Darin. You know, you sat there in the dark room and they flashed the knife." },
+    ],
+  },
+  // al-masini - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia "Al Masini" (read 19 Dec 2026); quotes from the episode transcripts.
+  "al-masini": {
+    born: "1930",
+    died: "2010",
+    diedLine: "Died 29 November 2010, aged 80",
+    story:
+      "The TV producer who created Lifestyles of the Rich and Famous and Star Search. Nikki Haskell says Lifestyles was modelled on her show's tapes.",
+    timeline: [
+      ["1930", "Born on 5 January"],
+      ["1983", "Star Search"],
+      ["1984", "Lifestyles of the Rich and Famous"],
+      ["2010", "Dies on 29 November, aged 80"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [],
+  },
+  // robin-leach - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia "Robin Leach" (read 19 Dec 2026); quotes from the episode transcripts.
+  "robin-leach": {
+    born: "1941",
+    died: "2018",
+    diedLine: "Died 24 August 2018, aged 76",
+    story:
+      "The host of Lifestyles of the Rich and Famous. Nikki Haskell says his show told you how other people live, and hers was how she lived.",
+    timeline: [
+      ["1941", "Born on 29 August in London"],
+      ["1984", "Lifestyles of the Rich and Famous"],
+      ["2018", "Dies on 24 August in Las Vegas, aged 76"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [
+      { episode: "s02e04", who: "Nikki Haskell", time: "00:20:27", context: "Her show and his", quote: "The difference between my show and Lifestyles of the Rich and Famous, it was Robin Leach telling you how other people live." },
+    ],
+  },
+  // jack-paar - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia "Jack Paar" (read 19 Dec 2026); quotes from the episode transcripts.
+  "jack-paar": {
+    born: "1918",
+    died: "2004",
+    diedLine: "Died 27 January 2004, aged 85",
+    story:
+      "The third host of The Tonight Show. The same set every night on shows like his is why Nikki Haskell shot hers on location.",
+    timeline: [
+      ["1918", "Born on 1 May in Ohio"],
+      ["1957", "The Tonight Show"],
+      ["1962", "Leaves The Tonight Show"],
+      ["2004", "Dies on 27 January, aged 85"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [
+      { episode: "s02e04", who: "Nikki Haskell", time: "00:22:54", context: "Why she shot on location", quote: "Everybody has the same set every night looking at some boring rubber tree plant. If I ever did a show, I would want to do it on the job. I don't want to hear about the party. I want to see the party." },
+    ],
+  },
+  // augusto-pinochet - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia "Augusto Pinochet" (read 19 Dec 2026); quotes from the episode transcripts.
+  "augusto-pinochet": {
+    born: "1915",
+    died: "2006",
+    diedLine: "Died 10 December 2006, aged 91",
+    first: "Pinochet",
+    story:
+      "The general who ruled Chile as a dictator from 1973 to 1990. Nikki Haskell interviewed him over a long lunch in Chile.",
+    timeline: [
+      ["1915", "Born on 25 November in Valparaíso"],
+      ["1973", "Takes power in a coup"],
+      ["1980s", "Nikki Haskell's interview"],
+      ["1990", "Steps down"],
+      ["2006", "Dies on 10 December, aged 91"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [],
+  },
+  // eva-pero-n - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia "Eva Perón" (read 19 Dec 2026); quotes from the episode transcripts.
+  "eva-pero-n": {
+    born: "1919",
+    died: "1952",
+    diedLine: "Died 26 July 1952, aged 33",
+    first: "Evita",
+    story:
+      "The First Lady of Argentina, Evita. Nikki Haskell asked Imelda Marcos how she felt about being compared to her.",
+    timeline: [
+      ["1919", "Born on 7 May in Argentina"],
+      ["1946", "First Lady of Argentina"],
+      ["1952", "Dies on 26 July in Buenos Aires, aged 33"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [],
+  },
+  // irving-berlin - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia "Irving Berlin" (read 19 Dec 2026); quotes from the episode transcripts.
+  "irving-berlin": {
+    born: "1888",
+    died: "1989",
+    diedLine: "Died 22 September 1989, aged 101",
+    first: "Berlin",
+    story:
+      "The songwriter of White Christmas and There's No Business Like Show Business. Michael Feinstein was singing Berlin the night Nikki Haskell went to Pasadena, and Liza sang too.",
+    timeline: [
+      ["1888", "Born on 11 May in Russia"],
+      ["1911", "Alexander's Ragtime Band"],
+      ["1942", "White Christmas"],
+      ["1989", "Dies on 22 September in New York, aged 101"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [],
+  },
+  // suzanne-pleshette - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia "Suzanne Pleshette" (read 19 Dec 2026); quotes from the episode transcripts.
+  "suzanne-pleshette": {
+    born: "1937",
+    died: "2008",
+    diedLine: "Died 19 January 2008, aged 70",
+    story:
+      "The actor of The Birds and The Bob Newhart Show. She came to Nikki Haskell's birthday party at Stringfellows in Los Angeles.",
+    timeline: [
+      ["1937", "Born on 31 January in New York"],
+      ["1963", "The Birds"],
+      ["1972", "The Bob Newhart Show"],
+      ["2008", "Dies on 19 January, aged 70"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [],
+  },
+  // barbara-walters - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia "Barbara Walters" (read 19 Dec 2026); quotes from the episode transcripts.
+  "barbara-walters": {
+    born: "1929",
+    died: "2022",
+    diedLine: "Died 30 December 2022, aged 93",
+    story:
+      "The TV journalist and interviewer of 20/20 and The View. Nikki Haskell uses her blue question cards as the opposite of how she talked to people.",
+    timeline: [
+      ["1929", "Born on 25 September in Boston"],
+      ["1976", "First woman to co-anchor an evening news show"],
+      ["1997", "Starts The View"],
+      ["2022", "Dies on 30 December in New York, aged 93"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [
+      { episode: "s02e04", who: "Nikki Haskell", time: "00:53:04", context: "Interviewing", quote: "I used to see Barbara Walters sitting there with those blue cards asking a question." },
+    ],
+  },
+  // april-ashley - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia "April Ashley" (read 19 Dec 2026); quotes from the episode transcripts.
+  "april-ashley": {
+    born: "1935",
+    died: "2021",
+    diedLine: "Died 27 December 2021, aged 86",
+    first: "April",
+    story:
+      "The English model, one of the first people in Britain known to have had gender-affirming surgery, and an activist. Chrysis gave Connie Fleming her book as proof that Connie could model in Paris or uptown too.",
+    timeline: [
+      ["1935", "Born on 29 April in Liverpool"],
+      ["1960", "Surgery in Casablanca"],
+      ["1960s", "Models in London and Paris"],
+      ["2012", "Made an MBE"],
+      ["2021", "Dies on 27 December in London, aged 86"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [
+      { episode: "s02e05", who: "Connie Fleming", time: "00:23:49", context: "The book Chrysis gave her", quote: "She gave me April Ashley's book. And I read it and I came back and I was like, well, you know. I don't know how this kind of speaks to me." },
+    ],
+  },
+  // jerry-berger - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia "Jerry Berger" (read 19 Dec 2026); quotes from the episode transcripts.
+  "jerry-berger": {
+    born: "1933",
+    died: "2021",
+    diedLine: "Died 5 January 2021, aged 87",
+    story:
+      "The St. Louis gossip columnist, at the end of the line for the items nobody else used, as Michelangelo Signorile tells it.",
+    timeline: [
+      ["1933", "Born on 30 June"],
+      ["1980s", "Columns in St. Louis"],
+      ["2021", "Dies on 5 January, aged 87"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [],
+  },
+  // larry-king - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia "Larry King" (read 19 Dec 2026); quotes from the episode transcripts.
+  "larry-king": {
+    born: "1933",
+    died: "2021",
+    diedLine: "Died 23 January 2021, aged 87",
+    story:
+      "The TV and radio host of Larry King Live. Rosie O'Donnell went on his show to answer Michelangelo Signorile.",
+    timeline: [
+      ["1933", "Born on 19 November in Brooklyn"],
+      ["1985", "Larry King Live on CNN"],
+      ["2010", "The show ends"],
+      ["2021", "Dies on 23 January, aged 87"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [],
+  },
+  // james-chance - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia "James Chance" (read 19 Dec 2026); quotes from the episode transcripts.
+  "james-chance": {
+    born: "1953",
+    died: "2024",
+    diedLine: "Died 18 June 2024, aged 71",
+    story:
+      "The saxophone player and singer of the Contortions, a key figure of No Wave. Steve Mass ran with the Contortions crowd at CBGB, as Richard Boch says.",
+    timeline: [
+      ["1953", "Born on 20 April in Milwaukee"],
+      ["1977", "The Contortions"],
+      ["1978", "No New York"],
+      ["2024", "Dies on 18 June in New York, aged 71"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [
+      { episode: "s02e11", who: "Richard Boch", time: "00:18:33", context: "Steve Mass", quote: "He used to hang out at CBGBs, he was part of that whole Contortions, James Chance, Anya Phillips entourage." },
+    ],
+  },
+  // sarah-vaughan - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia (read 19 Dec 2026); Wikipedia "Sarah Vaughan"; quotes from the episode transcripts.
+  "sarah-vaughan": {
+    born: "1924",
+    died: "1990",
+    diedLine: "Died 3 April 1990 in California, aged 66",
+    first: "Sarah",
+    story:
+      "The jazz singer called Sassy and the Divine One. James St. James imagines seeing her up close at the Village Vanguard.",
+    timeline: [
+      ["1924", "Born on 27 March in Newark"],
+      ["1945", "Sings with Charlie Parker and Dizzy Gillespie"],
+      ["1954", "Sarah Vaughan with Clifford Brown"],
+      ["1990", "Dies on 3 April, aged 66"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [
+      { episode: "s03e01", who: "James St. James", time: "00:07:03", context: "The Village Vanguard", quote: "So if you saw Sarah Vaughan there, you were right there on top of her, right? I mean, it sounds amazing." },
+    ],
+  },
+  // john-f-kennedy - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia (read 19 Dec 2026); Wikipedia "John F. Kennedy"; quotes from the episode transcripts.
+  "john-f-kennedy": {
+    born: "1917",
+    died: "1963",
+    diedLine: "Died 22 November 1963 in Dallas, aged 46",
+    first: "Kennedy",
+    story:
+      "The 35th President of the United States. Patricia Field told his son John F. Kennedy Jr. that she loved his father, as she threw him out of the shop.",
+    timeline: [
+      ["1917", "Born on 29 May in Massachusetts"],
+      ["1953", "Marries Jacqueline Bouvier"],
+      ["1961", "Becomes president"],
+      ["1963", "Killed on 22 November in Dallas, aged 46"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [],
+  },
+  // patrick-cowley - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia (read 19 Dec 2026); Wikipedia "Patrick Cowley"; quotes from the episode transcripts.
+  "patrick-cowley": {
+    born: "1950",
+    died: "1982",
+    diedLine: "Died 12 November 1982 in San Francisco, aged 32",
+    first: "Patrick",
+    story:
+      "The San Francisco producer of hi-NRG and of Sylvester's synthesizer sound, on Megatone Records. After he died, Megatone asked Man Parrish to do Sylvester's next record.",
+    timeline: [
+      ["1950", "Born on 19 October in Buffalo"],
+      ["1978", "Plays synthesizer on Sylvester's You Make Me Feel"],
+      ["1981", "Menergy"],
+      ["1982", "Dies of AIDS on 12 November, aged 32"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [
+      { episode: "s03e04", who: "Man Parrish", time: "00:05:15", context: "Megatone Records", quote: "Marty Blackman from Megatone Records contacted me. Patrick Cowley had died and they wanted me to do Sylvester's next record." },
+    ],
+  },
+  // christopher-ciccone - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia (read 19 Dec 2026); CBS News obituary, Oct 2024; quotes from the episode transcripts.
+  "christopher-ciccone": {
+    born: "1960",
+    died: "2024",
+    diedLine: "Died 4 October 2024, aged 63",
+    first: "Christopher",
+    story:
+      "Madonna's younger brother, an artist and designer who directed her Blond Ambition and Girlie Show tours. Man Parrish says Chris challenged him to come on his cable show in Chicago.",
+    timeline: [
+      ["1960", "Born on 22 November in Michigan"],
+      ["1990", "Directs Madonna's Blond Ambition tour"],
+      ["1993", "The Girlie Show"],
+      ["2008", "Life with My Sister Madonna"],
+      ["2024", "Dies on 4 October, aged 63"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [],
+  },
+  // giovanni-battista-tiepolo - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia (read 19 Dec 2026); Wikipedia "Giovanni Battista Tiepolo"; quotes from the episode transcripts.
+  "giovanni-battista-tiepolo": {
+    born: "1696",
+    died: "1770",
+    diedLine: "Died 27 March 1770 in Madrid, aged 74",
+    first: "Tiepolo",
+    story:
+      "The Venetian painter of great ceilings. Eric Goode painted a Tiepolo-style ceiling in the Grecian grotto he made in the Mudd Club's basement.",
+    timeline: [
+      ["1696", "Born on 5 March in Venice"],
+      ["1750s", "The Würzburg Residence ceilings"],
+      ["1762", "Moves to Madrid"],
+      ["1770", "Dies on 27 March in Madrid, aged 74"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [
+      { episode: "s03e06", who: "Eric Goode", time: "00:06:52", context: "The Mudd Club grotto", quote: "I designed the Grecian grotto in the basement of the Mudd Club, and it was terrible. It was so hideous. And, you know, Steve Mass loved it. And I painted a Tiepolo ceiling." },
+    ],
+  },
+  // ryan-o-neal - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia "Ryan O'Neal" (read 19 Dec 2026); quotes from the episode transcripts.
+  "ryan-o-neal": {
+    born: "1941",
+    died: "2023",
+    diedLine: "Died 8 December 2023, aged 82",
+    story:
+      "The actor of Love Story and Paper Moon. He was one of the stars Steve Rubell brought to Area.",
+    timeline: [
+      ["1941", "Born on 20 April in Los Angeles"],
+      ["1970", "Love Story"],
+      ["1973", "Paper Moon"],
+      ["1980s", "At Area with Steve Rubell"],
+      ["2023", "Dies on 8 December, aged 82"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [],
+  },
+  // seneca - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia "Seneca the Younger" (read 19 Dec 2026); quotes from the episode transcripts.
+  "seneca": {
+    born: "4 BC",
+    died: "AD 65",
+    diedLine: "Died AD 65 near Rome",
+    first: "Seneca",
+    story:
+      "The Stoic philosopher of ancient Rome. He is part of the reading behind Daphne Guinness's looks.",
+    timeline: [
+      ["4 BC", "Born in Córdoba"],
+      ["AD 49", "Tutor to the young Nero"],
+      ["AD 65", "Dies near Rome"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [],
+  },
+  // lisa-fonssagrives - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia "Lisa Fonssagrives" (read 19 Dec 2026); quotes from the episode transcripts.
+  "lisa-fonssagrives": {
+    born: "1911",
+    died: "1992",
+    diedLine: "Died 4 February 1992, aged 80",
+    first: "Lisa",
+    story:
+      "The Swedish model often called the first supermodel, married to Irving Penn. Thierry Mugler drew Zaldy as Mrs. Irving Penn for one look, Zaldy remembers.",
+    timeline: [
+      ["1911", "Born on 17 May in Sweden"],
+      ["1936", "Starts modelling in Paris"],
+      ["1950", "Marries Irving Penn"],
+      ["1992", "Dies on 4 February in New York, aged 80"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [
+      { episode: "s04e04", who: "Zaldy", time: "00:39:30", context: "Mugler's drawing", quote: "He'd illustrated a drawing of me in the vision that he wanted with this outfit, and how he wanted me to be sort of like the embodiment of ... Mrs. Irving Penn. I remember all that." },
+    ],
+  },
+  // ron-galella - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia "Ron Galella" (read 19 Dec 2026); quotes from the episode transcripts.
+  "ron-galella": {
+    born: "1931",
+    died: "2022",
+    diedLine: "Died 30 April 2022, aged 91",
+    story:
+      "The paparazzo who chased Jackie Onassis. For James St. James he stands for the photographer who stalks a star, gets the shot and goes home.",
+    timeline: [
+      ["1931", "Born on 10 January in the Bronx"],
+      ["1970s", "Follows Jackie Onassis around New York"],
+      ["1972", "Jackie takes him to court"],
+      ["2022", "Dies on 30 April, aged 91"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [
+      { episode: "s04e05", who: "James St. James", time: "00:01:49", context: "Two types of photographer", quote: "There's like the Ron Galella types who, you know, they stalk out the person they want. It's a job, they get the picture, they go home." },
+    ],
+  },
+  // charles-jourdan - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia "Charles Jourdan" (read 19 Dec 2026); quotes from the episode transcripts.
+  "charles-jourdan": {
+    born: "1883",
+    died: "1976",
+    diedLine: "Died 12 February 1976",
+    first: "Jourdan",
+    story:
+      "The French shoemaker whose name became a famous label. Lauren Ezersky would wait for his shoes to go on sale, with a salesman holding her size.",
+    timeline: [
+      ["1883", "Born"],
+      ["1919", "Starts making women's shoes in Romans"],
+      ["1970s", "Charles Jourdan shoes in New York"],
+      ["1976", "Dies on 12 February"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [
+      { episode: "s04e06", who: "Lauren Ezersky", time: "00:15:36", context: "Waiting for the sale", quote: "I would wait on a sale and Charles Jourdan shoes. Oh my god, I would wait, I knew a sales guy. And I would be, I want those shoes, hold them till they go on sale." },
+    ],
+  },
+  // leo-ford - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia "Leo Ford" (read 19 Dec 2026); quotes from the episode transcripts.
+  "leo-ford": {
+    born: "1957",
+    died: "1991",
+    diedLine: "Died 17 July 1991, aged 34",
+    first: "Leo",
+    story:
+      "One of the best-known film stars of the gay 1980s. He appeared at Bad Boy, where he pulled James St. James up on stage.",
+    timeline: [
+      ["1957", "Born on 5 July"],
+      ["1980s", "Appears at Bad Boy"],
+      ["1991", "Dies on 17 July after a motorcycle accident, aged 34"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [],
+  },
+  // jim-henson - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia "Jim Henson" (read 19 Dec 2026); quotes from the episode transcripts.
+  "jim-henson": {
+    born: "1936",
+    died: "1990",
+    diedLine: "Died 16 May 1990, aged 53",
+    story:
+      "The puppeteer who created the Muppets. When Heatherette asked for Miss Piggy, his company said she had laryngitis, Richie Rich remembers.",
+    timeline: [
+      ["1936", "Born on 24 September in Mississippi"],
+      ["1969", "Sesame Street"],
+      ["1976", "The Muppet Show"],
+      ["1990", "Dies on 16 May in New York, aged 53"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [],
+  },
+  // sue-catwoman - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia "Soo Catwoman" (read 19 Dec 2026); quotes from the episode transcripts.
+  "sue-catwoman": {
+    born: "1954",
+    died: "2025",
+    diedLine: "Died 30 September 2025, aged 70",
+    first: "Soo",
+    story:
+      "Soo Catwoman, one of the faces of early London punk, with her cat-ear hair. Ann Magnuson saw her at Kilburn High Road station during her year in London.",
+    timeline: [
+      ["1954", "Born on 24 October"],
+      ["1976", "With the Bromley Contingent and the Sex Pistols"],
+      ["1977", "Ann Magnuson sees her in London"],
+      ["2025", "Dies on 30 September, aged 70"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [
+      { episode: "s04e10", who: "Ann Magnuson", time: "00:06:38", context: "Punk London", quote: "I saw Sue Catwoman at the Kilburn High Station, and they were very surly and they looked like they could hurt you, so I just watched from a distance." },
+    ],
+  },
+  // d-w-griffith - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia "D. W. Griffith" (read 19 Dec 2026); quotes from the episode transcripts.
+  "d-w-griffith": {
+    born: "1875",
+    died: "1948",
+    diedLine: "Died 23 July 1948, aged 73",
+    first: "Griffith",
+    story:
+      "The director of the early silent epics. Ann Magnuson watched his Orphans of the Storm when PBS showed silent films.",
+    timeline: [
+      ["1875", "Born on 22 January in Kentucky"],
+      ["1915", "The Birth of a Nation"],
+      ["1921", "Orphans of the Storm"],
+      ["1948", "Dies on 23 July in Hollywood, aged 73"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [
+      { episode: "s04e10", who: "Ann Magnuson", time: "00:12:18", context: "PBS", quote: "I remember they showed a lot of silent films. So I watched Orphans of the Storm, D.W. Griffith, many, many." },
+    ],
+  },
+  // pat-loud - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia "An American Family" (read 19 Dec 2026); The Hollywood Reporter obituary, Jan 2021; quotes from the episode transcripts.
+  "pat-loud": {
+    born: "1926",
+    died: "2021",
+    diedLine: "Died January 2021 in Los Angeles, aged 94",
+    first: "Pat",
+    story:
+      "The mother in An American Family, the 1973 PBS series that was the first reality TV. On the show she visits her son Lance Loud and Kristian Hoffman at the Chelsea Hotel, and they go to a play Ann Magnuson thinks was Vain Victory.",
+    timeline: [
+      ["1926", "Born"],
+      ["1973", "An American Family on PBS"],
+      ["1974", "Pat Loud: A Woman's Story"],
+      ["2021", "Dies in January, aged 94"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [
+      { episode: "s04e10", who: "Ann Magnuson", time: "00:13:10", context: "An American Family", quote: "They were in the Chelsea Hotel, and Pat Loud visited them and they went to this play that I think Candy Darling was in." },
+    ],
+  },
+  // sandy-dennis - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia "Sandy Dennis" (read 19 Dec 2026); quotes from the episode transcripts.
+  "sandy-dennis": {
+    born: "1937",
+    died: "1992",
+    diedLine: "Died 2 March 1992, aged 54",
+    story:
+      "The actor who won an Oscar for Who's Afraid of Virginia Woolf? She is Jack Lemmon's wife in The Out of Towners, as James St. James reminds Ann Magnuson.",
+    timeline: [
+      ["1937", "Born on 27 April in Nebraska"],
+      ["1966", "Oscar for Who's Afraid of Virginia Woolf?"],
+      ["1970", "The Out of Towners"],
+      ["1992", "Dies on 2 March, aged 54"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [],
+  },
+  // lindsay-kemp - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia "Lindsay Kemp" (read 19 Dec 2026); quotes from the episode transcripts.
+  "lindsay-kemp": {
+    born: "1938",
+    died: "2018",
+    diedLine: "Died 24 August 2018, aged 80",
+    story:
+      "The dancer and mime who taught David Bowie. Ann Magnuson was reading about Bowie and Kemp instead of watching soap operas.",
+    timeline: [
+      ["1938", "Born on 3 May in Liverpool"],
+      ["1967", "Teaches David Bowie mime"],
+      ["1974", "Flowers"],
+      ["2018", "Dies on 24 August in Italy, aged 80"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [
+      { episode: "s04e10", who: "Ann Magnuson", time: "00:15:35", context: "Not the soaps", quote: "I'm more interested in David Bowie and Lindsay Kemp." },
+    ],
+  },
+  // jean-luc-godard - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia "Jean-Luc Godard" (read 19 Dec 2026); quotes from the episode transcripts.
+  "jean-luc-godard": {
+    born: "1930",
+    died: "2022",
+    diedLine: "Died 13 September 2022, aged 91",
+    first: "Godard",
+    story:
+      "The French director of Breathless and the New Wave. His films in the Janus catalogue opened up cinema for Ann Magnuson before college.",
+    timeline: [
+      ["1930", "Born on 3 December in Paris"],
+      ["1960", "Breathless"],
+      ["1965", "Pierrot le Fou"],
+      ["2022", "Dies on 13 September in Switzerland, aged 91"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [],
+  },
+  // andrew-horn - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia (read 19 Dec 2026); The Hollywood Reporter obituary, 2019; quotes from the episode transcripts.
+  "andrew-horn": {
+    born: "1952",
+    died: "2019",
+    diedLine: "Died 2019, aged 66",
+    first: "Andrew",
+    story:
+      "The New York filmmaker who made The Nomi Song about Klaus Nomi and We Are Twisted F***ing Sister! Ann Magnuson says the film merged her first meeting with Klaus and the snow-mound night into one.",
+    timeline: [
+      ["1952", "Born"],
+      ["2004", "The Nomi Song"],
+      ["2014", "We Are Twisted F***ing Sister!"],
+      ["2019", "Dies, aged 66"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [
+      { episode: "s04e10", who: "Ann Magnuson", time: "00:22:34", context: "The Nomi Song", quote: "Andy Horn, who directed The Nomi Song, he mistakenly had me mish mash up that experience of meeting Klaus early on and then seeing him on the snow mound." },
+    ],
+  },
+  // russ-meyer - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia "Russ Meyer" (read 19 Dec 2026); quotes from the episode transcripts.
+  "russ-meyer": {
+    born: "1922",
+    died: "2004",
+    diedLine: "Died 18 September 2004, aged 82",
+    first: "Meyer",
+    story:
+      "The director of Faster, Pussycat! Kill! Kill! and Beyond the Valley of the Dolls. His films were in Tom Scully's film programme at Club 57.",
+    timeline: [
+      ["1922", "Born on 21 March in California"],
+      ["1965", "Faster, Pussycat! Kill! Kill!"],
+      ["1970", "Beyond the Valley of the Dolls"],
+      ["2004", "Dies on 18 September, aged 82"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [],
+  },
+  // sam-shepard - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia "Sam Shepard" (read 19 Dec 2026); quotes from the episode transcripts.
+  "sam-shepard": {
+    born: "1943",
+    died: "2017",
+    diedLine: "Died 27 July 2017, aged 73",
+    story:
+      "The playwright and actor of True West and The Right Stuff. His play The Tooth of Crime was staged at Club 57.",
+    timeline: [
+      ["1943", "Born on 5 November in Illinois"],
+      ["1972", "The Tooth of Crime"],
+      ["1979", "Pulitzer for Buried Child"],
+      ["1983", "The Right Stuff"],
+      ["2017", "Dies on 27 July, aged 73"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [
+      { episode: "s04e10", who: "Ann Magnuson", time: "00:39:29", context: "Club 57's stage", quote: "Production of Tooth of Crime by Sam Shepard." },
+    ],
+  },
+  // jerry-lewis - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia "Jerry Lewis" (read 19 Dec 2026); quotes from the episode transcripts.
+  "jerry-lewis": {
+    born: "1926",
+    died: "2017",
+    diedLine: "Died 20 August 2017, aged 91",
+    story:
+      "The comedian and filmmaker of The Nutty Professor. On the set of Making Mr. Right, Polly Bergen told stories about him, Ann Magnuson remembers.",
+    timeline: [
+      ["1926", "Born on 16 March in Newark"],
+      ["1946", "Martin and Lewis"],
+      ["1963", "The Nutty Professor"],
+      ["2017", "Dies on 20 August in Las Vegas, aged 91"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [],
+  },
+  // anthony-comstock - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia "Anthony Comstock" (read 19 Dec 2026); quotes from the episode transcripts.
+  "anthony-comstock": {
+    born: "1844",
+    died: "1915",
+    diedLine: "Died 21 September 1915, aged 71",
+    first: "Comstock",
+    story:
+      "The anti-vice crusader who started the New York Society for the Suppression of Vice in 1873 and used it to close places like Paresis Hall.",
+    timeline: [
+      ["1844", "Born on 7 March in Connecticut"],
+      ["1873", "The Society for the Suppression of Vice; the Comstock Act"],
+      ["1915", "Dies on 21 September, aged 71"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [],
+  },
+  // kitty-doner - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia "Kitty Doner" (read 19 Dec 2026); quotes from the episode transcripts.
+  "kitty-doner": {
+    born: "1895",
+    died: "1988",
+    diedLine: "Died 26 August 1988, aged 92",
+    first: "Kitty",
+    story:
+      "A petite male impersonator in vaudeville who became a sensation playing a boy. She was on Broadway with Al Jolson and was called the best-dressed man on the American stage.",
+    timeline: [
+      ["1895", "Born on 6 September"],
+      ["1910s", "Tours in vaudeville"],
+      ["1910s", "On Broadway with Al Jolson"],
+      ["1988", "Dies on 26 August, aged 92"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [],
+  },
+  // al-jolson - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia "Al Jolson" (read 19 Dec 2026); quotes from the episode transcripts.
+  "al-jolson": {
+    born: "1886",
+    died: "1950",
+    diedLine: "Died 23 October 1950 in San Francisco, aged 64",
+    first: "Jolson",
+    story:
+      "The singer and star of The Jazz Singer, the first talkie. Kitty Doner was in a Broadway show with him.",
+    timeline: [
+      ["1886", "Born in Lithuania"],
+      ["1911", "Broadway"],
+      ["1927", "The Jazz Singer"],
+      ["1950", "Dies on 23 October, aged 64"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [],
+  },
+  // mary-pickford - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia "Mary Pickford" (read 19 Dec 2026); quotes from the episode transcripts.
+  "mary-pickford": {
+    born: "1892",
+    died: "1979",
+    diedLine: "Died 29 May 1979, aged 87",
+    story:
+      "America's Sweetheart of the silent films, and a founder of United Artists. Elyssa Maxx Goodman ranks Julian Eltinge with stars like her.",
+    timeline: [
+      ["1892", "Born on 8 April in Toronto"],
+      ["1919", "Starts United Artists"],
+      ["1929", "Oscar for Coquette"],
+      ["1979", "Dies on 29 May, aged 87"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [],
+  },
+  // douglas-fairbanks - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia "Douglas Fairbanks" (read 19 Dec 2026); quotes from the episode transcripts.
+  "douglas-fairbanks": {
+    born: "1883",
+    died: "1939",
+    diedLine: "Died 12 December 1939, aged 56",
+    story:
+      "The swashbuckling silent film star of The Mark of Zorro. Elyssa Maxx Goodman ranks Julian Eltinge with stars like him.",
+    timeline: [
+      ["1883", "Born on 23 May in Denver"],
+      ["1920", "The Mark of Zorro"],
+      ["1929", "Hosts the first Oscars"],
+      ["1939", "Dies on 12 December, aged 56"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [],
+  },
+  // george-gershwin - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia "George Gershwin" (read 19 Dec 2026); quotes from the episode transcripts.
+  "george-gershwin": {
+    born: "1898",
+    died: "1937",
+    diedLine: "Died 11 July 1937, aged 38",
+    first: "Gershwin",
+    story:
+      "The composer of Rhapsody in Blue. His musical Lady, Be Good has a song based on Bert Savoy, Elyssa Maxx Goodman says.",
+    timeline: [
+      ["1898", "Born on 26 September in Brooklyn"],
+      ["1924", "Rhapsody in Blue; Lady, Be Good"],
+      ["1935", "Porgy and Bess"],
+      ["1937", "Dies on 11 July, aged 38"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [
+      { episode: "s04e11", who: "Elyssa Maxx Goodman", time: "00:22:06", context: "Bert Savoy", quote: "There's a Gershwin musical called Lady, Be Good that features a song called The Half of It, Dearie, Blues. That is based on Bert Savoy." },
+    ],
+  },
+  // robert-preston - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia "Robert Preston (actor)" (read 19 Dec 2026); quotes from the episode transcripts.
+  "robert-preston": {
+    born: "1918",
+    died: "1987",
+    diedLine: "Died 21 March 1987, aged 68",
+    story:
+      "The actor of The Music Man and Victor/Victoria. For Elyssa Maxx Goodman, his tuxedoed walk-through in Victor/Victoria is what a pansy performance looked like.",
+    timeline: [
+      ["1918", "Born on 8 June in Massachusetts"],
+      ["1957", "The Music Man"],
+      ["1982", "Victor/Victoria"],
+      ["1987", "Dies on 21 March, aged 68"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [
+      { episode: "s04e11", who: "Elyssa Maxx Goodman", time: "00:26:33", context: "A pansy performance", quote: "The best way I can describe a pansy performance is almost by Robert Preston's performance in Victor Victoria. When you see him, he's in a tuxedo and he's sort of being catty as he walks through the space, but it's very elegant and poised." },
+    ],
+  },
+  // crystal-labeija - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia "Crystal LaBeija" (read 19 Dec 2026); quotes from the episode transcripts.
+  "crystal-labeija": {
+    born: "1930s",
+    died: "1982",
+    diedLine: "Died in 1982 or in the 1990s; sources differ",
+    first: "Crystal",
+    story:
+      "The queen who started the House of LaBeija with Lottie LaBeija in 1968, and with it the house system of the balls as we know it.",
+    timeline: [
+      ["1967", "Walks out of the Miss All-America Camp Beauty Contest in The Queen"],
+      ["1968", "Starts the House of LaBeija with Lottie"],
+      ["1982", "Dies, in 1982 or later; sources differ"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [],
+  },
+  // beatrice-lillie - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia "Beatrice Lillie" (read 19 Dec 2026); quotes from the episode transcripts.
+  "beatrice-lillie": {
+    born: "1894",
+    died: "1989",
+    diedLine: "Died 20 January 1989, aged 94",
+    story:
+      "The Canadian-British comedy star of the stage. She judged the Harlem balls, James St. James says.",
+    timeline: [
+      ["1894", "Born on 29 May in Toronto"],
+      ["1920s", "Broadway and London revues"],
+      ["1967", "Thoroughly Modern Millie"],
+      ["1989", "Dies on 20 January, aged 94"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [],
+  },
+  // josephine-baker - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia "Josephine Baker" (read 19 Dec 2026); quotes from the episode transcripts.
+  "josephine-baker": {
+    born: "1906",
+    died: "1975",
+    diedLine: "Died 12 April 1975, aged 68",
+    first: "Josephine",
+    story:
+      "The dancer and singer who became a star in Paris, and later a Resistance agent and civil rights campaigner. James St. James gives her as a star who rose from minstrel-era roles to the glamour girl she was meant to be.",
+    timeline: [
+      ["1906", "Born on 3 June in St. Louis"],
+      ["1925", "La Revue Nègre in Paris"],
+      ["1940s", "Works for the French Resistance"],
+      ["1963", "Speaks at the March on Washington"],
+      ["1975", "Dies on 12 April in Paris, aged 68"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [
+      { episode: "s04e11", who: "James St. James", time: "00:55:40", context: "From minstrelsy to glamour", quote: "Like a Josephine Baker, who ... graduates into the glamour girl that she was meant to be." },
+    ],
+  },
+  // sugar-ray-robinson - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia "Sugar Ray Robinson" (read 19 Dec 2026); quotes from the episode transcripts.
+  "sugar-ray-robinson": {
+    born: "1921",
+    died: "1989",
+    diedLine: "Died 12 April 1989, aged 67",
+    first: "Sugar Ray",
+    story:
+      "The boxer, often called the best pound for pound. When he left boxing in the 1950s to be a song and dance man, he took singing lessons from Lillyn Brown, Elyssa Maxx Goodman says.",
+    timeline: [
+      ["1921", "Born on 3 May in Georgia"],
+      ["1951", "World middleweight champion"],
+      ["1952", "Leaves boxing for song and dance, for a while"],
+      ["1965", "Last fight"],
+      ["1989", "Dies on 12 April in Los Angeles, aged 67"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [],
+  },
+  // gene-kelly - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia "Gene Kelly" (read 19 Dec 2026); quotes from the episode transcripts.
+  "gene-kelly": {
+    born: "1912",
+    died: "1996",
+    diedLine: "Died 2 February 1996, aged 83",
+    story:
+      "The dancer and star of Singin' in the Rain. Elyssa Maxx Goodman found a video of Sugar Ray Robinson tap dancing with him.",
+    timeline: [
+      ["1912", "Born on 23 August in Pittsburgh"],
+      ["1951", "An American in Paris"],
+      ["1952", "Singin' in the Rain"],
+      ["1996", "Dies on 2 February in Beverly Hills, aged 83"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [],
+  },
+  // langston-hughes - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia "Langston Hughes" (read 19 Dec 2026); quotes from the episode transcripts.
+  "langston-hughes": {
+    born: "1901",
+    died: "1967",
+    diedLine: "Died 22 May 1967, aged 66",
+    first: "Langston",
+    story:
+      "The poet of the Harlem Renaissance. He wrote about seeing Gladys Bentley in his autobiography, Elyssa Maxx Goodman says.",
+    timeline: [
+      ["1901", "Born on 1 February in Missouri"],
+      ["1926", "The Weary Blues"],
+      ["1940", "The Big Sea, his autobiography"],
+      ["1967", "Dies on 22 May in New York, aged 66"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [],
+  },
+  // margaret-thatcher - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia (read 19 Dec 2026); Wikipedia "Margaret Thatcher"; quotes from the episode transcripts.
+  "margaret-thatcher": {
+    born: "1925",
+    died: "2013",
+    diedLine: "Died 8 April 2013 in London, aged 87",
+    first: "Thatcher",
+    story:
+      "The British prime minister from 1979 to 1990. James St. James reminds everyone that Section 28, the law against promoting homosexuality, came in under her government.",
+    timeline: [
+      ["1925", "Born on 13 October in Grantham"],
+      ["1979", "Becomes prime minister"],
+      ["1988", "Section 28"],
+      ["1990", "Leaves office"],
+      ["2013", "Dies on 8 April, aged 87"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [],
+  },
+  // gwen-guthrie - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia (read 19 Dec 2026); Wikipedia "Gwen Guthrie"; quotes from the episode transcripts.
+  "gwen-guthrie": {
+    born: "1950",
+    died: "1999",
+    diedLine: "Died 3 February 1999 in New Jersey, aged 48",
+    first: "Gwen",
+    story:
+      "The singer of Ain't Nothin' Goin' On but the Rent, a Paradise Garage favourite. Nick Egan brought her records back to London.",
+    timeline: [
+      ["1950", "Born on 9 July in New Jersey"],
+      ["1982", "Padlock, remixed by Larry Levan"],
+      ["1986", "Ain't Nothin' Goin' On but the Rent"],
+      ["1999", "Dies on 3 February, aged 48"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [
+      { episode: "s05e04", who: "Nick Egan", time: "00:28:51", context: "The Paradise Garage", quote: "We had Heaven in England, but the Paradise Garage had some great music coming out of it, like Gwen Guthrie." },
+    ],
+  },
+  // e-douard-manet - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia (read 19 Dec 2026); Wikipedia "Édouard Manet"; quotes from the episode transcripts.
+  "e-douard-manet": {
+    born: "1832",
+    died: "1883",
+    diedLine: "Died 30 April 1883 in Paris, aged 51",
+    first: "Manet",
+    story:
+      "The French painter of Le Déjeuner sur l'herbe, the picture Bow Wow Wow recreated for the cover Nick Egan worked on. Nick says the scandal was the style of the painting, not the nudity.",
+    timeline: [
+      ["1832", "Born on 23 January in Paris"],
+      ["1863", "Le Déjeuner sur l'herbe at the Salon des Refusés"],
+      ["1863", "Olympia"],
+      ["1883", "Dies on 30 April in Paris, aged 51"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [
+      { episode: "s05e04", who: "Nick Egan", time: "00:44:45", context: "The picnic picture", quote: "Nudity wasn't an issue, it was the style in which the painting was painted, because it was considered crude." },
+    ],
+  },
+  // napoleon-iii - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia (read 19 Dec 2026); Wikipedia "Napoleon III"; quotes from the episode transcripts.
+  "napoleon-iii": {
+    born: "1808",
+    died: "1873",
+    diedLine: "Died 9 January 1873 in England, aged 64",
+    first: "Napoleon III",
+    story:
+      "The last emperor of France. As Nick Egan tells it, he condemned the way Manet's Le Déjeuner sur l'herbe was painted, and that was the real scandal.",
+    timeline: [
+      ["1808", "Born on 20 April in Paris"],
+      ["1852", "Becomes emperor"],
+      ["1863", "The Salon des Refusés"],
+      ["1870", "Loses power after the war with Prussia"],
+      ["1873", "Dies on 9 January, aged 64"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [],
+  },
+  // claude-montana - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia (read 19 Dec 2026); Wikipedia "Claude Montana"; quotes from the episode transcripts.
+  "claude-montana": {
+    born: "1947",
+    died: "2024",
+    diedLine: "Died 23 February 2024 in Paris, aged 76",
+    first: "Montana",
+    story:
+      "The French designer of big-shouldered leather in the 1980s. James St. James puts Brad Gooch in the 1980s set around him and Marcus Leatherdale.",
+    timeline: [
+      ["1947", "Born on 29 June in Paris"],
+      ["1979", "Starts his own label"],
+      ["1990", "Designs couture for Lanvin"],
+      ["2024", "Dies on 23 February, aged 76"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [],
+  },
+  // frank-o-hara - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia (read 19 Dec 2026); Wikipedia "Frank O'Hara"; quotes from the episode transcripts.
+  "frank-o-hara": {
+    born: "1926",
+    died: "1966",
+    diedLine: "Died 25 July 1966 on Fire Island, aged 40",
+    first: "Frank",
+    story:
+      "The New York School poet of Lunch Poems, who worked at MoMA. He was the poet Brad Gooch cared about most, and later the subject of Brad's book City Poet.",
+    timeline: [
+      ["1926", "Born on 27 June in Baltimore"],
+      ["1964", "Lunch Poems"],
+      ["1966", "Dies on 25 July after an accident on Fire Island, aged 40"],
+      ["1993", "City Poet, Brad Gooch's book about him"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [],
+  },
+  // david-dinkins - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia "David Dinkins" (read 19 Dec 2026); quotes from the episode transcripts.
+  "david-dinkins": {
+    born: "1927",
+    died: "2020",
+    diedLine: "Died 23 November 2020, aged 93",
+    story:
+      "The first Black mayor of New York, from 1990 to 1993. He was among the mourners at Keith Haring's memorial.",
+    timeline: [
+      ["1927", "Born on 10 July in New Jersey"],
+      ["1990", "Becomes mayor of New York"],
+      ["1990", "At Keith Haring's memorial"],
+      ["2020", "Dies on 23 November, aged 93"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [
+      { episode: "s05e05", who: "James St. James", time: "01:11:59", context: "Keith Haring's memorial", quote: "His memorial was probably one of the most fabulous events that sort of closed out the 80s. I think when you talk about the guest list with David Dinkins and Brooke Shields and Anne Bass." },
+    ],
+  },
+  // katharine-hepburn - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia "Katharine Hepburn" (read 19 Dec 2026); quotes from the episode transcripts.
+  "katharine-hepburn": {
+    born: "1907",
+    died: "2003",
+    diedLine: "Died 29 June 2003, aged 96",
+    story:
+      "The film star of The Philadelphia Story and four Oscars. April Palmieri circled her 1930s films in the TV listings.",
+    timeline: [
+      ["1907", "Born on 12 May in Connecticut"],
+      ["1933", "First Oscar, for Morning Glory"],
+      ["1940", "The Philadelphia Story"],
+      ["1981", "On Golden Pond"],
+      ["2003", "Dies on 29 June, aged 96"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [
+      { episode: "s05e08", who: "April Palmieri", time: "00:13:33", context: "Old films on TV", quote: "I would take a pencil and I'd circle any movie made before 1940s. So anything from the 30s, like Katharine Hepburn." },
+    ],
+  },
+  // liz-renay - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia "Liz Renay" (read 19 Dec 2026); quotes from the episode transcripts.
+  "liz-renay": {
+    born: "1926",
+    died: "2007",
+    diedLine: "Died 22 January 2007, aged 80",
+    story:
+      "The actor and showgirl who wrote My Face for the World to See and was in John Waters's Desperate Living. Randy Barbato remembers her as the gangster's moll.",
+    timeline: [
+      ["1926", "Born on 14 April in Arizona"],
+      ["1971", "My Face for the World to See"],
+      ["1977", "Desperate Living"],
+      ["2007", "Dies on 22 January in Las Vegas, aged 80"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [],
+  },
+  // nudie-cohn - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia "Nudie Cohn" (read 19 Dec 2026); quotes from the episode transcripts.
+  "nudie-cohn": {
+    born: "1902",
+    died: "1984",
+    diedLine: "Died 9 May 1984, aged 81",
+    first: "Nudie",
+    story:
+      "The Hollywood tailor of rhinestone cowboy suits, for Elvis and Gram Parsons. April Palmieri says Katy K was totally influenced by him.",
+    timeline: [
+      ["1902", "Born on 15 December in Ukraine"],
+      ["1947", "Opens Nudie's Rodeo Tailors"],
+      ["1957", "Elvis's gold lamé suit"],
+      ["1984", "Dies on 9 May, aged 81"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [
+      { episode: "s05e08", who: "April Palmieri", time: "00:24:58", context: "Katy K", quote: "Yes, she was totally influenced by Nudie and totally exploited that." },
+    ],
+  },
+  // johnny-thunders - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia "Johnny Thunders" (read 19 Dec 2026); quotes from the episode transcripts.
+  "johnny-thunders": {
+    born: "1952",
+    died: "1991",
+    diedLine: "Died 23 April 1991, aged 38",
+    story:
+      "The guitarist of the New York Dolls and the Heartbreakers. He performed with Tish and Snooky.",
+    timeline: [
+      ["1952", "Born on 15 July in Queens"],
+      ["1971", "The New York Dolls"],
+      ["1975", "The Heartbreakers"],
+      ["1991", "Dies on 23 April in New Orleans, aged 38"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [],
+  },
+  // gertrude-stein - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia "Gertrude Stein" (read 19 Dec 2026); quotes from the episode transcripts.
+  "gertrude-stein": {
+    born: "1874",
+    died: "1946",
+    diedLine: "Died 27 July 1946, aged 72",
+    first: "Gertrude",
+    story:
+      "The writer and collector of the Paris salon. James St. James imitated her style in his audition monologue for NYU.",
+    timeline: [
+      ["1874", "Born on 3 February in Pennsylvania"],
+      ["1903", "Moves to Paris"],
+      ["1933", "The Autobiography of Alice B. Toklas"],
+      ["1946", "Dies on 27 July in France, aged 72"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [],
+  },
+  // stanley-bard - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia "Hotel Chelsea" (read 19 Dec 2026); DNAinfo and The Real Deal, 14 Feb 2017; quotes from the episode transcripts.
+  "stanley-bard": {
+    born: "1934",
+    died: "2017",
+    diedLine: "Died February 2017 in Florida, aged 82",
+    first: "Stanley",
+    story:
+      "The manager and part-owner of the Chelsea Hotel for decades, who let artists pay late or in art. Chi Chi Valenti says they paid the weekly bill in Steve Mass's five-dollar bills, just to annoy him.",
+    timeline: [
+      ["1934", "Born"],
+      ["1964", "Takes over running the Chelsea Hotel"],
+      ["1980s", "Chi Chi Valenti and Johnny Dynell live there"],
+      ["2007", "Leaves the hotel"],
+      ["2017", "Dies in February, aged 82"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [
+      { episode: "s06e03", who: "Chi Chi Valenti", time: "00:23:59", context: "Paying the rent", quote: "We would take the fives and go torture Stanley Bard with them." },
+    ],
+  },
+  // jean-harlow - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia "Jean Harlow" (read 19 Dec 2026); quotes from the episode transcripts.
+  "jean-harlow": {
+    born: "1911",
+    died: "1937",
+    diedLine: "Died 7 June 1937, aged 26",
+    first: "Jean",
+    story:
+      "The platinum blonde film star of the 1930s. Johnny Dynell says Chi Chi Valenti looked like her in a bias-cut satin gown the night they met.",
+    timeline: [
+      ["1911", "Born on 3 March in Kansas City"],
+      ["1931", "Platinum Blonde"],
+      ["1933", "Dinner at Eight"],
+      ["1937", "Dies on 7 June in Los Angeles, aged 26"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [
+      { episode: "s06e03", who: "Johnny Dynell", time: "00:24:25", context: "The night they met", quote: "And she was just kind of gorgeous. She looked like Jean Harlow in this, what did you call a bias-cut satin gown?" },
+    ],
+  },
+  // mary-tyler-moore - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia "Mary Tyler Moore" (read 19 Dec 2026); quotes from the episode transcripts.
+  "mary-tyler-moore": {
+    born: "1936",
+    died: "2017",
+    diedLine: "Died 25 January 2017, aged 80",
+    story:
+      "The TV star of The Dick Van Dyke Show and The Mary Tyler Moore Show. James St. James heard she went to the Mudd Club, and Johnny Dynell says everyone went at some point.",
+    timeline: [
+      ["1936", "Born on 29 December in Brooklyn"],
+      ["1961", "The Dick Van Dyke Show"],
+      ["1970", "The Mary Tyler Moore Show"],
+      ["2017", "Dies on 25 January, aged 80"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [
+      { episode: "s06e03", who: "James St. James", time: "00:27:59", context: "The Mudd Club", quote: "I do remember hearing that Mary Tyler Moore went to the Mudd Club." },
+    ],
+  },
+  // alan-vega - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia "Alan Vega" (read 19 Dec 2026); quotes from the episode transcripts.
+  "alan-vega": {
+    born: "1938",
+    died: "2016",
+    diedLine: "Died 16 July 2016, aged 78",
+    story:
+      "The singer of Suicide. As Johnny Dynell tells it, Alan told him everyone had to be in a band and took him to a pawn shop to buy a bass.",
+    timeline: [
+      ["1938", "Born on 23 June in Brooklyn"],
+      ["1970", "Starts Suicide with Martin Rev"],
+      ["1977", "Suicide's first album"],
+      ["2016", "Dies on 16 July in New York, aged 78"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [
+      { episode: "s06e03", who: "Johnny Dynell", time: "00:31:18", context: "Getting into a band", quote: "Alan Vega from Suicide was like, no, you got to be in a band and everyone's in a band. Took me to a pawn shop, bought a bass, and I was playing at CBGBs and Max's." },
+    ],
+  },
+  // craig-russell - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia "Craig Russell (Canadian actor)" (read 19 Dec 2026); quotes from the episode transcripts.
+  "craig-russell": {
+    born: "1948",
+    died: "1990",
+    diedLine: "Died 31 October 1990, aged 42",
+    story:
+      "The Canadian female impersonator famous for Tallulah, Mae West and Barbra, and the star of Outrageous! He did the town with Nora Burns's crowd in one 1980 diary entry.",
+    timeline: [
+      ["1948", "Born on 10 January in Toronto"],
+      ["1977", "Outrageous!"],
+      ["1980", "Out in New York with Nora Burns's crowd"],
+      ["1990", "Dies on 31 October in Toronto, aged 42"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [],
+  },
+  // andre-e-putman - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia (read 19 Dec 2026); Wikipedia "Andrée Putman"; quotes from the episode transcripts.
+  "andre-e-putman": {
+    born: "1925",
+    died: "2013",
+    diedLine: "Died 19 January 2013 in Paris, aged 87",
+    first: "Putman",
+    story:
+      "The French interior designer of the Morgans Hotel. James St. James remembers her as part of the Palladium's art-and-design line-up.",
+    timeline: [
+      ["1925", "Born on 23 December in Paris"],
+      ["1978", "Starts Écart"],
+      ["1984", "Designs the Morgans Hotel in New York"],
+      ["2013", "Dies on 19 January, aged 87"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [],
+  },
+  // caroline-schermerhorn-astor - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia (read 19 Dec 2026); Wikipedia "Caroline Schermerhorn Astor"; quotes from the episode transcripts.
+  "caroline-schermerhorn-astor": {
+    born: "1830",
+    died: "1908",
+    diedLine: "Died 30 October 1908 in New York, aged 78",
+    first: "Mrs. Astor",
+    story:
+      "The Mrs. Astor of the Four Hundred, queen of Gilded Age New York society. She was a Schermerhorn, like Sally Randall's family.",
+    timeline: [
+      ["1830", "Born on 22 September in New York"],
+      ["1853", "Marries William Backhouse Astor Jr."],
+      ["1892", "The Four Hundred"],
+      ["1908", "Dies on 30 October, aged 78"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [
+      { episode: "s06e07", who: "James St. James", time: "00:49:05", context: "Old New York families", quote: "The Schermerhorns and the Stuyvesants and the Fishes, it doesn't get bigger than that." },
+    ],
+  },
+  // pliny-the-elder - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia (read 19 Dec 2026); quotes from the episode transcripts.
+  "pliny-the-elder": {
+    born: "AD 23",
+    died: "AD 79",
+    diedLine: "Died AD 79 at the eruption of Vesuvius",
+    first: "Pliny",
+    story:
+      "The Roman writer of the Natural History. He described how pigments were made, and Sally Randall used him when she reground historical pigments.",
+    timeline: [
+      ["AD 23", "Born in Como"],
+      ["AD 77", "Natural History"],
+      ["AD 79", "Dies at the eruption of Vesuvius"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [
+      { episode: "s06e07", who: "Sally Randall", time: "00:54:12", context: "Pigments", quote: "I believe it's Pliny the Elder ... who actually described how different pigments were made." },
+    ],
+  },
+  // maury-paul - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia (read 19 Dec 2026); Wikipedia "Maury Paul"; quotes from the episode transcripts.
+  "maury-paul": {
+    born: "1890",
+    died: "1942",
+    diedLine: "Died 1942",
+    first: "Maury",
+    story:
+      "The society columnist who was the first Cholly Knickerbocker, in the 1930s, as William Norwich tells it.",
+    timeline: [
+      ["1890", "Born in Philadelphia"],
+      ["1919", "Becomes Cholly Knickerbocker"],
+      ["1930s", "Names café society"],
+      ["1942", "Dies"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [
+      { episode: "s06e08", who: "William Norwich", time: "00:05:39", context: "Cholly Knickerbocker", quote: "And he was the first one, a man named Maury Paul, who was Cholly Knickerbocker. And then there was Igor Cassini, Oleg Cassini's brother." },
+    ],
+  },
+  // igor-cassini - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia (read 19 Dec 2026); Wikipedia "Igor Cassini"; quotes from the episode transcripts.
+  "igor-cassini": {
+    born: "1915",
+    died: "2002",
+    diedLine: "Died 7 January 2002 in Florida, aged 86",
+    first: "Igor",
+    story:
+      "The society columnist who was the next Cholly Knickerbocker after Maury Paul, and Oleg Cassini's brother.",
+    timeline: [
+      ["1915", "Born on 15 September in Russia"],
+      ["1945", "Becomes Cholly Knickerbocker"],
+      ["2002", "Dies on 7 January, aged 86"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [],
+  },
+  // oleg-cassini - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia (read 19 Dec 2026); Wikipedia "Oleg Cassini"; quotes from the episode transcripts.
+  "oleg-cassini": {
+    born: "1913",
+    died: "2006",
+    diedLine: "Died 17 March 2006 in New York, aged 92",
+    first: "Oleg",
+    story:
+      "The designer who dressed Jacqueline Kennedy in the White House years, and Igor Cassini's brother.",
+    timeline: [
+      ["1913", "Born on 11 April in Paris"],
+      ["1950", "Starts his New York label"],
+      ["1961", "Jacqueline Kennedy's designer"],
+      ["2006", "Dies on 17 March, aged 92"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [],
+  },
+  // t-s-eliot - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia (read 19 Dec 2026); Wikipedia "T. S. Eliot"; quotes from the episode transcripts.
+  "t-s-eliot": {
+    born: "1888",
+    died: "1965",
+    diedLine: "Died 4 January 1965 in London, aged 76",
+    first: "Eliot",
+    story:
+      "The poet of The Waste Land. Fenton Bailey jokes that William Norwich was meant to be the new T. S. Eliot.",
+    timeline: [
+      ["1888", "Born on 26 September in St. Louis"],
+      ["1922", "The Waste Land"],
+      ["1939", "Old Possum's Book of Practical Cats"],
+      ["1948", "Nobel Prize"],
+      ["1965", "Dies on 4 January, aged 76"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [],
+  },
+  // damon-runyon - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia (read 19 Dec 2026); Wikipedia "Damon Runyon"; quotes from the episode transcripts.
+  "damon-runyon": {
+    born: "1880",
+    died: "1946",
+    diedLine: "Died 10 December 1946 in New York, aged 66",
+    first: "Runyon",
+    story:
+      "The writer of Broadway gangsters and gamblers whose stories became Guys and Dolls. William Norwich says his own column voice was Damon Runyonesque.",
+    timeline: [
+      ["1880", "Born on 4 October in Kansas"],
+      ["1910", "Moves to New York"],
+      ["1932", "Guys and Dolls stories"],
+      ["1946", "Dies on 10 December, aged 66"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [
+      { episode: "s06e08", who: "William Norwich", time: "00:17:04", context: "His column voice", quote: "Because it was a persona I put on. It was Damon Runyonesque." },
+    ],
+  },
+  // vincent-astor - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia (read 19 Dec 2026); Wikipedia "Vincent Astor"; quotes from the episode transcripts.
+  "vincent-astor": {
+    born: "1891",
+    died: "1959",
+    diedLine: "Died 3 February 1959 in New York, aged 67",
+    first: "Vincent",
+    story:
+      "The businessman and philanthropist, Brooke Astor's husband. James St. James says he left her the money with the job of spreading it around New York.",
+    timeline: [
+      ["1891", "Born on 15 November in New York"],
+      ["1948", "Starts the Vincent Astor Foundation"],
+      ["1953", "Marries Brooke"],
+      ["1959", "Dies on 3 February, aged 67"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [
+      { episode: "s06e08", who: "James St. James", time: "00:22:46", context: "Brooke Astor", quote: "She was the third wife of Vincent Astor, right? And when he died, he left her a hundred million and said, Your job is to spread it around." },
+    ],
+  },
+  // cecil-beaton - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia (read 19 Dec 2026); Wikipedia "Cecil Beaton"; quotes from the episode transcripts.
+  "cecil-beaton": {
+    born: "1904",
+    died: "1980",
+    diedLine: "Died 18 January 1980 in England, aged 76",
+    first: "Beaton",
+    story:
+      "The British photographer and designer of My Fair Lady. William Norwich names him among the Vogue photographers who made society women's legends.",
+    timeline: [
+      ["1904", "Born on 14 January in London"],
+      ["1927", "Starts at Vogue"],
+      ["1964", "Oscar for My Fair Lady"],
+      ["1980", "Dies on 18 January, aged 76"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [],
+  },
+  // horst-p-horst - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia (read 19 Dec 2026); Wikipedia "Horst P. Horst"; quotes from the episode transcripts.
+  "horst-p-horst": {
+    born: "1906",
+    died: "1999",
+    diedLine: "Died 18 November 1999 in Florida, aged 93",
+    first: "Horst",
+    story:
+      "The German-American Vogue photographer of the Mainbocher Corset. William Norwich names him among the Vogue photographers who made society women's legends.",
+    timeline: [
+      ["1906", "Born on 14 August in Germany"],
+      ["1931", "Starts at Vogue in Paris"],
+      ["1939", "The Mainbocher Corset"],
+      ["1999", "Dies on 18 November, aged 93"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [],
+  },
+  // richard-avedon - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia (read 19 Dec 2026); Wikipedia "Richard Avedon"; quotes from the episode transcripts.
+  "richard-avedon": {
+    born: "1923",
+    died: "2004",
+    diedLine: "Died 1 October 2004 in Texas, aged 81",
+    first: "Avedon",
+    story:
+      "The fashion and portrait photographer of Harper's Bazaar and Vogue. William Norwich says the Vogue line of society legends usually stopped with him.",
+    timeline: [
+      ["1923", "Born on 15 May in New York"],
+      ["1945", "Starts at Harper's Bazaar"],
+      ["1966", "Moves to Vogue"],
+      ["2004", "Dies on 1 October, aged 81"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [],
+  },
+  // ganga-stone - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia (read 19 Dec 2026); Wikipedia "Ganga Stone" via WebFetch; quotes from the episode transcripts.
+  "ganga-stone": {
+    born: "1941",
+    died: "2021",
+    diedLine: "Died 2 June 2021 in Saratoga Springs, aged 79",
+    first: "Ganga",
+    story:
+      "The co-founder of God's Love We Deliver, which brought meals to people with AIDS. She wrote to Blaine Trump, and Blaine took William Norwich along, William says.",
+    timeline: [
+      ["1941", "Born on 30 October in New York"],
+      ["1985", "Starts God's Love We Deliver with Jane Best"],
+      ["1994", "Leaves the charity"],
+      ["2021", "Dies on 2 June, aged 79"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [
+      { episode: "s06e08", who: "William Norwich", time: "00:32:39", context: "God's Love We Deliver", quote: "We had the AIDS crisis, and she got a note from Ganga Stone, who had started God's Love We Deliver, and Blaine went up there once and the second time she went she brought me, because that was my role. I was the chronicler." },
+    ],
+  },
+  // joan-tisch - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia (read 19 Dec 2026); AP obituary, 2 Nov 2017; NYU Tisch; quotes from the episode transcripts.
+  "joan-tisch": {
+    born: "1927",
+    died: "2017",
+    diedLine: "Died November 2017, aged 90",
+    first: "Joan",
+    story:
+      "The philanthropist who put her weight behind AIDS care and research, at GMHC and beyond. William Norwich names her among the society women who did.",
+    timeline: [
+      ["1927", "Born"],
+      ["1980s", "Works for GMHC and AIDS research"],
+      ["2017", "Dies in November, aged 90"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [
+      { episode: "s06e08", who: "William Norwich", time: "00:33:23", context: "AIDS research", quote: "Joan Tisch, they threw all their weight behind AIDS research." },
+    ],
+  },
+  // glenn-bernbaum - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia (read 19 Dec 2026); Avenue magazine "Inside Mortimer's"; quotes from the episode transcripts.
+  "glenn-bernbaum": {
+    born: "",
+    died: "1998",
+    diedLine: "Died September 1998",
+    first: "Glenn",
+    story:
+      "The owner of Mortimer's on Lexington Avenue, which William Norwich calls the Studio 54 of the 1980s. With Bill Blass he started the Fête de Famille, a street fair for AIDS research.",
+    timeline: [
+      ["1976", "Opens Mortimer's"],
+      ["1980s", "Starts the Fête de Famille with Bill Blass"],
+      ["1998", "Dies in September; Mortimer's closes"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [
+      { episode: "s06e08", who: "William Norwich", time: "00:34:25", context: "The Fête de Famille", quote: "It was a street fair for AIDS research that had been started by Bill Blass ... and Glenn Bernbaum, who was at this point running the Studio 54 of the 80s, there was a restaurant called Mortimer's." },
+    ],
+  },
+  // billy-preston - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia (read 19 Dec 2026); Wikipedia "Billy Preston"; quotes from the episode transcripts.
+  "billy-preston": {
+    born: "1946",
+    died: "2006",
+    diedLine: "Died 6 June 2006 in Arizona, aged 59",
+    first: "Billy",
+    story:
+      "The keyboard player and singer, the fifth Beatle on Get Back and a sideman to the Rolling Stones. Martha Wash first saw Sylvester opening for him, and Bebe Buell says the boys' club really kicked in when he showed up at Montauk.",
+    timeline: [
+      ["1946", "Born on 2 September in Houston"],
+      ["1969", "Plays on the Beatles' Get Back"],
+      ["1973", "Will It Go Round in Circles"],
+      ["1975", "Tours with the Rolling Stones; at Montauk"],
+      ["2006", "Dies on 6 June, aged 59"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [],
+  },
+  // david-hockney - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia (read 19 Dec 2026); The Art Newspaper and AP, 12 Jun 2026; quotes from the episode transcripts.
+  "david-hockney": {
+    born: "1937",
+    died: "2026",
+    diedLine: "Died June 2026, aged 88",
+    first: "Hockney",
+    story:
+      "The British painter of the Los Angeles swimming pools. He painted Area's pool for the Art theme and was in the Art invitation photo, came to the party after Andy Warhol's memorial, and Christopher Makos has just seen his show of iPad drawings in Paris.",
+    timeline: [
+      ["1937", "Born on 9 July in Bradford"],
+      ["1967", "A Bigger Splash"],
+      ["1980s", "Paints the pool at Area for the Art theme"],
+      ["2010s", "Draws on the iPad"],
+      ["2026", "Dies in June, aged 88"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [
+      { episode: "s03e06", who: "James St. James", time: "00:18:33", context: "Area's Art invitation", quote: "It was one of those all-time amazing photos that you managed to get. Like you said, Julian Schnabel, Robert Mapplethorpe, Andy Warhol, David Hockney." },
+    ],
+  },
+  // howard-brookner - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia (read 19 Dec 2026); Wikipedia "Howard Brookner"; quotes from the episode transcripts.
+  "howard-brookner": {
+    born: "1954",
+    died: "1989",
+    diedLine: "Died 27 April 1989 in New York, aged 34",
+    first: "Howard",
+    story:
+      "The filmmaker who made Burroughs: The Movie, and Brad Gooch's partner. Brad says Howard was far more part of the Burroughs scene than he was.",
+    timeline: [
+      ["1954", "Born in New York"],
+      ["1983", "Burroughs: The Movie"],
+      ["1989", "Bloodhounds of Broadway"],
+      ["1989", "Dies of AIDS on 27 April, aged 34"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [
+      { episode: "s05e05", who: "Brad Gooch", time: "00:23:17", context: "Howard and Burroughs", quote: "Yeah, well, first, he was friends with James Grauerholz, who was Burroughs' young boyfriend, assistant guy." },
+    ],
+  },
+  // judith-peabody - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia (read 19 Dec 2026); Wikipedia "Judith Peabody" via WebFetch; quotes from the episode transcripts.
+  "judith-peabody": {
+    born: "1930",
+    died: "2010",
+    diedLine: "Died 25 July 2010 in New York, aged 80",
+    first: "Judy",
+    story:
+      "The dancer and philanthropist who worked at GMHC early in the AIDS crisis, raising money, leading support groups and caring for ten people with AIDS. William Norwich says she got through to Nancy Reagan.",
+    timeline: [
+      ["1930", "Born on 6 May in Richmond, Virginia"],
+      ["1980s", "Volunteers with GMHC"],
+      ["1980s", "Gets through to Nancy Reagan"],
+      ["2010", "Dies on 25 July, aged 80"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [
+      { episode: "s06e08", who: "William Norwich", time: "00:34:18", context: "AIDS and the White House", quote: "Judy Peabody got through to Mrs. Reagan." },
+    ],
+  },
+  // donna-douglas - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia (read 19 Dec 2026); Wikipedia "Donna Douglas"; quotes from the episode transcripts.
+  "donna-douglas": {
+    born: "1932",
+    died: "2015",
+    diedLine: "Died 1 January 2015 in Louisiana, aged 82",
+    first: "Donna",
+    story:
+      "Elly May of The Beverly Hillbillies. The Club Kids gave her a nightlife award at a barn party with hay bales and chickens, as James St. James and Amanda Lepore remember.",
+    timeline: [
+      ["1932", "Born on 26 September in Louisiana"],
+      ["1962", "The Beverly Hillbillies"],
+      ["1990s", "At the Club Kids' barn party"],
+      ["2015", "Dies on 1 January, aged 82"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [
+      { episode: "s05e03", who: "James St. James", time: "00:39:04", context: "The nightlife award", quote: "Yes, Donna Douglas, who is Elly May. And she was old at this point. And they made her dress up like Elly May." },
+      { episode: "s05e03", who: "Amanda Lepore", time: "00:40:34", context: "The party", quote: "I remember the Donna Douglas because they did like a barn." },
+    ],
+  },
+  // izora-armstead - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia (read 19 Dec 2026); Wikipedia "Izora Armstead"; quotes from the episode transcripts.
+  "izora-armstead": {
+    born: "1942",
+    died: "2004",
+    diedLine: "Died 16 September 2004 in California, aged 62",
+    first: "Izora",
+    story:
+      "Martha Wash's partner in Two Tons o' Fun and the Weather Girls. They had sung together in a gospel group, so Martha brought her in when Sylvester asked for another singer.",
+    timeline: [
+      ["1942", "Born on 2 July in Texas"],
+      ["1976", "Sings with Sylvester"],
+      ["1980", "Two Tons o' Fun"],
+      ["1982", "It's Raining Men, as the Weather Girls"],
+      ["2004", "Dies on 16 September, aged 62"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [],
+  },
+  // leo-castelli - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia (read 19 Dec 2026); Wikipedia "Leo Castelli"; quotes from the episode transcripts.
+  "leo-castelli": {
+    born: "1907",
+    died: "1999",
+    diedLine: "Died 21 August 1999 in New York, aged 91",
+    first: "Leo",
+    story:
+      "The art dealer of Jasper Johns, Robert Rauschenberg and pop art. His gallery was on the art circuit of the 1980s, and Brad Gooch describes a photo of him walking in with Keith Haring's father.",
+    timeline: [
+      ["1907", "Born on 4 September in Trieste"],
+      ["1957", "Opens his gallery in New York"],
+      ["1958", "Shows Jasper Johns"],
+      ["1999", "Dies on 21 August, aged 91"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [
+      { episode: "s05e05", who: "Brad Gooch", time: "01:01:10", context: "The photo", quote: "Yeah, there was Leo Castelli going into the Castelli gallery." },
+    ],
+  },
+  // ronald-reagan - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia (read 19 Dec 2026); Wikipedia "Ronald Reagan"; quotes from the episode transcripts.
+  "ronald-reagan": {
+    born: "1911",
+    died: "2004",
+    diedLine: "Died 5 June 2004 in Los Angeles, aged 93",
+    first: "Reagan",
+    story:
+      "The actor who became the 40th President of the United States, in office from 1981 to 1989. ACT UP fought to make his administration notice AIDS, and Bebe Buell says everything started to change when he became president.",
+    timeline: [
+      ["1911", "Born on 6 February in Illinois"],
+      ["1967", "Governor of California"],
+      ["1981", "Becomes president"],
+      ["1987", "Speaks about AIDS for the first time at length"],
+      ["2004", "Dies on 5 June, aged 93"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [
+      { episode: "s04e03", who: "Bebe Buell", time: "00:48:01", context: "The 1980s", quote: "And when Ronald Reagan became president, that's when everything started to change." },
+    ],
+  },
+  // cody-ravioli - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia (read 19 Dec 2026); BrooklynVegan "Codie Ravioli, RIP", Oct 2013; quotes from the episode transcripts.
+  "cody-ravioli": {
+    born: "",
+    died: "2013",
+    diedLine: "Died 23 October 2013",
+    first: "Cody",
+    story:
+      "Codie Leone, known as Cody Ravioli, the trans stylist and makeup artist at Patricia Field's, and one of the Boy Bar beauties. James St. James lived with her once, and she got the blame for making Madonna wait outside the shop for an hour.",
+    timeline: [
+      ["1980s", "One of the Boy Bar beauties"],
+      ["1980s", "Works at Patricia Field's"],
+      ["1990s", "At the Style Summit with Waltpaper"],
+      ["2013", "Dies on 23 October"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [
+      { episode: "s01e06", who: "Waltpaper", time: "00:44:38", context: "The Style Summit", quote: "And I remember Cody Ravioli was like, are you a boy or a girl? And I said, neither." },
+      { episode: "s03e01", who: "Patricia Field", time: "00:18:41", context: "Madonna waiting outside", quote: "Yeah, I wasn't there at that Madonna situation, but it was Cody Ravioli." },
+    ],
+  },
+  // angelo-badalamenti - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia (read 19 Dec 2026); Wikipedia "Angelo Badalamenti"; quotes from the episode transcripts.
+  "angelo-badalamenti": {
+    born: "1937",
+    died: "2022",
+    diedLine: "Died 11 December 2022 in New Jersey, aged 85",
+    first: "Angelo",
+    story:
+      "The composer who wrote the music for David Lynch's Blue Velvet and Twin Peaks, including Falling with Julee Cruise.",
+    timeline: [
+      ["1937", "Born on 22 March in Brooklyn"],
+      ["1986", "Blue Velvet"],
+      ["1990", "Twin Peaks and Falling with Julee Cruise"],
+      ["2001", "Mulholland Drive"],
+      ["2022", "Dies on 11 December, aged 85"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [],
+  },
+  // arata-isozaki - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia (read 19 Dec 2026); Wikipedia "Arata Isozaki"; quotes from the episode transcripts.
+  "arata-isozaki": {
+    born: "1931",
+    died: "2022",
+    diedLine: "Died 28 December 2022 in Okinawa, aged 91",
+    first: "Isozaki",
+    story:
+      "The Japanese architect who built the Palladium club inside an old movie palace on 14th Street for Steve Rubell and Ian Schrager in 1985.",
+    timeline: [
+      ["1931", "Born on 23 July in Ōita, Japan"],
+      ["1985", "The Palladium opens with his interior"],
+      ["1986", "The Museum of Contemporary Art in Los Angeles"],
+      ["2019", "Pritzker Prize"],
+      ["2022", "Dies on 28 December, aged 91"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [],
+  },
 };
 
 // Lisa, 5 Nov 2026: never more than 2 quotes from the same person on one In memoriam page.
