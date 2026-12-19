@@ -9967,6 +9967,553 @@ export const MEMORIAM: Record<string, Memoriam> = {
       { episode: "s01e06", who: "Waltpaper", time: "00:11:01", context: "The occult shop", quote: "There was a witch who ran the store. You know, she was sort of like a Gloria Steinem type of witch. She was really beautiful." },
     ],
   },
+  // eve-babitz - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia "Eve Babitz" (read 19 Dec 2026); quotes from the episode transcripts.
+  "eve-babitz": {
+    born: "1943",
+    died: "2021",
+    diedLine: "Died 17 December 2021, aged 78",
+    story:
+      "The Los Angeles writer and It girl of the 1960s and 1970s. Rudolf Piper has just found her book about Fiorucci, which he says reads like science fiction today.",
+    timeline: [
+      ["1943", "Born on 13 May in Hollywood"],
+      ["1974", "Eve's Hollywood"],
+      ["1979", "Sex and Rage"],
+      ["2021", "Dies on 17 December in Los Angeles, aged 78"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [
+      { episode: "s01e07", who: "Rudolf Piper", time: "00:18:17", context: "Her Fiorucci book", quote: "I just discovered this book by Eve Babitz. She is an LA journalist. She used to be an it girl in LA in the 60s and 70s. Then she became a writer." },
+    ],
+  },
+  // wilhelm-reich - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia "Wilhelm Reich" (read 19 Dec 2026); quotes from the episode transcripts.
+  "wilhelm-reich": {
+    born: "1897",
+    died: "1957",
+    diedLine: "Died 3 November 1957, aged 60",
+    first: "Reich",
+    story:
+      "The Austrian psychoanalyst, a follower of Freud. Rudolf Piper cites his writing on repression as a conservative tool when he talks about New York's mayors.",
+    timeline: [
+      ["1897", "Born on 24 March in Austria"],
+      ["1933", "The Mass Psychology of Fascism"],
+      ["1939", "Moves to the United States"],
+      ["1957", "Dies on 3 November in prison in Pennsylvania, aged 60"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [],
+  },
+  // sigmund-freud - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia "Sigmund Freud" (read 19 Dec 2026); quotes from the episode transcripts.
+  "sigmund-freud": {
+    born: "1856",
+    died: "1939",
+    diedLine: "Died 23 September 1939, aged 83",
+    first: "Freud",
+    story:
+      "The Austrian founder of psychoanalysis. Rudolf Piper names him through his follower Wilhelm Reich.",
+    timeline: [
+      ["1856", "Born on 6 May in Moravia"],
+      ["1899", "The Interpretation of Dreams"],
+      ["1938", "Leaves Vienna for London"],
+      ["1939", "Dies on 23 September in London, aged 83"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [],
+  },
+  // henri-de-toulouse-lautrec - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia "Henri de Toulouse-Lautrec" (read 19 Dec 2026); quotes from the episode transcripts.
+  "henri-de-toulouse-lautrec": {
+    born: "1864",
+    died: "1901",
+    diedLine: "Died 9 September 1901, aged 36",
+    first: "Toulouse-Lautrec",
+    story:
+      "The French painter of the Moulin Rouge and Paris nightlife. Rudolf Piper names him to show that art movements are made at night.",
+    timeline: [
+      ["1864", "Born on 24 November in Albi"],
+      ["1889", "The Moulin Rouge opens; he paints it"],
+      ["1891", "His first Moulin Rouge poster"],
+      ["1901", "Dies on 9 September, aged 36"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [
+      { episode: "s01e07", who: "Rudolf Piper", time: "00:59:35", context: "Art made at night", quote: "Basically most trends are created at night, and even our artistic movements, right?" },
+    ],
+  },
+  // ann-miller - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia "Ann Miller" (read 19 Dec 2026); quotes from the episode transcripts.
+  "ann-miller": {
+    born: "1923",
+    died: "2004",
+    diedLine: "Died 22 January 2004, aged 80",
+    story:
+      "The tap-dancing star of the MGM musicals and Sugar Babies. Fenton Bailey calls Joey Arias the Ann Miller of drag: wind him up and watch him go.",
+    timeline: [
+      ["1923", "Born on 12 April in Texas"],
+      ["1948", "Easter Parade"],
+      ["1979", "Sugar Babies on Broadway"],
+      ["2001", "Mulholland Drive"],
+      ["2004", "Dies on 22 January, aged 80"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [],
+  },
+  // phil-hartman - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia "Phil Hartman" (read 19 Dec 2026); quotes from the episode transcripts.
+  "phil-hartman": {
+    born: "1948",
+    died: "1998",
+    diedLine: "Died 28 May 1998, aged 49",
+    story:
+      "The comedian of Saturday Night Live and The Simpsons, who also designed album covers. He joined the Groundlings while Joey Arias was there.",
+    timeline: [
+      ["1948", "Born on 24 September in Canada"],
+      ["1970s", "Joins the Groundlings"],
+      ["1986", "Saturday Night Live"],
+      ["1998", "Dies on 28 May in Los Angeles, aged 49"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [
+      { episode: "s01e10", who: "Joey Arias", time: "00:07:33", context: "The Groundlings", quote: "And eventually, Phil Hartman joined. These people joined when I was there." },
+    ],
+  },
+  // maria-callas - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia "Maria Callas" (read 19 Dec 2026); quotes from the episode transcripts.
+  "maria-callas": {
+    born: "1923",
+    died: "1977",
+    diedLine: "Died 16 September 1977, aged 53",
+    first: "Callas",
+    story:
+      "The opera soprano. Klaus Nomi and Joey Arias bonded over her on the day they met.",
+    timeline: [
+      ["1923", "Born on 2 December in New York"],
+      ["1949", "Becomes a star in Italy"],
+      ["1958", "Leaves the Met"],
+      ["1977", "Dies on 16 September in Paris, aged 53"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [
+      { episode: "s01e10", who: "Joey Arias", time: "00:17:52", context: "Meeting Klaus", quote: "He was talking about opera and what he was doing. I love Maria Callas and Elvis Presley. And so we just, it was that day that we literally bonded and never stopped talking." },
+    ],
+  },
+  // alan-midgette - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia (read 19 Dec 2026); Wikipedia "Allen Midgette" via WebFetch; quotes from the episode transcripts.
+  "alan-midgette": {
+    born: "1939",
+    died: "2021",
+    diedLine: "Died 16 June 2021 in Woodstock, New York, aged 82",
+    first: "Allen",
+    story:
+      "The actor Andy Warhol sent on a college lecture tour in his place in 1967. He was one of the Andy lookalikes at the birthday party Joey Arias remembers.",
+    timeline: [
+      ["1939", "Born in February in Camden, New Jersey"],
+      ["1967", "Tours colleges as Andy Warhol"],
+      ["1980s", "At the birthday party as another Andy"],
+      ["2021", "Dies on 16 June in Woodstock, aged 82"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [
+      { episode: "s01e10", who: "Joey Arias", time: "00:41:52", context: "The Andy lookalikes", quote: "It was Allen Midgette and Andy too. It was a whole bunch of us." },
+    ],
+  },
+  // elio-fiorucci - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia "Elio Fiorucci" (read 19 Dec 2026); quotes from the episode transcripts.
+  "elio-fiorucci": {
+    born: "1935",
+    died: "2015",
+    diedLine: "Died 19 July 2015, aged 80",
+    first: "Fiorucci",
+    story:
+      "The Italian designer whose shop was the daytime Studio 54. He and his crowd were at the front when Studio 54 opened, Joey Arias remembers.",
+    timeline: [
+      ["1935", "Born on 10 June in Milan"],
+      ["1967", "Opens his first shop in Milan"],
+      ["1976", "Fiorucci opens in New York"],
+      ["1977", "At Studio 54's opening"],
+      ["2015", "Dies on 19 July in Milan, aged 80"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [],
+  },
+  // wilford-brimley - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia "Wilford Brimley" (read 19 Dec 2026); quotes from the episode transcripts.
+  "wilford-brimley": {
+    born: "1934",
+    died: "2020",
+    diedLine: "Died 1 August 2020, aged 85",
+    story:
+      "The actor of Cocoon and the oatmeal ads. Michelle Visage was doing a newscast with him at the Copa when RuPaul burst in.",
+    timeline: [
+      ["1934", "Born on 27 September in Salt Lake City"],
+      ["1985", "Cocoon"],
+      ["1980s", "At the Copa with Michelle Visage"],
+      ["2020", "Dies on 1 August, aged 85"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [
+      { episode: "s02e01", who: "Michelle Visage", time: "00:29:11", context: "First meeting RuPaul", quote: "One day I was doing a newscast, and I think it was with Wilford Brimley. Yeah, him. ... And RuPaul had two drinks in her hand, busted into the room, didn't know we were filming." },
+    ],
+  },
+  // anna-nicole-smith - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia "Anna Nicole Smith" (read 19 Dec 2026); quotes from the episode transcripts.
+  "anna-nicole-smith": {
+    born: "1967",
+    died: "2007",
+    diedLine: "Died 8 February 2007, aged 39",
+    story:
+      "The model and TV star. She was a guest on The RuPaul Show.",
+    timeline: [
+      ["1967", "Born on 28 November in Houston"],
+      ["1993", "Playmate of the Year"],
+      ["1996", "On The RuPaul Show"],
+      ["2007", "Dies on 8 February in Florida, aged 39"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [],
+  },
+  // esther-rolle - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia "Esther Rolle" (read 19 Dec 2026); quotes from the episode transcripts.
+  "esther-rolle": {
+    born: "1920",
+    died: "1998",
+    diedLine: "Died 17 November 1998, aged 78",
+    story:
+      "The actor who was Florida Evans in Maude and Good Times. She was a guest on The RuPaul Show.",
+    timeline: [
+      ["1920", "Born on 8 November in Florida"],
+      ["1974", "Good Times"],
+      ["1990s", "On The RuPaul Show"],
+      ["1998", "Dies on 17 November, aged 78"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [
+      { episode: "s02e01", who: "Michelle Visage", time: "00:46:39", context: "The RuPaul Show guests", quote: "There's a lot of legends that cross those paths. You know, there was a lot. Millie Jackson, Cher, Esther Rolle." },
+    ],
+  },
+  // laura-branigan - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia "Laura Branigan" (read 19 Dec 2026); quotes from the episode transcripts.
+  "laura-branigan": {
+    born: "1952",
+    died: "2004",
+    diedLine: "Died 26 August 2004, aged 52",
+    story:
+      "The singer of Gloria. She was a guest on The RuPaul Show.",
+    timeline: [
+      ["1952", "Born on 3 July in New York State"],
+      ["1982", "Gloria"],
+      ["1984", "Self Control"],
+      ["2004", "Dies on 26 August, aged 52"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [
+      { episode: "s02e01", who: "James St. James", time: "00:46:50", context: "The RuPaul Show guests", quote: "Menudo, Linda Blair, Laura Branigan. I would have died." },
+    ],
+  },
+  // michel-roux - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia (read 19 Dec 2026); Beverage Information Group, 6 May 2019; quotes from the episode transcripts.
+  "michel-roux": {
+    born: "",
+    died: "2019",
+    diedLine: "Died 30 April 2019 in Florida, aged 78",
+    first: "Michel",
+    story:
+      "The importer who made Absolut a world brand with the bottle ads by Andy Warhol, Keith Haring and many more. He gave $50,000 to the first Love Ball, Susanne Bartsch remembers.",
+    timeline: [
+      ["1979", "The first Absolut bottle ad"],
+      ["1985", "Andy Warhol paints Absolut"],
+      ["1989", "Gives $50,000 to the first Love Ball"],
+      ["2019", "Dies on 30 April, aged 78"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [],
+  },
+  // audrey-hepburn - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia "Audrey Hepburn" (read 19 Dec 2026); quotes from the episode transcripts.
+  "audrey-hepburn": {
+    born: "1929",
+    died: "1993",
+    diedLine: "Died 20 January 1993, aged 63",
+    story:
+      "The star of Roman Holiday and Breakfast at Tiffany's. She shopped at Jax in Beverly Hills, as Nikki Haskell remembers.",
+    timeline: [
+      ["1929", "Born on 4 May in Brussels"],
+      ["1953", "Roman Holiday"],
+      ["1961", "Breakfast at Tiffany's"],
+      ["1988", "UNICEF ambassador"],
+      ["1993", "Dies on 20 January in Switzerland, aged 63"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [
+      { episode: "s02e04", who: "Nikki Haskell", time: "00:03:04", context: "Jax", quote: "And everybody shopped there from Audrey Hepburn, everyone. It was the chicest, mix and match, fabulous." },
+    ],
+  },
+  // bobby-darin - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia "Bobby Darin" (read 19 Dec 2026); quotes from the episode transcripts.
+  "bobby-darin": {
+    born: "1936",
+    died: "1973",
+    diedLine: "Died 20 December 1973, aged 37",
+    story:
+      "The singer of Mack the Knife. He sang on the opening night of the Cloister, Nikki Haskell's favourite club.",
+    timeline: [
+      ["1936", "Born on 14 May in the Bronx"],
+      ["1959", "Mack the Knife"],
+      ["1960s", "Sings on the opening night of the Cloister in Los Angeles"],
+      ["1973", "Dies on 20 December, aged 37"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [
+      { episode: "s02e04", who: "Nikki Haskell", time: "00:04:51", context: "The Cloister", quote: "The Cloister was my favorite. The Cloister, the opening night was Bobby Darin. You know, you sat there in the dark room and they flashed the knife." },
+    ],
+  },
+  // al-masini - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia "Al Masini" (read 19 Dec 2026); quotes from the episode transcripts.
+  "al-masini": {
+    born: "1930",
+    died: "2010",
+    diedLine: "Died 29 November 2010, aged 80",
+    story:
+      "The TV producer who created Lifestyles of the Rich and Famous and Star Search. Nikki Haskell says Lifestyles was modelled on her show's tapes.",
+    timeline: [
+      ["1930", "Born on 5 January"],
+      ["1983", "Star Search"],
+      ["1984", "Lifestyles of the Rich and Famous"],
+      ["2010", "Dies on 29 November, aged 80"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [],
+  },
+  // robin-leach - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia "Robin Leach" (read 19 Dec 2026); quotes from the episode transcripts.
+  "robin-leach": {
+    born: "1941",
+    died: "2018",
+    diedLine: "Died 24 August 2018, aged 76",
+    story:
+      "The host of Lifestyles of the Rich and Famous. Nikki Haskell says his show told you how other people live, and hers was how she lived.",
+    timeline: [
+      ["1941", "Born on 29 August in London"],
+      ["1984", "Lifestyles of the Rich and Famous"],
+      ["2018", "Dies on 24 August in Las Vegas, aged 76"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [
+      { episode: "s02e04", who: "Nikki Haskell", time: "00:20:27", context: "Her show and his", quote: "The difference between my show and Lifestyles of the Rich and Famous, it was Robin Leach telling you how other people live." },
+    ],
+  },
+  // jack-paar - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia "Jack Paar" (read 19 Dec 2026); quotes from the episode transcripts.
+  "jack-paar": {
+    born: "1918",
+    died: "2004",
+    diedLine: "Died 27 January 2004, aged 85",
+    story:
+      "The third host of The Tonight Show. The same set every night on shows like his is why Nikki Haskell shot hers on location.",
+    timeline: [
+      ["1918", "Born on 1 May in Ohio"],
+      ["1957", "The Tonight Show"],
+      ["1962", "Leaves The Tonight Show"],
+      ["2004", "Dies on 27 January, aged 85"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [
+      { episode: "s02e04", who: "Nikki Haskell", time: "00:22:54", context: "Why she shot on location", quote: "Everybody has the same set every night looking at some boring rubber tree plant. If I ever did a show, I would want to do it on the job. I don't want to hear about the party. I want to see the party." },
+    ],
+  },
+  // augusto-pinochet - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia "Augusto Pinochet" (read 19 Dec 2026); quotes from the episode transcripts.
+  "augusto-pinochet": {
+    born: "1915",
+    died: "2006",
+    diedLine: "Died 10 December 2006, aged 91",
+    first: "Pinochet",
+    story:
+      "The general who ruled Chile as a dictator from 1973 to 1990. Nikki Haskell interviewed him over a long lunch in Chile.",
+    timeline: [
+      ["1915", "Born on 25 November in Valparaíso"],
+      ["1973", "Takes power in a coup"],
+      ["1980s", "Nikki Haskell's interview"],
+      ["1990", "Steps down"],
+      ["2006", "Dies on 10 December, aged 91"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [],
+  },
+  // eva-pero-n - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia "Eva Perón" (read 19 Dec 2026); quotes from the episode transcripts.
+  "eva-pero-n": {
+    born: "1919",
+    died: "1952",
+    diedLine: "Died 26 July 1952, aged 33",
+    first: "Evita",
+    story:
+      "The First Lady of Argentina, Evita. Nikki Haskell asked Imelda Marcos how she felt about being compared to her.",
+    timeline: [
+      ["1919", "Born on 7 May in Argentina"],
+      ["1946", "First Lady of Argentina"],
+      ["1952", "Dies on 26 July in Buenos Aires, aged 33"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [],
+  },
+  // irving-berlin - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia "Irving Berlin" (read 19 Dec 2026); quotes from the episode transcripts.
+  "irving-berlin": {
+    born: "1888",
+    died: "1989",
+    diedLine: "Died 22 September 1989, aged 101",
+    first: "Berlin",
+    story:
+      "The songwriter of White Christmas and There's No Business Like Show Business. Michael Feinstein was singing Berlin the night Nikki Haskell went to Pasadena, and Liza sang too.",
+    timeline: [
+      ["1888", "Born on 11 May in Russia"],
+      ["1911", "Alexander's Ragtime Band"],
+      ["1942", "White Christmas"],
+      ["1989", "Dies on 22 September in New York, aged 101"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [],
+  },
+  // suzanne-pleshette - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia "Suzanne Pleshette" (read 19 Dec 2026); quotes from the episode transcripts.
+  "suzanne-pleshette": {
+    born: "1937",
+    died: "2008",
+    diedLine: "Died 19 January 2008, aged 70",
+    story:
+      "The actor of The Birds and The Bob Newhart Show. She came to Nikki Haskell's birthday party at Stringfellows in Los Angeles.",
+    timeline: [
+      ["1937", "Born on 31 January in New York"],
+      ["1963", "The Birds"],
+      ["1972", "The Bob Newhart Show"],
+      ["2008", "Dies on 19 January, aged 70"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [],
+  },
+  // barbara-walters - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia "Barbara Walters" (read 19 Dec 2026); quotes from the episode transcripts.
+  "barbara-walters": {
+    born: "1929",
+    died: "2022",
+    diedLine: "Died 30 December 2022, aged 93",
+    story:
+      "The TV journalist and interviewer of 20/20 and The View. Nikki Haskell uses her blue question cards as the opposite of how she talked to people.",
+    timeline: [
+      ["1929", "Born on 25 September in Boston"],
+      ["1976", "First woman to co-anchor an evening news show"],
+      ["1997", "Starts The View"],
+      ["2022", "Dies on 30 December in New York, aged 93"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [
+      { episode: "s02e04", who: "Nikki Haskell", time: "00:53:04", context: "Interviewing", quote: "I used to see Barbara Walters sitting there with those blue cards asking a question." },
+    ],
+  },
+  // april-ashley - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia "April Ashley" (read 19 Dec 2026); quotes from the episode transcripts.
+  "april-ashley": {
+    born: "1935",
+    died: "2021",
+    diedLine: "Died 27 December 2021, aged 86",
+    first: "April",
+    story:
+      "The English model, one of the first people in Britain known to have had gender-affirming surgery, and an activist. Chrysis gave Connie Fleming her book as proof that Connie could model in Paris or uptown too.",
+    timeline: [
+      ["1935", "Born on 29 April in Liverpool"],
+      ["1960", "Surgery in Casablanca"],
+      ["1960s", "Models in London and Paris"],
+      ["2012", "Made an MBE"],
+      ["2021", "Dies on 27 December in London, aged 86"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [
+      { episode: "s02e05", who: "Connie Fleming", time: "00:23:49", context: "The book Chrysis gave her", quote: "She gave me April Ashley's book. And I read it and I came back and I was like, well, you know. I don't know how this kind of speaks to me." },
+    ],
+  },
+  // jerry-berger - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia "Jerry Berger" (read 19 Dec 2026); quotes from the episode transcripts.
+  "jerry-berger": {
+    born: "1933",
+    died: "2021",
+    diedLine: "Died 5 January 2021, aged 87",
+    story:
+      "The St. Louis gossip columnist, at the end of the line for the items nobody else used, as Michelangelo Signorile tells it.",
+    timeline: [
+      ["1933", "Born on 30 June"],
+      ["1980s", "Columns in St. Louis"],
+      ["2021", "Dies on 5 January, aged 87"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [],
+  },
+  // larry-king - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia "Larry King" (read 19 Dec 2026); quotes from the episode transcripts.
+  "larry-king": {
+    born: "1933",
+    died: "2021",
+    diedLine: "Died 23 January 2021, aged 87",
+    story:
+      "The TV and radio host of Larry King Live. Rosie O'Donnell went on his show to answer Michelangelo Signorile.",
+    timeline: [
+      ["1933", "Born on 19 November in Brooklyn"],
+      ["1985", "Larry King Live on CNN"],
+      ["2010", "The show ends"],
+      ["2021", "Dies on 23 January, aged 87"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [],
+  },
+  // james-chance - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia "James Chance" (read 19 Dec 2026); quotes from the episode transcripts.
+  "james-chance": {
+    born: "1953",
+    died: "2024",
+    diedLine: "Died 18 June 2024, aged 71",
+    story:
+      "The saxophone player and singer of the Contortions, a key figure of No Wave. Steve Mass ran with the Contortions crowd at CBGB, as Richard Boch says.",
+    timeline: [
+      ["1953", "Born on 20 April in Milwaukee"],
+      ["1977", "The Contortions"],
+      ["1978", "No New York"],
+      ["2024", "Dies on 18 June in New York, aged 71"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [
+      { episode: "s02e11", who: "Richard Boch", time: "00:18:33", context: "Steve Mass", quote: "He used to hang out at CBGBs, he was part of that whole Contortions, James Chance, Anya Phillips entourage." },
+    ],
+  },
 };
 
 // Lisa, 5 Nov 2026: never more than 2 quotes from the same person on one In memoriam page.
