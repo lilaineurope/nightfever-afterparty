@@ -5269,6 +5269,13 @@ export const MEMORIAM: Record<string, Memoriam> = {
     rooms: ["CBGB", "New York"],
     also: { heading: "In his films", names: ["Debbie Harry", "Patti Smith", "Television", "Terence Sellers"] },
     said: [],
+    // Videos: full roll-out catch-up, 19 Dec 2026 (Lisa 19 Dec: roll-out for every new page); oEmbed-checked embeddable.
+    videos: [
+      { id: "opXVzfgaI8s", title: "The Blank Generation (1976), by Amos Poe and Ivan Kral" },
+      { id: "PxnsT6cYDYk", title: "The Foreigner (1978), by Amos Poe" },
+      { id: "oXuFKiHX4DA", title: "Amos Poe picks film posters at Posteritati, for MUBI" },
+    ],
+    workVideos: { "The Blank Generation": "opXVzfgaI8s", "The Foreigner (1978 film)": "PxnsT6cYDYk" },
   },
   // Anne Klein - Wikipedia "Anne Klein (fashion designer)" (read 14 Dec 2026). Named in our Donna Karan story.
   "anne-klein": {
@@ -5292,6 +5299,9 @@ export const MEMORIAM: Record<string, Memoriam> = {
     rooms: ["Seventh Avenue"],
     also: { heading: "At Versailles with her", names: ["Halston", "Bill Blass", "Stephen Burrows"] },
     said: [],
+    // Videos: full roll-out catch-up, 19 Dec 2026 (Lisa 19 Dec: roll-out for every new page); oEmbed-checked embeddable.
+    videos: [{ id: "ZCJfyBBHClo", title: "Versailles '73: American Runway Revolution - trailer" }],
+    workVideos: { "Battle of Versailles": "ZCJfyBBHClo" },
   },
   // Aretha Franklin - Wikipedia "Aretha Franklin" (read 14 Dec 2026). Named in our David Cole story; A Deeper Love is on the
   // Boy Bar Jukebox (Jillian Jonas's 1994 songs), video id from there.
@@ -5361,6 +5371,12 @@ export const MEMORIAM: Record<string, Memoriam> = {
     rooms: ["Sweet Charity"],
     also: { heading: "Wrote about him", names: ["William A. Henry III", "Liza Minnelli"] },
     said: [],
+    // Videos: full roll-out catch-up, 19 Dec 2026 (Lisa 19 Dec: roll-out for every new page); oEmbed-checked embeddable.
+    videos: [
+      { id: "8_aIhkKlrwk", title: "All That Jazz (1979) - trailer" },
+      { id: "DVefT5RYM4A", title: "Bob Fosse on Liza Minnelli, Gwen Verdon and more, with Eileen Prose" },
+    ],
+    workVideos: { "All That Jazz": "8_aIhkKlrwk" },
   },
   // Bob Marley - Wikipedia "Bob Marley" (read 14 Dec 2026); the 1973 Max's shows from our Max's Kansas City Jukebox (source
   // A there), video id from there. Named in our Max's Kansas City story.
@@ -5411,6 +5427,9 @@ export const MEMORIAM: Record<string, Memoriam> = {
     said: [
       { episode: "s06e08", who: "William Norwich", time: "00:39:35", context: "On the women of the fashion books whose style lasted", quote: "So every one of these, we look back on in the fashion books, you know, these books of people's style, CZ Guest, great style." },
     ],
+    // Videos: full roll-out catch-up, 19 Dec 2026 (Lisa 19 Dec: roll-out for every new page); oEmbed-checked embeddable.
+    videos: [{ id: "qLWpw1Z-Q0g", title: "Susanna Salk on her book C. Z. Guest: American Style Icon (Rizzoli)" }],
+    workVideos: { "C. Z. Guest: American Style Icon": "qLWpw1Z-Q0g" },
   },
   // Charles Wrightsman - Wikipedia "Charles Wrightsman" (read 15 Dec 2026). Named in our Jayne Wrightsman story (her husband).
   "charles-wrightsman": {
@@ -5432,6 +5451,8 @@ export const MEMORIAM: Record<string, Memoriam> = {
     rooms: ["Metropolitan Museum of Art", "Palm Beach"],
     also: { heading: "His wife", names: ["Jayne Wrightsman"] },
     said: [],
+    // Videos: full roll-out catch-up, 19 Dec 2026 (Lisa 19 Dec: roll-out for every new page); oEmbed-checked embeddable.
+    videos: [{ id: "dRTfk3DxaAU", title: "The Wrightsmans and European Paintings, a scholars' day at the Met" }],
   },
   // Christopher Scott - Smithsonian Magazine, "Who were the couples that posed for David Hockney's famed double portraits"
   // (read 15 Dec 2026: an artist, central to the Ridiculous Theatrical Company, with Geldzahler more than a decade, died 2002,
@@ -5455,6 +5476,9 @@ export const MEMORIAM: Record<string, Memoriam> = {
     rooms: [],
     also: { heading: "In the painting", names: ["Henry Geldzahler", "David Hockney"] },
     said: [],
+    // Videos: full roll-out catch-up, 19 Dec 2026 (Lisa 19 Dec: roll-out for every new page); oEmbed-checked embeddable.
+    videos: [{ id: "AbO7wmhKA9U", title: "Hockney's Henry Geldzahler and Christopher Scott goes to auction (AP Archive)" }],
+    workVideos: { "Henry Geldzahler and Christopher Scott": "AbO7wmhKA9U" },
   },
   // Helmut Newton - Wikipedia "Helmut Newton" (read 15 Dec 2026). Named in our Tina Chow story (he photographed her).
   "helmut-newton": {
@@ -5477,6 +5501,9 @@ export const MEMORIAM: Record<string, Memoriam> = {
     rooms: ["Vogue"],
     also: { heading: "In front of his camera", names: ["Tina Chow"] },
     said: [],
+    // Videos: full roll-out catch-up, 19 Dec 2026 (Lisa 19 Dec: roll-out for every new page); oEmbed-checked embeddable.
+    videos: [{ id: "mWTZbT_cebY", title: "Helmut Newton: The Bad and the Beautiful - trailer" }],
+    workVideos: { "Helmut Newton: The Bad and the Beautiful": "mWTZbT_cebY" },
   },
   // Jackie Gleason - Wikipedia "Jackie Gleason" (read 15 Dec 2026). Named in our William A. Henry III story (The Great One,
   // his 1992 life of Gleason).
@@ -5485,12 +5512,12 @@ export const MEMORIAM: Record<string, Memoriam> = {
     died: "1987",
     diedLine: "Died 24 June 1987 in Florida, of cancer, aged 71",
     story:
-      "The Brooklyn comic everyone called the Great One: Ralph Kramden, the bus driver of The Honeymooners, and Minnesota Fats in The Hustler. William A. Henry III wrote his life, The Great One.",
+      "The Brooklyn comic everyone called the Great One: Ralph Kramden, the bus driver of The Honeymooners, and the pool shark Paul Newman takes on in The Hustler. William A. Henry III wrote his life, The Great One.",
     timeline: [
       ["1916", "Born in Brooklyn on 26 February"],
       ["1952", "The Jackie Gleason Show on CBS"],
       ["1955", "The Honeymooners, as the bus driver Ralph Kramden"],
-      ["1961", "Minnesota Fats in The Hustler, and an Oscar nomination"],
+      ["1961", "The pool shark Paul Newman takes on in The Hustler, and an Oscar nomination"],
       ["1977", "Sheriff Buford T. Justice in Smokey and the Bandit"],
       ["1987", "Dies in Florida on 24 June, aged 71"],
       ["1992", "William A. Henry III's The Great One"],
@@ -5499,6 +5526,12 @@ export const MEMORIAM: Record<string, Memoriam> = {
     rooms: [],
     also: { heading: "Wrote about him", names: ["William A. Henry III"] },
     said: [],
+    // Videos: full roll-out catch-up, 19 Dec 2026 (Lisa 19 Dec: roll-out for every new page); oEmbed-checked embeddable.
+    videos: [
+      { id: "KND8JCBtkbY", title: "The Hustler (1961) - trailer" },
+      { id: "IzMpOvKxXdM", title: "Smokey and the Bandit (1977) - trailer" },
+    ],
+    workVideos: { "The Hustler (1961 film)": "KND8JCBtkbY", "Smokey and the Bandit": "IzMpOvKxXdM" },
   },
   // Story-name pages batch 4 (daily run 16 Dec 2026). Only Jean Stein is named on the show (Cat Marnell, S03E09); the quote is
   // the same cleaned line our Edie book page uses (src/data/item-quotes.ts).
@@ -5548,6 +5581,9 @@ export const MEMORIAM: Record<string, Memoriam> = {
     rooms: [],
     also: { heading: "Made pictures with", names: ["Terence Sellers", "Talking Heads", "William S. Burroughs"] },
     said: [],
+    // Videos: full roll-out catch-up, 19 Dec 2026 (Lisa 19 Dec: roll-out for every new page); oEmbed-checked embeddable.
+    videos: [{ id: "x3GvXzLMWUc", title: "Inside Jimmy DeSana: Submission, at the Brooklyn Museum" }],
+    workVideos: { "Submission": "x3GvXzLMWUc" },
   },
   // Jonathan Larson - Wikipedia "Jonathan Larson" (read 16 Dec 2026). Named in our Area story (Superbia in Area's
   // projection booth, Feb 1985).
@@ -5569,6 +5605,9 @@ export const MEMORIAM: Record<string, Memoriam> = {
     liftedUp: [],
     rooms: ["Area"],
     said: [],
+    // Videos: full roll-out catch-up, 19 Dec 2026 (Lisa 19 Dec: roll-out for every new page); oEmbed-checked embeddable.
+    videos: [{ id: "NhR-AWlYiLM", title: "Rent at the 1996 Tony Awards" }],
+    workVideos: { "Rent": "NhR-AWlYiLM" },
   },
   // Kathy Acker - Wikipedia "Kathy Acker" (read 16 Dec 2026; birth year disputed, 1947 most cited). Named in our Marcus
   // Leatherdale story (New York 1983, her text on him).
@@ -5594,6 +5633,11 @@ export const MEMORIAM: Record<string, Memoriam> = {
     rooms: ["East Village"],
     also: { heading: "Wrote about", names: ["Marcus Leatherdale"] },
     said: [],
+    // Videos: full roll-out catch-up, 19 Dec 2026 (Lisa 19 Dec: roll-out for every new page); oEmbed-checked embeddable.
+    videos: [
+      { id: "Pxu85kiqkg0", title: "Kathy Acker at the ICA, London, 1986" },
+      { id: "rZAPH7DdxJA", title: "Kathy Acker reads Eat Your Heart Out, San Francisco, 1977 (the Poetry Center)" },
+    ],
   },
   // Story-name pages batch 5 (daily run 17 Dec 2026). No guest names any of them on the show (all 63 transcripts searched;
   // the "Michael Todd room" the guests talk about is the Palladium room, its own page), so no quote walls.
@@ -5618,6 +5662,8 @@ export const MEMORIAM: Record<string, Memoriam> = {
     rooms: ["Paris"],
     also: { heading: "Shown with", names: ["Luciano Anselmino", "Marcel Duchamp", "Man Ray"] },
     said: [],
+    // Videos: full roll-out catch-up, 19 Dec 2026 (Lisa 19 Dec: roll-out for every new page); oEmbed-checked embeddable.
+    videos: [{ id: "sWAzhHQKX5c", title: "How to see Max Ernst, with MoMA curator Anne Umland" }],
   },
   // Michael Todd - Wikipedia "Mike Todd" (read 17 Dec 2026). Named in our Colleen Weinstein story (the Michael Todd Room at
   // Palladium, named after his seal).
@@ -5642,6 +5688,9 @@ export const MEMORIAM: Record<string, Memoriam> = {
     rooms: ["Michael Todd Room", "Broadway"],
     also: { heading: "Married to", names: ["Elizabeth Taylor"] },
     said: [],
+    // Videos: full roll-out catch-up, 19 Dec 2026 (Lisa 19 Dec: roll-out for every new page); oEmbed-checked embeddable.
+    videos: [{ id: "vjiCO8k6Jhg", title: "Around the World in 80 Days (1956) - trailer" }],
+    workVideos: { "Around the World in 80 Days (1956 film)": "vjiCO8k6Jhg" },
   },
   // Monte Proser - IMDb biography (read 17 Dec 2026); Find a Grave "Monte Proser (1904-1973)"; the death in October 1973 from
   // IMDb's marriage dates. Named in our Copacabana story.

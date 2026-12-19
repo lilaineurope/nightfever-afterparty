@@ -45,6 +45,148 @@ export type ItemStory = {
 // afterparty guests ... and to all future episodes"): scripts/item-stories-auto.py writes item-stories-auto.json from the
 // work's Wikipedia page and Wikidata credits. A story written here by hand always wins.
 const HAND: Record<string, ItemStory> = {
+  // In memoriam story-name pages, roll-out catch-up 19 Dec 2026 (Lisa 19 Dec 2026: the roll-out for every new page; rule 6:
+  // a work without a page gets one). Facts from Wikipedia (The Blank Generation (1976 film); The Foreigner (1978 film);
+  // Battle of Versailles fashion show; All That Jazz (film); Helmut Newton: The Bad and the Beautiful; The Honeymooners; The
+  // Hustler (film); Smokey and the Bandit; More Songs About Buildings and Food; Around the World in 80 Days (1956 film)).
+  // Trailers and clips oEmbed-checked.
+  "blank-generation": {
+    intro: "Amos Poe and Ivan Kral's film of the bands of the Bowery in 1975 and 1976: Patti Smith, Television, the Ramones, Blondie, Talking Heads and the Heartbreakers, shot silent in black and white with their records laid over it.",
+    film: { id: "opXVzfgaI8s", title: "Blank Generation film 1976 by Ivan Kral", channel: "Blank Generation" },
+    reviews: [],
+    facts: [
+      { label: "Out", value: "1976" },
+      { label: "Directed by", value: "Amos Poe and Ivan Kral" },
+    ],
+    inItLabel: "Made by",
+    inIt: [{ name: "Amos Poe" }, { name: "Ivan Kral", note: "Made it with him" }, { name: "Patti Smith", note: "On film" }, { name: "Television", note: "On film" }, { name: "Debbie Harry", note: "On film, with Blondie" }],
+    since: [],
+    sources: ["Wikipedia: The Blank Generation (1976 film)", "Wikipedia: Amos Poe", "Our Library publications (no reviews or mentions yet)"],
+  },
+  foreigner: {
+    intro: "Amos Poe's downtown spy film: a man arrives in New York and walks into trouble in the clubs of the Bowery. Debbie Harry sings in it, and Eric Mitchell plays the stranger.",
+    film: { id: "PxnsT6cYDYk", title: "The Foreigner film 1978 by Amos Poe", channel: "Blank Generation" },
+    reviews: [],
+    facts: [
+      { label: "Out", value: "1978" },
+      { label: "Directed by", value: "Amos Poe" },
+      { label: "Written by", value: "Amos Poe" },
+    ],
+    inItLabel: "Made by",
+    inIt: [{ name: "Amos Poe", note: "Wrote and directed it" }, { name: "Eric Mitchell", note: "The stranger" }, { name: "Debbie Harry", note: "Sings in it" }],
+    since: [],
+    sources: ["Wikipedia: The Foreigner (1978 film)", "Wikipedia: Amos Poe", "Our Library publications (no reviews or mentions yet)"],
+  },
+  "battle-of-versailles": {
+    intro: "The night of 28 November 1973 when five American designers showed beside five French couturiers at the Palace of Versailles, to raise money for its repair. Halston, Bill Blass, Oscar de la Renta, Anne Klein and Stephen Burrows, with Liza Minnelli singing and a line of Black models, took the night.",
+    film: { id: "ZCJfyBBHClo", title: "Versailles '73 Trailer", channel: "mount vernon film festival" },
+    reviews: [],
+    facts: [
+      { label: "When", value: "28 November 1973" },
+      { label: "Where", value: "The Palace of Versailles, France" },
+      { label: "Put on by", value: "Eleanor Lambert and Gérald van der Kemp" },
+      { label: "The French side", value: "Yves Saint Laurent, Hubert de Givenchy, Pierre Cardin, Emanuel Ungaro and Marc Bohan for Dior" },
+    ],
+    inItLabel: "The American designers",
+    inIt: [{ name: "Halston" }, { name: "Bill Blass" }, { name: "Oscar de la Renta" }, { name: "Anne Klein" }, { name: "Stephen Burrows" }, { name: "Liza Minnelli", note: "Sang" }],
+    since: [],
+    sources: ["Wikipedia: Battle of Versailles fashion show", "Wikipedia: Anne Klein", "Our Library publications (no reviews or mentions yet)"],
+  },
+  "all-that-jazz": {
+    intro: "Bob Fosse's film about himself: a Broadway director worn down by work and love, who rehearses his own death as a musical number. Roy Scheider plays him. It shared the Palme d'Or at Cannes in 1980.",
+    film: { id: "8_aIhkKlrwk", title: "#TBT Trailer | All That Jazz", channel: "20th Century Studios" },
+    reviews: [],
+    facts: [
+      { label: "Out", value: "December 1979" },
+      { label: "Directed by", value: "Bob Fosse" },
+      { label: "Written by", value: "Robert Alan Aurthur and Bob Fosse" },
+    ],
+    inItLabel: "Made by",
+    inIt: [{ name: "Bob Fosse", note: "Directed and co-wrote it" }, { name: "Roy Scheider", note: "Joe Gideon, the Fosse figure" }],
+    since: [],
+    sources: ["Wikipedia: All That Jazz (film)", "Wikipedia: Bob Fosse", "Our Library publications (no reviews or mentions yet)"],
+  },
+  "helmut-newton-the-bad-and-the-beautiful": {
+    intro: "Gero von Boehm's documentary about Helmut Newton, told mostly by the women in front of his camera, among them Grace Jones, Charlotte Rampling, Isabella Rossellini, Claudia Schiffer and Anna Wintour.",
+    film: { id: "mWTZbT_cebY", title: "Helmut Newton: The Bad and the Beautiful - Trailer", channel: "DocPlay" },
+    reviews: [],
+    facts: [
+      { label: "Out", value: "2020" },
+      { label: "Directed by", value: "Gero von Boehm" },
+    ],
+    inItLabel: "About",
+    inIt: [{ name: "Helmut Newton" }, { name: "Grace Jones", note: "Talks about him" }, { name: "Anna Wintour", note: "Talks about him" }],
+    since: [],
+    sources: ["Wikipedia: Helmut Newton: The Bad and the Beautiful", "Wikipedia: Helmut Newton", "Our Library publications (no reviews or mentions yet)"],
+  },
+  honeymooners: {
+    intro: "Jackie Gleason's sitcom about Ralph Kramden, a Brooklyn bus driver with big schemes, his wife Alice and his neighbour Ed Norton. It ran one season of 39 episodes and has been on television ever since.",
+    reviews: [],
+    facts: [
+      { label: "Created by", value: "Jackie Gleason" },
+      { label: "Network", value: "CBS" },
+      { label: "On the air", value: "1 October 1955 to 22 September 1956" },
+    ],
+    inItLabel: "Made by",
+    inIt: [{ name: "Jackie Gleason", note: "Created it; Ralph Kramden" }, { name: "Art Carney", note: "Ed Norton" }, { name: "Audrey Meadows", note: "Alice Kramden" }],
+    since: [],
+    sources: ["Wikipedia: The Honeymooners", "Wikipedia: Jackie Gleason", "Our Library publications (no reviews or mentions yet)"],
+  },
+  "hustler-1961-film": {
+    intro: "Robert Rossen's film of pool halls and losers: Paul Newman is Fast Eddie Felson, who wants to beat Minnesota Fats, played by Jackie Gleason, at straight pool.",
+    film: { id: "KND8JCBtkbY", title: "#TBT Trailer | The Hustler", channel: "20th Century Studios" },
+    reviews: [],
+    facts: [
+      { label: "Out", value: "September 1961 (20th Century Fox)" },
+      { label: "Directed by", value: "Robert Rossen" },
+      { label: "Written by", value: "Sidney Carroll and Robert Rossen, from Walter Tevis's novel" },
+    ],
+    inItLabel: "Made by",
+    inIt: [{ name: "Robert Rossen", note: "Directed it" }, { name: "Paul Newman", note: "Fast Eddie Felson" }, { name: "Jackie Gleason", note: "Minnesota Fats" }],
+    since: [],
+    sources: ["Wikipedia: The Hustler (film)", "Wikipedia: Jackie Gleason", "Our Library publications (no reviews or mentions yet)"],
+  },
+  "smokey-and-the-bandit": {
+    intro: "Hal Needham's car-chase comedy: Burt Reynolds runs a truckload of beer from Texas to Georgia, and Jackie Gleason's Sheriff Buford T. Justice chases him all the way.",
+    film: { id: "IzMpOvKxXdM", title: "Smokey and the Bandit (1977) Official Trailer", channel: "Rotten Tomatoes Classic Trailers" },
+    reviews: [],
+    facts: [
+      { label: "Out", value: "May 1977 (Universal)" },
+      { label: "Directed by", value: "Hal Needham" },
+    ],
+    inItLabel: "Made by",
+    inIt: [{ name: "Hal Needham", note: "Directed it" }, { name: "Burt Reynolds", note: "The Bandit" }, { name: "Sally Field" }, { name: "Jackie Gleason", note: "Sheriff Buford T. Justice" }],
+    since: [],
+    sources: ["Wikipedia: Smokey and the Bandit", "Wikipedia: Jackie Gleason", "Our Library publications (no reviews or mentions yet)"],
+  },
+  "talking-heads-more-songs-about-buildings-and-food": {
+    intro: "Talking Heads' second album, the first made with Brian Eno, with their cover of Al Green's Take Me to the River. The cover is a grid of hundreds of Polaroids of the four of them, shot by Jimmy De Sana.",
+    reviews: [],
+    facts: [
+      { label: "Out", value: "July 1978 (Sire)" },
+      { label: "Produced by", value: "Brian Eno and Talking Heads" },
+      { label: "Band", value: "David Byrne, Chris Frantz, Tina Weymouth, Jerry Harrison" },
+      { label: "Cover", value: "Jimmy De Sana" },
+    ],
+    inItLabel: "Made by",
+    inIt: [{ name: "Talking Heads" }, { name: "David Byrne" }, { name: "Brian Eno", note: "Produced it" }, { name: "Jimmy De Sana", note: "Shot the cover" }],
+    since: [],
+    sources: ["Wikipedia: More Songs About Buildings and Food", "Wikipedia: Jimmy DeSana", "Our Library publications (no reviews or mentions yet)"],
+  },
+  "around-the-world-in-80-days": {
+    intro: "Michael Todd's film of Jules Verne's novel, shot in his own widescreen Todd-AO, with David Niven as Phileas Fogg, Cantinflas as Passepartout and dozens of stars in small parts. It won the Oscar for Best Picture.",
+    film: { id: "vjiCO8k6Jhg", title: "Around the World In 80 Days (1956) Official Trailer", channel: "Rotten Tomatoes Classic Trailers" },
+    reviews: [],
+    facts: [
+      { label: "Out", value: "October 1956 (United Artists)" },
+      { label: "Directed by", value: "Michael Anderson" },
+      { label: "Produced by", value: "Michael Todd" },
+    ],
+    inItLabel: "Made by",
+    inIt: [{ name: "Michael Todd", note: "Produced it" }, { name: "David Niven", note: "Phileas Fogg" }, { name: "Shirley MacLaine", note: "Princess Aouda" }],
+    since: [],
+    sources: ["Wikipedia: Around the World in 80 Days (1956 film)", "Wikipedia: Michael Todd", "Our Library publications (no reviews or mentions yet)"],
+  },
   // Marlene Dietrich's In memoriam page (Lisa, 13 Dec 2026: "special attention on marlene dietrich"): her films and songs that
   // had no page. Facts from Wikipedia (The Blue Angel, Falling in Love Again (Can't Help It), Destry Rides Again, Lili Marleen,
   // Witness for the Prosecution (1957 film), Just a Gigolo (1978 film)).

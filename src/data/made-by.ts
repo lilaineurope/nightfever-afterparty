@@ -888,6 +888,26 @@ const RUN_10DEC: [string, string, MadeRole, number?][] = [
 ];
 for (const [who, work, role, year] of RUN_10DEC) (MADE_BY[work] ??= []).push(m(who, role, year));
 
+// In memoriam story-name pages, roll-out catch-up 19 Dec 2026 (Lisa 19 Dec 2026: "do them now", the roll-out for every new
+// page): their work in pieces that already have a page. Sources: Wikipedia (Olivier Coquelin; Amos Poe; Bob Fosse; C. Z.
+// Guest; Charles Wrightsman; Helmut Newton; Jean Stein; Jonathan Larson; Monte Proser; Copacabana (nightclub)), and our own
+// pages (Michael Todd Room at the Palladium; the World).
+const RUN_MEMORIAM_19DEC: [string, string, MadeRole, number?][] = [
+  ["Amos Poe", "CBGB", "Filmed its bands for The Blank Generation", 1976],
+  ["Bob Fosse", "Sweet Charity", "Directed and choreographed it, his first film", 1969],
+  ["Bob Fosse", "Cabaret", "Directed it: the Oscar for Best Director", 1972],
+  ["C. Z. Guest", "New York Post", "Wrote its gardening column", 1976],
+  ["Helmut Newton", "Vogue magazine", "Photographer, for British then French Vogue", 1957],
+  ["Jean Stein", "Edie: An American Biography", "Wrote it, with George Plimpton", 1982],
+  ["Jonathan Larson", "Area", "Worked on Superbia in its projection booth", 1985],
+  ["Michael Todd", "Michael Todd Room", "The room is named after him: his seal was found in a desk drawer", 1985],
+];
+for (const [who, work, role, year] of RUN_MEMORIAM_19DEC) (MADE_BY[work] ??= []).push(m(who, role, year));
+(MADE_BY["Le Club"] ??= []).push(place("Olivier Coquelin", "Opened it on New Year's Eve, New York's first discotheque", 1960));
+(MADE_BY["Copacabana"] ??= []).push(place("Monte Proser", "Opened it by Central Park", 1940));
+(MADE_BY["The World"] ??= []).push(place("Steven Venizelos", "Co-owned it"));
+(MADE_BY["Metropolitan Museum of Art"] ??= []).push(place("Charles Wrightsman", "Gave it the Wrightsman Rooms, with Jayne Wrightsman"));
+
 /** Works by people on the site that no guest drops on the show, so they have no Library or A–Z card yet. Shown in the
  *  same box without a link, in the newsstand look (no "not on the show yet" label since 14 Dec 2026). Only works the person's own page already names. */
 export type OtherWork = {
@@ -904,6 +924,77 @@ export type OtherWork = {
 };
 
 export const OTHER_WORKS: Record<string, OtherWork[]> = {
+  // In memoriam story-name pages, roll-out catch-up 19 Dec 2026 (Lisa 19 Dec 2026: the roll-out for every new page): work
+  // their pages name that has no page yet. Facts: Wikipedia (Olivier Coquelin; The Blank Generation (1976 film); The Foreigner
+  // (1978 film); Anne Klein; Battle of Versailles fashion show; Arthur Rimbaud; All That Jazz (film); Pippin (musical); C. Z.
+  // Guest; Henry Geldzahler and Christopher Scott; Helmut Newton; The Honeymooners; The Hustler (film); Smokey and the Bandit;
+  // Jean Stein; More Songs About Buildings and Food; Jimmy DeSana; Jonathan Larson; Kathy Acker; Max Ernst; Michael Todd;
+  // Around the World in 80 Days (1956 film); Norton Simon). Designed covers where no free picture of the real one was found.
+  "Olivier Coquelin": [
+    { title: "Cheetah", kind: "Club", role: "Opened it: three floors on Broadway, with Borden Stevenson", year: 1966 },
+    { title: "Hippopotamus", kind: "Club", role: "Opened it on East 54th Street", year: 1970 },
+  ],
+  "Amos Poe": [
+    { title: "The Blank Generation", kind: "Film", role: "Made it with Ivan Kral", year: 1976, card: "Film" },
+    { title: "The Foreigner (1978 film)", kind: "Film", role: "Wrote and directed it", year: 1978, card: "Film" },
+    { title: "Subway Riders", kind: "Film", role: "Wrote and directed it", year: 1981 },
+  ],
+  "Anne Klein": [
+    { title: "Anne Klein & Company", kind: "Fashion", role: "Founded it with Gunther Oppenheim", year: 1968 },
+    { title: "Battle of Versailles", kind: "Event", role: "One of the five American designers in the show", year: 1973, card: "Event" },
+  ],
+  "Arthur Rimbaud": [
+    { title: "A Season in Hell", kind: "Book", role: "Wrote it; printed in Brussels", year: 1873 },
+    { title: "Illuminations", kind: "Book", role: "Wrote them before he stopped writing; out in 1886", year: 1886 },
+  ],
+  "Bob Fosse": [
+    { title: "Pippin", kind: "Play", role: "Directed and choreographed it: two Tonys", year: 1972 },
+    { title: "All That Jazz", kind: "Film", role: "Directed and co-wrote it", year: 1979, card: "Film" },
+  ],
+  "C. Z. Guest": [
+    { title: "First Garden", kind: "Book", role: "Wrote it; drawings by Cecil Beaton", year: 1976 },
+    { title: "C. Z. Guest: American Style Icon", kind: "Book", role: "About her, by Susanna Salk", year: 2013 },
+  ],
+  "Christopher Scott": [
+    { title: "Henry Geldzahler and Christopher Scott", kind: "Art", role: "Stands in it, by David Hockney", year: 1969 },
+  ],
+  "Helmut Newton": [
+    { title: "White Women", kind: "Book", role: "His first book of photographs", year: 1976 },
+    { title: "Helmut Newton: The Bad and the Beautiful", kind: "Film", role: "About him, by Gero von Boehm", year: 2020, card: "Film" },
+  ],
+  "Jackie Gleason": [
+    { title: "The Honeymooners", kind: "TV", role: "Created it and played Ralph Kramden", year: 1955, card: "TV" },
+    { title: "The Hustler (1961 film)", kind: "Film", role: "Played Minnesota Fats", year: 1961, card: "Film" },
+    { title: "Smokey and the Bandit", kind: "Film", role: "Played Sheriff Buford T. Justice", year: 1977, card: "Film" },
+  ],
+  "Jean Stein": [
+    { title: "American Journey", kind: "Book", role: "Wrote it, with George Plimpton", year: 1970 },
+    { title: "Grand Street", kind: "Magazine", role: "Edited it", year: 1990 },
+    { title: "West of Eden", kind: "Book", role: "Wrote it", year: 2016 },
+  ],
+  "Jimmy De Sana": [
+    { title: "Talking Heads – More Songs About Buildings and Food", kind: "Music", role: "Shot the cover", year: 1978, card: "Music" },
+    { title: "Submission", kind: "Book", role: "His book, introduced by William S. Burroughs", year: 1979 },
+  ],
+  "Jonathan Larson": [
+    { title: "Superbia", kind: "Play", role: "Wrote it; a rock concert at the Village Gate", year: 1989 },
+    { title: "tick, tick... BOOM!", kind: "Play", role: "Wrote and performed it", year: 1991 },
+    { title: "Rent", kind: "Play", role: "Wrote it: the Pulitzer Prize for Drama", year: 1996 },
+  ],
+  "Kathy Acker": [
+    { title: "Blood and Guts in High School", kind: "Book", role: "Wrote it", year: 1984 },
+    { title: "Empire of the Senseless", kind: "Book", role: "Wrote it", year: 1988 },
+  ],
+  "Max Ernst": [
+    { title: "Two Children Are Threatened by a Nightingale", kind: "Art", role: "Painted it; now at MoMA", year: 1924 },
+  ],
+  "Michael Todd": [
+    { title: "The Hot Mikado", kind: "Play", role: "Produced it on Broadway", year: 1939 },
+    { title: "Around the World in 80 Days (1956 film)", kind: "Film", role: "Produced it: the Oscar for Best Picture", year: 1956, card: "Film" },
+  ],
+  "Norton Simon": [
+    { title: "Norton Simon Museum", kind: "Place", role: "His collection; the museum took his name", year: 1974 },
+  ],
   // Marlene Dietrich's In memoriam page (Lisa, 13 Dec 2026: "special attention on marlene dietrich"): the films and songs her
   // story names, from Wikipedia (Marlene Dietrich, The Blue Angel, Destry Rides Again, Witness for the Prosecution (1957 film),
   // Just a Gigolo (1978 film), Falling in Love Again, Lili Marleen, Marlene (1984 film)). The Blue Angel keeps its German title:
