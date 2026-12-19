@@ -1,3 +1,4 @@
+import { RefsA, RefsB, RefsC } from "@/components/episode-refs-mock";
 import { useState, type ReactNode } from "react";
 import { LevelList } from "@/components/level-columns";
 import { pileChunks, SplitColumns } from "@/components/split-columns";
@@ -28,7 +29,7 @@ const h = "text-xs font-semibold uppercase tracking-[0.2em] text-pink";
 
 /** In memoriam (Lisa, 4 Nov 2026, option C): dates, story, "Remembered by the guests" wall, and their story box.
  *  Sits above the usual A–Z card sections. */
-export function MemoriamSections({ m, name, faces, side, polaroid, official, work, scene = [] }: { m: Memoriam; name: string; faces?: Record<string, { src: string; framed?: boolean; mast?: "light" | "dark" }>; side?: ReactNode | ReactNode[]; polaroid?: string | undefined; official?: OfficialSite | undefined; work?: ReactNode; scene?: SceneEvent[] }) {
+export function MemoriamSections({ m, name, faces, side, polaroid, official, work, scene = [], refsMock }: { refsMock?: import("@/data/entities").Ref[]; m: Memoriam; name: string; faces?: Record<string, { src: string; framed?: boolean; mast?: "light" | "dark" }>; side?: ReactNode | ReactNode[]; polaroid?: string | undefined; official?: OfficialSite | undefined; work?: ReactNode; scene?: SceneEvent[] }) {
   const first = m.first ?? name.split(" ")[0];
   // A quote marked `more` waits behind the button so the wall stays even (as on the living pages, Lisa 13 Dec 2026, RuPaul;
   // In memoriam since Jean-Michel Basquiat, 16 Dec 2026).
@@ -93,6 +94,9 @@ export function MemoriamSections({ m, name, faces, side, polaroid, official, wor
           )}
         </section>
       )}
+      {refsMock && <div id="mockA"><RefsA refs={refsMock} self={name} /></div>}
+      {refsMock && <div id="mockB"><RefsB refs={refsMock} self={name} /></div>}
+      {refsMock && <div id="mockC"><RefsC refs={refsMock} self={name} /></div>}
 
       <section className="grid gap-8 rounded-2xl border-2 border-[#111] bg-card p-6 shadow-[6px_7px_0_#111] md:grid-cols-2">
         {/* Level columns (Lisa, 12 Dec 2026, Haoui Montaug; 13 Dec 2026, Keith Haring): the story stays top left and every other
