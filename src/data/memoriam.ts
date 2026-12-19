@@ -8076,6 +8076,434 @@ export const MEMORIAM: Record<string, Memoriam> = {
     rooms: [],
     said: [],
   },
+  // larry-sherman - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia "Larry Sherman" (read 19 Dec 2026); quotes from the episode transcripts.
+  "larry-sherman": {
+    born: "",
+    died: "2020",
+    diedLine: "Died 8 April 2020",
+    first: "Larry",
+    story:
+      "The Chicago businessman who owned the Precision record pressing plant and started Trax Records, the label of early house music. Screamin' Rachael says she named the label, and years later, in Cannes, he asked her back and made her president of Trax.",
+    timeline: [
+      ["1980s", "Owns Precision Record Pressing in Chicago"],
+      ["1984", "Starts Trax Records"],
+      ["Later", "Meets Screamin' Rachael again in Cannes and makes her president of Trax"],
+      ["2020", "Dies on 8 April"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [],
+  },
+  // judy-tenuta - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia "Judy Tenuta" (read 19 Dec 2026); quotes from the episode transcripts.
+  "judy-tenuta": {
+    born: "1949",
+    died: "2022",
+    diedLine: "Died 6 October 2022, aged 72",
+    story:
+      "The comedian who called herself the Love Goddess and played the accordion. She performed with Tish and Snooky.",
+    timeline: [
+      ["1949", "Born on 7 November in Illinois"],
+      ["1980s", "The Love Goddess on stage and TV"],
+      ["1987", "Wins a Comedy Award"],
+      ["2022", "Dies on 6 October, aged 72"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [],
+  },
+  // arnold-arnie-baskin - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia (read 19 Dec 2026); amNY obituary, 22 Oct 2019; quotes from the episode transcripts.
+  "arnold-arnie-baskin": {
+    born: "",
+    died: "2019",
+    diedLine: "Died 24 September 2019",
+    first: "Arnie",
+    story:
+      "The NYU film teacher who taught Sight and Sound to every first-year student for some 40 years. He moved Randy Barbato into Fenton Bailey's class, and that is how the two became friends.",
+    timeline: [
+      ["1980s", "Teaches film at NYU's Tisch School of the Arts"],
+      ["1980s", "Moves Randy into Fenton's class"],
+      ["1998", "NYU's distinguished teaching medal"],
+      ["2019", "Dies on 24 September"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [
+      { episode: "s06e01", who: "Fenton Bailey", time: "00:45:06", context: "How Fenton and Randy met", quote: "And really we owe it to Arnie Baskin that we even really sort of became friends because we were initially in different film classes." },
+    ],
+  },
+  // meat-loaf - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia "Meat Loaf" (read 19 Dec 2026); quotes from the episode transcripts.
+  "meat-loaf": {
+    born: "1947",
+    died: "2022",
+    diedLine: "Died 20 January 2022, aged 74",
+    story:
+      "The singer of Bat Out of Hell, and Eddie in The Rocky Horror Picture Show. Johnny Dynell jokes that he was the one exception to Steve Mass's door rules.",
+    timeline: [
+      ["1947", "Born on 27 September in Dallas"],
+      ["1975", "Eddie in The Rocky Horror Picture Show"],
+      ["1977", "Bat Out of Hell"],
+      ["2022", "Dies on 20 January, aged 74"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [],
+  },
+  // joseph-cornell - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia (read 19 Dec 2026); Wikipedia "Joseph Cornell"; quotes from the episode transcripts.
+  "joseph-cornell": {
+    born: "1903",
+    died: "1972",
+    diedLine: "Died 29 December 1972 in Queens, aged 69",
+    story:
+      "The artist who made boxes of found things from his house in Queens. Sally Randall saw new work that looked like a giant Cornell, by someone who had never heard of him.",
+    timeline: [
+      ["1903", "Born on 24 December in New York"],
+      ["1936", "In MoMA's Fantastic Art, Dada, Surrealism show"],
+      ["1940s", "His shadow boxes"],
+      ["1972", "Dies on 29 December in Queens, aged 69"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [
+      { episode: "s06e07", who: "Sally Randall", time: "00:59:57", context: "Lost history", quote: "It looked like a giant Joseph Cornell. I don't think the person had any idea who Joseph Cornell was." },
+    ],
+  },
+  // p-t-barnum - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia (read 19 Dec 2026); Wikipedia "P. T. Barnum"; quotes from the episode transcripts.
+  "p-t-barnum": {
+    born: "1810",
+    died: "1891",
+    diedLine: "Died 7 April 1891 in Connecticut, aged 80",
+    first: "Barnum",
+    story:
+      "The showman of the American Museum and the circus. William Norwich uses his name for Donald Trump's showmanship in the 1980s.",
+    timeline: [
+      ["1810", "Born on 5 July in Connecticut"],
+      ["1841", "Barnum's American Museum in New York"],
+      ["1871", "Starts his circus"],
+      ["1891", "Dies on 7 April, aged 80"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [
+      { episode: "s06e08", who: "William Norwich", time: "00:31:42", context: "Donald Trump in the 1980s", quote: "He was a P.T. Barnum." },
+    ],
+  },
+  // timothy-leary - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia "Timothy Leary" (read 19 Dec 2026); quotes from the episode transcripts.
+  "timothy-leary": {
+    born: "1920",
+    died: "1996",
+    diedLine: "Died 31 May 1996 in Los Angeles, aged 75",
+    story:
+      "The Harvard psychologist of the 1960s counterculture. Dianne Brill gives her older friend as an example of how age didn't matter in the scene, and he came to the party after Andy Warhol's memorial.",
+    timeline: [
+      ["1920", "Born on 22 October in Massachusetts"],
+      ["1960s", "Harvard and the counterculture"],
+      ["1987", "At the party after Andy Warhol's memorial"],
+      ["1996", "Dies on 31 May in Los Angeles, aged 75"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [],
+  },
+  // diana-dors - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia (read 19 Dec 2026); Wikipedia "Diana Dors"; quotes from the episode transcripts.
+  "diana-dors": {
+    born: "1931",
+    died: "1984",
+    diedLine: "Died 4 May 1984 in England, aged 52",
+    story:
+      "The English blonde film star of the 1950s. Rudolf Piper compared Dianne Brill to her, and Amanda Lepore names her among her screen idols.",
+    timeline: [
+      ["1931", "Born on 23 October in Swindon"],
+      ["1956", "Yield to the Night"],
+      ["1984", "Dies on 4 May, aged 52"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [],
+  },
+  // sidney-lumet - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia (read 19 Dec 2026); Wikipedia "Sidney Lumet"; quotes from the episode transcripts.
+  "sidney-lumet": {
+    born: "1924",
+    died: "2011",
+    diedLine: "Died 9 April 2011 in New York, aged 86",
+    story:
+      "The director of 12 Angry Men, Dog Day Afternoon, Network and The Wiz. Michael Musto tells how he was thrown out of Lumet's Hamptons house.",
+    timeline: [
+      ["1924", "Born on 25 June in Philadelphia"],
+      ["1957", "12 Angry Men"],
+      ["1975", "Dog Day Afternoon"],
+      ["1978", "The Wiz"],
+      ["2011", "Dies on 9 April in New York, aged 86"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [
+      { episode: "s01e02", who: "Michael Musto", time: "00:19:09", context: "Thrown out", quote: "I was thrown out of Sidney Lumet's Hamptons estate. I was hanging with Jenny and Amy, the daughters, and word came that Sidney Lumet wants me and my other gay friend out of there." },
+    ],
+  },
+  // anne-bass - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia "Anne Hendricks Bass" (read 19 Dec 2026); quotes from the episode transcripts.
+  "anne-bass": {
+    born: "1941",
+    died: "2020",
+    diedLine: "Died 2 April 2020, aged 78",
+    story:
+      "The Texas collector and patron of the arts, and of ballet. She was at Keith Haring's memorial, and James St. James loves her.",
+    timeline: [
+      ["1941", "Born in Indiana"],
+      ["1990", "At Keith Haring's memorial"],
+      ["2010", "Dancing Across Borders, her film"],
+      ["2020", "Dies on 2 April, aged 78"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [],
+  },
+  // pat-buckley - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia "Patricia Buckley" (read 19 Dec 2026); Wikipedia "Pat Buckley"; quotes from the episode transcripts.
+  "pat-buckley": {
+    born: "1926",
+    died: "2007",
+    diedLine: "Died 15 April 2007, aged 80",
+    first: "Pat",
+    story:
+      "The New York society fundraiser, married to William F. Buckley Jr. James St. James calls her a princess of uptown society, and William Norwich tells how she stood against her husband's remark about people with AIDS.",
+    timeline: [
+      ["1926", "Born on 1 July in Vancouver"],
+      ["1950", "Marries William F. Buckley Jr."],
+      ["1980s", "Raises money for the Met and for AIDS research"],
+      ["2007", "Dies on 15 April, aged 80"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [],
+  },
+  // tammy-faye-bakker - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia (read 19 Dec 2026); Wikipedia "Tammy Faye Messner"; quotes from the episode transcripts.
+  "tammy-faye-bakker": {
+    born: "1942",
+    died: "2007",
+    diedLine: "Died 20 July 2007 in Kansas, aged 65",
+    first: "Tammy Faye",
+    story:
+      "The TV evangelist of the PTL Club, with Heritage USA, the park she ran with Jim Bakker. World of Wonder later made The Eyes of Tammy Faye about her.",
+    timeline: [
+      ["1942", "Born on 7 March in Minnesota"],
+      ["1974", "The PTL Club with Jim Bakker"],
+      ["1978", "Heritage USA opens"],
+      ["2000", "The Eyes of Tammy Faye, by World of Wonder"],
+      ["2007", "Dies on 20 July, aged 65"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [
+      { episode: "s01e02", who: "James St. James", time: "01:00:30", context: "Heritage USA", quote: "This was Tammy Faye and Jim Bakker's amusement park." },
+    ],
+  },
+  // andrew-wyeth - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia (read 19 Dec 2026); Wikipedia "Andrew Wyeth"; quotes from the episode transcripts.
+  "andrew-wyeth": {
+    born: "1917",
+    died: "2009",
+    diedLine: "Died 16 January 2009 in Pennsylvania, aged 91",
+    story:
+      "The painter of Christina's World. To James St. James's surprise, he was at Andy Warhol's memorial.",
+    timeline: [
+      ["1917", "Born on 12 July in Pennsylvania"],
+      ["1948", "Christina's World"],
+      ["1987", "At Andy Warhol's memorial"],
+      ["2009", "Dies on 16 January, aged 91"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [],
+  },
+  // elizabeth-swados - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia (read 19 Dec 2026); Wikipedia "Elizabeth Swados"; quotes from the episode transcripts.
+  "elizabeth-swados": {
+    born: "1951",
+    died: "2016",
+    diedLine: "Died 5 January 2016 in New York, aged 64",
+    first: "Liz",
+    story:
+      "The composer and theatre maker of Runaways. Her class made Lisa Edelstein realise she had something to say.",
+    timeline: [
+      ["1951", "Born on 5 February in Buffalo"],
+      ["1978", "Runaways on Broadway"],
+      ["1980s", "Teaches young actors in New York"],
+      ["2016", "Dies on 5 January, aged 64"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [],
+  },
+  // derek-khan - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia (read 19 Dec 2026); Wikipedia "Derek Khan" via WebFetch; quotes from the episode transcripts.
+  "derek-khan": {
+    born: "1957",
+    died: "2021",
+    diedLine: "Died 15 February 2021 in Dubai, aged 63",
+    first: "Derek",
+    story:
+      "The stylist from Trinidad who dressed hip-hop stars in the 1990s. He came to World of Wonder's office on Varick Street with Luis and José Xtravaganza, as Fenton Bailey remembers.",
+    timeline: [
+      ["1957", "Born on 21 August in Trinidad"],
+      ["1990s", "Styles hip-hop stars"],
+      ["1990s", "At World of Wonder's office with the Xtravaganzas"],
+      ["2021", "Dies on 15 February in Dubai, aged 63"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [
+      { episode: "s01e08", who: "Fenton Bailey", time: "00:49:55", context: "At World of Wonder", quote: "It was at our office. It was at Eighty Varick Street and we were doing this film about Wigstock for the BBC and you came in, you and Jose with Derek Khan." },
+    ],
+  },
+  // herman-melville - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia "Herman Melville" (read 19 Dec 2026); quotes from the episode transcripts.
+  "herman-melville": {
+    born: "1819",
+    died: "1891",
+    diedLine: "Died 28 September 1891, aged 72",
+    story:
+      "The writer of Moby-Dick. Moby's name comes from him, and Moby's agent joked that if you claim Melville in the family you have to at least try to write the book yourself.",
+    timeline: [
+      ["1819", "Born on 1 August in New York"],
+      ["1851", "Moby-Dick"],
+      ["1891", "Dies on 28 September in New York, aged 72"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [],
+  },
+  // o-j-simpson - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia "O. J. Simpson" (read 19 Dec 2026); quotes from the episode transcripts.
+  "o-j-simpson": {
+    born: "1947",
+    died: "2024",
+    diedLine: "Died 10 April 2024, aged 76",
+    first: "O.J.",
+    story:
+      "The football star and actor. Moby says he was one of the 30 people at his second live solo show, with Madonna.",
+    timeline: [
+      ["1947", "Born on 9 July in San Francisco"],
+      ["1973", "Runs 2,000 yards in one season"],
+      ["1980s", "Moby's early live show"],
+      ["1995", "Acquitted at his murder trial"],
+      ["2024", "Dies on 10 April, aged 76"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [
+      { episode: "s01e09", who: "Moby", time: "00:52:53", context: "His second live show", quote: "I think 30 people showed up, but two of the 30 people in the audience were OJ Simpson and Madonna." },
+    ],
+  },
+  // david-lynch - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia "David Lynch" (read 19 Dec 2026); quotes from the episode transcripts.
+  "david-lynch": {
+    born: "1946",
+    died: "2025",
+    diedLine: "Died 16 January 2025, aged 78",
+    story:
+      "The director of Eraserhead, Blue Velvet and Twin Peaks. He talks with Moby in Moby Doc, and Eric Goode's Area team member Michael J. Anderson later became one of his characters.",
+    timeline: [
+      ["1946", "Born on 20 January in Montana"],
+      ["1977", "Eraserhead"],
+      ["1986", "Blue Velvet"],
+      ["1990", "Twin Peaks"],
+      ["2025", "Dies on 16 January, aged 78"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [],
+  },
+  // walt-disney - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia "Walt Disney" (read 19 Dec 2026); quotes from the episode transcripts.
+  "walt-disney": {
+    born: "1901",
+    died: "1966",
+    diedLine: "Died 15 December 1966, aged 65",
+    first: "Walt",
+    story:
+      "The man behind Mickey Mouse and Snow White. Klaus Nomi wanted his life story to open like a Disney pop-up book, Joey Arias says, and Ann Magnuson jokes that Disney turned kids on to psychedelia.",
+    timeline: [
+      ["1901", "Born on 5 December in Chicago"],
+      ["1928", "Mickey Mouse"],
+      ["1937", "Snow White and the Seven Dwarfs"],
+      ["1955", "Disneyland opens"],
+      ["1966", "Dies on 15 December, aged 65"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [
+      { episode: "s01e10", who: "Joey Arias", time: "00:59:27", context: "Klaus's story", quote: "I want it to be like a fairy tale book. Like the Walt Disney movies when you open up like Snow White and Cinderella. He wanted it to open up like that." },
+      { episode: "s04e10", who: "Ann Magnuson", time: "00:17:27", context: "Growing up", quote: "When you're a kid, it tells you everything's possible. You're exposed to Walt Disney, who's turning you on to psychedelia, whether they know it or not." },
+    ],
+  },
+  // paul-morrissey - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia "Paul Morrissey" (read 19 Dec 2026); quotes from the episode transcripts.
+  "paul-morrissey": {
+    born: "1938",
+    died: "2024",
+    diedLine: "Died 28 October 2024, aged 86",
+    story:
+      "The director of the Warhol films Flesh, Trash and Heat. He came to Pork a lot with Andy, in London too, Jayne County says.",
+    timeline: [
+      ["1938", "Born on 23 February in New York"],
+      ["1968", "Flesh"],
+      ["1971", "Pork in London"],
+      ["1972", "Heat"],
+      ["2024", "Dies on 28 October in New York, aged 86"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [],
+  },
+  // charles-ludlam - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia "Charles Ludlam" (read 19 Dec 2026); quotes from the episode transcripts.
+  "charles-ludlam": {
+    born: "1943",
+    died: "1987",
+    diedLine: "Died 28 May 1987, aged 44",
+    story:
+      "The playwright and actor of the Ridiculous Theatrical Company. He brought his whole company to the Sewer after a show, as Jayne County remembers.",
+    timeline: [
+      ["1943", "Born on 12 April in New York"],
+      ["1967", "Starts the Ridiculous Theatrical Company"],
+      ["1984", "The Mystery of Irma Vep"],
+      ["1987", "Dies of AIDS on 28 May, aged 44"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [],
+  },
+  // bob-hope - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia "Bob Hope" (read 19 Dec 2026); quotes from the episode transcripts.
+  "bob-hope": {
+    born: "1903",
+    died: "2003",
+    diedLine: "Died 27 July 2003, aged 100",
+    story:
+      "The comedian of the Road films and the USO shows. He judged the Hollywood twist contest that teenage Nikki Haskell won.",
+    timeline: [
+      ["1903", "Born on 29 May in London"],
+      ["1940", "Road to Singapore"],
+      ["1960s", "Judges the twist contest Nikki Haskell wins"],
+      ["2003", "Dies on 27 July, aged 100"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [
+      { episode: "s02e04", who: "Nikki Haskell", time: "00:02:18", context: "The twist contest", quote: "And Bob Hope and Joan Collins and several other people judged the twist contest, and I won." },
+    ],
+  },
 };
 
 // Lisa, 5 Nov 2026: never more than 2 quotes from the same person on one In memoriam page.
