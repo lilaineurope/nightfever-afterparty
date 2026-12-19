@@ -663,6 +663,29 @@ const RUN_19DEC_B: [string, string, MadeRole, number?][] = [
 ];
 for (const [who, work, role, year] of RUN_19DEC_B) (MADE_BY[work] ??= []).push(m(who, role, year));
 
+// Living people baseline, catch-up batch C (19 Dec 2026). Sources: the stories on these pages (Jonathan Newhouse: publisher of
+// Details, Condé Nast International from 1989, the Balade de l'Amour catalogue 1992; Kelly Klein: assistant designer at Calvin
+// Klein from 1981; Lola Rocknrolla: The Big Johnson; Philippe Starck: Les Bains Douches 1978, the Royalton 1988; Ron Delsener:
+// the Rheingold and Schaefer summer concerts at Wollman Rink from 1966; Sarah Burton: Givenchy 2024; Luc Besson: our Fifth
+// Element page; Sophie Fiennes: our Bloodlight and Bami page) and Wikipedia "Bad (1977 film)" (written by Pat Hackett and
+// George Abagnalo), "Rumours (album)" (Lindsey Buckingham's guitar, songs and singing).
+const RUN_19DEC_C: [string, string, MadeRole, number?][] = [
+  ["Jonathan Newhouse", "Details", "Its publisher, in the late 1980s"],
+  ["Jonathan Newhouse", "Condé Nast", "Ran Condé Nast International from 1989; chairman of Condé Nast from 2019", 1989],
+  ["Jonathan Newhouse", "Balade de l'Amour", "Published its catalogue", 1992],
+  ["Kelly Klein", "Calvin Klein Inc.", "Assistant designer from 1981", 1981],
+  ["Lindsey Buckingham", "Fleetwood Mac – Rumours", "Guitar and singing; wrote Go Your Own Way, Never Going Back Again and Second Hand News", 1977],
+  ["Lola Rocknrolla", "The Big Johnson", "Made it, her documentary about Dean Johnson", 2025],
+  ["Luc Besson", "The Fifth Element", "Directed it and wrote it with Robert Mark Kamen", 1997],
+  ["Pat Hackett", "Bad (Andy Warhol's)", "Wrote the script with George Abagnalo", 1977],
+  ["Philippe Starck", "Les Bains Douches", "Designed it, in black and white tiles: his first big interior", 1978],
+  ["Philippe Starck", "Royalton Hotel", "Designed it for Ian Schrager", 1988],
+  ["Ron Delsener", "Wollman Rink", "Put on the summer concerts there, first the Rheingold festival, then the Schaefer", 1966],
+  ["Sarah Burton", "Givenchy", "Creative director", 2024],
+  ["Sophie Fiennes", "Grace Jones: Bloodlight and Bami", "Directed it", 2017],
+];
+for (const [who, work, role, year] of RUN_19DEC_C) (MADE_BY[work] ??= []).push(m(who, role, year));
+
 // Living people baseline, run 15 Dec 2026 (daily patch): the work these pages tell, as tiles in their work box. Sources:
 // Wikipedia (Kate Moss: Corinne Day's "The 3rd Summer of Love" for The Face, 1990, at 16; Calvin Klein from 1992, first with
 // Mark Wahlberg; 30 British Vogue covers. Tracey Norman (Tracey Africa): Irving Penn for Vogue Italia, 1975; the Clairol Born
@@ -1301,6 +1324,56 @@ export const OTHER_WORKS: Record<string, OtherWork[]> = {
   "John Jesurun": [
     { title: "Chang in a Void Moon", kind: "Play", role: "Wrote, directed and designed it: a live serial, a new episode every week", year: 1982, card: "Event" },
     { title: "Deep Sleep", kind: "Play", role: "Wrote and directed it", year: 1986 },
+  ],
+  // Catch-up batch C (19 Dec 2026). Sources: Wikipedia ("Buckingham Nicks", Polydor, 5 Sep 1973, produced by Keith Olsen;
+  // "Go Your Own Way", 20 Dec 1976, written and sung by Lindsey Buckingham; "Tango in the Night", 13 Apr 1987; "Subway (film)",
+  // 10 Apr 1985; "La Femme Nikita (film)", 21 Feb 1990; "Léon: The Professional", 14 Sep 1994; "The Philosophy of Andy Warhol",
+  // 1975, ghostwritten by Pat Hackett and Bob Colacello; "Philippe Starck"; "Juicy Salif", 1990; "The Concert in Central
+  // Park", 19 Sep 1981, out 16 Feb 1982; "The Pervert's Guide to Cinema", 2006; "Over Your Cities Grass Will Grow", Cannes
+  // 2010; "Sarah Burton": creative director of Alexander McQueen 2010-2023, the wedding dress 2011), Rizzoli (Kelly Klein's
+  // Pools 1992, Horse, Pools: Reflections 2012, Photographs by Kelly Klein 2015), Film Fatales (Lola Rocknrolla: Dragzilla
+  // 2002, Homo the Musical), LACMA Unframed 7 Feb 2019 (Paul Monroe: Einstein's on East 7th Street, the Greer Lankton
+  // Archives Museum 2007) and Abramorama (Ron Delsener Presents, the documentary).
+  "Kelly Klein": [
+    { title: "Pools", kind: "Book", role: "Made it: swimming pools around the world", year: 1992 },
+    { title: "Horse", kind: "Book", role: "Made it: horses by great photographers" },
+    { title: "Pools: Reflections", kind: "Book", role: "Made it, twenty years after Pools", year: 2012 },
+    { title: "Photographs by Kelly Klein", kind: "Book", role: "Her own pictures, from 35 years", year: 2015 },
+  ],
+  "Lindsey Buckingham": [
+    { title: "Buckingham Nicks", kind: "Music", role: "The album he made with Stevie Nicks before Fleetwood Mac", year: 1973, card: "Music" },
+    { title: "Fleetwood Mac – 'Go Your Own Way'", kind: "Music", role: "Wrote it and sang it: the band's first US top ten", year: 1976, card: "Music" },
+    { title: "Fleetwood Mac – Tango in the Night", kind: "Music", role: "Guitar, singing and production; he left after it", year: 1987, card: "Music" },
+  ],
+  "Lola Rocknrolla": [
+    { title: "Dragzilla", kind: "Film", role: "Her first film", year: 2002 },
+    { title: "Homo the Musical", kind: "Play", role: "Her musical, off-Broadway" },
+  ],
+  "Luc Besson": [
+    { title: "Subway (1985 film)", kind: "Film", role: "Directed it, with Isabelle Adjani and Christopher Lambert", year: 1985, card: "Film" },
+    { title: "Nikita (1990 film)", kind: "Film", role: "Wrote and directed it, with Anne Parillaud", year: 1990, card: "Film" },
+    { title: "Léon: The Professional", kind: "Film", role: "Wrote and directed it, with Jean Reno, Gary Oldman and Natalie Portman", year: 1994, card: "Film" },
+  ],
+  "Pat Hackett": [
+    { title: "The Philosophy of Andy Warhol", kind: "Book", role: "Wrote it for Warhol with Bob Colacello, from their talks with him", year: 1975 },
+  ],
+  "Paul Monroe": [
+    { title: "Einstein's", kind: "Place", role: "Ran it, the boutique of men's dresses with Greer's dolls in the windows", year: 1982 },
+    { title: "Greer Lankton Archives Museum", kind: "Place", role: "Started it, to keep Greer's work together", year: 2007 },
+  ],
+  "Philippe Starck": [
+    { title: "Juicy Salif", kind: "Art", role: "Designed it for Alessi: the lemon squeezer in MoMA and the Met", year: 1990 },
+  ],
+  "Ron Delsener": [
+    { title: "Simon & Garfunkel – The Concert in Central Park", kind: "Music", role: "Put on the concert, for half a million people on the Great Lawn", year: 1981, card: "Music" },
+    { title: "Ron Delsener Presents", kind: "Film", role: "The documentary about him" },
+  ],
+  "Sarah Burton": [
+    { title: "Alexander McQueen (label)", kind: "Fashion", role: "Creative director after Lee died, to 2023", year: 2010 },
+  ],
+  "Sophie Fiennes": [
+    { title: "The Pervert's Guide to Cinema", kind: "Film", role: "Directed it, with Slavoj Žižek", year: 2006, card: "Film" },
+    { title: "Over Your Cities Grass Will Grow", kind: "Film", role: "Directed it, in Anselm Kiefer's studio at Barjac", year: 2010, card: "Film" },
   ],
   // Living people baseline, run 16 Dec 2026 (rule 6: a work their page names, without a page yet, gets one on its kind's
   // baseline). Facts: Wikipedia (Romy Haag: Chez Romy Haag in Schöneberg, 1974, sold 1983; Grandmaster Flash: Disco Fever in

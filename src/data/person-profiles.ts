@@ -5385,6 +5385,13 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
     liftedUp: [],
     rooms: ["Palm Beach"],
     also: { heading: "Married to", names: ["Calvin Klein"] },
+    // Living people baseline, catch-up batch C (19 Dec 2026): videos found on YouTube, each one checked as embeddable (oEmbed).
+    videos: [
+      { id: "e_uDvfh0n_s", title: "Kelly Klein launches Pools, 1992 (Fashion Television)" },
+      { id: "q5oaJj1YLfQ", title: "Pools: Reflections, her book of swimming pools by great photographers (Rizzoli)" },
+      { id: "SGX8E4WAhC8", title: "Kelly Klein breaks down her outfits in Ron Galella's pictures (Ron Galella, Ltd.)" },
+    ],
+    workVideos: { "Pools": "e_uDvfh0n_s", "Pools: Reflections": "q5oaJj1YLfQ" },
     said: [],
   },
   // Larry Gagosian - Wikipedia "Larry Gagosian" (read 16 Dec 2026); Hypebeast, May 2026 (Barry Avrich's documentary). Named
@@ -5455,6 +5462,14 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
     liftedUp: ["Stevie Nicks"],
     rooms: [],
     also: { heading: "In the band with", names: ["Stevie Nicks"] },
+    // Living people baseline, catch-up batch C (19 Dec 2026): videos found on YouTube, each one checked as embeddable (oEmbed).
+    videos: [
+      { id: "ozl3L9fhKtE", title: "Fleetwood Mac - Go Your Own Way (1977)", kind: "Music video" },
+      { id: "TPxe1KGcvRY", title: "Buckingham Nicks - Frozen Love (1973)", kind: "Music video" },
+      { id: "S4061pr3LEs", title: "Lindsey Buckingham on Stevie Nicks and joining Fleetwood Mac (AXS TV, with Dan Rather)" },
+      { id: "hIThSD4PAzs", title: "Lindsey Buckingham talks music, with Malcolm Gerrie" },
+    ],
+    workVideos: { "Fleetwood Mac – 'Go Your Own Way'": "ozl3L9fhKtE", "Buckingham Nicks": "TPxe1KGcvRY" },
     said: [],
   },
   // Lola Rocknrolla - Film Fatales director page and lolarocknrolla.com (read 17 Dec 2026); The Big Johnson from our own
@@ -5472,6 +5487,12 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
     liftedUp: [],
     rooms: ["New York"],
     also: { heading: "Her film about", names: ["Dean Johnson"] },
+    // Living people baseline, catch-up batch C (19 Dec 2026): videos found on YouTube, each one checked as embeddable (oEmbed).
+    videos: [
+      { id: "9fy9wxKN4lQ", title: "The Big Johnson, the trailer" },
+      { id: "5ylpoRkbqdY", title: "Lola Rocknrolla's film reel (2011)" },
+    ],
+    workVideos: { "The Big Johnson": "9fy9wxKN4lQ" },
     said: [],
   },
   // Luc Besson - Wikipedia "Luc Besson" (read 17 Dec 2026); the Gaultier costumes from our Fifth Element page. Named in our
@@ -5491,6 +5512,13 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
     liftedUp: [],
     rooms: ["Paris"],
     also: { heading: "Dressed his film", names: ["Jean Paul Gaultier"] },
+    // Living people baseline, catch-up batch C (19 Dec 2026): videos found on YouTube, each one checked as embeddable (oEmbed).
+    videos: [
+      { id: "jaZMp042PhU", title: "Luc Besson on The Fifth Element (1997)" },
+      { id: "pqs9ycvKfD8", title: "The Fifth Element (1997), the trailer" },
+      { id: "aAmOFxC0Mtc", title: "Subway (1985), the French trailer" },
+    ],
+    workVideos: { "The Fifth Element": "pqs9ycvKfD8", "Subway (1985 film)": "aAmOFxC0Mtc" },
     said: [],
   },
   // Pat Hackett - Wikipedia "Pat Hackett (writer)" (read 17 Dec 2026). Birth year not given; alive is an assumption (no death
@@ -5510,6 +5538,11 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
     liftedUp: [],
     rooms: ["The Factory"],
     also: { heading: "Wrote with", names: ["Andy Warhol"] },
+    // Living people baseline, catch-up batch C (19 Dec 2026): videos found on YouTube, each one checked as embeddable (oEmbed).
+    videos: [
+      { id: "KhHLaF8GV-8", title: "Interview with Pat Hackett, editor of The Andy Warhol Diaries" },
+      { id: "aeC76ncf66w", title: "The Andy Warhol Diaries (Netflix, 2022), the trailer" },
+    ],
     said: [],
   },
   // Paul Monroe - LACMA Unframed, "Q&A with Paul Monroe: Life and Work of Greer Lankton" (7 Feb 2019, read 17 Dec 2026). Birth
@@ -5527,6 +5560,12 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
     liftedUp: [],
     rooms: ["East Village"],
     also: { heading: "At the wedding", names: ["Greer Lankton", "Peter Hujar", "Teri Toye", "Nan Goldin"] },
+    // Living people baseline, catch-up batch C (19 Dec 2026): videos found on YouTube, each one checked as embeddable (oEmbed).
+    videos: [
+      { id: "dwvrnXpNmvE", title: "Greer Lankton show, 9 July - 25 September 2011: Paul Monroe's invitation" },
+      { id: "k3LBLCnBM04", title: "Greer Lankton, It's All About ME, Not You and Selections from the Archive (Mattress Factory)" },
+    ],
+    workVideos: { "Greer Lankton Archives Museum": "k3LBLCnBM04" },
     said: [],
   },
   // Philippe Starck - Wikipedia "Philippe Starck" (read 17 Dec 2026). Named in our Les Bains Douches story.
@@ -5538,13 +5577,19 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
       ["1978", "Les Bains Douches, his first big interior"],
       ["1983", "Rooms at the Élysée Palace for President Mitterrand"],
       ["1984", "Café Costes in Paris"],
-      ["1987", "Juicy Salif for Alessi"],
       ["1988", "The Royalton hotel in New York"],
+      ["1990", "Juicy Salif for Alessi"],
       ["2000", "The Louis Ghost chair for Kartell"],
     ],
     liftedUp: [],
     rooms: ["Les Bains Douches", "Paris"],
     also: { heading: "In New York for", names: ["Ian Schrager"] },
+    // Living people baseline, catch-up batch C (19 Dec 2026): videos found on YouTube, each one checked as embeddable (oEmbed).
+    videos: [
+      { id: "X2kn-JE0qoQ", title: "Philippe Starck tells Thierry Ardisson how he made Les Bains Douches (INA, in French)", at: ["Les Bains Douches"] },
+      { id: "Z4PwHD7XKj0", title: "Philippe Starck: Design and destiny (TED)" },
+    ],
+    workVideos: { "Les Bains Douches": "X2kn-JE0qoQ" },
     said: [],
   },
   // Ron Delsener - QNS (Dec 2026, read 18 Dec 2026): born 15 July 1936, grew up in Flushing, Beatles at Forest Hills 1964,
@@ -5563,6 +5608,13 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
     liftedUp: [],
     rooms: ["Central Park", "Wollman Rink"],
     also: { heading: "In the park with", names: ["Hilly Kristal", "Bob Dylan"] },
+    // Living people baseline, catch-up batch C (19 Dec 2026): videos found on YouTube, each one checked as embeddable (oEmbed).
+    videos: [
+      { id: "cEH0-CBQVdw", title: "Ron Delsener Presents, the trailer (Abramorama)" },
+      { id: "A8hp4dGu07o", title: "Reel to Reel: Ron Delsener Presents, the panel at the GRAMMY Museum" },
+      { id: "5JVPdb6Urhw", title: "Simon & Garfunkel - Mrs. Robinson, from The Concert in Central Park (1981)", at: ["Central Park"], kind: "On stage" },
+    ],
+    workVideos: { "Ron Delsener Presents": "cEH0-CBQVdw", "Simon & Garfunkel – The Concert in Central Park": "5JVPdb6Urhw" },
     said: [],
   },
   // Rusty Egan - Wikipedia "Rusty Egan" (read 18 Dec 2026). Alive. Named in our Steve Strange story.
@@ -5607,6 +5659,14 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
     liftedUp: [],
     rooms: ["London"],
     also: { heading: "Took over from", names: ["Alexander McQueen", "Givenchy"] },
+    // Living people baseline, catch-up batch C (19 Dec 2026): videos found on YouTube, each one checked as embeddable (oEmbed).
+    videos: [
+      { id: "letshz-RQrw", title: "Diving for McQueen: Sarah Burton talks to Cathy Horyn" },
+      { id: "PudujNBEaPs", title: "Sarah Burton, creative director of Alexander McQueen, on her vision (Lives of Style)" },
+      { id: "k3wQbpjlNZg", title: "Givenchy, the makeover by Sarah Burton (Loïc Prigent)" },
+      { id: "_RZJSL0fNVE", title: "Givenchy, autumn-winter 2026 womenswear, by Sarah Burton", kind: "On stage" },
+    ],
+    workVideos: { "Alexander McQueen (label)": "PudujNBEaPs", "Givenchy": "_RZJSL0fNVE" },
     said: [],
   },
   // Scarlett Cannon - Dazed, "Iconic Blitz Kid Scarlett Cannon reflects on 40 years of fearless style" (12 Aug 2019, read 18 Dec
@@ -5672,6 +5732,12 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
     liftedUp: [],
     rooms: ["London"],
     also: { heading: "Filmed", names: ["Grace Jones"] },
+    // Living people baseline, catch-up batch C (19 Dec 2026): videos found on YouTube, each one checked as embeddable (oEmbed).
+    videos: [
+      { id: "DS6PCUgGDv4", title: "Grace Jones: Bloodlight and Bami (2017), the trailer" },
+      { id: "XpjAtxt5JRw", title: "Over Your Cities Grass Will Grow (2010), the trailer" },
+    ],
+    workVideos: { "Grace Jones: Bloodlight and Bami": "DS6PCUgGDv4", "Over Your Cities Grass Will Grow": "XpjAtxt5JRw" },
     said: [],
   },
   // Tim Burton - Wikipedia "Tim Burton" (well-documented filmography). Alive (assumption: no death found). Named in our Lara
