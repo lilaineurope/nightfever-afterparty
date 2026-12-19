@@ -8999,6 +8999,468 @@ export const MEMORIAM: Record<string, Memoriam> = {
     rooms: [],
     said: [],
   },
+  // marcel-marceau - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia "Marcel Marceau" (read 19 Dec 2026); quotes from the episode transcripts.
+  "marcel-marceau": {
+    born: "1923",
+    died: "2007",
+    diedLine: "Died 22 September 2007, aged 84",
+    first: "Marceau",
+    story:
+      "The French mime artist of Bip the Clown. Bebe Buell counts him, Jayne County and Andy Warhol among David Bowie's real influences.",
+    timeline: [
+      ["1923", "Born on 22 March in Strasbourg"],
+      ["1947", "Creates Bip the Clown"],
+      ["1960s", "Tours the world"],
+      ["2007", "Dies on 22 September in France, aged 84"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [
+      { episode: "s04e03", who: "Bebe Buell", time: "00:24:12", context: "Bowie's influences", quote: "Well, I think the influences were more Marcel Marceau, Jayne County, Andy Warhol." },
+    ],
+  },
+  // eberhard-and-phyllis-kronhausen - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia "Eberhard and Phyllis Kronhausen" (read 19 Dec 2026); quotes from the episode transcripts.
+  "eberhard-and-phyllis-kronhausen": {
+    born: "1915",
+    died: "2012",
+    diedLine: "Eberhard died 2009, Phyllis 2012",
+    first: "the Kronhausens",
+    story:
+      "The husband-and-wife writers and collectors, active in the 1960s and 1970s. Dustin Pittman names them in his story of the Grove Press film festival.",
+    timeline: [
+      ["1915", "Eberhard born"],
+      ["1929", "Phyllis born"],
+      ["1960s", "Their books and art collection"],
+      ["2009", "Eberhard dies"],
+      ["2012", "Phyllis dies"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [],
+  },
+  // david-johansen - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia "David Johansen" (read 19 Dec 2026); quotes from the episode transcripts.
+  "david-johansen": {
+    born: "1950",
+    died: "2025",
+    diedLine: "Died 28 February 2025, aged 75",
+    story:
+      "The singer of the New York Dolls, who also sang as Buster Poindexter. He was a rock friend of Dustin Pittman's from the struggling days and wrote the foreword to Dustin's book.",
+    timeline: [
+      ["1950", "Born on 9 January on Staten Island"],
+      ["1971", "The New York Dolls"],
+      ["1987", "Hot Hot Hot, as Buster Poindexter"],
+      ["2025", "Dies on 28 February in New York, aged 75"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [],
+  },
+  // blossom-dearie - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia "Blossom Dearie" (read 19 Dec 2026); quotes from the episode transcripts.
+  "blossom-dearie": {
+    born: "1924",
+    died: "2009",
+    diedLine: "Died 7 February 2009, aged 84",
+    story:
+      "The jazz singer and pianist with the light, girlish voice. Dustin Pittman loved seeing her cabaret act, and James St. James loves her too.",
+    timeline: [
+      ["1924", "Born on 28 April in New York State"],
+      ["1950s", "Sings in Paris and New York"],
+      ["1970s", "Plays the New York cabarets"],
+      ["2009", "Dies on 7 February in New York, aged 84"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [
+      { episode: "s04e05", who: "James St. James", time: "00:47:47", context: "Her cabaret act", quote: "I love Blossom Dearie." },
+    ],
+  },
+  // betty-ford - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia "Betty Ford" (read 19 Dec 2026); quotes from the episode transcripts.
+  "betty-ford": {
+    born: "1918",
+    died: "2011",
+    diedLine: "Died 8 July 2011, aged 93",
+    first: "Betty",
+    story:
+      "The First Lady who spoke openly about breast cancer and started the Betty Ford Center. She was one of the people at the Studio 54 tables, as James St. James lists them.",
+    timeline: [
+      ["1918", "Born on 8 April in Chicago"],
+      ["1974", "Becomes First Lady"],
+      ["1982", "Opens the Betty Ford Center"],
+      ["2011", "Dies on 8 July in California, aged 93"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [
+      { episode: "s04e06", who: "James St. James", time: "00:13:28", context: "Studio 54", quote: "Did you dance with Liza and talk to Betty Ford and Grace Jones and all of the tables?" },
+    ],
+  },
+  // larry-legaspi - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia "Larry LeGaspi" (read 19 Dec 2026); quotes from the episode transcripts.
+  "larry-legaspi": {
+    born: "1950",
+    died: "2001",
+    diedLine: "Died 26 April 2001, aged 50",
+    story:
+      "The designer behind the space-age looks of Labelle, Kiss, Grace Jones and Funkadelic. Lauren Ezersky went to his showroom with a couple of hundred dollars, and he gave her a top, a skirt and a cocoon she lived in. A legend, she says.",
+    timeline: [
+      ["1950", "Born on 25 June"],
+      ["1974", "Dresses Labelle"],
+      ["1970s", "Kiss and Funkadelic"],
+      ["2001", "Dies on 26 April, aged 50"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [],
+  },
+  // john-bates - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia "John Bates (designer)" (read 19 Dec 2026); quotes from the episode transcripts.
+  "john-bates": {
+    born: "1935",
+    died: "2022",
+    diedLine: "Died 5 June 2022, aged 87",
+    story:
+      "The British designer of the 1960s who dressed Diana Rigg in The Avengers, working as Jean Varon. Lauren Ezersky talked her way into his New York showroom and bought a dress wholesale.",
+    timeline: [
+      ["1935", "Born on 11 January in England"],
+      ["1965", "Dresses Diana Rigg in The Avengers"],
+      ["1960s", "The Jean Varon label"],
+      ["2022", "Dies on 5 June, aged 87"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [
+      { episode: "s04e06", who: "Lauren Ezersky", time: "00:16:12", context: "The Avengers designer", quote: "There was a guy, oh my God, he did all the clothing for, what's the Avengers? Do you remember Diana Rigg? John Bates, he was British, John Bates." },
+    ],
+  },
+  // bill-blass - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia "Bill Blass" (read 19 Dec 2026); quotes from the episode transcripts.
+  "bill-blass": {
+    born: "1922",
+    died: "2002",
+    diedLine: "Died 12 June 2002, aged 79",
+    story:
+      "The New York designer of polished American clothes. Trey Speegle borrowed a $5,000 sequin Bill Blass dress from the Vogue closet, and William Norwich says he started the Fête de Famille AIDS street fair with Glenn Bernbaum.",
+    timeline: [
+      ["1922", "Born on 22 June in Indiana"],
+      ["1970", "Buys the company and puts his name on it"],
+      ["1980s", "Starts the Fête de Famille for AIDS research"],
+      ["2002", "Dies on 12 June in Connecticut, aged 79"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [
+      { episode: "s04e07", who: "Trey Speegle", time: "00:17:20", context: "Looking good", quote: "I would borrow like a $5,000 sequin Bill Blass dress and, you know, do my makeup and have, you know, earrings and gold lizard shoes on." },
+    ],
+  },
+  // h-r-giger - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia "H. R. Giger" (read 19 Dec 2026); quotes from the episode transcripts.
+  "h-r-giger": {
+    born: "1940",
+    died: "2014",
+    diedLine: "Died 12 May 2014, aged 74",
+    first: "Giger",
+    story:
+      "The Swiss artist who designed the creature in Alien. He did a room at Club USA and some of its furniture.",
+    timeline: [
+      ["1940", "Born on 5 February in Switzerland"],
+      ["1979", "Alien"],
+      ["1992", "The Giger room at Club USA"],
+      ["2014", "Dies on 12 May in Zurich, aged 74"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [
+      { episode: "s06e02", who: "Christina Visca", time: "00:36:31", context: "Club USA", quote: "You had the Mugler room upstairs that Thierry Mugler designed. You had the Gaultier room that he designed. You had H.R. Giger designed some of the furniture." },
+    ],
+  },
+  // jack-lemmon - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia "Jack Lemmon" (read 19 Dec 2026); quotes from the episode transcripts.
+  "jack-lemmon": {
+    born: "1925",
+    died: "2001",
+    diedLine: "Died 27 June 2001, aged 76",
+    story:
+      "The actor of Some Like It Hot and The Apartment. He starred in Missing, and The Out of Towners with him gave Ann Magnuson one of her first pictures of New York.",
+    timeline: [
+      ["1925", "Born on 8 February in Boston"],
+      ["1959", "Some Like It Hot"],
+      ["1970", "The Out of Towners"],
+      ["1982", "Missing"],
+      ["2001", "Dies on 27 June in Los Angeles, aged 76"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [
+      { episode: "s04e10", who: "Ann Magnuson", time: "00:13:56", context: "First impressions of New York", quote: "One of my first impressions of New York was from that movie The Out of Towners with Jack Lemmon." },
+    ],
+  },
+  // carrie-fisher - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia "Carrie Fisher" (read 19 Dec 2026); quotes from the episode transcripts.
+  "carrie-fisher": {
+    born: "1956",
+    died: "2016",
+    diedLine: "Died 27 December 2016, aged 60",
+    story:
+      "Princess Leia in Star Wars, and a writer. She was at Madonna's wedding, where Susan Seidelman's date spent the day flirting with her, and Nell Campbell thinks she was at the AIDS benefit night.",
+    timeline: [
+      ["1956", "Born on 21 October in Beverly Hills"],
+      ["1977", "Star Wars"],
+      ["1985", "At Madonna's wedding"],
+      ["1987", "Postcards from the Edge"],
+      ["2016", "Dies on 27 December, aged 60"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [
+      { episode: "s04e09", who: "Susan Seidelman", time: "00:44:52", context: "Madonna's wedding", quote: "I was probably star struck, oh there's Tom Cruise, you know. Cher, I think she was there too, you know. Princess Leia, who my date was busy..." },
+    ],
+  },
+  // helen-keller - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia "Helen Keller" (read 19 Dec 2026); quotes from the episode transcripts.
+  "helen-keller": {
+    born: "1880",
+    died: "1968",
+    diedLine: "Died 1 June 1968, aged 87",
+    first: "Helen",
+    story:
+      "The deafblind author and activist. Ann Magnuson played her in The Miracle Worker in community theatre, to rave reviews.",
+    timeline: [
+      ["1880", "Born on 27 June in Alabama"],
+      ["1904", "Graduates from Radcliffe"],
+      ["1959", "The Miracle Worker on Broadway"],
+      ["1968", "Dies on 1 June in Connecticut, aged 87"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [
+      { episode: "s04e10", who: "Ann Magnuson", time: "00:05:06", context: "Community theatre", quote: "I played Helen Keller in The Miracle Worker to rave reviews. And that was a great part for a teenage girl." },
+    ],
+  },
+  // marjorie-gross - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia "Marjorie Gross" (read 19 Dec 2026); quotes from the episode transcripts.
+  "marjorie-gross": {
+    born: "1956",
+    died: "1996",
+    diedLine: "Died 7 June 1996, aged 40",
+    story:
+      "The stand-up comic who became a writer for Seinfeld and The Larry Sanders Show. She was the one comic Ann Magnuson liked when she scouted uptown clubs for a Club 57 comedy night; they became friends, and she told Marc Shaiman and Scott Wittman about the club.",
+    timeline: [
+      ["1956", "Born on 18 April in Toronto"],
+      ["1980", "Ann Magnuson finds her at an uptown comedy club"],
+      ["1990s", "Writes for Seinfeld"],
+      ["1996", "Dies on 7 June in Los Angeles, aged 40"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [
+      { episode: "s04e10", who: "Ann Magnuson", time: "00:42:47", context: "Scouting talent", quote: "And I thought all of it was completely square, and they were mostly guys. But this woman, Marge Gross, appeared and she was hilarious." },
+    ],
+  },
+  // tony-scott - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia "Tony Scott" (read 19 Dec 2026); quotes from the episode transcripts.
+  "tony-scott": {
+    born: "1944",
+    died: "2012",
+    diedLine: "Died 19 August 2012, aged 68",
+    story:
+      "The British director of The Hunger, Top Gun and True Romance. He cast Ann Magnuson in The Hunger.",
+    timeline: [
+      ["1944", "Born on 21 June in England"],
+      ["1983", "The Hunger"],
+      ["1986", "Top Gun"],
+      ["1993", "True Romance"],
+      ["2012", "Dies on 19 August in Los Angeles, aged 68"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [],
+  },
+  // akira-kurosawa - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia "Akira Kurosawa" (read 19 Dec 2026); quotes from the episode transcripts.
+  "akira-kurosawa": {
+    born: "1910",
+    died: "1998",
+    diedLine: "Died 6 September 1998, aged 88",
+    first: "Kurosawa",
+    story:
+      "The Japanese director of Seven Samurai and Ran. His films in the Janus catalogue opened up cinema for Ann Magnuson before college.",
+    timeline: [
+      ["1910", "Born on 23 March in Tokyo"],
+      ["1950", "Rashomon"],
+      ["1954", "Seven Samurai"],
+      ["1985", "Ran"],
+      ["1998", "Dies on 6 September in Tokyo, aged 88"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [],
+  },
+  // ella-wesner - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia "Ella Wesner" (read 19 Dec 2026); quotes from the episode transcripts.
+  "ella-wesner": {
+    born: "1841",
+    died: "1917",
+    diedLine: "Died 10 November 1917, aged 76",
+    story:
+      "A celebrated male impersonator of the Gilded Age. Napoleon Sarony photographed her as the face of Little Beauty cigarettes, Elyssa Maxx Goodman says.",
+    timeline: [
+      ["1841", "Born on 29 May in Philadelphia"],
+      ["1870s", "Star male impersonator in vaudeville"],
+      ["1917", "Dies on 10 November, aged 76"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [],
+  },
+  // napoleon-sarony - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia "Napoléon Sarony" (read 19 Dec 2026); quotes from the episode transcripts.
+  "napoleon-sarony": {
+    born: "1821",
+    died: "1896",
+    diedLine: "Died 9 November 1896, aged 75",
+    first: "Sarony",
+    story:
+      "The Union Square portrait photographer of the 1800s, the Mark Seliger of his time as Elyssa Maxx Goodman puts it. He took the famous photos of Oscar Wilde and of Ella Wesner.",
+    timeline: [
+      ["1821", "Born on 9 March in Quebec"],
+      ["1866", "Opens his studio in New York"],
+      ["1882", "Photographs Oscar Wilde"],
+      ["1896", "Dies on 9 November in New York, aged 75"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [],
+  },
+  // j-edgar-hoover - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia "J. Edgar Hoover" (read 19 Dec 2026); quotes from the episode transcripts.
+  "j-edgar-hoover": {
+    born: "1895",
+    died: "1972",
+    diedLine: "Died 2 May 1972, aged 77",
+    first: "Hoover",
+    story:
+      "The first director of the FBI, from 1935 to 1972. James St. James links the Lavender Scare, which wiped drag out of the clubs, to him and Roy Cohn.",
+    timeline: [
+      ["1895", "Born on 1 January in Washington"],
+      ["1935", "First director of the FBI"],
+      ["1950s", "The Lavender Scare"],
+      ["1972", "Dies on 2 May in Washington, aged 77"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [
+      { episode: "s04e11", who: "James St. James", time: "00:24:12", context: "The Lavender Scare", quote: "There was the pansy craze of the 20s and 30s, but then there was the lavender scare that comes with J. Edgar Hoover." },
+    ],
+  },
+  // don-rickles - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia "Don Rickles" (read 19 Dec 2026); quotes from the episode transcripts.
+  "don-rickles": {
+    born: "1926",
+    died: "2017",
+    diedLine: "Died 6 April 2017, aged 90",
+    story:
+      "The insult comic. Gene Malin's act was even more like a Don Rickles, Elyssa Maxx Goodman says.",
+    timeline: [
+      ["1926", "Born on 8 May in Queens"],
+      ["1950s", "His insult act in Las Vegas"],
+      ["2017", "Dies on 6 April in Beverly Hills, aged 90"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [
+      { episode: "s04e11", who: "Elyssa Maxx Goodman", time: "00:27:11", context: "Gene Malin", quote: "It's even more like a Don Rickles, you know." },
+    ],
+  },
+  // sepia-gloria-swanson - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia (read 19 Dec 2026); Zagria blog "Gloria Swanson (1906-1940) performer"; quotes from the episode transcripts.
+  "sepia-gloria-swanson": {
+    born: "1906",
+    died: "1940",
+    diedLine: "Died 1940, aged 33",
+    first: "Gloria",
+    story:
+      "A performer who called herself the Sepia Gloria Swanson and lived as a woman. She won prizes at the Chicago balls in the 1920s, then headlined at the Theatrical Grill and the Ubangi Club in Harlem.",
+    timeline: [
+      ["1906", "Born in Atlanta"],
+      ["1920s", "Prizes at the Chicago drag balls"],
+      ["1933", "Moves to Harlem; headlines the Theatrical Grill"],
+      ["1937", "The Ubangi Club closes"],
+      ["1940", "Dies, aged 33; over 200 people come to the funeral"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [],
+  },
+  // freddie-mercury - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia (read 19 Dec 2026); Wikipedia "Freddie Mercury"; quotes from the episode transcripts.
+  "freddie-mercury": {
+    born: "1946",
+    died: "1991",
+    diedLine: "Died 24 November 1991 in London, aged 45",
+    first: "Freddie",
+    story:
+      "The singer of Queen. Before the band made it, he ran the stall opposite Nell Campbell's at Kensington Market, in tight bright trousers, talking about his band.",
+    timeline: [
+      ["1946", "Born on 5 September in Zanzibar"],
+      ["1970", "Starts Queen; a stall at Kensington Market"],
+      ["1975", "Bohemian Rhapsody"],
+      ["1991", "Dies on 24 November in London, aged 45"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [
+      { episode: "s05e01", who: "Nell Campbell", time: "00:03:23", context: "Kensington Market", quote: "I got this job selling frocks in Kensington Market. And there was this hilarious queen ... who had the stall opposite and he used to wear such tight trousers in bright colours usually. And we would natter away and he kept banging on about his band." },
+    ],
+  },
+  // ruby-keeler - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia (read 19 Dec 2026); Wikipedia "Ruby Keeler"; quotes from the episode transcripts.
+  "ruby-keeler": {
+    born: "1909",
+    died: "1993",
+    diedLine: "Died 28 February 1993 in California, aged 83",
+    first: "Ruby",
+    story:
+      "The tap-dancing star of 42nd Street. Nell Campbell did a Ruby Keeler look as Columbia in The Rocky Horror Picture Show.",
+    timeline: [
+      ["1909", "Born on 25 August in Canada"],
+      ["1933", "42nd Street"],
+      ["1971", "Back on Broadway in No, No, Nanette"],
+      ["1993", "Dies on 28 February, aged 83"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [
+      { episode: "s05e01", who: "James St. James", time: "00:08:39", context: "Rocky Horror", quote: "The look of Rocky Horror, of all the actors in it, you said that you were doing like a Ruby Keeler thing." },
+    ],
+  },
+  // amy-winehouse - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia (read 19 Dec 2026); Wikipedia "Amy Winehouse"; quotes from the episode transcripts.
+  "amy-winehouse": {
+    born: "1983",
+    died: "2011",
+    diedLine: "Died 23 July 2011 in London, aged 27",
+    first: "Amy",
+    story:
+      "The singer of Back to Black. She was Jodie Harsh's best friend in the Camden years; they lived close and were always at each other's houses.",
+    timeline: [
+      ["1983", "Born on 14 September in London"],
+      ["2003", "Frank"],
+      ["2006", "Back to Black"],
+      ["2000s", "Camden, with Jodie Harsh"],
+      ["2011", "Dies on 23 July in London, aged 27"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [
+      { episode: "s05e02", who: "Jodie Harsh", time: "00:38:57", context: "In Camden", quote: "And I actually lived quite close to her as well. So we'd see each other all the time." },
+      { episode: "s05e02", who: "Jodie Harsh", time: "00:40:47", context: "Who she was", quote: "Yeah, very sweet, very caring." },
+    ],
+  },
 };
 
 // Lisa, 5 Nov 2026: never more than 2 quotes from the same person on one In memoriam page.
