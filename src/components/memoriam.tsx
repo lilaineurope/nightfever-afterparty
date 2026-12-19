@@ -1,4 +1,4 @@
-import { EpisodeMentions } from "@/components/episode-mentions";
+import { EpisodeMentions, refRows } from "@/components/episode-mentions";
 import type { Ref } from "@/data/entities";
 import { useState, type ReactNode } from "react";
 import { LevelList } from "@/components/level-columns";
@@ -97,7 +97,7 @@ export function MemoriamSections({ m, name, faces, side, polaroid, official, wor
       )}
       {/* The episodes right under the quotes (Lisa, 19 Dec 2026, Jean-Michel Basquiat: "logically, in the episodes should be
           underneath the quotes"), as a two-column list with each guest's polaroid. */}
-      {refs.length > 0 && <EpisodeMentions refs={refs} self={name} />}
+      {refs.length > 0 && <EpisodeMentions rows={refRows(refs)} self={name} />}
 
       <section className="grid gap-8 rounded-2xl border-2 border-[#111] bg-card p-6 shadow-[6px_7px_0_#111] md:grid-cols-2">
         {/* Level columns (Lisa, 12 Dec 2026, Haoui Montaug; 13 Dec 2026, Keith Haring): the story stays top left and every other

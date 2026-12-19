@@ -1,3 +1,4 @@
+import { EpisodeMentions } from "@/components/episode-mentions";
 import { useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { Timestamp } from "@/components/episode-player";
@@ -67,33 +68,10 @@ export function SaidWall({ items: all0, name, id }: { items: SaidBox[]; name: st
  *  the episode in pink (to that AFTERPARTY), what was said, and the yellow ▶ time code - in place of a quote box. */
 export function OnTheShowList({ items, name, bare = false }: { items: SaidBox[]; name: string; bare?: boolean }) {
   if (items.length === 0) return null;
+  // The same two-column list with guest polaroids as "In the episodes" (Lisa, 19 Dec 2026: "all pages apply").
   return (
     <div className={bare ? "mx-auto mt-8 max-w-5xl" : "mx-auto mt-14 max-w-5xl"}>
-      {!bare && <h3 className={`${h} text-center`}>Also on the show</h3>}
-      <ul className="mt-6 grid gap-x-10 gap-y-4 md:grid-cols-2">
-        {items.map((q, i) => {
-          const ep = episodeById(q.episode);
-          return (
-            <li key={`${q.episode}-${q.time}-${i}`} className="border-l-2 border-pink pl-3 text-sm leading-relaxed text-[#111]">
-              <Link to={episodePath(ep.id)} className="font-semibold text-pink hover:underline">
-                {q.code} · {ep.guest}
-              </Link>
-              {q.mentions && q.mentions > 1 ? <span className="text-[#6b6460]"> · {q.mentions} mentions</span> : null}
-              {q.time && q.time !== "On camera" && (
-                <>
-                  {" "}
-                  <Timestamp episodeId={q.episode} time={q.time} />
-                </>
-              )}
-              {q.context && (
-                <span className="mt-1 block">
-                  <EntityText text={q.context} self={name} episodeId={q.episode} />
-                </span>
-              )}
-            </li>
-          );
-        })}
-      </ul>
+      <EpisodeMentions rows={items.map((q) => ({ episode: q.episode, time: q.time, context: q.context }))} self={name} heading={bare ? null : "Also on the show"} />
     </div>
   );
 }
