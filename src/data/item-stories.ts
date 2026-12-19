@@ -45,6 +45,148 @@ export type ItemStory = {
 // afterparty guests ... and to all future episodes"): scripts/item-stories-auto.py writes item-stories-auto.json from the
 // work's Wikipedia page and Wikidata credits. A story written here by hand always wins.
 const HAND: Record<string, ItemStory> = {
+  // In memoriam story-name pages, roll-out catch-up 19 Dec 2026 (Lisa 19 Dec 2026: the roll-out for every new page; rule 6:
+  // a work without a page gets one). Facts from Wikipedia (The Blank Generation (1976 film); The Foreigner (1978 film);
+  // Battle of Versailles fashion show; All That Jazz (film); Helmut Newton: The Bad and the Beautiful; The Honeymooners; The
+  // Hustler (film); Smokey and the Bandit; More Songs About Buildings and Food; Around the World in 80 Days (1956 film)).
+  // Trailers and clips oEmbed-checked.
+  "blank-generation": {
+    intro: "Amos Poe and Ivan Kral's film of the bands of the Bowery in 1975 and 1976: Patti Smith, Television, the Ramones, Blondie, Talking Heads and the Heartbreakers, shot silent in black and white with their records laid over it.",
+    film: { id: "opXVzfgaI8s", title: "Blank Generation film 1976 by Ivan Kral", channel: "Blank Generation" },
+    reviews: [],
+    facts: [
+      { label: "Out", value: "1976" },
+      { label: "Directed by", value: "Amos Poe and Ivan Kral" },
+    ],
+    inItLabel: "Made by",
+    inIt: [{ name: "Amos Poe" }, { name: "Ivan Kral", note: "Made it with him" }, { name: "Patti Smith", note: "On film" }, { name: "Television", note: "On film" }, { name: "Debbie Harry", note: "On film, with Blondie" }],
+    since: [],
+    sources: ["Wikipedia: The Blank Generation (1976 film)", "Wikipedia: Amos Poe", "Our Library publications (no reviews or mentions yet)"],
+  },
+  foreigner: {
+    intro: "Amos Poe's downtown spy film: a man arrives in New York and walks into trouble in the clubs of the Bowery. Debbie Harry sings in it, and Eric Mitchell plays the stranger.",
+    film: { id: "PxnsT6cYDYk", title: "The Foreigner film 1978 by Amos Poe", channel: "Blank Generation" },
+    reviews: [],
+    facts: [
+      { label: "Out", value: "1978" },
+      { label: "Directed by", value: "Amos Poe" },
+      { label: "Written by", value: "Amos Poe" },
+    ],
+    inItLabel: "Made by",
+    inIt: [{ name: "Amos Poe", note: "Wrote and directed it" }, { name: "Eric Mitchell", note: "The stranger" }, { name: "Debbie Harry", note: "Sings in it" }],
+    since: [],
+    sources: ["Wikipedia: The Foreigner (1978 film)", "Wikipedia: Amos Poe", "Our Library publications (no reviews or mentions yet)"],
+  },
+  "battle-of-versailles": {
+    intro: "The night of 28 November 1973 when five American designers showed beside five French couturiers at the Palace of Versailles, to raise money for its repair. Halston, Bill Blass, Oscar de la Renta, Anne Klein and Stephen Burrows, with Liza Minnelli singing and a line of Black models, took the night.",
+    film: { id: "ZCJfyBBHClo", title: "Versailles '73 Trailer", channel: "mount vernon film festival" },
+    reviews: [],
+    facts: [
+      { label: "When", value: "28 November 1973" },
+      { label: "Where", value: "The Palace of Versailles, France" },
+      { label: "Put on by", value: "Eleanor Lambert and Gérald van der Kemp" },
+      { label: "The French side", value: "Yves Saint Laurent, Hubert de Givenchy, Pierre Cardin, Emanuel Ungaro and Marc Bohan for Dior" },
+    ],
+    inItLabel: "The American designers",
+    inIt: [{ name: "Halston" }, { name: "Bill Blass" }, { name: "Oscar de la Renta" }, { name: "Anne Klein" }, { name: "Stephen Burrows" }, { name: "Liza Minnelli", note: "Sang" }],
+    since: [],
+    sources: ["Wikipedia: Battle of Versailles fashion show", "Wikipedia: Anne Klein", "Our Library publications (no reviews or mentions yet)"],
+  },
+  "all-that-jazz": {
+    intro: "Bob Fosse's film about himself: a Broadway director worn down by work and love, who rehearses his own death as a musical number. Roy Scheider plays him. It shared the Palme d'Or at Cannes in 1980.",
+    film: { id: "8_aIhkKlrwk", title: "#TBT Trailer | All That Jazz", channel: "20th Century Studios" },
+    reviews: [],
+    facts: [
+      { label: "Out", value: "December 1979" },
+      { label: "Directed by", value: "Bob Fosse" },
+      { label: "Written by", value: "Robert Alan Aurthur and Bob Fosse" },
+    ],
+    inItLabel: "Made by",
+    inIt: [{ name: "Bob Fosse", note: "Directed and co-wrote it" }, { name: "Roy Scheider", note: "Joe Gideon, the Fosse figure" }],
+    since: [],
+    sources: ["Wikipedia: All That Jazz (film)", "Wikipedia: Bob Fosse", "Our Library publications (no reviews or mentions yet)"],
+  },
+  "helmut-newton-the-bad-and-the-beautiful": {
+    intro: "Gero von Boehm's documentary about Helmut Newton, told mostly by the women in front of his camera, among them Grace Jones, Charlotte Rampling, Isabella Rossellini, Claudia Schiffer and Anna Wintour.",
+    film: { id: "mWTZbT_cebY", title: "Helmut Newton: The Bad and the Beautiful - Trailer", channel: "DocPlay" },
+    reviews: [],
+    facts: [
+      { label: "Out", value: "2020" },
+      { label: "Directed by", value: "Gero von Boehm" },
+    ],
+    inItLabel: "About",
+    inIt: [{ name: "Helmut Newton" }, { name: "Grace Jones", note: "Talks about him" }, { name: "Anna Wintour", note: "Talks about him" }],
+    since: [],
+    sources: ["Wikipedia: Helmut Newton: The Bad and the Beautiful", "Wikipedia: Helmut Newton", "Our Library publications (no reviews or mentions yet)"],
+  },
+  honeymooners: {
+    intro: "Jackie Gleason's sitcom about Ralph Kramden, a Brooklyn bus driver with big schemes, his wife Alice and his neighbour Ed Norton. It ran one season of 39 episodes and has been on television ever since.",
+    reviews: [],
+    facts: [
+      { label: "Created by", value: "Jackie Gleason" },
+      { label: "Network", value: "CBS" },
+      { label: "On the air", value: "1 October 1955 to 22 September 1956" },
+    ],
+    inItLabel: "Made by",
+    inIt: [{ name: "Jackie Gleason", note: "Created it; Ralph Kramden" }, { name: "Art Carney", note: "Ed Norton" }, { name: "Audrey Meadows", note: "Alice Kramden" }],
+    since: [],
+    sources: ["Wikipedia: The Honeymooners", "Wikipedia: Jackie Gleason", "Our Library publications (no reviews or mentions yet)"],
+  },
+  "hustler-1961-film": {
+    intro: "Robert Rossen's film of pool halls and losers: Paul Newman is Fast Eddie Felson, who wants to beat Minnesota Fats, played by Jackie Gleason, at straight pool.",
+    film: { id: "KND8JCBtkbY", title: "#TBT Trailer | The Hustler", channel: "20th Century Studios" },
+    reviews: [],
+    facts: [
+      { label: "Out", value: "September 1961 (20th Century Fox)" },
+      { label: "Directed by", value: "Robert Rossen" },
+      { label: "Written by", value: "Sidney Carroll and Robert Rossen, from Walter Tevis's novel" },
+    ],
+    inItLabel: "Made by",
+    inIt: [{ name: "Robert Rossen", note: "Directed it" }, { name: "Paul Newman", note: "Fast Eddie Felson" }, { name: "Jackie Gleason", note: "Minnesota Fats" }],
+    since: [],
+    sources: ["Wikipedia: The Hustler (film)", "Wikipedia: Jackie Gleason", "Our Library publications (no reviews or mentions yet)"],
+  },
+  "smokey-and-the-bandit": {
+    intro: "Hal Needham's car-chase comedy: Burt Reynolds runs a truckload of beer from Texas to Georgia, and Jackie Gleason's Sheriff Buford T. Justice chases him all the way.",
+    film: { id: "IzMpOvKxXdM", title: "Smokey and the Bandit (1977) Official Trailer", channel: "Rotten Tomatoes Classic Trailers" },
+    reviews: [],
+    facts: [
+      { label: "Out", value: "May 1977 (Universal)" },
+      { label: "Directed by", value: "Hal Needham" },
+    ],
+    inItLabel: "Made by",
+    inIt: [{ name: "Hal Needham", note: "Directed it" }, { name: "Burt Reynolds", note: "The Bandit" }, { name: "Sally Field" }, { name: "Jackie Gleason", note: "Sheriff Buford T. Justice" }],
+    since: [],
+    sources: ["Wikipedia: Smokey and the Bandit", "Wikipedia: Jackie Gleason", "Our Library publications (no reviews or mentions yet)"],
+  },
+  "talking-heads-more-songs-about-buildings-and-food": {
+    intro: "Talking Heads' second album, the first made with Brian Eno, with their cover of Al Green's Take Me to the River. The cover is a grid of hundreds of Polaroids of the four of them, shot by Jimmy De Sana.",
+    reviews: [],
+    facts: [
+      { label: "Out", value: "July 1978 (Sire)" },
+      { label: "Produced by", value: "Brian Eno and Talking Heads" },
+      { label: "Band", value: "David Byrne, Chris Frantz, Tina Weymouth, Jerry Harrison" },
+      { label: "Cover", value: "Jimmy De Sana" },
+    ],
+    inItLabel: "Made by",
+    inIt: [{ name: "Talking Heads" }, { name: "David Byrne" }, { name: "Brian Eno", note: "Produced it" }, { name: "Jimmy De Sana", note: "Shot the cover" }],
+    since: [],
+    sources: ["Wikipedia: More Songs About Buildings and Food", "Wikipedia: Jimmy DeSana", "Our Library publications (no reviews or mentions yet)"],
+  },
+  "around-the-world-in-80-days": {
+    intro: "Michael Todd's film of Jules Verne's novel, shot in his own widescreen Todd-AO, with David Niven as Phileas Fogg, Cantinflas as Passepartout and dozens of stars in small parts. It won the Oscar for Best Picture.",
+    film: { id: "vjiCO8k6Jhg", title: "Around the World In 80 Days (1956) Official Trailer", channel: "Rotten Tomatoes Classic Trailers" },
+    reviews: [],
+    facts: [
+      { label: "Out", value: "October 1956 (United Artists)" },
+      { label: "Directed by", value: "Michael Anderson" },
+      { label: "Produced by", value: "Michael Todd" },
+    ],
+    inItLabel: "Made by",
+    inIt: [{ name: "Michael Todd", note: "Produced it" }, { name: "David Niven", note: "Phileas Fogg" }, { name: "Shirley MacLaine", note: "Princess Aouda" }],
+    since: [],
+    sources: ["Wikipedia: Around the World in 80 Days (1956 film)", "Wikipedia: Michael Todd", "Our Library publications (no reviews or mentions yet)"],
+  },
   // In memoriam roll-out catch-up, run 1 (Lisa, 19 Dec 2026: "do the roll out for new people by default. real people and in
   // memoriam"): the works of In memoriam batch 1 that had no page. Facts from Wikipedia (each work's own article and the
   // person's), videos checked embeddable (YouTube oEmbed) on 19 Dec 2026.
@@ -4013,6 +4155,132 @@ const HAND: Record<string, ItemStory> = {
     inIt: [],
     since: [],
     sources: ["TV Guide: The Strange History of Don't Ask, Don't Tell, full cast and crew", "Gabriel Rotello's own site (TV productions)", "Our Library publications (no reviews or mentions yet)"],
+  },
+  // Story-name pages batch 7, 19 Dec 2026 (full roll-out at creation, Lisa 19 Dec 2026; rule 6: a work without a page gets one).
+  // Facts from Wikipedia (Marquee Moon; Willi Smith; School Daze; Koch (film); I Love Lucy; My So-Called Life; Star Trek:
+  // Discovery; Michael Chow (restaurateur)) and Cooper Hewitt's own upload of Expedition. Trailers and clips oEmbed-checked.
+  "television-marquee-moon": {
+    intro: "Television's first album, made of the songs Tom Verlaine and the band had played at CBGB. The title song runs ten minutes, two guitars talking over each other.",
+    film: { id: "avXG_euFZkA", title: "Television - Marquee Moon, live at CBGB, 18 February 1976", channel: "Barry Stock" },
+    reviews: [],
+    facts: [
+      { label: "Out", value: "February 1977 (Elektra)" },
+      { label: "Band", value: "Tom Verlaine, Richard Lloyd, Fred Smith, Billy Ficca" },
+    ],
+    inItLabel: "Made by",
+    inIt: [{ name: "Television" }, { name: "Tom Verlaine", note: "Wrote and sang it" }],
+    since: [],
+    sources: ["Wikipedia: Marquee Moon", "Wikipedia: Tom Verlaine", "Our Library publications (no reviews or mentions yet)"],
+  },
+  expedition: {
+    intro: "Willi Smith's short film for WilliWear, shot in Senegal with the photographer Max Vadukul: the clothes of his Spring 1986 collection out in the street and the desert.",
+    film: { id: "0H7Kqhc5KVQ", title: "Viewing of WilliWear Spring 1986 Expedition Film", channel: "Cooper Hewitt" },
+    reviews: [],
+    facts: [
+      { label: "Out", value: "1985" },
+      { label: "Made by", value: "Willi Smith and Max Vadukul" },
+      { label: "Filmed in", value: "Senegal" },
+    ],
+    inItLabel: "Made by",
+    inIt: [{ name: "Willi Smith" }, { name: "Max Vadukul", note: "Made it with him" }],
+    since: [],
+    sources: ["Wikipedia: Willi Smith", "Cooper Hewitt on YouTube", "Our Library publications (no reviews or mentions yet)"],
+  },
+  "school-daze": {
+    intro: "Spike Lee's musical about a homecoming weekend at a Black college in Atlanta. Willi Smith designed the homecoming court's costumes, one of the last things he made.",
+    reviews: [],
+    facts: [
+      { label: "Out", value: "1988 (Columbia Pictures)" },
+      { label: "Directed by", value: "Spike Lee" },
+      { label: "Written by", value: "Spike Lee" },
+    ],
+    inItLabel: "Made by",
+    inIt: [{ name: "Spike Lee", note: "Wrote and directed it" }, { name: "Willi Smith", note: "The homecoming court's costumes" }],
+    since: [],
+    sources: ["Wikipedia: School Daze", "Wikipedia: Willi Smith", "Our Library publications (no reviews or mentions yet)"],
+  },
+  "willi-smith-street-couture": {
+    intro: "The Cooper Hewitt's first retrospective of Willi Smith, the designer who put street clothes on the runway. It opened on 13 March 2020 and closed the same day, when the pandemic shut New York's museums.",
+    reviews: [],
+    facts: [
+      { label: "Where", value: "Cooper Hewitt, Smithsonian Design Museum, New York" },
+      { label: "Opened", value: "13 March 2020 (planned to 25 October 2020)" },
+    ],
+    inItLabel: "About",
+    inIt: [{ name: "Willi Smith" }],
+    since: [],
+    sources: ["Wikipedia: Willi Smith", "Our Library publications (no reviews or mentions yet)"],
+  },
+  koch: {
+    intro: "Neil Barsky's documentary about Ed Koch's twelve years as mayor of New York. It opened in cinemas on 1 February 2013, the day he died.",
+    film: { id: "z-rgezvFzhA", title: "KOCH documentary trailer", channel: "ZeitgeistFilms" },
+    reviews: [],
+    facts: [
+      { label: "Directed by", value: "Neil Barsky" },
+      { label: "Out", value: "2012" },
+      { label: "First shown", value: "Hamptons International Film Festival, 8 October 2012" },
+      { label: "In cinemas", value: "1 February 2013 (Zeitgeist Films)" },
+    ],
+    inItLabel: "About",
+    inIt: [{ name: "Ed Koch" }],
+    since: [],
+    sources: ["Wikipedia: Ed Koch", "Our Library publications (no reviews or mentions yet)"],
+  },
+  "i-love-lucy": {
+    intro: "The CBS sitcom with Lucille Ball as Lucy Ricardo and Desi Arnaz as her bandleader husband Ricky, filmed before a live audience.",
+    film: { id: "lW0WHc8ZJwo", title: "Lucy and Ethel Order 700 Pounds of Beef!", channel: "I Love Lucy" },
+    reviews: [],
+    facts: [
+      { label: "Network", value: "CBS" },
+      { label: "On the air", value: "15 October 1951 to 6 May 1957" },
+      { label: "Created by", value: "Jess Oppenheimer, Madelyn Pugh and Bob Carroll Jr." },
+      { label: "Studio", value: "Desilu, Lucille Ball and Desi Arnaz's company" },
+    ],
+    inItLabel: "In it",
+    inIt: [{ name: "Lucille Ball", note: "Lucy Ricardo" }, { name: "Desi Arnaz", note: "Ricky Ricardo" }],
+    since: [],
+    sources: ["Wikipedia: Lucille Ball", "Wikipedia: I Love Lucy", "Our Library publications (no reviews or mentions yet)"],
+  },
+  "my-so-called-life": {
+    intro: "The one-season ABC drama about fifteen-year-old Angela Chase. Wilson Cruz played her friend Rickie Vasquez, one of the first openly gay teenagers in a regular part on American TV.",
+    film: { id: "r2Ofz1PcicE", title: "The Scene In \"My So Called Life\" That Became A \"Healing\" Experience For Wilson Cruz", channel: "BUILD Series" },
+    reviews: [],
+    facts: [
+      { label: "Created by", value: "Winnie Holzman" },
+      { label: "Network", value: "ABC" },
+      { label: "On the air", value: "1994 to 1995, 19 episodes" },
+    ],
+    inItLabel: "In it",
+    inIt: [{ name: "Wilson Cruz", note: "Rickie Vasquez" }],
+    since: [],
+    sources: ["Wikipedia: Wilson Cruz", "Wikipedia: My So-Called Life", "Our Library publications (no reviews or mentions yet)"],
+  },
+  "star-trek-discovery": {
+    intro: "The Star Trek series in which Wilson Cruz played Dr. Hugh Culber, the ship's doctor, one half of the franchise's first gay couple in a regular part.",
+    film: { id: "xKnokkCEqnU", title: "Wilson Cruz - Star Trek Discovery's Pioneering Gay Latino Actor", channel: "LatiNation" },
+    reviews: [],
+    facts: [
+      { label: "Created by", value: "Bryan Fuller and Alex Kurtzman" },
+      { label: "Network", value: "Paramount+ (first CBS All Access)" },
+      { label: "On the air", value: "2017 to 2024" },
+    ],
+    inItLabel: "In it",
+    inIt: [{ name: "Wilson Cruz", note: "Dr. Hugh Culber" }],
+    since: [],
+    sources: ["Wikipedia: Wilson Cruz", "Wikipedia: Star Trek: Discovery", "Our Library publications (no reviews or mentions yet)"],
+  },
+  "aka-mr-chow": {
+    intro: "The HBO film about Michael Chow: the Shanghai boy sent to school in England, the restaurants in London, Beverly Hills and New York, and the painter he went back to being.",
+    film: { id: "rPH2pxLx8IQ", title: "a.k.a Mr. Chow | Official Trailer | HBO", channel: "HBO" },
+    reviews: [],
+    facts: [
+      { label: "Out", value: "2023" },
+      { label: "Network", value: "HBO" },
+    ],
+    inItLabel: "About",
+    inIt: [{ name: "Michael Chow" }],
+    since: [],
+    sources: ["Wikipedia: Michael Chow (restaurateur)", "HBO on YouTube", "Our Library publications (no reviews or mentions yet)"],
   },
 };
 

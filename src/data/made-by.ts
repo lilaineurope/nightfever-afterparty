@@ -686,6 +686,23 @@ const RUN_19DEC_C: [string, string, MadeRole, number?][] = [
 ];
 for (const [who, work, role, year] of RUN_19DEC_C) (MADE_BY[work] ??= []).push(m(who, role, year));
 
+
+// Story-name pages batch 7, 19 Dec 2026 (full roll-out at creation, Lisa 19 Dec 2026): their work in pieces that have a page.
+// Sources: Wikipedia (Tom Verlaine; Willi Smith; Wilson Cruz), RBMA 2019 + DJ History 2024 (Tony Smith: Xenon 1979-1982, the
+// Limelight, the Palladium with Jellybean), our Leigh Bowery page (Minty 1993, the birth at Kinky Gerlinky 1990), our
+// Limelight page (Willi Smith's show, 29 Aug 1984), Wikipedia "Mr Chow" (London 1968).
+const RUN_STORY_19DEC: [string, string, MadeRole, number?][] = [
+  ["Tom Verlaine", "Television", "Sang, played guitar and wrote the songs; started it with Richard Hell", 1973],
+  ["Tony Smith", "Xenon", "Resident DJ to 1982, hired the day after his audition mix", 1979],
+  ["Tony Smith", "Limelight", "DJ there after Xenon"],
+  ["Tony Smith", "Palladium", "Played there with Jellybean Benitez, his last club"],
+  ["Willi Smith", "Limelight", "Showed his Fashionable Fast-Food Uniforms there", 1984],
+  ["Wilson Cruz", "Party Monster", "Played Angel Melendez", 2003],
+  ["Nicola Bateman", "Minty", "In the band with Leigh Bowery, Richard Torry and Matthew Glamorre", 1993],
+  ["Nicola Bateman", "Kinky Gerlinky", "Born on stage out of Leigh Bowery's costume", 1990],
+];
+for (const [who, work, role, year] of RUN_STORY_19DEC) (MADE_BY[work] ??= []).push(m(who, role, year));
+(MADE_BY["Mr Chow"] ??= []).push(place("Michael Chow", "Opened it in Knightsbridge; then Beverly Hills and New York", 1968));
 // In memoriam roll-out catch-up, run 1 (Lisa 19 Dec 2026): work of In memoriam batch 1 on cards that already exist.
 // Wikipedia (Leee Black Childers: stage manager and photographer of Warhol's Pork at the Roundhouse, London; MainMan, Bowie's
 // Ziggy Stardust tour photographer; tour manager for Johnny Thunders. Bert Savoy: The Greenwich Village Follies of 1920, with
@@ -964,6 +981,26 @@ const RUN_10DEC: [string, string, MadeRole, number?][] = [
 ];
 for (const [who, work, role, year] of RUN_10DEC) (MADE_BY[work] ??= []).push(m(who, role, year));
 
+// In memoriam story-name pages, roll-out catch-up 19 Dec 2026 (Lisa 19 Dec 2026: "do them now", the roll-out for every new
+// page): their work in pieces that already have a page. Sources: Wikipedia (Olivier Coquelin; Amos Poe; Bob Fosse; C. Z.
+// Guest; Charles Wrightsman; Helmut Newton; Jean Stein; Jonathan Larson; Monte Proser; Copacabana (nightclub)), and our own
+// pages (Michael Todd Room at the Palladium; the World).
+const RUN_MEMORIAM_19DEC: [string, string, MadeRole, number?][] = [
+  ["Amos Poe", "CBGB", "Filmed its bands for The Blank Generation", 1976],
+  ["Bob Fosse", "Sweet Charity", "Directed and choreographed it, his first film", 1969],
+  ["Bob Fosse", "Cabaret", "Directed it: the Oscar for Best Director", 1972],
+  ["C. Z. Guest", "New York Post", "Wrote its gardening column", 1976],
+  ["Helmut Newton", "Vogue magazine", "Photographer, for British then French Vogue", 1957],
+  ["Jean Stein", "Edie: An American Biography", "Wrote it, with George Plimpton", 1982],
+  ["Jonathan Larson", "Area", "Worked on Superbia in its projection booth", 1985],
+  ["Michael Todd", "Michael Todd Room", "The room is named after him: his seal was found in a desk drawer", 1985],
+];
+for (const [who, work, role, year] of RUN_MEMORIAM_19DEC) (MADE_BY[work] ??= []).push(m(who, role, year));
+(MADE_BY["Le Club"] ??= []).push(place("Olivier Coquelin", "Opened it on New Year's Eve, New York's first discotheque", 1960));
+(MADE_BY["Copacabana"] ??= []).push(place("Monte Proser", "Opened it by Central Park", 1940));
+(MADE_BY["The World"] ??= []).push(place("Steven Venizelos", "Co-owned it"));
+(MADE_BY["Metropolitan Museum of Art"] ??= []).push(place("Charles Wrightsman", "Gave it the Wrightsman Rooms, with Jayne Wrightsman"));
+
 /** Works by people on the site that no guest drops on the show, so they have no Library or A–Z card yet. Shown in the
  *  same box without a link, in the newsstand look (no "not on the show yet" label since 14 Dec 2026). Only works the person's own page already names. */
 export type OtherWork = {
@@ -980,6 +1017,77 @@ export type OtherWork = {
 };
 
 export const OTHER_WORKS: Record<string, OtherWork[]> = {
+  // In memoriam story-name pages, roll-out catch-up 19 Dec 2026 (Lisa 19 Dec 2026: the roll-out for every new page): work
+  // their pages name that has no page yet. Facts: Wikipedia (Olivier Coquelin; The Blank Generation (1976 film); The Foreigner
+  // (1978 film); Anne Klein; Battle of Versailles fashion show; Arthur Rimbaud; All That Jazz (film); Pippin (musical); C. Z.
+  // Guest; Henry Geldzahler and Christopher Scott; Helmut Newton; The Honeymooners; The Hustler (film); Smokey and the Bandit;
+  // Jean Stein; More Songs About Buildings and Food; Jimmy DeSana; Jonathan Larson; Kathy Acker; Max Ernst; Michael Todd;
+  // Around the World in 80 Days (1956 film); Norton Simon). Designed covers where no free picture of the real one was found.
+  "Olivier Coquelin": [
+    { title: "Cheetah", kind: "Club", role: "Opened it: three floors on Broadway, with Borden Stevenson", year: 1966 },
+    { title: "Hippopotamus", kind: "Club", role: "Opened it on East 54th Street", year: 1970 },
+  ],
+  "Amos Poe": [
+    { title: "The Blank Generation", kind: "Film", role: "Made it with Ivan Kral", year: 1976, card: "Film" },
+    { title: "The Foreigner (1978 film)", kind: "Film", role: "Wrote and directed it", year: 1978, card: "Film" },
+    { title: "Subway Riders", kind: "Film", role: "Wrote and directed it", year: 1981 },
+  ],
+  "Anne Klein": [
+    { title: "Anne Klein & Company", kind: "Fashion", role: "Founded it with Gunther Oppenheim", year: 1968 },
+    { title: "Battle of Versailles", kind: "Event", role: "One of the five American designers in the show", year: 1973, card: "Event" },
+  ],
+  "Arthur Rimbaud": [
+    { title: "A Season in Hell", kind: "Book", role: "Wrote it; printed in Brussels", year: 1873 },
+    { title: "Illuminations", kind: "Book", role: "Wrote them before he stopped writing; out in 1886", year: 1886 },
+  ],
+  "Bob Fosse": [
+    { title: "Pippin", kind: "Play", role: "Directed and choreographed it: two Tonys", year: 1972 },
+    { title: "All That Jazz", kind: "Film", role: "Directed and co-wrote it", year: 1979, card: "Film" },
+  ],
+  "C. Z. Guest": [
+    { title: "First Garden", kind: "Book", role: "Wrote it; drawings by Cecil Beaton", year: 1976 },
+    { title: "C. Z. Guest: American Style Icon", kind: "Book", role: "About her, by Susanna Salk", year: 2013 },
+  ],
+  "Christopher Scott": [
+    { title: "Henry Geldzahler and Christopher Scott", kind: "Art", role: "Stands in it, by David Hockney", year: 1969 },
+  ],
+  "Helmut Newton": [
+    { title: "White Women", kind: "Book", role: "His first book of photographs", year: 1976 },
+    { title: "Helmut Newton: The Bad and the Beautiful", kind: "Film", role: "About him, by Gero von Boehm", year: 2020, card: "Film" },
+  ],
+  "Jackie Gleason": [
+    { title: "The Honeymooners", kind: "TV", role: "Created it and played Ralph Kramden", year: 1955, card: "TV" },
+    { title: "The Hustler (1961 film)", kind: "Film", role: "Played Minnesota Fats", year: 1961, card: "Film" },
+    { title: "Smokey and the Bandit", kind: "Film", role: "Played Sheriff Buford T. Justice", year: 1977, card: "Film" },
+  ],
+  "Jean Stein": [
+    { title: "American Journey", kind: "Book", role: "Wrote it, with George Plimpton", year: 1970 },
+    { title: "Grand Street", kind: "Magazine", role: "Edited it", year: 1990 },
+    { title: "West of Eden", kind: "Book", role: "Wrote it", year: 2016 },
+  ],
+  "Jimmy De Sana": [
+    { title: "Talking Heads – More Songs About Buildings and Food", kind: "Music", role: "Shot the cover", year: 1978, card: "Music" },
+    { title: "Submission", kind: "Book", role: "His book, introduced by William S. Burroughs", year: 1979 },
+  ],
+  "Jonathan Larson": [
+    { title: "Superbia", kind: "Play", role: "Wrote it; a rock concert at the Village Gate", year: 1989 },
+    { title: "tick, tick... BOOM!", kind: "Play", role: "Wrote and performed it", year: 1991 },
+    { title: "Rent", kind: "Play", role: "Wrote it: the Pulitzer Prize for Drama", year: 1996 },
+  ],
+  "Kathy Acker": [
+    { title: "Blood and Guts in High School", kind: "Book", role: "Wrote it", year: 1984 },
+    { title: "Empire of the Senseless", kind: "Book", role: "Wrote it", year: 1988 },
+  ],
+  "Max Ernst": [
+    { title: "Two Children Are Threatened by a Nightingale", kind: "Art", role: "Painted it; now at MoMA", year: 1924 },
+  ],
+  "Michael Todd": [
+    { title: "The Hot Mikado", kind: "Play", role: "Produced it on Broadway", year: 1939 },
+    { title: "Around the World in 80 Days (1956 film)", kind: "Film", role: "Produced it: the Oscar for Best Picture", year: 1956, card: "Film" },
+  ],
+  "Norton Simon": [
+    { title: "Norton Simon Museum", kind: "Place", role: "His collection; the museum took his name", year: 1974 },
+  ],
   // In memoriam roll-out catch-up, run 1 (Lisa, 19 Dec 2026: "do the roll out for new people by default. real people and in
   // memoriam"): the work of In memoriam batch 1 that had no tile yet. Facts from Wikipedia (David Bowie, Space Oddity
   // (song), "Heroes" (David Bowie song), Ashes to Ashes (David Bowie song), Michael Jackson, Rock with You, Billie Jean,
@@ -1266,6 +1374,34 @@ export const OTHER_WORKS: Record<string, OtherWork[]> = {
   // LMNO with Stephen Starr 2021), Chandelier Creative, 10 Oct 2017 (List: lists only, with Lisa Ano and Derek Sanders),
   // Wikipedia "Broken (Nine Inch Nails EP)" + the band's own upload (Pinion and Help Me I Am in Hell "directed by Eric Goode
   // and Serge Becker") and IMVDb (Terrorvision's Oblivion, 1994, directed by Serge Becker and Eric Goode).
+  // Story-name pages batch 7, 19 Dec 2026 (full roll-out at creation, Lisa 19 Dec 2026): work their pages name that has no
+  // page yet. Facts: Wikipedia (Tom Verlaine; Putti's Pudding; Willi Smith; Ed Koch; Lucille Ball; Wilson Cruz; Michael Chow
+  // (restaurateur)). Designed covers: no free picture of the real ones.
+  "Tom Verlaine": [
+    { title: "Television – Marquee Moon", kind: "Music", role: "Wrote and sang it: the band's first album", year: 1977, card: "Music" },
+  ],
+  "Vittorio Scarpati": [
+    { title: "Putti's Pudding", kind: "Book", role: "His drawings from the hospital bed; Cookie Mueller's words", year: 1989 },
+  ],
+  "Willi Smith": [
+    { title: "WilliWear", kind: "Fashion", role: "Started it with Laurie Mallet and designed it", year: 1976 },
+    { title: "Expedition (WilliWear film)", kind: "Film", role: "Made it with Max Vadukul, in Senegal", year: 1985, card: "Film" },
+    { title: "School Daze", kind: "Film", role: "Designed the homecoming court's costumes", year: 1988, card: "Film" },
+    { title: "Willi Smith: Street Couture", kind: "Event", role: "His first retrospective, at the Cooper Hewitt", year: 2020, card: "Event" },
+  ],
+  "Ed Koch": [
+    { title: "Koch (2012 film)", kind: "Film", role: "About him: it opened the day he died", year: 2012, card: "Film" },
+  ],
+  "Lucille Ball": [
+    { title: "I Love Lucy", kind: "TV", role: "Starred in it as Lucy Ricardo, with Desi Arnaz", year: 1951, card: "TV" },
+  ],
+  "Wilson Cruz": [
+    { title: "My So-Called Life", kind: "TV", role: "Played Rickie Vasquez", year: 1994, card: "TV" },
+    { title: "Star Trek: Discovery", kind: "TV", role: "Played Dr. Hugh Culber", year: 2017, card: "TV" },
+  ],
+  "Michael Chow": [
+    { title: "AKA Mr. Chow", kind: "Film", role: "About him", year: 2023, card: "Film" },
+  ],
   "Serge Becker": [
     { title: "BC (Los Angeles)", kind: "Club", role: "Designed it with Eric Goode, André Balazs and Bret Witke", year: 1989 },
     { title: "Time Café and Fez", kind: "Place", role: "Designed them with Eric Goode", year: 1990 },

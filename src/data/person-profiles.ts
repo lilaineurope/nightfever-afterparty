@@ -5769,4 +5769,74 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
     workVideos: { "Beetlejuice": "po1HJbmow0g", "Batman": "dgC9Q0uhX70", "Edward Scissorhands": "TBHIO60whNw", "Dark Shadows (2012 film)": "V0STiYZh5QE" },
     said: [],
   },
+  // Story names without a page, batch 7 (19 Dec 2026), full roll-out at creation (Lisa, 19 Dec 2026). Wilson Cruz - Wikipedia
+  // "Wilson Cruz" (read 19 Dec 2026). Alive. Videos oEmbed-checked 19 Dec 2026; the Party Monster trailer is left out (living
+  // rule: crime). Named in our Angel Melendez story.
+  "wilson-cruz": {
+    story:
+      "The Brooklyn actor who was Rickie Vasquez on My So-Called Life, one of the first gay teenagers on American TV, and played Angel Melendez in Party Monster.",
+    timeline: [
+      ["1973", "Born in Brooklyn on 27 December"],
+      ["1994", "Rickie Vasquez on My So-Called Life"],
+      ["1997", "Joins GLAAD's board"],
+      ["1998", "Angel in Rent"],
+      ["2003", "Angel Melendez in Party Monster"],
+      ["2017", "Dr. Hugh Culber on Star Trek: Discovery, to 2024"],
+    ],
+    liftedUp: [],
+    rooms: ["New York"],
+    also: { heading: "Played", names: ["Andre Angel Melendez"] },
+    said: [],
+    videos: [
+      { id: "r2Ofz1PcicE", title: "Wilson Cruz on the My So-Called Life scene that healed him (BUILD Series)" },
+      { id: "xKnokkCEqnU", title: "Wilson Cruz, Star Trek: Discovery's gay Latino pioneer (LatiNation)" },
+    ],
+    workVideos: { "My So-Called Life": "r2Ofz1PcicE", "Star Trek: Discovery": "xKnokkCEqnU" },
+  },
+  // Nicola Bateman - Tate, "Nicola Bowery Rainbird on Leigh Bowery" (talk, 27 Jun 2025, read 19 Dec 2026); Minty and the birth
+  // from our Leigh Bowery page. Alive. Videos oEmbed-checked 19 Dec 2026. Named in our Leigh Bowery story.
+  "nicola-bateman": {
+    story:
+      "Leigh Bowery's collaborator and wife, who met him at Taboo in 1985. She was the baby in his birth performance and played in Minty; today, as Nicola Bowery Rainbird, she runs his estate and embroiders couture.",
+    timeline: [
+      ["1985", "Meets Leigh Bowery at Taboo"],
+      ["1990", "Born on stage out of Leigh's costume at Kinky Gerlinky"],
+      ["1993", "Minty, with Leigh, Richard Torry and Matthew Glamorre"],
+      ["1994", "Marries Leigh on 13 May; after his death she runs the Estate of Leigh Bowery"],
+      ["2025", "Co-curates Leigh Bowery! at Tate Modern"],
+    ],
+    liftedUp: [],
+    rooms: ["Taboo", "Kinky Gerlinky", "London"],
+    also: { heading: "Married to", names: ["Leigh Bowery", "Lucian Freud"] },
+    said: [],
+    videos: [
+      { id: "r9GBO7i-6GI", title: "Minty - That's Nice (video)", kind: "Music video" },
+      { id: "yFsRAvbKuHw", title: "Leigh Bowery and Minty on Naked City" },
+    ],
+    workVideos: { Minty: "r9GBO7i-6GI" },
+  },
+  // Michael Chow - Wikipedia "Michael Chow (restaurateur)" and "Mr Chow" (read 19 Dec 2026). Alive. Videos oEmbed-checked 19 Dec
+  // 2026: HBO's trailer and RADII's film of his paintings. Named in our Tina Chow story.
+  "michael-chow": {
+    story:
+      "The Shanghai-born restaurateur behind Mr Chow, in London from 1968, then Beverly Hills and New York, where Warhol, Basquiat, Haring and Madonna came to dinner. Tina Chow was his wife and its hostess.",
+    timeline: [
+      ["1939", "Born Zhou Yinghua in Shanghai on 7 March"],
+      ["1968", "Opens Mr Chow in Knightsbridge, London"],
+      ["1972", "Marries Tina Lutz: Tina Chow"],
+      ["1974", "Mr Chow in Beverly Hills"],
+      ["1979", "Mr Chow on 57th Street, New York"],
+      ["2011", "Goes back to painting"],
+      ["2023", "AKA Mr. Chow, a film about him, on HBO"],
+    ],
+    liftedUp: [],
+    rooms: ["Mr Chow", "London"],
+    also: { heading: "At his tables", names: ["Tina Chow", "Andy Warhol", "Jean-Michel Basquiat", "Keith Haring"] },
+    said: [],
+    videos: [
+      { id: "rPH2pxLx8IQ", title: "AKA Mr. Chow - official trailer (HBO)" },
+      { id: "roA5Kn2cmxI", title: "A Feast for the Senses: the art of Michael Chow (RADII)" },
+    ],
+    workVideos: { "AKA Mr. Chow": "rPH2pxLx8IQ" },
+  },
 };

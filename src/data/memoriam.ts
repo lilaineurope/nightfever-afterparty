@@ -4564,7 +4564,7 @@ export const MEMORIAM: Record<string, Memoriam> = {
       ["1964", "The star of Warhol's film Henry Geldzahler"],
       ["1966", "Picks the American artists for the Venice Biennale"],
       ["1969", "His big Met show, New York Painting and Sculpture: 1940-1970; Hockney paints him with Christopher Scott"],
-      ["Late 1970s", "New York City's Commissioner of Cultural Affairs under Mayor Koch"],
+      ["Late 1970s", "New York City's Commissioner of Cultural Affairs under Mayor Ed Koch"],
       ["1987", "At Warhol's memorial and the party after it"],
       ["1994", "Dies of liver cancer in Southampton, aged 59"],
     ],
@@ -5334,6 +5334,13 @@ export const MEMORIAM: Record<string, Memoriam> = {
     rooms: ["CBGB", "New York"],
     also: { heading: "In his films", names: ["Debbie Harry", "Patti Smith", "Television", "Terence Sellers"] },
     said: [],
+    // Videos: full roll-out catch-up, 19 Dec 2026 (Lisa 19 Dec: roll-out for every new page); oEmbed-checked embeddable.
+    videos: [
+      { id: "opXVzfgaI8s", title: "The Blank Generation (1976), by Amos Poe and Ivan Kral" },
+      { id: "PxnsT6cYDYk", title: "The Foreigner (1978), by Amos Poe" },
+      { id: "oXuFKiHX4DA", title: "Amos Poe picks film posters at Posteritati, for MUBI" },
+    ],
+    workVideos: { "The Blank Generation": "opXVzfgaI8s", "The Foreigner (1978 film)": "PxnsT6cYDYk" },
   },
   // Anne Klein - Wikipedia "Anne Klein (fashion designer)" (read 14 Dec 2026). Named in our Donna Karan story.
   "anne-klein": {
@@ -5357,6 +5364,9 @@ export const MEMORIAM: Record<string, Memoriam> = {
     rooms: ["Seventh Avenue"],
     also: { heading: "At Versailles with her", names: ["Halston", "Bill Blass", "Stephen Burrows"] },
     said: [],
+    // Videos: full roll-out catch-up, 19 Dec 2026 (Lisa 19 Dec: roll-out for every new page); oEmbed-checked embeddable.
+    videos: [{ id: "ZCJfyBBHClo", title: "Versailles '73: American Runway Revolution - trailer" }],
+    workVideos: { "Battle of Versailles": "ZCJfyBBHClo" },
   },
   // Aretha Franklin - Wikipedia "Aretha Franklin" (read 14 Dec 2026). Named in our David Cole story; A Deeper Love is on the
   // Boy Bar Jukebox (Jillian Jonas's 1994 songs), video id from there.
@@ -5426,6 +5436,12 @@ export const MEMORIAM: Record<string, Memoriam> = {
     rooms: ["Sweet Charity"],
     also: { heading: "Wrote about him", names: ["William A. Henry III", "Liza Minnelli"] },
     said: [],
+    // Videos: full roll-out catch-up, 19 Dec 2026 (Lisa 19 Dec: roll-out for every new page); oEmbed-checked embeddable.
+    videos: [
+      { id: "8_aIhkKlrwk", title: "All That Jazz (1979) - trailer" },
+      { id: "DVefT5RYM4A", title: "Bob Fosse on Liza Minnelli, Gwen Verdon and more, with Eileen Prose" },
+    ],
+    workVideos: { "All That Jazz": "8_aIhkKlrwk" },
   },
   // Bob Marley - Wikipedia "Bob Marley" (read 14 Dec 2026); the 1973 Max's shows from our Max's Kansas City Jukebox (source
   // A there), video id from there. Named in our Max's Kansas City story.
@@ -5476,6 +5492,9 @@ export const MEMORIAM: Record<string, Memoriam> = {
     said: [
       { episode: "s06e08", who: "William Norwich", time: "00:39:35", context: "On the women of the fashion books whose style lasted", quote: "So every one of these, we look back on in the fashion books, you know, these books of people's style, CZ Guest, great style." },
     ],
+    // Videos: full roll-out catch-up, 19 Dec 2026 (Lisa 19 Dec: roll-out for every new page); oEmbed-checked embeddable.
+    videos: [{ id: "qLWpw1Z-Q0g", title: "Susanna Salk on her book C. Z. Guest: American Style Icon (Rizzoli)" }],
+    workVideos: { "C. Z. Guest: American Style Icon": "qLWpw1Z-Q0g" },
   },
   // Charles Wrightsman - Wikipedia "Charles Wrightsman" (read 15 Dec 2026). Named in our Jayne Wrightsman story (her husband).
   "charles-wrightsman": {
@@ -5497,6 +5516,8 @@ export const MEMORIAM: Record<string, Memoriam> = {
     rooms: ["Metropolitan Museum of Art", "Palm Beach"],
     also: { heading: "His wife", names: ["Jayne Wrightsman"] },
     said: [],
+    // Videos: full roll-out catch-up, 19 Dec 2026 (Lisa 19 Dec: roll-out for every new page); oEmbed-checked embeddable.
+    videos: [{ id: "dRTfk3DxaAU", title: "The Wrightsmans and European Paintings, a scholars' day at the Met" }],
   },
   // Christopher Scott - Smithsonian Magazine, "Who were the couples that posed for David Hockney's famed double portraits"
   // (read 15 Dec 2026: an artist, central to the Ridiculous Theatrical Company, with Geldzahler more than a decade, died 2002,
@@ -5520,6 +5541,9 @@ export const MEMORIAM: Record<string, Memoriam> = {
     rooms: [],
     also: { heading: "In the painting", names: ["Henry Geldzahler", "David Hockney"] },
     said: [],
+    // Videos: full roll-out catch-up, 19 Dec 2026 (Lisa 19 Dec: roll-out for every new page); oEmbed-checked embeddable.
+    videos: [{ id: "AbO7wmhKA9U", title: "Hockney's Henry Geldzahler and Christopher Scott goes to auction (AP Archive)" }],
+    workVideos: { "Henry Geldzahler and Christopher Scott": "AbO7wmhKA9U" },
   },
   // Helmut Newton - Wikipedia "Helmut Newton" (read 15 Dec 2026). Named in our Tina Chow story (he photographed her).
   "helmut-newton": {
@@ -5542,6 +5566,9 @@ export const MEMORIAM: Record<string, Memoriam> = {
     rooms: ["Vogue"],
     also: { heading: "In front of his camera", names: ["Tina Chow"] },
     said: [],
+    // Videos: full roll-out catch-up, 19 Dec 2026 (Lisa 19 Dec: roll-out for every new page); oEmbed-checked embeddable.
+    videos: [{ id: "mWTZbT_cebY", title: "Helmut Newton: The Bad and the Beautiful - trailer" }],
+    workVideos: { "Helmut Newton: The Bad and the Beautiful": "mWTZbT_cebY" },
   },
   // Jackie Gleason - Wikipedia "Jackie Gleason" (read 15 Dec 2026). Named in our William A. Henry III story (The Great One,
   // his 1992 life of Gleason).
@@ -5550,12 +5577,12 @@ export const MEMORIAM: Record<string, Memoriam> = {
     died: "1987",
     diedLine: "Died 24 June 1987 in Florida, of cancer, aged 71",
     story:
-      "The Brooklyn comic everyone called the Great One: Ralph Kramden, the bus driver of The Honeymooners, and Minnesota Fats in The Hustler. William A. Henry III wrote his life, The Great One.",
+      "The Brooklyn comic everyone called the Great One: Ralph Kramden, the bus driver of The Honeymooners, and the pool shark Paul Newman takes on in The Hustler. William A. Henry III wrote his life, The Great One.",
     timeline: [
       ["1916", "Born in Brooklyn on 26 February"],
       ["1952", "The Jackie Gleason Show on CBS"],
       ["1955", "The Honeymooners, as the bus driver Ralph Kramden"],
-      ["1961", "Minnesota Fats in The Hustler, and an Oscar nomination"],
+      ["1961", "The pool shark Paul Newman takes on in The Hustler, and an Oscar nomination"],
       ["1977", "Sheriff Buford T. Justice in Smokey and the Bandit"],
       ["1987", "Dies in Florida on 24 June, aged 71"],
       ["1992", "William A. Henry III's The Great One"],
@@ -5564,6 +5591,12 @@ export const MEMORIAM: Record<string, Memoriam> = {
     rooms: [],
     also: { heading: "Wrote about him", names: ["William A. Henry III"] },
     said: [],
+    // Videos: full roll-out catch-up, 19 Dec 2026 (Lisa 19 Dec: roll-out for every new page); oEmbed-checked embeddable.
+    videos: [
+      { id: "KND8JCBtkbY", title: "The Hustler (1961) - trailer" },
+      { id: "IzMpOvKxXdM", title: "Smokey and the Bandit (1977) - trailer" },
+    ],
+    workVideos: { "The Hustler (1961 film)": "KND8JCBtkbY", "Smokey and the Bandit": "IzMpOvKxXdM" },
   },
   // Story-name pages batch 4 (daily run 16 Dec 2026). Only Jean Stein is named on the show (Cat Marnell, S03E09); the quote is
   // the same cleaned line our Edie book page uses (src/data/item-quotes.ts).
@@ -5613,6 +5646,9 @@ export const MEMORIAM: Record<string, Memoriam> = {
     rooms: [],
     also: { heading: "Made pictures with", names: ["Terence Sellers", "Talking Heads", "William S. Burroughs"] },
     said: [],
+    // Videos: full roll-out catch-up, 19 Dec 2026 (Lisa 19 Dec: roll-out for every new page); oEmbed-checked embeddable.
+    videos: [{ id: "x3GvXzLMWUc", title: "Inside Jimmy DeSana: Submission, at the Brooklyn Museum" }],
+    workVideos: { "Submission": "x3GvXzLMWUc" },
   },
   // Jonathan Larson - Wikipedia "Jonathan Larson" (read 16 Dec 2026). Named in our Area story (Superbia in Area's
   // projection booth, Feb 1985).
@@ -5634,6 +5670,9 @@ export const MEMORIAM: Record<string, Memoriam> = {
     liftedUp: [],
     rooms: ["Area"],
     said: [],
+    // Videos: full roll-out catch-up, 19 Dec 2026 (Lisa 19 Dec: roll-out for every new page); oEmbed-checked embeddable.
+    videos: [{ id: "NhR-AWlYiLM", title: "Rent at the 1996 Tony Awards" }],
+    workVideos: { "Rent": "NhR-AWlYiLM" },
   },
   // Kathy Acker - Wikipedia "Kathy Acker" (read 16 Dec 2026; birth year disputed, 1947 most cited). Named in our Marcus
   // Leatherdale story (New York 1983, her text on him).
@@ -5659,6 +5698,11 @@ export const MEMORIAM: Record<string, Memoriam> = {
     rooms: ["East Village"],
     also: { heading: "Wrote about", names: ["Marcus Leatherdale"] },
     said: [],
+    // Videos: full roll-out catch-up, 19 Dec 2026 (Lisa 19 Dec: roll-out for every new page); oEmbed-checked embeddable.
+    videos: [
+      { id: "Pxu85kiqkg0", title: "Kathy Acker at the ICA, London, 1986" },
+      { id: "rZAPH7DdxJA", title: "Kathy Acker reads Eat Your Heart Out, San Francisco, 1977 (the Poetry Center)" },
+    ],
   },
   // Story-name pages batch 5 (daily run 17 Dec 2026). No guest names any of them on the show (all 63 transcripts searched;
   // the "Michael Todd room" the guests talk about is the Palladium room, its own page), so no quote walls.
@@ -5683,6 +5727,8 @@ export const MEMORIAM: Record<string, Memoriam> = {
     rooms: ["Paris"],
     also: { heading: "Shown with", names: ["Luciano Anselmino", "Marcel Duchamp", "Man Ray"] },
     said: [],
+    // Videos: full roll-out catch-up, 19 Dec 2026 (Lisa 19 Dec: roll-out for every new page); oEmbed-checked embeddable.
+    videos: [{ id: "sWAzhHQKX5c", title: "How to see Max Ernst, with MoMA curator Anne Umland" }],
   },
   // Michael Todd - Wikipedia "Mike Todd" (read 17 Dec 2026). Named in our Colleen Weinstein story (the Michael Todd Room at
   // Palladium, named after his seal).
@@ -5707,6 +5753,9 @@ export const MEMORIAM: Record<string, Memoriam> = {
     rooms: ["Michael Todd Room", "Broadway"],
     also: { heading: "Married to", names: ["Elizabeth Taylor"] },
     said: [],
+    // Videos: full roll-out catch-up, 19 Dec 2026 (Lisa 19 Dec: roll-out for every new page); oEmbed-checked embeddable.
+    videos: [{ id: "vjiCO8k6Jhg", title: "Around the World in 80 Days (1956) - trailer" }],
+    workVideos: { "Around the World in 80 Days (1956 film)": "vjiCO8k6Jhg" },
   },
   // Monte Proser - IMDb biography (read 17 Dec 2026); Find a Grave "Monte Proser (1904-1973)"; the death in October 1973 from
   // IMDb's marriage dates. Named in our Copacabana story.
@@ -5807,6 +5856,173 @@ export const MEMORIAM: Record<string, Memoriam> = {
     rooms: ["Hurrah"],
     also: { heading: "Family and that night", names: ["Patti Smith", "Sid Vicious"] },
     said: [],
+  },
+  // Story names without a page, batch 7 (19 Dec 2026), the first with the full roll-out at creation (Lisa, 19 Dec 2026: "do
+  // the roll out for new people by default. real people and in memoriam"). Tom Verlaine - Wikipedia "Tom Verlaine" (read 19 Dec
+  // 2026). Videos oEmbed-checked 19 Dec 2026. Named in our Richard Hell story.
+  "tom-verlaine": {
+    born: "1949",
+    died: "2023",
+    diedLine: "Died 28 January 2023 in New York, aged 73",
+    aka: "Thomas Joseph Miller",
+    story:
+      "The singer and guitarist of Television, the band he started with Richard Hell that made CBGB a rock club. Marquee Moon, its first album, is still the one guitarists talk about.",
+    timeline: [
+      ["1949", "Born Thomas Joseph Miller in Denville, New Jersey, on 13 December"],
+      ["1973", "The Neon Boys become Television, with Richard Hell"],
+      ["1974", "Television plays CBGB"],
+      ["1976", "The Night, a poetry book with Patti Smith"],
+      ["1977", "Marquee Moon"],
+      ["1978", "Adventure"],
+      ["1979", "His first solo album, Tom Verlaine"],
+      ["1992", "Television's reunion album"],
+      ["2023", "Dies in New York on 28 January, aged 73"],
+    ],
+    liftedUp: [],
+    rooms: ["CBGB"],
+    also: { heading: "In the band and the books with", names: ["Richard Hell", "Patti Smith"] },
+    said: [],
+    videos: [
+      { id: "avXG_euFZkA", title: "Television - Marquee Moon, live at CBGB, 18 February 1976" },
+      { id: "gDP968V68z0", title: "Tom Verlaine's first interview, BBC, 1977" },
+    ],
+    workVideos: { "Television – Marquee Moon": "avXG_euFZkA" },
+  },
+  // Tony Smith - Red Bull Music Academy, "Tony Smith interview" (2019) and DJ History, "Tony Smith walked barefoot through
+  // disco" (Bill Brewster, 3 Jul 2024: "Tony passed away in May 2021, having caught pneumonia during the pandemic"). Birth year
+  // not given (20 in 1974). No video of him found on YouTube (19 Dec 2026). Named in our Xenon story.
+  "tony-smith": {
+    born: "",
+    died: "2021",
+    diedLine: "Died in May 2021, of pneumonia caught during the pandemic",
+    story:
+      "The Lower East Side DJ who got Xenon's booth with one audition mix, Pattie Brooks into the Supremes, and slipped new wave into the disco there from 1979.",
+    timeline: [
+      ["1974", "Answers a Village Voice ad: seven nights a week at the Barefoot Boy, $25 a night"],
+      ["1979", "His audition mix wins him Xenon's booth the next day; resident to 1982"],
+      ["1980s", "Plays the Limelight, the Palace, the Funhouse with Jellybean Benitez and the Palladium"],
+      ["2021", "Dies in May, of pneumonia"],
+    ],
+    liftedUp: [],
+    rooms: ["Xenon", "Limelight", "Palladium"],
+    also: { heading: "In the booth with", names: ["Gloria Gaynor"] },
+    said: [],
+  },
+  // Vittorio Scarpati - Wikipedia "Vittorio Scarpati" and "Putti's Pudding" (read 19 Dec 2026). No birth year in any source. No
+  // video of him found on YouTube. Named in our Cookie Mueller story.
+  "vittorio-scarpati": {
+    born: "",
+    died: "1989",
+    diedLine: "Died in September 1989 in New York, of AIDS, weeks before Cookie Mueller",
+    story:
+      "The Neapolitan artist Cookie Mueller married. In his hospital bed he filled notebooks with drawings of cherubs, lungs and wings; Cookie wrote the words for Putti's Pudding, the book of them.",
+    timeline: [
+      ["1982", "Meets Cookie Mueller in Positano"],
+      ["1986", "Marries Cookie; Nan Goldin photographs the wedding"],
+      ["1989", "His drawings at 56 Bleecker Gallery, then in Witnesses: Against Our Vanishing at Artists Space"],
+      ["1989", "Dies in New York in September"],
+      ["2017", "His drawings shown in London for the first time, at Studio Voltaire"],
+    ],
+    liftedUp: [],
+    rooms: ["New York"],
+    also: { heading: "Married to", names: ["Cookie Mueller", "Nan Goldin"] },
+    said: [],
+  },
+  // Willi Smith - Wikipedia "Willi Smith" (read 19 Dec 2026); the Limelight show from our Limelight page (poster, Gallery 98).
+  // Videos oEmbed-checked 19 Dec 2026: Cooper Hewitt's own upload of the Expedition film; Paul Tschinkel's ART/new york tape.
+  // Named in our Limelight story.
+  "willi-smith": {
+    born: "1948",
+    died: "1987",
+    diedLine: "Died 17 April 1987 in New York, of AIDS-related illness, aged 39",
+    story:
+      "The Philadelphia designer whose WilliWear put downtown street clothes on everyone. He showed his Fashionable Fast-Food Uniforms at the Limelight in 1984 and dressed Christo's crew on the Pont Neuf.",
+    timeline: [
+      ["1948", "Born in Philadelphia on 29 February"],
+      ["1976", "Starts WilliWear with Laurie Mallet, after a trip to Mumbai"],
+      ["1984", "Fashionable Fast-Food Uniforms, a show at the Limelight"],
+      ["1985", "Uniforms for the workers on Christo and Jeanne-Claude's Pont Neuf Wrapped; the film Expedition, shot in Senegal"],
+      ["1986", "The suits at Caroline Kennedy's wedding"],
+      ["1987", "Costumes for Spike Lee's School Daze; dies in New York on 17 April, aged 39"],
+      ["2020", "Willi Smith: Street Couture at the Cooper Hewitt"],
+    ],
+    liftedUp: [],
+    rooms: ["Limelight"],
+    also: { heading: "Worked with", names: ["Spike Lee"] },
+    said: [],
+    videos: [
+      { id: "0H7Kqhc5KVQ", title: "Expedition, the WilliWear film of Spring 1986 (Cooper Hewitt)" },
+      { id: "Q-fv-pKT4F0", title: "Willi Smith and Nam June Paik, by Paul Tschinkel" },
+    ],
+    workVideos: { "Expedition (WilliWear film)": "0H7Kqhc5KVQ" },
+  },
+  // Ed Koch - historic tie-in page (runbook: outside figures). Wikipedia "Ed Koch" (read 19 Dec 2026). Named in our Henry
+  // Geldzahler story. Video oEmbed-checked 19 Dec 2026: Zeitgeist Films' trailer of Koch.
+  "ed-koch": {
+    born: "1924",
+    died: "2013",
+    diedLine: "Died 1 February 2013 in New York, of heart failure, aged 88",
+    story:
+      "New York's mayor from 1978 to 1989, the years of this story's clubs. Henry Geldzahler was his Commissioner of Cultural Affairs; his city shut the bathhouses in 1985 and Plato's Retreat after them.",
+    timeline: [
+      ["1924", "Born in the Bronx on 12 December"],
+      ["1978", "Mayor of New York, to 1989; Henry Geldzahler runs Cultural Affairs"],
+      ["1985", "Backs the Health Department when it closes the gay bathhouses"],
+      ["1986", "Signs the gay rights bill; Plato's Retreat is closed too"],
+      ["2009", "Reviews films online as Mayor at the Movies"],
+      ["2013", "Dies on 1 February, the day the film Koch opens"],
+    ],
+    liftedUp: [],
+    rooms: ["New York"],
+    also: { heading: "In his city", names: ["Henry Geldzahler", "Larry Kramer", "Plato's Retreat"] },
+    said: [],
+    videos: [{ id: "z-rgezvFzhA", title: "Koch (2012) - trailer, Zeitgeist Films" }],
+    workVideos: { "Koch (2012 film)": "z-rgezvFzhA" },
+  },
+  // Rodney King - historic tie-in page. Wikipedia "Rodney King" (read 19 Dec 2026). No video: the footage is of the beating. Named
+  // in our Nick Cave story (the first Soundsuit).
+  "rodney-king": {
+    born: "1965",
+    died: "2012",
+    diedLine: "Died 17 June 2012 in Rialto, California, aged 47",
+    story:
+      "The Los Angeles man whose beating by police, filmed by a neighbour in March 1991, went round the world. After it, Nick Cave made his first Soundsuit, a suit that hides who is inside.",
+    timeline: [
+      ["1965", "Born in Sacramento on 2 April"],
+      ["1991", "Beaten by Los Angeles police officers on 3 March; George Holliday films it"],
+      ["1992", "The officers are acquitted on 29 April and the city burns for six days; on 1 May he asks on TV: can we all get along?"],
+      ["1992", "Nick Cave makes his first Soundsuit"],
+      ["2012", "Dies in Rialto on 17 June, aged 47"],
+    ],
+    liftedUp: [],
+    rooms: ["Los Angeles"],
+    also: { heading: "Made after it", names: ["Nick Cave"] },
+    said: [],
+  },
+  // Lucille Ball - Wikipedia "Lucille Ball" (read 19 Dec 2026); the reception from our El Morocco page. Video oEmbed-checked 19
+  // Dec 2026: the I Love Lucy channel's own clip. Named in our El Morocco story.
+  "lucille-ball": {
+    born: "1911",
+    died: "1989",
+    diedLine: "Died 26 April 1989 in Los Angeles, after heart surgery, aged 77",
+    first: "Lucy",
+    story:
+      "The star of I Love Lucy. She and Desi Arnaz eloped in 1940 and had their wedding reception at El Morocco; in 1962 she became the first woman to run a major television studio.",
+    timeline: [
+      ["1911", "Born in Jamestown, New York, on 6 August"],
+      ["1940", "Elopes with Desi Arnaz on 30 November; the reception is at El Morocco"],
+      ["1951", "I Love Lucy starts on CBS, to 1957"],
+      ["1957", "With Desi buys the old RKO studios: Desilu"],
+      ["1962", "Runs Desilu herself, the first woman to run a major TV studio; it makes Star Trek and Mission: Impossible"],
+      ["1968", "Here's Lucy, to 1974"],
+      ["1989", "Dies in Los Angeles on 26 April, aged 77"],
+    ],
+    liftedUp: [],
+    rooms: ["El Morocco"],
+    also: { heading: "Married to", names: ["Desi Arnaz"] },
+    said: [],
+    videos: [{ id: "lW0WHc8ZJwo", title: "I Love Lucy - Lucy and Ethel order 700 pounds of beef" }],
+    workVideos: { "I Love Lucy": "lW0WHc8ZJwo" },
   },
 };
 
