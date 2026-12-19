@@ -86,6 +86,7 @@ import barDO from "@/assets/club-tickets/bar-d-o.webp";
 import chezRomyHaag from "@/assets/club-tickets/chez-romy-haag.webp";
 import discoFever from "@/assets/club-tickets/disco-fever.webp";
 import pravda from "@/assets/club-tickets/pravda.webp";
+import camdenPalace from "@/assets/club-tickets/camden-palace.webp";
 import regines from "@/assets/club-tickets/re-gine-s.webp";
 import areaJoeDolceCardAreaNightclubMid1980s1 from "@/assets/club-tickets/area-joe-dolce-card-area-nightclub-mid-1980s.webp";
 import areaHalloweenPoster1980s2 from "@/assets/club-tickets/area-halloween-poster-1980s.webp";
@@ -774,6 +775,19 @@ export const CLUB_TICKETS: Record<string, ClubTicket> = {
   },
   // Pravda, 43 Crosby Street, SoHo: Rudolf Piper and Jim Fouratt's club, open one night, 8 November 1979 (SoHo Memory). Not
   // Keith McNally's later Pravda bar on Lafayette Street. The building itself, door number 43, ground floor empty in 2022.
+  // Camden Palace (work tile on Rusty Egan's page, 19 Dec 2026): the club he opened with Steve Strange and Kevin Millins in
+  // 1982, in the old Camden Theatre on Camden High Street; it became KOKO in 2004. No free photo from the club years came
+  // through (lonpicman's July 2004 photo, CC BY-SA 3.0, kept being refused by Wikimedia); the building in 2017, still with
+  // its green dome. Archive + sources sheet in project files "Work tile pictures (19 Dec 2026)".
+  "camden-palace": {
+    src: camdenPalace,
+    w: 600,
+    h: 800,
+    pos: "center 45%",
+    alt: "The white theatre front of the old Camden Palace on Camden High Street, London, under its green dome, now KOKO",
+    credit: "Photo: Reading Tom, May 2017, CC BY 2.0 (Wikimedia Commons), cropped - the Camden Palace building, now KOKO",
+    href: "https://commons.wikimedia.org/wiki/File:The_Camden_Palace_(49445546786).jpg",
+  },
   pravda: {
     src: pravda,
     w: 600,
