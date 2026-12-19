@@ -1105,6 +1105,16 @@ export const OTHER_WORKS: Record<string, OtherWork[]> = {
     { title: "Michael Jackson – 'Billie Jean'", kind: "Music", role: "Wrote it and sang it", year: 1983, card: "Music" },
     { title: "Michael Jackson – 'Thriller'", kind: "Music", role: "Sang it", year: 1983, card: "Music" },
   ],
+  // Donna Summer (19 Dec 2026, her In memoriam page): facts from Wikipedia (Love to Love You Baby, I Feel Love, Last Dance,
+  // Hot Stuff, No More Tears (Enough Is Enough), She Works Hard for the Money).
+  "Donna Summer": [
+    { title: "Donna Summer – 'Love to Love You Baby'", kind: "Music", role: "Wrote it with Giorgio Moroder and Pete Bellotte, sang it", year: 1975, card: "Music" },
+    { title: "Donna Summer – 'I Feel Love'", kind: "Music", role: "Wrote it with Giorgio Moroder and Pete Bellotte, sang it", year: 1977, card: "Music" },
+    { title: "Donna Summer – 'Last Dance'", kind: "Music", role: "Sang it, Paul Jabara wrote it", year: 1978, card: "Music" },
+    { title: "Donna Summer – 'Hot Stuff'", kind: "Music", role: "Sang it", year: 1979, card: "Music" },
+    { title: "Donna Summer & Barbra Streisand – 'No More Tears (Enough Is Enough)'", kind: "Music", role: "Sang it with Barbra Streisand", year: 1979, card: "Music" },
+    { title: "Donna Summer – 'She Works Hard for the Money'", kind: "Music", role: "Wrote it with Michael Omartian, sang it", year: 1983, card: "Music" },
+  ],
   Sylvester: [
     { title: "Sylvester – 'Dance (Disco Heat)'", kind: "Music", role: "Sang it", year: 1978, card: "Music" },
     { title: "Patrick Cowley – 'Do Ya Wanna Funk'", kind: "Music", role: "Sang it", year: 1982, card: "Music" },
