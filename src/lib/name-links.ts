@@ -132,6 +132,8 @@ const STORY_SHORT: Record<string, string> = {
   // Marlene Dietrich's songs (Lisa, 13 Dec 2026): the cards carry her name in front.
   "Falling in Love Again": "marlene-dietrich-falling-in-love-again",
   "Lili Marleen": "marlene-dietrich-lili-marleen",
+  // The film keeps its year in its card name, so "a hustler" in a scene text stays plain (In memoriam catch-up, 19 Dec 2026).
+  "The Hustler": "hustler-1961-film",
 };
 const linkableText = new Set(linkable.map((l) => l.text));
 const storyLinkable: { text: string; slug: string; lower?: string }[] = (() => {

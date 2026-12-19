@@ -43,7 +43,7 @@ const refs: Ref[] = EPISODE_REFS.flatMap(([episode, rows]) => rows.map((r) => ({
 // "(S01E07)" is kept, so each episode's on-camera look keeps its own card.
 // A few names share their plain words with another card of a different kind (the band Berlin and the city, the film
 // Morocco and the country, the film Farinelli and the singer): those keep their bracket, so each gets its own card (S04E01).
-export const OWN_CARD = new Set(["Berlin (band)", "Morocco (1930 film)", "Farinelli (1994 film)", "McQueen (2018 film)", "Gray (band)", "Basquiat (1996 film)"]);
+export const OWN_CARD = new Set(["Berlin (band)", "Morocco (1930 film)", "Farinelli (1994 film)", "McQueen (2018 film)", "Gray (band)", "Basquiat (1996 film)", "The Hustler (1961 film)", "Dark Shadows (2012 film)", "All of Me (1984 film)", "Subway (1985 film)", "Nikita (1990 film)", "Alexander McQueen (label)"]);
 const clean = (n: string) =>
   n
     .replace(/\s*\(([^)]*)\)/g, (m, inner: string) =>
@@ -253,6 +253,9 @@ export const STORY_PEOPLE = [
   // Batch 6, 18 Dec 2026
   "Princess Diana", "Ron Delsener", "Rusty Egan", "Sarah Burton", "Scarlett Cannon", "Shalom Harlow", "Sophie Fiennes",
   "Steven Venizelos", "Tim Burton", "Todd Smith",
+  // Batch 7, 19 Dec 2026 (the first with the full roll-out at creation)
+  "Tom Verlaine", "Tony Smith", "Vittorio Scarpati", "Willi Smith", "Ed Koch", "Rodney King", "Lucille Ball", "Wilson Cruz",
+  "Nicola Bateman", "Michael Chow",
   // Lisa, 16 Dec 2026 (Basquiat thread: "Amina nosei"): Basquiat's first New York dealer, named in his story.
   "Annina Nosei",
   // Basquiat thread, 16 Dec 2026 (Lisa: "check in all people ... mentioned in that documentary"): people the Netflix film

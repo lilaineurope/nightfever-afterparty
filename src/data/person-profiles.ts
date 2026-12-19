@@ -4770,6 +4770,14 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
     liftedUp: ["Jimi Hendrix"],
     rooms: ["Peppermint Lounge"],
     also: { heading: "At the Peppermint Lounge", names: ["Jacqueline Kennedy Onassis", "Greta Garbo", "Frank Sinatra"] },
+    // Living people baseline, catch-up batch A (19 Dec 2026): videos checked as embeddable (oEmbed); `at` = the A–Z places it
+    // names.
+    videos: [
+      { id: "C5wPah9xf-4", title: "Joey Dee and the Starliters - Peppermint Twist (Part 1), a number one record", kind: "Music video" },
+      { id: "8O1-3hDFJs8", title: "Hey, Let's Twist! (1961), the trailer", at: ["Peppermint Lounge"] },
+      { id: "XRSULH-4EE4", title: "Joey Dee tells the story of the Peppermint Twist", at: ["Peppermint Lounge"] },
+    ],
+    workVideos: { "Joey Dee and the Starliters – 'Peppermint Twist'": "C5wPah9xf-4", "Hey, Let's Twist!": "8O1-3hDFJs8", "Peppermint Lounge": "XRSULH-4EE4" },
     said: [],
   },
   // Bianca Del Rio (Lisa, 13 Dec 2026: "we need to do a very good bianca del rio page give special attention to it"), on the
@@ -5004,6 +5012,13 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
     liftedUp: [],
     rooms: ["The Tunnel"],
     also: { heading: "On his runway", names: ["Andy Warhol", "Miles Davis", "Benjamin Liu"] },
+    // Living people baseline, catch-up batch B (19 Dec 2026): videos found on YouTube, each one checked as embeddable (oEmbed).
+    videos: [
+      { id: "ASW7jN75UYY", title: "Koshin Satoh, autumn-winter 1995/96 collection, at Yellow in Tokyo", kind: "On stage" },
+      { id: "PPzc6_NXM-M", title: "Koshin Satoh, autumn-winter 1996/97 collection, at the Sony Building in Tokyo", kind: "On stage" },
+      { id: "sB6VnhKPpE8", title: "Koshin Satoh at Asia Fashion Week (FashionTV)", kind: "On stage" },
+      { id: "odVZdFjIUsI", title: "Mark Kamins presents Koshin Satoh - Say You Love Me (1990)", kind: "Music video" },
+    ],
     said: [],
   },
   // Neneh Cherry - Wikipedia "Neneh Cherry" (read 14 Dec 2026). Named in our Judy Blame story (he styled her).
@@ -5024,6 +5039,16 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
     liftedUp: [],
     rooms: ["London"],
     also: { heading: "Who dressed her", names: ["Judy Blame"] },
+    // Living people baseline, catch-up batch A (Lisa, 19 Dec 2026): videos found on YouTube, each one checked as embeddable
+    // (oEmbed); `at` = the A–Z places it names.
+    videos: [
+      { id: "JWsRz3TJDEY", title: "Neneh Cherry - Buffalo Stance (1988), directed by John Maybury", kind: "Music video" },
+      { id: "OJ9VBMBS3qE", title: "Neneh Cherry - Manchild (1989)", kind: "Music video" },
+      { id: "wqCpjFMvz-k", title: "Youssou N'Dour and Neneh Cherry - 7 Seconds (1994)", kind: "Music video" },
+      { id: "0SGcDR5E7aw", title: "Manchild, live at the BRIT Awards, 1990", kind: "On stage" },
+      { id: "PFjRdOUQnb4", title: "Buffalo Stance, live at Glastonbury, 2019", kind: "On stage" },
+    ],
+    workVideos: { "Neneh Cherry – 'Buffalo Stance'": "JWsRz3TJDEY", "Neneh Cherry – Raw Like Sushi": "OJ9VBMBS3qE", "Youssou N'Dour – '7 Seconds'": "wqCpjFMvz-k" },
     said: [],
   },
   // Annina Nosei (Lisa, 16 Dec 2026, Basquiat thread: "Amina nosei"). Wikipedia "Annina Nosei" (read 16 Dec 2026: born
@@ -5048,6 +5073,12 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
     ],
     liftedUp: ["Jean-Michel Basquiat", "Keith Haring", "Barbara Kruger", "Jenny Holzer"],
     rooms: ["SoHo"],
+    // Living people baseline, catch-up batch B (19 Dec 2026): videos found on YouTube, each one checked as embeddable (oEmbed).
+    videos: [
+      { id: "xSlxyCLG71Q", title: "Annina Nosei, Basquiat's art dealer, filmed by Paul Tschinkel for Inner-Tube Video (1988)" },
+      { id: "SgNWp6AuREQ", title: "Annina Nosei on Basquiat (Phillips)" },
+      { id: "srRS6WityCs", title: "Annina Nosei on Rai International, New York" },
+    ],
     said: [],
   },
   // People the Netflix Basquiat film (2026) shows (Basquiat thread, 16 Dec 2026; Lisa: "check in all people ... mentioned in
@@ -5071,6 +5102,16 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
     liftedUp: [],
     rooms: ["SoHo", "Lower East Side", "Howl! Happening"],
     also: { heading: "SAMO with", names: ["Jean-Michel Basquiat"] },
+    // Living people baseline, catch-up batch B (19 Dec 2026): videos found on YouTube, each one checked as embeddable (oEmbed).
+    videos: [
+      { id: "IBx0uBmi0ZQ", title: "How Al Diaz and Jean-Michel Basquiat made SAMO, told by Al Diaz (Silver Tuna Studios)" },
+      { id: "BqV3PbfW93g", title: "\"SAMO\", an interview with Al Diaz" },
+      { id: "6ett9rtjwWA", title: "Al Diaz (Bomb One/SAMO), art talk at the Museum of Graffiti" },
+      { id: "AgkR7O1LsMM", title: "Zeitgeist: The Art Scene of Teenage Basquiat, Al Diaz at Howl! Happening", at: ["Howl! Happening"] },
+      { id: "y6chyTfrO28", title: "City of Kings, the panel at Howl! Happening", at: ["Howl! Happening"] },
+      { id: "eLuySKwDvhM", title: "Jean-Michel Basquiat (Netflix, 2026), the trailer" },
+    ],
+    workVideos: { "City of Kings": "y6chyTfrO28", "Jean-Michel Basquiat (2026 film)": "eLuySKwDvhM" },
     said: [],
   },
   // Jennifer Goode - Interview magazine "Jennifer Goode and Area's Heyday" (13 Feb 2017), The Art Newspaper (10 Dec 2026) and
@@ -5089,6 +5130,11 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
     liftedUp: [],
     rooms: ["Area"],
     also: { heading: "Her brother", names: ["Eric Goode"] },
+    // Living people baseline, catch-up batch B (19 Dec 2026): videos found on YouTube, each one checked as embeddable (oEmbed).
+    videos: [
+      { id: "eLuySKwDvhM", title: "Jean-Michel Basquiat (Netflix, 2026), the trailer" },
+    ],
+    workVideos: { "Jean-Michel Basquiat (2026 film)": "eLuySKwDvhM" },
     said: [],
   },
   // Victoria Tennant - Wikipedia "Victoria Tennant" (read 14 Dec 2026). Named in our Peppo Vanini story (married 1969-1976).
@@ -5108,6 +5154,15 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
     liftedUp: [],
     rooms: ["London"],
     also: { heading: "Married to", names: ["Peppo Vanini"] },
+    // Living people baseline, catch-up batch B (19 Dec 2026): videos found on YouTube, each one checked as embeddable (oEmbed).
+    videos: [
+      { id: "Ssy1GPhNBLo", title: "Victoria Tennant on L.A. Story, 1991 (Bobbie Wygant Archive)" },
+      { id: "s3bSwXLLAik", title: "Victoria Tennant on her book about Irina Baronova and the Ballets Russes de Monte Carlo (Connie Martinson)" },
+      { id: "pYZ6HEFDbEg", title: "The Winds of War (1983), the trailer" },
+      { id: "y2FgCNpq7II", title: "All of Me (1984), the trailer" },
+      { id: "0eCSmfP4g2c", title: "L.A. Story (1991), the trailer" },
+    ],
+    workVideos: { "The Winds of War": "pYZ6HEFDbEg", "All of Me (1984 film)": "y2FgCNpq7II", "L.A. Story": "0eCSmfP4g2c", "Irina Baronova and the Ballets Russes de Monte Carlo": "s3bSwXLLAik" },
     said: [],
   },
   // Story-name pages batch 3, living (daily run 15 Dec 2026). No guest names any of them on the show (all 63 transcripts
@@ -5129,6 +5184,13 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
     liftedUp: [],
     rooms: ["Paris"],
     also: { heading: "On the Gucci campaigns", names: ["Tom Ford", "Mario Testino"] },
+    // Living people baseline, catch-up batch B (19 Dec 2026): videos found on YouTube, each one checked as embeddable (oEmbed).
+    videos: [
+      { id: "g_E_-Ry7Tjs", title: "Carine Roitfeld looks back at the looks of her career (Vogue France)" },
+      { id: "_2yoCwqGbSE", title: "Carine Roitfeld on her most memorable shoots (Vogue Singapore)" },
+      { id: "vGMdJVZUjFg", title: "Mademoiselle C (2013), the US trailer" },
+    ],
+    workVideos: { "Mademoiselle C": "vGMdJVZUjFg" },
     said: [],
   },
   // Chaka Khan - Wikipedia "Chaka Khan" (read 15 Dec 2026); Grammy Lifetime Achievement Award (AP, 1 Feb 2026); Chakzilla
@@ -5149,6 +5211,15 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
     liftedUp: [],
     rooms: ["Chicago"],
     also: { heading: "Sang behind her", names: ["Whitney Houston"] },
+    // Living people baseline, catch-up batch A (19 Dec 2026): videos checked as embeddable (oEmbed).
+    videos: [
+      { id: "YW0sxgYAmLM", title: "Chaka Khan - I Feel for You (1984)", kind: "Music video" },
+      { id: "DVDCNmdi7QI", title: "Chaka Khan - I'm Every Woman (1978)", kind: "Music video" },
+      { id: "BNirQXe8HOA", title: "Rufus and Chaka Khan - Ain't Nobody (1983)", kind: "Music video" },
+      { id: "3Fbwok5caD8", title: "Rufus - Tell Me Something Good, on The Midnight Special, 5 July 1974", kind: "On stage" },
+      { id: "Gse1LKXuV2M", title: "Chaka Khan: Tiny Desk Concert (NPR Music)", kind: "On stage" },
+    ],
+    workVideos: { "Chaka Khan – 'I Feel for You'": "YW0sxgYAmLM", "Chaka Khan – 'I'm Every Woman'": "DVDCNmdi7QI", "Rufus and Chaka Khan – 'Ain't Nobody'": "BNirQXe8HOA", "Rufus and Chaka Khan – 'Tell Me Something Good'": "3Fbwok5caD8" },
     said: [],
   },
   // Chris Blackwell - Wikipedia "Chris Blackwell" (read 15 Dec 2026, alive, 88). Named in our Mark Kamins story (A&R at Island
@@ -5170,6 +5241,16 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
     liftedUp: [],
     rooms: ["Compass Point Studios", "Jamaica"],
     also: { heading: "On his label", names: ["Bob Marley", "Grace Jones", "Mark Kamins"] },
+    // Living people baseline, catch-up batch B (19 Dec 2026): videos found on YouTube, each one checked as embeddable (oEmbed).
+    videos: [
+      { id: "NFYwci47lSM", title: "Keep On Running: 50 Years of Island Records (Island Records UK)" },
+      { id: "El3aGL_O57s", title: "Chris Blackwell interview at the 52nd Grammy Awards (CBS)" },
+      { id: "Br3x1p6qot8", title: "Chris Blackwell on Island, from Millie to U2 (Rock's Backpages)" },
+      { id: "fMw4_QPDxPo", title: "Millie Small - My Boy Lollipop (1964)", kind: "Music video" },
+      { id: "rf8GjhXvOjU", title: "Bob Marley and the Wailers - Stir It Up, from Catch a Fire, on The Old Grey Whistle Test (1973)", kind: "On stage" },
+      { id: "evLNkHj8o_I", title: "The Islander, read from the audiobook (Bonnier Books UK)" },
+    ],
+    workVideos: { "Island Records": "NFYwci47lSM", "Millie Small – 'My Boy Lollipop'": "fMw4_QPDxPo", "Bob Marley and the Wailers – Catch a Fire": "rf8GjhXvOjU", "The Islander": "evLNkHj8o_I" },
     said: [],
   },
   // David Fincher - Wikipedia "David Fincher" (read 15 Dec 2026); Netflix Tudum on The Further Mis-Adventures of Cliff Booth
@@ -5190,6 +5271,16 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
     liftedUp: [],
     rooms: [],
     also: { heading: "In Freedom! '90", names: ["Naomi Campbell", "Linda Evangelista", "Christy Turlington", "Cindy Crawford", "George Michael"] },
+    // Living people baseline, catch-up batch A (19 Dec 2026): videos checked as embeddable (oEmbed).
+    videos: [
+      { id: "diYAc7gB-0A", title: "George Michael - Freedom! '90 (1990), his video with the five supermodels", kind: "Music video" },
+      { id: "GuJQSAiODqI", title: "Madonna - Vogue (1990), his black-and-white video", kind: "Music video" },
+      { id: "GsVcUzP_O_8", title: "Madonna - Express Yourself (1989)", kind: "Music video" },
+      { id: "HwXDYAUMFHM", title: "David Fincher talks to Henry Rollins (IFC, 2004)" },
+      { id: "KPOuJGkpblk", title: "Se7en (1995), the trailer" },
+      { id: "BdJKm16Co6M", title: "Fight Club (1999), the trailer" },
+    ],
+    workVideos: { "George Michael – 'Freedom! '90'": "diYAc7gB-0A", "Vogue": "GuJQSAiODqI", "Madonna – 'Express Yourself'": "GsVcUzP_O_8", "Se7en": "KPOuJGkpblk", "Fight Club": "BdJKm16Co6M" },
     said: [],
   },
   // David Gwinnutt - Wikipedia "David Gwinnutt" (read 15 Dec 2026); National Portrait Gallery, "Trojan; Leigh Bowery". Named
@@ -5227,6 +5318,14 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
     liftedUp: [],
     rooms: ["East Village"],
     also: { heading: "In D Generation with", names: ["Howie Pyro"] },
+    // Living people baseline, catch-up batch B (19 Dec 2026): videos found on YouTube, each one checked as embeddable (oEmbed).
+    videos: [
+      { id: "5owZfoGwdAs", title: "D Generation - No Way Out, the video", kind: "Music video" },
+      { id: "eL_i2envF60", title: "Jesse Malin - The Fine Art of Self Destruction, with Ryan Adams, at the Bowery Ballroom, 29 Dec 2015", kind: "On stage" },
+      { id: "eoHAqabSxAQ", title: "Jesse Malin's Silver Manhattan to open off-Broadway (ABC News)" },
+      { id: "wLHgY4jlNaU", title: "Jesse Malin's Silver Manhattan: A Musical Guide to Survival" },
+    ],
+    workVideos: { "D Generation – 'No Way Out'": "5owZfoGwdAs", "Jesse Malin – The Fine Art of Self Destruction": "eL_i2envF60", "Silver Manhattan": "wLHgY4jlNaU" },
     said: [],
   },
   // John Jesurun - Wikipedia "John Jesurun" (read 16 Dec 2026); MacArthur Foundation, class of 1996. Named in our Pyramid Club
@@ -5244,6 +5343,13 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
     ],
     liftedUp: [],
     rooms: ["Pyramid Club", "La MaMa"],
+    // Living people baseline, catch-up batch B (19 Dec 2026): videos found on YouTube, each one checked as embeddable (oEmbed).
+    videos: [
+      { id: "e2DI2QIMlc8", title: "John Jesurun's Chang in a Void Moon, episode 62 (La MaMa)", at: ["La MaMa"], kind: "On stage" },
+      { id: "X58sREogjYo", title: "Art Work: an evening with John Jesurun (The New School)" },
+      { id: "UtE9w3LrbTc", title: "John Jesurun on Distant Observer, a talkback at La MaMa", at: ["La MaMa"] },
+    ],
+    workVideos: { "Chang in a Void Moon": "e2DI2QIMlc8", "La MaMa": "e2DI2QIMlc8" },
     said: [],
   },
   // Jonathan Newhouse - Wikipedia "Jonathan Newhouse" (read 16 Dec 2026). Named in our Balade de l'Amour page (his catalogue).
@@ -5279,6 +5385,13 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
     liftedUp: [],
     rooms: ["Palm Beach"],
     also: { heading: "Married to", names: ["Calvin Klein"] },
+    // Living people baseline, catch-up batch C (19 Dec 2026): videos found on YouTube, each one checked as embeddable (oEmbed).
+    videos: [
+      { id: "e_uDvfh0n_s", title: "Kelly Klein launches Pools, 1992 (Fashion Television)" },
+      { id: "q5oaJj1YLfQ", title: "Pools: Reflections, her book of swimming pools by great photographers (Rizzoli)" },
+      { id: "SGX8E4WAhC8", title: "Kelly Klein breaks down her outfits in Ron Galella's pictures (Ron Galella, Ltd.)" },
+    ],
+    workVideos: { "Pools": "e_uDvfh0n_s", "Pools: Reflections": "q5oaJj1YLfQ" },
     said: [],
   },
   // Larry Gagosian - Wikipedia "Larry Gagosian" (read 16 Dec 2026); Hypebeast, May 2026 (Barry Avrich's documentary). Named
@@ -5297,6 +5410,12 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
     ],
     liftedUp: ["Jean-Michel Basquiat"],
     rooms: ["Los Angeles", "New York"],
+    // Living people baseline, catch-up batch A (19 Dec 2026): videos checked as embeddable (oEmbed).
+    videos: [
+      { id: "_aozhJXxPt8", title: "Larry Gagosian on his eye for art, the extended interview (CBS Sunday Morning)" },
+      { id: "6FgcVapAo9w", title: "Larry Gagosian in conversation with Glenn Fuhrman (92nd Street Y)" },
+    ],
+    workVideos: { "Gagosian": "_aozhJXxPt8" },
     said: [],
   },
   // Lee Quiñones - Wikipedia "Lee Quiñones" (read 16 Dec 2026). Named in our Patti Astor story (Fun Gallery, 1983).
@@ -5315,6 +5434,14 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
     liftedUp: [],
     rooms: ["Fun Gallery", "Lower East Side"],
     also: { heading: "In Wild Style with", names: ["Patti Astor", "Fab 5 Freddy"] },
+    // Living people baseline, catch-up batch A (19 Dec 2026): videos checked as embeddable (oEmbed).
+    videos: [
+      { id: "ojDpj8m3m18", title: "Lee Quiñones: graffiti and the gallery (Hyperallergic)" },
+      { id: "w8w-NbAPoo0", title: "Lee Quiñones, the Wild Style interview" },
+      { id: "zLFWEuTfVhA", title: "Lee Quiñones on the myths and mystique of graffiti (artnet, live in Miami)" },
+      { id: "iq96MJpFrsA", title: "Wild Style (1983), the trailer of the 4K restoration" },
+    ],
+    workVideos: { "Wild Style": "iq96MJpFrsA" },
     said: [],
   },
   // Story-name pages batch 5, living (daily run 17 Dec 2026). No guest names any of them on the show, so no quote walls.
@@ -5335,6 +5462,14 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
     liftedUp: ["Stevie Nicks"],
     rooms: [],
     also: { heading: "In the band with", names: ["Stevie Nicks"] },
+    // Living people baseline, catch-up batch C (19 Dec 2026): videos found on YouTube, each one checked as embeddable (oEmbed).
+    videos: [
+      { id: "ozl3L9fhKtE", title: "Fleetwood Mac - Go Your Own Way (1977)", kind: "Music video" },
+      { id: "TPxe1KGcvRY", title: "Buckingham Nicks - Frozen Love (1973)", kind: "Music video" },
+      { id: "S4061pr3LEs", title: "Lindsey Buckingham on Stevie Nicks and joining Fleetwood Mac (AXS TV, with Dan Rather)" },
+      { id: "hIThSD4PAzs", title: "Lindsey Buckingham talks music, with Malcolm Gerrie" },
+    ],
+    workVideos: { "Fleetwood Mac – 'Go Your Own Way'": "ozl3L9fhKtE", "Buckingham Nicks": "TPxe1KGcvRY" },
     said: [],
   },
   // Lola Rocknrolla - Film Fatales director page and lolarocknrolla.com (read 17 Dec 2026); The Big Johnson from our own
@@ -5352,6 +5487,12 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
     liftedUp: [],
     rooms: ["New York"],
     also: { heading: "Her film about", names: ["Dean Johnson"] },
+    // Living people baseline, catch-up batch C (19 Dec 2026): videos found on YouTube, each one checked as embeddable (oEmbed).
+    videos: [
+      { id: "9fy9wxKN4lQ", title: "The Big Johnson, the trailer" },
+      { id: "5ylpoRkbqdY", title: "Lola Rocknrolla's film reel (2011)" },
+    ],
+    workVideos: { "The Big Johnson": "9fy9wxKN4lQ" },
     said: [],
   },
   // Luc Besson - Wikipedia "Luc Besson" (read 17 Dec 2026); the Gaultier costumes from our Fifth Element page. Named in our
@@ -5371,6 +5512,13 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
     liftedUp: [],
     rooms: ["Paris"],
     also: { heading: "Dressed his film", names: ["Jean Paul Gaultier"] },
+    // Living people baseline, catch-up batch C (19 Dec 2026): videos found on YouTube, each one checked as embeddable (oEmbed).
+    videos: [
+      { id: "jaZMp042PhU", title: "Luc Besson on The Fifth Element (1997)" },
+      { id: "pqs9ycvKfD8", title: "The Fifth Element (1997), the trailer" },
+      { id: "aAmOFxC0Mtc", title: "Subway (1985), the French trailer" },
+    ],
+    workVideos: { "The Fifth Element": "pqs9ycvKfD8", "Subway (1985 film)": "aAmOFxC0Mtc" },
     said: [],
   },
   // Pat Hackett - Wikipedia "Pat Hackett (writer)" (read 17 Dec 2026). Birth year not given; alive is an assumption (no death
@@ -5390,6 +5538,11 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
     liftedUp: [],
     rooms: ["The Factory"],
     also: { heading: "Wrote with", names: ["Andy Warhol"] },
+    // Living people baseline, catch-up batch C (19 Dec 2026): videos found on YouTube, each one checked as embeddable (oEmbed).
+    videos: [
+      { id: "KhHLaF8GV-8", title: "Interview with Pat Hackett, editor of The Andy Warhol Diaries" },
+      { id: "aeC76ncf66w", title: "The Andy Warhol Diaries (Netflix, 2022), the trailer" },
+    ],
     said: [],
   },
   // Paul Monroe - LACMA Unframed, "Q&A with Paul Monroe: Life and Work of Greer Lankton" (7 Feb 2019, read 17 Dec 2026). Birth
@@ -5407,6 +5560,12 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
     liftedUp: [],
     rooms: ["East Village"],
     also: { heading: "At the wedding", names: ["Greer Lankton", "Peter Hujar", "Teri Toye", "Nan Goldin"] },
+    // Living people baseline, catch-up batch C (19 Dec 2026): videos found on YouTube, each one checked as embeddable (oEmbed).
+    videos: [
+      { id: "dwvrnXpNmvE", title: "Greer Lankton show, 9 July - 25 September 2011: Paul Monroe's invitation" },
+      { id: "k3LBLCnBM04", title: "Greer Lankton, It's All About ME, Not You and Selections from the Archive (Mattress Factory)" },
+    ],
+    workVideos: { "Greer Lankton Archives Museum": "k3LBLCnBM04" },
     said: [],
   },
   // Philippe Starck - Wikipedia "Philippe Starck" (read 17 Dec 2026). Named in our Les Bains Douches story.
@@ -5418,13 +5577,19 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
       ["1978", "Les Bains Douches, his first big interior"],
       ["1983", "Rooms at the Élysée Palace for President Mitterrand"],
       ["1984", "Café Costes in Paris"],
-      ["1987", "Juicy Salif for Alessi"],
       ["1988", "The Royalton hotel in New York"],
+      ["1990", "Juicy Salif for Alessi"],
       ["2000", "The Louis Ghost chair for Kartell"],
     ],
     liftedUp: [],
     rooms: ["Les Bains Douches", "Paris"],
     also: { heading: "In New York for", names: ["Ian Schrager"] },
+    // Living people baseline, catch-up batch C (19 Dec 2026): videos found on YouTube, each one checked as embeddable (oEmbed).
+    videos: [
+      { id: "X2kn-JE0qoQ", title: "Philippe Starck tells Thierry Ardisson how he made Les Bains Douches (INA, in French)", at: ["Les Bains Douches"] },
+      { id: "Z4PwHD7XKj0", title: "Philippe Starck: Design and destiny (TED)" },
+    ],
+    workVideos: { "Les Bains Douches": "X2kn-JE0qoQ" },
     said: [],
   },
   // Ron Delsener - QNS (Dec 2026, read 18 Dec 2026): born 15 July 1936, grew up in Flushing, Beatles at Forest Hills 1964,
@@ -5443,6 +5608,13 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
     liftedUp: [],
     rooms: ["Central Park", "Wollman Rink"],
     also: { heading: "In the park with", names: ["Hilly Kristal", "Bob Dylan"] },
+    // Living people baseline, catch-up batch C (19 Dec 2026): videos found on YouTube, each one checked as embeddable (oEmbed).
+    videos: [
+      { id: "cEH0-CBQVdw", title: "Ron Delsener Presents, the trailer (Abramorama)" },
+      { id: "A8hp4dGu07o", title: "Reel to Reel: Ron Delsener Presents, the panel at the GRAMMY Museum" },
+      { id: "5JVPdb6Urhw", title: "Simon & Garfunkel - Mrs. Robinson, from The Concert in Central Park (1981)", at: ["Central Park"], kind: "On stage" },
+    ],
+    workVideos: { "Ron Delsener Presents": "cEH0-CBQVdw", "Simon & Garfunkel – The Concert in Central Park": "5JVPdb6Urhw" },
     said: [],
   },
   // Rusty Egan - Wikipedia "Rusty Egan" (read 18 Dec 2026). Alive. Named in our Steve Strange story.
@@ -5461,6 +5633,14 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
     liftedUp: [],
     rooms: ["Covent Garden", "London"],
     also: { heading: "Ran the nights with", names: ["Steve Strange", "Boy George"] },
+    // Living people baseline, catch-up batch A (19 Dec 2026): videos checked as embeddable (oEmbed); `at` = the A–Z places it
+    // names.
+    videos: [
+      { id: "u_vLFFD3Xak", title: "Rusty Egan and Robert Elms on how the Blitz and the New Romantics changed 80s youth, part 1", at: ["Blitz Club"] },
+      { id: "UMPC8QJF6sI", title: "Visage - Fade to Grey (1980)", kind: "Music video" },
+      { id: "Ok8IYHu0Fng", title: "Rich Kids - Ghosts of Princes in Towers, on Revolver, 20 May 1978", kind: "On stage" },
+    ],
+    workVideos: { "Blitz Club": "u_vLFFD3Xak", "Fade to Grey": "UMPC8QJF6sI", "Rich Kids – Ghosts of Princes in Towers": "Ok8IYHu0Fng" },
     said: [],
   },
   // Sarah Burton - Wikipedia "Sarah Burton" (read 18 Dec 2026). Alive. Named in our Alexander McQueen story.
@@ -5479,6 +5659,14 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
     liftedUp: [],
     rooms: ["London"],
     also: { heading: "Took over from", names: ["Alexander McQueen", "Givenchy"] },
+    // Living people baseline, catch-up batch C (19 Dec 2026): videos found on YouTube, each one checked as embeddable (oEmbed).
+    videos: [
+      { id: "letshz-RQrw", title: "Diving for McQueen: Sarah Burton talks to Cathy Horyn" },
+      { id: "PudujNBEaPs", title: "Sarah Burton, creative director of Alexander McQueen, on her vision (Lives of Style)" },
+      { id: "k3wQbpjlNZg", title: "Givenchy, the makeover by Sarah Burton (Loïc Prigent)" },
+      { id: "_RZJSL0fNVE", title: "Givenchy, autumn-winter 2026 womenswear, by Sarah Burton", kind: "On stage" },
+    ],
+    workVideos: { "Alexander McQueen (label)": "PudujNBEaPs", "Givenchy": "_RZJSL0fNVE" },
     said: [],
   },
   // Scarlett Cannon - Dazed, "Iconic Blitz Kid Scarlett Cannon reflects on 40 years of fearless style" (12 Aug 2019, read 18 Dec
@@ -5496,6 +5684,11 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
     liftedUp: [],
     rooms: ["Heaven", "Covent Garden"],
     also: { heading: "Cha-Cha crowd", names: ["Judy Blame", "Leigh Bowery", "Andrew Logan"] },
+    // Living people baseline, catch-up batch A (19 Dec 2026): one embeddable video (oEmbed). Left out: the Scarlett Woman
+    // exhibition film (embedding is off).
+    videos: [
+      { id: "TRoWZ54TXU4", title: "Scarlett Cannon on the Killa Kela podcast: 80s fashion icon, first-generation alternative model" },
+    ],
     said: [],
   },
   // Shalom Harlow - Wikipedia "Shalom Harlow" (read 18 Dec 2026). Alive. Named in our Alexander McQueen story.
@@ -5514,6 +5707,14 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
     liftedUp: [],
     rooms: ["London"],
     also: { heading: "Walked for", names: ["Alexander McQueen", "Gianni Versace"] },
+    // Living people baseline, catch-up batch A (19 Dec 2026): videos checked as embeddable (oEmbed).
+    videos: [
+      { id: "ErE7O5NceGQ", title: "Alexander McQueen, spring/summer 1999: dress No. 13 on Shalom Harlow", kind: "On stage" },
+      { id: "XiwfqSoaCOg", title: "Shalom Harlow breaks down 13 looks from 1993 to now (Vogue, Life in Looks)" },
+      { id: "-3L4dK0NL7Q", title: "Shalom Harlow on In & Out, 16 August 1997 (Bobbie Wygant Archive)" },
+      { id: "mmyR9n7Er18", title: "Unzipped (1995), the trailer of the 4K restoration" },
+    ],
+    workVideos: { "Alexander McQueen – No. 13": "ErE7O5NceGQ", "In & Out": "-3L4dK0NL7Q", "Unzipped": "mmyR9n7Er18" },
     said: [],
   },
   // Sophie Fiennes - Wikipedia "Sophie Fiennes" (read 18 Dec 2026). Alive. Named in our Grace Jones story.
@@ -5531,6 +5732,12 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
     liftedUp: [],
     rooms: ["London"],
     also: { heading: "Filmed", names: ["Grace Jones"] },
+    // Living people baseline, catch-up batch C (19 Dec 2026): videos found on YouTube, each one checked as embeddable (oEmbed).
+    videos: [
+      { id: "DS6PCUgGDv4", title: "Grace Jones: Bloodlight and Bami (2017), the trailer" },
+      { id: "XpjAtxt5JRw", title: "Over Your Cities Grass Will Grow (2010), the trailer" },
+    ],
+    workVideos: { "Grace Jones: Bloodlight and Bami": "DS6PCUgGDv4", "Over Your Cities Grass Will Grow": "XpjAtxt5JRw" },
     said: [],
   },
   // Tim Burton - Wikipedia "Tim Burton" (well-documented filmography). Alive (assumption: no death found). Named in our Lara
@@ -5549,6 +5756,87 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
     liftedUp: [],
     rooms: ["Burbank"],
     also: { heading: "Worked with", names: ["Johnny Depp", "Lara Parker"] },
+    // Living people baseline, catch-up batch A (19 Dec 2026): videos checked as embeddable (oEmbed); the trailers play on the
+    // film tiles.
+    videos: [
+      { id: "-J4Ml2pN_ZA", title: "Tim Burton interview, on Sleepy Hollow and his films (1999)" },
+      { id: "btg0VYDiQ3Q", title: "Tim Burton on being a weirdo (MTV, 1994)" },
+      { id: "po1HJbmow0g", title: "Beetlejuice (1988), the trailer" },
+      { id: "dgC9Q0uhX70", title: "Batman (1989), the trailer" },
+      { id: "TBHIO60whNw", title: "Edward Scissorhands (1990), the trailer" },
+      { id: "V0STiYZh5QE", title: "Dark Shadows (2012), the trailer" },
+    ],
+    workVideos: { "Beetlejuice": "po1HJbmow0g", "Batman": "dgC9Q0uhX70", "Edward Scissorhands": "TBHIO60whNw", "Dark Shadows (2012 film)": "V0STiYZh5QE" },
     said: [],
+  },
+  // Story names without a page, batch 7 (19 Dec 2026), full roll-out at creation (Lisa, 19 Dec 2026). Wilson Cruz - Wikipedia
+  // "Wilson Cruz" (read 19 Dec 2026). Alive. Videos oEmbed-checked 19 Dec 2026; the Party Monster trailer is left out (living
+  // rule: crime). Named in our Angel Melendez story.
+  "wilson-cruz": {
+    story:
+      "The Brooklyn actor who was Rickie Vasquez on My So-Called Life, one of the first gay teenagers on American TV, and played Angel Melendez in Party Monster.",
+    timeline: [
+      ["1973", "Born in Brooklyn on 27 December"],
+      ["1994", "Rickie Vasquez on My So-Called Life"],
+      ["1997", "Joins GLAAD's board"],
+      ["1998", "Angel in Rent"],
+      ["2003", "Angel Melendez in Party Monster"],
+      ["2017", "Dr. Hugh Culber on Star Trek: Discovery, to 2024"],
+    ],
+    liftedUp: [],
+    rooms: ["New York"],
+    also: { heading: "Played", names: ["Andre Angel Melendez"] },
+    said: [],
+    videos: [
+      { id: "r2Ofz1PcicE", title: "Wilson Cruz on the My So-Called Life scene that healed him (BUILD Series)" },
+      { id: "xKnokkCEqnU", title: "Wilson Cruz, Star Trek: Discovery's gay Latino pioneer (LatiNation)" },
+    ],
+    workVideos: { "My So-Called Life": "r2Ofz1PcicE", "Star Trek: Discovery": "xKnokkCEqnU" },
+  },
+  // Nicola Bateman - Tate, "Nicola Bowery Rainbird on Leigh Bowery" (talk, 27 Jun 2025, read 19 Dec 2026); Minty and the birth
+  // from our Leigh Bowery page. Alive. Videos oEmbed-checked 19 Dec 2026. Named in our Leigh Bowery story.
+  "nicola-bateman": {
+    story:
+      "Leigh Bowery's collaborator and wife, who met him at Taboo in 1985. She was the baby in his birth performance and played in Minty; today, as Nicola Bowery Rainbird, she runs his estate and embroiders couture.",
+    timeline: [
+      ["1985", "Meets Leigh Bowery at Taboo"],
+      ["1990", "Born on stage out of Leigh's costume at Kinky Gerlinky"],
+      ["1993", "Minty, with Leigh, Richard Torry and Matthew Glamorre"],
+      ["1994", "Marries Leigh on 13 May; after his death she runs the Estate of Leigh Bowery"],
+      ["2025", "Co-curates Leigh Bowery! at Tate Modern"],
+    ],
+    liftedUp: [],
+    rooms: ["Taboo", "Kinky Gerlinky", "London"],
+    also: { heading: "Married to", names: ["Leigh Bowery", "Lucian Freud"] },
+    said: [],
+    videos: [
+      { id: "r9GBO7i-6GI", title: "Minty - That's Nice (video)", kind: "Music video" },
+      { id: "yFsRAvbKuHw", title: "Leigh Bowery and Minty on Naked City" },
+    ],
+    workVideos: { Minty: "r9GBO7i-6GI" },
+  },
+  // Michael Chow - Wikipedia "Michael Chow (restaurateur)" and "Mr Chow" (read 19 Dec 2026). Alive. Videos oEmbed-checked 19 Dec
+  // 2026: HBO's trailer and RADII's film of his paintings. Named in our Tina Chow story.
+  "michael-chow": {
+    story:
+      "The Shanghai-born restaurateur behind Mr Chow, in London from 1968, then Beverly Hills and New York, where Warhol, Basquiat, Haring and Madonna came to dinner. Tina Chow was his wife and its hostess.",
+    timeline: [
+      ["1939", "Born Zhou Yinghua in Shanghai on 7 March"],
+      ["1968", "Opens Mr Chow in Knightsbridge, London"],
+      ["1972", "Marries Tina Lutz: Tina Chow"],
+      ["1974", "Mr Chow in Beverly Hills"],
+      ["1979", "Mr Chow on 57th Street, New York"],
+      ["2011", "Goes back to painting"],
+      ["2023", "AKA Mr. Chow, a film about him, on HBO"],
+    ],
+    liftedUp: [],
+    rooms: ["Mr Chow", "London"],
+    also: { heading: "At his tables", names: ["Tina Chow", "Andy Warhol", "Jean-Michel Basquiat", "Keith Haring"] },
+    said: [],
+    videos: [
+      { id: "rPH2pxLx8IQ", title: "AKA Mr. Chow - official trailer (HBO)" },
+      { id: "roA5Kn2cmxI", title: "A Feast for the Senses: the art of Michael Chow (RADII)" },
+    ],
+    workVideos: { "AKA Mr. Chow": "rPH2pxLx8IQ" },
   },
 };
