@@ -637,6 +637,32 @@ const RUN_19DEC_A: [string, string, MadeRole, number?][] = [
 ];
 for (const [who, work, role, year] of RUN_19DEC_A) (MADE_BY[work] ??= []).push(m(who, role, year));
 
+// Living people baseline, catch-up batch B (19 Dec 2026). Sources: the stories on these pages (Koshin Satoh's show at the
+// Tunnel, 17 Feb 1987; Annina Nosei and Larry Gagosian's Basquiat show in Los Angeles, 1982; Al Diaz in Boom for Real 2017 and
+// the 2026 Netflix film; Jennifer Goode, Interview magazine 13 Feb 2017: prop girl at Area 1983-1987, manages the B Bar;
+// John Jesurun: Chang in a Void Moon at the Pyramid from 1982, new episodes at La MaMa 2021), Wikipedia "Nightclubbing
+// (Grace Jones album)" (produced by Chris Blackwell and Alex Sadkin at Compass Point, 1981), "Carine Roitfeld" (the Gucci
+// campaigns with Tom Ford and Mario Testino) and "D Generation" (Jesse Malin, lead vocals).
+const RUN_19DEC_B: [string, string, MadeRole, number?][] = [
+  ["Koshin Satoh", "Fashion show at the Tunnel", "His show: Andy Warhol and Miles Davis walked his runway, Benjamin Liu ran it", 1987],
+  ["Annina Nosei", "Jean-Michel Basquiat at Gagosian, Los Angeles", "Put it on with Larry Gagosian", 1982],
+  ["Al Diaz", "Boom for Real: The Late Teenage Years of Jean-Michel Basquiat", "In it, on SAMO and the young Basquiat", 2017],
+  ["Al Diaz", "Jean-Michel Basquiat (2026 film)", "Talks in it", 2026],
+  ["Jennifer Goode", "Area", "Prop girl in its art department, buying the props for a new theme every six weeks", 1983],
+  ["Jennifer Goode", "Jean-Michel Basquiat (2026 film)", "Talks in it, about their years together", 2026],
+  ["Chris Blackwell", "Grace Jones – Nightclubbing", "Produced it with Alex Sadkin, at his Compass Point Studios", 1981],
+  ["Carine Roitfeld", "Gucci", "Styled its campaigns with Tom Ford and Mario Testino"],
+  ["Jesse Malin", "D Generation", "Started it with Howie Pyro, and sang", 1991],
+  ["Jesse Malin", "D Generation – 'No Way Out'", "Sang it", 1993],
+  ["Jesse Malin", "D Generation – 'Wasted Years'", "Sang it", 1993],
+  ["Jesse Malin", "D Generation – D Generation", "Sang on it", 1994],
+  ["Jesse Malin", "D Generation – No Lunch", "Sang on it", 1996],
+  ["Jesse Malin", "D Generation – Through the Darkness", "Sang on it", 1999],
+  ["John Jesurun", "Pyramid Club", "Started Chang in a Void Moon there, a new episode of his serial play every week", 1982],
+  ["John Jesurun", "La MaMa", "New episodes of Chang in a Void Moon", 2021],
+];
+for (const [who, work, role, year] of RUN_19DEC_B) (MADE_BY[work] ??= []).push(m(who, role, year));
+
 // Living people baseline, run 15 Dec 2026 (daily patch): the work these pages tell, as tiles in their work box. Sources:
 // Wikipedia (Kate Moss: Corinne Day's "The 3rd Summer of Love" for The Face, 1990, at 16; Calvin Klein from 1992, first with
 // Mark Wahlberg; 30 British Vogue covers. Tracey Norman (Tracey Africa): Irving Penn for Vogue Italia, 1975; the Clairol Born
@@ -1229,6 +1255,53 @@ export const OTHER_WORKS: Record<string, OtherWork[]> = {
     { title: "Joey Dee and the Starliters – 'Peppermint Twist'", kind: "Music", role: "Wrote it with Henry Glover and sang it: number one in America", year: 1961, card: "Music" },
     { title: "Hey, Let's Twist!", kind: "Film", role: "Starred in it with the Starliters, the story of the Peppermint Lounge", year: 1961, card: "Film" },
   ],
+  // Catch-up batch B (19 Dec 2026). Sources: Wikipedia ("Annina Nosei": her gallery at 100 Prince Street 1980, Public Address
+  // 1981, Basquiat's first American solo show March 1982; "Al Diaz (artist)": City of Kings at Howl! Happening 2023; "Victoria
+  // Tennant", "The Winds of War (miniseries)" (ABC, Dan Curtis, 1983), "All of Me (1984 film)" (Carl Reiner, Universal, 21
+  // Sep 1984), "L.A. Story" (Mick Jackson, written by Steve Martin, Tri-Star, 8 Feb 1991); "Carine Roitfeld": Vogue Paris
+  // 2001-2011, CR Fashion Book 2012; "Chris Blackwell": Island 1959, Compass Point 1977, The Islander 2022; "Catch a Fire"
+  // (13 Apr 1973, produced by Bob Marley and Chris Blackwell); "My Boy Lollipop" (Millie Small 1964, produced by Blackwell, UK
+  // and US number 2, over 7 million sold); "David Gwinnutt"; "The Fine Art of Self Destruction" (Artemis, produced by Ryan
+  // Adams, UK 24 Dec 2002, US 28 Jan 2003); "John Jesurun": Deep Sleep 1986), Cohen Media Group (Mademoiselle C, Fabien
+  // Constant, 2013), the National Portrait Gallery (Trojan; Leigh Bowery, 1983; Before We Were Men, 2017) and ABC News (Silver
+  // Manhattan, 2026).
+  "Annina Nosei": [
+    { title: "Annina Nosei Gallery", kind: "Place", role: "Opened it in SoHo, with a big basement where Basquiat painted", year: 1980 },
+    { title: "Public Address", kind: "Event", role: "Her group show: Basquiat with Keith Haring, Barbara Kruger and Jenny Holzer", year: 1981, card: "Event" },
+    { title: "Jean-Michel Basquiat at Annina Nosei", kind: "Event", role: "Basquiat's first solo show in America", year: 1982, card: "Event" },
+  ],
+  "Victoria Tennant": [
+    { title: "The Winds of War", kind: "TV", role: "Played Pamela Tudsbury", year: 1983, card: "TV" },
+    { title: "All of Me (1984 film)", kind: "Film", role: "Played Terry Hoskins, with Steve Martin and Lily Tomlin", year: 1984, card: "Film" },
+    { title: "L.A. Story", kind: "Film", role: "Played Sara, with Steve Martin", year: 1991, card: "Film" },
+    { title: "Irina Baronova and the Ballets Russes de Monte Carlo", kind: "Book", role: "Wrote it, her mother's life", year: 2014 },
+  ],
+  "Carine Roitfeld": [
+    { title: "Vogue Paris", kind: "Magazine", role: "Editor-in-chief for ten years", year: 2001 },
+    { title: "CR Fashion Book", kind: "Magazine", role: "Started it, and edits it", year: 2012 },
+    { title: "Mademoiselle C", kind: "Film", role: "The film about her, by Fabien Constant", year: 2013, card: "Film" },
+  ],
+  "Chris Blackwell": [
+    { title: "Island Records", kind: "Music", role: "Started it in Jamaica", year: 1959 },
+    { title: "Millie Small – 'My Boy Lollipop'", kind: "Music", role: "Found the song and produced it", year: 1964, card: "Music" },
+    { title: "Bob Marley and the Wailers – Catch a Fire", kind: "Music", role: "Produced it with Bob Marley: the Wailers' first album on Island", year: 1973, card: "Music" },
+    { title: "Compass Point Studios", kind: "Place", role: "Built it in Nassau, the Bahamas", year: 1977 },
+    { title: "The Islander", kind: "Book", role: "Wrote it, his memoir, with Paul Morley", year: 2022 },
+  ],
+  "David Gwinnutt": [
+    { title: "Trojan; Leigh Bowery", kind: "Photo", role: "Photographed them at their Whitechapel flat; now in the National Portrait Gallery", year: 1983 },
+    { title: "The Visitor", kind: "Event", role: "His 1980s and 90s portraits, at the Fine Art Society", year: 2000 },
+    { title: "Before We Were Men", kind: "Event", role: "His first solo display at the National Portrait Gallery", year: 2017 },
+    { title: "The White Camera Diaries", kind: "Book", role: "His book", year: 2017 },
+  ],
+  "Jesse Malin": [
+    { title: "Jesse Malin – The Fine Art of Self Destruction", kind: "Music", role: "His first solo album, produced by Ryan Adams", year: 2002, card: "Music" },
+    { title: "Silver Manhattan", kind: "Play", role: "The off-Broadway musical about his life, with his songs", year: 2026 },
+  ],
+  "John Jesurun": [
+    { title: "Chang in a Void Moon", kind: "Play", role: "Wrote, directed and designed it: a live serial, a new episode every week", year: 1982, card: "Event" },
+    { title: "Deep Sleep", kind: "Play", role: "Wrote and directed it", year: 1986 },
+  ],
   // Living people baseline, run 16 Dec 2026 (rule 6: a work their page names, without a page yet, gets one on its kind's
   // baseline). Facts: Wikipedia (Romy Haag: Chez Romy Haag in Schöneberg, 1974, sold 1983; Grandmaster Flash: Disco Fever in
   // the Bronx from 1978, The Adventures of Grandmaster Flash on the Wheels of Steel 1981, The Message 1982; John Taylor: The
@@ -1538,6 +1611,8 @@ export const OTHER_WORKS: Record<string, OtherWork[]> = {
   "Al Diaz": [
     { title: "SAMO", kind: "Art", role: "Sprayed the lines with Jean-Michel Basquiat", year: 1978 },
     { title: "Beat Bop", kind: "Music", role: "Percussion on Basquiat's record", year: 1983, card: "Music" },
+    // Catch-up batch B (19 Dec 2026): Wikipedia "Al Diaz (artist)", Howl! Happening's own video of the show's panel.
+    { title: "City of Kings", kind: "Event", role: "His show at Howl! Happening, with a panel of first-generation New York writers", year: 2023 },
   ],
   Rammellzee: [
     { title: "Beat Bop", kind: "Music", role: "Raps it, against K-Rob; Basquiat produced it", year: 1983, card: "Music" },

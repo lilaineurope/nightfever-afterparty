@@ -5012,6 +5012,13 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
     liftedUp: [],
     rooms: ["The Tunnel"],
     also: { heading: "On his runway", names: ["Andy Warhol", "Miles Davis", "Benjamin Liu"] },
+    // Living people baseline, catch-up batch B (19 Dec 2026): videos found on YouTube, each one checked as embeddable (oEmbed).
+    videos: [
+      { id: "ASW7jN75UYY", title: "Koshin Satoh, autumn-winter 1995/96 collection, at Yellow in Tokyo", kind: "On stage" },
+      { id: "PPzc6_NXM-M", title: "Koshin Satoh, autumn-winter 1996/97 collection, at the Sony Building in Tokyo", kind: "On stage" },
+      { id: "sB6VnhKPpE8", title: "Koshin Satoh at Asia Fashion Week (FashionTV)", kind: "On stage" },
+      { id: "odVZdFjIUsI", title: "Mark Kamins presents Koshin Satoh - Say You Love Me (1990)", kind: "Music video" },
+    ],
     said: [],
   },
   // Neneh Cherry - Wikipedia "Neneh Cherry" (read 14 Dec 2026). Named in our Judy Blame story (he styled her).
@@ -5066,6 +5073,12 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
     ],
     liftedUp: ["Jean-Michel Basquiat", "Keith Haring", "Barbara Kruger", "Jenny Holzer"],
     rooms: ["SoHo"],
+    // Living people baseline, catch-up batch B (19 Dec 2026): videos found on YouTube, each one checked as embeddable (oEmbed).
+    videos: [
+      { id: "xSlxyCLG71Q", title: "Annina Nosei, Basquiat's art dealer, filmed by Paul Tschinkel for Inner-Tube Video (1988)" },
+      { id: "SgNWp6AuREQ", title: "Annina Nosei on Basquiat (Phillips)" },
+      { id: "srRS6WityCs", title: "Annina Nosei on Rai International, New York" },
+    ],
     said: [],
   },
   // People the Netflix Basquiat film (2026) shows (Basquiat thread, 16 Dec 2026; Lisa: "check in all people ... mentioned in
@@ -5089,6 +5102,16 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
     liftedUp: [],
     rooms: ["SoHo", "Lower East Side", "Howl! Happening"],
     also: { heading: "SAMO with", names: ["Jean-Michel Basquiat"] },
+    // Living people baseline, catch-up batch B (19 Dec 2026): videos found on YouTube, each one checked as embeddable (oEmbed).
+    videos: [
+      { id: "IBx0uBmi0ZQ", title: "How Al Diaz and Jean-Michel Basquiat made SAMO, told by Al Diaz (Silver Tuna Studios)" },
+      { id: "BqV3PbfW93g", title: "\"SAMO\", an interview with Al Diaz" },
+      { id: "6ett9rtjwWA", title: "Al Diaz (Bomb One/SAMO), art talk at the Museum of Graffiti" },
+      { id: "AgkR7O1LsMM", title: "Zeitgeist: The Art Scene of Teenage Basquiat, Al Diaz at Howl! Happening", at: ["Howl! Happening"] },
+      { id: "y6chyTfrO28", title: "City of Kings, the panel at Howl! Happening", at: ["Howl! Happening"] },
+      { id: "eLuySKwDvhM", title: "Jean-Michel Basquiat (Netflix, 2026), the trailer" },
+    ],
+    workVideos: { "City of Kings": "y6chyTfrO28", "Jean-Michel Basquiat (2026 film)": "eLuySKwDvhM" },
     said: [],
   },
   // Jennifer Goode - Interview magazine "Jennifer Goode and Area's Heyday" (13 Feb 2017), The Art Newspaper (10 Dec 2026) and
@@ -5107,6 +5130,11 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
     liftedUp: [],
     rooms: ["Area"],
     also: { heading: "Her brother", names: ["Eric Goode"] },
+    // Living people baseline, catch-up batch B (19 Dec 2026): videos found on YouTube, each one checked as embeddable (oEmbed).
+    videos: [
+      { id: "eLuySKwDvhM", title: "Jean-Michel Basquiat (Netflix, 2026), the trailer" },
+    ],
+    workVideos: { "Jean-Michel Basquiat (2026 film)": "eLuySKwDvhM" },
     said: [],
   },
   // Victoria Tennant - Wikipedia "Victoria Tennant" (read 14 Dec 2026). Named in our Peppo Vanini story (married 1969-1976).
@@ -5126,6 +5154,15 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
     liftedUp: [],
     rooms: ["London"],
     also: { heading: "Married to", names: ["Peppo Vanini"] },
+    // Living people baseline, catch-up batch B (19 Dec 2026): videos found on YouTube, each one checked as embeddable (oEmbed).
+    videos: [
+      { id: "Ssy1GPhNBLo", title: "Victoria Tennant on L.A. Story, 1991 (Bobbie Wygant Archive)" },
+      { id: "s3bSwXLLAik", title: "Victoria Tennant on her book about Irina Baronova and the Ballets Russes de Monte Carlo (Connie Martinson)" },
+      { id: "pYZ6HEFDbEg", title: "The Winds of War (1983), the trailer" },
+      { id: "y2FgCNpq7II", title: "All of Me (1984), the trailer" },
+      { id: "0eCSmfP4g2c", title: "L.A. Story (1991), the trailer" },
+    ],
+    workVideos: { "The Winds of War": "pYZ6HEFDbEg", "All of Me (1984 film)": "y2FgCNpq7II", "L.A. Story": "0eCSmfP4g2c", "Irina Baronova and the Ballets Russes de Monte Carlo": "s3bSwXLLAik" },
     said: [],
   },
   // Story-name pages batch 3, living (daily run 15 Dec 2026). No guest names any of them on the show (all 63 transcripts
@@ -5147,6 +5184,13 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
     liftedUp: [],
     rooms: ["Paris"],
     also: { heading: "On the Gucci campaigns", names: ["Tom Ford", "Mario Testino"] },
+    // Living people baseline, catch-up batch B (19 Dec 2026): videos found on YouTube, each one checked as embeddable (oEmbed).
+    videos: [
+      { id: "g_E_-Ry7Tjs", title: "Carine Roitfeld looks back at the looks of her career (Vogue France)" },
+      { id: "_2yoCwqGbSE", title: "Carine Roitfeld on her most memorable shoots (Vogue Singapore)" },
+      { id: "vGMdJVZUjFg", title: "Mademoiselle C (2013), the US trailer" },
+    ],
+    workVideos: { "Mademoiselle C": "vGMdJVZUjFg" },
     said: [],
   },
   // Chaka Khan - Wikipedia "Chaka Khan" (read 15 Dec 2026); Grammy Lifetime Achievement Award (AP, 1 Feb 2026); Chakzilla
@@ -5197,6 +5241,16 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
     liftedUp: [],
     rooms: ["Compass Point Studios", "Jamaica"],
     also: { heading: "On his label", names: ["Bob Marley", "Grace Jones", "Mark Kamins"] },
+    // Living people baseline, catch-up batch B (19 Dec 2026): videos found on YouTube, each one checked as embeddable (oEmbed).
+    videos: [
+      { id: "NFYwci47lSM", title: "Keep On Running: 50 Years of Island Records (Island Records UK)" },
+      { id: "El3aGL_O57s", title: "Chris Blackwell interview at the 52nd Grammy Awards (CBS)" },
+      { id: "Br3x1p6qot8", title: "Chris Blackwell on Island, from Millie to U2 (Rock's Backpages)" },
+      { id: "fMw4_QPDxPo", title: "Millie Small - My Boy Lollipop (1964)", kind: "Music video" },
+      { id: "rf8GjhXvOjU", title: "Bob Marley and the Wailers - Stir It Up, from Catch a Fire, on The Old Grey Whistle Test (1973)", kind: "On stage" },
+      { id: "evLNkHj8o_I", title: "The Islander, read from the audiobook (Bonnier Books UK)" },
+    ],
+    workVideos: { "Island Records": "NFYwci47lSM", "Millie Small – 'My Boy Lollipop'": "fMw4_QPDxPo", "Bob Marley and the Wailers – Catch a Fire": "rf8GjhXvOjU", "The Islander": "evLNkHj8o_I" },
     said: [],
   },
   // David Fincher - Wikipedia "David Fincher" (read 15 Dec 2026); Netflix Tudum on The Further Mis-Adventures of Cliff Booth
@@ -5264,6 +5318,14 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
     liftedUp: [],
     rooms: ["East Village"],
     also: { heading: "In D Generation with", names: ["Howie Pyro"] },
+    // Living people baseline, catch-up batch B (19 Dec 2026): videos found on YouTube, each one checked as embeddable (oEmbed).
+    videos: [
+      { id: "5owZfoGwdAs", title: "D Generation - No Way Out, the video", kind: "Music video" },
+      { id: "eL_i2envF60", title: "Jesse Malin - The Fine Art of Self Destruction, with Ryan Adams, at the Bowery Ballroom, 29 Dec 2015", kind: "On stage" },
+      { id: "eoHAqabSxAQ", title: "Jesse Malin's Silver Manhattan to open off-Broadway (ABC News)" },
+      { id: "wLHgY4jlNaU", title: "Jesse Malin's Silver Manhattan: A Musical Guide to Survival" },
+    ],
+    workVideos: { "D Generation – 'No Way Out'": "5owZfoGwdAs", "Jesse Malin – The Fine Art of Self Destruction": "eL_i2envF60", "Silver Manhattan": "wLHgY4jlNaU" },
     said: [],
   },
   // John Jesurun - Wikipedia "John Jesurun" (read 16 Dec 2026); MacArthur Foundation, class of 1996. Named in our Pyramid Club
@@ -5281,6 +5343,13 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
     ],
     liftedUp: [],
     rooms: ["Pyramid Club", "La MaMa"],
+    // Living people baseline, catch-up batch B (19 Dec 2026): videos found on YouTube, each one checked as embeddable (oEmbed).
+    videos: [
+      { id: "e2DI2QIMlc8", title: "John Jesurun's Chang in a Void Moon, episode 62 (La MaMa)", at: ["La MaMa"], kind: "On stage" },
+      { id: "X58sREogjYo", title: "Art Work: an evening with John Jesurun (The New School)" },
+      { id: "UtE9w3LrbTc", title: "John Jesurun on Distant Observer, a talkback at La MaMa", at: ["La MaMa"] },
+    ],
+    workVideos: { "Chang in a Void Moon": "e2DI2QIMlc8", "La MaMa": "e2DI2QIMlc8" },
     said: [],
   },
   // Jonathan Newhouse - Wikipedia "Jonathan Newhouse" (read 16 Dec 2026). Named in our Balade de l'Amour page (his catalogue).
