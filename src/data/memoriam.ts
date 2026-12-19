@@ -4564,7 +4564,7 @@ export const MEMORIAM: Record<string, Memoriam> = {
       ["1964", "The star of Warhol's film Henry Geldzahler"],
       ["1966", "Picks the American artists for the Venice Biennale"],
       ["1969", "His big Met show, New York Painting and Sculpture: 1940-1970; Hockney paints him with Christopher Scott"],
-      ["Late 1970s", "New York City's Commissioner of Cultural Affairs under Mayor Koch"],
+      ["Late 1970s", "New York City's Commissioner of Cultural Affairs under Mayor Ed Koch"],
       ["1987", "At Warhol's memorial and the party after it"],
       ["1994", "Dies of liver cancer in Southampton, aged 59"],
     ],
@@ -5807,6 +5807,173 @@ export const MEMORIAM: Record<string, Memoriam> = {
     rooms: ["Hurrah"],
     also: { heading: "Family and that night", names: ["Patti Smith", "Sid Vicious"] },
     said: [],
+  },
+  // Story names without a page, batch 7 (19 Dec 2026), the first with the full roll-out at creation (Lisa, 19 Dec 2026: "do
+  // the roll out for new people by default. real people and in memoriam"). Tom Verlaine - Wikipedia "Tom Verlaine" (read 19 Dec
+  // 2026). Videos oEmbed-checked 19 Dec 2026. Named in our Richard Hell story.
+  "tom-verlaine": {
+    born: "1949",
+    died: "2023",
+    diedLine: "Died 28 January 2023 in New York, aged 73",
+    aka: "Thomas Joseph Miller",
+    story:
+      "The singer and guitarist of Television, the band he started with Richard Hell that made CBGB a rock club. Marquee Moon, its first album, is still the one guitarists talk about.",
+    timeline: [
+      ["1949", "Born Thomas Joseph Miller in Denville, New Jersey, on 13 December"],
+      ["1973", "The Neon Boys become Television, with Richard Hell"],
+      ["1974", "Television plays CBGB"],
+      ["1976", "The Night, a poetry book with Patti Smith"],
+      ["1977", "Marquee Moon"],
+      ["1978", "Adventure"],
+      ["1979", "His first solo album, Tom Verlaine"],
+      ["1992", "Television's reunion album"],
+      ["2023", "Dies in New York on 28 January, aged 73"],
+    ],
+    liftedUp: [],
+    rooms: ["CBGB"],
+    also: { heading: "In the band and the books with", names: ["Richard Hell", "Patti Smith"] },
+    said: [],
+    videos: [
+      { id: "avXG_euFZkA", title: "Television - Marquee Moon, live at CBGB, 18 February 1976" },
+      { id: "gDP968V68z0", title: "Tom Verlaine's first interview, BBC, 1977" },
+    ],
+    workVideos: { "Television – Marquee Moon": "avXG_euFZkA" },
+  },
+  // Tony Smith - Red Bull Music Academy, "Tony Smith interview" (2019) and DJ History, "Tony Smith walked barefoot through
+  // disco" (Bill Brewster, 3 Jul 2024: "Tony passed away in May 2021, having caught pneumonia during the pandemic"). Birth year
+  // not given (20 in 1974). No video of him found on YouTube (19 Dec 2026). Named in our Xenon story.
+  "tony-smith": {
+    born: "",
+    died: "2021",
+    diedLine: "Died in May 2021, of pneumonia caught during the pandemic",
+    story:
+      "The Lower East Side DJ who got Xenon's booth with one audition mix, Pattie Brooks into the Supremes, and slipped new wave into the disco there from 1979.",
+    timeline: [
+      ["1974", "Answers a Village Voice ad: seven nights a week at the Barefoot Boy, $25 a night"],
+      ["1979", "His audition mix wins him Xenon's booth the next day; resident to 1982"],
+      ["1980s", "Plays the Limelight, the Palace, the Funhouse with Jellybean Benitez and the Palladium"],
+      ["2021", "Dies in May, of pneumonia"],
+    ],
+    liftedUp: [],
+    rooms: ["Xenon", "Limelight", "Palladium"],
+    also: { heading: "In the booth with", names: ["Gloria Gaynor"] },
+    said: [],
+  },
+  // Vittorio Scarpati - Wikipedia "Vittorio Scarpati" and "Putti's Pudding" (read 19 Dec 2026). No birth year in any source. No
+  // video of him found on YouTube. Named in our Cookie Mueller story.
+  "vittorio-scarpati": {
+    born: "",
+    died: "1989",
+    diedLine: "Died in September 1989 in New York, of AIDS, weeks before Cookie Mueller",
+    story:
+      "The Neapolitan artist Cookie Mueller married. In his hospital bed he filled notebooks with drawings of cherubs, lungs and wings; Cookie wrote the words for Putti's Pudding, the book of them.",
+    timeline: [
+      ["1982", "Meets Cookie Mueller in Positano"],
+      ["1986", "Marries Cookie; Nan Goldin photographs the wedding"],
+      ["1989", "His drawings at 56 Bleecker Gallery, then in Witnesses: Against Our Vanishing at Artists Space"],
+      ["1989", "Dies in New York in September"],
+      ["2017", "His drawings shown in London for the first time, at Studio Voltaire"],
+    ],
+    liftedUp: [],
+    rooms: ["New York"],
+    also: { heading: "Married to", names: ["Cookie Mueller", "Nan Goldin"] },
+    said: [],
+  },
+  // Willi Smith - Wikipedia "Willi Smith" (read 19 Dec 2026); the Limelight show from our Limelight page (poster, Gallery 98).
+  // Videos oEmbed-checked 19 Dec 2026: Cooper Hewitt's own upload of the Expedition film; Paul Tschinkel's ART/new york tape.
+  // Named in our Limelight story.
+  "willi-smith": {
+    born: "1948",
+    died: "1987",
+    diedLine: "Died 17 April 1987 in New York, of AIDS-related illness, aged 39",
+    story:
+      "The Philadelphia designer whose WilliWear put downtown street clothes on everyone. He showed his Fashionable Fast-Food Uniforms at the Limelight in 1984 and dressed Christo's crew on the Pont Neuf.",
+    timeline: [
+      ["1948", "Born in Philadelphia on 29 February"],
+      ["1976", "Starts WilliWear with Laurie Mallet, after a trip to Mumbai"],
+      ["1984", "Fashionable Fast-Food Uniforms, a show at the Limelight"],
+      ["1985", "Uniforms for the workers on Christo and Jeanne-Claude's Pont Neuf Wrapped; the film Expedition, shot in Senegal"],
+      ["1986", "The suits at Caroline Kennedy's wedding"],
+      ["1987", "Costumes for Spike Lee's School Daze; dies in New York on 17 April, aged 39"],
+      ["2020", "Willi Smith: Street Couture at the Cooper Hewitt"],
+    ],
+    liftedUp: [],
+    rooms: ["Limelight"],
+    also: { heading: "Worked with", names: ["Spike Lee"] },
+    said: [],
+    videos: [
+      { id: "0H7Kqhc5KVQ", title: "Expedition, the WilliWear film of Spring 1986 (Cooper Hewitt)" },
+      { id: "Q-fv-pKT4F0", title: "Willi Smith and Nam June Paik, by Paul Tschinkel" },
+    ],
+    workVideos: { "Expedition (WilliWear film)": "0H7Kqhc5KVQ" },
+  },
+  // Ed Koch - historic tie-in page (runbook: outside figures). Wikipedia "Ed Koch" (read 19 Dec 2026). Named in our Henry
+  // Geldzahler story. Video oEmbed-checked 19 Dec 2026: Zeitgeist Films' trailer of Koch.
+  "ed-koch": {
+    born: "1924",
+    died: "2013",
+    diedLine: "Died 1 February 2013 in New York, of heart failure, aged 88",
+    story:
+      "New York's mayor from 1978 to 1989, the years of this story's clubs. Henry Geldzahler was his Commissioner of Cultural Affairs; his city shut the bathhouses in 1985 and Plato's Retreat after them.",
+    timeline: [
+      ["1924", "Born in the Bronx on 12 December"],
+      ["1978", "Mayor of New York, to 1989; Henry Geldzahler runs Cultural Affairs"],
+      ["1985", "Backs the Health Department when it closes the gay bathhouses"],
+      ["1986", "Signs the gay rights bill; Plato's Retreat is closed too"],
+      ["2009", "Reviews films online as Mayor at the Movies"],
+      ["2013", "Dies on 1 February, the day the film Koch opens"],
+    ],
+    liftedUp: [],
+    rooms: ["New York"],
+    also: { heading: "In his city", names: ["Henry Geldzahler", "Larry Kramer", "Plato's Retreat"] },
+    said: [],
+    videos: [{ id: "z-rgezvFzhA", title: "Koch (2012) - trailer, Zeitgeist Films" }],
+    workVideos: { "Koch (2012 film)": "z-rgezvFzhA" },
+  },
+  // Rodney King - historic tie-in page. Wikipedia "Rodney King" (read 19 Dec 2026). No video: the footage is of the beating. Named
+  // in our Nick Cave story (the first Soundsuit).
+  "rodney-king": {
+    born: "1965",
+    died: "2012",
+    diedLine: "Died 17 June 2012 in Rialto, California, aged 47",
+    story:
+      "The Los Angeles man whose beating by police, filmed by a neighbour in March 1991, went round the world. After it, Nick Cave made his first Soundsuit, a suit that hides who is inside.",
+    timeline: [
+      ["1965", "Born in Sacramento on 2 April"],
+      ["1991", "Beaten by Los Angeles police officers on 3 March; George Holliday films it"],
+      ["1992", "The officers are acquitted on 29 April and the city burns for six days; on 1 May he asks on TV: can we all get along?"],
+      ["1992", "Nick Cave makes his first Soundsuit"],
+      ["2012", "Dies in Rialto on 17 June, aged 47"],
+    ],
+    liftedUp: [],
+    rooms: ["Los Angeles"],
+    also: { heading: "Made after it", names: ["Nick Cave"] },
+    said: [],
+  },
+  // Lucille Ball - Wikipedia "Lucille Ball" (read 19 Dec 2026); the reception from our El Morocco page. Video oEmbed-checked 19
+  // Dec 2026: the I Love Lucy channel's own clip. Named in our El Morocco story.
+  "lucille-ball": {
+    born: "1911",
+    died: "1989",
+    diedLine: "Died 26 April 1989 in Los Angeles, after heart surgery, aged 77",
+    first: "Lucy",
+    story:
+      "The star of I Love Lucy. She and Desi Arnaz eloped in 1940 and had their wedding reception at El Morocco; in 1962 she became the first woman to run a major television studio.",
+    timeline: [
+      ["1911", "Born in Jamestown, New York, on 6 August"],
+      ["1940", "Elopes with Desi Arnaz on 30 November; the reception is at El Morocco"],
+      ["1951", "I Love Lucy starts on CBS, to 1957"],
+      ["1957", "With Desi buys the old RKO studios: Desilu"],
+      ["1962", "Runs Desilu herself, the first woman to run a major TV studio; it makes Star Trek and Mission: Impossible"],
+      ["1968", "Here's Lucy, to 1974"],
+      ["1989", "Dies in Los Angeles on 26 April, aged 77"],
+    ],
+    liftedUp: [],
+    rooms: ["El Morocco"],
+    also: { heading: "Married to", names: ["Desi Arnaz"] },
+    said: [],
+    videos: [{ id: "lW0WHc8ZJwo", title: "I Love Lucy - Lucy and Ethel order 700 pounds of beef" }],
+    workVideos: { "I Love Lucy": "lW0WHc8ZJwo" },
   },
 };
 

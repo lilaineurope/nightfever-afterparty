@@ -619,6 +619,22 @@ for (const [who, work, role, year] of RUN_18DEC) (MADE_BY[work] ??= []).push(m(w
 (MADE_BY["The Mercer Hotel"] ??= []).push(place("Serge Becker", "Master-planned it, with Eric Goode"));
 (MADE_BY["Joe's Pub"] ??= []).push(place("Serge Becker", "Designed it and became a partner in it; led its 2012 redo", 1998));
 
+// Story-name pages batch 7, 19 Dec 2026 (full roll-out at creation, Lisa 19 Dec 2026): their work in pieces that have a page.
+// Sources: Wikipedia (Tom Verlaine; Willi Smith; Wilson Cruz), RBMA 2019 + DJ History 2024 (Tony Smith: Xenon 1979-1982, the
+// Limelight, the Palladium with Jellybean), our Leigh Bowery page (Minty 1993, the birth at Kinky Gerlinky 1990), our
+// Limelight page (Willi Smith's show, 29 Aug 1984), Wikipedia "Mr Chow" (London 1968).
+const RUN_STORY_19DEC: [string, string, MadeRole, number?][] = [
+  ["Tom Verlaine", "Television", "Sang, played guitar and wrote the songs; started it with Richard Hell", 1973],
+  ["Tony Smith", "Xenon", "Resident DJ to 1982, hired the day after his audition mix", 1979],
+  ["Tony Smith", "Limelight", "DJ there after Xenon"],
+  ["Tony Smith", "Palladium", "Played there with Jellybean Benitez, his last club"],
+  ["Willi Smith", "Limelight", "Showed his Fashionable Fast-Food Uniforms there", 1984],
+  ["Wilson Cruz", "Party Monster", "Played Angel Melendez", 2003],
+  ["Nicola Bateman", "Minty", "In the band with Leigh Bowery, Richard Torry and Matthew Glamorre", 1993],
+  ["Nicola Bateman", "Kinky Gerlinky", "Born on stage out of Leigh Bowery's costume", 1990],
+];
+for (const [who, work, role, year] of RUN_STORY_19DEC) (MADE_BY[work] ??= []).push(m(who, role, year));
+(MADE_BY["Mr Chow"] ??= []).push(place("Michael Chow", "Opened it in Knightsbridge; then Beverly Hills and New York", 1968));
 // In memoriam roll-out catch-up, run 1 (Lisa 19 Dec 2026): work of In memoriam batch 1 on cards that already exist.
 // Wikipedia (Leee Black Childers: stage manager and photographer of Warhol's Pork at the Roundhouse, London; MainMan, Bowie's
 // Ziggy Stardust tour photographer; tour manager for Johnny Thunders. Bert Savoy: The Greenwich Village Follies of 1920, with
@@ -1199,6 +1215,34 @@ export const OTHER_WORKS: Record<string, OtherWork[]> = {
   // LMNO with Stephen Starr 2021), Chandelier Creative, 10 Oct 2017 (List: lists only, with Lisa Ano and Derek Sanders),
   // Wikipedia "Broken (Nine Inch Nails EP)" + the band's own upload (Pinion and Help Me I Am in Hell "directed by Eric Goode
   // and Serge Becker") and IMVDb (Terrorvision's Oblivion, 1994, directed by Serge Becker and Eric Goode).
+  // Story-name pages batch 7, 19 Dec 2026 (full roll-out at creation, Lisa 19 Dec 2026): work their pages name that has no
+  // page yet. Facts: Wikipedia (Tom Verlaine; Putti's Pudding; Willi Smith; Ed Koch; Lucille Ball; Wilson Cruz; Michael Chow
+  // (restaurateur)). Designed covers: no free picture of the real ones.
+  "Tom Verlaine": [
+    { title: "Television – Marquee Moon", kind: "Music", role: "Wrote and sang it: the band's first album", year: 1977, card: "Music" },
+  ],
+  "Vittorio Scarpati": [
+    { title: "Putti's Pudding", kind: "Book", role: "His drawings from the hospital bed; Cookie Mueller's words", year: 1989 },
+  ],
+  "Willi Smith": [
+    { title: "WilliWear", kind: "Fashion", role: "Started it with Laurie Mallet and designed it", year: 1976 },
+    { title: "Expedition (WilliWear film)", kind: "Film", role: "Made it with Max Vadukul, in Senegal", year: 1985, card: "Film" },
+    { title: "School Daze", kind: "Film", role: "Designed the homecoming court's costumes", year: 1988, card: "Film" },
+    { title: "Willi Smith: Street Couture", kind: "Event", role: "His first retrospective, at the Cooper Hewitt", year: 2020, card: "Event" },
+  ],
+  "Ed Koch": [
+    { title: "Koch (2012 film)", kind: "Film", role: "About him: it opened the day he died", year: 2012, card: "Film" },
+  ],
+  "Lucille Ball": [
+    { title: "I Love Lucy", kind: "TV", role: "Starred in it as Lucy Ricardo, with Desi Arnaz", year: 1951, card: "TV" },
+  ],
+  "Wilson Cruz": [
+    { title: "My So-Called Life", kind: "TV", role: "Played Rickie Vasquez", year: 1994, card: "TV" },
+    { title: "Star Trek: Discovery", kind: "TV", role: "Played Dr. Hugh Culber", year: 2017, card: "TV" },
+  ],
+  "Michael Chow": [
+    { title: "AKA Mr. Chow", kind: "Film", role: "About him", year: 2023, card: "Film" },
+  ],
   "Serge Becker": [
     { title: "BC (Los Angeles)", kind: "Club", role: "Designed it with Eric Goode, André Balazs and Bret Witke", year: 1989 },
     { title: "Time Café and Fez", kind: "Place", role: "Designed them with Eric Goode", year: 1990 },
