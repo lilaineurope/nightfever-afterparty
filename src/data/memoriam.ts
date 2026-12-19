@@ -12116,6 +12116,71 @@ export const MEMORIAM: Record<string, Memoriam> = {
     rooms: [],
     said: [],
   },
+  // edit-deak - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia (read 19 Dec 2026); Wikipedia "Edit DeAk"; Artforum obituary (gives 1950 as her birth year); quotes from the episode transcripts.
+  "edit-deak": {
+    born: "1948",
+    died: "2017",
+    diedLine: "Died 9 June 2017 in New York, aged 68",
+    first: "Edit",
+    story:
+      "The Hungarian-born art critic who co-founded the downtown art paper Art-Rite in 1973 and the artists' book shop Printed Matter in 1976. She taught art criticism at the School of Visual Arts, where Sally Randall became her assistant, and Johnny Dynell, who lived with her on Wooster Street, borrowed her case of records when he started DJing at the Mudd Club.",
+    timeline: [
+      ["1948", "Born in Budapest (Artforum's obituary says 1950)"],
+      ["1968", "Leaves Hungary for the West, hidden in the boot of a car"],
+      ["1972", "Art history degree from Columbia"],
+      ["1973", "Co-founds Art-Rite, given away free to the art world"],
+      ["1976", "Co-founds Printed Matter with Walter Robinson, Sol LeWitt, Lucy Lippard and others"],
+      ["2017", "Dies on 9 June in New York, aged 68"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [
+      { episode: "s06e07", who: "Sally Randall", time: "00:18:06", context: "Sally on her teacher at SVA", quote: "She was my teacher for art criticism. And the first class we had, she told us all to just write a critique of a certain artist's work. And everybody read theirs, and I read mine, and she said to the rest of the class, that's a criticism... And I ended up becoming Edit's assistant." },
+      { episode: "s02e11", who: "Richard Boch", time: "00:37:33", context: "Richard on how Johnny Dynell started DJing", quote: "He basically took DJ lessons from Anita. He borrowed a case of vinyl records from Edit DeAk, who he was living with at the time on Wooster Street." },
+    ],
+  },
+  // paul-mcgregor - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia (read 19 Dec 2026); Wikipedia "Shag (haircut)", citing the Pines People profile "Paul McGregor 1935-2013"; quotes from the episode transcripts.
+  "paul-mcgregor": {
+    born: "1935",
+    died: "2013",
+    diedLine: "Died 2013",
+    first: "Paul",
+    story:
+      "The New York hairdresser credited with the shag haircut Jane Fonda wore in Klute (1971); he first called the cut \"the Funky\". On the show, Connie Fleming remembers his salon upstairs from the bar that became Boy Bar.",
+    timeline: [
+      ["1935", "Born"],
+      ["1971", "Jane Fonda's shag in Klute, the cut he is credited with"],
+      ["2013", "Dies"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [
+      { episode: "s02e05", who: "Connie Fleming", time: "00:11:00", context: "Connie on the building before Boy Bar", quote: "Paul McGregor had the salon upstairs. Which, legend has it, when Jane Fonda was doing Klute, she went there to go and get the Klute cut." },
+    ],
+  },
+  // jordan - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia (read 19 Dec 2026); Wikipedia "Pamela Rooke"; NME and Irish Times obituaries, April 2022; quotes from the episode transcripts.
+  "jordan": {
+    born: "1955",
+    died: "2022",
+    diedLine: "Died 3 April 2022 in Seaford, aged 66",
+    first: "Jordan",
+    story:
+      "Pamela Rooke, known simply as Jordan, was the face of punk behind the counter of SEX, Vivienne Westwood and Malcolm McLaren's shop at 430 King's Road. She played Amyl Nitrate in Derek Jarman's Jubilee (1978), the film Nell Campbell was in with her, and managed the Ants in their first year.",
+    timeline: [
+      ["1955", "Born on 23 June in Seaford, East Sussex"],
+      ["Mid-1970s", "Starts at SEX, 430 King's Road"],
+      ["1977", "Manages the Ants, later Adam and the Ants"],
+      ["1978", "Stars as Amyl Nitrate in Derek Jarman's Jubilee"],
+      ["2019", "Her memoir Defying Gravity, written with Cathi Unsworth"],
+      ["2022", "Dies on 3 April in Seaford, aged 66"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [],
+  },
 };
 
 // Lisa, 5 Nov 2026: never more than 2 quotes from the same person on one In memoriam page.
