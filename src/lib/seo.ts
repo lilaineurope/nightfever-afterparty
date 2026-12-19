@@ -201,9 +201,11 @@ const EPISODE_TOPICS: Record<string, string> = {
   s06e09: "Desi Monster, the Club Kids, Leigh Bowery & the band Boob",
   // Basquiat on Netflix (16 Dec 2026): Brad tells how Keith met SAMO (00:28:47) and of the Warhol-Basquiat show.
   s05e05: "Keith Haring, Radiant, Basquiat, Warhol, Mapplethorpe & Club 57",
-  s06e04: "Raja, Arena, Peanuts, Oz, RuPaul, Mathu Andersen & LA club kids in the 90s",
-  s05e09: "Screamin' Rachael, Trax Records, Frankie Knuckles, the World & the Club Kids",
-  s06e10: "Lil' Kenny, Patricia Field, Björk, Jenny Talia & Party Monster",
+  // Search pages, 19 Dec 2026: these three topic lines began with the guest's own name, so the title said it twice
+  // ("Raja – Night Fever S6E4: Raja, Arena…", "…S5E9: Screamin' Rachael", "…S6E10: Lil' Kenny").
+  s06e04: "Arena, Peanuts, Oz, RuPaul, Mathu Andersen & LA club kids in the 90s",
+  s05e09: "Trax Records, Frankie Knuckles, the World & the Club Kids",
+  s06e10: "Patricia Field, Björk, Jenny Talia & Party Monster",
   s05e08: "John Sex, Club 57, the Pyramid, Pulsallama & Wendy Wild",
   s05e02: "G-A-Y, Nag Nag Nag, electroclash, Amy Winehouse & getting sober",
   s04e11: "Drag history, Julian Eltinge, the Pansy Craze & Harlem drag balls",
@@ -221,6 +223,9 @@ const EPISODE_TOPICS: Record<string, string> = {
  *  both now": "lauren ezersky" 97 impressions in a week, no click, with "Lauren Ezersky – Night Fever S4E6: Behind the
  *  Velvet Ropes"). Within 65 characters; episodeHead uses it before episodeTitle(). */
 export const EPISODE_SEARCH_TITLES: Record<string, string> = {
+  // Search pages, 19 Dec 2026: S01E01 got its first click (Search Console 11-17 Dec). Her guest line and her card both
+  // lead with Warhol's name for her, which the topics title left out.
+  s01e01: "Dianne Brill, Warhol's Queen of the Night – Night Fever S1E1",
   s04e06: "Lauren Ezersky – Behind the Velvet Ropes host, Night Fever S4E6",
   // Search pages, 16 Dec 2026 (Search Console 8-14 Dec): "peter gatien" new, 16 impressions, no click. Club King is his
   // nickname and his 2020 memoir's title (his page's story), which people search with too.
@@ -233,6 +238,10 @@ export const EPISODE_SEARCH_TITLES: Record<string, string> = {
 /** Hand-written search descriptions for episode pages people find on Google without clicking (search pages, 8 Dec 2026),
  *  where the blurb was cut mid-sentence ("…on St.…") or never said who the guest is. Whole sentences, under 158. */
 export const EPISODE_SEARCH_DESCRIPTIONS: Record<string, string> = {
+  // Search pages, 19 Dec 2026 (first click on S01E01): the blurb opened on "Where it all started - the very first
+  // episode!" and never named her book. Warhol + Mugler 00:01:00, the book 00:01:00, Danceteria 00:04:53, Madonna 00:04:58.
+  s01e01:
+    "Dianne Brill, the Queen of the Night Andy Warhol crowned, on Thierry Mugler, Danceteria, Madonna and her book Boobs, Boys and High Heels.",
   s05e10:
     "Tish & Snooky, the Bronx sisters behind Manic Panic: backing vocals in the first Blondie, the Sic F*cks and their St. Marks Place shop, opened in 1977.",
   s02e10:
@@ -343,6 +352,11 @@ export const ART_TITLES: Record<string, string> = {
   // 1 Nov 1983" - the dealer's name for the piece already says AREA, and the club went in again.
   "area-details-magazine-at-area-6-page-miniature-magazine-with-miniature-magnifyin":
     "Details magazine at Area, 1 Nov 1983 – miniature magazine",
+  // Search pages, 19 Dec 2026: Google clicks two weeks running, but the 114-character title was cut ("The Stranger Than
+  // Paradise screening party, with Jim Jarmusch, John Lurie and the Lounge Lizards, Danceteria, 1982"). It had no share
+  // picture yet, so the 291 newer pieces without one got theirs in the same change (scripts/og-library.py --new).
+  "danceteria-stranger-than-paradise-screening-party-with-jim-jarmusch-john-lurie-a":
+    "Stranger Than Paradise party, Danceteria 1982 – Jarmusch, Lurie",
 };
 
 /** Library art pages that Google sends visitors to, whose description only repeated the title ("Area: Party for Werner
@@ -360,6 +374,10 @@ export const ART_DESCRIPTIONS: Record<string, string> = {
   // glass for viewing", 1 Nov 1983, no maker named - so neither does this.
   "area-details-magazine-at-area-6-page-miniature-magazine-with-miniature-magnifyin":
     "Details Magazine at AREA, 1 November 1983: a 6-page miniature magazine with its own tiny magnifying glass for reading it - and Area on Night Fever.",
+  // Gallery 98's listing (read 19 Dec 2026): "for the 30 minute version of Stranger Than Paradise, which was briefly screened
+  // before the release of the feature length film in 1984" - so the card's 1982 is right; Ester (Eszter) Balint named too.
+  "danceteria-stranger-than-paradise-screening-party-with-jim-jarmusch-john-lurie-a":
+    "Danceteria's 1982 card for a screening party of the 30-minute Stranger Than Paradise, before Jim Jarmusch's 1984 feature, with John Lurie and Eszter Balint.",
 };
 
 /** "Sweet Charity (1969) – film", "The Real Housewives of New York City (2008) – TV show": longest first, for siteTitle. */
@@ -449,6 +467,50 @@ export const GUEST_SAME_AS: Record<string, string[]> = {
   s04e06: ["https://en.wikipedia.org/wiki/Lauren_Ezersky", "https://www.wikidata.org/wiki/Q6500208"],
   // Search pages, 16 Dec 2026 ("peter gatien" new). Wikidata id from DBpedia's owl:sameAs for the Wikipedia page.
   s01e04: ["https://en.wikipedia.org/wiki/Peter_Gatien", "https://www.wikidata.org/wiki/Q7174188"],
+  // Search pages, 19 Dec 2026: every other guest whose own Wikipedia article exists (Wikidata id read from the article page).
+  // Each checked to be about the guest. Left out on purpose: Jenny Talia (the article is an Australian comedy singer of the
+  // same name), Miss Guy (redirects to his band, Toilet Böys), Chi Chi Valenti & Johnny Dynell (two people, one page),
+  // and the 18 guests with no article.
+  s01e01: ["https://en.wikipedia.org/wiki/Dianne_Brill", "https://www.wikidata.org/wiki/Q106597725"],
+  s01e02: ["https://en.wikipedia.org/wiki/Michael_Musto", "https://www.wikidata.org/wiki/Q13405921"],
+  s01e03: ["https://en.wikipedia.org/wiki/Lisa_Edelstein", "https://www.wikidata.org/wiki/Q229197"],
+  s01e08: ["https://en.wikipedia.org/wiki/Luis_Camacho_(dancer)", "https://www.wikidata.org/wiki/Q65030576"],
+  s01e09: ["https://en.wikipedia.org/wiki/Moby", "https://www.wikidata.org/wiki/Q14045"],
+  s01e10: ["https://en.wikipedia.org/wiki/Joey_Arias", "https://www.wikidata.org/wiki/Q6214266"],
+  s02e01: ["https://en.wikipedia.org/wiki/Michelle_Visage", "https://www.wikidata.org/wiki/Q6837278"],
+  s02e02: ["https://en.wikipedia.org/wiki/Jayne_County", "https://www.wikidata.org/wiki/Q920964"],
+  s02e03: ["https://en.wikipedia.org/wiki/Susanne_Bartsch", "https://www.wikidata.org/wiki/Q7648747"],
+  s02e04: ["https://en.wikipedia.org/wiki/Nikki_Haskell", "https://www.wikidata.org/wiki/Q51480227"],
+  s02e05: ["https://en.wikipedia.org/wiki/Connie_Fleming", "https://www.wikidata.org/wiki/Q135834700"],
+  s02e06: ["https://en.wikipedia.org/wiki/Michael_Schmidt_(designer)", "https://www.wikidata.org/wiki/Q6834187"],
+  s02e08: ["https://en.wikipedia.org/wiki/Michelangelo_Signorile", "https://www.wikidata.org/wiki/Q1931006"],
+  s02e09: ["https://en.wikipedia.org/wiki/Linda_Simpson", "https://www.wikidata.org/wiki/Q129016848"],
+  s03e01: ["https://en.wikipedia.org/wiki/Patricia_Field", "https://www.wikidata.org/wiki/Q443470"],
+  s03e02: ["https://en.wikipedia.org/wiki/Martha_Wash", "https://www.wikidata.org/wiki/Q465302"],
+  s03e03: ["https://en.wikipedia.org/wiki/Kevin_Aviance", "https://www.wikidata.org/wiki/Q6395755"],
+  s03e04: ["https://en.wikipedia.org/wiki/Man_Parrish", "https://www.wikidata.org/wiki/Q459920"],
+  s03e05: ["https://en.wikipedia.org/wiki/Cherry_Vanilla", "https://www.wikidata.org/wiki/Q5092503"],
+  s03e06: ["https://en.wikipedia.org/wiki/Eric_Goode", "https://www.wikidata.org/wiki/Q5386596"],
+  s03e08: ["https://en.wikipedia.org/wiki/Larry_Tee", "https://www.wikidata.org/wiki/Q4993368"],
+  s03e09: ["https://en.wikipedia.org/wiki/Cat_Marnell", "https://www.wikidata.org/wiki/Q5051047"],
+  s04e01: ["https://en.wikipedia.org/wiki/Daphne_Guinness", "https://www.wikidata.org/wiki/Q798174"],
+  s04e02: ["https://en.wikipedia.org/wiki/Mickey_Boardman", "https://www.wikidata.org/wiki/Q16987951"],
+  s04e03: ["https://en.wikipedia.org/wiki/Bebe_Buell", "https://www.wikidata.org/wiki/Q275593"],
+  s04e04: ["https://en.wikipedia.org/wiki/Zaldy", "https://www.wikidata.org/wiki/Q30305555"],
+  s04e08: ["https://en.wikipedia.org/wiki/Richie_Rich_(designer)", "https://www.wikidata.org/wiki/Q7330568"],
+  s04e09: ["https://en.wikipedia.org/wiki/Susan_Seidelman", "https://www.wikidata.org/wiki/Q270372"],
+  s04e10: ["https://en.wikipedia.org/wiki/Ann_Magnuson", "https://www.wikidata.org/wiki/Q538546"],
+  s05e01: ["https://en.wikipedia.org/wiki/Nell_Campbell", "https://www.wikidata.org/wiki/Q273092"],
+  s05e02: ["https://en.wikipedia.org/wiki/Jodie_Harsh", "https://www.wikidata.org/wiki/Q6207970"],
+  s05e03: ["https://en.wikipedia.org/wiki/Amanda_Lepore", "https://www.wikidata.org/wiki/Q242443"],
+  s05e04: ["https://en.wikipedia.org/wiki/Nick_Egan", "https://www.wikidata.org/wiki/Q16189021"],
+  s05e05: ["https://en.wikipedia.org/wiki/Brad_Gooch", "https://www.wikidata.org/wiki/Q4953956"],
+  s05e06: ["https://en.wikipedia.org/wiki/Christopher_Makos", "https://www.wikidata.org/wiki/Q3675863"],
+  s05e08: ["https://en.wikipedia.org/wiki/April_Palmieri", "https://www.wikidata.org/wiki/Q4782060"],
+  s05e09: ["https://en.wikipedia.org/wiki/Screamin%27_Rachael", "https://www.wikidata.org/wiki/Q19663712"],
+  s06e01: ["https://en.wikipedia.org/wiki/James_St._James", "https://www.wikidata.org/wiki/Q6143473"],
+  s06e04: ["https://en.wikipedia.org/wiki/Raja_Gemini", "https://www.wikidata.org/wiki/Q7649891"],
+  s06e08: ["https://en.wikipedia.org/wiki/William_Norwich", "https://www.wikidata.org/wiki/Q113162526"],
 };
 
 export function episodeHead(id: string, references: number) {

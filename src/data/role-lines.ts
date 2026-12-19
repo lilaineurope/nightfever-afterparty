@@ -293,6 +293,9 @@ export const SEARCH_TITLES: Record<string, string> = {
 };
 
 export const SEARCH_DESCRIPTIONS: Record<string, string> = {
+  // Search pages, 19 Dec 2026: /explore/dean-johnson keeps getting clicks (Search Console 11-17 Dec) but its line was his
+  // story's opening ("Six foot six, bald and unafraid. He came to study film...") cut mid-list. From his page's timeline.
+  "dean-johnson": "six-foot-six singer of Dean and the Weenies at the Pyramid and Danceteria, who started Rock 'n' Roll Fag Bar at the World and HomoCorps at CBGB.",
   // 204 impressions in a week, no click yet (Search Console 29 Nov-5 Dec): say when, where and with whom.
   // Search pages, 9 Dec 2026 (270 impressions, 1 click, 1-7 Dec): his marriage to Victoria Tennant too, the other thing
   // people know his name from (Wikipedia "Victoria Tennant", citing Contemporary Theatre, Film and Television, 2008).
