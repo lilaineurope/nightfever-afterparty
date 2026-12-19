@@ -1506,6 +1506,57 @@ export const MEMORIAM: Record<string, Memoriam> = {
       "Michael Jackson – 'Thriller'": "sOnqjkJTMaA",
     },
   },
+  // Donna Summer (Lisa, 19 Dec 2026: "that page looks totally scrambled ... afterparty related context aka the episodes, quotes
+  // in the top"). Facts from Wikipedia (Donna Summer, Love to Love You Baby, I Feel Love, Last Dance, Thank God It's Friday,
+  // Hot Stuff, No More Tears (Enough Is Enough), She Works Hard for the Money). Quotes from the S02E09, S03E02, S03E08 and
+  // S05E02 transcripts; Jodie Harsh's line is cleaned up from a garbled transcript turn (the S05E02 row names Donna Summer).
+  "donna-summer": {
+    born: "1948",
+    died: "2012",
+    diedLine: "Died 17 May 2012 at home in Naples, Florida, of lung cancer, aged 63",
+    story:
+      "The disco queen from Boston. She went to Munich to sing in Hair, made Love to Love You Baby and I Feel Love there with Giorgio Moroder and Pete Bellotte, and sang Paul Jabara's Last Dance in Thank God It's Friday. Her records played at Studio 54, the Paradise Garage, Danceteria and the Pyramid Club.",
+    timeline: [
+      ["1948", "Born Donna Gaines on 31 December in Boston"],
+      ["1968", "Moves to Munich to play Sheila in the German production of Hair"],
+      ["1975", "Love to Love You Baby, made with Giorgio Moroder and Pete Bellotte"],
+      ["1977", "I Feel Love"],
+      ["1978", "Her first film, Thank God It's Friday, where she sings Paul Jabara's Last Dance; it wins the Oscar"],
+      ["1979", "Hot Stuff, Bad Girls, and No More Tears (Enough Is Enough) with Barbra Streisand"],
+      ["Late 1970s", "Linda Simpson and her high-school friends in St. Paul bond over her records"],
+      ["1980s", "RuPaul's first lady drag in Atlanta is a Donna Summer white flowing dress, as Larry Tee tells it"],
+      ["1983", "She Works Hard for the Money"],
+      ["2012", "Dies on 17 May in Naples, Florida, aged 63"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    also: { heading: "Around her", names: ["Giorgio Moroder", "Barbra Streisand", "RuPaul", "Weather Girls", "Diana Ross", "Cher"] },
+    said: [
+      { episode: "s02e09", who: "Linda Simpson", time: "00:04:03", context: "Growing up in St. Paul", quote: "In high school, I managed to strike up some really good relationships. And I'm still friends with most of them to this day. And our common bond in many ways was disco. And so we were sneaking off to the clubs, even at a very early age, and really bonded over the music of Donna Summer." },
+      { episode: "s03e02", who: "Martha Wash", time: "00:17:35", context: "Paul Jabara begs her to sing It's Raining Men", quote: "He said, this song is going to be a hit. I know it. And he said that Barbra Streisand turned it down. Donna Summer turned it down, Diana Ross turned it down. Cher turned it down. And so now, thinking about it, 40 years later, stop and think about Barbra Streisand singing It's Raining Men. Okay, just use your imagination, right?" },
+      { episode: "s03e08", who: "Larry Tee", time: "00:37:42", context: "RuPaul's first lady drag in Atlanta", quote: "I remember the first time she did lady drag in Atlanta was at a Now Explosion show, and we had a wedding. In her Donna Summer white flowing dress and her big hat, Sunday hat, and heels. Literally, she stood a foot taller than everybody in the whole wedding party." },
+      { episode: "s05e02", who: "Jodie Harsh", time: "00:50:30", context: "Jodie on what she plays as a DJ", quote: "I do love a remix of something completely classic, like a Sylvester or a Donna Summer, if you really need a moment that's going to unify a dance floor, and everyone knows it." },
+    ],
+    videos: [
+      { id: "yEbaeLv-aOo", title: "I Feel Love (1977)" },
+      { id: "kyxKSEOg2iQ", title: "Love to Love You Baby (1975)" },
+      { id: "bAWsXo3sewY", title: "Last Dance, in Thank God It's Friday (1978)" },
+      { id: "UnbHlLRvtmg", title: "Hot Stuff, live" },
+      { id: "d24XpO-Cn7E", title: "Bad Girls, live" },
+      { id: "N8EkGUm9q_A", title: "She Works Hard for the Money (1983)" },
+      { id: "BOsUZq-SZq0", title: "Talking to Merv Griffin (1978)" },
+      { id: "xQXInltKe8E", title: "Love to Love You, Donna Summer: the HBO film's trailer (2023)" },
+    ],
+    workVideos: {
+      "Donna Summer – 'Love to Love You Baby'": "kyxKSEOg2iQ",
+      "Donna Summer – 'I Feel Love'": "yEbaeLv-aOo",
+      "Thank God It's Friday": "bAWsXo3sewY",
+      "Donna Summer – 'Last Dance'": "v22YbORzDD0",
+      "Donna Summer – 'Hot Stuff'": "UnbHlLRvtmg",
+      "Donna Summer & Barbra Streisand – 'No More Tears (Enough Is Enough)'": "MUA7ylTmrmA",
+      "Donna Summer – 'She Works Hard for the Money'": "N8EkGUm9q_A",
+    },
+  },
   sylvester: {
     born: "1947",
     died: "1988",
