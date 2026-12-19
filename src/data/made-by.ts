@@ -619,6 +619,24 @@ for (const [who, work, role, year] of RUN_18DEC) (MADE_BY[work] ??= []).push(m(w
 (MADE_BY["The Mercer Hotel"] ??= []).push(place("Serge Becker", "Master-planned it, with Eric Goode"));
 (MADE_BY["Joe's Pub"] ??= []).push(place("Serge Becker", "Designed it and became a partner in it; led its 2012 redo", 1998));
 
+// Living people baseline, catch-up batch A (Lisa, 19 Dec 2026: "do them now and remember to do the roll out for new people by
+// default"): pages made after the 5 Dec queue. Sources: Wikipedia (Tim Burton: Batman, 1989; David Fincher: the videos of
+// George Michael's Freedom! '90 and Madonna's Vogue, 1990; Rusty Egan: DJ at the Blitz with Steve Strange 1979-1981, Visage;
+// "Fade to Grey (Visage song)", 14 Nov 1980, produced by Midge Ure and Visage; Joey Dee and the Starliters: house band of the
+// Peppermint Lounge from 1960), Dazed, 12 Aug 2019 (Scarlett Cannon started the Cha-Cha Club in 1981 with Judy Blame and Michael
+// Hardy, who worked at Heaven) and Wikipedia "Fun Gallery" (Lee Quiñones among the graffiti artists it showed).
+const RUN_19DEC_A: [string, string, MadeRole, number?][] = [
+  ["Tim Burton", "Batman", "Directed it", 1989],
+  ["David Fincher", "George Michael – 'Freedom! '90'", "Directed the video", 1990],
+  ["David Fincher", "Vogue", "Directed the video, in black and white", 1990],
+  ["Rusty Egan", "Blitz Club", "Ran it with Steve Strange, and played the records", 1979],
+  ["Rusty Egan", "Fade to Grey", "In Visage, the band that made it", 1980],
+  ["Scarlett Cannon", "Heaven", "Started the Cha-Cha Club in its back bar, with Judy Blame and Michael Hardy", 1981],
+  ["Joey Dee", "Peppermint Lounge", "House band with the Starliters, booked for one weekend and kept on for over a year", 1960],
+  ["Lee Quiñones", "Fun Gallery", "Showed his paintings there, with Fab 5 Freddy, Futura 2000 and Lady Pink"],
+];
+for (const [who, work, role, year] of RUN_19DEC_A) (MADE_BY[work] ??= []).push(m(who, role, year));
+
 // Living people baseline, run 15 Dec 2026 (daily patch): the work these pages tell, as tiles in their work box. Sources:
 // Wikipedia (Kate Moss: Corinne Day's "The 3rd Summer of Love" for The Face, 1990, at 16; Calvin Klein from 1992, first with
 // Mark Wahlberg; 30 British Vogue covers. Tracey Norman (Tracey Africa): Irving Penn for Vogue Italia, 1975; the Clairol Born
@@ -1155,6 +1173,61 @@ export const OTHER_WORKS: Record<string, OtherWork[]> = {
     { title: "Bodega Negra", kind: "Place", role: "Opened it in London with Will Ricker and Eddie Spencer-Churchill, then New York and Doha", year: 2012 },
     { title: "Museum of Sex", kind: "Place", role: "Creative and artistic director to 2020: two buildings, eight galleries", year: 2016 },
     { title: "LMNO", kind: "Place", role: "Opened it in Philadelphia with Stephen Starr", year: 2021 },
+  ],
+  // Living people baseline, catch-up batch A (Lisa, 19 Dec 2026). Facts: Wikipedia (Buffalo Stance, 28 Nov 1988, written by
+  // Neneh Cherry, Cameron McVey, Jamie Morgan and Phil Ramacon; Raw Like Sushi, 5 Jun 1989; 7 Seconds, 7 Jun 1994, written by
+  // Youssou N'Dour and Neneh Cherry with Cameron McVey and Jonathan Sharp; Tell Me Something Good, 1974, by Stevie Wonder;
+  // I'm Every Woman, 26 Sep 1978; Ain't Nobody, 4 Nov 1983; I Feel for You, 1984, Prince's song; Beetlejuice 1988; Edward
+  // Scissorhands 1990; Dark Shadows 2012; Express Yourself, 9 May 1989, video by David Fincher; Seven 1995; Fight Club 1999;
+  // Larry Gagosian: first gallery on La Brea Avenue, West Hollywood, 1978, Basquiat show with Annina Nosei in Los Angeles 1982;
+  // Shalom Harlow: No. 13 finale, Sep 1998, Unzipped 1995, In & Out 1997 as Sonya; Rusty Egan: Rich Kids drummer 1977-1978,
+  // Camden Palace 1982 with Steve Strange and Kevin Millins; Lee Quiñones: Wild Style 1983 as Zoro, Howard the Duck handball
+  // court mural, spring 1978; Joey Dee: Peppermint Twist 1961, number one in early 1962; Hey, Let's Twist!, 1961, Paramount),
+  // Dazed, 12 Aug 2019 (Scarlett Woman, The Gallery Liverpool, 2019).
+  "Neneh Cherry": [
+    { title: "Neneh Cherry – 'Buffalo Stance'", kind: "Music", role: "Sang it and wrote it, with Cameron McVey, Jamie Morgan and Phil Ramacon", year: 1988, card: "Music" },
+    { title: "Neneh Cherry – Raw Like Sushi", kind: "Music", role: "Her first album", year: 1989, card: "Music" },
+    { title: "Youssou N'Dour – '7 Seconds'", kind: "Music", role: "Wrote it with Youssou N'Dour and sang it with him, in English, French and Wolof", year: 1994, card: "Music" },
+  ],
+  "Chaka Khan": [
+    { title: "Rufus and Chaka Khan – 'Tell Me Something Good'", kind: "Music", role: "Sang it with Rufus; Stevie Wonder wrote it", year: 1974, card: "Music" },
+    { title: "Chaka Khan – 'I'm Every Woman'", kind: "Music", role: "Sang it: her first single on her own", year: 1978, card: "Music" },
+    { title: "Rufus and Chaka Khan – 'Ain't Nobody'", kind: "Music", role: "Sang it with Rufus", year: 1983, card: "Music" },
+    { title: "Chaka Khan – 'I Feel for You'", kind: "Music", role: "Sang Prince's song, with Melle Mel rapping and Stevie Wonder on harmonica", year: 1984, card: "Music" },
+  ],
+  "Tim Burton": [
+    { title: "Beetlejuice", kind: "Film", role: "Directed it", year: 1988, card: "Film" },
+    { title: "Edward Scissorhands", kind: "Film", role: "Directed it and wrote the story, with Johnny Depp", year: 1990, card: "Film" },
+    { title: "Dark Shadows (2012 film)", kind: "Film", role: "Directed it, with cameos for the old TV cast", year: 2012, card: "Film" },
+  ],
+  "David Fincher": [
+    { title: "Madonna – 'Express Yourself'", kind: "Music", role: "Directed the video", year: 1989, card: "Music" },
+    { title: "Se7en", kind: "Film", role: "Directed it", year: 1995, card: "Film" },
+    { title: "Fight Club", kind: "Film", role: "Directed it", year: 1999, card: "Film" },
+  ],
+  "Larry Gagosian": [
+    { title: "Gagosian", kind: "Place", role: "Opened his first gallery on La Brea Avenue in West Hollywood; then New York, London and the world", year: 1978 },
+    { title: "Jean-Michel Basquiat at Gagosian, Los Angeles", kind: "Event", role: "Put it on with Annina Nosei; Basquiat painted in the studio under his Venice house", year: 1982, card: "Event" },
+  ],
+  "Shalom Harlow": [
+    { title: "Alexander McQueen – No. 13", kind: "Event", role: "The finale: two robot arms spray-painted her white dress", year: 1998, card: "Event" },
+    { title: "Unzipped", kind: "Film", role: "Herself, on Isaac Mizrahi's runway", year: 1995, card: "Film" },
+    { title: "In & Out", kind: "Film", role: "Played Sonya", year: 1997, card: "Film" },
+  ],
+  "Rusty Egan": [
+    { title: "Rich Kids – Ghosts of Princes in Towers", kind: "Music", role: "On drums, with Glen Matlock and Midge Ure", year: 1978, card: "Music" },
+    { title: "Camden Palace", kind: "Club", role: "Opened it with Steve Strange and Kevin Millins", year: 1982 },
+  ],
+  "Scarlett Cannon": [
+    { title: "Scarlett Woman", kind: "Event", role: "Her own exhibition, at The Gallery Liverpool", year: 2019, card: "Event" },
+  ],
+  "Lee Quiñones": [
+    { title: "Wild Style", kind: "Film", role: "Starred as Zoro", year: 1983, card: "Film" },
+    { title: "Howard the Duck (mural)", kind: "Art", role: "The first whole handball-court mural, outside Corlears Junior High School 56", year: 1978 },
+  ],
+  "Joey Dee": [
+    { title: "Joey Dee and the Starliters – 'Peppermint Twist'", kind: "Music", role: "Wrote it with Henry Glover and sang it: number one in America", year: 1961, card: "Music" },
+    { title: "Hey, Let's Twist!", kind: "Film", role: "Starred in it with the Starliters, the story of the Peppermint Lounge", year: 1961, card: "Film" },
   ],
   // Living people baseline, run 16 Dec 2026 (rule 6: a work their page names, without a page yet, gets one on its kind's
   // baseline). Facts: Wikipedia (Romy Haag: Chez Romy Haag in Schöneberg, 1974, sold 1983; Grandmaster Flash: Disco Fever in

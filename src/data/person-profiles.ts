@@ -4770,6 +4770,14 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
     liftedUp: ["Jimi Hendrix"],
     rooms: ["Peppermint Lounge"],
     also: { heading: "At the Peppermint Lounge", names: ["Jacqueline Kennedy Onassis", "Greta Garbo", "Frank Sinatra"] },
+    // Living people baseline, catch-up batch A (19 Dec 2026): videos checked as embeddable (oEmbed); `at` = the A–Z places it
+    // names.
+    videos: [
+      { id: "C5wPah9xf-4", title: "Joey Dee and the Starliters - Peppermint Twist (Part 1), a number one record", kind: "Music video" },
+      { id: "8O1-3hDFJs8", title: "Hey, Let's Twist! (1961), the trailer", at: ["Peppermint Lounge"] },
+      { id: "XRSULH-4EE4", title: "Joey Dee tells the story of the Peppermint Twist", at: ["Peppermint Lounge"] },
+    ],
+    workVideos: { "Joey Dee and the Starliters – 'Peppermint Twist'": "C5wPah9xf-4", "Hey, Let's Twist!": "8O1-3hDFJs8", "Peppermint Lounge": "XRSULH-4EE4" },
     said: [],
   },
   // Bianca Del Rio (Lisa, 13 Dec 2026: "we need to do a very good bianca del rio page give special attention to it"), on the
@@ -5024,6 +5032,16 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
     liftedUp: [],
     rooms: ["London"],
     also: { heading: "Who dressed her", names: ["Judy Blame"] },
+    // Living people baseline, catch-up batch A (Lisa, 19 Dec 2026): videos found on YouTube, each one checked as embeddable
+    // (oEmbed); `at` = the A–Z places it names.
+    videos: [
+      { id: "JWsRz3TJDEY", title: "Neneh Cherry - Buffalo Stance (1988), directed by John Maybury", kind: "Music video" },
+      { id: "OJ9VBMBS3qE", title: "Neneh Cherry - Manchild (1989)", kind: "Music video" },
+      { id: "wqCpjFMvz-k", title: "Youssou N'Dour and Neneh Cherry - 7 Seconds (1994)", kind: "Music video" },
+      { id: "0SGcDR5E7aw", title: "Manchild, live at the BRIT Awards, 1990", kind: "On stage" },
+      { id: "PFjRdOUQnb4", title: "Buffalo Stance, live at Glastonbury, 2019", kind: "On stage" },
+    ],
+    workVideos: { "Neneh Cherry – 'Buffalo Stance'": "JWsRz3TJDEY", "Neneh Cherry – Raw Like Sushi": "OJ9VBMBS3qE", "Youssou N'Dour – '7 Seconds'": "wqCpjFMvz-k" },
     said: [],
   },
   // Annina Nosei (Lisa, 16 Dec 2026, Basquiat thread: "Amina nosei"). Wikipedia "Annina Nosei" (read 16 Dec 2026: born
@@ -5149,6 +5167,15 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
     liftedUp: [],
     rooms: ["Chicago"],
     also: { heading: "Sang behind her", names: ["Whitney Houston"] },
+    // Living people baseline, catch-up batch A (19 Dec 2026): videos checked as embeddable (oEmbed).
+    videos: [
+      { id: "YW0sxgYAmLM", title: "Chaka Khan - I Feel for You (1984)", kind: "Music video" },
+      { id: "DVDCNmdi7QI", title: "Chaka Khan - I'm Every Woman (1978)", kind: "Music video" },
+      { id: "BNirQXe8HOA", title: "Rufus and Chaka Khan - Ain't Nobody (1983)", kind: "Music video" },
+      { id: "3Fbwok5caD8", title: "Rufus - Tell Me Something Good, on The Midnight Special, 5 July 1974", kind: "On stage" },
+      { id: "Gse1LKXuV2M", title: "Chaka Khan: Tiny Desk Concert (NPR Music)", kind: "On stage" },
+    ],
+    workVideos: { "Chaka Khan – 'I Feel for You'": "YW0sxgYAmLM", "Chaka Khan – 'I'm Every Woman'": "DVDCNmdi7QI", "Rufus and Chaka Khan – 'Ain't Nobody'": "BNirQXe8HOA", "Rufus and Chaka Khan – 'Tell Me Something Good'": "3Fbwok5caD8" },
     said: [],
   },
   // Chris Blackwell - Wikipedia "Chris Blackwell" (read 15 Dec 2026, alive, 88). Named in our Mark Kamins story (A&R at Island
@@ -5190,6 +5217,16 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
     liftedUp: [],
     rooms: [],
     also: { heading: "In Freedom! '90", names: ["Naomi Campbell", "Linda Evangelista", "Christy Turlington", "Cindy Crawford", "George Michael"] },
+    // Living people baseline, catch-up batch A (19 Dec 2026): videos checked as embeddable (oEmbed).
+    videos: [
+      { id: "diYAc7gB-0A", title: "George Michael - Freedom! '90 (1990), his video with the five supermodels", kind: "Music video" },
+      { id: "GuJQSAiODqI", title: "Madonna - Vogue (1990), his black-and-white video", kind: "Music video" },
+      { id: "GsVcUzP_O_8", title: "Madonna - Express Yourself (1989)", kind: "Music video" },
+      { id: "HwXDYAUMFHM", title: "David Fincher talks to Henry Rollins (IFC, 2004)" },
+      { id: "KPOuJGkpblk", title: "Se7en (1995), the trailer" },
+      { id: "BdJKm16Co6M", title: "Fight Club (1999), the trailer" },
+    ],
+    workVideos: { "George Michael – 'Freedom! '90'": "diYAc7gB-0A", "Vogue": "GuJQSAiODqI", "Madonna – 'Express Yourself'": "GsVcUzP_O_8", "Se7en": "KPOuJGkpblk", "Fight Club": "BdJKm16Co6M" },
     said: [],
   },
   // David Gwinnutt - Wikipedia "David Gwinnutt" (read 15 Dec 2026); National Portrait Gallery, "Trojan; Leigh Bowery". Named
@@ -5297,6 +5334,12 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
     ],
     liftedUp: ["Jean-Michel Basquiat"],
     rooms: ["Los Angeles", "New York"],
+    // Living people baseline, catch-up batch A (19 Dec 2026): videos checked as embeddable (oEmbed).
+    videos: [
+      { id: "_aozhJXxPt8", title: "Larry Gagosian on his eye for art, the extended interview (CBS Sunday Morning)" },
+      { id: "6FgcVapAo9w", title: "Larry Gagosian in conversation with Glenn Fuhrman (92nd Street Y)" },
+    ],
+    workVideos: { "Gagosian": "_aozhJXxPt8" },
     said: [],
   },
   // Lee Quiñones - Wikipedia "Lee Quiñones" (read 16 Dec 2026). Named in our Patti Astor story (Fun Gallery, 1983).
@@ -5315,6 +5358,14 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
     liftedUp: [],
     rooms: ["Fun Gallery", "Lower East Side"],
     also: { heading: "In Wild Style with", names: ["Patti Astor", "Fab 5 Freddy"] },
+    // Living people baseline, catch-up batch A (19 Dec 2026): videos checked as embeddable (oEmbed).
+    videos: [
+      { id: "ojDpj8m3m18", title: "Lee Quiñones: graffiti and the gallery (Hyperallergic)" },
+      { id: "w8w-NbAPoo0", title: "Lee Quiñones, the Wild Style interview" },
+      { id: "zLFWEuTfVhA", title: "Lee Quiñones on the myths and mystique of graffiti (artnet, live in Miami)" },
+      { id: "iq96MJpFrsA", title: "Wild Style (1983), the trailer of the 4K restoration" },
+    ],
+    workVideos: { "Wild Style": "iq96MJpFrsA" },
     said: [],
   },
   // Story-name pages batch 5, living (daily run 17 Dec 2026). No guest names any of them on the show, so no quote walls.
@@ -5461,6 +5512,14 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
     liftedUp: [],
     rooms: ["Covent Garden", "London"],
     also: { heading: "Ran the nights with", names: ["Steve Strange", "Boy George"] },
+    // Living people baseline, catch-up batch A (19 Dec 2026): videos checked as embeddable (oEmbed); `at` = the A–Z places it
+    // names.
+    videos: [
+      { id: "u_vLFFD3Xak", title: "Rusty Egan and Robert Elms on how the Blitz and the New Romantics changed 80s youth, part 1", at: ["Blitz Club"] },
+      { id: "UMPC8QJF6sI", title: "Visage - Fade to Grey (1980)", kind: "Music video" },
+      { id: "Ok8IYHu0Fng", title: "Rich Kids - Ghosts of Princes in Towers, on Revolver, 20 May 1978", kind: "On stage" },
+    ],
+    workVideos: { "Blitz Club": "u_vLFFD3Xak", "Fade to Grey": "UMPC8QJF6sI", "Rich Kids – Ghosts of Princes in Towers": "Ok8IYHu0Fng" },
     said: [],
   },
   // Sarah Burton - Wikipedia "Sarah Burton" (read 18 Dec 2026). Alive. Named in our Alexander McQueen story.
@@ -5496,6 +5555,11 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
     liftedUp: [],
     rooms: ["Heaven", "Covent Garden"],
     also: { heading: "Cha-Cha crowd", names: ["Judy Blame", "Leigh Bowery", "Andrew Logan"] },
+    // Living people baseline, catch-up batch A (19 Dec 2026): one embeddable video (oEmbed). Left out: the Scarlett Woman
+    // exhibition film (embedding is off).
+    videos: [
+      { id: "TRoWZ54TXU4", title: "Scarlett Cannon on the Killa Kela podcast: 80s fashion icon, first-generation alternative model" },
+    ],
     said: [],
   },
   // Shalom Harlow - Wikipedia "Shalom Harlow" (read 18 Dec 2026). Alive. Named in our Alexander McQueen story.
@@ -5514,6 +5578,14 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
     liftedUp: [],
     rooms: ["London"],
     also: { heading: "Walked for", names: ["Alexander McQueen", "Gianni Versace"] },
+    // Living people baseline, catch-up batch A (19 Dec 2026): videos checked as embeddable (oEmbed).
+    videos: [
+      { id: "ErE7O5NceGQ", title: "Alexander McQueen, spring/summer 1999: dress No. 13 on Shalom Harlow", kind: "On stage" },
+      { id: "XiwfqSoaCOg", title: "Shalom Harlow breaks down 13 looks from 1993 to now (Vogue, Life in Looks)" },
+      { id: "-3L4dK0NL7Q", title: "Shalom Harlow on In & Out, 16 August 1997 (Bobbie Wygant Archive)" },
+      { id: "mmyR9n7Er18", title: "Unzipped (1995), the trailer of the 4K restoration" },
+    ],
+    workVideos: { "Alexander McQueen – No. 13": "ErE7O5NceGQ", "In & Out": "-3L4dK0NL7Q", "Unzipped": "mmyR9n7Er18" },
     said: [],
   },
   // Sophie Fiennes - Wikipedia "Sophie Fiennes" (read 18 Dec 2026). Alive. Named in our Grace Jones story.
@@ -5549,6 +5621,17 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
     liftedUp: [],
     rooms: ["Burbank"],
     also: { heading: "Worked with", names: ["Johnny Depp", "Lara Parker"] },
+    // Living people baseline, catch-up batch A (19 Dec 2026): videos checked as embeddable (oEmbed); the trailers play on the
+    // film tiles.
+    videos: [
+      { id: "-J4Ml2pN_ZA", title: "Tim Burton interview, on Sleepy Hollow and his films (1999)" },
+      { id: "btg0VYDiQ3Q", title: "Tim Burton on being a weirdo (MTV, 1994)" },
+      { id: "po1HJbmow0g", title: "Beetlejuice (1988), the trailer" },
+      { id: "dgC9Q0uhX70", title: "Batman (1989), the trailer" },
+      { id: "TBHIO60whNw", title: "Edward Scissorhands (1990), the trailer" },
+      { id: "V0STiYZh5QE", title: "Dark Shadows (2012), the trailer" },
+    ],
+    workVideos: { "Beetlejuice": "po1HJbmow0g", "Batman": "dgC9Q0uhX70", "Edward Scissorhands": "TBHIO60whNw", "Dark Shadows (2012 film)": "V0STiYZh5QE" },
     said: [],
   },
 };
