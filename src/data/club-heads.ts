@@ -43,7 +43,6 @@ import maxsTicket from "@/assets/club-heads/max-s-kansas-city-ticket.webp";
 import maxsBg from "@/assets/club-heads/max-s-kansas-city-bg.webp";
 import maxsBgPhone from "@/assets/club-heads/max-s-kansas-city-bg-phone.webp";
 import maxsFlyer from "@/assets/club-tickets/max-s-kansas-city.webp";
-import worldTicket from "@/assets/club-heads/world-ticket.webp";
 import worldNoEntiendes from "@/assets/club-heads/world-no-entiendes.webp";
 import worldOhJackie from "@/assets/club-heads/world-oh-jackie-oh.webp";
 // Batch 3 (Lisa, 4 Dec 2026: the next 10 headers).
@@ -581,23 +580,19 @@ export const CLUB_HEADS: Record<string, ClubHead> = {
     credit:
       "Photos: Don Rubbo with his sculpture at Max's, 1971 (ticket, Rubbo, CC BY-SA 3.0, our version too) and 213 Park Avenue South, Eden, Janine and Jim, 2008 (behind, CC BY 2.0), via Wikimedia Commons. Theoretical Girls flyer, 1979 - Gallery 98.",
   },
-  // The World: the old catering hall on East 2nd Street - the Crystal Room's chandeliers in the colours, the room as the ticket.
+  // The World: the old catering hall on East 2nd Street - the Crystal Room's chandeliers in the colours.
+  // Ticket = Haoui Montaug's No Entiendes flyer (19 Dec 2026: the Commons "inside the World" photo was taken down - topless
+  // dancer, and Wikipedia ties it to Stephan Lupino, so its public-domain claim is doubtful). No free photo of the club is known.
   world: {
     look: "world",
     polaroid: {
-      src: worldTicket,
-      alt: "Inside the World: a dancer on a pedestal among gilded sofas in a red room, 1980s",
-      w: 563,
-      h: 479,
-      line: "Inside the World, late 1980s",
+      src: worldNoEntiendes,
+      alt: "Haoui Montaug's No Entiendes sixth anniversary flyer, the World, 254 East 2nd Street",
+      w: 480,
+      h: 358,
+      line: "No Entiendes at the World",
     },
     pieces: [
-      {
-        src: worldNoEntiendes,
-        alt: "Haoui Montaug's No Entiendes sixth anniversary flyer, the World, 254 East 2nd Street",
-        w: 480,
-        h: 358,
-      },
       {
         src: worldOhJackie,
         alt: "Oh Jackie Oh! at the World: Jackie Curtis and Taylor Mead, black and white photo card",
@@ -621,7 +616,7 @@ export const CLUB_HEADS: Record<string, ClubHead> = {
     crowdHeading: "Who danced in the Crystal Room",
     stamp: "254 EAST 2ND STREET · EAST VILLAGE",
     credit:
-      "Photo: inside the World, Kcboling, 1980s or early 90s, via Wikimedia Commons, public domain. Haoui Montaug's No Entiendes flyer and the Oh Jackie Oh! card - Gallery 98.",
+      "Haoui Montaug's No Entiendes flyer and the Oh Jackie Oh! card - Gallery 98.",
   },
   // Batch 3 (Lisa, 4 Dec 2026: "1. And 2. Yes" - the next 10 headers): real photos or the club's own cards only.
   // Sound Factory: the room at 530 West 27th Street (the same room in its Twilo years), the booth behind.
