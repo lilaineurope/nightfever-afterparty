@@ -428,6 +428,9 @@ import c57Debutante from "@/assets/club-tickets/club-57-debutante-ball.webp";
 import c57Found from "@/assets/club-tickets/club-57-found-in-the-street-1982.webp";
 import c57RitesOfSpring from "@/assets/club-tickets/club-57-rites-of-spring.webp";
 import c57Sleazoid from "@/assets/club-tickets/club-57-sleazoid-express-burr.webp";
+import c57August1980 from "@/assets/club-tickets/club-57-august-calendar-1980.webp";
+import c57StagParty from "@/assets/club-tickets/club-57-steve-mass-stag-party-1981.webp";
+import c57Vamps from "@/assets/club-tickets/club-57-vamps-1982.webp";
 import mcScheduleMap1979 from "@/assets/club-tickets/mudd-club-schedule-and-map-1979.webp";
 import mcJoeShow1979 from "@/assets/club-tickets/mudd-club-joe-show-1979.webp";
 import mcAlteredToSuit1979 from "@/assets/club-tickets/mudd-club-altered-to-suit-1979.webp";
@@ -4589,6 +4592,31 @@ export const MORE_PIECES: Record<string, ClubTicket[]> = {
       alt: "Flyer: Bill Landis' Sleazoid Express presents live at Club 57, Ondine is Burr in The Life of Burr, Sun. April 26, 8 and 10 pm",
       credit: "Bill Landis' Sleazoid Express, The Life of Burr, flyer, Club 57 - Gallery 98",
       href: "https://gallery98.org/2018/bill-landis-sleazoid-express-presents-live-club-57-poster/",
+    },
+    // Lisa 20 Dec 2026, 23:32 UTC: "And the nudity ones too ... they are art and history" - the three pieces first held back.
+    {
+      src: c57August1980,
+      w: 800,
+      h: 615,
+      alt: "Club 57's yellow August calendar: Monster Movie Club, San Francisco independent films, a British Beat Bash, an Elvis Memorial Party, Electric Renaissance and a Beach Beer Bust, collaged with cut-out pictures",
+      credit: "Club 57 August calendar, flyer, 1980 - Gallery 98",
+      href: "https://gallery98.org/2022/club-57-august-calendar-flyer-1980/",
+    },
+    {
+      src: c57StagParty,
+      w: 770,
+      h: 1000,
+      alt: "Flyer: Hi guys... Stag Party at Club 57, Wednesday Nov. 18, 9 PM, toasting Steve Mass; a bodybuilder above a vintage pin-up photo, bring bourbon, 2 bucks",
+      credit: "Steve Mass Stag Party, flyer, Club 57, 1981 - Gallery 98",
+      href: "https://gallery98.org/2021/club-57-steve-mass-stag-party-flyer-1981/",
+    },
+    {
+      src: c57Vamps,
+      w: 800,
+      h: 616,
+      alt: "Pink poster: Needles Jones presents VAMPS, the art of seductive performance, with Holly Woodlawn, John Sex, Wendy Wild, Ann Magnuson and more, Fri. Jan. 29, 10 PM, Club 57",
+      credit: "Needles Jones presents VAMPS, poster, Club 57, 1982 - Gallery 98",
+      href: "https://gallery98.org/2018/needle-jones-presents-vamps-club-57-poster/",
     },
   ],
 };

@@ -519,6 +519,9 @@ export const CLUB_PIECES: Record<string, ClubPieceFacts> = {
   "club-57:extra28": { forWhat: "Found in the Street, a sculpture invitational of found objects d'art - created by chance, not by will", date: "3 May 1982", madeBy: [], onIt: [] },
   "club-57:extra29": { forWhat: "Pulsallama's first anniversary party, a Rites of Spring Fertility Bacchanal, with the Cowbells", date: "28 May", madeBy: [], onIt: ["Pulsallama"] },
   "club-57:extra30": { forWhat: "Bill Landis's Sleazoid Express presents Ondine as Raymond Burr in The Life of Burr", date: "26 Apr", madeBy: [], onIt: [] },
+  "club-57:extra31": { forWhat: "August at Club 57: Monster Movie Club, San Francisco independent films, a British Beat Bash, an Elvis Memorial Party with an Elvis look-alike contest, Electric Renaissance and a Beach Beer Bust", date: "Aug 1980", madeBy: [], onIt: [] },
+  "club-57:extra32": { forWhat: "A stag party toasting the anniversary of Steve Mass, 'Master of Satire', with blue movies and poker", date: "18 Nov 1981", madeBy: [], onIt: ["Steve Mass"] },
+  "club-57:extra33": { forWhat: "VAMPS, the art of seductive performance, a night presented by Needles Jones", date: "29 Jan 1982", madeBy: [{ role: "Presented by", name: "Needles Jones" }], onIt: ["Holly Woodlawn", "Dany Johnson", "John Sex", "Wendy Wild", "Ann Magnuson", "Diane Torr", "Henny Garfunkle", "Evan Lurie"] },
 };
 
 const clubPiece = (slug: string, t: ClubTicket, which: string): CollectionItem[] => {
