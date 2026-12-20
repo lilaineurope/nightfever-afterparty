@@ -5839,4 +5839,91 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
     ],
     workVideos: { "AKA Mr. Chow": "rPH2pxLx8IQ" },
   },
+  // Story names without a page, batch 8 (20 Dec 2026), full roll-out at creation (Lisa, 19 Dec 2026). Zwi Wasserstein -
+  // our Area page; Vogue Italia "Excess Area" (Dec 2013) and New York Magazine (Nov 2013) via his wiki draft. Alive (assumption:
+  // 2019-2021 sources). Only Area is told: the rest of his life is private. Video: one already on our Area page.
+  "zwi-wasserstein": {
+    story:
+      "One of the five who opened Area in 1983, with Eric and Christopher Goode, Shawn Hausman and Darius Azari, in an old American Express stable in Tribeca.",
+    timeline: [
+      ["1983", "Opens Area at 157 Hudson Street with Eric and Christopher Goode, Shawn Hausman and Darius Azari"],
+      ["1987", "Area closes"],
+    ],
+    liftedUp: [],
+    rooms: ["Area"],
+    also: { heading: "Opened Area with", names: ["Eric Goode", "Shawn Hausman"] },
+    said: [],
+    videos: [
+      { id: "KDaWCFW3298", title: "1980s NYC Club \"Area\"", at: ["Area"] },
+    ],
+  },
+  // Lisane Basquiat - NYC Tourism and NPR on King Pleasure (2022), our Basquiat 2026 film page. Alive. Videos oEmbed-checked
+  // 20 Dec 2026 (the trailer is already on our film page). Named in our Jean-Michel Basquiat story.
+  "lisane-basquiat": {
+    story:
+      "Jean-Michel Basquiat's younger sister. With her sister Jeanine Heriveaux she has run their brother's estate since their father Gerard died in 2013. The two curated Jean-Michel Basquiat: King Pleasure in 2022 and opened the family archive for the 2026 Netflix film.",
+    timeline: [
+      ["1960s", "Grows up in Brooklyn with Jean-Michel and Jeanine"],
+      ["2013", "Takes over the Estate of Jean-Michel Basquiat with Jeanine after their father Gerard dies"],
+      ["2022", "Jean-Michel Basquiat: King Pleasure, curated with Jeanine, opens at the Starrett-Lehigh Building in Chelsea"],
+      ["2023", "King Pleasure moves to Los Angeles"],
+      ["2026", "Jean-Michel Basquiat, the Netflix film made with the family"],
+    ],
+    liftedUp: [],
+    rooms: ["Brooklyn"],
+    also: { heading: "Her brother and sister", names: ["Jean-Michel Basquiat", "Jeanine Heriveaux"] },
+    said: [],
+    videos: [
+      { id: "da2-E5VWYpM", title: "Lisane Basquiat and Jeanine Heriveaux present Jean-Michel Basquiat: King Pleasure (Rizzoli Bookstore)" },
+      { id: "eLuySKwDvhM", title: "Jean-Michel Basquiat (2026) - official trailer (Netflix)" },
+    ],
+    workVideos: { "Jean-Michel Basquiat (2026 film)": "eLuySKwDvhM", "Jean-Michel Basquiat: King Pleasure": "da2-E5VWYpM" },
+  },
+  // Jeanine Heriveaux - as Lisane Basquiat above. Alive. Named in our Jean-Michel Basquiat story.
+  "jeanine-heriveaux": {
+    story:
+      "Jean-Michel Basquiat's youngest sister. With her sister Lisane Basquiat she has run their brother's estate since their father Gerard died in 2013. The two curated Jean-Michel Basquiat: King Pleasure in 2022 and opened the family archive for the 2026 Netflix film.",
+    timeline: [
+      ["1960s", "Grows up in Brooklyn with Jean-Michel and Lisane"],
+      ["2013", "Takes over the Estate of Jean-Michel Basquiat with Lisane after their father Gerard dies"],
+      ["2022", "Jean-Michel Basquiat: King Pleasure, curated with Lisane, opens at the Starrett-Lehigh Building in Chelsea"],
+      ["2023", "King Pleasure moves to Los Angeles"],
+      ["2026", "Jean-Michel Basquiat, the Netflix film made with the family"],
+    ],
+    liftedUp: [],
+    rooms: ["Brooklyn"],
+    also: { heading: "Her brother and sister", names: ["Jean-Michel Basquiat", "Lisane Basquiat"] },
+    said: [],
+    videos: [
+      { id: "da2-E5VWYpM", title: "Lisane Basquiat and Jeanine Heriveaux present Jean-Michel Basquiat: King Pleasure (Rizzoli Bookstore)" },
+      { id: "eLuySKwDvhM", title: "Jean-Michel Basquiat (2026) - official trailer (Netflix)" },
+    ],
+    workVideos: { "Jean-Michel Basquiat (2026 film)": "eLuySKwDvhM", "Jean-Michel Basquiat: King Pleasure": "da2-E5VWYpM" },
+  },
+  // Shirin Neshat - Wikipedia "Shirin Neshat" (read 20 Dec 2026); the 1995 show from our Annina Nosei page. Alive. Videos
+  // oEmbed-checked 20 Dec 2026; Women Without Men has no clip (living rule).
+  "shirin-neshat": {
+    story:
+      "The Iranian-born artist of Women of Allah, who came to New York in 1983. Annina Nosei gave her a solo show in 1995; her videos Turbulent and Rapture won in Venice in 1999, and her film Women Without Men the Silver Lion in 2009.",
+    timeline: [
+      ["1957", "Born in Qazvin, Iran, on 26 March"],
+      ["1975", "Leaves Iran to study art at Berkeley"],
+      ["1983", "Moves to New York; works for ten years at the Storefront for Art and Architecture"],
+      ["1993", "Women of Allah, her photographs, to 1997; a first solo show at Franklin Furnace"],
+      ["1995", "Solo show at Annina Nosei's gallery, in September"],
+      ["1999", "Turbulent and Rapture win the International Award at the Venice Biennale"],
+      ["2009", "Women Without Men wins the Silver Lion for best director in Venice"],
+      ["2021", "Land of Dreams, with Shoja Azari"],
+    ],
+    liftedUp: [],
+    rooms: ["New York"],
+    also: { heading: "Showed her", names: ["Annina Nosei"] },
+    said: [],
+    videos: [
+      { id: "4YS3gGpnPe8", title: "Shirin Neshat: Art in exile (TED)" },
+      { id: "M43QgkbOEv8", title: "Shirin Neshat - Dreams Are Where Our Fears Live (Tate)" },
+      { id: "VPhd78ZCMB4", title: "Land of Dreams - official trailer (Vertical)" },
+    ],
+    workVideos: { "Land of Dreams": "VPhd78ZCMB4" },
+  },
 };

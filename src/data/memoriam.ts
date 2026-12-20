@@ -12116,6 +12116,165 @@ export const MEMORIAM: Record<string, Memoriam> = {
     rooms: [],
     said: [],
   },
+  // Story names without a page, batch 8 (20 Dec 2026), full roll-out at creation (Lisa, 19 Dec 2026). Desi Arnaz -
+  // Wikipedia "Desi Arnaz" (read 20 Dec 2026). Named in our El Morocco story (the 1940 wedding reception). Videos oEmbed-checked.
+  "desi-arnaz": {
+    born: "1917",
+    died: "1986",
+    diedLine: "Died 2 December 1986 in Del Mar, California, aged 69",
+    aka: "Desiderio Alberto Arnaz y de Acha III",
+    story:
+      "The Cuban bandleader who brought the conga line to New York and played Ricky Ricardo opposite his wife, Lucille Ball, on I Love Lucy. Their wedding reception in 1940 was at El Morocco.",
+    timeline: [
+      ["1917", "Born in Santiago de Cuba on 2 March"],
+      ["1930s", "Sings with Xavier Cugat's band, then leads his own; brings the conga line to New York at the La Conga club"],
+      ["1939", "On Broadway in Rodgers and Hart's Too Many Girls"],
+      ["1940", "Makes the film of Too Many Girls with Lucille Ball; they marry on 30 November, with the reception at El Morocco"],
+      ["1946", "Babalu, with his orchestra"],
+      ["1950", "Starts Desilu with Lucille Ball"],
+      ["1951", "I Love Lucy on CBS, as the bandleader Ricky Ricardo"],
+      ["1960", "He and Lucille Ball divorce"],
+      ["1976", "His memoir, A Book"],
+      ["1986", "Dies in Del Mar on 2 December, aged 69"],
+    ],
+    liftedUp: [],
+    rooms: ["El Morocco"],
+    also: { heading: "His wife and partner", names: ["Lucille Ball"] },
+    said: [],
+    videos: [
+      { id: "q2_YHVli7bU", title: "Desi Arnaz - Babalu, a 1947 record" },
+      { id: "lW0WHc8ZJwo", title: "I Love Lucy - Lucy and Ethel order 700 pounds of beef" },
+    ],
+    workVideos: { "Desi Arnaz – Babalu": "q2_YHVli7bU" },
+  },
+  // Thomas Lamb - historic tie-in page (runbook: outside figures). Wikipedia "Thomas W. Lamb" (read 20 Dec 2026). Named in our
+  // Palladium story (his Academy of Music, 1927). No video found.
+  "thomas-lamb": {
+    born: "1870",
+    died: "1942",
+    diedLine: "Died 26 February 1942 in New York, aged 71",
+    story:
+      "The Scottish-born architect of New York's movie palaces. His Academy of Music on 14th Street opened in 1927; renamed the Palladium, it became the club of 1985.",
+    timeline: [
+      ["1870", "Born in Dundee, Scotland, on 5 May"],
+      ["1919", "The Capitol Theatre on Broadway"],
+      ["1924", "Loew's State Theatre in Times Square"],
+      ["1925", "The third Madison Square Garden"],
+      ["1927", "The Academy of Music opens as a movie palace"],
+      ["1930", "Loew's 175th Street Theatre, now the United Palace"],
+      ["1942", "Dies in New York on 26 February, aged 71"],
+      ["1985", "His Academy of Music opens as the club Palladium"],
+    ],
+    liftedUp: [],
+    rooms: ["Palladium"],
+    also: { heading: "In his building, later", names: ["Steve Rubell", "Ian Schrager"] },
+    said: [],
+  },
+  // Ileana Sonnabend - Wikipedia "Ileana Sonnabend" (read 20 Dec 2026). Named in our Annina Nosei story (she worked in her
+  // Paris gallery). Videos oEmbed-checked 20 Dec 2026.
+  "ileana-sonnabend": {
+    born: "1914",
+    died: "2007",
+    diedLine: "Died 21 October 2007 at home in Manhattan, aged 92",
+    aka: "Ileana Schapira",
+    story:
+      "The Bucharest-born dealer who showed Warhol and Lichtenstein to Paris and then opened in SoHo, at 420 West Broadway. Annina Nosei started out in her Paris gallery; Leo Castelli was her first husband.",
+    timeline: [
+      ["1914", "Born Ileana Schapira in Bucharest on 29 October"],
+      ["1932", "Meets Leo Castelli in Bucharest; they marry"],
+      ["1959", "Divorces Leo Castelli and marries Michael Sonnabend"],
+      ["1962", "Opens her gallery in Paris, on the Quai des Grands-Augustins, and brings Warhol and Lichtenstein to Europe"],
+      ["1970", "Opens in New York; from 1971 at 420 West Broadway in SoHo"],
+      ["1970s", "Shows Gilbert & George and Vito Acconci, later Jeff Koons"],
+      ["2000", "Moves the gallery to West 22nd Street in Chelsea"],
+      ["2007", "Dies at home in Manhattan on 21 October, aged 92"],
+      ["2013", "MoMA's Ileana Sonnabend: Ambassador for the New"],
+    ],
+    liftedUp: [],
+    rooms: ["SoHo", "Paris"],
+    also: { heading: "In her gallery", names: ["Annina Nosei", "Leo Castelli", "Vito Acconci", "Andy Warhol"] },
+    said: [],
+    videos: [
+      { id: "hqVsmaZ8AJs", title: "Ileana Sonnabend: An Italian Portrait (Peggy Guggenheim Collection)" },
+      { id: "wiUoeL8pTjk", title: "Inside Sonnabend Gallery in the 1970s (Christie's)" },
+    ],
+    workVideos: { "Ileana Sonnabend: An Italian Portrait": "hqVsmaZ8AJs" },
+  },
+  // Bruno Bischofberger - Wikipedia "Bruno Bischofberger" (read 20 Dec 2026); death: Artforum and ArtReview obituaries
+  // (9 May 2026, Zurich, aged 86). Named in our Annina Nosei and Basquiat stories. Video oEmbed-checked 20 Dec 2026.
+  "bruno-bischofberger": {
+    born: "1940",
+    died: "2026",
+    diedLine: "Died 9 May 2026 in Zurich, aged 86",
+    story:
+      "The Zurich dealer who sold Warhol in Europe and became Jean-Michel Basquiat's dealer in 1982, after Annina Nosei. He brought Warhol and Basquiat together for their collaborations, and Dennis Hopper played him in Basquiat.",
+    timeline: [
+      ["1940", "Born in Zurich on 1 January"],
+      ["1963", "Opens his gallery in Zurich"],
+      ["1966", "Meets Andy Warhol in New York"],
+      ["1970", "Warhol paints his portrait"],
+      ["1982", "Becomes Jean-Michel Basquiat's dealer, after Annina Nosei"],
+      ["1984", "Sets up the Warhol and Basquiat collaborations, some with Francesco Clemente"],
+      ["1996", "Dennis Hopper plays him in Julian Schnabel's Basquiat"],
+      ["2026", "Dies in Zurich on 9 May, aged 86"],
+    ],
+    liftedUp: [],
+    rooms: ["Zurich"],
+    also: { heading: "His artists", names: ["Andy Warhol", "Jean-Michel Basquiat", "Francesco Clemente"] },
+    said: [],
+    videos: [{ id: "E8UgmZ2bMg8", title: "Bruno Bischofberger on the Warhol-Basquiat collaborations, Zurich, March 2023 (Judith Benhamou)" }],
+    workVideos: { "Warhol and Basquiat: the collaborations": "E8UgmZ2bMg8" },
+  },
+  // Vito Acconci - Wikipedia "Vito Acconci" (read 20 Dec 2026; it gives 27 and 28 April, so the day is left out). Named in
+  // our Diego Cortez story (his studio assistant). Videos oEmbed-checked 20 Dec 2026.
+  "vito-acconci": {
+    born: "1940",
+    died: "2017",
+    diedLine: "Died in April 2017 in Manhattan, aged 77",
+    story:
+      "The poet who turned his own body into his art in late-1960s New York, then made buildings and islands with Acconci Studio. Diego Cortez was his studio assistant.",
+    timeline: [
+      ["1940", "Born in the Bronx on 24 January"],
+      ["Late 1960s", "Edits the poetry magazine 0 to 9 with Bernadette Mayer"],
+      ["1969", "Following Piece: he follows strangers through New York until they go indoors"],
+      ["1970s", "Shows at Ileana Sonnabend's gallery; Diego Cortez works in his studio"],
+      ["1980", "Instant House"],
+      ["1988", "Starts Acconci Studio in Brooklyn"],
+      ["2003", "The Murinsel, a steel island in the river Mur at Graz"],
+      ["2017", "Dies in Manhattan in April, aged 77"],
+    ],
+    liftedUp: [],
+    rooms: ["Brooklyn"],
+    also: { heading: "In his studio", names: ["Diego Cortez", "Ileana Sonnabend"] },
+    said: [],
+    videos: [
+      { id: "HAGHz27Flcg", title: "Vito Acconci: Where We Are Now (MoMA Artist Stories)" },
+      { id: "B7Bs4hv6Pbg", title: "Vito Acconci, 1988 (Media Burn Archive)" },
+    ],
+  },
+  // Dennis Oppenheim - Wikipedia "Dennis Oppenheim" (read 20 Dec 2026). Named in our Diego Cortez story (his studio
+  // assistant). Video oEmbed-checked 20 Dec 2026.
+  "dennis-oppenheim": {
+    born: "1938",
+    died: "2011",
+    diedLine: "Died 21 January 2011 in New York, of cancer, aged 72",
+    story:
+      "The land and body artist of the late 1960s, who later built big public sculptures such as Device to Root Out Evil, a church stood on its steeple. Diego Cortez was his studio assistant.",
+    timeline: [
+      ["1938", "Born in Electric City, Washington, on 6 September"],
+      ["1968", "Annual Rings: tree rings ploughed into the snow across the US-Canada border"],
+      ["1970", "Reading Position for Second Degree Burn: a day in the sun with a book on his chest"],
+      ["1970s", "Diego Cortez works in his studio"],
+      ["1974", "Recall, a video installation"],
+      ["1997", "Device to Root Out Evil, at the Venice Biennale"],
+      ["2011", "Dies in New York on 21 January, aged 72"],
+    ],
+    liftedUp: [],
+    rooms: ["New York"],
+    also: { heading: "In his studio", names: ["Diego Cortez"] },
+    said: [],
+    videos: [{ id: "9Xk60mf3UhM", title: "A Conversation with Dennis Oppenheim, part 1 (Focus on the Masters)" }],
+  },
 };
 
 // Lisa, 5 Nov 2026: never more than 2 quotes from the same person on one In memoriam page.

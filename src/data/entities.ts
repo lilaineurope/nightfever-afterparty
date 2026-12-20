@@ -256,6 +256,9 @@ export const STORY_PEOPLE = [
   // Batch 7, 19 Dec 2026 (the first with the full roll-out at creation)
   "Tom Verlaine", "Tony Smith", "Vittorio Scarpati", "Willi Smith", "Ed Koch", "Rodney King", "Lucille Ball", "Wilson Cruz",
   "Nicola Bateman", "Michael Chow",
+  // Batch 8, 20 Dec 2026
+  "Desi Arnaz", "Thomas Lamb", "Ileana Sonnabend", "Bruno Bischofberger", "Vito Acconci", "Dennis Oppenheim",
+  "Zwi Wasserstein", "Lisane Basquiat", "Jeanine Heriveaux", "Shirin Neshat",
   // Lisa, 16 Dec 2026 (Basquiat thread: "Amina nosei"): Basquiat's first New York dealer, named in his story.
   "Annina Nosei",
   // Basquiat thread, 16 Dec 2026 (Lisa: "check in all people ... mentioned in that documentary"): people the Netflix film

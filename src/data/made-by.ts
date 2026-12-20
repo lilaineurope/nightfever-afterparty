@@ -1001,6 +1001,22 @@ for (const [who, work, role, year] of RUN_MEMORIAM_19DEC) (MADE_BY[work] ??= [])
 (MADE_BY["The World"] ??= []).push(place("Steven Venizelos", "Co-owned it"));
 (MADE_BY["Metropolitan Museum of Art"] ??= []).push(place("Charles Wrightsman", "Gave it the Wrightsman Rooms, with Jayne Wrightsman"));
 
+// Story-name pages batch 8, 20 Dec 2026 (full roll-out at creation, Lisa 19 Dec 2026): their work in pieces that have a page.
+// Sources: Wikipedia (Desi Arnaz; Thomas W. Lamb; Bruno Bischofberger), our Area page (the five founders), NYC Tourism + NPR
+// (King Pleasure, 2022, curated by the sisters) and our Basquiat 2026 film page (made with the family).
+const RUN_STORY_20DEC: [string, string, MadeRole, number?][] = [
+  ["Desi Arnaz", "I Love Lucy", "Played Ricky Ricardo; made it with Lucille Ball through Desilu", 1951],
+  ["Bruno Bischofberger", "Basquiat (1996 film)", "Dennis Hopper plays him", 1996],
+  ["Zwi Wasserstein", "Area", "Opened it with the Goodes, Shawn Hausman and Darius Azari", 1983],
+  ["Lisane Basquiat", "Jean-Michel Basquiat: King Pleasure", "Curated it with Jeanine Heriveaux", 2022],
+  ["Jeanine Heriveaux", "Jean-Michel Basquiat: King Pleasure", "Curated it with Lisane Basquiat", 2022],
+  ["Lisane Basquiat", "Jean-Michel Basquiat (2026 film)", "Made with her and Jeanine: the family archive", 2026],
+  ["Jeanine Heriveaux", "Jean-Michel Basquiat (2026 film)", "Made with her and Lisane: the family archive", 2026],
+];
+for (const [who, work, role, year] of RUN_STORY_20DEC) (MADE_BY[work] ??= []).push(m(who, role, year));
+(MADE_BY["Palladium"] ??= []).push(place("Thomas Lamb", "Built it as the Academy of Music, a movie palace", 1927));
+(MADE_BY["Madison Square Garden"] ??= []).push(place("Thomas Lamb", "Designed the third Garden", 1925));
+
 /** Works by people on the site that no guest drops on the show, so they have no Library or A–Z card yet. Shown in the
  *  same box without a link, in the newsstand look (no "not on the show yet" label since 14 Dec 2026). Only works the person's own page already names. */
 export type OtherWork = {
@@ -1017,6 +1033,36 @@ export type OtherWork = {
 };
 
 export const OTHER_WORKS: Record<string, OtherWork[]> = {
+  // Story-name pages batch 8, 20 Dec 2026 (full roll-out at creation, Lisa 19 Dec 2026): work their pages name that has no
+  // page yet. Facts: Wikipedia (Desi Arnaz; Too Many Girls (film); Ileana Sonnabend; Bruno Bischofberger; Vito Acconci; Dennis
+  // Oppenheim; Shirin Neshat; Women Without Men (film); Land of Dreams (2021 film)). Designed covers: no free picture of the real ones.
+  "Desi Arnaz": [
+    { title: "Too Many Girls", kind: "Film", role: "Played Manuelito; met Lucille Ball making it", year: 1940, card: "Film" },
+    { title: "Desi Arnaz – Babalu", kind: "Music", role: "His song, with his orchestra" },
+    { title: "A Book", kind: "Book", role: "His memoir", year: 1976 },
+  ],
+  "Ileana Sonnabend": [
+    { title: "Ileana Sonnabend: An Italian Portrait", kind: "Event", role: "Her collection, at the Peggy Guggenheim Collection in Venice", year: 2011, card: "Event" },
+    { title: "Ileana Sonnabend: Ambassador for the New", kind: "Event", role: "About her, at MoMA", year: 2013 },
+  ],
+  "Bruno Bischofberger": [
+    { title: "Warhol and Basquiat: the collaborations", kind: "Art", role: "Set them up: the two painting together, some with Francesco Clemente", year: 1984 },
+  ],
+  "Vito Acconci": [
+    { title: "0 to 9", kind: "Magazine", role: "Edited it with Bernadette Mayer", year: 1967 },
+    { title: "Following Piece", kind: "Art", role: "Followed strangers through New York", year: 1969 },
+    { title: "Murinsel", kind: "Art", role: "A steel island in the Mur at Graz, with Acconci Studio", year: 2003 },
+  ],
+  "Dennis Oppenheim": [
+    { title: "Reading Position for Second Degree Burn", kind: "Art", role: "A day in the sun with a book on his chest", year: 1970 },
+    { title: "Device to Root Out Evil", kind: "Art", role: "A church stood on its steeple, at the Venice Biennale", year: 1997 },
+  ],
+  "Shirin Neshat": [
+    { title: "Women of Allah", kind: "Photo", role: "Her photographs", year: 1993 },
+    { title: "Turbulent", kind: "Art", role: "Her two-screen video; an award at the Venice Biennale", year: 1998 },
+    { title: "Women Without Men", kind: "Film", role: "Directed it: the Silver Lion in Venice", year: 2009, card: "Film" },
+    { title: "Land of Dreams", kind: "Film", role: "Directed it with Shoja Azari", year: 2021, card: "Film" },
+  ],
   // In memoriam story-name pages, roll-out catch-up 19 Dec 2026 (Lisa 19 Dec 2026: the roll-out for every new page): work
   // their pages name that has no page yet. Facts: Wikipedia (Olivier Coquelin; The Blank Generation (1976 film); The Foreigner
   // (1978 film); Anne Klein; Battle of Versailles fashion show; Arthur Rimbaud; All That Jazz (film); Pippin (musical); C. Z.
