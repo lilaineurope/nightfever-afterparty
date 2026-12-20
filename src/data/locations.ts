@@ -413,7 +413,7 @@ export const LOCATIONS: Located[] = [
   { name: "Electric Circus", lat: 40.7290, lng: -73.9886, area: "East Village" },
   { name: "Carnegie Hall", lat: 40.7651, lng: -73.9799, area: "Midtown" },
   { name: "Love Machine (Union Square)", lat: 40.7359, lng: -73.9911, area: "Union Square" },
-  { name: "Red Zone", lat: 40.7676, lng: -73.9908, area: "Hell's Kitchen" },
+  { name: "Red Zone", lat: 40.7667, lng: -73.9892, area: "Hell's Kitchen" },
   { name: "Central Park stables", lat: 40.7680, lng: -73.9939, area: "Hell's Kitchen" },
   { name: "Istanbul", lat: 41.0082, lng: 28.9784, area: "Istanbul" },
   { name: "Upper East Side", lat: 40.7736, lng: -73.9566, area: "Upper East Side" },

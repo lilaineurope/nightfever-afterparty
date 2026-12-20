@@ -9,6 +9,13 @@ export type ClubFilms = {
 };
 
 export const CLUB_FILMS: Record<string, ClubFilms> = {
+  // Red Zone (daily build-out 20 Dec 2026, Lisa "use all"): the one tape found from inside the club, Nelson Sullivan's
+  // night there with James St. James as a clown. The same tape sits in La Palace de Beauté's group box, from the group's set.
+  "red-zone": {
+    footage: [
+      { id: "8qHKpF3dYv0", title: "Going to Red Zone to see James St. James as a clown and La Palace de Beauté perform - Nelson Sullivan", start: 405 },
+    ],
+  },
   // The World (daily build-out 19-20 Dec 2026, Mac hunt; Lisa "use them all" 20 Dec). Devo's Disco Dancer video was shot
   // there in June 1988; Nelson Sullivan filmed the walk over with Michael Musto and the Tuesday Rock 'n' Roll Fag Bar nights
   // (the night has its own Event card, so its tapes sit in the box beside the stage, not on a tile). Embedding only.
