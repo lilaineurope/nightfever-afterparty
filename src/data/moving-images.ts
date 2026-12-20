@@ -8,6 +8,7 @@
 // scripts/screen-credits.py) or that say so in their name.
 import { toItem, type CollectionItem, type Shelf } from "./collections";
 import { entities, type Entity } from "./entities";
+import { isScreenEntity } from "./screen-kinds";
 import DOCS from "./screen-docs.json";
 
 /** The shelves of the category, in this order. */
@@ -19,16 +20,9 @@ export const SCREEN_SHELVES: Shelf[] = [
 ];
 const SHELF_KEYS = new Set(SCREEN_SHELVES.map((s) => s.key));
 
-/** Not a film or a show of its own: genres, channels, an advert, and Night Fever itself. */
-export const NOT_SCREEN = new Set([
-  "Film noir",
-  "Women in prison films",
-  "Energizer Bunny",
-  "Channel J",
-  "Style Network",
-  "Night Fever S01E01 – Dianne Brill",
-  "Night Fever S01E03 – Lisa Edelstein",
-]);
+// Not a film or a show of its own (NOT_SCREEN) and the film-or-show test live in ./screen-kinds.ts, so entities.ts can send
+// a film's name links straight to its page here without loading this file (one page per work, 20 Dec 2026).
+export { NOT_SCREEN } from "./screen-kinds";
 
 // Wikidata files Downtown 81 under documentaries too, but it is a story film (Basquiat plays himself).
 const NOT_DOC = new Set(["Downtown 81"]);
@@ -44,7 +38,7 @@ function shelfOf(e: Entity): string {
 const byMentions = (a: CollectionItem, b: CollectionItem) => b.mentions - a.mentions || a.name.localeCompare(b.name);
 
 export const movingImages: CollectionItem[] = entities
-  .filter((e) => (has(e, "Film") || has(e, "TV")) && !NOT_SCREEN.has(e.name))
+  .filter(isScreenEntity)
   .map((e) => ({ ...toItem(e, shelfOf(e), ["Film", "TV"]), screen: true as const }))
   .sort(byMentions);
 

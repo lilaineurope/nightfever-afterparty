@@ -687,7 +687,7 @@ export const LOCATIONS: Located[] = [
   { name: "Berlin after-hours club", lat: 40.7252, lng: -73.9967, area: "NoHo" },
   { name: "Chase Bank building, Houston and Broadway", lat: 40.7252, lng: -73.9967, area: "NoHo" },
   // S01E10 Joey Arias
-  { name: "Fiorucci store, New York", lat: 40.7623, lng: -73.969, area: "Midtown East" },
+  { name: "Fiorucci", lat: 40.7623, lng: -73.969, area: "Midtown East" },
   { name: "Bar d'O", lat: 40.729, lng: -74.0036, area: "West Village" },
   { name: "Roswell", lat: 33.3943, lng: -104.523, area: "New Mexico" },
   { name: "Serendipity 3", lat: 40.7618, lng: -73.9653, area: "Upper East Side" },
