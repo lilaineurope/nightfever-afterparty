@@ -80,6 +80,26 @@
     "kind": "calendar"
   },
   {
+    "nr": "5a",
+    "file": "club57-05a.jpg",
+    "title": "August Calendar 1980",
+    "date": "1980",
+    "maker": "Club 57",
+    "source_url": "https://gallery98.org/2022/club-57-august-calendar-flyer-1980/",
+    "credit": "Courtesy Gallery 98",
+    "kind": "calendar"
+  },
+  {
+    "nr": "5b",
+    "file": "club57-05b.jpg",
+    "title": "August Calendar 1980",
+    "date": "1980",
+    "maker": "Club 57",
+    "source_url": "https://gallery98.org/2022/club-57-august-calendar-flyer-1980/",
+    "credit": "Courtesy Gallery 98",
+    "kind": "calendar"
+  },
+  {
     "nr": "6a",
     "file": "club57-06a.jpg",
     "title": "September Calendar 1980",
@@ -340,6 +360,26 @@
     "kind": "flyer"
   },
   {
+    "nr": "26a",
+    "file": "club57-26a.jpg",
+    "title": "Steve Mass Stag Party 1981",
+    "date": "1981",
+    "maker": "Club 57",
+    "source_url": "https://gallery98.org/2021/club-57-steve-mass-stag-party-flyer-1981/",
+    "credit": "Courtesy Gallery 98",
+    "kind": "flyer"
+  },
+  {
+    "nr": "26b",
+    "file": "club57-26b.jpg",
+    "title": "Steve Mass Stag Party 1981",
+    "date": "1981",
+    "maker": "Club 57",
+    "source_url": "https://gallery98.org/2021/club-57-steve-mass-stag-party-flyer-1981/",
+    "credit": "Courtesy Gallery 98",
+    "kind": "flyer"
+  },
+  {
     "nr": "27",
     "file": "club57-27.jpg",
     "title": "Rites of Spring Fertility Bacchanal",
@@ -356,6 +396,16 @@
     "date": "n.d.",
     "maker": "Bill Landis",
     "source_url": "https://gallery98.org/2018/bill-landis-sleazoid-express-presents-live-club-57-poster/",
+    "credit": "Courtesy Gallery 98",
+    "kind": "flyer"
+  },
+  {
+    "nr": "29",
+    "file": "club57-29.jpg",
+    "title": "Needle Jones presents VAMPS",
+    "date": "n.d.",
+    "maker": "Needles Jones",
+    "source_url": "https://gallery98.org/2018/needle-jones-presents-vamps-club-57-poster/",
     "credit": "Courtesy Gallery 98",
     "kind": "flyer"
   }
