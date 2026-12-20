@@ -41,11 +41,29 @@ import pyrBoxStage from "@/assets/club-boxes/pyramid-club-stage.webp";
 import pyrBoxSound from "@/assets/club-boxes/pyramid-club-sound.webp";
 import pyrBoxLibrary from "@/assets/club-boxes/pyramid-club-library.webp";
 import pyrBoxMap from "@/assets/club-boxes/pyramid-club-map.webp";
+import cbBoxSaid from "@/assets/club-boxes/cbgb-said.webp";
+import cbBoxFilm from "@/assets/club-boxes/cbgb-film.webp";
+import cbBoxNights from "@/assets/club-boxes/cbgb-nights.webp";
+import cbBoxList from "@/assets/club-boxes/cbgb-list.webp";
+import cbBoxStage from "@/assets/club-boxes/cbgb-stage.webp";
+import cbBoxSound from "@/assets/club-boxes/cbgb-sound.webp";
+import cbBoxLibrary from "@/assets/club-boxes/cbgb-library.webp";
+import cbBoxMap from "@/assets/club-boxes/cbgb-map.webp";
 
 /** The boxes of a club page, in the Palladium baseline order. */
 export type ClubBox = "said" | "film" | "nights" | "list" | "stage" | "sound" | "library" | "map";
 
 export const CLUB_BOX_BGS: Record<string, Partial<Record<ClubBox, string>>> = {
+  cbgb: {
+    said: cbBoxSaid,
+    film: cbBoxFilm,
+    nights: cbBoxNights,
+    list: cbBoxList,
+    stage: cbBoxStage,
+    sound: cbBoxSound,
+    library: cbBoxLibrary,
+    map: cbBoxMap,
+  },
   area: {
     said: areaSaid,
     film: areaFilm,
@@ -100,6 +118,8 @@ export const CLUB_BOX_BGS: Record<string, Partial<Record<ClubBox, string>>> = {
 
 /** Who took each background photo, shown in small type under the boxes. */
 export const CLUB_BOX_CREDITS: Record<string, string> = {
+  cbgb:
+    "Box pictures: the long room and bar and the sticker wall, thenails, c. 2005 (CC BY 2.0); the crowd at Against Me!, Matt Kleinschmidt, 2005 (CC BY 2.0); Mike Marubio of Libertyville on drums, edenpictures, 1985 (CC BY 2.0); the door at night, Chad Davis, 2005 (CC BY-SA 2.0) - via Flickr; the empty stage, Tabea Huth, 2005 (CC BY-SA 3.0); the band names on the shutter the day after closing, Romanontheprowl, 2006 (CC BY-SA 3.0); Drunk Tank on stage, BennoBlimpie, 1992 (CC BY-SA 4.0) - via Wikimedia Commons.",
   area:
     "Box pictures: 157 Hudson Street, the old American Express stable, Kidfly182, 2022 (CC BY-SA 4.0, Wikimedia Commons); the bulldog medallion, H.L.I.T., 2008 (CC BY 2.0, Flickr); the crowd and Keith Haring with Andy Warhol, from the AREA Retrospective card, 1985 - Gallery 98.",
   limelight:
