@@ -103,13 +103,16 @@ export const Route = createFileRoute("/sitemap.xml")({
         // Every page gets a last-changed date (SEO check, 8 Dec 2026): its kind's date or its own, whichever is newer.
         const { sitemapLastmod } = await import("@/lib/sitemap-dates");
         for (const e of entries) e.lastmod = sitemapLastmod(e.path, e.lastmod);
-        if (entries.length === 0) {
+        // Thin pages (noindex, src/data/thin-pages.ts, 20 Dec 2026) stay out of the sitemap.
+        const { THIN_PAGES } = await import("@/data/thin-pages");
+        const indexable = entries.filter((e) => !THIN_PAGES.has(e.path));
+        if (indexable.length === 0) {
           return new Response(
             'No pages are included in this sitemap. Check route decisions and ancestor exclusions. Setting "exclude-subtree" on the root excludes the entire site.',
             { status: 404, headers: { "Cache-Control": "no-store" } },
           );
         }
-        return new Response(sitemapXML(BASE_URL, entries), {
+        return new Response(sitemapXML(BASE_URL, indexable), {
           headers: { "Content-Type": "application/xml", "Cache-Control": "public, max-age=3600" },
         });
       },
