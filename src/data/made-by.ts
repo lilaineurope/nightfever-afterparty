@@ -1672,6 +1672,8 @@ export const OTHER_WORKS: Record<string, OtherWork[]> = {
   ],
   "Sarah Burton": [
     { title: "Alexander McQueen (label)", kind: "Fashion", role: "Creative director after Lee died, to 2023", year: 2010 },
+    // Added 19 Dec 2026 with its real photo (designer looks only with a real one): the balcony of Buckingham Palace.
+    { title: "Catherine Middleton's wedding dress", kind: "Fashion", role: "Designed it, for her wedding to Prince William at Westminster Abbey, 29 April", year: 2011 },
   ],
   "Sophie Fiennes": [
     { title: "The Pervert's Guide to Cinema", kind: "Film", role: "Directed it, with Slavoj Žižek", year: 2006, card: "Film" },

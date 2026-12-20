@@ -198,6 +198,12 @@ import blondieAtGlastonbury from "@/assets/place-pictures/blondie-at-glastonbury
 import cafeLuxembourg from "@/assets/place-pictures/cafe-luxembourg.webp";
 import standardHotels from "@/assets/place-pictures/standard-hotels.webp";
 import tonyShafraziGallery from "@/assets/place-pictures/tony-shafrazi-gallery.webp";
+import nortonSimonMuseum from "@/assets/place-pictures/norton-simon-museum.webp";
+import gagosian from "@/assets/place-pictures/gagosian.webp";
+import compassPointStudios from "@/assets/place-pictures/compass-point-studios.webp";
+import anninaNoseiGallery from "@/assets/place-pictures/annina-nosei-gallery.webp";
+import einsteins from "@/assets/place-pictures/einstein-s.webp";
+import kateWeddingDress from "@/assets/place-pictures/catherine-middleton-s-wedding-dress.webp";
 import blondAmbition from "@/assets/place-pictures/blond-ambition-world-tour.webp";
 import wigstock from "@/assets/place-pictures/wigstock.webp";
 import areaInvite from "@/assets/club-heads/area-ticket.webp";
@@ -1379,6 +1385,54 @@ export const PLACE_PICTURES: Record<string, PlacePicture> = {
     pos: "center 65%",
     credit: "Photo: Kidfly182, September 2025, CC BY 4.0 (Wikimedia Commons), cropped - a Mercer Street sign in SoHo",
     href: "https://commons.wikimedia.org/wiki/File:SoHo_Manhattan_September_2025_130.jpg",
+  },
+  // Work tiles, 19 Dec 2026 (thread "Find pictures for Cheetah, Hippopotamus, Norton Simon"): real free photos for works that
+  // had a typed tile. Archive + sources sheet in project files "Work tile pictures (19 Dec 2026)".
+  // Norton Simon's museum in Pasadena (In memoriam page): Carol M. Highsmith for the Library of Congress, 2013, public domain.
+  // Runner-up: Tony Mariotti 2020, CC BY 2.0 (asks for a dofollow link to his real-estate blog, so not used).
+  "norton-simon-museum": {
+    src: nortonSimonMuseum,
+    pos: "center 70%",
+    credit: "Photo: Carol M. Highsmith, January 2013, public domain (Library of Congress, via Wikimedia Commons), cropped",
+    href: "https://commons.wikimedia.org/wiki/File:The_Norton_Simon_Museum,_a_private_art_museum_in_Pasadena,_California_LCCN2013631618.tif",
+  },
+  // Larry Gagosian's galleries: the carved GAGOSIAN GALLERY stone on the brick front of 555 West 24th Street, Chelsea.
+  gagosian: {
+    src: gagosian,
+    pos: "center 40%",
+    credit: "Photo: Buddy Crew (Wikis Take Manhattan), October 2009, CC BY-SA 3.0 (Wikimedia Commons), cropped",
+    href: "https://commons.wikimedia.org/wiki/File:WTM3_Buddy_Crew_0030.jpg",
+  },
+  // Chris Blackwell's studio in Nassau: the painted "THE STUDIO! AT COMPASS POINT" sign on the lawn, 2014.
+  "compass-point-studios": {
+    src: compassPointStudios,
+    pos: "center 25%",
+    credit: "Photo: Christine Puccio, August 2014, CC BY-SA 2.0 (Wikimedia Commons), cropped",
+    href: "https://commons.wikimedia.org/wiki/File:Compas_Point_Studio_(14949011761).jpg",
+  },
+  // Annina Nosei's gallery was in the basement of 100 Prince Street, SoHo (1980), where Basquiat painted. The cast-iron row
+  // 96-104 Prince Street, 2011; 100 shares its facade with 96-98 (LPC SoHo-Cast Iron designation report).
+  "annina-nosei-gallery": {
+    src: anninaNoseiGallery,
+    pos: "center 60%",
+    credit: "Photo: Beyond My Ken, April 2011, CC BY-SA 4.0 (Wikimedia Commons), cropped - 96-104 Prince Street, SoHo",
+    href: "https://commons.wikimedia.org/wiki/File:96-104_Prince_Street.jpg",
+  },
+  // Paul Monroe's Einstein's: first at 34 East 7th Street (1984), on the block between Cooper Square and Second Avenue, with
+  // Greer Lankton's dolls in the windows. No free photo of the shop or of 34 itself: the street signs at the corner.
+  "einstein-s": {
+    src: einsteins,
+    pos: "center 40%",
+    credit: "Photo: Beyond My Ken, December 2012, CC BY-SA 4.0 (Wikimedia Commons), cropped - Cooper Square and East 7th Street",
+    href: "https://commons.wikimedia.org/wiki/File:Cooper_Square_sign06_Cooper_Sq_E_7_St.jpg",
+  },
+  // Sarah Burton's wedding dress for Catherine Middleton, on the Buckingham Palace balcony, 29 April 2011 (designer looks
+  // only with a real photo). Runner-up: Magnus D's balcony photo (CC BY 2.0, 340 px - too small).
+  "catherine-middleton-s-wedding-dress": {
+    src: kateWeddingDress,
+    pos: "center 40%",
+    credit: "Photo: Dogbertio 14, 29 April 2011, CC BY-SA 3.0 (Wikimedia Commons), cropped",
+    href: "https://commons.wikimedia.org/wiki/File:William_Catherine_balcony_wave.jpg",
   },
   // Work tile on Jose Xtravaganza's and Jean Paul Gaultier's pages (7 Dec 2026): Madonna in the Gaultier cone corset, 1990.
   "blond-ambition-world-tour": {
