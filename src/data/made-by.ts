@@ -1093,6 +1093,15 @@ export const OTHER_WORKS: Record<string, OtherWork[]> = {
     { title: "Le Violon d'Ingres", kind: "Photo", role: "Took it: Kiki de Montparnasse's back as a violin", year: 1924 },
     { title: "Emak-Bakia", kind: "Film", role: "Made it", year: 1926, card: "Film" },
     { title: "Noire et blanche", kind: "Photo", role: "Took it, with Kiki", year: 1926 },
+    // Lisa, 20 Dec 2026: "can we add photos or any kind of work to his page". His photographs and objects with a free
+    // picture on Wikimedia Commons (public domain), facts from Wikipedia (Man Ray; Cadeau; Rrose Sélavy; Barbette).
+    { title: "Rrose Sélavy", kind: "Photo", role: "Took it: Marcel Duchamp as his female alter ego", year: 1921 },
+    { title: "Cadeau (Gift)", kind: "Art", role: "Made it: a flatiron with a row of tacks glued to its sole", year: 1921 },
+    { title: "Champs délicieux", kind: "Photo", role: "Made it: an album of rayographs, photographs made without a camera", year: 1922 },
+    { title: "Gertrude Stein and Alice B. Toklas", kind: "Photo", role: "Took it, at 27 rue de Fleurus in Paris", year: 1922 },
+    { title: "James Joyce", kind: "Photo", role: "Took his portrait in Paris", year: 1922 },
+    { title: "Barbette", kind: "Photo", role: "Took it: the Texas-born trapeze artist who performed in drag in Paris", year: 1925 },
+    { title: "Erik Satie", kind: "Photo", role: "Took his portrait" },
   ],
   "Taylor Mead": [
     { title: "The Flower Thief", kind: "Film", role: "Starred in Ron Rice's film", year: 1960, card: "Film" },

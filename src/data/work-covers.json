@@ -3646,8 +3646,8 @@
  },
  "Noire et blanche": {
   "kind": "book",
-  "file": "work-noire-et-blanche.webp",
-  "credit": "Cover designed by the AFTERPARTY - no picture of the real one found"
+  "file": "work-man-ray-noire-et-blanche.webp",
+  "credit": "Photo: Man Ray, 1926 - Wikimedia Commons (public domain)"
  },
  "The Flower Thief": {
   "kind": "book",
@@ -3713,5 +3713,40 @@
   "kind": "book",
   "file": "work-queen-of-the-mudd.webp",
   "credit": "Cover designed by the AFTERPARTY - the memoir was never published"
+ },
+ "Rrose Sélavy": {
+  "kind": "book",
+  "file": "work-man-ray-rrose-selavy.webp",
+  "credit": "Photo: Man Ray, 1921 - Wikimedia Commons (public domain)"
+ },
+ "Cadeau (Gift)": {
+  "kind": "book",
+  "file": "work-man-ray-cadeau.webp",
+  "credit": "Photo: Man Ray, 1921 - Wikimedia Commons (public domain)"
+ },
+ "Champs délicieux": {
+  "kind": "book",
+  "file": "work-man-ray-champs-delicieux.webp",
+  "credit": "Rayograph: Man Ray, 1922 - Wikimedia Commons (public domain)"
+ },
+ "Gertrude Stein and Alice B. Toklas": {
+  "kind": "book",
+  "file": "work-man-ray-gertrude-stein-and-alice-b-toklas.webp",
+  "credit": "Photo: Man Ray, 1922 - Wikimedia Commons (public domain)"
+ },
+ "James Joyce": {
+  "kind": "book",
+  "file": "work-man-ray-james-joyce.webp",
+  "credit": "Photo: Man Ray, 1922 - Wikimedia Commons (public domain)"
+ },
+ "Barbette": {
+  "kind": "book",
+  "file": "work-man-ray-barbette.webp",
+  "credit": "Photo: Man Ray, 1925 - Wikimedia Commons (public domain)"
+ },
+ "Erik Satie": {
+  "kind": "book",
+  "file": "work-man-ray-erik-satie.webp",
+  "credit": "Photo: Man Ray - Wikimedia Commons (public domain)"
  }
 }
