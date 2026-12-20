@@ -9,6 +9,29 @@ export type ClubFilms = {
 };
 
 export const CLUB_FILMS: Record<string, ClubFilms> = {
+  // The World (daily build-out 19-20 Dec 2026, Mac hunt; Lisa "use them all" 20 Dec). Devo's Disco Dancer video was shot
+  // there in June 1988; Nelson Sullivan filmed the walk over with Michael Musto and the Tuesday Rock 'n' Roll Fag Bar nights
+  // (the night has its own Event card, so its tapes sit in the box beside the stage, not on a tile). Embedding only.
+  world: {
+    footage: [
+      { id: "D10fcw2_Plc", title: "Devo - Disco Dancer, the video shot at the World, June 1988", start: 42 },
+      { id: "xgo9cE4nnzQ", title: "Going to the World with Michael Musto, 1987 - Nelson Sullivan", start: 390 },
+      { id: "dIEvSaJh-ec", title: "Dean Johnson interviewed for MTV by Michael Musto, 29 March 1988 - Nelson Sullivan", start: 12 },
+    ],
+    group: {
+      heading: "Filmed at the World",
+      sub: "tapes from inside the club",
+      note: "Nelson Sullivan's tapes from the World: Dean Johnson's Rock 'n' Roll Fag Bar nights, the bands on its stage and the Fashion Patrol's first show.",
+      clips: [
+        { id: "3XmogkTTA3w", title: "Dean & the Weenies - \"17\" at the World - Nelson Sullivan", start: 60, who: ["Dean Johnson"] },
+        { id: "6WKRQv_Od_8", title: "Dean & the Weenies - \"One of the Girls\", 29 March 1988 - Nelson Sullivan", who: ["Dean Johnson"] },
+        { id: "HzS4ftxbuy0", title: "James St. James go-go dances at the Rock 'n' Roll Fag Bar - Nelson Sullivan", start: 42, who: ["James St. James"] },
+        { id: "llhJO0f7bSc", title: "French Twist at the Rock 'n' Roll Fag Bar - Nelson Sullivan" },
+        { id: "I6H3GToNP60", title: "French Twist's encore at the Rock 'n' Roll Fag Bar - Nelson Sullivan" },
+        { id: "EUFGTl91FWI", title: "The Fashion Patrol's birth show at the World - Nelson Sullivan", start: 145 },
+      ],
+    },
+  },
   // Roxy (daily build-out 17 Dec 2026, Lisa "yes to your picks", 19 Dec): the one tape found from inside the rink in its
   // hip-hop years, Kool Lady Blue's Friday nights.
   roxy: {
