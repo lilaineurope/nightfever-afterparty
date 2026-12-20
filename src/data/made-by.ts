@@ -712,6 +712,21 @@ for (const [who, work, role, year] of RUN_STORY_19DEC) (MADE_BY[work] ??= []).pu
 (MADE_BY["Johnny Thunders and the Heartbreakers"] ??= []).push(m("Leee Black Childers", "Tour manager"));
 (MADE_BY["Greenwich Village Follies"] ??= []).push(m("Bert Savoy", "On stage with Jay Brennan", 1920));
 
+// In memoriam roll-out catch-up, run 2 (Lisa 19 Dec 2026): work of In memoriam batch 2 on cards that already exist.
+// Wikipedia (Isabella Blow: fashion director of Tatler; Burroughs: The Movie, Howard Brookner, 1983; Paul Jabara wrote Last Dance, Oscar 1979, and No More Tears (Enough Is
+// Enough); John Lennon, the Beatles) and history-is-made-at-night.blogspot.com, "Arthur Weinstein" (25 Aug 2008: Hurrah
+// 1976, the Jefferson 1980, the Continental 1981-83, later the World).
+(MADE_BY["Tatler"] ??= []).push(m("Isabella Blow", "Fashion director"));
+(MADE_BY["Isabella Blow: Fashion Galore!"] ??= []).push(m("Isabella Blow", "About her: her wardrobe and hats, shown at Somerset House", 2013));
+(MADE_BY["Burroughs: The Movie"] ??= []).push(m("William S. Burroughs", "About him: Howard Brookner's film", 1983));
+(MADE_BY["Donna Summer – 'Last Dance'"] ??= []).push(m("Paul Jabara", "Wrote it; it won him the Oscar", 1978));
+(MADE_BY["Donna Summer & Barbra Streisand – 'No More Tears (Enough Is Enough)'"] ??= []).push(m("Paul Jabara", "Wrote it, with Bruce Roberts", 1979));
+(MADE_BY["Hurrah"] ??= []).push(place("Arthur Weinstein", "Opened it", 1976));
+(MADE_BY["The Jefferson"] ??= []).push(place("Arthur Weinstein", "Ran it, an after-hours club", 1980));
+(MADE_BY["The Continental"] ??= []).push(place("Arthur Weinstein", "Ran it, an after-hours club", 1981));
+(MADE_BY["The World"] ??= []).push(place("Arthur Weinstein", "Ran it"));
+(MADE_BY["The Beatles"] ??= []).push(m("John Lennon", "Founded it; wrote and sang with Paul McCartney", 1960));
+
 // Living people baseline, run 15 Dec 2026 (daily patch): the work these pages tell, as tiles in their work box. Sources:
 // Wikipedia (Kate Moss: Corinne Day's "The 3rd Summer of Love" for The Face, 1990, at 16; Calvin Klein from 1992, first with
 // Mark Wahlberg; 30 British Vogue covers. Tracey Norman (Tracey Africa): Irving Penn for Vogue Italia, 1975; the Clairol Born
@@ -1062,6 +1077,42 @@ export const OTHER_WORKS: Record<string, OtherWork[]> = {
     { title: "Turbulent", kind: "Art", role: "Her two-screen video; an award at the Venice Biennale", year: 1998 },
     { title: "Women Without Men", kind: "Film", role: "Directed it: the Silver Lion in Venice", year: 2009, card: "Film" },
     { title: "Land of Dreams", kind: "Film", role: "Directed it with Shoja Azari", year: 2021, card: "Film" },
+  ],
+  // In memoriam roll-out catch-up, run 2 (Lisa 19 Dec 2026): sourced works of In memoriam batch 2. Wikipedia (each work's
+  // own article and the person's); Tina L'Hotsky: Wikipedia + IMDb (The Loveless, 1981, as Sportster Debbie).
+  "Isabella Blow": [
+    { title: "Alexander McQueen's graduate collection", kind: "Fashion", role: "Bought all of it, for £5,000 paid off weekly, and launched him", year: 1992 },
+  ],
+  "William S. Burroughs": [
+    { title: "Naked Lunch", kind: "Book", role: "Wrote it", year: 1959 },
+    { title: "Queer", kind: "Book", role: "Wrote it in the 1950s; out in 1985", year: 1985 },
+    { title: "The Black Rider", kind: "Music", role: "Wrote the words of the stage musical; Tom Waits the songs, Robert Wilson the staging", year: 1990, card: "Music" },
+  ],
+  "Man Ray": [
+    { title: "Le Retour à la raison", kind: "Film", role: "Made it, his first film", year: 1923, card: "Film" },
+    { title: "Le Violon d'Ingres", kind: "Photo", role: "Took it: Kiki de Montparnasse's back as a violin", year: 1924 },
+    { title: "Emak-Bakia", kind: "Film", role: "Made it", year: 1926, card: "Film" },
+    { title: "Noire et blanche", kind: "Photo", role: "Took it, with Kiki", year: 1926 },
+  ],
+  "Taylor Mead": [
+    { title: "The Flower Thief", kind: "Film", role: "Starred in Ron Rice's film", year: 1960, card: "Film" },
+    { title: "Tarzan and Jane Regained... Sort Of", kind: "Film", role: "Played Tarzan, for Andy Warhol", year: 1964, card: "Film" },
+    { title: "Lonesome Cowboys", kind: "Film", role: "In Andy Warhol's film", year: 1968, card: "Film" },
+    { title: "Coffee and Cigarettes", kind: "Film", role: "In Jim Jarmusch's last story, Champagne, with Bill Rice", year: 2003, card: "Film" },
+  ],
+  "Tina L'Hotsky": [
+    { title: "The Loveless", kind: "Film", role: "Played Sportster Debbie, in Kathryn Bigelow's first feature", year: 1981, card: "Film" },
+  ],
+  "Julian Eltinge": [
+    { title: "The Fascinating Widow", kind: "Play", role: "Starred in it on Broadway", year: 1911 },
+    { title: "Eltinge Theatre", kind: "Place", role: "Named for him, on 42nd Street", year: 1912 },
+    { title: "The Countess Charming", kind: "Film", role: "Starred in it, his first feature", year: 1917, card: "Film" },
+    { title: "Madame Behave", kind: "Film", role: "Starred in it", year: 1925, card: "Film" },
+  ],
+  "John Lennon": [
+    { title: "Plastic Ono Band – 'Give Peace a Chance'", kind: "Music", role: "Wrote and sang it, at the Montreal bed-in", year: 1969, card: "Music" },
+    { title: "John Lennon – 'Imagine'", kind: "Music", role: "Wrote and sang it", year: 1971, card: "Music" },
+    { title: "John Lennon – '(Just Like) Starting Over'", kind: "Music", role: "Wrote and sang it, on Double Fantasy", year: 1980, card: "Music" },
   ],
   // In memoriam story-name pages, roll-out catch-up 19 Dec 2026 (Lisa 19 Dec 2026: the roll-out for every new page): work
   // their pages name that has no page yet. Facts: Wikipedia (Olivier Coquelin; The Blank Generation (1976 film); The Foreigner

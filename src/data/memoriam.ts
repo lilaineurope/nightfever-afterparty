@@ -1716,7 +1716,12 @@ export const MEMORIAM: Record<string, Memoriam> = {
     videos: [
       { id: "zhbRjfqKCYE", title: "Isabella Blow: The Woman Who Discovered Alexander McQueen" },
       { id: "xs1AcpWZQ4I", title: "Isabella Blow: Fashion Galore! Isabella and her ship hat" },
+      { id: "nj-rHFA41H0", title: "From the Vault: Isabella Blow (Videofashion)" },
+      { id: "C-NzB-rt2Qg", title: "Philip Treacy on Isabella, for Fashion Galore! (SHOWstudio)" },
     ],
+    workVideos: {
+      "Isabella Blow: Fashion Galore!": "xs1AcpWZQ4I",
+    },
   },
   "william-s-burroughs": {
     born: "1914",
@@ -1743,7 +1748,16 @@ export const MEMORIAM: Record<string, Memoriam> = {
       { episode: "s02e11", who: "Richard Boch", time: "00:31:58", context: "Did the kids know who he was?", quote: "Today, sadly, you'll say to a young person, William Burroughs, and they don't even know who it is. But back then, William Burroughs was still like, you know, a 19 or 20 or 25 year old." },
       { episode: "s05e05", who: "Brad Gooch", time: "00:23:17", context: "James asks how Brad's boyfriend Howard came to make a film with him", quote: "He was friends with James Grauerholz, who was Burroughs' young boyfriend, assistant guy. And I think James got Howard in, for a student thing at NYU, to do a short interview kind of with Burroughs. And then Burroughs liked it. And so it kind of expanded." },
     ],
-    videos: [{ id: "yQIsRj36mkw", title: "Junky by William S. Burroughs, read by the author" }],
+    videos: [
+      { id: "yQIsRj36mkw", title: "Junky by William S. Burroughs, read by the author" },
+      { id: "ye0Zp9J6Z30", title: "Reading on Saturday Night Live (1981)" },
+      { id: "CEzMoM7r68s", title: "With Andy Warhol, talking about chicken fried steak" },
+      { id: "sLSveRGmpIE", title: "A Thanksgiving Prayer" },
+      { id: "CIqvbHvEyLg", title: "The Black Rider, the title song (Tom Waits)" },
+    ],
+    workVideos: {
+      "The Black Rider": "CIqvbHvEyLg",
+    },
   },
   "man-ray": {
     born: "1890",
@@ -1774,7 +1788,13 @@ export const MEMORIAM: Record<string, Memoriam> = {
     videos: [
       { id: "aEaldosICdI", title: "Man Ray interviewed by Keith Dewhurst (1972)" },
       { id: "jb56PMEzUFI", title: "Man Ray: Prophet of the Avant-Garde (1999 documentary)" },
+      { id: "YRpQAVE3FP4", title: "Le Retour à la raison (1923)" },
+      { id: "NN5Buams-74", title: "Emak-Bakia (1926), restored in 2023" },
     ],
+    workVideos: {
+      "Le Retour à la raison": "YRpQAVE3FP4",
+      "Emak-Bakia": "NN5Buams-74",
+    },
   },
   "taylor-mead": {
     born: "1924",
@@ -1799,7 +1819,16 @@ export const MEMORIAM: Record<string, Memoriam> = {
       { episode: "s04e05", who: "Dustin Pittman", time: "00:27:51", context: "Summers in Bridgehampton in the early 1970s", quote: "I would pick up a camera and I said, Taylor, let's do a movie. And that's how easy it was. They had a beautiful pond with a boat. So I had Taylor get in the boat and we just improvised this film called Washington Crossing the Delaware. And Taylor just went to town with this film." },
       { episode: "s04e07", who: "Randy Barbato", time: "00:20:01", context: "Randy on starting Straight to Hell Night at the Pyramid", quote: "On Sunday nights. And the first six weeks we booked to talk or to do whatever they wanted to do: John Waters, Fran Lebowitz, Quentin Crisp, Cookie Mueller, Taylor Mead, Jackie Curtis, Kenneth Anger, and on and on." },
     ],
-    videos: [{ id: "OCDxAvq3eCw", title: "Taylor Mead | Artifacts" }],
+    videos: [
+      { id: "OCDxAvq3eCw", title: "Taylor Mead | Artifacts" },
+      { id: "loSNu-GPPFI", title: "Taylor remembers Jackie, Candy and Holly (Craig Highberger)" },
+      { id: "b_ldFk0MNNw", title: "In The Flower Thief by Ron Rice (1960)" },
+      { id: "KHYGnXEIFfM", title: "Champagne, with Bill Rice, in Coffee and Cigarettes (2003)" },
+    ],
+    workVideos: {
+      "The Flower Thief": "b_ldFk0MNNw",
+      "Coffee and Cigarettes": "KHYGnXEIFfM",
+    },
   },
   "tina-l-hotsky": {
     born: "1951",
@@ -1827,7 +1856,11 @@ export const MEMORIAM: Record<string, Memoriam> = {
     videos: [
       { id: "Z8lQF7Rz-bA", title: "Tina L'Hotsky: Hollywood Past & Future, C-Update (1980)" },
       { id: "ms8_r2qJ-do", title: "Tina L'Hotsky on Jean-Michel Basquiat" },
+      { id: "LJmU9KUJxGA", title: "The Loveless (1981), trailer" },
     ],
+    workVideos: {
+      "The Loveless": "LJmU9KUJxGA",
+    },
   },
   "avis-pendavis": {
     born: "1940s",
@@ -1850,7 +1883,11 @@ export const MEMORIAM: Record<string, Memoriam> = {
       { episode: "s01e08", who: "Luis Xtravaganza Camacho", time: "00:21:46", context: "James asks why she was so beloved", quote: "Avis Pendavis of course was the mother of the House of Pendavis. And she exuded mother, right? You looked at her, you didn't see man at all, you saw mom. And she was of that class that Dorian Corey was from, and Pepper LaBeija was from, and Paris Dupree, all those girls. They were the old school, like pearls and feathers and big costumes." },
       { episode: "s02e01", who: "Michelle Visage", time: "00:17:52", context: "James asks if Michelle ever met Dorian Corey or Avis", quote: "I believe I got to meet Avis Pendavis, not Dorian, but Jerome Pendavis was one of our kids. Jerome, after Avis passed, became a Magnifique." },
     ],
-    videos: [{ id: "FpW4eXIwKdY", title: "Avis Pendavis at the Omni Ball, Red Zone, NYC" }],
+    videos: [
+      { id: "FpW4eXIwKdY", title: "Avis Pendavis at the Omni Ball, Red Zone, NYC" },
+      { id: "HaDQ3MJDtNA", title: "Avis Pendavis, my mother, my hero! (Transitional Spaces)" },
+      { id: "t012Metm93g", title: "RR Chanel on meeting his mother Avis Pendavis" },
+    ],
   },
   "julian-eltinge": {
     born: "1881",
@@ -1875,7 +1912,14 @@ export const MEMORIAM: Record<string, Memoriam> = {
       { episode: "s04e11", who: "Elyssa Maxx Goodman", time: "00:07:44", context: "Why performers pulled off the wig at the end of the act", quote: "His publicists worked really hard at that, to make sure he participated in stage boxing matches, and he was professed to have been stabbed by a marlin, you know. He would greet reporters in his dressing room after the show with a cigar." },
       { episode: "s04e11", who: "James St. James", time: "00:15:36", context: "James on Julian's Broadway shows", quote: "He had a billboard that was five stories tall of him in drag. He would dress up as this sort of gorgeous Gibson girl, and it would take him an hour and a half to get dressed." },
     ],
-    videos: [{ id: "L4e-n_BI8os", title: "Julian Eltinge on The Voice of Hollywood (1929)" }],
+    videos: [
+      { id: "L4e-n_BI8os", title: "Julian Eltinge on The Voice of Hollywood (1929)" },
+      { id: "Hz4N1rKfa0U", title: "The most famous drag queen ever (American Masters, PBS)" },
+      { id: "W5S02odr7Uk", title: "Madame Behave (1925)" },
+    ],
+    workVideos: {
+      "Madame Behave": "W5S02odr7Uk",
+    },
   },
   "paul-jabara": {
     born: "1948",
@@ -1900,7 +1944,16 @@ export const MEMORIAM: Record<string, Memoriam> = {
       { episode: "s03e02", who: "Martha Wash", time: "00:17:35", context: "Martha on being asked to record the song", quote: "He said, yes, I need you to record this song. And he literally begged us to do it. He said, this song is going to be a hit. I know it. And he said that Barbra Streisand turned it down. Donna Summer turned it down, Diana Ross turned it down. Cher turned it down." },
       { episode: "s03e02", who: "James St. James", time: "00:18:46", context: "James on who else might have sung it", quote: "Cher, I mean, each one would put a whole different spin on it, but thank God you did it and thank God that Paul Jabara had the sense to push it, right?" },
     ],
-    videos: [{ id: "cG-T5aejxy8", title: "\"Last Dance\" wins Best Original Song at the Oscars" }],
+    videos: [
+      { id: "cG-T5aejxy8", title: "\"Last Dance\" wins Best Original Song at the Oscars" },
+      { id: "neBXVJ0WJr0", title: "Interviewed on American Bandstand (1976)" },
+      { id: "l5aZJBLAu1E", title: "It's Raining Men, his song, by the Weather Girls" },
+    ],
+    workVideos: {
+      "Donna Summer – 'Last Dance'": "cG-T5aejxy8",
+      "The Weather Girls – 'It's Raining Men'": "l5aZJBLAu1E",
+      "Donna Summer & Barbra Streisand – 'No More Tears (Enough Is Enough)'": "MUA7ylTmrmA",
+    },
   },
   "arthur-weinstein": {
     born: "1947",
@@ -1951,7 +2004,17 @@ export const MEMORIAM: Record<string, Memoriam> = {
       { episode: "s04e03", who: "Bebe Buell", time: "00:58:19", context: "And then he sang to her", quote: "He sang Happy Birthday to me. It was really, I cried. I mean, please, I think about it and I cry." },
       { episode: "s01e02", who: "Michael Musto", time: "00:09:55", context: "Michael's band the Must makes its debut at Hurrah", quote: "Halfway through, I noticed people started looking kind of over it. They started streaming for the exit. I was like, what happened? It turned out John Lennon had just been shot dead at the Dakota a few blocks away, and people were streaming there for a candlelit vigil. That was my debut." },
     ],
-    videos: [{ id: "vjWebKavfuI", title: "Whatever Gets You thru the Night (Ultimate Mix, 2020)" }],
+    videos: [
+      { id: "vjWebKavfuI", title: "Whatever Gets You thru the Night (Ultimate Mix, 2020)" },
+      { id: "C3_0GqPvr4U", title: "Give Peace a Chance (1969)" },
+      { id: "YkgkThdzX-8", title: "Imagine (1971)" },
+      { id: "pZCxyOcvp5A", title: "(Just Like) Starting Over (1980)" },
+    ],
+    workVideos: {
+      "Plastic Ono Band – 'Give Peace a Chance'": "C3_0GqPvr4U",
+      "John Lennon – 'Imagine'": "YkgkThdzX-8",
+      "John Lennon – '(Just Like) Starting Over'": "pZCxyOcvp5A",
+    },
   },
   // In memoriam round 2, batch 3 (14 Dec 2026, daily run). A–Z pages turned into In memoriam pages, keeping what was on
   // them. Facts: Wikipedia, read 14 Dec 2026; Fred Rothbell-Mista: Village Voice, 25 Feb 2009. Roy Cohn: Lisa 13 Dec 2026
@@ -12274,6 +12337,71 @@ export const MEMORIAM: Record<string, Memoriam> = {
     also: { heading: "In his studio", names: ["Diego Cortez"] },
     said: [],
     videos: [{ id: "9Xk60mf3UhM", title: "A Conversation with Dennis Oppenheim, part 1 (Focus on the Masters)" }],
+  },
+  // edit-deak - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia (read 19 Dec 2026); Wikipedia "Edit DeAk"; Artforum obituary (gives 1950 as her birth year); quotes from the episode transcripts.
+  "edit-deak": {
+    born: "1948",
+    died: "2017",
+    diedLine: "Died 9 June 2017 in New York, aged 68",
+    first: "Edit",
+    story:
+      "The Hungarian-born art critic who co-founded the downtown art paper Art-Rite in 1973 and the artists' book shop Printed Matter in 1976. She taught art criticism at the School of Visual Arts, where Sally Randall became her assistant, and Johnny Dynell, who lived with her on Wooster Street, borrowed her case of records when he started DJing at the Mudd Club.",
+    timeline: [
+      ["1948", "Born in Budapest (Artforum's obituary says 1950)"],
+      ["1968", "Leaves Hungary for the West, hidden in the boot of a car"],
+      ["1972", "Art history degree from Columbia"],
+      ["1973", "Co-founds Art-Rite, given away free to the art world"],
+      ["1976", "Co-founds Printed Matter with Walter Robinson, Sol LeWitt, Lucy Lippard and others"],
+      ["2017", "Dies on 9 June in New York, aged 68"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [
+      { episode: "s06e07", who: "Sally Randall", time: "00:18:06", context: "Sally on her teacher at SVA", quote: "She was my teacher for art criticism. And the first class we had, she told us all to just write a critique of a certain artist's work. And everybody read theirs, and I read mine, and she said to the rest of the class, that's a criticism... And I ended up becoming Edit's assistant." },
+      { episode: "s02e11", who: "Richard Boch", time: "00:37:33", context: "Richard on how Johnny Dynell started DJing", quote: "He basically took DJ lessons from Anita. He borrowed a case of vinyl records from Edit DeAk, who he was living with at the time on Wooster Street." },
+    ],
+  },
+  // paul-mcgregor - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia (read 19 Dec 2026); Wikipedia "Shag (haircut)", citing the Pines People profile "Paul McGregor 1935-2013"; quotes from the episode transcripts.
+  "paul-mcgregor": {
+    born: "1935",
+    died: "2013",
+    diedLine: "Died 2013",
+    first: "Paul",
+    story:
+      "The New York hairdresser credited with the shag haircut Jane Fonda wore in Klute (1971); he first called the cut \"the Funky\". On the show, Connie Fleming remembers his salon upstairs from the bar that became Boy Bar.",
+    timeline: [
+      ["1935", "Born"],
+      ["1971", "Jane Fonda's shag in Klute, the cut he is credited with"],
+      ["2013", "Dies"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [
+      { episode: "s02e05", who: "Connie Fleming", time: "00:11:00", context: "Connie on the building before Boy Bar", quote: "Paul McGregor had the salon upstairs. Which, legend has it, when Jane Fonda was doing Klute, she went there to go and get the Klute cut." },
+    ],
+  },
+  // jordan - quick In memoriam pass (Lisa, 19 Dec 2026: "quick pass on all now"). Dates and facts from
+  // Wikipedia (read 19 Dec 2026); Wikipedia "Pamela Rooke"; NME and Irish Times obituaries, April 2022; quotes from the episode transcripts.
+  "jordan": {
+    born: "1955",
+    died: "2022",
+    diedLine: "Died 3 April 2022 in Seaford, aged 66",
+    first: "Jordan",
+    story:
+      "Pamela Rooke, known simply as Jordan, was the face of punk behind the counter of SEX, Vivienne Westwood and Malcolm McLaren's shop at 430 King's Road. She played Amyl Nitrate in Derek Jarman's Jubilee (1978), the film Nell Campbell was in with her, and managed the Ants in their first year.",
+    timeline: [
+      ["1955", "Born on 23 June in Seaford, East Sussex"],
+      ["Mid-1970s", "Starts at SEX, 430 King's Road"],
+      ["1977", "Manages the Ants, later Adam and the Ants"],
+      ["1978", "Stars as Amyl Nitrate in Derek Jarman's Jubilee"],
+      ["2019", "Her memoir Defying Gravity, written with Cathi Unsworth"],
+      ["2022", "Dies on 3 April in Seaford, aged 66"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [],
   },
 };
 
