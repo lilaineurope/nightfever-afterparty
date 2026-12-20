@@ -4,6 +4,7 @@ import { ALTERNATE_NAMES, EPISODE_TITLE_NAME } from "@/data/alternate-names";
 import { episodeById, episodeIdOf } from "@/data/episodes";
 import { guests } from "@/data/guests";
 import { GUEST_LINES } from "@/data/guest-lines";
+import { THIN_PAGES } from "@/data/thin-pages";
 
 export const SITE = "https://nightfever-afterparty.com";
 // The site's name (Lisa, 4 Nov 2026): "Night Fever AFTERPARTY - a fan page". Page titles end in the short "| Night Fever AFTERPARTY".
@@ -47,7 +48,8 @@ export function pageHead({
       { name: "twitter:title", content: title },
       { name: "twitter:description", content: description },
       { name: "twitter:image", content: abs(image) },
-      ...(noindex ? [{ name: "robots", content: "noindex, follow" }] : []),
+      // Thin pages stay out of Google (src/data/thin-pages.ts, 20 Dec 2026).
+      ...(noindex || THIN_PAGES.has(path) ? [{ name: "robots", content: "noindex, follow" }] : []),
     ],
     links: [{ rel: "canonical", href: abs(canonical ?? path) }],
   };

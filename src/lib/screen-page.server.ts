@@ -10,11 +10,10 @@ import CREDITS from "@/data/screen-credits.json";
 import PROVIDERS from "@/data/screen-providers.json";
 import { FULL_WATCH, type FullWatch } from "@/data/screen-full";
 import { ON_WOW } from "@/data/on-wow";
-import { ONE_PAGE_WORKS } from "@/data/one-page-works";
 import { namedOn } from "@/lib/name-links";
 import { artByPage } from "@/data/cover-art";
 import { SCREEN_SHELVES, screenBySlug } from "@/data/moving-images";
-import { afterpartyOf, entityFor, isThinCard, type Entity } from "@/data/entities";
+import { afterpartyOf, entityBySlug, entityFor, linkCard, type Entity } from "@/data/entities";
 import { episodeById, episodes, stageName } from "@/data/episodes";
 import { episodeShort } from "@/data/entities";
 import { ITEM_QUOTES } from "@/data/item-quotes";
@@ -98,10 +97,13 @@ export type ScreenPageView = {
   full: FullWatch | null;
   /** Streams on WOW Presents Plus now (src/data/on-wow.ts, Lisa 13 Dec 2026). */
   wow: string | null;
-  /** One page per work (src/data/one-page-works.ts, Lisa 13 Dec 2026): the lines on the show that name it, from the A–Z
-   *  card, and its title card or poster from the Cover art page. Empty / null for every other work. */
+  /** One page per work (Lisa 13 Dec 2026 for Behind the Velvet Ropes, every film and show 20 Dec 2026: "one item ...
+   *  should only have one page"): the lines on the show that name it, from the A–Z card, and its title card or poster from
+   *  the Cover art page. */
   alsoNamed: { name: string; href: string; episodeId: string; short: string; time: string; context: string }[];
   titleCard: { src: string; credit: string } | null;
+  /** Its moments on the scene timeline, which its A–Z card showed (20 Dec 2026). */
+  scene: { id: string; when: string; place: string; title: string; text: string; people: { name: string; href: string }[] }[];
   /** Where to watch it, country by country (TMDB, data from JustWatch: src/data/screen-providers.json). */
   watch: Watch | null;
 };
@@ -400,10 +402,10 @@ export function screenPageData(slug: string): ScreenPageView | null {
     polaroid: polaroidThumb(stageName(episodeById(q.episode).guest) === q.who ? q.episode : (episodes.find((x) => stageName(x.guest) === q.who)?.id ?? q.episode), 240),
   }));
   const quoted = new Set(quotes.map((q) => q.episodeId));
-  // A one-page work keeps its guest's own line too (Lisa, 13 Dec 2026): it was the story on its A–Z card.
+  // A one-page work keeps its guest's own line too (Lisa, 13 Dec 2026): it was the story on its A–Z card. Since 20 Dec 2026
+  // every film and show with a card is one page (the card forwards here), so every line stays.
   const allMoments = it.moments
-    .filter((m) => (ONE_PAGE_WORKS.has(slug) || !quoted.has(m.episodeId)) && m.context)
-    .slice(0, 12)
+    .filter((m) => (!!e || !quoted.has(m.episodeId)) && m.context)
     .map((m) => ({
       episodeId: m.episodeId,
       short: m.code,
@@ -433,7 +435,8 @@ export function screenPageData(slug: string): ScreenPageView | null {
     name: it.name,
     // No link when the card is a one-episode card: it forwards back here (search pages, 8 Dec 2026); nor for a one-page
     // work (13 Dec 2026).
-    href: (e && isThinCard(e)) || ONE_PAGE_WORKS.has(slug) ? "" : e ? cardPath(e.slug) : cardPath(slug),
+    // ... and since 20 Dec 2026 no film or show links its card: every card forwards here (one page per work).
+    href: "",
     kind,
     shelf: it.shelf,
     group: SCREEN_SHELVES.find((s) => s.key === it.shelf)?.label ?? "Moving Images",
@@ -567,29 +570,42 @@ function tapePage(t: Tape): ScreenPageView {
     wow: null,
     alsoNamed: [],
     titleCard: null,
+    scene: [],
   };
 }
 
-/** What a one-page work (src/data/one-page-works.ts) takes over from its A–Z card and Cover art page (Lisa, 13 Dec 2026):
- *  every other card whose line on the show names it - minus the people Who was involved already lists. - and its title card, top right (Lisa, 13 Dec 2026). */
+/** What a work takes over from its A–Z card and Cover art page - one page per work (Lisa, 13 Dec 2026 for Behind the Velvet
+ *  Ropes; every film and show with a card, 20 Dec 2026): every other card whose line on the show names it - minus the people
+ *  Who was involved already lists - its title card, top right, and its moments on the scene timeline. */
 function onePage(
   slug: string,
   e: Entity | undefined,
   shown: { name: string }[],
-): Pick<ScreenPageView, "alsoNamed" | "titleCard"> {
-  if (!ONE_PAGE_WORKS.has(slug) || !e) return { alsoNamed: [], titleCard: null };
+): Pick<ScreenPageView, "alsoNamed" | "titleCard" | "scene"> {
+  if (!e) return { alsoNamed: [], titleCard: null, scene: [] };
   const names = new Set(shown.map((p) => p.name));
   const alsoNamed = namedOn(e)
     .filter((x) => !names.has(x.entity.name) && x.ref.episode && x.ref.context)
     .sort((a, b) => a.ref.episode!.localeCompare(b.ref.episode!) || a.ref.time.localeCompare(b.ref.time))
     .map((x) => ({
       name: x.entity.name,
-      href: cardPath(x.entity.slug),
+      href: linkCard(x.entity)!.to,
       episodeId: x.ref.episode!,
       short: episodeShort(x.ref.episode!),
       time: x.ref.time,
       context: x.ref.context,
     }));
   const art = artByPage[slug]?.art;
-  return { alsoNamed, titleCard: art ? { src: art.src, credit: art.credit } : null };
+  const scene = e.events.map((ev) => ({
+    id: ev.id,
+    when: ev.when,
+    place: ev.place,
+    title: ev.title,
+    text: ev.text,
+    people: ev.people.flatMap((p) => {
+      const x = entityBySlug[p];
+      return x && x.slug !== e.slug ? [{ name: x.name, href: linkCard(x)!.to }] : [];
+    }),
+  }));
+  return { alsoNamed, titleCard: art ? { src: art.src, credit: art.credit } : null, scene };
 }

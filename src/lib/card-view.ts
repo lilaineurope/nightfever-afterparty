@@ -41,6 +41,28 @@ import type { MapBand, MapHome, RoomsMap } from "@/lib/map-view";
 import type { PersonWork } from "@/lib/works";
 import type { CoverDesign } from "@/lib/cover-design";
 
+/** The Library's facts on a designer, label or shop, shown on its one page, the A–Z card (Lisa, 20 Dec 2026: "zandra-rhodes
+ *  [Library page] and /explore/zandra-rhodes should be the same page"). Worked out in src/lib/fashion-page.server.ts. */
+export type FashionCardView = {
+  kind: "designer" | "shop";
+  /** "The designer", "The label" or "The shop". */
+  heading: string;
+  /** "More designers & labels" or "More shops & boutiques". */
+  moreHeading: string;
+  about?: string | undefined;
+  source?: string | undefined;
+  where?: string | undefined;
+  when?: string | undefined;
+  /** Whose label it is, with their polaroid when they have an AFTERPARTY. */
+  maker?: { name: string; href?: string | undefined; polaroid?: string | undefined } | undefined;
+  /** The shop's photo or the label's own picture, for a card with no picture of its own. */
+  picture?: { src: string; alt: string; credit: string; source?: string | undefined } | undefined;
+  /** The rest of the shelf, each to its one page. */
+  more: { name: string; href: string; img?: string | undefined; bag: boolean }[];
+  /** Where a shop stood, for a card with no map of its own. */
+  band?: MapBand | null;
+};
+
 /** Everything an A–Z card page shows, worked out on the server for one card (src/lib/card-view.server.ts), so the page
  *  doesn't download the whole A–Z (page weight, 16 Nov 2026). Types only - this file loads nothing. */
 import type { MentorTreeData } from "@/lib/mentor-tree";
@@ -141,6 +163,9 @@ export type CardView = {
   /** "Around the block" on club and event pages, or the Bring us home block when there is no pin (Lisa, 27 Nov 2026). */
   mapBand: MapBand | null;
   mapHome: MapHome | null;
+  /** A designer, label or shop from the Library's Fashion shelf: what its own Library page used to show beside the card
+   *  (one page per name, Lisa 20 Dec 2026 - the Library address forwards here). See fashionCardOf. */
+  fashion?: FashionCardView | null;
   /** A living person's rooms as numbered pins on a drawn New York (Lisa, 27 Nov 2026). */
   rooms: RoomsMap | null;
   /** "<first>'s work": what a person made, wrote, ran or starred in (Lisa, 22 Nov 2026, src/lib/works.ts). */

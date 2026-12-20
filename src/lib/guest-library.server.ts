@@ -30,8 +30,6 @@ export type TileLink =
   | { to: "/explore/$slug"; slug: string }
   | { to: "/library/art/$slug"; slug: string }
   | { to: "/library/look/$slug"; slug: string }
-  | { to: "/library/designer/$slug"; slug: string }
-  | { to: "/library/shop/$slug"; slug: string }
   | { to: "/library/moving-images/$slug"; slug: string };
 
 export type GuestTile = {
@@ -108,8 +106,8 @@ function linkOf(it: CollectionItem): TileLink {
   if (it.art?.screen) return { to: "/library/moving-images/$slug", slug: it.art.screen };
   if (it.art) return { to: "/library/art/$slug", slug: it.art.page };
   if (isFashionItem(it)) {
-    if (it.fashion.kind === "designer") return { to: "/library/designer/$slug", slug: it.slug };
-    if (it.fashion.kind === "shop") return { to: "/library/shop/$slug", slug: it.slug };
+    // A designer's, label's or shop's one page is its A–Z card (20 Dec 2026).
+    if (it.fashion.kind === "designer" || it.fashion.kind === "shop") return { to: "/explore/$slug", slug: it.slug };
     if (LOOKS_SHOWN && it.fashion.look && it.shelf !== "rooms")
       return { to: "/library/look/$slug", slug: it.slug };
   }

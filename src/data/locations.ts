@@ -413,7 +413,7 @@ export const LOCATIONS: Located[] = [
   { name: "Electric Circus", lat: 40.7290, lng: -73.9886, area: "East Village" },
   { name: "Carnegie Hall", lat: 40.7651, lng: -73.9799, area: "Midtown" },
   { name: "Love Machine (Union Square)", lat: 40.7359, lng: -73.9911, area: "Union Square" },
-  { name: "Red Zone", lat: 40.7676, lng: -73.9908, area: "Hell's Kitchen" },
+  { name: "Red Zone", lat: 40.7667, lng: -73.9892, area: "Hell's Kitchen" },
   { name: "Central Park stables", lat: 40.7680, lng: -73.9939, area: "Hell's Kitchen" },
   { name: "Istanbul", lat: 41.0082, lng: 28.9784, area: "Istanbul" },
   { name: "Upper East Side", lat: 40.7736, lng: -73.9566, area: "Upper East Side" },
@@ -687,7 +687,7 @@ export const LOCATIONS: Located[] = [
   { name: "Berlin after-hours club", lat: 40.7252, lng: -73.9967, area: "NoHo" },
   { name: "Chase Bank building, Houston and Broadway", lat: 40.7252, lng: -73.9967, area: "NoHo" },
   // S01E10 Joey Arias
-  { name: "Fiorucci store, New York", lat: 40.7623, lng: -73.969, area: "Midtown East" },
+  { name: "Fiorucci", lat: 40.7623, lng: -73.969, area: "Midtown East" },
   { name: "Bar d'O", lat: 40.729, lng: -74.0036, area: "West Village" },
   { name: "Roswell", lat: 33.3943, lng: -104.523, area: "New Mexico" },
   { name: "Serendipity 3", lat: 40.7618, lng: -73.9653, area: "Upper East Side" },

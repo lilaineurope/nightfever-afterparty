@@ -396,6 +396,41 @@ import roxyLeslieFront1991 from "@/assets/club-tickets/roxy-robbie-leslie-1991-f
 import roxyLeslieInside1991 from "@/assets/club-tickets/roxy-robbie-leslie-1991-inside.webp";
 import roxyNomad1991 from "@/assets/club-tickets/roxy-nomad-1991-inside.webp";
 import roxyVh12000 from "@/assets/club-tickets/roxy-vh1-fashion-awards-after-party-2000.webp";
+import rzAdventuresBack from "@/assets/club-tickets/red-zone-adventures-back-1989.webp";
+import rzAdventuresFront from "@/assets/club-tickets/red-zone-adventures-front-1989.webp";
+import c57Mar1980 from "@/assets/club-tickets/club-57-march-calendar-1980.webp";
+import c57May1980 from "@/assets/club-tickets/club-57-may-calendar-1980.webp";
+import c57Jun1980 from "@/assets/club-tickets/club-57-june-calendar-1980.webp";
+import c57Jul1980 from "@/assets/club-tickets/club-57-july-calendar-1980.webp";
+import c57Sep1980 from "@/assets/club-tickets/club-57-september-calendar-1980.webp";
+import c57Feb1981 from "@/assets/club-tickets/club-57-february-calendar-1981.webp";
+import c57Sep1981 from "@/assets/club-tickets/club-57-september-calendar-1981.webp";
+import c57Coraggio1 from "@/assets/club-tickets/club-57-coraggio-outstillations-1980.webp";
+import c57Coraggio2 from "@/assets/club-tickets/club-57-coraggio-outstillations-1980-2.webp";
+import c57Stencil from "@/assets/club-tickets/club-57-henry-jones-stencil.webp";
+import c57YPants from "@/assets/club-tickets/club-57-y-pants-1981.webp";
+import c57Bloods from "@/assets/club-tickets/club-57-bloods-janet-hamill-1981.webp";
+import c57MailArt from "@/assets/club-tickets/club-57-mail-art-show-1981.webp";
+import c57MailArtCard from "@/assets/club-tickets/club-57-mail-art-show-1981-card.webp";
+import c57PeterGrass from "@/assets/club-tickets/club-57-peter-grass-1981.webp";
+import c57LivinDolls from "@/assets/club-tickets/club-57-livin-dolls-1981.webp";
+import c57LivinDollsProg from "@/assets/club-tickets/club-57-livin-dolls-1981-programme.webp";
+import c57LivinDollsReview from "@/assets/club-tickets/club-57-livin-dolls-1981-review.webp";
+import c57SwinginSingles from "@/assets/club-tickets/club-57-swingin-singles-1982.webp";
+import c57SwinginSinglesBack from "@/assets/club-tickets/club-57-swingin-singles-1982-back.webp";
+import c57LiveAnimated from "@/assets/club-tickets/club-57-live-animated-films-1982.webp";
+import c57ThisObject from "@/assets/club-tickets/club-57-this-object-1982.webp";
+import c57Religious from "@/assets/club-tickets/club-57-new-religious-directions-1982.webp";
+import c57Rabid from "@/assets/club-tickets/club-57-rabid-1982.webp";
+import c57Trilogy from "@/assets/club-tickets/club-57-trilogy-of-terror-1983.webp";
+import c57AGoGo from "@/assets/club-tickets/club-57-a-go-go.webp";
+import c57Debutante from "@/assets/club-tickets/club-57-debutante-ball.webp";
+import c57Found from "@/assets/club-tickets/club-57-found-in-the-street-1982.webp";
+import c57RitesOfSpring from "@/assets/club-tickets/club-57-rites-of-spring.webp";
+import c57Sleazoid from "@/assets/club-tickets/club-57-sleazoid-express-burr.webp";
+import c57August1980 from "@/assets/club-tickets/club-57-august-calendar-1980.webp";
+import c57StagParty from "@/assets/club-tickets/club-57-steve-mass-stag-party-1981.webp";
+import c57Vamps from "@/assets/club-tickets/club-57-vamps-1982.webp";
 import mcScheduleMap1979 from "@/assets/club-tickets/mudd-club-schedule-and-map-1979.webp";
 import mcJoeShow1979 from "@/assets/club-tickets/mudd-club-joe-show-1979.webp";
 import mcAlteredToSuit1979 from "@/assets/club-tickets/mudd-club-altered-to-suit-1979.webp";
@@ -434,6 +469,32 @@ import mcFuzztonesChesterfieldKings from "@/assets/club-tickets/mudd-club-fuzzto
 import mcParanoidsBall from "@/assets/club-tickets/mudd-club-paranoids-ball.webp";
 import mcUltrawaveFashions from "@/assets/club-tickets/mudd-club-ultrawave-fashions.webp";
 import mcBewareOfTheDog from "@/assets/club-tickets/mudd-club-beware-of-the-dog.webp";
+// The World + CBGB (daily build-out 19-20 Dec 2026)
+import worldSuckingMud1986Front from "@/assets/club-tickets/world-sucking-mud-1986-front.webp";
+import worldSuckingMud1986Back from "@/assets/club-tickets/world-sucking-mud-1986-back.webp";
+import worldBadInfluences1988Front from "@/assets/club-tickets/world-bad-influences-1988-front.webp";
+import worldBadInfluences1988Back from "@/assets/club-tickets/world-bad-influences-1988-back.webp";
+import worldChampagneGlamour1988 from "@/assets/club-tickets/world-champagne-glamour-1988.webp";
+import cbgbFarewellFestival2006 from "@/assets/club-tickets/cbgb-farewell-festival-2006.webp";
+import cbgbBushTetras1997 from "@/assets/club-tickets/cbgb-bush-tetras-1997.webp";
+import cbgbJonWaineC1982 from "@/assets/club-tickets/cbgb-jon-waine-c1982.webp";
+import cbgbTompkinsSquareBenefit1991 from "@/assets/club-tickets/cbgb-tompkins-square-benefit-1991.webp";
+import cbgbHelenWheels1985 from "@/assets/club-tickets/cbgb-helen-wheels-1985.webp";
+import cbgbHomocorps2000Front from "@/assets/club-tickets/cbgb-homocorps-2000-front.webp";
+import cbgbHomocorps2000Back from "@/assets/club-tickets/cbgb-homocorps-2000-back.webp";
+import cbgbYPantsLiquidLiquid1981 from "@/assets/club-tickets/cbgb-y-pants-liquid-liquid-1981.webp";
+import cbgbNewYorkRockerC1981 from "@/assets/club-tickets/cbgb-new-york-rocker-c1981.webp";
+import cbgbMissingFoundation1985 from "@/assets/club-tickets/cbgb-missing-foundation-1985.webp";
+import cbgbGalleryGiant1998Front from "@/assets/club-tickets/cbgb-gallery-giant-1998-front.webp";
+import cbgbGalleryGiant1998Back from "@/assets/club-tickets/cbgb-gallery-giant-1998-back.webp";
+import cbgbGalleryPopaganda1999Front from "@/assets/club-tickets/cbgb-gallery-popaganda-1999-front.webp";
+import cbgbGalleryPopaganda1999Back from "@/assets/club-tickets/cbgb-gallery-popaganda-1999-back.webp";
+import cbgbGalleryTattooContest1993Front from "@/assets/club-tickets/cbgb-gallery-tattoo-contest-1993-front.webp";
+import cbgbGalleryTattooContest1993Back from "@/assets/club-tickets/cbgb-gallery-tattoo-contest-1993-back.webp";
+import cbgbGalleryMontyCantsin1991 from "@/assets/club-tickets/cbgb-gallery-monty-cantsin-1991.webp";
+import cbgbGalleryNarrativeImage1997 from "@/assets/club-tickets/cbgb-gallery-narrative-image-1997.webp";
+import cbgbGalleryArturoVegaFront from "@/assets/club-tickets/cbgb-gallery-arturo-vega-front.webp";
+import cbgbGalleryArturoVegaBack from "@/assets/club-tickets/cbgb-gallery-arturo-vega-back.webp";
 
 /** Real period club tickets (Lisa, 30 Oct 2026 - like the Library covers): a photo of an original drink ticket, admission ticket or
  *  membership card, captured once at card size and hosted here (never hotlinked), with the source named on the page.
@@ -991,6 +1052,215 @@ export const JUKEBOX_PICTURES: Record<string, ClubTicket> = {
  *  "any more posters from palladium which we can add?" - she picked 1, 10 and 6 first, then "keep all the posters"). Keyed
  *  "<slug>:extra<n>" in CLUB_PIECES (src/data/cover-art.ts). Not used on the Clubs page or the Jukebox. */
 export const MORE_PIECES: Record<string, ClubTicket[]> = {
+  // The World (daily build-out 19-20 Dec 2026, Lisa "use them all"): Gallery 98, the club's own cards. The back of the
+  // Sucking Mud card is cut on the right, above the mailing address. The No Entiendes flyer is the ticket, the Oh Jackie Oh!
+  // card is in the header; Lupino's World photo book is in the Library.
+  world: [
+    {
+      src: worldSuckingMud1986Front,
+      w: 800,
+      h: 513,
+      alt: "Yellow card with \"Sucking Mud\" in big black wavy letters",
+      credit: "John Giorno Band, Rockets Redglare, Sucking Mud, card (front), the World, 1986 - Gallery 98",
+      href: "https://gallery98.org/2020/the-world-john-giorno-band-rockets-redglare-sucking-mud-card-1986/",
+    },
+    {
+      src: worldSuckingMud1986Back,
+      w: 432,
+      h: 513,
+      alt: "Back of the yellow card: John Giorno Band, John Giorno vocals, also appearing Rockets Redglare, Friday May 30th, The World, 254 East 2nd Street (Houston & Avenue C), complimentary admission for 2 before midnight, performance at 1 am",
+      credit: "John Giorno Band, Rockets Redglare, Sucking Mud, card (back), the World, 1986 - Gallery 98",
+      href: "https://gallery98.org/2020/the-world-john-giorno-band-rockets-redglare-sucking-mud-card-1986/",
+    },
+    {
+      src: worldBadInfluences1988Front,
+      w: 800,
+      h: 496,
+      alt: "Card front: Mark Mothersbaugh's painting Bad Influences, rows of toys, masks and souvenirs on black",
+      credit: "Georganne Deen's Bad Influences with DEVO, card (front, art by Mark Mothersbaugh, 1987), the World, 1988 - Gallery 98",
+      href: "https://gallery98.org/2018/world-mark-mothersbaugh-georganne-deen-devo-bad-influences-lowbrow-culture-highbrow-art-card-1988/",
+    },
+    {
+      src: worldBadInfluences1988Back,
+      w: 496,
+      h: 800,
+      alt: "Card back: Mark Moskin and John Carlin invite you to Georganne Deen's Bad Influences, Lowbrow Culture / Highbrow Art, Thursday June 9, 1988, the World, 254 East 2nd St. at Ave. C, total DEVO, DEVO performance, DEVO video filming at the World event",
+      credit: "Georganne Deen's Bad Influences with DEVO, card (back), the World, 1988 - Gallery 98",
+      href: "https://gallery98.org/2018/world-mark-mothersbaugh-georganne-deen-devo-bad-influences-lowbrow-culture-highbrow-art-card-1988/",
+    },
+    {
+      src: worldChampagneGlamour1988,
+      w: 339,
+      h: 800,
+      alt: "Purple card: Dean Rolston and George Abagnalo present excerpts from Champagne and Glamour, Glory and Gold by Jackie Curtis, loosely directed by Taylor Mead, read by Penny Arcade, John Heys, H.M. Koutoukas, Ondine and others, at the World, the Crystal Room, every Friday at 9, March 4 through April 8, 1988",
+      credit: "Jackie Curtis's Champagne & Glamour, Glory & Gold, card, the World, 1988 - Gallery 98",
+      href: "https://gallery98.org/2025/jackie-curtis-champagne-glamour-glory-gold-directed-by-taylor-mead-with-penny-arcade-the-world-card-1988/",
+    },
+  ],
+  // CBGB (same run): Gallery 98. 11-20 are from CBGB's own gallery next door, 313 Bowery (Lisa: "use them all").
+  // The Blondie and Erasers flyers are already the ticket and in the header.
+  cbgb: [
+    {
+      src: cbgbFarewellFestival2006,
+      w: 600,
+      h: 800,
+      alt: "Black and white flyer: Rocks Off presents the CBGB Farewell Festival, a grid of band flyers - Dead Kennedys, Bad Brains, Patti Smith and more",
+      credit: "CBGB Farewell Festival, flyer, 2006 - Gallery 98",
+      href: "https://gallery98.org/2010/farewell-festival-flyer-2006/",
+    },
+    {
+      src: cbgbBushTetras1997,
+      w: 800,
+      h: 620,
+      alt: "Cream postcard with four masks: Bush Tetras, CBGB's, May 9th Friday, with Wichrome Cranks, Stab City and Valentine 6",
+      credit: "Bush Tetras, postcard, CBGB, 1997 - Gallery 98",
+      href: "https://gallery98.org/2010/bush-tetras-concert-invitation-1997/",
+    },
+    {
+      src: cbgbJonWaineC1982,
+      w: 800,
+      h: 614,
+      alt: "Black and white checkerboard flyer: Jon Waine, CBGB's, June 7, 11 pm",
+      credit: "Jon Waine, William Pope.L, Franc Palaia, flyer, CBGB, c. 1982 - Gallery 98",
+      href: "https://gallery98.org/2017/flyer-concert-cbgb-original-template-c-1982/",
+    },
+    {
+      src: cbgbTompkinsSquareBenefit1991,
+      w: 486,
+      h: 800,
+      alt: "Black and white poster with a skull: Tompkins Square Legal Defense Fund benefit, CBGB's, Sunday July 21",
+      credit: "Tompkins Square Legal Defense Fund benefit, poster (illustration by John Terhorst), CBGB, 1991 - Gallery 98",
+      href: "https://gallery98.org/2018/tomkins-square-legal-defense-fund-benefit-cbgb-poster-1991/",
+    },
+    {
+      src: cbgbHelenWheels1985,
+      w: 800,
+      h: 602,
+      alt: "Flyer: the Helen Wheels Band starring Mad Dog Morrongiello, Albert Bouchard and Mike Leslie, CBGB Saturday Feb. 23, with dates at Modern Times and the Brighton Bar",
+      credit: "Helen Wheels Band, flyer, CBGB, 1985 - Gallery 98",
+      href: "https://gallery98.org/2018/cbgb-helen-wheels-band-flyer-1985/",
+    },
+    {
+      src: cbgbHomocorps2000Front,
+      w: 522,
+      h: 800,
+      alt: "Card front: HomoCorps, Sat Nov 11, CBGB's, \"'Gay' is the most passé word in the English language! - Taylor Mead\", three young men in white",
+      credit: "Taylor Mead, HomoCorps, card (front), CBGB, 2000 - Gallery 98",
+      href: "https://gallery98.org/2018/cbgb-taylor-mead-homocorps-card-2000/",
+    },
+    {
+      src: cbgbHomocorps2000Back,
+      w: 527,
+      h: 800,
+      alt: "Card back: Dean Johnson and Spin Cycle present HomoCorps, Sat Nov 11th, CBGB's, 315 Bowery, with Art Gold, the Velvet Mafia, Betty, Bebe Buell, Taylor Mead and the Backdoor Boys",
+      credit: "Taylor Mead, HomoCorps, card (back), CBGB, 2000 - Gallery 98",
+      href: "https://gallery98.org/2018/cbgb-taylor-mead-homocorps-card-2000/",
+    },
+    {
+      src: cbgbYPantsLiquidLiquid1981,
+      w: 800,
+      h: 535,
+      alt: "Two black and white xeroxes side by side: Y Pants, Liquid Liquid, Mofungo, CBGB, March 7, Saturday",
+      credit: "Y Pants, Liquid Liquid, Mofungo, two xeroxes as one poster, CBGB, 1981 - Gallery 98",
+      href: "https://gallery98.org/2021/cbgb-y-pants-liquid-liquid-flyer-xerox-poster-1981/",
+    },
+    {
+      src: cbgbNewYorkRockerC1981,
+      w: 800,
+      h: 613,
+      alt: "Flyer: American Beat, New York Rocker presents a national celebration of New York rock, December 8 at C.B.G.B., Richard Hell & the Voidoids, Peter Holsapple, the Handsome, Ruthless and Stupid Band, the Uptown Horns",
+      credit: "New York Rocker's American Beat, Richard Hell & the Voidoids, flyer, CBGB, c. 1981 - Gallery 98",
+      href: "https://gallery98.org/2021/cbgb-new-york-rocker-richard-hell-the-voidoids-flyer-c-1981/",
+    },
+    {
+      src: cbgbMissingFoundation1985,
+      w: 610,
+      h: 800,
+      alt: "Black and white flyer with a splash and a hook: Missing Foundation, Honeymoon Killers, Vacuum Bag, Mass Hysteria Monday, 12-2-85, CBGB, 9:30 pm",
+      credit: "Missing Foundation, Honeymoon Killers, Vacuum Bag, Mass Hysteria Monday, flyer, CBGB, 1985 - Gallery 98",
+      href: "https://gallery98.org/2025/missing-foundation-with-honeymoon-killers-vacuum-bag-mass-hysteria-monday-cbgb-flyer-1985/",
+    },
+    {
+      src: cbgbGalleryGiant1998Front,
+      w: 545,
+      h: 800,
+      alt: "Orange and blue card: Jonathan LeVine presents GIANT infiltrates New York City! Obey, a Chrysler Building and the Giant face",
+      credit: "Shepard Fairey, GIANT, card (front), CBGB's 313 Gallery, 1998 - Gallery 98",
+      href: "https://gallery98.org/2018/cbgbs-gallery-shepard-fairey-giant-card-1998/",
+    },
+    {
+      src: cbgbGalleryGiant1998Back,
+      w: 800,
+      h: 544,
+      alt: "Card back: GIANT infiltrates New York City! A show of absurdist propaganda by Shepard Fairey, opening Wednesday September 16, CBGB's Gallery, 313 Bowery",
+      credit: "Shepard Fairey, GIANT, card (back), CBGB's 313 Gallery, 1998 - Gallery 98",
+      href: "https://gallery98.org/2018/cbgbs-gallery-shepard-fairey-giant-card-1998/",
+    },
+    {
+      src: cbgbGalleryPopaganda1999Front,
+      w: 800,
+      h: 526,
+      alt: "Card front: Ron English and Daniel Johnston, POPaganda / Rejected II, six paintings of cartoon characters",
+      credit: "Ron English and Daniel Johnston, POPaganda / Rejected II, card (front), CBGB's 313 Gallery, 1999 - Gallery 98",
+      href: "https://gallery98.org/2018/cbgbs-313-gallery-jonathan-le-vine-ron-english-daniel-johnston-popaganda-rejected-ii-card-1999/",
+    },
+    {
+      src: cbgbGalleryPopaganda1999Back,
+      w: 800,
+      h: 526,
+      alt: "Card back: 101 new paintings by Ron English, 50 new drawings by Daniel Johnston, February 1-26, 1999, live performance by Daniel Johnston, CBGB's 313 Gallery",
+      credit: "Ron English and Daniel Johnston, POPaganda / Rejected II, card (back), CBGB's 313 Gallery, 1999 - Gallery 98",
+      href: "https://gallery98.org/2018/cbgbs-313-gallery-jonathan-le-vine-ron-english-daniel-johnston-popaganda-rejected-ii-card-1999/",
+    },
+    {
+      src: cbgbGalleryTattooContest1993Front,
+      w: 800,
+      h: 584,
+      alt: "Black and white card: a tattoo-style octopus design, '93, Tattoo Contest, CBGB 313 Gallery",
+      credit: "Clayton Patterson, Tattoo Contest, card (front), CBGB's 313 Gallery, 1993 - Gallery 98",
+      href: "https://gallery98.org/2018/cbgb-313-gallery-clayton-patterson-tattoo-contest-card-1993/",
+    },
+    {
+      src: cbgbGalleryTattooContest1993Back,
+      w: 800,
+      h: 604,
+      alt: "Card back: Tattoo Society of New York, Clayton Patterson president, CBGB's Gallery, 313 Bowery, Monday August 2nd, 1993, \"What's New\" Tattoo Contest, judges listed",
+      credit: "Clayton Patterson, Tattoo Contest, card (back), CBGB's 313 Gallery, 1993 - Gallery 98",
+      href: "https://gallery98.org/2018/cbgb-313-gallery-clayton-patterson-tattoo-contest-card-1993/",
+    },
+    {
+      src: cbgbGalleryMontyCantsin1991,
+      w: 613,
+      h: 800,
+      alt: "Black and white xerox flyer, comic-style drawings: CBGB's 313 Gallery, Monty Cantsin? Amen. Megaphonic Convulsion, Mon. June 17th 1991",
+      credit: "Monty Cantsin, Megaphonic Convulsion, xerox flyer, CBGB's 313 Gallery, 1991 - Gallery 98",
+      href: "https://gallery98.org/2022/monty-cantsin-megaphonic-convulsion-cbgbs-313-gallery-1991/",
+    },
+    {
+      src: cbgbGalleryNarrativeImage1997,
+      w: 523,
+      h: 800,
+      alt: "Navy poster pamphlet with a big-eyed face: Jonathan LeVine presents The Narrative Image, CBGB's 313 Gallery",
+      credit: "Jonathan LeVine, The Narrative Image, poster pamphlet, CBGB's 313 Gallery, 1997 - Gallery 98",
+      href: "https://gallery98.org/2022/jonathan-levine-the-narrative-image-poster-pamphlet-cbgbs-313-gallery-1997/",
+    },
+    {
+      src: cbgbGalleryArturoVegaFront,
+      w: 562,
+      h: 800,
+      alt: "Card front in red, yellow, blue and black: To Hell With Yous, Arturo Vega",
+      credit: "Arturo Vega, To Hell With Yous, paintings, card (front), CB's 313 Gallery, late 1980s - Gallery 98",
+      href: "https://gallery98.org/2026/arturo-vega-paintings-cbs-313-gallery-card-late-1980s/",
+    },
+    {
+      src: cbgbGalleryArturoVegaBack,
+      w: 800,
+      h: 562,
+      alt: "Card back: Arturo Vega, paintings, September 30 - October 17, opening reception, CB's 313 Gallery, 313 Bowery at Bleecker",
+      credit: "Arturo Vega, paintings, card (back), CB's 313 Gallery, late 1980s - Gallery 98",
+      href: "https://gallery98.org/2026/arturo-vega-paintings-cbs-313-gallery-card-late-1980s/",
+    },
+  ],
   // Limelight (daily club build-out, Lisa 7 Dec 2026: "no to 49, 40, 70", the rest yes): Gallery 98 invitations, cards and posters
   // from 1983 to 1999, in date order. Left out: Gary Glitter card, Gabrielle Bryers card (club not named), Tim Miller card.
   limelight: [
@@ -4054,6 +4324,299 @@ export const MORE_PIECES: Record<string, ClubTicket[]> = {
       alt: "Folded card with a wolf: The Gallery Above the Mudd Club, Beware of the Dog, work by artists involved in the Cave Canem book project, Jenny Holzer and others",
       credit: "\"Beware of the Dog\" with Jenny Holzer, the gallery above the Mudd Club, folded card, c. 1980 - Gallery 98",
       href: "https://gallery98.org/2018/mudd-club-holzer-beware-of-the-dog-folded-card-c-1980s/",
+    },
+  ],
+  // Red Zone (daily build-out 20 Dec 2026, Lisa "use all"): the club's own two-sided 1989 poster, Boo-Hooray's listing photos.
+  // Gallery 98 has nothing of Red Zone and no free photo of the club exists; the opening invite (disco-disco.com) and a 1990
+  // flyer (Wild Life Archive) wait for permission.
+  "red-zone": [
+    {
+      src: rzAdventuresBack,
+      w: 766,
+      h: 1000,
+      alt: "Back of the Adventures in Red Zone poster: 26 count 'em 26 parties in one night, Friday 23 June, 10 pm, 440 W. 54th St. - Zaldy's Fiesta Suprema on the balcony, Keoki's record swap, Lahoma Van Zandt dancing on the bar and 23 more",
+      credit: "Adventures in Red Zone, 26 parties in one night, poster (back), 1989 - Boo-Hooray",
+      href: "https://www.boo-hooray.com/pages/books/7296/adventures-in-red-zone",
+    },
+    {
+      src: rzAdventuresFront,
+      w: 1000,
+      h: 1000,
+      alt: "Front of the Adventures in Red Zone poster: a hand-drawn board-game map of the club with the 26 parties in its rooms, the main bar, a spinner and cut-out playing pieces",
+      credit: "Adventures in Red Zone, board-game map of the club, poster (front), 1989 - Boo-Hooray",
+      href: "https://www.boo-hooray.com/pages/books/7296/adventures-in-red-zone",
+    },
+  ],
+  // Club 57 (daily build-out 20 Dec 2026, Lisa "use all"): Gallery 98's Club 57 pieces, the monthly calendars first. Left out:
+  // three pieces with nudity (August 1980 calendar, Steve Mass Stag Party, VAMPS), Harvey Wang's photos (his work, needs his
+  // yes), the Danceteria Pulsallama card, John Sex at the Mudd Club and the 2017 MoMA T-shirt (not the club's own).
+  "club-57": [
+    {
+      src: c57Mar1980,
+      w: 800,
+      h: 614,
+      alt: "Club 57 calendar for March: Sleazoid Express presents Sugar Cookies with Mary Woronov, Katy K's Truckers Ball, 3 Teenagers Kill 4, a fundraising drive, Velvet Mania",
+      credit: "Club 57 March calendar, flyer, 1980 - Gallery 98",
+      href: "https://gallery98.org/2022/club-57-march-calendar-flyer-1980/",
+    },
+    {
+      src: c57May1980,
+      w: 800,
+      h: 609,
+      alt: "Club 57 calendar for May: the Monster Movie Club's first anniversary, a newzpaper dance party, Lady Wrestling, the Readers Digest Theatre, a Rock 'n' Roll Invitational",
+      credit: "Club 57 May calendar, flyer, 1980 - Gallery 98",
+      href: "https://gallery98.org/2022/club-57-may-calendar-flyer-1980/",
+      party: "Monster Movie Club",
+    },
+    {
+      src: c57Jun1980,
+      w: 800,
+      h: 614,
+      alt: "Club 57 calendar for June: Monster Movie Club on Tuesdays, Acts of Live Art II, UK Yuk, the Lady Wrestling Memory Book Party, a Salute to Lawrence Welk",
+      credit: "Club 57 June calendar, flyer, 1980 - Gallery 98",
+      href: "https://gallery98.org/2022/club-57-june-calendar-flyer-1980/",
+    },
+    {
+      src: c57Jul1980,
+      w: 800,
+      h: 614,
+      alt: "Club 57 calendar for July on blue paper: Brave Combo's nuclear polka, new paintings by Keith Haring and Frank Holliday, the Ladies' Auxiliary Beauty Pageant, the Bunny Lounge",
+      credit: "Club 57 July calendar, flyer, 1980 - Gallery 98",
+      href: "https://gallery98.org/2022/club-57-july-calendar-flyer-1980/",
+    },
+    {
+      src: c57Sep1980,
+      w: 764,
+      h: 581,
+      alt: "Club 57 calendar for September: Back to School keg party, Comedy Comatose, Chelsea Girls with Ondine, the Monster Movie Club, Bunny Lounge",
+      credit: "Club 57 September calendar, flyer, 1980 - Gallery 98",
+      href: "https://gallery98.org/2022/club-57-september-calendar-flyer-1980/",
+      party: "Comedy night",
+    },
+    {
+      src: c57Feb1981,
+      w: 1000,
+      h: 774,
+      alt: "Club 57 calendar for February 1981: Mykel Board, Haoui and Pals poetry performance, an anti-draft benefit, John Sex and Co., Y Pants",
+      credit: "Club 57 February calendar, flyer, 1981 - Gallery 98",
+      href: "https://gallery98.org/2018/club-57-february-calendar-flyer-1981/",
+    },
+    {
+      src: c57Sep1981,
+      w: 800,
+      h: 611,
+      alt: "Club 57 September 1981 calendar, filled in by hand: An Evening of History, the Fuzztones' Psychedelic Freak-Out, the John Sex Side Show, Elephant Walk",
+      credit: "Club 57 September calendar, flyer, 1981 - Gallery 98",
+      href: "https://gallery98.org/2022/club-57-september-calendar-flyer-1981/",
+    },
+    {
+      src: c57Coraggio1,
+      w: 698,
+      h: 1000,
+      alt: "Street Art Show flyer: Avant and Linus Coraggio, Recent Outstillations, Saturday 1/18, Club 57, 57 St. Marks, $4",
+      credit: "Avant and Linus Coraggio, Recent Outstillations, flyer, 1980 - Gallery 98",
+      href: "https://gallery98.org/2017/flyer-recent-outstillations-club-57-1980/",
+    },
+    {
+      src: c57Coraggio2,
+      w: 701,
+      h: 1000,
+      alt: "The second sheet for the Coraggio show: a print of a fight in front of a chain-link fence, hanging from a rail",
+      credit: "Avant and Linus Coraggio, Recent Outstillations, second sheet, 1980 - Gallery 98",
+      href: "https://gallery98.org/2017/flyer-recent-outstillations-club-57-1980/",
+    },
+    {
+      src: c57Stencil,
+      w: 752,
+      h: 1000,
+      alt: "Turquoise card with a big 57 sprayed through a stencil; handwritten: Club 57 spray paint, go over for Toronto film screening",
+      credit: "M. Henry Jones, Club 57 spray-painted stencil, c. 1980 - Gallery 98",
+      href: "https://gallery98.org/2018/club-57-m-henry-jones-spray-painted-stencil-c-1980/",
+    },
+    {
+      src: c57YPants,
+      w: 800,
+      h: 612,
+      alt: "Y Pants flyer: a TV set reading movies, T.V., Club 57, Sat. Feb 28, $3, 57 St. Marks Pl., on a dotted ground",
+      credit: "Y Pants, flyer, Club 57, 1981 - Gallery 98",
+      href: "https://gallery98.org/2025/y-pants-flyer-club-57-1981/",
+    },
+    {
+      src: c57Bloods,
+      w: 765,
+      h: 1000,
+      alt: "Xerox handbill: The Bloods, Janet Hamill, a drawing of a brain in its skull, 10:30, $4.00, Sat 4/4, Club 57, St Marks",
+      credit: "The Bloods and Janet Hamill, xerox handbill, Club 57, 1981 - Gallery 98",
+      href: "https://gallery98.org/2010/bloods-janet-hamill-xerox-handbill-1981/",
+    },
+    {
+      src: c57MailArt,
+      w: 420,
+      h: 624,
+      alt: "Xerox flyer: Mail Art Show, Valery Oisteanu, May 21, Ray Johnson's Fun Club, Club 57, 57 St. Mark's Place",
+      credit: "Mail Art Show, Valery Oisteanu and Ray Johnson, flyer, Club 57, 1981 - Gallery 98",
+      href: "https://gallery98.org/2010/flyer-for-mail-art-show-1981/",
+    },
+    {
+      src: c57MailArtCard,
+      w: 429,
+      h: 635,
+      alt: "Card: Correspon-dance, mail to Mail Art Show c/o Valery Oisteanu, Club 57, deadline and Ray Johnson ball May 21, 1981, 9 pm, hand stamp only",
+      credit: "Mail Art Show, Correspon-dance card, Club 57, 1981 - Gallery 98",
+      href: "https://gallery98.org/2010/flyer-for-mail-art-show-1981/",
+    },
+    {
+      src: c57PeterGrass,
+      w: 1000,
+      h: 655,
+      alt: "Black leaflet with stars and a spider in its web: Come to Peter Grass's slide show, Feb. 5, 11 pm, Club 57, 57 St Mark's Pl., $1",
+      credit: "Peter Grass, slide show leaflet, Club 57, 1981 - Gallery 98",
+      href: "https://gallery98.org/2018/club-57-peter-grass-leaflet-1981/",
+    },
+    {
+      src: c57LivinDolls,
+      w: 727,
+      h: 1000,
+      alt: "Flyer: The Who Family presents Livin' Dolls, a musical by Scott Wittman and Marc Shaiman, Barbie and Ken on a beach, music recorded by Man Parrish, previews Sept. 21, 22, 28, 29, Club 57",
+      credit: "Livin' Dolls, a musical by Scott Wittman and Marc Shaiman, flyer, Club 57, 1981 - Gallery 98",
+      href: "https://gallery98.org/2024/livin-dolls-a-musical-by-scott-wittman-and-marc-shaiman-club-57-flyer-with-newspaper-article-and-production-program-1981/",
+    },
+    {
+      src: c57LivinDollsProg,
+      w: 767,
+      h: 1000,
+      alt: "Typed programme for Livin' Dolls: the cast (Donna Destri, Zora Rasmussen, Karon Bihari...), directed by Scott Wittman, music recorded at Man-Made Studios by Man Parrish",
+      credit: "Livin' Dolls, programme, Club 57, 1981 - Gallery 98",
+      href: "https://gallery98.org/2024/livin-dolls-a-musical-by-scott-wittman-and-marc-shaiman-club-57-flyer-with-newspaper-article-and-production-program-1981/",
+    },
+    {
+      src: c57LivinDollsReview,
+      w: 784,
+      h: 1000,
+      alt: "Newspaper page: Performance, Tom Viola, Collective lunacy - a review of Livin' Dolls at Club 57 with a photo of the Beast and Barbie",
+      credit: "Livin' Dolls, review in the press, 1981 - Gallery 98",
+      href: "https://gallery98.org/2024/livin-dolls-a-musical-by-scott-wittman-and-marc-shaiman-club-57-flyer-with-newspaper-article-and-production-program-1981/",
+    },
+    {
+      src: c57SwinginSingles,
+      w: 705,
+      h: 1000,
+      alt: "Pink card: Swingin' Singles Party! with a 1960s couple and The Dating Game",
+      credit: "John Sex and Wendy Wild, Swingin' Singles Party, card, Club 57, 1982 - Gallery 98",
+      href: "https://gallery98.org/2025/club-57-swingin-singles-party-john-sex-card-1982/",
+    },
+    {
+      src: c57SwinginSinglesBack,
+      w: 800,
+      h: 564,
+      alt: "Back of the pink card: win a dream date with Jhon Sex, Wendy Wild, Vicki Schrott, Needles Jones; the Fabulous Wantons; Club 57, Friday June 25th, 10 pm, $4",
+      credit: "Swingin' Singles Party, card (back), Club 57, 1982 - Gallery 98",
+      href: "https://gallery98.org/2025/club-57-swingin-singles-party-john-sex-card-1982/",
+    },
+    {
+      src: c57LiveAnimated,
+      w: 754,
+      h: 1000,
+      alt: "Flyer: live and animated films by Emily Breer, Henry Jones and others, play money, at Club 57, Sunday May 23, showings 9 and 11 pm, $2.50",
+      credit: "M. Henry Jones and Emily Breer, Live and Animated Films, flyer, Club 57, 1982 - Gallery 98",
+      href: "https://gallery98.org/2022/m-henry-jones-emily-breer-live-and-animated-films-flyer-club-57-1982/",
+    },
+    {
+      src: c57ThisObject,
+      w: 1000,
+      h: 768,
+      alt: "Drawn flyer: a new film by Jacob Burckhardt, This Object, at O-P Screen and at Club 57, 57 St. Marks Pl., March 7, Sun. 9 pm",
+      credit: "Jacob Burckhardt, This Object, flyer, O-P Screen and Club 57, 1982 - Gallery 98",
+      href: "https://gallery98.org/2023/jacob-burckhardt-this-object-club-57-flyer-1982/",
+    },
+    {
+      src: c57Religious,
+      w: 771,
+      h: 1000,
+      alt: "Flyer: New Religious Directions for 1982, sacred and profane, art and performance, Club 57, January 22, 10 pm, $3 - dress as your favorite religious figure",
+      credit: "New Religious Directions for 1982, flyer, Club 57, 1982 - Gallery 98",
+      href: "https://gallery98.org/2020/club-57-new-religious-directions-for-1982-flyer-1982/",
+    },
+    {
+      src: c57Rabid,
+      w: 763,
+      h: 1000,
+      alt: "Flyer: Cataclismic Venerial Horror!!! A Gore Gazette / Club 57 film presentation of David Cronenberg's Rabid with Marilyn Chambers, Thurs. Nov. 4, 9 pm, $3",
+      credit: "Rabid, Gore Gazette and Club 57 film presentation, flyer, 1982 - Gallery 98",
+      href: "https://gallery98.org/2024/cataclismic-venerial-horror-screening-of-david-cronenbergs-film-rabid-presented-by-gore-gazette-club-57-flyer-1982/",
+    },
+    {
+      src: c57Trilogy,
+      w: 732,
+      h: 1000,
+      alt: "Flyer: Laura Kenyon in Trilogy of Terror, with Cameron Johann and Vicki Schrott, music by Marc Shaiman, directed by Scott Wittman, at Club 57, January 9, 16, 23, 30",
+      credit: "Laura Kenyon, Trilogy of Terror, flyer, Club 57, c. 1983 - Gallery 98",
+      href: "https://gallery98.org/2024/laura-kenyon-with-scott-wittman-and-marc-shaiman-trilogy-of-terror-club-57-flyer-c-1983/",
+    },
+    {
+      src: c57AGoGo,
+      w: 766,
+      h: 1000,
+      alt: "Flyer: 57-A-Go-Go, go go boys, go go girls, go go cages, go go lessons, Friday April 16, 10 pm, Club 57 St. Marks",
+      credit: "57-A-Go-Go, flyer, Club 57 - Gallery 98",
+      href: "https://gallery98.org/2018/57-go-go-poster/",
+    },
+    {
+      src: c57Debutante,
+      w: 635,
+      h: 1000,
+      alt: "Invitation: the Ladies' Auxiliary debutante ball, the social event of the season, May 31, Sat. nite, 10 pm, introducing the Action Combo, escort deejay Kristian Hoffman",
+      credit: "The Ladies' Auxiliary Debutante Ball, invitation, Club 57 - Gallery 98",
+      href: "https://gallery98.org/2018/ladies-auxilliary-debutante-ball-invitation/",
+    },
+    {
+      src: c57Found,
+      w: 611,
+      h: 800,
+      alt: "Typed flyer: Club 57 presents Found in the Street - Sculpture Invitational, May 3rd, with a drawing of a man with a metal detector",
+      credit: "Found in the Street Sculpture Invitational, flyer, Club 57, 1982 - Gallery 98",
+      href: "https://gallery98.org/2018/found-street-sculpture-invitational-club-57/",
+    },
+    {
+      src: c57RitesOfSpring,
+      w: 800,
+      h: 616,
+      alt: "Flyer: Rites of Spring Fertility Bacchanal!! Pulsallama's first anniversary party, musical guests the Cowbells, Fri. May 28, 10 pm, Club 57",
+      credit: "Rites of Spring Fertility Bacchanal, Pulsallama's first anniversary, flyer, Club 57 - Gallery 98",
+      href: "https://gallery98.org/2018/rites-spring-fertility-bacchanal-poster-club-57/",
+    },
+    {
+      src: c57Sleazoid,
+      w: 757,
+      h: 1000,
+      alt: "Flyer: Bill Landis' Sleazoid Express presents live at Club 57, Ondine is Burr in The Life of Burr, Sun. April 26, 8 and 10 pm",
+      credit: "Bill Landis' Sleazoid Express, The Life of Burr, flyer, Club 57 - Gallery 98",
+      href: "https://gallery98.org/2018/bill-landis-sleazoid-express-presents-live-club-57-poster/",
+    },
+    // Lisa 20 Dec 2026, 23:32 UTC: "And the nudity ones too ... they are art and history" - the three pieces first held back.
+    {
+      src: c57August1980,
+      w: 800,
+      h: 615,
+      alt: "Club 57's yellow August calendar: Monster Movie Club, San Francisco independent films, a British Beat Bash, an Elvis Memorial Party, Electric Renaissance and a Beach Beer Bust, collaged with cut-out pictures",
+      credit: "Club 57 August calendar, flyer, 1980 - Gallery 98",
+      href: "https://gallery98.org/2022/club-57-august-calendar-flyer-1980/",
+    },
+    {
+      src: c57StagParty,
+      w: 770,
+      h: 1000,
+      alt: "Flyer: Hi guys... Stag Party at Club 57, Wednesday Nov. 18, 9 PM, toasting Steve Mass; a bodybuilder above a vintage pin-up photo, bring bourbon, 2 bucks",
+      credit: "Steve Mass Stag Party, flyer, Club 57, 1981 - Gallery 98",
+      href: "https://gallery98.org/2021/club-57-steve-mass-stag-party-flyer-1981/",
+    },
+    {
+      src: c57Vamps,
+      w: 800,
+      h: 616,
+      alt: "Pink poster: Needles Jones presents VAMPS, the art of seductive performance, with Holly Woodlawn, John Sex, Wendy Wild, Ann Magnuson and more, Fri. Jan. 29, 10 PM, Club 57",
+      credit: "Needles Jones presents VAMPS, poster, Club 57, 1982 - Gallery 98",
+      href: "https://gallery98.org/2018/needle-jones-presents-vamps-club-57-poster/",
     },
   ],
 };
