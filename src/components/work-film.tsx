@@ -91,6 +91,14 @@ export function WorkFilm({ works, first, play, groupsFirst, groupOf, noNote, vid
       const fits = rows[rows.length - 1]!.getBoundingClientRect().bottom <= end + 1;
       if (!fits) for (const li of rows) if (li.getBoundingClientRect().bottom > end - 44) { li.classList.add("wf-hide"); f++; }
       if (!f) root.classList.remove("wf-cut-film");
+      // A work list too short to leave the video box even one video (a single tile): the video box is not cut at all
+      // and shows whole, as when opened; the work column ends short instead (In memoriam catch-up, 20 Dec 2026).
+      if (f && f === rows.length) {
+        rows.forEach((li) => li.classList.remove("wf-hide"));
+        root.classList.remove("wf-cut-film", "wf-fit");
+        root.classList.add("wf-film-open");
+        f = 0;
+      }
     }
     set({ work: w, film: f });
   }, [open]);
