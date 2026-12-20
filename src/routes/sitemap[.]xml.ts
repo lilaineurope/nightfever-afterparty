@@ -60,7 +60,8 @@ export const Route = createFileRoute("/sitemap.xml")({
         const { fashionOwn } = await import("@/lib/fashion-page.server");
         for (const entity of entities) {
           const indexed = inSitemap(entity) || (!afterpartyOf(entity) && fashionOwn(entity.slug));
-          if (!indexed || NO_PAGE.has(entity.slug) || ONE_PAGE_WORKS.has(entity.slug)) continue; // every indexable card; thin cards (noindex) and guests with an AFTERPARTY stay out
+          // A film or show is listed once, at its Moving Images page below: its card forwards there (20 Dec 2026).
+          if (!indexed || NO_PAGE.has(entity.slug) || ONE_PAGE_WORKS.has(entity.slug) || screenBySlug[entity.slug]) continue; // every indexable card; thin cards (noindex) and guests with an AFTERPARTY stay out
           const location = router.buildLocation({
             to: "/explore/$slug",
             params: { slug: entity.slug },

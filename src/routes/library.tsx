@@ -417,6 +417,7 @@ function Detail({ item: shelfItem, cat, onClose }: { item: CollectionItem; cat: 
       moments={item.moments}
       link={item.link || undefined}
       note={note}
+      page={!art && isScreenItem(item) ? `/library/moving-images/${item.slug}` : undefined}
       extra={
         art?.screen ? (
           // A film poster or TV title card lives on its Moving Images page (Lisa, 17 Dec 2026, ArtPiece.screen).
@@ -435,11 +436,7 @@ function Detail({ item: shelfItem, cat, onClose }: { item: CollectionItem; cat: 
           </Link>
           // A designer's, label's or shop's own page is its A–Z card since 20 Dec 2026 (one page per name): the box's
           // "Its A–Z card →" link above already goes there.
-        ) : isScreenItem(item) ? (
-          // Its own page (Lisa, 24 Nov 2026): the Jukebox video big, everyone who was involved, the guests' words.
-          <Link to="/library/moving-images/$slug" params={{ slug: item.slug }} className="font-semibold text-pink hover:text-foreground">
-            The {item.shelf === "tv-shows" ? "show" : item.shelf === "music-videos" ? "video" : "film"}&rsquo;s own page &rarr;
-          </Link>
+          // A film's or show's own page is its one page since 20 Dec 2026: the box's "Its own page →" link goes there (page).
         ) : undefined
       }
       summary={

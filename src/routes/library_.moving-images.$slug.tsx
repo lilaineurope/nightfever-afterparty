@@ -581,6 +581,43 @@ function AlsoNamed({ v, h }: { v: ScreenPageView; h: string }) {
   );
 }
 
+/** Its moments on the scene timeline (20 Dec 2026, one page per work): what its A–Z card showed, each to the Timeline. */
+function OnTheScene({ v, h }: { v: ScreenPageView; h: string }) {
+  if (v.scene.length === 0) return null;
+  return (
+    <section className="art-box scr-box scr-c-also" aria-labelledby="scr-scene">
+      <h2 id="scr-scene" className={h}>
+        On the scene timeline
+      </h2>
+      <ul className="scr-said scr-also">
+        {v.scene.map((ev) => (
+          <li key={ev.id}>
+            <span className="text-xs uppercase tracking-wider text-pink">
+              {ev.when} · {ev.place}
+            </span>{" "}
+            <a href={`/timeline#ev-${ev.id}`} className="art-name">
+              {ev.title}
+            </a>
+            <span className="scr-said-ctx">{ev.text}</span>
+            {ev.people.length > 0 && (
+              <span className="scr-said-ctx">
+                {ev.people.map((p, i) => (
+                  <span key={p.href}>
+                    {i > 0 && ", "}
+                    <a href={p.href} className="art-name">
+                      {p.name}
+                    </a>
+                  </span>
+                ))}
+              </span>
+            )}
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
+
 function More({ v }: { v: ScreenPageView }) {
   if (v.more.length === 0) return null;
   return (
@@ -650,6 +687,7 @@ function ScreenPage() {
             </section>
           </div>
           <AlsoNamed v={v} h={h} />
+          <OnTheScene v={v} h={h} />
           {v.cast.length > 0 && (
             <section className="art-box scr-box scr-c-cast">
               <CastPart v={v} />
