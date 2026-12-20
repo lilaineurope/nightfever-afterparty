@@ -1,7 +1,7 @@
-// One page per designer or label and per shop on the Library's Fashion & outfits shelves (Lisa, 27 Nov 2026: "shops and
-// boutiques need pictures and we need to setup pages for it" ... "designers needs pages and polaroids"). Worked out on
-// the server (src/lib/fashion-page.functions.ts), drawn by src/components/fashion-name-page.tsx through the routes
-// /library/designer/$slug and /library/shop/$slug. Every word comes from the episode rows, src/data/shop-facts.ts and
+// The designers, labels and shops on the Library's Fashion & outfits shelves (Lisa, 27 Nov 2026: "shops and boutiques need
+// pictures and we need to setup pages for it" ... "designers needs pages and polaroids"). Since 20 Dec 2026 each has ONE
+// page, its A–Z card (Lisa: the Library page and the A–Z page "should be the same page"): /library/designer/$slug and
+// /library/shop/$slug forward there, and fashionCardOf hands the card what only the Library page showed. Every word comes from the episode rows, src/data/shop-facts.ts and
 // the photo credits - nothing guessed.
 import { neighbours } from "@/lib/neighbours";
 import { FASHION_DESIGNERS, FASHION_LOOKS as ALL_LOOKS, FASHION_SHOPS, SHOWN_LOOKS, type FashionItem, type FashionLook } from "@/data/library-fashion";
@@ -10,8 +10,6 @@ import { LOOK_PHOTOS, type LookPhoto } from "@/data/look-photos";
 const FASHION_LOOKS = SHOWN_LOOKS;
 import { SHOP_FACTS } from "@/data/shop-facts";
 import { DESIGNER_FACTS } from "@/data/designer-facts";
-import { PERSON_PROFILES } from "@/data/person-profiles";
-import { MEMORIAM } from "@/data/memoriam";
 import { LABEL_PICTURES, SHOP_PHOTOS, type ShopPhoto } from "@/data/shop-photos";
 import { PERSON_PORTRAITS } from "@/data/person-portraits";
 import { afterpartyOf, entityBySlug, entityFor } from "@/data/entities";
@@ -21,8 +19,9 @@ import { polaroidThumb } from "@/lib/polaroids";
 import { shopBandOf } from "@/lib/map-view.server";
 import type { MapBand } from "@/lib/map-view";
 import type { LookNamed } from "@/lib/look-page.server";
+import type { FashionCardView } from "@/lib/card-view";
 
-export type FashionPageView = {
+type FashionPageView = {
   kind: "designer" | "shop";
   slug: string;
   name: string;
@@ -52,33 +51,49 @@ export type FashionPageView = {
   moments: { episodeId: string; short: string; guest: string; time: string; context: string; polaroid?: string | undefined }[];
   /** The rest of the shelf, for the strip at the bottom. */
   more: { slug: string; name: string; polaroid?: string | undefined; photo?: string | undefined }[];
-  /** What search engines are told (17 Dec 2026), see indexingOf. */
-  indexing: Indexing;
 };
 
-/** How a designer or shop page is offered to search engines (17 Dec 2026, thread "Fix thin and doubled pages Google
- *  skips": Google left Norma Kamali's and other thin designer and shop pages out of its index).
- *  - `canonical`: a designer with a person page of their own (profile, In memoriam or AFTERPARTY) - that page tells the
- *    same story and more, so it is the one search engines are pointed at. The designer page stays for visitors.
- *  - `thin`: named in one AFTERPARTY only, with nothing of its own beyond that line (a designer: no facts or looks; a
- *    shop: no place on the map) -
- *    noindex and out of the sitemap, the same rule as thin A–Z cards (isThinCard). It stays on the site and in the Library. */
-export type Indexing = { canonical?: string | undefined; thin: boolean };
-
-export function indexingOf(kind: "designer" | "shop", slug: string): Indexing {
+/** One page per name (Lisa, 20 Dec 2026: "/library/designer/zandra-rhodes and /explore/zandra-rhodes should be the same
+ *  page"): every designer, label and shop on the Fashion shelf lives on its A–Z card (or its AFTERPARTY), and the old
+ *  Library address forwards there. This is where it goes, or null when the shelf has no such name. */
+export function fashionPathOf(kind: "designer" | "shop", slug: string): string | null {
   const it = kind === "designer" ? designerBySlug.get(slug) : shopBySlug.get(slug);
-  if (!it) return { thin: false };
-  const e = entityBySlug[slug];
-  if (kind === "designer" && e && (PERSON_PROFILES[slug] || MEMORIAM[slug] || afterpartyOf(e)))
-    return { canonical: cardPath(e.slug), thin: false };
-  const afterparties = new Set(it.moments.map((m) => m.episodeId)).size;
-  const own =
-    kind === "designer"
-      ? Boolean(DESIGNER_FACTS[slug] || photoLooksOf(slug).length || FASHION_LOOKS.some((l) => l.fashion.look?.designers.some((d) => d.slug === slug)))
-      : // A shop's own: where it stood on the map (Around the block). A picture alone doesn't count - most are drawings
-        // or another branch (Sears: "Not Musto's Sears").
-        Boolean(shopBandOf(slug, SHOP_FACTS[slug]?.pin));
-  return { thin: afterparties <= 1 && !own };
+  return it ? cardPath(it.slug) : null;
+}
+
+/** A designer's or shop's card has something of its own beyond the episode lines (17 Dec 2026, thread "Fix thin and
+ *  doubled pages Google skips"; on the card since 20 Dec 2026): a designer its facts (src/data/designer-facts.ts) or looks
+ *  with a real photo, a shop its place on the map. Such a card is never thin (noindex), even from one AFTERPARTY. */
+export function fashionOwn(slug: string): boolean {
+  if (designerBySlug.has(slug))
+    return Boolean(DESIGNER_FACTS[slug] || photoLooksOf(slug).length || FASHION_LOOKS.some((l) => l.fashion.look?.designers.some((d) => d.slug === slug)));
+  // A shop's own: where it stood on the map (Around the block). A picture alone doesn't count - most are drawings or
+  // another branch (Sears: "Not Musto's Sears").
+  if (shopBySlug.has(slug)) return Boolean(shopBandOf(slug, SHOP_FACTS[slug]?.pin));
+  return false;
+}
+
+/** What the designer's or shop's Library page showed that its card didn't (20 Dec 2026): the facts box, its picture when
+ *  the card has none, the rest of the shelf and - for a shop - where it stood, when the card has no map. The moments are
+ *  already the card's "In the episodes", the names its Connections. */
+export function fashionCardOf(slug: string, has: { pic: boolean; map: boolean }): FashionCardView | null {
+  const v = designerBySlug.has(slug) ? designerPageData(slug) : shopBySlug.has(slug) ? shopPageData(slug) : null;
+  if (!v) return null;
+  const label = v.kind === "designer" ? LABEL_PICTURES[slug] : undefined;
+  const pic = v.photo ?? label;
+  return {
+    kind: v.kind,
+    heading: v.kind === "shop" ? "The shop" : v.tag === "Label" ? "The label" : "The designer",
+    moreHeading: v.kind === "shop" ? "More shops & boutiques" : "More designers & labels",
+    about: v.about,
+    source: v.aboutSource,
+    where: v.where,
+    when: v.when,
+    maker: v.maker,
+    picture: !has.pic && pic ? { src: pic.src, alt: pic.alt, credit: pic.credit, source: pic.source || undefined } : undefined,
+    more: v.more.map((m) => ({ name: m.name, href: cardPath(m.slug), img: m.photo ?? m.polaroid, bag: v.kind === "shop" })),
+    band: has.map ? null : (v.band ?? null),
+  };
 }
 
 export const designerBySlug = new Map(FASHION_DESIGNERS.map((d) => [d.slug, d]));
@@ -181,7 +196,6 @@ export function designerPageData(slug: string): FashionPageView | null {
     where: DESIGNER_FACTS[slug]?.where,
     when: DESIGNER_FACTS[slug]?.when,
     aboutSource: DESIGNER_FACTS[slug]?.source,
-    indexing: indexingOf("designer", slug),
   };
 }
 
@@ -203,6 +217,5 @@ export function shopPageData(slug: string): FashionPageView | null {
     looks: looks.slice(0, 24).map(lookCard),
     tags: tagsOf(it, new Set([slug])),
     more: neighbours(FASHION_SHOPS, (s) => s.slug === slug, 12).map((s) => ({ slug: s.slug, name: s.name, photo: SHOP_PHOTOS[s.slug]?.src })),
-    indexing: indexingOf("shop", slug),
   };
 }

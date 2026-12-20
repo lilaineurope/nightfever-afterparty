@@ -76,7 +76,7 @@ function guestLibraryDescription(name: string, made: string[], counts: string[])
 const H2 =
   "mt-12 border-b-[3px] border-gold pb-1 text-3xl font-bold uppercase text-cream scroll-mt-24";
 
-/** A tile's link: its own Library page (art, look, designer, shop, film) or its A–Z / item page. */
+/** A tile's link: its own Library page (art, look, film) or its A–Z / item page (designers and shops too, 20 Dec 2026). */
 function TileLinkTo({
   link,
   className,

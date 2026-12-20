@@ -51,6 +51,9 @@ import { CLUB_READING } from "@/data/club-reading";
 import { bookClub } from "@/data/collections";
 import { coverDesign, KIND as COVER_KIND, type CoverDesign } from "@/lib/cover-design";
 import { facesOf, workCover } from "@/lib/name-face.server";
+import { designerBySlug, fashionCardOf, fashionOwn, shopBySlug } from "@/lib/fashion-page.server";
+import { DESIGNER_FACTS } from "@/data/designer-facts";
+import { SHOP_FACTS } from "@/data/shop-facts";
 
 /** A club night's songs with their real sleeves, for the LP covers on the club page (Lisa, 4 Dec 2026). */
 const withSleeves = <N extends { songs: { artist: string; title: string }[] }>(n: N | undefined) =>
@@ -495,6 +498,10 @@ function cardView(e: Entity): CardView {
   if (rooms) for (const x of [...rooms.stops, ...rooms.home, ...rooms.away]) L.card(x.slug);
   for (const w of works) if (w.slug) L.card(w.slug);
   const tapes = e.category === "Person" ? tapesOf(e.name) : [];
+  // One page per designer, label and shop (Lisa, 20 Dec 2026, Zandra Rhodes: the Library page and the A–Z page "should be
+  // the same page"): what its Library page showed and the card didn't joins the card. A person, In memoriam or club page
+  // keeps its own baseline.
+  const fashion = g || mem || profile || club ? null : fashionCardOf(e.slug, { pic: !!pic, map: !!(mapBand || mapHome || place?.map) });
   const j = jukebox.find((x) => x.slug === e.slug);
   const tree = mentorTreeOf(e.slug);
   if (tree) {
@@ -590,6 +597,7 @@ function cardView(e: Entity): CardView {
     place,
     mapBand,
     mapHome,
+    fashion,
     rooms,
     works,
     tapes,
@@ -721,7 +729,11 @@ export function cardPageData(slug: string) {
   const profile = club || mem ? undefined : PERSON_PROFILES[e.slug];
   // A Library item can carry a hand-written search line (search pages, 2 Dec 2026: The Death of Downtown's was the bare row
   // note "Musto's piece after Warhol's death.").
-  const story = club?.story ?? profile?.story ?? DIARY_PAGES[e.slug]?.story ?? ITEM_STORIES[e.slug]?.search ?? lines.find((t) => cleanStory(t)) ?? lines[0] ?? "";
+  // A designer's or shop's facts (src/data/designer-facts.ts, shop-facts.ts) say what it is better than a guest's aside.
+  const fashionAbout = DESIGNER_FACTS[e.slug]?.about ?? SHOP_FACTS[e.slug]?.about;
+  const story = club?.story ?? profile?.story ?? DIARY_PAGES[e.slug]?.story ?? ITEM_STORIES[e.slug]?.search ?? fashionAbout ?? lines.find((t) => cleanStory(t)) ?? lines[0] ?? "";
+  // "Zandra Rhodes – designer" in the title, as on the Library page the card took over (20 Dec 2026).
+  const fashionItem = designerBySlug.get(e.slug) ?? shopBySlug.get(e.slug);
   return {
     slug: e.slug,
     name: e.name,
@@ -730,7 +742,9 @@ export function cardPageData(slug: string) {
     episodes: [...new Set(e.refs.map((r) => r.episode).filter(Boolean))].map((id) => episodeShort(id as string)),
     story,
     link: e.link ?? "",
-    thin: isThinCard(e),
+    // A designer or shop with facts or a pin of its own is never thin (fashionOwn, 17 Dec 2026).
+    thin: isThinCard(e) && !fashionOwn(e.slug),
+    fashionTag: fashionItem ? fashionItem.fashion.tag.toLowerCase() : null,
     guest: e.guest ? guestFacts(e.guest.episode, e.guest.tagline) : null,
     // In memoriam and club pages (not guests) get their own head (SEO check, 16 Nov 2026): the facts it needs travel here.
     club: !e.guest && club ? { story: club.story, address: club.address, opened: club.opened, closed: club.closed, portrait: !!club.portrait, aka: club.aka ?? null, city: club.city ?? null, country: club.country ?? null, heldAt: club.heldAt ?? null } : null,
