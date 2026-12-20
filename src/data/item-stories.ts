@@ -45,6 +45,62 @@ export type ItemStory = {
 // afterparty guests ... and to all future episodes"): scripts/item-stories-auto.py writes item-stories-auto.json from the
 // work's Wikipedia page and Wikidata credits. A story written here by hand always wins.
 const HAND: Record<string, ItemStory> = {
+  // Story-name pages batch 8, 20 Dec 2026 (full roll-out at creation, Lisa 19 Dec 2026; rule 6: a work without a page gets
+  // one). Facts from Wikipedia (Too Many Girls (film); Ileana Sonnabend; Women Without Men (film); Land of Dreams (2021 film)).
+  // Clips oEmbed-checked 20 Dec 2026.
+  "too-many-girls": {
+    intro: "RKO's film of Rodgers and Hart's Broadway musical about a college girl and the four football players her father pays to guard her. Desi Arnaz came with it from the stage; on the set he met Lucille Ball, and they married that November.",
+    reviews: [],
+    facts: [
+      { label: "Out", value: "1940 (RKO)" },
+      { label: "Directed by", value: "George Abbott" },
+      { label: "Music", value: "Richard Rodgers and Lorenz Hart" },
+    ],
+    inItLabel: "In it",
+    inIt: [{ name: "Lucille Ball" }, { name: "Desi Arnaz", note: "Manuelito" }],
+    since: [],
+    sources: ["Wikipedia: Too Many Girls (film)", "Wikipedia: Desi Arnaz", "Our Library publications (no reviews or mentions yet)"],
+  },
+  "ileana-sonnabend-an-italian-portrait": {
+    intro: "The Peggy Guggenheim Collection's show of the art Ileana Sonnabend collected in sixty years of dealing, in Venice in 2011.",
+    film: { id: "hqVsmaZ8AJs", title: "Ileana Sonnabend. An Italian Portrait", channel: "Peggy Guggenheim Collection" },
+    reviews: [],
+    facts: [
+      { label: "Where", value: "Peggy Guggenheim Collection, Venice" },
+      { label: "When", value: "2011" },
+    ],
+    inItLabel: "About",
+    inIt: [{ name: "Ileana Sonnabend" }],
+    since: [],
+    sources: ["Wikipedia: Ileana Sonnabend", "Peggy Guggenheim Collection on YouTube", "Our Library publications (no reviews or mentions yet)"],
+  },
+  "women-without-men": {
+    intro: "Shirin Neshat's first feature, from Shahrnush Parsipur's novel: four women in Tehran in the summer of 1953, the year of the coup, who find their way to an orchard outside the city.",
+    reviews: [],
+    facts: [
+      { label: "Out", value: "2009" },
+      { label: "Directed by", value: "Shirin Neshat, with Shoja Azari" },
+      { label: "Prize", value: "Silver Lion for best director, Venice 2009" },
+    ],
+    inItLabel: "Made by",
+    inIt: [{ name: "Shirin Neshat", note: "Directed it" }],
+    since: [],
+    sources: ["Wikipedia: Women Without Men (film)", "Wikipedia: Shirin Neshat", "Our Library publications (no reviews or mentions yet)"],
+  },
+  "land-of-dreams": {
+    intro: "Shirin Neshat and Shoja Azari's film, written by Jean-Claude Carrière: in an America of the near future, a young Iranian woman records people's dreams for the census.",
+    film: { id: "VPhd78ZCMB4", title: "Land of Dreams | Official Trailer (HD) | Vertical", channel: "Vertical" },
+    reviews: [],
+    facts: [
+      { label: "Out", value: "2021" },
+      { label: "Directed by", value: "Shirin Neshat and Shoja Azari" },
+      { label: "Written by", value: "Jean-Claude Carrière" },
+    ],
+    inItLabel: "Made by",
+    inIt: [{ name: "Shirin Neshat", note: "Directed it with Shoja Azari" }, { name: "Matt Dillon", note: "In it" }, { name: "Isabella Rossellini", note: "In it" }],
+    since: [],
+    sources: ["Wikipedia: Land of Dreams (2021 film)", "Wikipedia: Shirin Neshat", "Our Library publications (no reviews or mentions yet)"],
+  },
   // In memoriam roll-out catch-up, run 2 (Lisa, 19 Dec 2026: "do the roll out for new people by default. real people and in
   // memoriam"): the works of In memoriam batch 2 that had no page. Facts from Wikipedia (each work's own article and the
   // person's), videos checked embeddable (YouTube oEmbed) on 20 Dec 2026.
