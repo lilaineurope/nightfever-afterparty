@@ -9,6 +9,7 @@ import { OTHER_WORKS } from "./made-by";
 import { PERSON_PROFILES } from "./person-profiles";
 import { MEMORIAM } from "./memoriam";
 import { ALSO_GUEST } from "./afterparty-of";
+import { isScreenEntity } from "./screen-kinds";
 
 // One overview card per name, place, book, song, look... Every page links here.
 
@@ -107,6 +108,9 @@ export const SAME_AS: Record<string, string> = {
   // both spellings forward to John Sex.
   "john-mcloughlin": "john-sex",
   "john-mclaughlin": "john-sex",
+  // Fiorucci's New York store is the Fiorucci on the site (its shop facts are the 59th Street store): one page, not a label
+  // card plus a store card (Lisa, 20 Dec 2026: "one item/place/name/etc should only have one page").
+  "fiorucci-store-new-york": "fiorucci",
   // Stage and birth names our stories use (14 Dec 2026, story-name pages batch 2): Benjamin Liu performed in drag as Ming
   // Vauze; Allan Carr was born Allan Solomon.
   "ming-vauze": "benjamin-liu",
@@ -439,6 +443,7 @@ export const guestOfEpisode = (id: string): Entity | undefined => entities.find(
 export const linkCard = (e: Entity | undefined): LinkCard | undefined => {
   if (!e) return undefined;
   const ep = afterpartyOf(e);
-  return { slug: e.slug, name: e.name, to: ep ? episodePath(ep) : `/explore/${e.slug}` };
+  // A film or show has one page, its Moving Images page (Lisa, 20 Dec 2026): its card forwards there, so links go straight there.
+  return { slug: e.slug, name: e.name, to: ep ? episodePath(ep) : isScreenEntity(e) ? `/library/moving-images/${e.slug}` : `/explore/${e.slug}` };
 };
 registerFullLinks({ cardForName: (name) => linkCard(entityFor(name)), cardForSlug: (slug) => linkCard(entityBySlug[slug]) });

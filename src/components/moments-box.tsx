@@ -35,6 +35,7 @@ export function MomentsBox({
   extra,
   summary,
   cardLabel,
+  page,
   onClose,
 }: {
   name: string;
@@ -50,10 +51,13 @@ export function MomentsBox({
   summary?: ReactNode | undefined;
   /** Words for the link to their page (Hall of Fame, Lisa 21 Nov 2026: "connect to the actual people or guest page"). */
   cardLabel?: string | undefined;
+  /** Its one page when that isn't its A–Z card (a film's or show's Moving Images page, 20 Dec 2026): the name and the
+   *  "Its own page →" link go straight there. */
+  page?: string | undefined;
   onClose: () => void;
 }) {
   const links = useLinks();
-  const card = linkToSlug(links, slug);
+  const card = page ? ({ to: page as "/" } as const) : linkToSlug(links, slug);
   const eps = new Set(moments.map((m) => m.episodeId)).size;
   return (
     <div className="moments-box border-2 border-gold bg-card p-5 text-left shadow-[6px_6px_0_var(--color-gold)] sm:p-6">
@@ -86,7 +90,7 @@ export function MomentsBox({
         {cardLabel ? (
           <Link {...card} className="rounded-full bg-pink px-4 py-2 text-sm font-semibold text-pink-foreground hover:bg-cream">{cardLabel}</Link>
         ) : (
-          <Link {...card} className="text-gold hover:text-pink">{summary ? "Their A–Z page →" : card.to === "/explore/$slug" ? "Its A–Z card →" : "Their AFTERPARTY →"}</Link>
+          <Link {...card} className="text-gold hover:text-pink">{summary ? "Their A–Z page →" : card.to === "/explore/$slug" ? "Its A–Z card →" : String(card.to).startsWith("/library/") ? "Its own page →" : "Their AFTERPARTY →"}</Link>
         )}
         {showsReadMore(link) && <a href={link} target="_blank" rel="noreferrer" className="text-gold hover:text-pink">Read more {linkPlace(link)} ↗</a>}
         {extra}
