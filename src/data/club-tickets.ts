@@ -434,6 +434,32 @@ import mcFuzztonesChesterfieldKings from "@/assets/club-tickets/mudd-club-fuzzto
 import mcParanoidsBall from "@/assets/club-tickets/mudd-club-paranoids-ball.webp";
 import mcUltrawaveFashions from "@/assets/club-tickets/mudd-club-ultrawave-fashions.webp";
 import mcBewareOfTheDog from "@/assets/club-tickets/mudd-club-beware-of-the-dog.webp";
+// The World + CBGB (daily build-out 19-20 Dec 2026)
+import worldSuckingMud1986Front from "@/assets/club-tickets/world-sucking-mud-1986-front.webp";
+import worldSuckingMud1986Back from "@/assets/club-tickets/world-sucking-mud-1986-back.webp";
+import worldBadInfluences1988Front from "@/assets/club-tickets/world-bad-influences-1988-front.webp";
+import worldBadInfluences1988Back from "@/assets/club-tickets/world-bad-influences-1988-back.webp";
+import worldChampagneGlamour1988 from "@/assets/club-tickets/world-champagne-glamour-1988.webp";
+import cbgbFarewellFestival2006 from "@/assets/club-tickets/cbgb-farewell-festival-2006.webp";
+import cbgbBushTetras1997 from "@/assets/club-tickets/cbgb-bush-tetras-1997.webp";
+import cbgbJonWaineC1982 from "@/assets/club-tickets/cbgb-jon-waine-c1982.webp";
+import cbgbTompkinsSquareBenefit1991 from "@/assets/club-tickets/cbgb-tompkins-square-benefit-1991.webp";
+import cbgbHelenWheels1985 from "@/assets/club-tickets/cbgb-helen-wheels-1985.webp";
+import cbgbHomocorps2000Front from "@/assets/club-tickets/cbgb-homocorps-2000-front.webp";
+import cbgbHomocorps2000Back from "@/assets/club-tickets/cbgb-homocorps-2000-back.webp";
+import cbgbYPantsLiquidLiquid1981 from "@/assets/club-tickets/cbgb-y-pants-liquid-liquid-1981.webp";
+import cbgbNewYorkRockerC1981 from "@/assets/club-tickets/cbgb-new-york-rocker-c1981.webp";
+import cbgbMissingFoundation1985 from "@/assets/club-tickets/cbgb-missing-foundation-1985.webp";
+import cbgbGalleryGiant1998Front from "@/assets/club-tickets/cbgb-gallery-giant-1998-front.webp";
+import cbgbGalleryGiant1998Back from "@/assets/club-tickets/cbgb-gallery-giant-1998-back.webp";
+import cbgbGalleryPopaganda1999Front from "@/assets/club-tickets/cbgb-gallery-popaganda-1999-front.webp";
+import cbgbGalleryPopaganda1999Back from "@/assets/club-tickets/cbgb-gallery-popaganda-1999-back.webp";
+import cbgbGalleryTattooContest1993Front from "@/assets/club-tickets/cbgb-gallery-tattoo-contest-1993-front.webp";
+import cbgbGalleryTattooContest1993Back from "@/assets/club-tickets/cbgb-gallery-tattoo-contest-1993-back.webp";
+import cbgbGalleryMontyCantsin1991 from "@/assets/club-tickets/cbgb-gallery-monty-cantsin-1991.webp";
+import cbgbGalleryNarrativeImage1997 from "@/assets/club-tickets/cbgb-gallery-narrative-image-1997.webp";
+import cbgbGalleryArturoVegaFront from "@/assets/club-tickets/cbgb-gallery-arturo-vega-front.webp";
+import cbgbGalleryArturoVegaBack from "@/assets/club-tickets/cbgb-gallery-arturo-vega-back.webp";
 
 /** Real period club tickets (Lisa, 30 Oct 2026 - like the Library covers): a photo of an original drink ticket, admission ticket or
  *  membership card, captured once at card size and hosted here (never hotlinked), with the source named on the page.
@@ -991,6 +1017,215 @@ export const JUKEBOX_PICTURES: Record<string, ClubTicket> = {
  *  "any more posters from palladium which we can add?" - she picked 1, 10 and 6 first, then "keep all the posters"). Keyed
  *  "<slug>:extra<n>" in CLUB_PIECES (src/data/cover-art.ts). Not used on the Clubs page or the Jukebox. */
 export const MORE_PIECES: Record<string, ClubTicket[]> = {
+  // The World (daily build-out 19-20 Dec 2026, Lisa "use them all"): Gallery 98, the club's own cards. The back of the
+  // Sucking Mud card is cut on the right, above the mailing address. The No Entiendes flyer is the ticket, the Oh Jackie Oh!
+  // card is in the header; Lupino's World photo book is in the Library.
+  world: [
+    {
+      src: worldSuckingMud1986Front,
+      w: 800,
+      h: 513,
+      alt: "Yellow card with \"Sucking Mud\" in big black wavy letters",
+      credit: "John Giorno Band, Rockets Redglare, Sucking Mud, card (front), the World, 1986 - Gallery 98",
+      href: "https://gallery98.org/2020/the-world-john-giorno-band-rockets-redglare-sucking-mud-card-1986/",
+    },
+    {
+      src: worldSuckingMud1986Back,
+      w: 432,
+      h: 513,
+      alt: "Back of the yellow card: John Giorno Band, John Giorno vocals, also appearing Rockets Redglare, Friday May 30th, The World, 254 East 2nd Street (Houston & Avenue C), complimentary admission for 2 before midnight, performance at 1 am",
+      credit: "John Giorno Band, Rockets Redglare, Sucking Mud, card (back), the World, 1986 - Gallery 98",
+      href: "https://gallery98.org/2020/the-world-john-giorno-band-rockets-redglare-sucking-mud-card-1986/",
+    },
+    {
+      src: worldBadInfluences1988Front,
+      w: 800,
+      h: 496,
+      alt: "Card front: Mark Mothersbaugh's painting Bad Influences, rows of toys, masks and souvenirs on black",
+      credit: "Georganne Deen's Bad Influences with DEVO, card (front, art by Mark Mothersbaugh, 1987), the World, 1988 - Gallery 98",
+      href: "https://gallery98.org/2018/world-mark-mothersbaugh-georganne-deen-devo-bad-influences-lowbrow-culture-highbrow-art-card-1988/",
+    },
+    {
+      src: worldBadInfluences1988Back,
+      w: 496,
+      h: 800,
+      alt: "Card back: Mark Moskin and John Carlin invite you to Georganne Deen's Bad Influences, Lowbrow Culture / Highbrow Art, Thursday June 9, 1988, the World, 254 East 2nd St. at Ave. C, total DEVO, DEVO performance, DEVO video filming at the World event",
+      credit: "Georganne Deen's Bad Influences with DEVO, card (back), the World, 1988 - Gallery 98",
+      href: "https://gallery98.org/2018/world-mark-mothersbaugh-georganne-deen-devo-bad-influences-lowbrow-culture-highbrow-art-card-1988/",
+    },
+    {
+      src: worldChampagneGlamour1988,
+      w: 339,
+      h: 800,
+      alt: "Purple card: Dean Rolston and George Abagnalo present excerpts from Champagne and Glamour, Glory and Gold by Jackie Curtis, loosely directed by Taylor Mead, read by Penny Arcade, John Heys, H.M. Koutoukas, Ondine and others, at the World, the Crystal Room, every Friday at 9, March 4 through April 8, 1988",
+      credit: "Jackie Curtis's Champagne & Glamour, Glory & Gold, card, the World, 1988 - Gallery 98",
+      href: "https://gallery98.org/2025/jackie-curtis-champagne-glamour-glory-gold-directed-by-taylor-mead-with-penny-arcade-the-world-card-1988/",
+    },
+  ],
+  // CBGB (same run): Gallery 98. 11-20 are from CBGB's own gallery next door, 313 Bowery (Lisa: "use them all").
+  // The Blondie and Erasers flyers are already the ticket and in the header.
+  cbgb: [
+    {
+      src: cbgbFarewellFestival2006,
+      w: 600,
+      h: 800,
+      alt: "Black and white flyer: Rocks Off presents the CBGB Farewell Festival, a grid of band flyers - Dead Kennedys, Bad Brains, Patti Smith and more",
+      credit: "CBGB Farewell Festival, flyer, 2006 - Gallery 98",
+      href: "https://gallery98.org/2010/farewell-festival-flyer-2006/",
+    },
+    {
+      src: cbgbBushTetras1997,
+      w: 800,
+      h: 620,
+      alt: "Cream postcard with four masks: Bush Tetras, CBGB's, May 9th Friday, with Wichrome Cranks, Stab City and Valentine 6",
+      credit: "Bush Tetras, postcard, CBGB, 1997 - Gallery 98",
+      href: "https://gallery98.org/2010/bush-tetras-concert-invitation-1997/",
+    },
+    {
+      src: cbgbJonWaineC1982,
+      w: 800,
+      h: 614,
+      alt: "Black and white checkerboard flyer: Jon Waine, CBGB's, June 7, 11 pm",
+      credit: "Jon Waine, William Pope.L, Franc Palaia, flyer, CBGB, c. 1982 - Gallery 98",
+      href: "https://gallery98.org/2017/flyer-concert-cbgb-original-template-c-1982/",
+    },
+    {
+      src: cbgbTompkinsSquareBenefit1991,
+      w: 486,
+      h: 800,
+      alt: "Black and white poster with a skull: Tompkins Square Legal Defense Fund benefit, CBGB's, Sunday July 21",
+      credit: "Tompkins Square Legal Defense Fund benefit, poster (illustration by John Terhorst), CBGB, 1991 - Gallery 98",
+      href: "https://gallery98.org/2018/tomkins-square-legal-defense-fund-benefit-cbgb-poster-1991/",
+    },
+    {
+      src: cbgbHelenWheels1985,
+      w: 800,
+      h: 602,
+      alt: "Flyer: the Helen Wheels Band starring Mad Dog Morrongiello, Albert Bouchard and Mike Leslie, CBGB Saturday Feb. 23, with dates at Modern Times and the Brighton Bar",
+      credit: "Helen Wheels Band, flyer, CBGB, 1985 - Gallery 98",
+      href: "https://gallery98.org/2018/cbgb-helen-wheels-band-flyer-1985/",
+    },
+    {
+      src: cbgbHomocorps2000Front,
+      w: 522,
+      h: 800,
+      alt: "Card front: HomoCorps, Sat Nov 11, CBGB's, \"'Gay' is the most passé word in the English language! - Taylor Mead\", three young men in white",
+      credit: "Taylor Mead, HomoCorps, card (front), CBGB, 2000 - Gallery 98",
+      href: "https://gallery98.org/2018/cbgb-taylor-mead-homocorps-card-2000/",
+    },
+    {
+      src: cbgbHomocorps2000Back,
+      w: 527,
+      h: 800,
+      alt: "Card back: Dean Johnson and Spin Cycle present HomoCorps, Sat Nov 11th, CBGB's, 315 Bowery, with Art Gold, the Velvet Mafia, Betty, Bebe Buell, Taylor Mead and the Backdoor Boys",
+      credit: "Taylor Mead, HomoCorps, card (back), CBGB, 2000 - Gallery 98",
+      href: "https://gallery98.org/2018/cbgb-taylor-mead-homocorps-card-2000/",
+    },
+    {
+      src: cbgbYPantsLiquidLiquid1981,
+      w: 800,
+      h: 535,
+      alt: "Two black and white xeroxes side by side: Y Pants, Liquid Liquid, Mofungo, CBGB, March 7, Saturday",
+      credit: "Y Pants, Liquid Liquid, Mofungo, two xeroxes as one poster, CBGB, 1981 - Gallery 98",
+      href: "https://gallery98.org/2021/cbgb-y-pants-liquid-liquid-flyer-xerox-poster-1981/",
+    },
+    {
+      src: cbgbNewYorkRockerC1981,
+      w: 800,
+      h: 613,
+      alt: "Flyer: American Beat, New York Rocker presents a national celebration of New York rock, December 8 at C.B.G.B., Richard Hell & the Voidoids, Peter Holsapple, the Handsome, Ruthless and Stupid Band, the Uptown Horns",
+      credit: "New York Rocker's American Beat, Richard Hell & the Voidoids, flyer, CBGB, c. 1981 - Gallery 98",
+      href: "https://gallery98.org/2021/cbgb-new-york-rocker-richard-hell-the-voidoids-flyer-c-1981/",
+    },
+    {
+      src: cbgbMissingFoundation1985,
+      w: 610,
+      h: 800,
+      alt: "Black and white flyer with a splash and a hook: Missing Foundation, Honeymoon Killers, Vacuum Bag, Mass Hysteria Monday, 12-2-85, CBGB, 9:30 pm",
+      credit: "Missing Foundation, Honeymoon Killers, Vacuum Bag, Mass Hysteria Monday, flyer, CBGB, 1985 - Gallery 98",
+      href: "https://gallery98.org/2025/missing-foundation-with-honeymoon-killers-vacuum-bag-mass-hysteria-monday-cbgb-flyer-1985/",
+    },
+    {
+      src: cbgbGalleryGiant1998Front,
+      w: 545,
+      h: 800,
+      alt: "Orange and blue card: Jonathan LeVine presents GIANT infiltrates New York City! Obey, a Chrysler Building and the Giant face",
+      credit: "Shepard Fairey, GIANT, card (front), CBGB's 313 Gallery, 1998 - Gallery 98",
+      href: "https://gallery98.org/2018/cbgbs-gallery-shepard-fairey-giant-card-1998/",
+    },
+    {
+      src: cbgbGalleryGiant1998Back,
+      w: 800,
+      h: 544,
+      alt: "Card back: GIANT infiltrates New York City! A show of absurdist propaganda by Shepard Fairey, opening Wednesday September 16, CBGB's Gallery, 313 Bowery",
+      credit: "Shepard Fairey, GIANT, card (back), CBGB's 313 Gallery, 1998 - Gallery 98",
+      href: "https://gallery98.org/2018/cbgbs-gallery-shepard-fairey-giant-card-1998/",
+    },
+    {
+      src: cbgbGalleryPopaganda1999Front,
+      w: 800,
+      h: 526,
+      alt: "Card front: Ron English and Daniel Johnston, POPaganda / Rejected II, six paintings of cartoon characters",
+      credit: "Ron English and Daniel Johnston, POPaganda / Rejected II, card (front), CBGB's 313 Gallery, 1999 - Gallery 98",
+      href: "https://gallery98.org/2018/cbgbs-313-gallery-jonathan-le-vine-ron-english-daniel-johnston-popaganda-rejected-ii-card-1999/",
+    },
+    {
+      src: cbgbGalleryPopaganda1999Back,
+      w: 800,
+      h: 526,
+      alt: "Card back: 101 new paintings by Ron English, 50 new drawings by Daniel Johnston, February 1-26, 1999, live performance by Daniel Johnston, CBGB's 313 Gallery",
+      credit: "Ron English and Daniel Johnston, POPaganda / Rejected II, card (back), CBGB's 313 Gallery, 1999 - Gallery 98",
+      href: "https://gallery98.org/2018/cbgbs-313-gallery-jonathan-le-vine-ron-english-daniel-johnston-popaganda-rejected-ii-card-1999/",
+    },
+    {
+      src: cbgbGalleryTattooContest1993Front,
+      w: 800,
+      h: 584,
+      alt: "Black and white card: a tattoo-style octopus design, '93, Tattoo Contest, CBGB 313 Gallery",
+      credit: "Clayton Patterson, Tattoo Contest, card (front), CBGB's 313 Gallery, 1993 - Gallery 98",
+      href: "https://gallery98.org/2018/cbgb-313-gallery-clayton-patterson-tattoo-contest-card-1993/",
+    },
+    {
+      src: cbgbGalleryTattooContest1993Back,
+      w: 800,
+      h: 604,
+      alt: "Card back: Tattoo Society of New York, Clayton Patterson president, CBGB's Gallery, 313 Bowery, Monday August 2nd, 1993, \"What's New\" Tattoo Contest, judges listed",
+      credit: "Clayton Patterson, Tattoo Contest, card (back), CBGB's 313 Gallery, 1993 - Gallery 98",
+      href: "https://gallery98.org/2018/cbgb-313-gallery-clayton-patterson-tattoo-contest-card-1993/",
+    },
+    {
+      src: cbgbGalleryMontyCantsin1991,
+      w: 613,
+      h: 800,
+      alt: "Black and white xerox flyer, comic-style drawings: CBGB's 313 Gallery, Monty Cantsin? Amen. Megaphonic Convulsion, Mon. June 17th 1991",
+      credit: "Monty Cantsin, Megaphonic Convulsion, xerox flyer, CBGB's 313 Gallery, 1991 - Gallery 98",
+      href: "https://gallery98.org/2022/monty-cantsin-megaphonic-convulsion-cbgbs-313-gallery-1991/",
+    },
+    {
+      src: cbgbGalleryNarrativeImage1997,
+      w: 523,
+      h: 800,
+      alt: "Navy poster pamphlet with a big-eyed face: Jonathan LeVine presents The Narrative Image, CBGB's 313 Gallery",
+      credit: "Jonathan LeVine, The Narrative Image, poster pamphlet, CBGB's 313 Gallery, 1997 - Gallery 98",
+      href: "https://gallery98.org/2022/jonathan-levine-the-narrative-image-poster-pamphlet-cbgbs-313-gallery-1997/",
+    },
+    {
+      src: cbgbGalleryArturoVegaFront,
+      w: 562,
+      h: 800,
+      alt: "Card front in red, yellow, blue and black: To Hell With Yous, Arturo Vega",
+      credit: "Arturo Vega, To Hell With Yous, paintings, card (front), CB's 313 Gallery, late 1980s - Gallery 98",
+      href: "https://gallery98.org/2026/arturo-vega-paintings-cbs-313-gallery-card-late-1980s/",
+    },
+    {
+      src: cbgbGalleryArturoVegaBack,
+      w: 800,
+      h: 562,
+      alt: "Card back: Arturo Vega, paintings, September 30 - October 17, opening reception, CB's 313 Gallery, 313 Bowery at Bleecker",
+      credit: "Arturo Vega, paintings, card (back), CB's 313 Gallery, late 1980s - Gallery 98",
+      href: "https://gallery98.org/2026/arturo-vega-paintings-cbs-313-gallery-card-late-1980s/",
+    },
+  ],
   // Limelight (daily club build-out, Lisa 7 Dec 2026: "no to 49, 40, 70", the rest yes): Gallery 98 invitations, cards and posters
   // from 1983 to 1999, in date order. Left out: Gary Glitter card, Gabrielle Bryers card (club not named), Tim Miller card.
   limelight: [

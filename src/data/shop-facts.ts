@@ -40,7 +40,6 @@ export const SHOP_FACTS: Record<string, ShopFacts> = {
     when: "1976–1986",
     about:
       "Elio Fiorucci's Milan label and its New York store by Bloomingdale's - the windows, the plastic, the stickers and the crowd that made it the daytime Studio 54.",
-    pin: "Fiorucci store, New York",
   },
   "bloomingdale-s": {
     where: "Lexington Avenue at 59th Street, New York",

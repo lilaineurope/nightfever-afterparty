@@ -39,6 +39,7 @@ import { TheirTapes, TheirWork } from "@/components/their-work";
 import { LibraryItemSections, Story } from "@/components/library-item";
 import { PlaceMapDrawing, PlaceSections } from "@/components/place-page";
 import { AroundTheBlock, BringUsHome, RoomsMapSection } from "@/components/map-sections";
+import { FashionFacts, FashionMore, FashionPicture } from "@/components/fashion-card";
 import { libraryShareCover } from "@/lib/library-share";
 import { MentorTree } from "@/components/mentor-tree";
 import { TREE_ON_PAGE } from "@/lib/mentor-tree";
@@ -96,7 +97,10 @@ export const Route = createFileRoute("/explore/$slug")({
           ? // A bracketed other name ("Lahoma van Zandt (John Witherspoon)") left no room for the role, so the title fell
             // back to the bare name (search pages, 4 Dec 2026): the name without its bracket keeps the role.
             siteTitle([`${d.name} – ${role}`, `${d.name.replace(/\s*\([^)]*\)\s*$/, "")} – ${role}`, d.name])
-          : siteTitle([`${d.name} - ${d.category}`, d.name]);
+          : d.fashionTag
+            ? // A designer, label or shop (its Library page joined the card, 20 Dec 2026): "Zandra Rhodes – designer".
+              siteTitle([`${d.name} – ${d.fashionTag}`, d.name])
+            : siteTitle([`${d.name} - ${d.category}`, d.name]);
     // Clean story line + "Mentioned in N Night Fever episodes" (SEO check, 4 Nov 2026): no research notes, no long code lists.
     const own = SEARCH_DESCRIPTIONS[d.slug];
     const description = own
@@ -291,6 +295,10 @@ function EntityPage() {
   // place of its club's night header or the A–Z card header.
   const eventHead = !clubHead ? e.eventHead : null;
   const nightHead = nightPage && !eventHead ? CLUB_HEADS[nightPage.club] : undefined;
+  // A designer, label or shop (Lisa, 20 Dec 2026, one page per name): the shop's photo or the label's picture fills the
+  // header's picture spot when the card has none; under a place's drawn map it sits in the facts box instead.
+  const fashion = e.fashion ?? undefined;
+  const fashionPic = !pic && !cover && !lpHead && !bookHead && !pubHead && !placeMap ? fashion?.picture : undefined;
   const clubReads = { fit: (e.clubLib?.reads ?? []).filter((r) => !r.entry), stay: (e.clubLib?.reads ?? []).filter((r) => !!r.entry) };
 
   return (
@@ -339,7 +347,7 @@ function EntityPage() {
         />
       )}
       {!clubHead && !nightHead && !eventHead && !zine && <section
-        className={`${pic ? "card-head card-head-photo px-4" : cover || lpHead || bookHead || pubHead ? "card-head card-head-cover px-4" : placeMap ? "card-head card-head-place px-4" : "card-head px-4"}`}
+        className={`${pic ? "card-head card-head-photo px-4" : cover || lpHead || bookHead || pubHead || fashionPic ? "card-head card-head-cover px-4" : placeMap ? "card-head card-head-place px-4" : "card-head px-4"}`}
         style={
           placeMap ? undefined : (pic
             ? ({ "--photo": `url(${pic.photo})`, "--photo-phone": `url(${pic.phone ?? pic.photo})`, "--focus": pic.focus } as CSSProperties)
@@ -380,6 +388,7 @@ function EntityPage() {
             <figcaption>{cover.credit}</figcaption>
           </figure>
         )}
+        {fashionPic && <FashionPicture p={fashionPic} />}
         {lpHead && (
           <figure className="card-cover card-cover-lp">
             <LpCover name={lpHead.title} artist={e.name} year={lpHead.year} src={lpHead.sleeve?.src} tag={lpHead.kind} />
@@ -389,7 +398,7 @@ function EntityPage() {
         {/* A book with facts but no picture yet keeps its facts on the paper name card, so they stay readable over the dots. */}
         {/* A living person page without a polaroid yet keeps its story on the paper name card too (13 Dec 2026, Joey Dee:
             the story over the dots could not be read). */}
-        <div className={pic || cover || bookHead || pubHead || placeMap || facts || lpHead || storyInHead ? "card-namecard" : "mx-auto max-w-4xl"}>
+        <div className={pic || cover || bookHead || pubHead || placeMap || facts || lpHead || storyInHead || fashionPic ? "card-namecard" : "mx-auto max-w-4xl"}>
           {nightPage ? (
             <Link to="/explore/$slug" params={{ slug: nightPage.club }} className="card-back">&larr; {nightPage.clubName}</Link>
           ) : (
@@ -545,6 +554,8 @@ function EntityPage() {
         className={`mx-auto ${item ? "max-w-6xl space-y-14 pt-12" : mem || club || nightPage || profile || place || e.mapBand ? "max-w-5xl space-y-14" : diary ? "max-w-4xl space-y-14" : "max-w-4xl space-y-12"} px-6 pb-20 ${boxBgs ? "club-bgs" : ""}`}
         style={boxBgs}
       >
+        {/* A designer, label or shop: what it is, where and when - the box its Library page opened with (20 Dec 2026). */}
+        {fashion && <FashionFacts f={fashion} pic={!!placeMap && !pic} />}
         {mem && (
           <MemoriamSections
             m={mem}
@@ -653,6 +664,7 @@ function EntityPage() {
         )}
         <CardSections v={e} skipRefs={!!mem || !!item || !!place || !!nightPage || !!e.wall || (!!profile && e.refs.every((r) => r.episode))} skipEvents={!!mem || !!place || !!item || (!!profile && !profileOnTop)} skipConnections={!!mem || (!!profile && !profileOnTop)} />
         {nightPage && <NightPageOthers v={nightPage} />}
+        {fashion && <FashionMore f={fashion} />}
         {/* With its own story box, an event's reading list sits in that box; the foot keeps the venue's Library box. */}
         {e.eventLib && <EventLibrary v={profileOnTop ? { ...e.eventLib, own: e.eventLib.own?.posters.length ? { ...e.eventLib.own, reads: [] } : null } : e.eventLib} name={e.name} />}
         {mem?.noteAtBottom && (
@@ -668,6 +680,8 @@ function EntityPage() {
             "Around the block" for clubs, events and places, the yellow tape block where there is no pin, a person's rooms.
             One map per page (Lisa, 28 Nov 2026): "<name>'s New York" only where the page has no short map already. */}
         {e.mapBand && <AroundTheBlock b={e.mapBand} slug={e.slug} />}
+        {/* A shop's spot on the map when the card had none (its Library page's "Where it was", 20 Dec 2026). */}
+        {!e.mapBand && fashion?.band && <AroundTheBlock b={fashion.band} slug={e.slug} />}
         {boxBgs && CLUB_BOX_CREDITS[e.slug] && <p className="club-bgs-credit">{CLUB_BOX_CREDITS[e.slug]}</p>}
         {e.mapHome && <BringUsHome m={e.mapHome} />}
         {profile && e.rooms && !e.mapBand && !e.mapHome && <RoomsMapSection r={e.rooms} first={profile.first ?? e.name.split(" ")[0]!} />}

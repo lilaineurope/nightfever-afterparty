@@ -26,8 +26,8 @@ export const Route = createFileRoute("/sitemap.xml")({
         }
         const [
           router,
-          { entities, guestOfEpisode, inSitemap },
-          { FASHION_DESIGNERS, FASHION_SHOPS, SHOWN_LOOKS },
+          { entities, guestOfEpisode, inSitemap, afterpartyOf },
+          { SHOWN_LOOKS },
           { ISSUES },
           { artByPage },
           { screenBySlug },
@@ -55,8 +55,13 @@ export const Route = createFileRoute("/sitemap.xml")({
           return date ? { path, lastmod: date } : { path };
         });
         // Entity overview cards under /explore/$slug: local collection, all public.
+        // A designer's or shop's card with facts or a pin of its own is indexed even from one AFTERPARTY (fashionOwn) - its
+        // Library page forwards to it since 20 Dec 2026, so it is listed once, here.
+        const { fashionOwn } = await import("@/lib/fashion-page.server");
         for (const entity of entities) {
-          if (!inSitemap(entity) || NO_PAGE.has(entity.slug) || ONE_PAGE_WORKS.has(entity.slug)) continue; // every indexable card; thin cards (noindex) and guests with an AFTERPARTY stay out
+          const indexed = inSitemap(entity) || (!afterpartyOf(entity) && fashionOwn(entity.slug));
+          // A film or show is listed once, at its Moving Images page below: its card forwards there (20 Dec 2026).
+          if (!indexed || NO_PAGE.has(entity.slug) || ONE_PAGE_WORKS.has(entity.slug) || screenBySlug[entity.slug]) continue; // every indexable card; thin cards (noindex) and guests with an AFTERPARTY stay out
           const location = router.buildLocation({
             to: "/explore/$slug",
             params: { slug: entity.slug },
@@ -88,15 +93,8 @@ export const Route = createFileRoute("/sitemap.xml")({
         // Look pages (/library/look/$slug, Lisa 24 Nov 2026): one per look and outfit on the Fashion & outfits shelf.
         // Off while outfits are in development (Lisa, 28 Nov 2026): SHOWN_LOOKS is empty until LOOKS_SHOWN is true.
         for (const look of SHOWN_LOOKS) entries.push({ path: `/library/look/${look.slug}` });
-        // Designer, label and shop pages (Lisa, 27 Nov 2026).
-        // Not the ones that point at a person page of their own or are too thin to index (17 Dec 2026, indexingOf).
-        const { indexingOf } = await import("@/lib/fashion-page.server");
-        const listed = (kind: "designer" | "shop", slug: string) => {
-          const x = indexingOf(kind, slug);
-          return !x.canonical && !x.thin;
-        };
-        for (const d of FASHION_DESIGNERS) if (listed("designer", d.slug)) entries.push({ path: `/library/designer/${d.slug}` });
-        for (const x of FASHION_SHOPS) if (listed("shop", x.slug)) entries.push({ path: `/library/shop/${x.slug}` });
+        // Designer, label and shop pages (Lisa, 27 Nov 2026) are not listed: since 20 Dec 2026 each lives on its A–Z card
+        // (one page per name), which the loop above lists, and the Library address forwards there.
         // Moving Images pages (/library/moving-images/$slug, Lisa 24 Nov 2026): one per film or show on the Library shelves.
         for (const slug of Object.keys(screenBySlug)) entries.push({ path: `/library/moving-images/${slug}` });
         for (const t of allTapes()) entries.push({ path: `/library/moving-images/${t.slug}` });
