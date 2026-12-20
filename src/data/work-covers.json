@@ -1,4 +1,279 @@
 {
+ "Too Many Girls": {
+  "kind": "book",
+  "file": "work-too-many-girls.webp",
+  "credit": "Cover designed by the AFTERPARTY - no picture of the real one found"
+ },
+ "Desi Arnaz – Babalu": {
+  "kind": "book",
+  "file": "work-desi-arnaz-babalu.webp",
+  "credit": "Cover designed by the AFTERPARTY - no picture of the real one found"
+ },
+ "A Book": {
+  "kind": "book",
+  "file": "work-a-book-desi-arnaz.webp",
+  "credit": "Cover designed by the AFTERPARTY - no picture of the real one found"
+ },
+ "Ileana Sonnabend: An Italian Portrait": {
+  "kind": "book",
+  "file": "work-ileana-sonnabend-an-italian-portrait.webp",
+  "credit": "Cover designed by the AFTERPARTY - no picture of the real one found"
+ },
+ "Ileana Sonnabend: Ambassador for the New": {
+  "kind": "book",
+  "file": "work-ileana-sonnabend-ambassador-for-the-new.webp",
+  "credit": "Cover designed by the AFTERPARTY - no picture of the real one found"
+ },
+ "Warhol and Basquiat: the collaborations": {
+  "kind": "book",
+  "file": "work-warhol-and-basquiat-collaborations.webp",
+  "credit": "Cover designed by the AFTERPARTY - no picture of the real one found"
+ },
+ "0 to 9": {
+  "kind": "book",
+  "file": "work-0-to-9.webp",
+  "credit": "Cover designed by the AFTERPARTY - no picture of the real one found"
+ },
+ "Following Piece": {
+  "kind": "book",
+  "file": "work-following-piece.webp",
+  "credit": "Cover designed by the AFTERPARTY - no picture of the real one found"
+ },
+ "Murinsel": {
+  "kind": "book",
+  "file": "work-murinsel.webp",
+  "credit": "Cover designed by the AFTERPARTY - no picture of the real one found"
+ },
+ "Reading Position for Second Degree Burn": {
+  "kind": "book",
+  "file": "work-reading-position-for-second-degree-burn.webp",
+  "credit": "Cover designed by the AFTERPARTY - no picture of the real one found"
+ },
+ "Device to Root Out Evil": {
+  "kind": "book",
+  "file": "work-device-to-root-out-evil.webp",
+  "credit": "Cover designed by the AFTERPARTY - no picture of the real one found"
+ },
+ "Women of Allah": {
+  "kind": "book",
+  "file": "work-women-of-allah.webp",
+  "credit": "Cover designed by the AFTERPARTY - no picture of the real one found"
+ },
+ "Turbulent": {
+  "kind": "book",
+  "file": "work-turbulent.webp",
+  "credit": "Cover designed by the AFTERPARTY - no picture of the real one found"
+ },
+ "Women Without Men": {
+  "kind": "book",
+  "file": "work-women-without-men.webp",
+  "credit": "Cover designed by the AFTERPARTY - no picture of the real one found"
+ },
+ "Land of Dreams": {
+  "kind": "book",
+  "file": "work-land-of-dreams.webp",
+  "credit": "Cover designed by the AFTERPARTY - no picture of the real one found"
+ },
+ "The Blank Generation": {
+  "kind": "book",
+  "file": "work-blank-generation-1976.webp",
+  "credit": "Cover designed by the AFTERPARTY - no picture of the real one found"
+ },
+ "The Foreigner (1978 film)": {
+  "kind": "book",
+  "file": "work-foreigner-1978.webp",
+  "credit": "Cover designed by the AFTERPARTY - no picture of the real one found"
+ },
+ "Subway Riders": {
+  "kind": "book",
+  "file": "work-subway-riders.webp",
+  "credit": "Cover designed by the AFTERPARTY - no picture of the real one found"
+ },
+ "Anne Klein & Company": {
+  "kind": "book",
+  "file": "work-anne-klein-company.webp",
+  "credit": "Cover designed by the AFTERPARTY - no picture of the real one found"
+ },
+ "Battle of Versailles": {
+  "kind": "book",
+  "file": "work-battle-of-versailles.webp",
+  "credit": "Cover designed by the AFTERPARTY - no picture of the real one found"
+ },
+ "A Season in Hell": {
+  "kind": "book",
+  "file": "work-a-season-in-hell.webp",
+  "credit": "Cover designed by the AFTERPARTY - no picture of the real one found"
+ },
+ "Illuminations": {
+  "kind": "book",
+  "file": "work-illuminations.webp",
+  "credit": "Cover designed by the AFTERPARTY - no picture of the real one found"
+ },
+ "Pippin": {
+  "kind": "book",
+  "file": "work-pippin.webp",
+  "credit": "Cover designed by the AFTERPARTY - no picture of the real one found"
+ },
+ "All That Jazz": {
+  "kind": "book",
+  "file": "work-all-that-jazz.webp",
+  "credit": "Cover designed by the AFTERPARTY - no picture of the real one found"
+ },
+ "First Garden": {
+  "kind": "book",
+  "file": "work-first-garden.webp",
+  "credit": "Cover designed by the AFTERPARTY - no picture of the real one found"
+ },
+ "C. Z. Guest: American Style Icon": {
+  "kind": "book",
+  "file": "work-c-z-guest-american-style-icon.webp",
+  "credit": "Cover designed by the AFTERPARTY - no picture of the real one found"
+ },
+ "Henry Geldzahler and Christopher Scott": {
+  "kind": "book",
+  "file": "work-henry-geldzahler-and-christopher-scott.webp",
+  "credit": "Cover designed by the AFTERPARTY - no picture of the real one found"
+ },
+ "White Women": {
+  "kind": "book",
+  "file": "work-white-women.webp",
+  "credit": "Cover designed by the AFTERPARTY - no picture of the real one found"
+ },
+ "Helmut Newton: The Bad and the Beautiful": {
+  "kind": "book",
+  "file": "work-helmut-newton-the-bad-and-the-beautiful.webp",
+  "credit": "Cover designed by the AFTERPARTY - no picture of the real one found"
+ },
+ "The Honeymooners": {
+  "kind": "book",
+  "file": "work-honeymooners.webp",
+  "credit": "Cover designed by the AFTERPARTY - no picture of the real one found"
+ },
+ "The Hustler (1961 film)": {
+  "kind": "book",
+  "file": "work-hustler.webp",
+  "credit": "Cover designed by the AFTERPARTY - no picture of the real one found"
+ },
+ "Smokey and the Bandit": {
+  "kind": "book",
+  "file": "work-smokey-and-the-bandit.webp",
+  "credit": "Cover designed by the AFTERPARTY - no picture of the real one found"
+ },
+ "American Journey": {
+  "kind": "book",
+  "file": "work-american-journey.webp",
+  "credit": "Cover designed by the AFTERPARTY - no picture of the real one found"
+ },
+ "Grand Street": {
+  "kind": "book",
+  "file": "work-grand-street.webp",
+  "credit": "Cover designed by the AFTERPARTY - no picture of the real one found"
+ },
+ "West of Eden": {
+  "kind": "book",
+  "file": "work-west-of-eden.webp",
+  "credit": "Cover designed by the AFTERPARTY - no picture of the real one found"
+ },
+ "Submission": {
+  "kind": "book",
+  "file": "work-submission-desana.webp",
+  "credit": "Cover designed by the AFTERPARTY - no picture of the real one found"
+ },
+ "Superbia": {
+  "kind": "book",
+  "file": "work-superbia.webp",
+  "credit": "Cover designed by the AFTERPARTY - no picture of the real one found"
+ },
+ "tick, tick... BOOM!": {
+  "kind": "book",
+  "file": "work-tick-tick-boom.webp",
+  "credit": "Cover designed by the AFTERPARTY - no picture of the real one found"
+ },
+ "Rent": {
+  "kind": "book",
+  "file": "work-rent-musical.webp",
+  "credit": "Cover designed by the AFTERPARTY - no picture of the real one found"
+ },
+ "Blood and Guts in High School": {
+  "kind": "book",
+  "file": "work-blood-and-guts-in-high-school.webp",
+  "credit": "Cover designed by the AFTERPARTY - no picture of the real one found"
+ },
+ "Empire of the Senseless": {
+  "kind": "book",
+  "file": "work-empire-of-the-senseless.webp",
+  "credit": "Cover designed by the AFTERPARTY - no picture of the real one found"
+ },
+ "Two Children Are Threatened by a Nightingale": {
+  "kind": "book",
+  "file": "work-two-children-nightingale.webp",
+  "credit": "Cover designed by the AFTERPARTY - no picture of the real one found"
+ },
+ "The Hot Mikado": {
+  "kind": "book",
+  "file": "work-hot-mikado.webp",
+  "credit": "Cover designed by the AFTERPARTY - no picture of the real one found"
+ },
+ "Around the World in 80 Days (1956 film)": {
+  "kind": "book",
+  "file": "work-around-the-world-in-80-days.webp",
+  "credit": "Cover designed by the AFTERPARTY - no picture of the real one found"
+ },
+ "Talking Heads – More Songs About Buildings and Food": {
+  "kind": "book",
+  "file": "work-talking-heads-more-songs.webp",
+  "credit": "Sleeve via Deezer (Talking Heads, Sire 1978); cover photo by Jimmy De Sana"
+ },
+ "Television – Marquee Moon": {
+  "kind": "book",
+  "file": "work-television-marquee-moon.webp",
+  "credit": "Cover designed by the AFTERPARTY - no picture of the real one found"
+ },
+ "Putti's Pudding": {
+  "kind": "book",
+  "file": "work-putti-s-pudding.webp",
+  "credit": "Cover designed by the AFTERPARTY - no picture of the real one found"
+ },
+ "Expedition (WilliWear film)": {
+  "kind": "book",
+  "file": "work-expedition.webp",
+  "credit": "Cover designed by the AFTERPARTY - no picture of the real one found"
+ },
+ "School Daze": {
+  "kind": "book",
+  "file": "work-school-daze.webp",
+  "credit": "Cover designed by the AFTERPARTY - no picture of the real one found"
+ },
+ "Willi Smith: Street Couture": {
+  "kind": "book",
+  "file": "work-willi-smith-street-couture.webp",
+  "credit": "Cover designed by the AFTERPARTY - no picture of the real one found"
+ },
+ "Koch (2012 film)": {
+  "kind": "book",
+  "file": "work-koch.webp",
+  "credit": "Cover designed by the AFTERPARTY - no picture of the real one found"
+ },
+ "I Love Lucy": {
+  "kind": "book",
+  "file": "work-i-love-lucy.webp",
+  "credit": "Cover designed by the AFTERPARTY - no picture of the real one found"
+ },
+ "My So-Called Life": {
+  "kind": "book",
+  "file": "work-my-so-called-life.webp",
+  "credit": "Cover designed by the AFTERPARTY - no picture of the real one found"
+ },
+ "Star Trek: Discovery": {
+  "kind": "book",
+  "file": "work-star-trek-discovery.webp",
+  "credit": "Cover designed by the AFTERPARTY - no picture of the real one found"
+ },
+ "AKA Mr. Chow": {
+  "kind": "book",
+  "file": "work-aka-mr-chow.webp",
+  "credit": "Cover designed by the AFTERPARTY - no picture of the real one found"
+ },
  "'Heart of Glass' – Blondie": {
   "kind": "book",
   "file": "work-heart-of-glass-blondie.webp",
@@ -641,8 +916,8 @@
  },
  "Barbie (Tina L'Hotsky film)": {
   "kind": "book",
-  "file": "work-barbie.webp",
-  "credit": "Poster via Wikipedia"
+  "file": "work-barbie-tina-l-hotsky.webp",
+  "credit": "Cover designed by the AFTERPARTY - no picture of the real one found"
  },
  "Batman (1989 film)": {
   "kind": "book",
@@ -2869,6 +3144,121 @@
   "file": "work-museum-of-sex.webp",
   "credit": "Photo: Beyond My Ken, the Museum of Sex on Fifth Avenue, 2013, via Wikimedia Commons (CC BY-SA 4.0), cropped"
  },
+ "David Bowie – 'Space Oddity'": {
+  "kind": "book",
+  "file": "work-david-bowie-space-oddity.webp",
+  "credit": "Cover designed by the AFTERPARTY - no picture of the real one found"
+ },
+ "David Bowie – 'Heroes'": {
+  "kind": "book",
+  "file": "work-david-bowie-heroes.webp",
+  "credit": "Cover designed by the AFTERPARTY - no picture of the real one found"
+ },
+ "Michael Jackson – 'Billie Jean'": {
+  "kind": "book",
+  "file": "work-michael-jackson-billie-jean.webp",
+  "credit": "Cover designed by the AFTERPARTY - no picture of the real one found"
+ },
+ "Michael Jackson – 'Thriller'": {
+  "kind": "book",
+  "file": "work-michael-jackson-thriller.webp",
+  "credit": "Cover designed by the AFTERPARTY - no picture of the real one found"
+ },
+ "Sylvester – 'Dance (Disco Heat)'": {
+  "kind": "book",
+  "file": "work-sylvester-dance-disco-heat.webp",
+  "credit": "Cover designed by the AFTERPARTY - no picture of the real one found"
+ },
+ "Patrick Cowley – 'Do Ya Wanna Funk'": {
+  "kind": "book",
+  "file": "work-patrick-cowley-do-ya-wanna-funk.webp",
+  "credit": "Cover designed by the AFTERPARTY - no picture of the real one found"
+ },
+ "Un Chien Andalou": {
+  "kind": "book",
+  "file": "work-un-chien-andalou.webp",
+  "credit": "Cover designed by the AFTERPARTY - no picture of the real one found"
+ },
+ "The Persistence of Memory": {
+  "kind": "book",
+  "file": "work-the-persistence-of-memory.webp",
+  "credit": "Cover designed by the AFTERPARTY - no picture of the real one found"
+ },
+ "Spellbound": {
+  "kind": "book",
+  "file": "work-spellbound.webp",
+  "credit": "Cover designed by the AFTERPARTY - no picture of the real one found"
+ },
+ "Dalí Theatre-Museum": {
+  "kind": "book",
+  "file": "work-dali-theatre-museum.webp",
+  "credit": "Cover designed by the AFTERPARTY - no picture of the real one found"
+ },
+ "La Strada": {
+  "kind": "book",
+  "file": "work-la-strada.webp",
+  "credit": "Cover designed by the AFTERPARTY - no picture of the real one found"
+ },
+ "Nights of Cabiria": {
+  "kind": "book",
+  "file": "work-nights-of-cabiria.webp",
+  "credit": "Cover designed by the AFTERPARTY - no picture of the real one found"
+ },
+ "Amarcord": {
+  "kind": "book",
+  "file": "work-amarcord.webp",
+  "credit": "Cover designed by the AFTERPARTY - no picture of the real one found"
+ },
+ "The Liberace Show": {
+  "kind": "book",
+  "file": "work-the-liberace-show.webp",
+  "credit": "Cover designed by the AFTERPARTY - no picture of the real one found"
+ },
+ "Sincerely Yours": {
+  "kind": "book",
+  "file": "work-sincerely-yours.webp",
+  "credit": "Cover designed by the AFTERPARTY - no picture of the real one found"
+ },
+ "Behind the Candelabra": {
+  "kind": "book",
+  "file": "work-behind-the-candelabra.webp",
+  "credit": "Cover designed by the AFTERPARTY - no picture of the real one found"
+ },
+ "Other Voices, Other Rooms": {
+  "kind": "book",
+  "file": "work-other-voices-other-rooms.webp",
+  "credit": "Cover designed by the AFTERPARTY - no picture of the real one found"
+ },
+ "Breakfast at Tiffany's": {
+  "kind": "book",
+  "file": "work-breakfast-at-tiffany-s.webp",
+  "credit": "Cover designed by the AFTERPARTY - no picture of the real one found"
+ },
+ "In Cold Blood": {
+  "kind": "book",
+  "file": "work-in-cold-blood.webp",
+  "credit": "Cover designed by the AFTERPARTY - no picture of the real one found"
+ },
+ "Black and White Ball": {
+  "kind": "book",
+  "file": "work-black-and-white-ball.webp",
+  "credit": "Cover designed by the AFTERPARTY - no picture of the real one found"
+ },
+ "Drag Queens, Rent Boys, Pick Pockets, Junkies, Rockstars and Punks": {
+  "kind": "book",
+  "file": "work-drag-queens-rent-boys-pick-pockets-junkies-rockstars-and-punks.webp",
+  "credit": "Cover designed by the AFTERPARTY - no picture of the real one found"
+ },
+ "Forbes": {
+  "kind": "book",
+  "file": "work-forbes.webp",
+  "credit": "Cover designed by the AFTERPARTY - no picture of the real one found"
+ },
+ "Malcolm Forbes's 70th birthday party": {
+  "kind": "book",
+  "file": "work-malcolm-forbes-s-70th-birthday-party.webp",
+  "credit": "Cover designed by the AFTERPARTY - no picture of the real one found"
+ },
  "Neneh Cherry – 'Buffalo Stance'": {
   "kind": "book",
   "file": "work-neneh-cherry-buffalo-stance.webp",
@@ -3188,5 +3578,140 @@
   "kind": "book",
   "file": "work-alexander-mcqueen-label.webp",
   "credit": "Cover designed by the AFTERPARTY - no picture of the real one found"
+ },
+ "Donna Summer – 'Love to Love You Baby'": {
+  "kind": "book",
+  "file": "work-donna-summer-love-to-love-you-baby.webp",
+  "credit": "Cover designed by the AFTERPARTY - no picture of the real one found"
+ },
+ "Donna Summer – 'I Feel Love'": {
+  "kind": "book",
+  "file": "work-donna-summer-i-feel-love.webp",
+  "credit": "Sleeve via Deezer (Donna Summer, I Remember Yesterday, 1977)"
+ },
+ "Donna Summer – 'Last Dance'": {
+  "kind": "book",
+  "file": "work-donna-summer-last-dance.webp",
+  "credit": "Sleeve via Deezer (Donna Summer, Love To Love You Donna, 2013)"
+ },
+ "Donna Summer – 'Hot Stuff'": {
+  "kind": "book",
+  "file": "work-donna-summer-hot-stuff.webp",
+  "credit": "Cover designed by the AFTERPARTY - no picture of the real one found"
+ },
+ "Donna Summer & Barbra Streisand – 'No More Tears (Enough Is Enough)'": {
+  "kind": "book",
+  "file": "work-donna-summer-barbra-streisand-no-more-tears.webp",
+  "credit": "Sleeve via Deezer (Barbra Streisand, Duets)"
+ },
+ "Donna Summer – 'She Works Hard for the Money'": {
+  "kind": "book",
+  "file": "work-donna-summer-she-works-hard-for-the-money.webp",
+  "credit": "Cover designed by the AFTERPARTY - no picture of the real one found"
+ },
+ "Alexander McQueen's graduate collection": {
+  "kind": "book",
+  "file": "work-alexander-mcqueen-s-graduate-collection.webp",
+  "credit": "Cover designed by the AFTERPARTY - no picture of the real one found"
+ },
+ "Naked Lunch": {
+  "kind": "book",
+  "file": "work-naked-lunch.webp",
+  "credit": "Cover designed by the AFTERPARTY - no picture of the real one found"
+ },
+ "Queer": {
+  "kind": "book",
+  "file": "work-queer.webp",
+  "credit": "Cover designed by the AFTERPARTY - no picture of the real one found"
+ },
+ "The Black Rider": {
+  "kind": "book",
+  "file": "work-the-black-rider.webp",
+  "credit": "Cover designed by the AFTERPARTY - no picture of the real one found"
+ },
+ "Le Retour à la raison": {
+  "kind": "book",
+  "file": "work-le-retour-a-la-raison.webp",
+  "credit": "Cover designed by the AFTERPARTY - no picture of the real one found"
+ },
+ "Le Violon d'Ingres": {
+  "kind": "book",
+  "file": "work-le-violon-d-ingres.webp",
+  "credit": "Cover designed by the AFTERPARTY - no picture of the real one found"
+ },
+ "Emak-Bakia": {
+  "kind": "book",
+  "file": "work-emak-bakia.webp",
+  "credit": "Cover designed by the AFTERPARTY - no picture of the real one found"
+ },
+ "Noire et blanche": {
+  "kind": "book",
+  "file": "work-noire-et-blanche.webp",
+  "credit": "Cover designed by the AFTERPARTY - no picture of the real one found"
+ },
+ "The Flower Thief": {
+  "kind": "book",
+  "file": "work-the-flower-thief.webp",
+  "credit": "Cover designed by the AFTERPARTY - no picture of the real one found"
+ },
+ "Tarzan and Jane Regained... Sort Of": {
+  "kind": "book",
+  "file": "work-tarzan-and-jane-regained-sort-of.webp",
+  "credit": "Cover designed by the AFTERPARTY - no picture of the real one found"
+ },
+ "Lonesome Cowboys": {
+  "kind": "book",
+  "file": "work-lonesome-cowboys.webp",
+  "credit": "Cover designed by the AFTERPARTY - no picture of the real one found"
+ },
+ "Coffee and Cigarettes": {
+  "kind": "book",
+  "file": "work-coffee-and-cigarettes.webp",
+  "credit": "Cover designed by the AFTERPARTY - no picture of the real one found"
+ },
+ "The Loveless": {
+  "kind": "book",
+  "file": "work-the-loveless.webp",
+  "credit": "Cover designed by the AFTERPARTY - no picture of the real one found"
+ },
+ "The Fascinating Widow": {
+  "kind": "book",
+  "file": "work-the-fascinating-widow.webp",
+  "credit": "Cover designed by the AFTERPARTY - no picture of the real one found"
+ },
+ "Eltinge Theatre": {
+  "kind": "book",
+  "file": "work-eltinge-theatre.webp",
+  "credit": "Cover designed by the AFTERPARTY - no picture of the real one found"
+ },
+ "The Countess Charming": {
+  "kind": "book",
+  "file": "work-the-countess-charming.webp",
+  "credit": "Cover designed by the AFTERPARTY - no picture of the real one found"
+ },
+ "Madame Behave": {
+  "kind": "book",
+  "file": "work-madame-behave.webp",
+  "credit": "Cover designed by the AFTERPARTY - no picture of the real one found"
+ },
+ "Plastic Ono Band – 'Give Peace a Chance'": {
+  "kind": "book",
+  "file": "work-plastic-ono-band-give-peace-a-chance.webp",
+  "credit": "Cover designed by the AFTERPARTY - no picture of the real one found"
+ },
+ "John Lennon – 'Imagine'": {
+  "kind": "book",
+  "file": "work-john-lennon-imagine.webp",
+  "credit": "Cover designed by the AFTERPARTY - no picture of the real one found"
+ },
+ "John Lennon – '(Just Like) Starting Over'": {
+  "kind": "book",
+  "file": "work-john-lennon-just-like-starting-over.webp",
+  "credit": "Cover designed by the AFTERPARTY - no picture of the real one found"
+ },
+ "Queen of the Mudd (Tina L'Hotsky)": {
+  "kind": "book",
+  "file": "work-queen-of-the-mudd.webp",
+  "credit": "Cover designed by the AFTERPARTY - the memoir was never published"
  }
 }

@@ -103,6 +103,16 @@ test("guest sameAs pages belong to an episode and are Wikipedia or Wikidata", as
   }
   const ld = JSON.stringify(episodeHead("s04e06", 300));
   assert.ok(ld.includes("Lauren_Ezersky") && ld.includes("Q6500208"), "Lauren's sameAs missing from the page markup");
+  // 19 Dec 2026: one Wikipedia + one Wikidata page per guest, never another guest's.
+  const seen = new Set<string>();
+  for (const [id, urls] of Object.entries(GUEST_SAME_AS)) {
+    assert.equal(urls.filter((u) => u.includes("wikipedia.org")).length, 1, `${id} needs exactly one Wikipedia page`);
+    for (const u of urls) {
+      assert.ok(!seen.has(u), `${u} is on two episodes`);
+      seen.add(u);
+    }
+  }
+  assert.ok(JSON.stringify(episodeHead("s01e01", 116)).includes("Q106597725"), "Dianne's sameAs missing from the page markup");
 });
 
 // Lisa, 13 Dec 2026: shows on WOW Presents Plus link only to WOW and point at a real AFTERPARTY.
@@ -137,4 +147,19 @@ test("hand-written A–Z titles fit with the short site name", () => {
 test("hand-written A–Z descriptions don't start with the page's own name", () => {
   const slug = (t: string) => t.toLowerCase().normalize("NFD").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
   for (const [s, d] of Object.entries(SEARCH_DESCRIPTIONS)) assert.notEqual(slug(d.slice(0, s.length)), s, `${s} repeats its name`);
+});
+
+// Search pages, 19 Dec 2026: "Raja – Night Fever S6E4: Raja, Arena…" - the topics after the code never repeat the guest.
+test("episode titles don't name the guest twice", async () => {
+  const { episodeHead } = await import("../lib/seo");
+  for (const e of episodes) {
+    const title = (episodeHead(e.id, 100).meta.find((m) => "title" in m) as { title: string }).title;
+    const topics = (title.split(/Night Fever S\d+E\d+[AB]?[:,]?/)[1] ?? "").trim();
+    // A film title may carry the name (Susan Seidelman's "Desperately Seeking Susan") and a stage name may share the first
+    // name (Desi Santiago, "Desi Monster"), so only the start is checked, against the first two words.
+    for (const name of e.guest.split(/ aka | & /)) {
+      const first = name.split(" ").slice(0, 2).join(" ");
+      assert.ok(!topics.startsWith(first), `${e.id}: "${title}" names ${name} twice`);
+    }
+  }
 });

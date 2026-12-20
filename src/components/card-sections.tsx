@@ -3,6 +3,7 @@ import { Link } from "@tanstack/react-router";
 import { ClubNightPlaylist } from "@/components/club-night";
 import { MusicPlayer } from "@/components/music-player";
 import { Timestamp } from "@/components/episode-player";
+import { EpisodeMentions, refRows } from "@/components/episode-mentions";
 import { episodeById, episodePath } from "@/data/episodes";
 import { guestBySlug, type Guest } from "@/data/guests";
 import { useLinks } from "@/lib/link-index";
@@ -251,34 +252,9 @@ export function CardSections({ v, skipRefs = false, skipEvents = false, skipConn
 
       {/* A diary page shows every moment in full above (src/components/diary.tsx), so the short list would only repeat it -
           and a Library item page shows each moment in its "Who dropped it" box (Lisa, 21 Nov 2026: too messy twice). */}
-      {refs.length > 0 && !v.diary && !skipRefs && (
-        <section>
-          {/* No per-episode count line under the heading (Lisa, 30 Oct 2026): each box below already says its mentions. */}
-          <h2 className={h}>In the episodes</h2>
-          <ul className="mt-4 space-y-3">
-            {refs.map((r) => {
-              const ep = episodeById(r.episode ?? "s06e01");
-              return (
-                <li key={`${r.episode}-${r.rank}`} className="rounded-xl border border-border bg-card p-4">
-                  <div className="flex flex-wrap items-baseline justify-between gap-2">
-                    <Link to={episodePath(ep.id)} className="font-semibold text-gold hover:text-pink">
-                      S{ep.season}E{ep.episode}{ep.part} · {ep.guest}
-                    </Link>
-                    <span className="text-xs text-muted-foreground">
-                      {r.time === "On camera" ? "On camera" : <Timestamp episodeId={ep.id} time={r.time} />}
-                      {" · "}{r.mentions === 0 ? "—" : `${r.mentions} mention${r.mentions === 1 ? "" : "s"} in this episode`}
-                    </span>
-                  </div>
-                  <p className="mt-2 text-sm text-muted-foreground"><EntityText text={r.context} self={v.name} episodeId={ep.id} /></p>
-                  {r.fashion && (
-                    <p className="mt-2 text-sm text-muted-foreground"><span className="mr-2 text-xs font-medium uppercase text-gold">Fashion</span><EntityText text={r.fashion} self={v.name} /></p>
-                  )}
-                </li>
-              );
-            })}
-          </ul>
-        </section>
-      )}
+      {/* Same list as on every page (Lisa, 19 Dec 2026: option A, "all pages apply"). No per-episode count line under the heading
+          (Lisa, 30 Oct 2026). */}
+      {refs.length > 0 && !v.diary && !skipRefs && <EpisodeMentions rows={refRows(refs)} self={v.name} />}
 
       {/* A club page drops the old A–Z lists below (Lisa, 27 Nov 2026: "feels outdated"): its story box, quotes and "Who else
           was there" say the same with a face and a reason. */}

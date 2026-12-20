@@ -5769,4 +5769,161 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
     workVideos: { "Beetlejuice": "po1HJbmow0g", "Batman": "dgC9Q0uhX70", "Edward Scissorhands": "TBHIO60whNw", "Dark Shadows (2012 film)": "V0STiYZh5QE" },
     said: [],
   },
+  // Story names without a page, batch 7 (19 Dec 2026), full roll-out at creation (Lisa, 19 Dec 2026). Wilson Cruz - Wikipedia
+  // "Wilson Cruz" (read 19 Dec 2026). Alive. Videos oEmbed-checked 19 Dec 2026; the Party Monster trailer is left out (living
+  // rule: crime). Named in our Angel Melendez story.
+  "wilson-cruz": {
+    story:
+      "The Brooklyn actor who was Rickie Vasquez on My So-Called Life, one of the first gay teenagers on American TV, and played Angel Melendez in Party Monster.",
+    timeline: [
+      ["1973", "Born in Brooklyn on 27 December"],
+      ["1994", "Rickie Vasquez on My So-Called Life"],
+      ["1997", "Joins GLAAD's board"],
+      ["1998", "Angel in Rent"],
+      ["2003", "Angel Melendez in Party Monster"],
+      ["2017", "Dr. Hugh Culber on Star Trek: Discovery, to 2024"],
+    ],
+    liftedUp: [],
+    rooms: ["New York"],
+    also: { heading: "Played", names: ["Andre Angel Melendez"] },
+    said: [],
+    videos: [
+      { id: "r2Ofz1PcicE", title: "Wilson Cruz on the My So-Called Life scene that healed him (BUILD Series)" },
+      { id: "xKnokkCEqnU", title: "Wilson Cruz, Star Trek: Discovery's gay Latino pioneer (LatiNation)" },
+    ],
+    workVideos: { "My So-Called Life": "r2Ofz1PcicE", "Star Trek: Discovery": "xKnokkCEqnU" },
+  },
+  // Nicola Bateman - Tate, "Nicola Bowery Rainbird on Leigh Bowery" (talk, 27 Jun 2025, read 19 Dec 2026); Minty and the birth
+  // from our Leigh Bowery page. Alive. Videos oEmbed-checked 19 Dec 2026. Named in our Leigh Bowery story.
+  "nicola-bateman": {
+    story:
+      "Leigh Bowery's collaborator and wife, who met him at Taboo in 1985. She was the baby in his birth performance and played in Minty; today, as Nicola Bowery Rainbird, she runs his estate and embroiders couture.",
+    timeline: [
+      ["1985", "Meets Leigh Bowery at Taboo"],
+      ["1990", "Born on stage out of Leigh's costume at Kinky Gerlinky"],
+      ["1993", "Minty, with Leigh, Richard Torry and Matthew Glamorre"],
+      ["1994", "Marries Leigh on 13 May; after his death she runs the Estate of Leigh Bowery"],
+      ["2025", "Co-curates Leigh Bowery! at Tate Modern"],
+    ],
+    liftedUp: [],
+    rooms: ["Taboo", "Kinky Gerlinky", "London"],
+    also: { heading: "Married to", names: ["Leigh Bowery", "Lucian Freud"] },
+    said: [],
+    videos: [
+      { id: "r9GBO7i-6GI", title: "Minty - That's Nice (video)", kind: "Music video" },
+      { id: "yFsRAvbKuHw", title: "Leigh Bowery and Minty on Naked City" },
+    ],
+    workVideos: { Minty: "r9GBO7i-6GI" },
+  },
+  // Michael Chow - Wikipedia "Michael Chow (restaurateur)" and "Mr Chow" (read 19 Dec 2026). Alive. Videos oEmbed-checked 19 Dec
+  // 2026: HBO's trailer and RADII's film of his paintings. Named in our Tina Chow story.
+  "michael-chow": {
+    story:
+      "The Shanghai-born restaurateur behind Mr Chow, in London from 1968, then Beverly Hills and New York, where Warhol, Basquiat, Haring and Madonna came to dinner. Tina Chow was his wife and its hostess.",
+    timeline: [
+      ["1939", "Born Zhou Yinghua in Shanghai on 7 March"],
+      ["1968", "Opens Mr Chow in Knightsbridge, London"],
+      ["1972", "Marries Tina Lutz: Tina Chow"],
+      ["1974", "Mr Chow in Beverly Hills"],
+      ["1979", "Mr Chow on 57th Street, New York"],
+      ["2011", "Goes back to painting"],
+      ["2023", "AKA Mr. Chow, a film about him, on HBO"],
+    ],
+    liftedUp: [],
+    rooms: ["Mr Chow", "London"],
+    also: { heading: "At his tables", names: ["Tina Chow", "Andy Warhol", "Jean-Michel Basquiat", "Keith Haring"] },
+    said: [],
+    videos: [
+      { id: "rPH2pxLx8IQ", title: "AKA Mr. Chow - official trailer (HBO)" },
+      { id: "roA5Kn2cmxI", title: "A Feast for the Senses: the art of Michael Chow (RADII)" },
+    ],
+    workVideos: { "AKA Mr. Chow": "rPH2pxLx8IQ" },
+  },
+  // Story names without a page, batch 8 (20 Dec 2026), full roll-out at creation (Lisa, 19 Dec 2026). Zwi Wasserstein -
+  // our Area page; Vogue Italia "Excess Area" (Dec 2013) and New York Magazine (Nov 2013) via his wiki draft. Alive (assumption:
+  // 2019-2021 sources). Only Area is told: the rest of his life is private. Video: one already on our Area page.
+  "zwi-wasserstein": {
+    story:
+      "One of the five who opened Area in 1983, with Eric and Christopher Goode, Shawn Hausman and Darius Azari, in an old American Express stable in Tribeca.",
+    timeline: [
+      ["1983", "Opens Area at 157 Hudson Street with Eric and Christopher Goode, Shawn Hausman and Darius Azari"],
+      ["1987", "Area closes"],
+    ],
+    liftedUp: [],
+    rooms: ["Area"],
+    also: { heading: "Opened Area with", names: ["Eric Goode", "Shawn Hausman"] },
+    said: [],
+    videos: [
+      { id: "KDaWCFW3298", title: "1980s NYC Club \"Area\"", at: ["Area"] },
+    ],
+  },
+  // Lisane Basquiat - NYC Tourism and NPR on King Pleasure (2022), our Basquiat 2026 film page. Alive. Videos oEmbed-checked
+  // 20 Dec 2026 (the trailer is already on our film page). Named in our Jean-Michel Basquiat story.
+  "lisane-basquiat": {
+    story:
+      "Jean-Michel Basquiat's younger sister. With her sister Jeanine Heriveaux she has run their brother's estate since their father Gerard died in 2013. The two curated Jean-Michel Basquiat: King Pleasure in 2022 and opened the family archive for the 2026 Netflix film.",
+    timeline: [
+      ["1960s", "Grows up in Brooklyn with Jean-Michel and Jeanine"],
+      ["2013", "Takes over the Estate of Jean-Michel Basquiat with Jeanine after their father Gerard dies"],
+      ["2022", "Jean-Michel Basquiat: King Pleasure, curated with Jeanine, opens at the Starrett-Lehigh Building in Chelsea"],
+      ["2023", "King Pleasure moves to Los Angeles"],
+      ["2026", "Jean-Michel Basquiat, the Netflix film made with the family"],
+    ],
+    liftedUp: [],
+    rooms: ["Brooklyn"],
+    also: { heading: "Her brother and sister", names: ["Jean-Michel Basquiat", "Jeanine Heriveaux"] },
+    said: [],
+    videos: [
+      { id: "da2-E5VWYpM", title: "Lisane Basquiat and Jeanine Heriveaux present Jean-Michel Basquiat: King Pleasure (Rizzoli Bookstore)" },
+      { id: "eLuySKwDvhM", title: "Jean-Michel Basquiat (2026) - official trailer (Netflix)" },
+    ],
+    workVideos: { "Jean-Michel Basquiat (2026 film)": "eLuySKwDvhM", "Jean-Michel Basquiat: King Pleasure": "da2-E5VWYpM" },
+  },
+  // Jeanine Heriveaux - as Lisane Basquiat above. Alive. Named in our Jean-Michel Basquiat story.
+  "jeanine-heriveaux": {
+    story:
+      "Jean-Michel Basquiat's youngest sister. With her sister Lisane Basquiat she has run their brother's estate since their father Gerard died in 2013. The two curated Jean-Michel Basquiat: King Pleasure in 2022 and opened the family archive for the 2026 Netflix film.",
+    timeline: [
+      ["1960s", "Grows up in Brooklyn with Jean-Michel and Lisane"],
+      ["2013", "Takes over the Estate of Jean-Michel Basquiat with Lisane after their father Gerard dies"],
+      ["2022", "Jean-Michel Basquiat: King Pleasure, curated with Lisane, opens at the Starrett-Lehigh Building in Chelsea"],
+      ["2023", "King Pleasure moves to Los Angeles"],
+      ["2026", "Jean-Michel Basquiat, the Netflix film made with the family"],
+    ],
+    liftedUp: [],
+    rooms: ["Brooklyn"],
+    also: { heading: "Her brother and sister", names: ["Jean-Michel Basquiat", "Lisane Basquiat"] },
+    said: [],
+    videos: [
+      { id: "da2-E5VWYpM", title: "Lisane Basquiat and Jeanine Heriveaux present Jean-Michel Basquiat: King Pleasure (Rizzoli Bookstore)" },
+      { id: "eLuySKwDvhM", title: "Jean-Michel Basquiat (2026) - official trailer (Netflix)" },
+    ],
+    workVideos: { "Jean-Michel Basquiat (2026 film)": "eLuySKwDvhM", "Jean-Michel Basquiat: King Pleasure": "da2-E5VWYpM" },
+  },
+  // Shirin Neshat - Wikipedia "Shirin Neshat" (read 20 Dec 2026); the 1995 show from our Annina Nosei page. Alive. Videos
+  // oEmbed-checked 20 Dec 2026; Women Without Men has no clip (living rule).
+  "shirin-neshat": {
+    story:
+      "The Iranian-born artist of Women of Allah, who came to New York in 1983. Annina Nosei gave her a solo show in 1995; her videos Turbulent and Rapture won in Venice in 1999, and her film Women Without Men the Silver Lion in 2009.",
+    timeline: [
+      ["1957", "Born in Qazvin, Iran, on 26 March"],
+      ["1975", "Leaves Iran to study art at Berkeley"],
+      ["1983", "Moves to New York; works for ten years at the Storefront for Art and Architecture"],
+      ["1993", "Women of Allah, her photographs, to 1997; a first solo show at Franklin Furnace"],
+      ["1995", "Solo show at Annina Nosei's gallery, in September"],
+      ["1999", "Turbulent and Rapture win the International Award at the Venice Biennale"],
+      ["2009", "Women Without Men wins the Silver Lion for best director in Venice"],
+      ["2021", "Land of Dreams, with Shoja Azari"],
+    ],
+    liftedUp: [],
+    rooms: ["New York"],
+    also: { heading: "Showed her", names: ["Annina Nosei"] },
+    said: [],
+    videos: [
+      { id: "4YS3gGpnPe8", title: "Shirin Neshat: Art in exile (TED)" },
+      { id: "M43QgkbOEv8", title: "Shirin Neshat - Dreams Are Where Our Fears Live (Tate)" },
+      { id: "VPhd78ZCMB4", title: "Land of Dreams - official trailer (Vertical)" },
+    ],
+    workVideos: { "Land of Dreams": "VPhd78ZCMB4" },
+  },
 };

@@ -686,6 +686,47 @@ const RUN_19DEC_C: [string, string, MadeRole, number?][] = [
 ];
 for (const [who, work, role, year] of RUN_19DEC_C) (MADE_BY[work] ??= []).push(m(who, role, year));
 
+
+// Story-name pages batch 7, 19 Dec 2026 (full roll-out at creation, Lisa 19 Dec 2026): their work in pieces that have a page.
+// Sources: Wikipedia (Tom Verlaine; Willi Smith; Wilson Cruz), RBMA 2019 + DJ History 2024 (Tony Smith: Xenon 1979-1982, the
+// Limelight, the Palladium with Jellybean), our Leigh Bowery page (Minty 1993, the birth at Kinky Gerlinky 1990), our
+// Limelight page (Willi Smith's show, 29 Aug 1984), Wikipedia "Mr Chow" (London 1968).
+const RUN_STORY_19DEC: [string, string, MadeRole, number?][] = [
+  ["Tom Verlaine", "Television", "Sang, played guitar and wrote the songs; started it with Richard Hell", 1973],
+  ["Tony Smith", "Xenon", "Resident DJ to 1982, hired the day after his audition mix", 1979],
+  ["Tony Smith", "Limelight", "DJ there after Xenon"],
+  ["Tony Smith", "Palladium", "Played there with Jellybean Benitez, his last club"],
+  ["Willi Smith", "Limelight", "Showed his Fashionable Fast-Food Uniforms there", 1984],
+  ["Wilson Cruz", "Party Monster", "Played Angel Melendez", 2003],
+  ["Nicola Bateman", "Minty", "In the band with Leigh Bowery, Richard Torry and Matthew Glamorre", 1993],
+  ["Nicola Bateman", "Kinky Gerlinky", "Born on stage out of Leigh Bowery's costume", 1990],
+];
+for (const [who, work, role, year] of RUN_STORY_19DEC) (MADE_BY[work] ??= []).push(m(who, role, year));
+(MADE_BY["Mr Chow"] ??= []).push(place("Michael Chow", "Opened it in Knightsbridge; then Beverly Hills and New York", 1968));
+// In memoriam roll-out catch-up, run 1 (Lisa 19 Dec 2026): work of In memoriam batch 1 on cards that already exist.
+// Wikipedia (Leee Black Childers: stage manager and photographer of Warhol's Pork at the Roundhouse, London; MainMan, Bowie's
+// Ziggy Stardust tour photographer; tour manager for Johnny Thunders. Bert Savoy: The Greenwich Village Follies of 1920, with
+// Jay Brennan).
+(MADE_BY["MainMan"] ??= []).push(m("Leee Black Childers", "Worked there; Bowie's photographer on the Ziggy Stardust tour"));
+(MADE_BY["Pork"] ??= []).push(m("Leee Black Childers", "Stage manager and photographer, at the Roundhouse in London"));
+(MADE_BY["Johnny Thunders and the Heartbreakers"] ??= []).push(m("Leee Black Childers", "Tour manager"));
+(MADE_BY["Greenwich Village Follies"] ??= []).push(m("Bert Savoy", "On stage with Jay Brennan", 1920));
+
+// In memoriam roll-out catch-up, run 2 (Lisa 19 Dec 2026): work of In memoriam batch 2 on cards that already exist.
+// Wikipedia (Isabella Blow: fashion director of Tatler; Burroughs: The Movie, Howard Brookner, 1983; Paul Jabara wrote Last Dance, Oscar 1979, and No More Tears (Enough Is
+// Enough); John Lennon, the Beatles) and history-is-made-at-night.blogspot.com, "Arthur Weinstein" (25 Aug 2008: Hurrah
+// 1976, the Jefferson 1980, the Continental 1981-83, later the World).
+(MADE_BY["Tatler"] ??= []).push(m("Isabella Blow", "Fashion director"));
+(MADE_BY["Isabella Blow: Fashion Galore!"] ??= []).push(m("Isabella Blow", "About her: her wardrobe and hats, shown at Somerset House", 2013));
+(MADE_BY["Burroughs: The Movie"] ??= []).push(m("William S. Burroughs", "About him: Howard Brookner's film", 1983));
+(MADE_BY["Donna Summer – 'Last Dance'"] ??= []).push(m("Paul Jabara", "Wrote it; it won him the Oscar", 1978));
+(MADE_BY["Donna Summer & Barbra Streisand – 'No More Tears (Enough Is Enough)'"] ??= []).push(m("Paul Jabara", "Wrote it, with Bruce Roberts", 1979));
+(MADE_BY["Hurrah"] ??= []).push(place("Arthur Weinstein", "Opened it", 1976));
+(MADE_BY["The Jefferson"] ??= []).push(place("Arthur Weinstein", "Ran it, an after-hours club", 1980));
+(MADE_BY["The Continental"] ??= []).push(place("Arthur Weinstein", "Ran it, an after-hours club", 1981));
+(MADE_BY["The World"] ??= []).push(place("Arthur Weinstein", "Ran it"));
+(MADE_BY["The Beatles"] ??= []).push(m("John Lennon", "Founded it; wrote and sang with Paul McCartney", 1960));
+
 // Living people baseline, run 15 Dec 2026 (daily patch): the work these pages tell, as tiles in their work box. Sources:
 // Wikipedia (Kate Moss: Corinne Day's "The 3rd Summer of Love" for The Face, 1990, at 16; Calvin Klein from 1992, first with
 // Mark Wahlberg; 30 British Vogue covers. Tracey Norman (Tracey Africa): Irving Penn for Vogue Italia, 1975; the Clairol Born
@@ -955,6 +996,42 @@ const RUN_10DEC: [string, string, MadeRole, number?][] = [
 ];
 for (const [who, work, role, year] of RUN_10DEC) (MADE_BY[work] ??= []).push(m(who, role, year));
 
+// In memoriam story-name pages, roll-out catch-up 19 Dec 2026 (Lisa 19 Dec 2026: "do them now", the roll-out for every new
+// page): their work in pieces that already have a page. Sources: Wikipedia (Olivier Coquelin; Amos Poe; Bob Fosse; C. Z.
+// Guest; Charles Wrightsman; Helmut Newton; Jean Stein; Jonathan Larson; Monte Proser; Copacabana (nightclub)), and our own
+// pages (Michael Todd Room at the Palladium; the World).
+const RUN_MEMORIAM_19DEC: [string, string, MadeRole, number?][] = [
+  ["Amos Poe", "CBGB", "Filmed its bands for The Blank Generation", 1976],
+  ["Bob Fosse", "Sweet Charity", "Directed and choreographed it, his first film", 1969],
+  ["Bob Fosse", "Cabaret", "Directed it: the Oscar for Best Director", 1972],
+  ["C. Z. Guest", "New York Post", "Wrote its gardening column", 1976],
+  ["Helmut Newton", "Vogue magazine", "Photographer, for British then French Vogue", 1957],
+  ["Jean Stein", "Edie: An American Biography", "Wrote it, with George Plimpton", 1982],
+  ["Jonathan Larson", "Area", "Worked on Superbia in its projection booth", 1985],
+  ["Michael Todd", "Michael Todd Room", "The room is named after him: his seal was found in a desk drawer", 1985],
+];
+for (const [who, work, role, year] of RUN_MEMORIAM_19DEC) (MADE_BY[work] ??= []).push(m(who, role, year));
+(MADE_BY["Le Club"] ??= []).push(place("Olivier Coquelin", "Opened it on New Year's Eve, New York's first discotheque", 1960));
+(MADE_BY["Copacabana"] ??= []).push(place("Monte Proser", "Opened it by Central Park", 1940));
+(MADE_BY["The World"] ??= []).push(place("Steven Venizelos", "Co-owned it"));
+(MADE_BY["Metropolitan Museum of Art"] ??= []).push(place("Charles Wrightsman", "Gave it the Wrightsman Rooms, with Jayne Wrightsman"));
+
+// Story-name pages batch 8, 20 Dec 2026 (full roll-out at creation, Lisa 19 Dec 2026): their work in pieces that have a page.
+// Sources: Wikipedia (Desi Arnaz; Thomas W. Lamb; Bruno Bischofberger), our Area page (the five founders), NYC Tourism + NPR
+// (King Pleasure, 2022, curated by the sisters) and our Basquiat 2026 film page (made with the family).
+const RUN_STORY_20DEC: [string, string, MadeRole, number?][] = [
+  ["Desi Arnaz", "I Love Lucy", "Played Ricky Ricardo; made it with Lucille Ball through Desilu", 1951],
+  ["Bruno Bischofberger", "Basquiat (1996 film)", "Dennis Hopper plays him", 1996],
+  ["Zwi Wasserstein", "Area", "Opened it with the Goodes, Shawn Hausman and Darius Azari", 1983],
+  ["Lisane Basquiat", "Jean-Michel Basquiat: King Pleasure", "Curated it with Jeanine Heriveaux", 2022],
+  ["Jeanine Heriveaux", "Jean-Michel Basquiat: King Pleasure", "Curated it with Lisane Basquiat", 2022],
+  ["Lisane Basquiat", "Jean-Michel Basquiat (2026 film)", "Made with her and Jeanine: the family archive", 2026],
+  ["Jeanine Heriveaux", "Jean-Michel Basquiat (2026 film)", "Made with her and Lisane: the family archive", 2026],
+];
+for (const [who, work, role, year] of RUN_STORY_20DEC) (MADE_BY[work] ??= []).push(m(who, role, year));
+(MADE_BY["Palladium"] ??= []).push(place("Thomas Lamb", "Built it as the Academy of Music, a movie palace", 1927));
+(MADE_BY["Madison Square Garden"] ??= []).push(place("Thomas Lamb", "Designed the third Garden", 1925));
+
 /** Works by people on the site that no guest drops on the show, so they have no Library or A–Z card yet. Shown in the
  *  same box without a link, in the newsstand look (no "not on the show yet" label since 14 Dec 2026). Only works the person's own page already names. */
 export type OtherWork = {
@@ -971,6 +1048,203 @@ export type OtherWork = {
 };
 
 export const OTHER_WORKS: Record<string, OtherWork[]> = {
+  // Story-name pages batch 8, 20 Dec 2026 (full roll-out at creation, Lisa 19 Dec 2026): work their pages name that has no
+  // page yet. Facts: Wikipedia (Desi Arnaz; Too Many Girls (film); Ileana Sonnabend; Bruno Bischofberger; Vito Acconci; Dennis
+  // Oppenheim; Shirin Neshat; Women Without Men (film); Land of Dreams (2021 film)). Designed covers: no free picture of the real ones.
+  "Desi Arnaz": [
+    { title: "Too Many Girls", kind: "Film", role: "Played Manuelito; met Lucille Ball making it", year: 1940, card: "Film" },
+    { title: "Desi Arnaz – Babalu", kind: "Music", role: "His song, with his orchestra" },
+    { title: "A Book", kind: "Book", role: "His memoir", year: 1976 },
+  ],
+  "Ileana Sonnabend": [
+    { title: "Ileana Sonnabend: An Italian Portrait", kind: "Event", role: "Her collection, at the Peggy Guggenheim Collection in Venice", year: 2011, card: "Event" },
+    { title: "Ileana Sonnabend: Ambassador for the New", kind: "Event", role: "About her, at MoMA", year: 2013 },
+  ],
+  "Bruno Bischofberger": [
+    { title: "Warhol and Basquiat: the collaborations", kind: "Art", role: "Set them up: the two painting together, some with Francesco Clemente", year: 1984 },
+  ],
+  "Vito Acconci": [
+    { title: "0 to 9", kind: "Magazine", role: "Edited it with Bernadette Mayer", year: 1967 },
+    { title: "Following Piece", kind: "Art", role: "Followed strangers through New York", year: 1969 },
+    { title: "Murinsel", kind: "Art", role: "A steel island in the Mur at Graz, with Acconci Studio", year: 2003 },
+  ],
+  "Dennis Oppenheim": [
+    { title: "Reading Position for Second Degree Burn", kind: "Art", role: "A day in the sun with a book on his chest", year: 1970 },
+    { title: "Device to Root Out Evil", kind: "Art", role: "A church stood on its steeple, at the Venice Biennale", year: 1997 },
+  ],
+  "Shirin Neshat": [
+    { title: "Women of Allah", kind: "Photo", role: "Her photographs", year: 1993 },
+    { title: "Turbulent", kind: "Art", role: "Her two-screen video; an award at the Venice Biennale", year: 1998 },
+    { title: "Women Without Men", kind: "Film", role: "Directed it: the Silver Lion in Venice", year: 2009, card: "Film" },
+    { title: "Land of Dreams", kind: "Film", role: "Directed it with Shoja Azari", year: 2021, card: "Film" },
+  ],
+  // In memoriam roll-out catch-up, run 2 (Lisa 19 Dec 2026): sourced works of In memoriam batch 2. Wikipedia (each work's
+  // own article and the person's); Tina L'Hotsky: Wikipedia + IMDb (The Loveless, 1981, as Sportster Debbie).
+  "Isabella Blow": [
+    { title: "Alexander McQueen's graduate collection", kind: "Fashion", role: "Bought all of it, for £5,000 paid off weekly, and launched him", year: 1992 },
+  ],
+  "William S. Burroughs": [
+    { title: "Naked Lunch", kind: "Book", role: "Wrote it", year: 1959 },
+    { title: "Queer", kind: "Book", role: "Wrote it in the 1950s; out in 1985", year: 1985 },
+    { title: "The Black Rider", kind: "Music", role: "Wrote the words of the stage musical; Tom Waits the songs, Robert Wilson the staging", year: 1990, card: "Music" },
+  ],
+  "Man Ray": [
+    { title: "Le Retour à la raison", kind: "Film", role: "Made it, his first film", year: 1923, card: "Film" },
+    { title: "Le Violon d'Ingres", kind: "Photo", role: "Took it: Kiki de Montparnasse's back as a violin", year: 1924 },
+    { title: "Emak-Bakia", kind: "Film", role: "Made it", year: 1926, card: "Film" },
+    { title: "Noire et blanche", kind: "Photo", role: "Took it, with Kiki", year: 1926 },
+  ],
+  "Taylor Mead": [
+    { title: "The Flower Thief", kind: "Film", role: "Starred in Ron Rice's film", year: 1960, card: "Film" },
+    { title: "Tarzan and Jane Regained... Sort Of", kind: "Film", role: "Played Tarzan, for Andy Warhol", year: 1964, card: "Film" },
+    { title: "Lonesome Cowboys", kind: "Film", role: "In Andy Warhol's film", year: 1968, card: "Film" },
+    { title: "Coffee and Cigarettes", kind: "Film", role: "In Jim Jarmusch's last story, Champagne, with Bill Rice", year: 2003, card: "Film" },
+  ],
+  "Tina L'Hotsky": [
+    { title: "The Loveless", kind: "Film", role: "Played Sportster Debbie, in Kathryn Bigelow's first feature", year: 1981, card: "Film" },
+  ],
+  "Julian Eltinge": [
+    { title: "The Fascinating Widow", kind: "Play", role: "Starred in it on Broadway", year: 1911 },
+    { title: "Eltinge Theatre", kind: "Place", role: "Named for him, on 42nd Street", year: 1912 },
+    { title: "The Countess Charming", kind: "Film", role: "Starred in it, his first feature", year: 1917, card: "Film" },
+    { title: "Madame Behave", kind: "Film", role: "Starred in it", year: 1925, card: "Film" },
+  ],
+  "John Lennon": [
+    { title: "Plastic Ono Band – 'Give Peace a Chance'", kind: "Music", role: "Wrote and sang it, at the Montreal bed-in", year: 1969, card: "Music" },
+    { title: "John Lennon – 'Imagine'", kind: "Music", role: "Wrote and sang it", year: 1971, card: "Music" },
+    { title: "John Lennon – '(Just Like) Starting Over'", kind: "Music", role: "Wrote and sang it, on Double Fantasy", year: 1980, card: "Music" },
+  ],
+  // In memoriam story-name pages, roll-out catch-up 19 Dec 2026 (Lisa 19 Dec 2026: the roll-out for every new page): work
+  // their pages name that has no page yet. Facts: Wikipedia (Olivier Coquelin; The Blank Generation (1976 film); The Foreigner
+  // (1978 film); Anne Klein; Battle of Versailles fashion show; Arthur Rimbaud; All That Jazz (film); Pippin (musical); C. Z.
+  // Guest; Henry Geldzahler and Christopher Scott; Helmut Newton; The Honeymooners; The Hustler (film); Smokey and the Bandit;
+  // Jean Stein; More Songs About Buildings and Food; Jimmy DeSana; Jonathan Larson; Kathy Acker; Max Ernst; Michael Todd;
+  // Around the World in 80 Days (1956 film); Norton Simon). Designed covers where no free picture of the real one was found.
+  "Olivier Coquelin": [
+    { title: "Cheetah", kind: "Club", role: "Opened it: three floors on Broadway, with Borden Stevenson", year: 1966 },
+    { title: "Hippopotamus", kind: "Club", role: "Opened it on East 54th Street", year: 1970 },
+  ],
+  "Amos Poe": [
+    { title: "The Blank Generation", kind: "Film", role: "Made it with Ivan Kral", year: 1976, card: "Film" },
+    { title: "The Foreigner (1978 film)", kind: "Film", role: "Wrote and directed it", year: 1978, card: "Film" },
+    { title: "Subway Riders", kind: "Film", role: "Wrote and directed it", year: 1981 },
+  ],
+  "Anne Klein": [
+    { title: "Anne Klein & Company", kind: "Fashion", role: "Founded it with Gunther Oppenheim", year: 1968 },
+    { title: "Battle of Versailles", kind: "Event", role: "One of the five American designers in the show", year: 1973, card: "Event" },
+  ],
+  "Arthur Rimbaud": [
+    { title: "A Season in Hell", kind: "Book", role: "Wrote it; printed in Brussels", year: 1873 },
+    { title: "Illuminations", kind: "Book", role: "Wrote them before he stopped writing; out in 1886", year: 1886 },
+  ],
+  "Bob Fosse": [
+    { title: "Pippin", kind: "Play", role: "Directed and choreographed it: two Tonys", year: 1972 },
+    { title: "All That Jazz", kind: "Film", role: "Directed and co-wrote it", year: 1979, card: "Film" },
+  ],
+  "C. Z. Guest": [
+    { title: "First Garden", kind: "Book", role: "Wrote it; drawings by Cecil Beaton", year: 1976 },
+    { title: "C. Z. Guest: American Style Icon", kind: "Book", role: "About her, by Susanna Salk", year: 2013 },
+  ],
+  "Christopher Scott": [
+    { title: "Henry Geldzahler and Christopher Scott", kind: "Art", role: "Stands in it, by David Hockney", year: 1969 },
+  ],
+  "Helmut Newton": [
+    { title: "White Women", kind: "Book", role: "His first book of photographs", year: 1976 },
+    { title: "Helmut Newton: The Bad and the Beautiful", kind: "Film", role: "About him, by Gero von Boehm", year: 2020, card: "Film" },
+  ],
+  "Jackie Gleason": [
+    { title: "The Honeymooners", kind: "TV", role: "Created it and played Ralph Kramden", year: 1955, card: "TV" },
+    { title: "The Hustler (1961 film)", kind: "Film", role: "Played Minnesota Fats", year: 1961, card: "Film" },
+    { title: "Smokey and the Bandit", kind: "Film", role: "Played Sheriff Buford T. Justice", year: 1977, card: "Film" },
+  ],
+  "Jean Stein": [
+    { title: "American Journey", kind: "Book", role: "Wrote it, with George Plimpton", year: 1970 },
+    { title: "Grand Street", kind: "Magazine", role: "Edited it", year: 1990 },
+    { title: "West of Eden", kind: "Book", role: "Wrote it", year: 2016 },
+  ],
+  "Jimmy De Sana": [
+    { title: "Talking Heads – More Songs About Buildings and Food", kind: "Music", role: "Shot the cover", year: 1978, card: "Music" },
+    { title: "Submission", kind: "Book", role: "His book, introduced by William S. Burroughs", year: 1979 },
+  ],
+  "Jonathan Larson": [
+    { title: "Superbia", kind: "Play", role: "Wrote it; a rock concert at the Village Gate", year: 1989 },
+    { title: "tick, tick... BOOM!", kind: "Play", role: "Wrote and performed it", year: 1991 },
+    { title: "Rent", kind: "Play", role: "Wrote it: the Pulitzer Prize for Drama", year: 1996 },
+  ],
+  "Kathy Acker": [
+    { title: "Blood and Guts in High School", kind: "Book", role: "Wrote it", year: 1984 },
+    { title: "Empire of the Senseless", kind: "Book", role: "Wrote it", year: 1988 },
+  ],
+  "Max Ernst": [
+    { title: "Two Children Are Threatened by a Nightingale", kind: "Art", role: "Painted it; now at MoMA", year: 1924 },
+  ],
+  "Michael Todd": [
+    { title: "The Hot Mikado", kind: "Play", role: "Produced it on Broadway", year: 1939 },
+    { title: "Around the World in 80 Days (1956 film)", kind: "Film", role: "Produced it: the Oscar for Best Picture", year: 1956, card: "Film" },
+  ],
+  "Norton Simon": [
+    { title: "Norton Simon Museum", kind: "Place", role: "His collection; the museum took his name", year: 1974 },
+  ],
+  // In memoriam roll-out catch-up, run 1 (Lisa, 19 Dec 2026: "do the roll out for new people by default. real people and in
+  // memoriam"): the work of In memoriam batch 1 that had no tile yet. Facts from Wikipedia (David Bowie, Space Oddity
+  // (song), "Heroes" (David Bowie song), Ashes to Ashes (David Bowie song), Michael Jackson, Rock with You, Billie Jean,
+  // Thriller (song), Sylvester (singer), Dance (Disco Heat), Do Ya Wanna Funk, Salvador Dalí, Un Chien Andalou, Spellbound
+  // (1945 film), The Persistence of Memory, Dalí Theatre-Museum, Federico Fellini, La Strada, Nights of Cabiria, Amarcord,
+  // Liberace, Sincerely Yours (film), Behind the Candelabra, Truman Capote, Black and White Ball, Leee Black Childers,
+  // Malcolm Forbes) and MoMA's collection page for The Persistence of Memory.
+  "David Bowie": [
+    { title: "David Bowie – 'Space Oddity'", kind: "Music", role: "Wrote it and sang it", year: 1969, card: "Music" },
+    { title: "David Bowie – 'Heroes'", kind: "Music", role: "Wrote it with Brian Eno, sang it", year: 1977, card: "Music" },
+    { title: "David Bowie – 'Ashes to Ashes'", kind: "Music", role: "Wrote it and sang it", year: 1980, card: "Music" },
+  ],
+  "Michael Jackson": [
+    { title: "Michael Jackson – 'Rock with You'", kind: "Music", role: "Sang it", year: 1979, card: "Music" },
+    { title: "Michael Jackson – 'Billie Jean'", kind: "Music", role: "Wrote it and sang it", year: 1983, card: "Music" },
+    { title: "Michael Jackson – 'Thriller'", kind: "Music", role: "Sang it", year: 1983, card: "Music" },
+  ],
+  // Donna Summer (19 Dec 2026, her In memoriam page): facts from Wikipedia (Love to Love You Baby, I Feel Love, Last Dance,
+  // Hot Stuff, No More Tears (Enough Is Enough), She Works Hard for the Money).
+  "Donna Summer": [
+    { title: "Donna Summer – 'Love to Love You Baby'", kind: "Music", role: "Wrote it with Giorgio Moroder and Pete Bellotte, sang it", year: 1975, card: "Music" },
+    { title: "Donna Summer – 'I Feel Love'", kind: "Music", role: "Wrote it with Giorgio Moroder and Pete Bellotte, sang it", year: 1977, card: "Music" },
+    { title: "Donna Summer – 'Last Dance'", kind: "Music", role: "Sang it, Paul Jabara wrote it", year: 1978, card: "Music" },
+    { title: "Donna Summer – 'Hot Stuff'", kind: "Music", role: "Sang it", year: 1979, card: "Music" },
+    { title: "Donna Summer & Barbra Streisand – 'No More Tears (Enough Is Enough)'", kind: "Music", role: "Sang it with Barbra Streisand", year: 1979, card: "Music" },
+    { title: "Donna Summer – 'She Works Hard for the Money'", kind: "Music", role: "Wrote it with Michael Omartian, sang it", year: 1983, card: "Music" },
+  ],
+  Sylvester: [
+    { title: "Sylvester – 'Dance (Disco Heat)'", kind: "Music", role: "Sang it", year: 1978, card: "Music" },
+    { title: "Patrick Cowley – 'Do Ya Wanna Funk'", kind: "Music", role: "Sang it", year: 1982, card: "Music" },
+  ],
+  "Salvador Dalí": [
+    { title: "Un Chien Andalou", kind: "Film", role: "Made it with Luis Buñuel", year: 1929, card: "Film" },
+    { title: "The Persistence of Memory", kind: "Art", role: "Painted it", year: 1931, url: "https://www.moma.org/collection/works/79018" },
+    { title: "Spellbound", kind: "Film", role: "Designed the dream sequence, for Alfred Hitchcock", year: 1945, card: "Film" },
+    { title: "Dalí Theatre-Museum", kind: "Place", role: "Made it, in his home town Figueres", year: 1974, url: "https://www.salvador-dali.org/en/museums/dali-theatre-museum-in-figueres/" },
+  ],
+  "Federico Fellini": [
+    { title: "La Strada", kind: "Film", role: "Directed it", year: 1954, card: "Film" },
+    { title: "Nights of Cabiria", kind: "Film", role: "Directed it", year: 1957, card: "Film" },
+    { title: "Amarcord", kind: "Film", role: "Directed it", year: 1973, card: "Film" },
+  ],
+  Liberace: [
+    { title: "The Liberace Show", kind: "TV", role: "His own show", year: 1952, card: "TV" },
+    { title: "Sincerely Yours", kind: "Film", role: "Starred in it", year: 1955, card: "Film" },
+    { title: "Behind the Candelabra", kind: "Film", role: "About him: Michael Douglas plays him", year: 2013, card: "Film" },
+  ],
+  "Truman Capote": [
+    { title: "Other Voices, Other Rooms", kind: "Book", role: "Wrote it, his first novel", year: 1948 },
+    { title: "Breakfast at Tiffany's", kind: "Book", role: "Wrote it", year: 1958 },
+    { title: "In Cold Blood", kind: "Book", role: "Wrote it", year: 1966 },
+    { title: "Black and White Ball", kind: "Event", role: "Threw it, at the Plaza", year: 1966, card: "Event" },
+  ],
+  "Leee Black Childers": [
+    { title: "Drag Queens, Rent Boys, Pick Pockets, Junkies, Rockstars and Punks", kind: "Book", role: "His photographs", year: 2012 },
+  ],
+  "Malcolm Forbes": [
+    { title: "Forbes", kind: "Magazine", role: "Ran it from 1957, sole control from 1964", year: 1957 },
+    { title: "Malcolm Forbes's 70th birthday party", kind: "Event", role: "Threw it, in Tangier", year: 1989, card: "Event" },
+  ],
   // Marlene Dietrich's In memoriam page (Lisa, 13 Dec 2026: "special attention on marlene dietrich"): the films and songs her
   // story names, from Wikipedia (Marlene Dietrich, The Blue Angel, Destry Rides Again, Witness for the Prosecution (1957 film),
   // Just a Gigolo (1978 film), Falling in Love Again, Lili Marleen, Marlene (1984 film)). The Blue Angel keeps its German title:
@@ -1207,6 +1481,34 @@ export const OTHER_WORKS: Record<string, OtherWork[]> = {
   // LMNO with Stephen Starr 2021), Chandelier Creative, 10 Oct 2017 (List: lists only, with Lisa Ano and Derek Sanders),
   // Wikipedia "Broken (Nine Inch Nails EP)" + the band's own upload (Pinion and Help Me I Am in Hell "directed by Eric Goode
   // and Serge Becker") and IMVDb (Terrorvision's Oblivion, 1994, directed by Serge Becker and Eric Goode).
+  // Story-name pages batch 7, 19 Dec 2026 (full roll-out at creation, Lisa 19 Dec 2026): work their pages name that has no
+  // page yet. Facts: Wikipedia (Tom Verlaine; Putti's Pudding; Willi Smith; Ed Koch; Lucille Ball; Wilson Cruz; Michael Chow
+  // (restaurateur)). Designed covers: no free picture of the real ones.
+  "Tom Verlaine": [
+    { title: "Television – Marquee Moon", kind: "Music", role: "Wrote and sang it: the band's first album", year: 1977, card: "Music" },
+  ],
+  "Vittorio Scarpati": [
+    { title: "Putti's Pudding", kind: "Book", role: "His drawings from the hospital bed; Cookie Mueller's words", year: 1989 },
+  ],
+  "Willi Smith": [
+    { title: "WilliWear", kind: "Fashion", role: "Started it with Laurie Mallet and designed it", year: 1976 },
+    { title: "Expedition (WilliWear film)", kind: "Film", role: "Made it with Max Vadukul, in Senegal", year: 1985, card: "Film" },
+    { title: "School Daze", kind: "Film", role: "Designed the homecoming court's costumes", year: 1988, card: "Film" },
+    { title: "Willi Smith: Street Couture", kind: "Event", role: "His first retrospective, at the Cooper Hewitt", year: 2020, card: "Event" },
+  ],
+  "Ed Koch": [
+    { title: "Koch (2012 film)", kind: "Film", role: "About him: it opened the day he died", year: 2012, card: "Film" },
+  ],
+  "Lucille Ball": [
+    { title: "I Love Lucy", kind: "TV", role: "Starred in it as Lucy Ricardo, with Desi Arnaz", year: 1951, card: "TV" },
+  ],
+  "Wilson Cruz": [
+    { title: "My So-Called Life", kind: "TV", role: "Played Rickie Vasquez", year: 1994, card: "TV" },
+    { title: "Star Trek: Discovery", kind: "TV", role: "Played Dr. Hugh Culber", year: 2017, card: "TV" },
+  ],
+  "Michael Chow": [
+    { title: "AKA Mr. Chow", kind: "Film", role: "About him", year: 2023, card: "Film" },
+  ],
   "Serge Becker": [
     { title: "BC (Los Angeles)", kind: "Club", role: "Designed it with Eric Goode, André Balazs and Bret Witke", year: 1989 },
     { title: "Time Café and Fez", kind: "Place", role: "Designed them with Eric Goode", year: 1990 },
