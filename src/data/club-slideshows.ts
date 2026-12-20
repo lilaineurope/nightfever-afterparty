@@ -111,6 +111,44 @@ import mcSlideCornerJul2012 from "@/assets/club-slides/mudd-club-corner-jul-2012
 import palSlideNov2026 from "@/assets/club-slides/la-palace-de-beaute-860-broadway-nov-2026.webp";
 import palSlideStreet2017 from "@/assets/club-slides/la-palace-de-beaute-street-level-oct-2017.webp";
 import palSlideTax1940 from "@/assets/club-slides/la-palace-de-beaute-tax-photo-c-1940.webp";
+// CBGB (daily build-out 19-20 Dec 2026): Flickr and Wikimedia Commons, free licences.
+import cbSlideHillyKristal1991 from "@/assets/club-slides/cbgb-hilly-kristal-1991.webp";
+import cbSlideLibertyvilleDrums1985 from "@/assets/club-slides/cbgb-libertyville-drums-1985.webp";
+import cbSlideKittyBrazelton1987 from "@/assets/club-slides/cbgb-kitty-brazelton-1987.webp";
+import cbSlideDrunkTank1992 from "@/assets/club-slides/cbgb-drunk-tank-1992.webp";
+import cbSlideJimJarmusch2003 from "@/assets/club-slides/cbgb-jim-jarmusch-2003.webp";
+import cbSlideMarkPerry2003 from "@/assets/club-slides/cbgb-mark-perry-2003.webp";
+import cbSlideBathroom2004 from "@/assets/club-slides/cbgb-bathroom-2004.webp";
+import cbSlideStickeredBar2004 from "@/assets/club-slides/cbgb-stickered-bar-2004.webp";
+import cbSlideBuildingNight2004 from "@/assets/club-slides/cbgb-building-night-2004.webp";
+import cbSlideGalleryBar2004 from "@/assets/club-slides/cbgb-gallery-bar-2004.webp";
+import cbSlideGalleryRoom2004 from "@/assets/club-slides/cbgb-gallery-room-2004.webp";
+import cbSlideStickerWall2005 from "@/assets/club-slides/cbgb-sticker-wall-2005.webp";
+import cbSlideLongRoomBar2005 from "@/assets/club-slides/cbgb-long-room-bar-2005.webp";
+import cbSlideEmptyStage2005 from "@/assets/club-slides/cbgb-empty-stage-2005.webp";
+import cbSlideAwningBw2005 from "@/assets/club-slides/cbgb-awning-bw-2005.webp";
+import cbSlideDoorDay2005 from "@/assets/club-slides/cbgb-door-day-2005.webp";
+import cbSlideDoorDayAug2005 from "@/assets/club-slides/cbgb-door-day-aug-2005.webp";
+import cbSlideBipolar2005 from "@/assets/club-slides/cbgb-bipolar-2005.webp";
+import cbSlideCrowdBw2005 from "@/assets/club-slides/cbgb-crowd-bw-2005.webp";
+import cbSlideAgainstMeStage2005 from "@/assets/club-slides/cbgb-against-me-stage-2005.webp";
+import cbSlideCrowdColour2005 from "@/assets/club-slides/cbgb-crowd-colour-2005.webp";
+import cbSlideAgainstMeBw2005 from "@/assets/club-slides/cbgb-against-me-bw-2005.webp";
+import cbSlideAgainstMeSinger2005 from "@/assets/club-slides/cbgb-against-me-singer-2005.webp";
+import cbSlideLeavesEyes2005 from "@/assets/club-slides/cbgb-leaves-eyes-2005.webp";
+import cbSlideAtrocity2005 from "@/assets/club-slides/cbgb-atrocity-2005.webp";
+import cbSlideGodDethroned2005 from "@/assets/club-slides/cbgb-god-dethroned-2005.webp";
+import cbSlideZerobridgeBackstage from "@/assets/club-slides/cbgb-zerobridge-backstage.webp";
+import cbSlideDoorNightNov2005 from "@/assets/club-slides/cbgb-door-night-nov-2005.webp";
+import cbSlideDoorNight2005 from "@/assets/club-slides/cbgb-door-night-2005.webp";
+import cbSlideBathroomBw from "@/assets/club-slides/cbgb-bathroom-bw.webp";
+import cbSlideBathroom2006 from "@/assets/club-slides/cbgb-bathroom-2006.webp";
+import cbSlideAvengers2006 from "@/assets/club-slides/cbgb-avengers-2006.webp";
+import cbSlideSvoy2006 from "@/assets/club-slides/cbgb-svoy-2006.webp";
+import cbSlideLastNight2006 from "@/assets/club-slides/cbgb-last-night-2006.webp";
+import cbSlideShutterBandNames2006 from "@/assets/club-slides/cbgb-shutter-band-names-2006.webp";
+import cbSlideClosed2006 from "@/assets/club-slides/cbgb-closed-2006.webp";
+import cbSlideMuralBehindBar2006 from "@/assets/club-slides/cbgb-mural-behind-bar-2006.webp";
 
 export type ClubSlide = {
   src: string;
@@ -125,6 +163,269 @@ export type ClubSlide = {
 };
 
 export const CLUB_SLIDESHOWS: Record<string, ClubSlide[]> = {
+  // CBGB (daily build-out 19-20 Dec 2026, Lisa "use them all"): every free photo found - one from 1985, the late 80s and
+  // early 90s, then the last years 2003-06, the closing night and the shutter the day after. Two are of CBGB's gallery next door.
+  cbgb: [
+    {
+      src: cbSlideHillyKristal1991,
+      alt: "Hilly Kristal in front of CBGB, 1991",
+      caption: "Hilly Kristal in front of CBGB, 1991",
+      credit: "Charlie Samuels, CC BY-SA 3.0",
+      href: "https://commons.wikimedia.org/wiki/File:HillyKristal@CBGB%27s.jpg",
+    },
+    {
+      src: cbSlideLibertyvilleDrums1985,
+      alt: "Mike Marubio of Libertyville on drums at CBGB, 1985",
+      caption: "Mike Marubio of Libertyville on drums at CBGB, 1985",
+      credit: "edenpictures, CC BY 2.0",
+      href: "https://www.flickr.com/photos/10485077@N06/14169483159",
+    },
+    {
+      src: cbSlideKittyBrazelton1987,
+      alt: "Kitty Brazelton with Hide the Babies at CBGB, 30 May 1987",
+      caption: "Kitty Brazelton with Hide the Babies at CBGB, 30 May 1987",
+      credit: "Chris Seitz, CC BY-SA 4.0",
+      href: "https://commons.wikimedia.org/wiki/File:Kitty_Brazelton_1987.jpg",
+    },
+    {
+      src: cbSlideDrunkTank1992,
+      alt: "Julian Mills and Drunk Tank on the CBGB stage, 1992",
+      caption: "Julian Mills and Drunk Tank on the CBGB stage, 1992",
+      credit: "BennoBlimpie, CC BY-SA 4.0",
+      href: "https://commons.wikimedia.org/wiki/File:Julian_Mills_DT_CBGB_1992.jpg",
+    },
+    {
+      src: cbSlideJimJarmusch2003,
+      alt: "Jim Jarmusch at CBGB, 30 November 2003",
+      caption: "Jim Jarmusch at CBGB, 30 November 2003",
+      credit: "Chrysoula Artemis, CC BY 2.0",
+      href: "https://commons.wikimedia.org/wiki/File:Jim_Jarmusch_at_CBGB%27s.jpg",
+    },
+    {
+      src: cbSlideMarkPerry2003,
+      alt: "Mark Perry of Alternative TV at CBGB, 22 October 2003",
+      caption: "Mark Perry of Alternative TV at CBGB, 22 October 2003",
+      credit: "Wwwhatsup (PUNKCAST), CC BY-SA 3.0",
+      href: "https://commons.wikimedia.org/wiki/File:Mark_Perry_of_Alternative_TV_performing_at_CBGB,_NYC_on_22_October_2003.jpg",
+    },
+    {
+      src: cbSlideBathroom2004,
+      alt: "The CBGB men's room, 2004",
+      caption: "The CBGB men's room, 2004",
+      credit: "Pål Nordseth, CC BY 2.0",
+      href: "https://www.flickr.com/photos/47082884@N00/140426297",
+    },
+    {
+      src: cbSlideStickeredBar2004,
+      alt: "Stickered bar and seating inside CBGB, September 2004",
+      caption: "Stickered bar and seating inside CBGB, September 2004",
+      credit: "GothEric, CC BY-SA 2.0",
+      href: "https://www.flickr.com/photos/51997559@N00/59664746",
+    },
+    {
+      src: cbSlideBuildingNight2004,
+      alt: "CBGB and CB's 313 Gallery at night, September 2004",
+      caption: "CBGB and CB's 313 Gallery at night, September 2004",
+      credit: "GothEric, CC BY-SA 2.0",
+      href: "https://www.flickr.com/photos/51997559@N00/59663111",
+    },
+    {
+      src: cbSlideGalleryBar2004,
+      alt: "Inside CB's 313 Gallery: the bar, September 2004",
+      caption: "Inside CB's 313 Gallery: the bar, September 2004",
+      credit: "GothEric, CC BY-SA 2.0",
+      href: "https://www.flickr.com/photos/51997559@N00/56821669",
+    },
+    {
+      src: cbSlideGalleryRoom2004,
+      alt: "Inside CB's 313 Gallery: the room, September 2004",
+      caption: "Inside CB's 313 Gallery: the room, September 2004",
+      credit: "GothEric, CC BY-SA 2.0",
+      href: "https://www.flickr.com/photos/51997559@N00/56821682",
+    },
+    {
+      src: cbSlideStickerWall2005,
+      alt: "Sticker-covered wall inside CBGB, c. 2005",
+      caption: "Sticker-covered wall inside CBGB, c. 2005",
+      credit: "thenails, CC BY 2.0",
+      href: "https://www.flickr.com/photos/34891526@N03/3406266795",
+    },
+    {
+      src: cbSlideLongRoomBar2005,
+      alt: "The long room and bar inside CBGB, c. 2005",
+      caption: "The long room and bar inside CBGB, c. 2005",
+      credit: "thenails, CC BY 2.0",
+      href: "https://www.flickr.com/photos/34891526@N03/3406267191",
+    },
+    {
+      src: cbSlideEmptyStage2005,
+      alt: "The empty CBGB stage, red lights, summer 2005",
+      caption: "The empty CBGB stage, red lights, summer 2005",
+      credit: "Tabea Huth, CC BY-SA 3.0",
+      href: "https://commons.wikimedia.org/wiki/File:CBGB.jpg",
+    },
+    {
+      src: cbSlideAwningBw2005,
+      alt: "The CBGB awning, black and white, 2005",
+      caption: "The CBGB awning, black and white, 2005",
+      credit: "thenails, CC BY 2.0",
+      href: "https://www.flickr.com/photos/34891526@N03/3406263629",
+    },
+    {
+      src: cbSlideDoorDay2005,
+      alt: "The CBGB door and awning by day, 1 October 2005",
+      caption: "The CBGB door and awning by day, 1 October 2005",
+      credit: "Adam Di Carlo, CC BY-SA 3.0",
+      href: "https://commons.wikimedia.org/wiki/File:CBGB_club_facade.jpg",
+    },
+    {
+      src: cbSlideDoorDayAug2005,
+      alt: "CBGB by day, August 2005",
+      caption: "CBGB by day, August 2005",
+      credit: "Stig Nygaard, CC BY 2.0",
+      href: "https://commons.wikimedia.org/wiki/File:RamonesCBGB.jpg",
+    },
+    {
+      src: cbSlideBipolar2005,
+      alt: "Dave Tyo of Bipolar on the CBGB stage, April 2005",
+      caption: "Dave Tyo of Bipolar on the CBGB stage, April 2005",
+      credit: "Peter Morris Sr. (uploaded by PeterPan23), CC BY-SA 3.0",
+      href: "https://commons.wikimedia.org/wiki/File:BIPOLAR-Dave_Tyo_Headbang_CBGB.jpg",
+    },
+    {
+      src: cbSlideCrowdBw2005,
+      alt: "Against Me! and the crowd at CBGB, August 2005 (black and white)",
+      caption: "Against Me! and the crowd at CBGB, August 2005 (black and white)",
+      credit: "Matt Kleinschmidt, CC BY 2.0",
+      href: "https://www.flickr.com/photos/21095378@N05/2054232762",
+    },
+    {
+      src: cbSlideAgainstMeStage2005,
+      alt: "Against Me! and the crowd at CBGB, August 2005",
+      caption: "Against Me! and the crowd at CBGB, August 2005",
+      credit: "Matt Kleinschmidt, CC BY 2.0",
+      href: "https://www.flickr.com/photos/21095378@N05/2053463273",
+    },
+    {
+      src: cbSlideCrowdColour2005,
+      alt: "Against Me! and the crowd at CBGB, August 2005 (crowd)",
+      caption: "Against Me! and the crowd at CBGB, August 2005 (crowd)",
+      credit: "Matt Kleinschmidt, CC BY 2.0",
+      href: "https://www.flickr.com/photos/21095378@N05/2053459567",
+    },
+    {
+      src: cbSlideAgainstMeBw2005,
+      alt: "Against Me! and the crowd at CBGB, August 2005 (stage, black and white)",
+      caption: "Against Me! and the crowd at CBGB, August 2005 (stage, black and white)",
+      credit: "Matt Kleinschmidt, CC BY 2.0",
+      href: "https://www.flickr.com/photos/21095378@N05/2054238434",
+    },
+    {
+      src: cbSlideAgainstMeSinger2005,
+      alt: "Against Me! and the crowd at CBGB, August 2005 (singer and front row)",
+      caption: "Against Me! and the crowd at CBGB, August 2005 (singer and front row)",
+      credit: "Matt Kleinschmidt, CC BY 2.0",
+      href: "https://www.flickr.com/photos/21095378@N05/2054244514",
+    },
+    {
+      src: cbSlideLeavesEyes2005,
+      alt: "Leaves' Eyes (Liv Kristine) on the CBGB stage, October 2005",
+      caption: "Leaves' Eyes (Liv Kristine) on the CBGB stage, October 2005",
+      credit: "bighairydave, CC BY 2.0",
+      href: "https://www.flickr.com/photos/73925942@N00/54469280",
+    },
+    {
+      src: cbSlideAtrocity2005,
+      alt: "Atrocity on the CBGB stage, October 2005",
+      caption: "Atrocity on the CBGB stage, October 2005",
+      credit: "bighairydave, CC BY 2.0",
+      href: "https://www.flickr.com/photos/73925942@N00/54469426",
+    },
+    {
+      src: cbSlideGodDethroned2005,
+      alt: "God Dethroned on the CBGB stage, October 2005",
+      caption: "God Dethroned on the CBGB stage, October 2005",
+      credit: "bighairydave, CC BY 2.0",
+      href: "https://www.flickr.com/photos/73925942@N00/54469533",
+    },
+    {
+      src: cbSlideZerobridgeBackstage,
+      alt: "Zerobridge backstage at CBGB",
+      caption: "Zerobridge backstage at CBGB",
+      credit: "Aladinsane 1972, CC BY-SA 4.0",
+      href: "https://commons.wikimedia.org/wiki/File:Zerobridge_CBGB_2005_-_Copy.jpg",
+    },
+    {
+      src: cbSlideDoorNightNov2005,
+      alt: "CBGB door at night, November 2005",
+      caption: "CBGB door at night, November 2005",
+      credit: "otama, CC BY 2.0",
+      href: "https://www.flickr.com/photos/59973195@N00/63549380",
+    },
+    {
+      src: cbSlideDoorNight2005,
+      alt: "The CBGB awning and door at night, 31 December 2005",
+      caption: "The CBGB awning and door at night, 31 December 2005",
+      credit: "Chad Davis., CC BY-SA 2.0",
+      href: "https://www.flickr.com/photos/146321178@N05/52379744029",
+    },
+    {
+      src: cbSlideBathroomBw,
+      alt: "The CBGB bathroom, black and white",
+      caption: "The CBGB bathroom, black and white",
+      credit: "thenails, CC BY 2.0",
+      href: "https://www.flickr.com/photos/34891526@N03/3407076714",
+    },
+    {
+      src: cbSlideBathroom2006,
+      alt: "The CBGB bathroom, September 2006",
+      caption: "The CBGB bathroom, September 2006",
+      credit: "chris strouth, CC BY-SA 2.0",
+      href: "https://www.flickr.com/photos/15263981@N06/1605371178",
+    },
+    {
+      src: cbSlideAvengers2006,
+      alt: "Penelope Houston and Greg Ingraham of the Avengers at CBGB, September 2006",
+      caption: "Penelope Houston and Greg Ingraham of the Avengers at CBGB, September 2006",
+      credit: "Joly MacFie, CC BY-SA 3.0",
+      href: "https://commons.wikimedia.org/wiki/File:Penelope_Houston_%26_Greg_Ingraham_of_The_Avengers_performing_at_CBGB_NYC_on_Sep_8_2006.jpg",
+    },
+    {
+      src: cbSlideSvoy2006,
+      alt: "Svoy at CBGB, 22 April 2006",
+      caption: "Svoy at CBGB, 22 April 2006",
+      credit: "Dyadyavasya, CC BY-SA 3.0",
+      href: "https://commons.wikimedia.org/wiki/File:Svoy.jpg",
+    },
+    {
+      src: cbSlideLastNight2006,
+      alt: "The crowd outside CBGB on the last night, 15 October 2006",
+      caption: "The crowd outside CBGB on the last night, 15 October 2006",
+      credit: "ceonyc, CC BY-SA 2.0",
+      href: "https://www.flickr.com/photos/88629109@N00/271060573",
+    },
+    {
+      src: cbSlideShutterBandNames2006,
+      alt: "Band names written on the CBGB shutter the day after closing, 16 October 2006",
+      caption: "Band names written on the CBGB shutter the day after closing, 16 October 2006",
+      credit: "Romanontheprowl, CC BY-SA 3.0",
+      href: "https://commons.wikimedia.org/wiki/File:CBGB_the_day_after.JPG",
+    },
+    {
+      src: cbSlideClosed2006,
+      alt: "CBGB closed, awning gone, October 2006",
+      caption: "CBGB closed, awning gone, October 2006",
+      credit: "Noeticsage, CC BY 2.5",
+      href: "https://commons.wikimedia.org/wiki/File:CBGB_closed.JPG",
+    },
+    {
+      src: cbSlideMuralBehindBar2006,
+      alt: "Old mural uncovered behind the CBGB bar, December 2006",
+      caption: "Old mural uncovered behind the CBGB bar, December 2006",
+      credit: "rollingrck, CC BY 2.0",
+      href: "https://www.flickr.com/photos/80507002@N00/877800636",
+    },
+  ],
   // La Palace de Beauté (Lisa, 13 Dec 2026: "turn it into a real club page"): the building that held it, today, at street
   // level, and fifty years before the club. The mid-1980s tax photo is the Underground's ticket, so it stays out.
   "la-palace-de-beaute": [
