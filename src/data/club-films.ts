@@ -9,6 +9,13 @@ export type ClubFilms = {
 };
 
 export const CLUB_FILMS: Record<string, ClubFilms> = {
+  // Red Zone (daily build-out 20 Dec 2026, Lisa "use all"): the one tape found from inside the club, Nelson Sullivan's
+  // night there with James St. James as a clown. The same tape sits in La Palace de Beauté's group box, from the group's set.
+  "red-zone": {
+    footage: [
+      { id: "8qHKpF3dYv0", title: "Going to Red Zone to see James St. James as a clown and La Palace de Beauté perform - Nelson Sullivan", start: 405 },
+    ],
+  },
   // Roxy (daily build-out 17 Dec 2026, Lisa "yes to your picks", 19 Dec): the one tape found from inside the rink in its
   // hip-hop years, Kool Lady Blue's Friday nights.
   roxy: {

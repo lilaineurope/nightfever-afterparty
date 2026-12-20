@@ -907,16 +907,19 @@ export const CLUB_PROFILES: Record<string, ClubProfile> = {
   // Batch 5 (Lisa, 18 Nov 2026: "yes start"). Facts: Wikipedia "Save the Robots" and "Xenon (nightclub)"; Squeezebox from Red Bull
   // Music Academy's oral history and the Village Voice's Don Hill obituary; Red Zone and Mars have no Wikipedia page and no
   // reliable dates online, so their pages lean on the guests' own stories (checked 18 Nov 2026). Pictures: sources sheet, Round 11.
+  // Daily build-out 20 Dec 2026: opening date, address and owner from the Grand Opening invitation (19 Jan 1989) shown on
+  // disco-disco.com's Maurice Brahms page and the club's own 1989 poster (Boo-Hooray); residents from the same page.
   "red-zone": {
-    opened: "Late 80s",
+    opened: "1989",
     closed: "90s",
-    address: "the West Side",
+    address: "440 West 54th Street",
     story:
-      "A big West Side club in a former garage, open on weekends, with a restaurant and VIP room up the stairs and a raised stage on the dance floor. It was where the voguers and the Club Kids met - Luis Xtravaganza Camacho remembers everyone becoming family there - and where the House of Ecstasy held a ball. James St. James worked there, Lincoln Palsgrove IV and Kenny Kenny did the door, Michael Alig hosted parties, and one midweek night Lincoln introduced RuPaul to Michelle Visage on its dance floor.",
+      "Maurice Brahms's last club, opened in January 1989 at 440 West 54th Street: a big West Side club in a former garage, open on weekends, with a restaurant and VIP room up the stairs, a raised stage on the dance floor and David Morales and Lenny Fontana as resident DJs. It was where the voguers and the Club Kids met - Luis Xtravaganza Camacho remembers everyone becoming family there - and where the House of Ecstasy held a ball. James St. James worked there, Lincoln Palsgrove IV and Kenny Kenny did the door, Michael Alig hosted parties, and one midweek night Lincoln introduced RuPaul to Michelle Visage on its dance floor.",
     timeline: [
-      ["Late 80s", "Red Zone opens on the West Side in a former garage, weekends only"],
-      ["Late 80s", "Ernie Glam shows up in his LED smiley hat - the era of acid house"],
+      ["19 Jan 1989", "Grand opening: Maurice Brahms opens Red Zone in a former garage at 440 West 54th Street, weekends only"],
+      ["1989", "Ernie Glam shows up in his LED smiley hat - the era of acid house"],
       ["1989", "The House of Ecstasy ball; voguers and Club Kids share the floor"],
+      ["23 Jun 1989", "Adventures in Red Zone: 26 parties in one night, on the club's own board-game poster"],
       ["Early 90s", "A midweek night with a raised stage, the Lincoln Lounge - where Lincoln introduces RuPaul to Michelle Visage"],
     ],
     stage: ["James St. James", "Lincoln Palsgrove IV", "Kenny Kenny", "Ernie Glam", "RuPaul", "Michelle Visage", "Luis \"Xtravaganza\" Camacho", "Linda Simpson", "Really Denise", "Club Kids"],
