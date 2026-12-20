@@ -2876,6 +2876,7 @@ a.nf-name:focus-visible {
   .work-film.wf-film-open { grid-auto-rows: auto; }
   .work-film.wf-film-open .on-film { height: auto; }
   .work-film.wf-film-open .lit-jbx-sel { flex: none; overflow: visible; }
+  .work-film.wf-film-open .on-film .lit-jbx > .lit-jbx-r { flex: none; }
 }
 .work-film.wf-measure .wf-more { display: none; }
 
