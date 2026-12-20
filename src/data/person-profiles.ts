@@ -5926,4 +5926,790 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
     ],
     workVideos: { "Land of Dreams": "VPhd78ZCMB4" },
   },
+  // Sister Dimension (Alan Mace) - people pages sweep, living quick pass (Lisa, 21 Dec 2026: "All the way"). Facts from the episodes;
+  // quotes from the episode transcripts. Roll-out (works, videos) to follow.
+  "sister-dimension": {
+    first: "Sister Dimension",
+    story:
+      "Alan Mace, the drag star Sister Dimension, one of the founders of the Pyramid Club on Avenue A. She performed for Susanne Bartsch at Savage and the Copa, was RuPaul's partner in the club kids' king-and-queen game, and ran the Panty Girdle night at Quick with Kenny Kenny.",
+    timeline: [
+      ["1980s", "One of the founders of the Pyramid Club, with Bobby Bradley and Brian Butterick"],
+      ["1980s", "Performs for Susanne Bartsch at Savage and the Copa"],
+      ["1990", "Panty Girdle night at Quick, with Kenny Kenny"],
+    ],
+    liftedUp: [],
+    rooms: ["Pyramid Club", "Savage", "Copacabana", "Quick"],
+    said: [
+      { episode: "s02e03", who: "Susanne Bartsch", time: "00:27:18", context: "Who was Sister Dimension?", quote: "Well, Alan was larger than life, is larger than life. He created the Pyramid together." },
+      { episode: "s03e08", who: "James St. James", time: "00:07:07", context: "Kings and queens of Manhattan", quote: "Cody and I were king and queen, and Ru was with, I can't remember who Ru was with. Oh, Sister Dimension. Sister Dimension, yes." },
+    ],
+  },
+  // Onyx (Raymond) - people pages sweep, living quick pass (Lisa, 21 Dec 2026: "All the way"). Facts from the episodes;
+  // quotes from the episode transcripts. Roll-out (works, videos) to follow.
+  "onyx": {
+    first: "Onyx",
+    story:
+      "Raymond, called Onyx, a handsome would-be model on the late-80s scene. He shared James St. James's flat for a while and later went out with Luis Xtravaganza Camacho, as James tells it.",
+    timeline: [
+      ["1980s", "Shares a flat with James St. James"],
+      ["1980s", "Goes to the balls, and later goes out with Luis Xtravaganza Camacho"],
+    ],
+    liftedUp: [],
+    rooms: ["Red Zone"],
+    said: [],
+  },
+  // Pebbles - people pages sweep, living quick pass (Lisa, 21 Dec 2026: "All the way"). Facts from the episodes;
+  // quotes from the episode transcripts. Roll-out (works, videos) to follow.
+  "pebbles": {
+    first: "Pebbles",
+    story:
+      "Daelyn Pebbles, a second-wave club kid. She was Christopher Comp's high-school girlfriend in a western Pennsylvania steel town, came to New York for college, and later worked as Peter Gatien's receptionist. Desi Santiago calls her a pure cartoon come to life.",
+    timeline: [
+      ["1980s", "Grows up in a steel-mill town in western Pennsylvania, with Christopher Comp"],
+      ["1990s", "A club kid in New York; she and Christopher move in with James St. James"],
+      ["1990s", "Receptionist for Peter Gatien"],
+    ],
+    liftedUp: [],
+    rooms: ["The Building", "Limelight"],
+    said: [
+      { episode: "s05e07a", who: "Christopher Comp", time: "00:03:51", context: "Growing up", quote: "I lived in this small town, Pebbles, another legendary club kid, was my girlfriend in high school." },
+      { episode: "s06e09", who: "Desi Santiago", time: "00:16:34", context: "Meeting Pebbles", quote: "When you see Pebbles, it was just like, what is this, this beautiful creature? Like this little elf, this pure cartoon comes to life." },
+    ],
+  },
+  // Teri Toye - people pages sweep, living quick pass (Lisa, 21 Dec 2026: "All the way"). Facts from Wikipedia "Teri Toye" (read 21 Dec 2026) and the episodes;
+  // quotes from the episode transcripts. Roll-out (works, videos) to follow.
+  "teri-toye": {
+    first: "Teri",
+    story:
+      "The model from Des Moines, widely seen as the first successful openly transgender model in America, who walked for Stephen Sprouse, Thierry Mugler and Jean Paul Gaultier. James St. James calls her the most glamorous person in all of downtown history; she was Richard Boch's roommate on Murray Street.",
+    timeline: [
+      ["1970s", "Moves to New York to study fashion at Parsons"],
+      ["1980s", "Models for Stephen Sprouse, Thierry Mugler and Jean Paul Gaultier"],
+      ["1980s", "In Stephen Sprouse's window at Area"],
+      ["1980s", "Richard Boch's roommate on Murray Street, after a night at the Mudd Club"],
+    ],
+    liftedUp: [],
+    rooms: ["Mudd Club", "Area"],
+    said: [
+      { episode: "s02e11", who: "James St. James", time: "00:40:08", context: "Richard's roommate", quote: "The most glamorous person in all of downtown history was your roommate." },
+      { episode: "s02e05", who: "Connie Fleming", time: "00:34:06", context: "Trans models", quote: "Well, there were always trans girls because before me, there was Teri Toye." },
+    ],
+  },
+  // Bernard Zette - people pages sweep, living quick pass (Lisa, 21 Dec 2026: "All the way"). Facts from the episodes;
+  // quotes from the episode transcripts. Roll-out (works, videos) to follow.
+  "bernard-zette": {
+    first: "Bernard",
+    story:
+      "Area's house drag queen, who became a new character for every theme with no direction at all. Nikki Haskell lent him her dresses to play her at the Disco theme, and Trey Speegle remembers him as a suburban housewife with an ironing board.",
+    timeline: [
+      ["1980s", "House drag queen at Area"],
+      ["1980s", "Plays Nikki Haskell at Area's Disco theme"],
+    ],
+    liftedUp: [],
+    rooms: ["Area"],
+    said: [
+      { episode: "s01e02", who: "Michael Musto", time: "00:57:25", context: "Area", quote: "And the house drag queen was Bernard Zette." },
+      { episode: "s04e07", who: "Trey Speegle", time: "00:37:42", context: "Drag at Area", quote: "Bunny and Zette performing at Area as a suburban housewife with an ironing board." },
+    ],
+  },
+  // Astro Earl - people pages sweep, living quick pass (Lisa, 21 Dec 2026: "All the way"). Facts from the episodes;
+  // quotes from the episode transcripts. Roll-out (works, videos) to follow.
+  "astro-earl": {
+    first: "Earl",
+    story:
+      "A San Francisco hairdresser who came to New York as a pierced, tattooed second-wave club kid. Walt Paper remembers him in the middle of the dance floor with Desi, and Kenny Hash remembers his candle-and-spike looks.",
+    timeline: [
+      ["1990s", "Moves from San Francisco to New York"],
+      ["1993", "On the scene at Club USA with Jenny Talia, Carlyn and Walt Paper"],
+    ],
+    liftedUp: [],
+    rooms: ["Club USA", "Limelight"],
+    said: [
+      { episode: "s01e06", who: "Walt Paper", time: "00:41:50", context: "On the dance floor", quote: "And we were younger, and like me and Desi and Earl, we liked to be right in the middle of the crowd." },
+    ],
+  },
+  // Matthew (Boy Bar) - people pages sweep, living quick pass (Lisa, 21 Dec 2026: "All the way"). Facts from the episodes;
+  // quotes from the episode transcripts. Roll-out (works, videos) to follow.
+  "matthew": {
+    first: "Matthew",
+    story:
+      "Matthew Kasten, the hairdresser behind the Boy Bar shows. He pushed Connie Fleming on stage, picked the songs and did the hair for Miss Guy's first shows, and called Nora Burns with the latest drag queen off the bus.",
+    timeline: [
+      ["1980s", "Runs the drag shows at Boy Bar"],
+      ["1980s", "Brings Connie Fleming and Miss Guy to the Boy Bar stage"],
+    ],
+    liftedUp: [],
+    rooms: ["Boy Bar"],
+    said: [
+      { episode: "s06e03", who: "Johnny Dynell", time: "00:44:06", context: "Boy Bar", quote: "Well, Matthew was kind of like trying to create these stars, you know, like stars." },
+      { episode: "s06e05", who: "Nora Burns", time: "00:46:14", context: "Candied Camera", quote: "Matthew Kasten from Boy Bar would always call me and tell me the latest drag queen off the bus." },
+    ],
+  },
+  // Ivan (Raja's high school friend) - people pages sweep, living quick pass (Lisa, 21 Dec 2026: "All the way"). Facts from the episodes;
+  // quotes from the episode transcripts. Roll-out (works, videos) to follow.
+  "ivan": {
+    first: "Ivan",
+    story:
+      "Raja's best friend from high school in Los Angeles, already going out to clubs, who first took Raja to Arena. They later lost touch.",
+    timeline: [
+      ["1990s", "Takes Raja to Arena in Los Angeles"],
+    ],
+    liftedUp: [],
+    rooms: ["Arena"],
+    said: [],
+  },
+  // Tony Visconti - people pages sweep, living quick pass (Lisa, 21 Dec 2026: "All the way"). Facts from Wikipedia "Anthony Edward Visconti" (read 21 Dec 2026) and the episodes;
+  // quotes from the episode transcripts. Roll-out (works, videos) to follow.
+  "tony-visconti": {
+    first: "Tony",
+    story:
+      "The record producer of David Bowie and T. Rex. He produced Daphne Guinness's albums from the first one and arranged her strings: she loved the sound of his T. Rex records and emailed him.",
+    timeline: [
+      ["1944", "Born in New York City on 24 April"],
+      ["1970", "The Man Who Sold the World with David Bowie"],
+      ["1977", "Low and \"Heroes\" with Bowie in Berlin"],
+      ["2010s", "Produces Daphne Guinness's albums"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [
+      { episode: "s04e01", who: "Daphne Guinness", time: "00:06:11", context: "Her albums", quote: "My producer, who I worked with from album one, I mean Tony Visconti." },
+    ],
+  },
+  // Dinah Prince - people pages sweep, living quick pass (Lisa, 21 Dec 2026: "All the way"). Facts from the episodes;
+  // quotes from the episode transcripts. Roll-out (works, videos) to follow.
+  "dinah-prince": {
+    first: "Dinah",
+    story:
+      "The Daily News columnist who wrote the downtown half of the nightlife column while William Norwich did uptown. She put together the Fellini premiere party Tish Gervais went to, and wrote up Michael Musto's balloon hat.",
+    timeline: [
+      ["1980s", "Writes the downtown nightlife column in the Daily News"],
+      ["1980s", "Moves on to New York magazine"],
+    ],
+    liftedUp: [],
+    rooms: ["Area"],
+    said: [
+      { episode: "s01e02", who: "Michael Musto", time: "00:16:25", context: "Getting written up", quote: "There was a woman named Dinah Prince who did a column in the New York Daily News." },
+      { episode: "s01e02", who: "James St. James", time: "00:17:02", context: "Uptown and downtown", quote: "It was Dinah did downtown and Billy Norwich, William Norwich did uptown." },
+    ],
+  },
+  // Carlyn - people pages sweep, living quick pass (Lisa, 21 Dec 2026: "All the way"). Facts from the episodes;
+  // quotes from the episode transcripts. Roll-out (works, videos) to follow.
+  "carlyn": {
+    first: "Carlyn",
+    story:
+      "A tall club kid model and Jenny Talia's best friend. They snuck out together, moved out together and were in a band together.",
+    timeline: [
+      ["1990s", "Club kid model, on the scene at Club USA in 1993"],
+    ],
+    liftedUp: [],
+    rooms: ["Club USA", "Mars"],
+    said: [
+      { episode: "s02e07", who: "James St. James", time: "00:06:45", context: "Carlyn", quote: "Carlyn is a club kid model. She was in a lot of club kids, beautiful, beautiful girl, one of your best friends." },
+    ],
+  },
+  // Keni Valenti - people pages sweep, living quick pass (Lisa, 21 Dec 2026: "All the way"). Facts from the episodes;
+  // quotes from the episode transcripts. Roll-out (works, videos) to follow.
+  "keni-valenti": {
+    first: "Keni",
+    story:
+      "Chi Chi Valenti's best friend and running mate, never really her little brother, who helped her sew and cut her first looks. Amanda Lepore knew him from the New Jersey glitter scene and sewed shirts for his store.",
+    timeline: [
+      ["1980s", "Helps Chi Chi Valenti make her first looks"],
+      ["1980s", "Amanda Lepore lives at his Tribeca apartment"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [
+      { episode: "s06e03", who: "Chi Chi Valenti", time: "00:15:36", context: "Her first looks", quote: "My dear little brother Keni Valenti, who was never my little brother, but was my best friend at the time." },
+    ],
+  },
+  // Lauren Pine - people pages sweep, living quick pass (Lisa, 21 Dec 2026: "All the way"). Facts from the episodes;
+  // quotes from the episode transcripts. Roll-out (works, videos) to follow.
+  "lauren-pine": {
+    first: "Lauren",
+    story:
+      "Miss Guy's best friend since fourth grade, who moved to New York with Guy in 1985 and ran the make-up counter at Patricia Field's in the second half of the 80s.",
+    timeline: [
+      ["1985", "Moves to New York with Miss Guy"],
+      ["1980s", "Runs the make-up counter at Patricia Field's"],
+    ],
+    liftedUp: [],
+    rooms: ["Patricia Field store, 8th Street"],
+    said: [],
+  },
+  // Jim Sharman - people pages sweep, living quick pass (Lisa, 21 Dec 2026: "All the way"). Facts from Wikipedia "James David Sharman" (read 21 Dec 2026) and the episodes;
+  // quotes from the episode transcripts. Roll-out (works, videos) to follow.
+  "jim-sharman": {
+    first: "Jim",
+    story:
+      "The Australian director of The Rocky Horror Show and The Rocky Horror Picture Show. He walked into a cafe and cast Nell Campbell on the spot as the third servant.",
+    timeline: [
+      ["1945", "Born in Sydney on 12 March"],
+      ["1973", "Directs The Rocky Horror Show in London and casts Nell Campbell"],
+      ["1975", "Directs The Rocky Horror Picture Show"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [],
+  },
+  // Jojo Americo - people pages sweep, living quick pass (Lisa, 21 Dec 2026: "All the way"). Facts from the episodes;
+  // quotes from the episode transcripts. Roll-out (works, videos) to follow.
+  "jojo-americo": {
+    first: "Jojo",
+    story:
+      "A House of Field club kid. He put Walt Paper on the guest list of his Fabulous 500 birthday at the Palladium, got him a job at the Patricia Field store, and found Connie Fleming a room.",
+    timeline: [
+      ["1980s", "Throws his Fabulous 500 birthday at the Palladium"],
+      ["1980s", "Has Connie Fleming do the door of his VIP room at a Limelight party"],
+    ],
+    liftedUp: [],
+    rooms: ["Palladium", "Limelight"],
+    also: { heading: "House of Field", names: ["Patricia Field"] },
+    said: [
+      { episode: "s01e06", who: "Walt Paper", time: "00:27:53", context: "The cool people", quote: "The cooler people from the scene used to gravitate towards Keoki, like Jojo and Guy and the House of Field people who were much more poised and mannered." },
+    ],
+  },
+  // Potassa de la Fayette - people pages sweep, living quick pass (Lisa, 21 Dec 2026: "All the way"). Facts from the episodes;
+  // quotes from the episode transcripts. Roll-out (works, videos) to follow.
+  "potassa-de-la-fayette": {
+    first: "Potassa",
+    story:
+      "One of the It Girls of Studio 54, a trans model and one of Antonio Lopez's girls, all in couture. Tish Gervais found her as a first mentor, and Nora Burns remembers whole evenings spent asking whether Potassa was coming.",
+    timeline: [
+      ["1970s", "One of Antonio Lopez's girls and an It Girl at Studio 54"],
+    ],
+    liftedUp: [],
+    rooms: ["Studio 54"],
+    said: [
+      { episode: "s06e05", who: "Nora Burns", time: "00:16:33", context: "Waiting for Potassa", quote: "Literally the entire evening would be like everyone being like, Potassa's coming. Potassa was here. Have you seen Potassa?" },
+      { episode: "s06e05", who: "James St. James", time: "00:16:16", context: "Studio 54", quote: "She was one of the It Girls at Studio 54. She was a trans model." },
+    ],
+  },
+  // Mama Lou (Jenny's mother) - people pages sweep, living quick pass (Lisa, 21 Dec 2026: "All the way"). Facts from the episodes;
+  // quotes from the episode transcripts. Roll-out (works, videos) to follow.
+  "mama-lou": {
+    first: "Mama Lou",
+    story:
+      "Jenny Talia's mother, a Lower East Side party girl with wilder stories than Jenny's, Jenny says. She won Lady Bunny's game show.",
+    timeline: [
+      ["1980s", "Wins Lady Bunny's game show"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [],
+  },
+  // Sushi - people pages sweep, living quick pass (Lisa, 21 Dec 2026: "All the way"). Facts from the episodes;
+  // quotes from the episode transcripts. Roll-out (works, videos) to follow.
+  "sushi": {
+    first: "Sushi",
+    story:
+      "A second-wave club kid in Richie Rich's crew, Desi Santiago's comrade and roommate, first in the West Village and then in the club kid triplex in Gramercy.",
+    timeline: [
+      ["1990s", "Lives in the club kid houses on 22nd and 24th Street"],
+      ["1990s", "With the club kids at Club USA and on the trip to Paris"],
+    ],
+    liftedUp: [],
+    rooms: ["Club USA", "The Tunnel"],
+    said: [
+      { episode: "s01e06", who: "Walt Paper", time: "00:29:54", context: "The club kid houses", quote: "Every room had like two club kids living in them: Desi, Aphrodita, Christopher Comp, Sushi, William." },
+    ],
+  },
+  // Viva - people pages sweep, living quick pass (Lisa, 21 Dec 2026: "All the way"). Facts from Wikipedia "Janet Susan Mary Hoffmann" (read 21 Dec 2026) and the episodes;
+  // quotes from the episode transcripts. Roll-out (works, videos) to follow.
+  "viva": {
+    first: "Viva",
+    story:
+      "The Warhol superstar of the 1960s, a model and painter before she joined the Factory. Jayne County played a character based on her in Pork, which she did not like, and she sat in the front pew at Andy Warhol's memorial.",
+    timeline: [
+      ["1938", "Born in Syracuse, New York, on 23 August"],
+      ["1960s", "Warhol superstar, in Bike Boy, Nude Restaurant and Lonesome Cowboys"],
+      ["1971", "Jayne County plays a character based on her in Pork"],
+      ["1987", "In the front pew at Andy Warhol's memorial"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [
+      { episode: "s02e02", who: "Jayne County", time: "00:25:39", context: "Pork", quote: "And Viva was really mad at me because I was playing a character based on Viva." },
+    ],
+  },
+  // Cesar Valentino - people pages sweep, living quick pass (Lisa, 21 Dec 2026: "All the way"). Facts from the episodes;
+  // quotes from the episode transcripts. Roll-out (works, videos) to follow.
+  "cesar-valentino": {
+    first: "Cesar",
+    story:
+      "A ballroom dancer from the House of Lamour, later house father in the House of Magnifique. He pulled Michelle Visage onto the floor for her first ball, and brought Walt Paper into the House of Lamour after they met dancing at the Limelight.",
+    timeline: [
+      ["1980s", "House father in the House of Magnifique"],
+      ["1990s", "Dances at the Limelight and brings Walt Paper into the House of Lamour"],
+    ],
+    liftedUp: [],
+    rooms: ["Limelight", "House of Magnifique"],
+    said: [
+      { episode: "s01e06", who: "Walt Paper", time: "00:42:38", context: "Dancing at the Limelight", quote: "I met the kids from the House of Lamour and like Cesar, who now goes by Cesar Valentino, and we connected through dance." },
+    ],
+  },
+  // Myra Lewis (Princess Myra) - people pages sweep, living quick pass (Lisa, 21 Dec 2026: "All the way"). Facts from the episodes;
+  // quotes from the episode transcripts. Roll-out (works, videos) to follow.
+  "myra-lewis": {
+    first: "Myra",
+    story:
+      "Princess Myra, Patricia Field's right hand and the fearless mistress of ceremonies of the Grand Street ball, who made a documentary about it.",
+    timeline: [
+      ["1980s", "MC of the Patricia Field ball on Grand Street"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    also: { heading: "Worked with", names: ["Patricia Field"] },
+    said: [
+      { episode: "s03e01", who: "Patricia Field", time: "00:36:36", context: "The ball", quote: "Do you remember Myra, who was, like, the mistress of ceremonies?" },
+    ],
+  },
+  // Katy K - people pages sweep, living quick pass (Lisa, 21 Dec 2026: "All the way"). Facts from the episodes;
+  // quotes from the episode transcripts. Roll-out (works, videos) to follow.
+  "katy-k": {
+    first: "Katy",
+    story:
+      "A fashion designer and fellow Ta Ta with April Palmieri, whose rockabilly style started John Sex on his pompadour, April says. April thinks the show should have her on.",
+    timeline: [
+      ["1980s", "One of the Bodacious Ta Ta's"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [],
+  },
+  // Stanley Strychacki - people pages sweep, living quick pass (Lisa, 21 Dec 2026: "All the way"). Facts from the episodes;
+  // quotes from the episode transcripts. Roll-out (works, videos) to follow.
+  "stanley-strychacki": {
+    first: "Stanley",
+    story:
+      "The organiser at the Polish church on St. Mark's Place who ran Club 57 in its basement and booked Irving Plaza. Ann Magnuson got to know him there; he later wrote a book about how Club 57 began.",
+    timeline: [
+      ["1978", "Runs Club 57 at 57 St. Mark's Place"],
+      ["1970s", "Books Irving Plaza with other Polish organisers"],
+    ],
+    liftedUp: [],
+    rooms: ["Club 57", "Irving Plaza"],
+    said: [
+      { episode: "s04e10", who: "Ann Magnuson", time: "00:34:16", context: "Club 57", quote: "It was always back to Stanley, Stanley, Stanley. So everybody got to know him, and he was the one who already had Club 57 on 57 St. Mark's Place." },
+    ],
+  },
+  // Stewart Copeland - people pages sweep, living quick pass (Lisa, 21 Dec 2026: "All the way"). Facts from Wikipedia "Stewart Armstrong Copeland" (read 21 Dec 2026) and the episodes;
+  // quotes from the episode transcripts. Roll-out (works, videos) to follow.
+  "stewart-copeland": {
+    first: "Stewart",
+    story:
+      "The drummer of the Police. He played drums for Cherry Vanilla in London, with Sting on bass, before the Police took off.",
+    timeline: [
+      ["1952", "Born in Alexandria, Virginia, on 16 July"],
+      ["1977", "Founds the Police; backs Cherry Vanilla in London with Sting"],
+      ["1983", "Synchronicity"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [
+      { episode: "s03e05", who: "James St. James", time: "01:11:07", context: "Cherry's band", quote: "Your backup people was Sting and Stewart Copeland." },
+    ],
+  },
+  // DJ Andy Anderson - people pages sweep, living quick pass (Lisa, 21 Dec 2026: "All the way"). Facts from the episodes;
+  // quotes from the episode transcripts. Roll-out (works, videos) to follow.
+  "dj-andy-anderson": {
+    first: "Andy",
+    story:
+      "A DJ on the 80s scene, who judged Rudolf Piper's Filthy Mouth contest with James St. James and Michael Musto, and DJed upstairs at the Roxy on Saturdays. He spotted Trey Speegle across a room, which is how James met Trey.",
+    timeline: [
+      ["1980s", "Judge at the Filthy Mouth contest"],
+      ["1980s", "Show at Danceteria, with James blowing up balloons"],
+      ["1990s", "DJ in the Roxy's top room on Saturdays"],
+    ],
+    liftedUp: [],
+    rooms: ["Roxy", "Danceteria", "Limelight"],
+    said: [
+      { episode: "s04e07", who: "James St. James", time: "00:19:28", context: "How James met Trey", quote: "I was out on a date with Andy Anderson and Andy saw you from across the room and whispered, Oh my God, that's the cover boy from Straight to Hell." },
+    ],
+  },
+  // Vito Bruno - people pages sweep, living quick pass (Lisa, 21 Dec 2026: "All the way"). Facts from the episodes;
+  // quotes from the episode transcripts. Roll-out (works, videos) to follow.
+  "vito-bruno": {
+    first: "Vito",
+    story:
+      "The AM/PM promoter who pioneered the outlaw parties, on a sanitation pier and on the Williamsburg Bridge, and wanted to open a club on a barge. Christina Visca says he went into politics.",
+    timeline: [
+      ["1980s", "Runs AM/PM and Pizza a Go Go"],
+      ["1985", "The outlaw party on the Williamsburg Bridge"],
+    ],
+    liftedUp: [],
+    rooms: ["Outlaw parties"],
+    said: [
+      { episode: "s01e02", who: "James St. James", time: "00:13:47", context: "Outlaw parties", quote: "Remember Vito Bruno who did all those wonderful outlaw parties? He was gonna open a club on a barge." },
+      { episode: "s06e02", who: "Christina Visca", time: "00:51:52", context: "Later", quote: "He's a politician now. I ran into Vito in Brooklyn maybe 10, 12 years ago." },
+    ],
+  },
+  // Bobby Trendy - people pages sweep, living quick pass (Lisa, 21 Dec 2026: "All the way"). Facts from Wikipedia "Raymond John Muro" (read 21 Dec 2026) and the episodes;
+  // quotes from the episode transcripts. Roll-out (works, videos) to follow.
+  "bobby-trendy": {
+    first: "Bobby",
+    story:
+      "Raymond John Muro, the Los Angeles interior decorator and designer who became a reality-TV personality. Raja remembers him as the leader of the pack at Marilyn's in Los Angeles, more glamorous than the goth crowd.",
+    timeline: [
+      ["1990s", "Leader of the pack at Marilyn's in Los Angeles, as Raja remembers"],
+      ["2002", "Reality TV, as a decorator"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [],
+  },
+  // Bobby Bradley - people pages sweep, living quick pass (Lisa, 21 Dec 2026: "All the way"). Facts from the episodes;
+  // quotes from the episode transcripts. Roll-out (works, videos) to follow.
+  "bobby-bradley": {
+    first: "Bobby",
+    story:
+      "One of the founders of the Pyramid Club, who ran it with Brian Butterick, and lived with Sister Dimension in the hosts' building on Ninth Street.",
+    timeline: [
+      ["1980s", "Founds and runs the Pyramid Club with Brian Butterick"],
+    ],
+    liftedUp: [],
+    rooms: ["Pyramid Club"],
+    said: [
+      { episode: "s04e07", who: "Trey Speegle", time: "00:17:47", context: "The Pyramid", quote: "I was friends with Bobby Bradley and with Brian Butterick. They were the managers and they ran the Pyramid." },
+    ],
+  },
+  // La Copia (as heard) - people pages sweep, living quick pass (Lisa, 21 Dec 2026: "All the way"). Facts from the episodes;
+  // quotes from the episode transcripts. Roll-out (works, videos) to follow.
+  "la-copia": {
+    first: "La Copia",
+    story:
+      "The East Village label where Sally Randall got her outfits. Connie Fleming did its fashion shows, and James St. James passed his old La Copia things on to Christopher Comp.",
+    timeline: [
+      ["1980s", "Dresses Sally Randall; Connie Fleming walks its shows"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [
+      { episode: "s06e06", who: "James St. James", time: "00:03:05", context: "Sally's look", quote: "We would go to La Copia, that's where she got her outfits." },
+    ],
+  },
+  // Tony Zanetta - people pages sweep, living quick pass (Lisa, 21 Dec 2026: "All the way"). Facts from the episodes;
+  // quotes from the episode transcripts. Roll-out (works, videos) to follow.
+  "tony-zanetta": {
+    first: "Tony",
+    story:
+      "The actor who played Andy Warhol in Pork, was in World with Cherry Vanilla and Jayne County, and then worked at MainMan for David Bowie. Cherry says he has the better memory.",
+    timeline: [
+      ["1971", "Plays Andy Warhol in Pork"],
+      ["1970s", "At MainMan, David Bowie's management"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [
+      { episode: "s02e10", who: "Brian Belovitch", time: "01:07:13", context: "The documentary", quote: "My friend Tony Zanetta, who was a Warhol, you know, old Warhol person, came to the screening of our documentary." },
+    ],
+  },
+  // Miss Shannon - people pages sweep, living quick pass (Lisa, 21 Dec 2026: "All the way"). Facts from the episodes;
+  // quotes from the episode transcripts. Roll-out (works, videos) to follow.
+  "miss-shannon": {
+    first: "Shannon",
+    story:
+      "The first Miss Boy Bar, and with Matthew Kasten a master hairdresser who did the make-up for the shows. Miss Guy calls her the most beautiful thing Guy had ever seen.",
+    timeline: [
+      ["1980s", "Crowned the first Miss Boy Bar"],
+    ],
+    liftedUp: [],
+    rooms: ["Boy Bar"],
+    said: [
+      { episode: "s02e05", who: "Connie Fleming", time: "00:15:45", context: "Miss Boy Bar", quote: "The first Miss Boy Bar, Shannon won." },
+    ],
+  },
+  // Rebecca Weinberg - people pages sweep, living quick pass (Lisa, 21 Dec 2026: "All the way"). Facts from the episodes;
+  // quotes from the episode transcripts. Roll-out (works, videos) to follow.
+  "rebecca-weinberg": {
+    first: "Rebecca",
+    story:
+      "A go-go dancer from Atlanta who became a stylist, Patricia Field's partner of ten years and her partner styling Sex and the City. They met at Larry Tee's Love Machine, and she rode in as Lady Godiva at Red Zone.",
+    timeline: [
+      ["1980s", "Meets Patricia Field at Larry Tee's Love Machine"],
+      ["1998", "Styles Sex and the City with Patricia Field"],
+    ],
+    liftedUp: [],
+    rooms: ["Red Zone", "Love Machine"],
+    said: [
+      { episode: "s03e01", who: "James St. James", time: "00:25:27", context: "Rebecca", quote: "Let's talk a little bit about Rebecca Weinberg. You met her at Larry Tee's Love Machine." },
+    ],
+  },
+  // Jimmy Page - people pages sweep, living quick pass (Lisa, 21 Dec 2026: "All the way"). Facts from Wikipedia "James Patrick Page" (read 21 Dec 2026) and the episodes;
+  // quotes from the episode transcripts. Roll-out (works, videos) to follow.
+  "jimmy-page": {
+    first: "Jimmy",
+    story:
+      "The guitarist and founder of Led Zeppelin. Bebe Buell met him in Los Angeles in 1974 and flew back to New York with the band; Dustin Pittman saw him at Nobody's.",
+    timeline: [
+      ["1944", "Born in Heston, Middlesex, on 9 January"],
+      ["1968", "Founds Led Zeppelin"],
+      ["1974", "Meets Bebe Buell at the Riot House in Los Angeles"],
+    ],
+    liftedUp: [],
+    rooms: ["Nobody's"],
+    said: [],
+  },
+  // Mavis - people pages sweep, living quick pass (Lisa, 21 Dec 2026: "All the way"). Facts from the episodes;
+  // quotes from the episode transcripts. Roll-out (works, videos) to follow.
+  "mavis": {
+    first: "Mavis",
+    story:
+      "The friend whose couch was the after-hours home of Jenny Talia, James St. James and the club kids in what they call the Mavis Freeze days.",
+    timeline: [
+      ["1990s", "The Mavis Freeze days"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [
+      { episode: "s02e07", who: "James St. James", time: "00:30:18", context: "After hours", quote: "Let's talk a little bit about the Mavis Freeze days." },
+    ],
+  },
+  // Richie, Nora's Boston friend - people pages sweep, living quick pass (Lisa, 21 Dec 2026: "All the way"). Facts from the episodes;
+  // quotes from the episode transcripts. Roll-out (works, videos) to follow.
+  "richie-nora-s-boston-friend": {
+    first: "Richie",
+    story:
+      "Nora Burns's friend from the Boston clubs, ahead of his time with punk-rock drag. He moved to New York first and had a wild crowd waiting for her, and her diaries are full of their nights out.",
+    timeline: [
+      ["1970s", "In the Boston clubs with Nora Burns"],
+      ["1980s", "Moves to New York ahead of Nora"],
+    ],
+    liftedUp: [],
+    rooms: ["Studio 54", "Xenon"],
+    said: [],
+  },
+  // Aphrodita - people pages sweep, living quick pass (Lisa, 21 Dec 2026: "All the way"). Facts from the episodes;
+  // quotes from the episode transcripts. Roll-out (works, videos) to follow.
+  "aphrodita": {
+    first: "Aphrodita",
+    story:
+      "One of the original Tunnel club kids. She shared bunk beds with Desi Santiago in the club kid triplex in Gramercy, and Richie Rich puts her in his top ten.",
+    timeline: [
+      ["1990s", "Club kid at the Tunnel; lives in the club kid house on 24th Street"],
+    ],
+    liftedUp: [],
+    rooms: ["The Tunnel"],
+    said: [
+      { episode: "s06e09", who: "Desi Santiago", time: "00:18:00", context: "The triplex", quote: "We had a triplex. It was me and Aphrodita sharing bunk beds." },
+    ],
+  },
+  // Brooke Shields - people pages sweep, living quick pass (Lisa, 21 Dec 2026: "All the way"). Facts from Wikipedia "Brooke Christa Shields" (read 21 Dec 2026) and the episodes;
+  // quotes from the episode transcripts. Roll-out (works, videos) to follow.
+  "brooke-shields": {
+    first: "Brooke",
+    story:
+      "The actor and model who began modelling as a baby and starred in Pretty Baby and The Blue Lagoon. She was at Studio 54's opening, and James St. James let her straight in at the opening of The World.",
+    timeline: [
+      ["1965", "Born in New York City on 31 May"],
+      ["1977", "At Studio 54's opening night"],
+      ["1980", "The Blue Lagoon and the Calvin Klein jeans ads"],
+      ["1990s", "Suddenly Susan"],
+    ],
+    liftedUp: [],
+    rooms: ["Studio 54", "The World"],
+    said: [],
+  },
+  // Perfidia - people pages sweep, living quick pass (Lisa, 21 Dec 2026: "All the way"). Facts from the episodes;
+  // quotes from the episode transcripts. Roll-out (works, videos) to follow.
+  "perfidia": {
+    first: "Perfidia",
+    story:
+      "The second Miss Boy Bar, who came to New York from Los Angeles. She dressed and coached Zaldy for Miss Boy Bar and lived across the hall from James St. James on Thompson Street.",
+    timeline: [
+      ["1980s", "Moves from Los Angeles to New York; wins the second Miss Boy Bar"],
+      ["1980s", "Works at Patricia Field's wig and make-up bar"],
+    ],
+    liftedUp: [],
+    rooms: ["Boy Bar", "Patricia Field store, 8th Street"],
+    said: [
+      { episode: "s02e05", who: "Connie Fleming", time: "00:15:45", context: "Miss Boy Bar", quote: "Second Miss Boy Bar, Perfidia, had moved to town from LA." },
+    ],
+  },
+  // Princess Deondra - people pages sweep, living quick pass (Lisa, 21 Dec 2026: "All the way"). Facts from the episodes;
+  // quotes from the episode transcripts. Roll-out (works, videos) to follow.
+  "princess-deondra": {
+    first: "Deondra",
+    story:
+      "A Boy Bar beauty who hosted the House of Ecstasy ball at Red Zone. She introduced Connie Fleming to Tracey Africa.",
+    timeline: [
+      ["1980s", "One of the Boy Bar beauties"],
+      ["1980s", "Hosts the House of Ecstasy ball at Red Zone"],
+    ],
+    liftedUp: [],
+    rooms: ["Boy Bar", "Red Zone"],
+    said: [
+      { episode: "s02e05", who: "James St. James", time: "00:15:21", context: "Boy Bar beauties", quote: "There was Cody. There was Princess Deondra." },
+    ],
+  },
+  // Beauregard Houston-Montgomery - people pages sweep, living quick pass (Lisa, 21 Dec 2026: "All the way"). Facts from Wikipedia "Beauregard Houston-Montgomery" (read 21 Dec 2026) and the episodes;
+  // quotes from the episode transcripts. Roll-out (works, videos) to follow.
+  "beauregard-houston-montgomery": {
+    first: "Beauregard",
+    story:
+      "The doll collector, socialite, photographer and journalist, once a contributing editor at Details. Moby met him with Michael Musto and felt he was meeting New York royalty in the flesh.",
+    timeline: [
+      ["1980s", "Contributing editor at Details"],
+      ["1980s", "On Oprah with James St. James and Sally Randall"],
+    ],
+    liftedUp: [],
+    rooms: ["Details"],
+    said: [
+      { episode: "s01e09", who: "Moby", time: "00:52:20", context: "Meeting him", quote: "I met the two of them. I was like, how am I even able to talk to them? This is New York royalty in the flesh." },
+    ],
+  },
+  // Hapi Phace - people pages sweep, living quick pass (Lisa, 21 Dec 2026: "All the way"). Facts from the episodes;
+  // quotes from the episode transcripts. Roll-out (works, videos) to follow.
+  "hapi-phace": {
+    first: "Hapi",
+    story:
+      "A Pyramid Club drag queen, Tabboo!'s roommate in the mid-80s and one of the movers and shakers Linda Simpson met there.",
+    timeline: [
+      ["1980s", "Performs at the Pyramid Club; shares a flat with Tabboo!"],
+    ],
+    liftedUp: [],
+    rooms: ["Pyramid Club"],
+    said: [
+      { episode: "s02e09", who: "Linda Simpson", time: "00:10:28", context: "The Pyramid crowd", quote: "Tabboo! and Hapi Phace, they were roommates at the time." },
+    ],
+  },
+  // Carmen D'Alessio - people pages sweep, living quick pass (Lisa, 21 Dec 2026: "All the way"). Facts from the episodes;
+  // quotes from the episode transcripts. Roll-out (works, videos) to follow.
+  "carmen-d-alessio": {
+    first: "Carmen",
+    story:
+      "The promoter of Studio 54's early nights. Brian Belovitch knocked on Studio 54's door one afternoon and asked for her until she came, and Joey Arias remembers her shopping at Fiorucci with Steve Rubell.",
+    timeline: [
+      ["1977", "Studio 54 opens"],
+    ],
+    liftedUp: [],
+    rooms: ["Studio 54", "Fiorucci"],
+    said: [
+      { episode: "s01e10", who: "Joey Arias", time: "00:57:19", context: "Fiorucci", quote: "Carmen D'Alessio and Steve Rubell used to come shopping." },
+    ],
+  },
+  // Daphne's mother - people pages sweep, living quick pass (Lisa, 21 Dec 2026: "All the way"). Facts from the episodes;
+  // quotes from the episode transcripts. Roll-out (works, videos) to follow.
+  "daphne-s-mother": {
+    first: "Daphne's mother",
+    story:
+      "Daphne Guinness's mother, who grew up between Paris and Cadaqués and bought the old church there on Salvador Dalí's advice.",
+    timeline: [
+      ["1940s", "Grows up between Paris and Cadaqués"],
+    ],
+    liftedUp: [],
+    rooms: ["Cadaqués"],
+    said: [
+      { episode: "s04e01", who: "Daphne Guinness", time: "00:16:40", context: "Cadaqués", quote: "My mother, she actually grew up there, she grew up between Paris and Cadaqués." },
+    ],
+  },
+  // Keith McNally - people pages sweep, living quick pass (Lisa, 21 Dec 2026: "All the way"). Facts from Wikipedia "Keith McNally" (read 21 Dec 2026) and the episodes;
+  // quotes from the episode transcripts. Roll-out (works, videos) to follow.
+  "keith-mcnally": {
+    first: "Keith",
+    story:
+      "The London-born New York restaurateur of the Odeon, Balthazar and Pastis. He and his wife Lynn Wagenknecht asked Nell Campbell to open a nightclub with them, and Nell's was born.",
+    timeline: [
+      ["1951", "Born in Bethnal Green, London"],
+      ["1980", "Opens the Odeon with Lynn Wagenknecht"],
+      ["1986", "Opens Nell's with Nell Campbell and Lynn Wagenknecht"],
+      ["1997", "Opens Balthazar"],
+    ],
+    liftedUp: [],
+    rooms: ["Nell's", "Odeon", "Cafe Luxembourg"],
+    said: [
+      { episode: "s05e01", who: "Nell Campbell", time: "00:26:09", context: "The restaurants", quote: "Together they did the Odeon, Cafe Luxembourg." },
+    ],
+  },
+  // Liv Tyler - people pages sweep, living quick pass (Lisa, 21 Dec 2026: "All the way"). Facts from Wikipedia "Liv Rundgren Tyler" (read 21 Dec 2026) and the episodes;
+  // quotes from the episode transcripts. Roll-out (works, videos) to follow.
+  "liv-tyler": {
+    first: "Liv",
+    story:
+      "The actor of Empire Records, Armageddon and The Lord of the Rings, and Bebe Buell's daughter. Bebe raised her and managed her early career.",
+    timeline: [
+      ["1977", "Born in New York City on 1 July"],
+      ["1995", "Empire Records"],
+      ["2001", "Arwen in The Lord of the Rings"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [],
+  },
+  // Michael Hall (press agent) - people pages sweep, living quick pass (Lisa, 21 Dec 2026: "All the way"). Facts from the episodes;
+  // quotes from the episode transcripts. Roll-out (works, videos) to follow.
+  "michael-hall": {
+    first: "Mike",
+    story:
+      "An old-time Broadway press agent who by the 80s had become a column planter, getting clients into the gossip columns. Michelangelo Signorile found Mike Hall Associates in the phone book and went to work for him.",
+    timeline: [
+      ["1980s", "Mike Hall Associates hires Michelangelo Signorile"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [
+      { episode: "s02e08", who: "James St. James", time: "00:09:27", context: "Mike Hall", quote: "Then you went on to Mike Hall. And I want to sort of talk about Mike Hall a little bit because it's fascinating 80s." },
+    ],
+  },
+  // Noni (Dianne's mother) - people pages sweep, living quick pass (Lisa, 21 Dec 2026: "All the way"). Facts from the episodes;
+  // quotes from the episode transcripts. Roll-out (works, videos) to follow.
+  "noni": {
+    first: "Noni",
+    story:
+      "Dianne Brill's mother, raised in Havana, and a big influence on Dianne's graciousness.",
+    timeline: [
+      ["1960s", "Throws luaus in the back yard for Dianne's family"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [],
+  },
+  // Ron Nyswaner - people pages sweep, living quick pass (Lisa, 21 Dec 2026: "All the way"). Facts from Wikipedia "Ronald L. Nyswaner" (read 21 Dec 2026) and the episodes;
+  // quotes from the episode transcripts. Roll-out (works, videos) to follow.
+  "ron-nyswaner": {
+    first: "Ron",
+    story:
+      "The screenwriter of the 1993 AIDS drama with Tom Hanks and Denzel Washington. Susan Seidelman found him by phoning Columbia's screenwriting department, and he helped her with the dialogue on Smithereens.",
+    timeline: [
+      ["1956", "Born in Clarksville, Pennsylvania, on 5 October"],
+      ["1982", "Helps Susan Seidelman with Smithereens"],
+      ["1993", "Nominated for an Oscar for his screenplay of the Tom Hanks AIDS drama"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [
+      { episode: "s04e09", who: "Susan Seidelman", time: "00:25:47", context: "Smithereens", quote: "I brought Ron in to kind of help me on Smithereens with some of the dialogue." },
+    ],
+  },
+  // Roseanne Barr - people pages sweep, living quick pass (Lisa, 21 Dec 2026: "All the way"). Facts from Wikipedia "Roseanne Cherrie Barr" (read 21 Dec 2026) and the episodes;
+  // quotes from the episode transcripts. Roll-out (works, videos) to follow.
+  "roseanne-barr": {
+    first: "Roseanne",
+    story:
+      "The comedian and star of Roseanne. Susan Seidelman cast her as the downtrodden housewife against Meryl Streep in She-Devil.",
+    timeline: [
+      ["1952", "Born in Salt Lake City on 3 November"],
+      ["1988", "Roseanne begins on ABC"],
+      ["1989", "She-Devil, directed by Susan Seidelman"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [],
+  },
+  // Tony Senecal - people pages sweep, living quick pass (Lisa, 21 Dec 2026: "All the way"). Facts from the episodes;
+  // quotes from the episode transcripts. Roll-out (works, videos) to follow.
+  "tony-senecal": {
+    first: "Tony",
+    story:
+      "Lincoln Palsgrove IV's door partner for years at the Roxy. In 1990 the New York Post put their picture on its cover story Bring On the Night, Lincoln says.",
+    timeline: [
+      ["1990", "On the New York Post cover story Bring On the Night"],
+    ],
+    liftedUp: [],
+    rooms: ["Roxy"],
+    said: [
+      { episode: "s06e06", who: "Lincoln Palsgrove IV", time: "00:06:43", context: "The door", quote: "We were for years at the Roxy." },
+    ],
+  },
 };
