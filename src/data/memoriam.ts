@@ -2053,7 +2053,16 @@ export const MEMORIAM: Record<string, Memoriam> = {
     videos: [
       { id: "xOymRzA6I_o", title: "Roy Cohn | 60 Minutes Archive" },
       { id: "lTrHL7Vo_SQ", title: "Where's My Roy Cohn? (2019 documentary trailer)" },
+      { id: "svUyYzzv6VI", title: "\"Have You No Decency?\", the Army–McCarthy hearings (American Experience, PBS)" },
+      { id: "W4bsQ6nsEZ8", title: "Angels in America (HBO, 2003), trailer" },
+      { id: "oXHj4AYxpvw", title: "Bully. Coward. Victim. The Story of Roy Cohn (HBO), trailer" },
     ],
+    workVideos: {
+      "Army–McCarthy hearings": "svUyYzzv6VI",
+      "Angels in America": "W4bsQ6nsEZ8",
+      "Where's My Roy Cohn?": "lTrHL7Vo_SQ",
+      "Bully. Coward. Victim. The Story of Roy Cohn": "oXHj4AYxpvw",
+    },
   },
   "marilyn-monroe": {
     born: "1926",
@@ -2084,7 +2093,17 @@ export const MEMORIAM: Record<string, Memoriam> = {
     videos: [
       { id: "m9uzW_N01QI", title: "Marilyn Monroe in New York, 1956, and her 1955 radio interview" },
       { id: "H69qXOHVS04", title: "Marilyn Monroe sings Diamonds Are a Girl's Best Friend" },
+      { id: "UgjzHp4TVtk", title: "Sugar Kane in Some Like It Hot (1959)" },
+      { id: "60CM2-mFJWQ", title: "Gentlemen Prefer Blondes (1953), trailer" },
+      { id: "okYdnldx3rc", title: "The Misfits (1961), trailer" },
+      { id: "mqsikkkyy_s", title: "Happy Birthday, Mr. President (1962)" },
     ],
+    workVideos: {
+      "Some Like It Hot": "UgjzHp4TVtk",
+      "Gentlemen Prefer Blondes": "H69qXOHVS04",
+      "The Misfits": "okYdnldx3rc",
+      "Happy Birthday, Mr. President": "mqsikkkyy_s",
+    },
   },
   "lou-reed": {
     born: "1942",
@@ -2114,7 +2133,15 @@ export const MEMORIAM: Record<string, Memoriam> = {
     videos: [
       { id: "oG6fayQBm9w", title: "Walk on the Wild Side" },
       { id: "IeMIWCxHgQk", title: "Lou Reed meets the press (1974)" },
+      { id: "9wxI4KK9ZYo", title: "Perfect Day (1972)" },
+      { id: "ZH96BsL1R3U", title: "Dirty Blvd. (1989)" },
+      { id: "uyZJww8GD14", title: "With John Cale on Sunday Night (1989)" },
     ],
+    workVideos: {
+      "Transformer": "9wxI4KK9ZYo",
+      "New York – Lou Reed": "ZH96BsL1R3U",
+      "Songs for Drella": "uyZJww8GD14",
+    },
   },
   "michael-hutchence": {
     born: "1960",
@@ -2138,7 +2165,17 @@ export const MEMORIAM: Record<string, Memoriam> = {
       { episode: "s05e04", who: "Nick Egan", time: "00:59:54", context: "After the Kick cover", quote: "A strong friendship between myself and Michael. And tragically lost him, you know. The last video they ever did was a video I did with them up in San Francisco, for Searching." },
       { episode: "s05e04", who: "James St. James", time: "00:56:54", context: "James on Michael on camera", quote: "The way Michael moved, though. The way he slithered like a snake the minute the camera went on him, it's hard not to realize what a star he is." },
     ],
-    videos: [{ id: "5ziLMLpyUlc", title: "Michael Hutchence, a full interview from 1986" }],
+    videos: [
+      { id: "5ziLMLpyUlc", title: "Michael Hutchence, a full interview from 1986" },
+      { id: "AIBv2GEnXlc", title: "Never Tear Us Apart (INXS, 1988)" },
+      { id: "PTULqzrhBWA", title: "Original Sin (INXS, 1983)" },
+      { id: "8nCdnuolfgo", title: "Dogs in Space (1986), trailer" },
+    ],
+    workVideos: {
+      "Kick": "AIBv2GEnXlc",
+      "INXS": "PTULqzrhBWA",
+      "Dogs in Space": "8nCdnuolfgo",
+    },
   },
   "ray-bourbon": {
     born: "1902",
@@ -2165,7 +2202,13 @@ export const MEMORIAM: Record<string, Memoriam> = {
       { episode: "s04e11", who: "Elyssa Maxx Goodman", time: "00:37:48", context: "Elyssa on Ray's act", quote: "Ray Bourbon is another very interesting person and was, at least at the beginning of their career, performing in drag across the country at different cabarets, places like San Francisco, places like Chicago, places like New York. It was very much a comedy act, and at one point had comedy records, or party records as they were known at the time." },
       { episode: "s04e11", who: "Elyssa Maxx Goodman", time: "00:38:28", context: "What came later", quote: "Ray at one point either transitioned or said they transitioned, and would then make comedy albums with their transition as the butt of the joke. But was a working and established performer for many, many years." },
     ],
-    videos: [{ id: "titaAYupDJQ", title: "Hip Zip Hooray (1933) with Ray Bourbon" }],
+    videos: [
+      { id: "titaAYupDJQ", title: "Hip Zip Hooray (1933) with Ray Bourbon" },
+      { id: "vWsdz3po9oo", title: "Trombone Trixie, a 78 rpm record" },
+    ],
+    workVideos: {
+      "Hip Zip Hooray": "titaAYupDJQ",
+    },
   },
   "diana-mitford": {
     born: "1910",
