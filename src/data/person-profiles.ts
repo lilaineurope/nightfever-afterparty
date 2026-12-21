@@ -5926,6 +5926,62 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
     ],
     workVideos: { "Land of Dreams": "VPhd78ZCMB4" },
   },
+  // Story names without a page, batch 9 (21 Dec 2026, SEO pace: 5 rows, real content only), full roll-out at creation.
+  // Tamra Davis - Wikipedia "Tamra Davis" (read 21 Dec 2026); the 1986 tape from our Radiant Child page. Alive. Videos
+  // oEmbed-checked 21 Dec 2026. Named in our Jean-Michel Basquiat story.
+  "tamra-davis": {
+    story:
+      "The Los Angeles director who filmed Jean-Michel Basquiat talking in 1986 and kept the tape for twenty years; it became her film The Radiant Child in 2010. Before that she made music videos for Sonic Youth, the Bangles and Depeche Mode, and directed Billy Madison.",
+    timeline: [
+      ["1962", "Born in Studio City, California, on 22 January"],
+      ["1986", "Films Jean-Michel Basquiat talking in Los Angeles; her first music videos, for Depeche Mode"],
+      ["1990", "Sonic Youth's Kool Thing"],
+      ["1992", "Guncrazy, her first feature, with Drew Barrymore"],
+      ["1993", "CB4; marries Mike D of the Beastie Boys"],
+      ["1995", "Billy Madison, with Adam Sandler"],
+      ["2002", "Crossroads, with Britney Spears"],
+      ["2010", "Jean-Michel Basquiat: The Radiant Child opens at Sundance"],
+      ["2013", "Produces The Punk Singer"],
+    ],
+    liftedUp: [],
+    rooms: ["Los Angeles"],
+    also: { heading: "Filmed", names: ["Jean-Michel Basquiat"] },
+    said: [],
+    videos: [
+      { id: "9Om2d2CxaQw", title: "Jean-Michel Basquiat: The Radiant Child - trailer (Cineverse)" },
+      { id: "SDTSUwIZdMk", title: "Sonic Youth - Kool Thing, her video", kind: "Music video" },
+      { id: "V2Q40rXJuMU", title: "Billy Madison (1995) - trailer" },
+      { id: "No7hCqynSm0", title: "Tamra Davis on Billy Madison, 25 years later (Yahoo Entertainment)" },
+    ],
+    workVideos: { "Jean-Michel Basquiat: The Radiant Child": "9Om2d2CxaQw", "Sonic Youth – Kool Thing": "SDTSUwIZdMk", "Billy Madison": "V2Q40rXJuMU" },
+  },
+  // Jeffrey Wright - Wikipedia "Jeffrey Wright" (read 21 Dec 2026). Alive. Videos oEmbed-checked 21 Dec 2026. Named in our
+  // Jean-Michel Basquiat story and the Basquiat (1996) page.
+  "jeffrey-wright": {
+    story:
+      "The Washington actor who played Jean-Michel Basquiat in Julian Schnabel's Basquiat in 1996, his first lead. He had won a Tony as Belize in Angels in America on Broadway, and went on to play Felix Leiter for James Bond, Bernard on Westworld and Monk in American Fiction.",
+    timeline: [
+      ["1965", "Born in Washington, D.C., on 7 December"],
+      ["1993", "Belize in Angels in America on Broadway: the Tony for Best Featured Actor"],
+      ["1996", "Jean-Michel Basquiat in Julian Schnabel's Basquiat, his first lead"],
+      ["2001", "Martin Luther King Jr. in HBO's Boycott"],
+      ["2002", "Topdog/Underdog on Broadway"],
+      ["2003", "Belize again in HBO's Angels in America: an Emmy and a Golden Globe"],
+      ["2006", "Felix Leiter in Casino Royale, again in 2008 and 2021"],
+      ["2016", "Bernard Lowe on Westworld, to 2022"],
+      ["2023", "Monk Ellison in American Fiction: an Oscar nomination"],
+    ],
+    liftedUp: [],
+    rooms: ["New York"],
+    also: { heading: "Played", names: ["Jean-Michel Basquiat"] },
+    said: [],
+    videos: [
+      { id: "GsWZyvtX5tU", title: "Basquiat (1996) - trailer (Movieclips)" },
+      { id: "W4bsQ6nsEZ8", title: "Angels in America - 'I Am a Messenger' trailer (HBO)" },
+      { id: "i0MbLCpYJPA", title: "American Fiction - official trailer (Amazon MGM Studios)" },
+    ],
+    workVideos: { "Basquiat (1996 film)": "GsWZyvtX5tU", "Angels in America": "W4bsQ6nsEZ8", "American Fiction": "i0MbLCpYJPA" },
+  },
   // Sister Dimension (Alan Mace) - people pages sweep, living quick pass (Lisa, 21 Dec 2026: "All the way"). Facts from the episodes;
   // quotes from the episode transcripts. Roll-out (works, videos) to follow.
   "sister-dimension": {
