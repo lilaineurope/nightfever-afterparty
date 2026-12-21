@@ -282,7 +282,9 @@ export const SEARCH_TITLES: Record<string, string> = {
   // Jean-Michel Basquiat's page (Lisa, 16 Dec 2026: the Netflix film is out and people will search for the references): the
   // places and the band the film and the guests talk about, instead of "artist, SAMO".
   "jean-michel-basquiat": "Jean-Michel Basquiat: SAMO, Mudd Club, Area & Gray",
-  "new-york-new-wave": "New York/New Wave 1981: Basquiat at P.S. 1",
+  // Search pages, 21 Dec 2026: Bing "exposition new wave 1981 new york" - people search it as an exhibition, a word the
+  // title and snippet never used.
+  "new-york-new-wave": "New York/New Wave 1981: Basquiat's PS1 exhibition",
   "gray-band": "Gray: Basquiat and Michael Holman's band",
   "beat-bop": "Beat Bop (1983): Rammellzee vs. K-Rob, by Basquiat",
   // Search pages, 17 Dec 2026: Diego Cortez's role line did not fit beside his years, so the title read only "in memoriam";
@@ -351,7 +353,7 @@ export const SEARCH_DESCRIPTIONS: Record<string, string> = {
   "glenn-o-brien": "TV Party, Andy Warhol's Interview and Downtown 81, the film he wrote for Jean-Michel Basquiat - later Madonna's Sex and GQ's Style Guy.",
   "gray-band": "the noise band Jean-Michel Basquiat started with Michael Holman in 1979, named after Gray's Anatomy: the Mudd Club, CBGB, Max's, Hurrah.",
   "beat-bop": "Rammellzee vs. K-Rob (1983), produced by Jean-Michel Basquiat on his own label in a sleeve he drew - one of the most valuable rap records.",
-  "new-york-new-wave": "Diego Cortez's 1981 show at P.S. 1 (now MoMA PS1): more than 100 downtown artists, and Jean-Michel Basquiat's first big showing as SAMO.",
+  "new-york-new-wave": "Diego Cortez's 1981 exhibition at P.S. 1, now MoMA PS1: over 100 downtown artists, and Jean-Michel Basquiat's first big showing as SAMO.",
   "diego-cortez": "Mudd Club co-founder and curator of New York/New Wave at MoMA PS1 in 1981, the show that put Jean-Michel Basquiat's paintings on the map.",
   "annina-nosei": "The SoHo dealer who gave Jean-Michel Basquiat her basement as a studio and his first American solo show, at 100 Prince Street in 1982.",
   "kenny-scharf": "Club 57 and Mudd Club painter, Keith Haring's classmate and Jean-Michel Basquiat's friend - he talks in Netflix's 2026 Basquiat film.",

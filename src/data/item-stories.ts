@@ -45,6 +45,52 @@ export type ItemStory = {
 // afterparty guests ... and to all future episodes"): scripts/item-stories-auto.py writes item-stories-auto.json from the
 // work's Wikipedia page and Wikidata credits. A story written here by hand always wins.
 const HAND: Record<string, ItemStory> = {
+  // In memoriam roll-out catch-up, run 3 (Lisa 19 Dec 2026; a work page only with a real story, SEO 20 Dec): works of
+  // In memoriam batch 3. Facts from Wikipedia (each work's own article and the person's); videos checked embeddable
+  // (YouTube oEmbed) on 21 Dec 2026.
+  "gentlemen-prefer-blondes": {
+    intro: "Howard Hawks's 1953 Technicolor musical for 20th Century Fox, from the 1949 Broadway show by Jule Styne and Leo Robin, itself made from Anita Loos's 1925 novel. Marilyn Monroe plays Lorelei Lee and Jane Russell plays her best friend Dorothy Shaw, two showgirls from Little Rock who sail for Paris on an ocean liner, Lorelei with a millionaire's letter of credit and an eye on every diamond on board. Russell had top billing and the bigger pay cheque; Monroe was still on her studio contract. The film made her a star of the first rank. Its big number, Diamonds Are a Girl's Best Friend, staged by Jack Cole with Monroe in William Travilla's pink gown against a red set full of men in tails, became one of the most copied scenes in pop: Madonna restaged it almost shot for shot in her Material Girl video in 1985. On board, Russell sings Ain't There Anyone Here for Love? among the US Olympic team in the ship's gym.",
+    film: { id: "60CM2-mFJWQ", title: "Gentlemen Prefer Blondes (1953) Trailer #1", channel: "Rotten Tomatoes Classic Trailers" },
+    reviews: [],
+    facts: [
+      { label: "Out", value: "July 1953" },
+      { label: "Made by", value: "Howard Hawks, for 20th Century Fox" },
+      { label: "From", value: "The 1949 Broadway musical, after Anita Loos's 1925 novel" },
+      { label: "Big number", value: "Diamonds Are a Girl's Best Friend" },
+    ],
+    inIt: [{ name: "Marilyn Monroe", note: "Lorelei Lee" }, { name: "Jane Russell", note: "Dorothy Shaw" }],
+    since: [],
+    sources: ["Wikipedia: Gentlemen Prefer Blondes (1953 film)", "Wikipedia: Marilyn Monroe", "Wikipedia: Material Girl", "Our Library publications (no reviews or mentions yet)"],
+  },
+  "transformer": {
+    intro: "Lou Reed's second solo album, made in London at Trident Studios in the summer of 1972 and out on RCA that November. David Bowie and his guitarist Mick Ronson produced it, two years after the Velvet Underground had fallen apart, and it gave Reed the hit he had never had. Walk on the Wild Side is a roll call of Andy Warhol's Factory, each verse a portrait: Holly Woodlawn, Candy Darling, Little Joe Dallesandro, Sugar Plum Fairy and Jackie Curtis, over Herbie Flowers's sliding double bass and a closing saxophone by Ronnie Ross, who had once taught the young Bowie. Warhol gave him the idea for Vicious by telling him to write a song with that title. Perfect Day, a quiet song about a day in the park, came back as a BBC charity single in 1997 sung by a long list of stars, and went to number one in Britain. Satellite of Love, Andy's Chest and Make Up are on it too.",
+    film: { id: "9wxI4KK9ZYo", title: "Lou Reed - Perfect Day (Official Audio)", channel: "LouReedVEVO" },
+    reviews: [],
+    facts: [
+      { label: "Out", value: "November 1972, RCA" },
+      { label: "Recorded", value: "Trident Studios, London" },
+      { label: "Produced by", value: "David Bowie and Mick Ronson" },
+      { label: "Songs include", value: "Walk on the Wild Side, Perfect Day, Vicious, Satellite of Love" },
+    ],
+    inItLabel: "Made by",
+    inIt: [{ name: "Lou Reed" }, { name: "David Bowie", note: "produced it" }],
+    since: [],
+    sources: ["Wikipedia: Transformer (Lou Reed album)", "Wikipedia: Walk on the Wild Side", "Wikipedia: Perfect Day (Lou Reed song)", "Wikipedia: Lou Reed", "Our Library publications (no reviews or mentions yet)"],
+  },
+  "dogs-in-space": {
+    intro: "Richard Lowenstein's 1986 film about the 'little band' scene of Melbourne in the late 1970s: a crowded share house in Richmond where musicians, students and drifters sleep, rehearse and throw parties while Skylab falls back to Earth on the television. Michael Hutchence, then the singer of INXS, plays Sam, the lead, a singer in a post-punk band, with Saskia Post as his girlfriend Anna. Lowenstein, who had made music videos for INXS, based the house on one he had lived in himself, and cast many real musicians from the scene. The soundtrack mixes Iggy Pop and Brian Eno with Melbourne bands such as the Boys Next Door, Nick Cave's early group. Hutchence sings Rooms for the Memory, a song by Ollie Olsen, which became his first single away from INXS; the two went on to make the album Max Q together. It was Hutchence's first film role; in 2019 Lowenstein looked back on his friend in the documentary Mystify: Michael Hutchence.",
+    film: { id: "8nCdnuolfgo", title: "Dogs in Space (1986) - Official Trailer", channel: "Richard Lowenstein" },
+    reviews: [],
+    facts: [
+      { label: "Out", value: "1986, Australia" },
+      { label: "Made by", value: "Richard Lowenstein" },
+      { label: "Set in", value: "Richmond, Melbourne, late 1970s" },
+      { label: "Song", value: "Rooms for the Memory, sung by Michael Hutchence" },
+    ],
+    inIt: [{ name: "Michael Hutchence", note: "Sam" }],
+    since: [],
+    sources: ["Wikipedia: Dogs in Space", "Wikipedia: Michael Hutchence", "Wikipedia: Max Q (band)", "Our Library publications (no reviews or mentions yet)"],
+  },
   // Story-name pages batch 8, 20 Dec 2026 (full roll-out at creation, Lisa 19 Dec 2026; rule 6: a work without a page gets
   // one). Facts from Wikipedia (Too Many Girls (film); Ileana Sonnabend; Women Without Men (film); Land of Dreams (2021 film)).
   // Clips oEmbed-checked 20 Dec 2026.
@@ -951,7 +997,7 @@ const HAND: Record<string, ItemStory> = {
   // Diego Cortez's show (Lisa, 16 Dec 2026, Basquiat thread). Wikipedia "New York/New Wave" (read 16 Dec 2026).
   "new-york-new-wave": {
     intro:
-      "Diego Cortez's show at P.S. 1 in Long Island City, now MoMA PS1, from 15 February to 5 April 1981: more than 100 artists, photographers and musicians from downtown on the walls together. It is the show that brought Jean-Michel Basquiat, still signing as SAMO, to the New York art world.",
+      "Diego Cortez's exhibition at P.S. 1 in Long Island City, now MoMA PS1, from 15 February to 5 April 1981: more than 100 artists, photographers and musicians from downtown on the walls together. It is the show that brought Jean-Michel Basquiat, still signing as SAMO, to the New York art world.",
     search: "New York/New Wave (1981): Diego Cortez's P.S. 1 show with Basquiat",
     reviews: [],
     facts: [

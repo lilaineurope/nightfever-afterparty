@@ -10,7 +10,7 @@ import { pageHead } from "../lib/seo";
 test("every thin A–Z card is a real card, never a guest, person page or In memoriam page", () => {
   assert.ok(THIN_PAGES.size > 0);
   for (const path of THIN_PAGES) {
-    const [, kind, a, b] = path.split("/");
+    const [, kind, a = "", b = ""] = path.split("/");
     if (kind === "explore") {
       const e = entityBySlug[a];
       assert.ok(
@@ -24,7 +24,7 @@ test("every thin A–Z card is a real card, never a guest, person page or In mem
       );
     } else if (kind === "library" && (a === "art" || a === "moving-images")) {
       // Art and film pages load pictures, so the plain test runner can't read their lists: only the address shape is checked.
-      assert.ok(/^[a-z0-9-]+$/.test(b ?? ""), `${path}: not a Library page address`);
+      assert.ok(/^[a-z0-9-]+$/.test(b), `${path}: not a Library page address`);
     } else
       assert.fail(`${path}: only A–Z cards and Library art/film pages belong on the thin list`);
   }
@@ -35,7 +35,7 @@ test("a thin page says noindex, other pages don't", () => {
     pageHead({ path, title: "t", description: "d" }).meta.find(
       (m) => "name" in m && m.name === "robots",
     );
-  const [first] = THIN_PAGES;
+  const first = [...THIN_PAGES][0] ?? "";
   assert.equal((robots(first) as { content: string } | undefined)?.content, "noindex, follow");
   assert.equal(robots("/explore/peppo-vanini"), undefined);
 });
