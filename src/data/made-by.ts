@@ -727,6 +727,12 @@ for (const [who, work, role, year] of RUN_STORY_19DEC) (MADE_BY[work] ??= []).pu
 (MADE_BY["The World"] ??= []).push(place("Arthur Weinstein", "Ran it"));
 (MADE_BY["The Beatles"] ??= []).push(m("John Lennon", "Founded it; wrote and sang with Paul McCartney", 1960));
 
+// In memoriam roll-out catch-up, run 3 (Lisa 19 Dec 2026): work of In memoriam batch 3 on cards that already exist.
+// Wikipedia (Marilyn Monroe: Sugar Kane in Some Like It Hot, 1959; Michael Hutchence: INXS's singer from 1977, Kick 1987).
+(MADE_BY["Some Like It Hot"] ??= []).push(m("Marilyn Monroe", "Played Sugar Kane", 1959));
+(MADE_BY["INXS"] ??= []).push(m("Michael Hutchence", "Lead singer; wrote most of the songs with Andrew Farriss", 1977));
+(MADE_BY["Kick"] ??= []).push(m("Michael Hutchence", "Sang it; INXS's sixth album", 1987));
+
 // Living people baseline, run 15 Dec 2026 (daily patch): the work these pages tell, as tiles in their work box. Sources:
 // Wikipedia (Kate Moss: Corinne Day's "The 3rd Summer of Love" for The Face, 1990, at 16; Calvin Klein from 1992, first with
 // Mark Wahlberg; 30 British Vogue covers. Tracey Norman (Tracey Africa): Irving Penn for Vogue Italia, 1975; the Clairol Born
@@ -1048,6 +1054,35 @@ export type OtherWork = {
 };
 
 export const OTHER_WORKS: Record<string, OtherWork[]> = {
+  // In memoriam roll-out catch-up, run 3 (Lisa 19 Dec 2026; SEO pace 20 Dec: a work page only with a real story):
+  // sourced works of In memoriam batch 3. Wikipedia (each work's own article and the person's).
+  "Roy Cohn": [
+    { title: "Army–McCarthy hearings", kind: "TV", role: "Chief counsel to Senator Joseph McCarthy; the hearings ran live on television", year: 1954 },
+    { title: "Angels in America", kind: "Play", role: "About him: Tony Kushner made him a character in his play", year: 1991 },
+    { title: "Where's My Roy Cohn?", kind: "Film", role: "About him: Matt Tyrnauer's documentary", year: 2019 },
+    { title: "Bully. Coward. Victim. The Story of Roy Cohn", kind: "Film", role: "About him: Ivy Meeropol's documentary for HBO", year: 2019 },
+  ],
+  "Marilyn Monroe": [
+    { title: "Gentlemen Prefer Blondes", kind: "Film", role: "Played Lorelei Lee and sang Diamonds Are a Girl's Best Friend", year: 1953, card: "Film" },
+    { title: "The Seven Year Itch", kind: "Film", role: "Played The Girl, over the subway grate", year: 1955 },
+    { title: "The Misfits", kind: "Film", role: "Played Roslyn, written for her by Arthur Miller", year: 1961 },
+    { title: "Happy Birthday, Mr. President", kind: "Event", role: "Sang it to John F. Kennedy at Madison Square Garden", year: 1962 },
+  ],
+  "Lou Reed": [
+    { title: "Transformer", kind: "Music", role: "Wrote and sang it; produced by David Bowie and Mick Ronson", year: 1972, card: "Music" },
+    { title: "New York – Lou Reed", kind: "Music", role: "Wrote and sang it", year: 1989 },
+    { title: "Songs for Drella", kind: "Music", role: "Made it with John Cale, for Andy Warhol", year: 1990 },
+  ],
+  "Michael Hutchence": [
+    { title: "Dogs in Space", kind: "Film", role: "Played Sam, the lead, in Richard Lowenstein's film", year: 1986, card: "Film" },
+    { title: "Max Q", kind: "Music", role: "Made it with Ollie Olsen", year: 1989 },
+  ],
+  "Ray Bourbon": [
+    { title: "Hip Zip Hooray", kind: "Film", role: "In it", year: 1933 },
+    { title: "Boys Will Be Girls", kind: "Play", role: "Starred in it, at Tait's Café in San Francisco", year: 1933 },
+    { title: "Catherine Was Great", kind: "Play", role: "In Mae West's Broadway show", year: 1944 },
+    { title: "Hilarity from Hollywood", kind: "Music", role: "Made it, a record of their act" },
+  ],
   // Story-name pages batch 8, 20 Dec 2026 (full roll-out at creation, Lisa 19 Dec 2026): work their pages name that has no
   // page yet. Facts: Wikipedia (Desi Arnaz; Too Many Girls (film); Ileana Sonnabend; Bruno Bischofberger; Vito Acconci; Dennis
   // Oppenheim; Shirin Neshat; Women Without Men (film); Land of Dreams (2021 film)). Designed covers: no free picture of the real ones.
