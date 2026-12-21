@@ -1156,11 +1156,17 @@ export const MEMORIAM: Record<string, Memoriam> = {
     died: "1991",
     diedLine: "Died 7 June 1991 in New York, aged 39",
     story:
-      "The doorman everyone wanted to know, at Hurrah, the Mudd Club, Danceteria, Studio 54 and Palladium. His roving cabaret No Entiendes gave early stages to Madonna and the Beastie Boys.",
+      "The doorman everyone wanted to know, at Hurrah, the Mudd Club, Danceteria, Studio 54 and Palladium. His roving cabaret No Entiendes gave early stages to Madonna and the Beastie Boys. It began as a show called I Don't Know at the Peppermint Lounge, came back as No Entiendes at Danceteria, and later played the Palladium with the DJ Anita Sarko as his co-host.",
     timeline: [
       ["1952", "Born in East Flatbush, Brooklyn"],
       ["1980s", "On the door at Hurrah, the Mudd Club and Danceteria"],
-      ["1980s", "Runs No Entiendes and introduces Madonna on stage"],
+      // Search pages, 21 Dec 2026 (Bing: three searches for his "No Entiendes" cabaret at positions 3-6). Interview Magazine,
+      // "At Night Was When We Lived" (Underhill: I Don't Know at the Peppermint Lounge, relaunched at Danceteria; photo
+      // caption: Haoui and Anita Sarko on stage at No Entiendes, Palladium, October 1986); Wikipedia "Everybody" (first sung live 18 Dec 1982).
+      ["1980s", "Hosts I Don't Know at the Peppermint Lounge, the forerunner of No Entiendes"],
+      ["1980s", "Relaunches the cabaret as No Entiendes at Danceteria"],
+      ["1982", "On 18 December Madonna sings Everybody live for the first time, at No Entiendes at Danceteria"],
+      ["1986", "No Entiendes at the Palladium, on stage with Anita Sarko"],
       ["1980s", "Doorman at Studio 54 and Palladium, later the Paradise Garage and the Tunnel"],
       ["1980s", "Writes for Details and Paper, and turns up in Downtown 81 and Krush Groove"],
       ["1991", "Panel director of the New Music Seminar. Dies in June, aged 39"],

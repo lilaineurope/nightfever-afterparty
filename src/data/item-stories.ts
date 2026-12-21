@@ -951,7 +951,7 @@ const HAND: Record<string, ItemStory> = {
   // Diego Cortez's show (Lisa, 16 Dec 2026, Basquiat thread). Wikipedia "New York/New Wave" (read 16 Dec 2026).
   "new-york-new-wave": {
     intro:
-      "Diego Cortez's show at P.S. 1 in Long Island City, now MoMA PS1, from 15 February to 5 April 1981: more than 100 artists, photographers and musicians from downtown on the walls together. It is the show that brought Jean-Michel Basquiat, still signing as SAMO, to the New York art world.",
+      "Diego Cortez's exhibition at P.S. 1 in Long Island City, now MoMA PS1, from 15 February to 5 April 1981: more than 100 artists, photographers and musicians from downtown on the walls together. It is the show that brought Jean-Michel Basquiat, still signing as SAMO, to the New York art world.",
     search: "New York/New Wave (1981): Diego Cortez's P.S. 1 show with Basquiat",
     reviews: [],
     facts: [
