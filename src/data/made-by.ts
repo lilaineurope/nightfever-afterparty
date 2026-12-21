@@ -1035,6 +1035,9 @@ const RUN_STORY_20DEC: [string, string, MadeRole, number?][] = [
   ["Jeanine Heriveaux", "Jean-Michel Basquiat (2026 film)", "Made with her and Lisane: the family archive", 2026],
 ];
 for (const [who, work, role, year] of RUN_STORY_20DEC) (MADE_BY[work] ??= []).push(m(who, role, year));
+// Story-name pages batch 9, 21 Dec 2026 (Wikipedia "Tamra Davis", "Jeffrey Wright"; our Radiant Child page).
+(MADE_BY["Jean-Michel Basquiat: The Radiant Child"] ??= []).push(m("Tamra Davis", "Directed and produced it, from her 1986 tape", 2010));
+(MADE_BY["Basquiat (1996 film)"] ??= []).push(m("Jeffrey Wright", "Played Jean-Michel Basquiat, his first lead", 1996));
 (MADE_BY["Palladium"] ??= []).push(place("Thomas Lamb", "Built it as the Academy of Music, a movie palace", 1927));
 (MADE_BY["Madison Square Garden"] ??= []).push(place("Thomas Lamb", "Designed the third Garden", 1925));
 
@@ -1054,6 +1057,19 @@ export type OtherWork = {
 };
 
 export const OTHER_WORKS: Record<string, OtherWork[]> = {
+  // Story-name pages batch 9, 21 Dec 2026: work their pages name that has no page yet. Facts: Wikipedia (Tamra Davis; Jeffrey
+  // Wright). Tiles only, no new work pages (SEO pace, Lisa 20 Dec 2026: a work page needs real text of its own). Designed covers.
+  "Tamra Davis": [
+    { title: "Sonic Youth – Kool Thing", kind: "Music", role: "Directed the video", year: 1990 },
+    { title: "Guncrazy", kind: "Film", role: "Her first feature, with Drew Barrymore", year: 1992 },
+    { title: "Billy Madison", kind: "Film", role: "Directed it, with Adam Sandler", year: 1995 },
+    { title: "Make Me Something Good to Eat", kind: "Book", role: "Her vegetarian cookbook", year: 2009 },
+  ],
+  "Jeffrey Wright": [
+    { title: "Angels in America", kind: "Play", role: "Played Belize on Broadway: a Tony", year: 1993 },
+    { title: "Westworld", kind: "TV", role: "Played Bernard Lowe", year: 2016 },
+    { title: "American Fiction", kind: "Film", role: "Played Monk Ellison: an Oscar nomination", year: 2023 },
+  ],
   // In memoriam roll-out catch-up, run 3 (Lisa 19 Dec 2026; SEO pace 20 Dec: a work page only with a real story):
   // sourced works of In memoriam batch 3. Wikipedia (each work's own article and the person's).
   "Roy Cohn": [

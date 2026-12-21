@@ -263,6 +263,8 @@ export const STORY_PEOPLE = [
   // Batch 8, 20 Dec 2026
   "Desi Arnaz", "Thomas Lamb", "Ileana Sonnabend", "Bruno Bischofberger", "Vito Acconci", "Dennis Oppenheim",
   "Zwi Wasserstein", "Lisane Basquiat", "Jeanine Heriveaux", "Shirin Neshat",
+  // Batch 9, 21 Dec 2026 (SEO pace: real content only)
+  "Tamra Davis", "Jeffrey Wright",
   // Lisa, 16 Dec 2026 (Basquiat thread: "Amina nosei"): Basquiat's first New York dealer, named in his story.
   "Annina Nosei",
   // Basquiat thread, 16 Dec 2026 (Lisa: "check in all people ... mentioned in that documentary"): people the Netflix film
