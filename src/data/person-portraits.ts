@@ -2405,6 +2405,10 @@ import wilsonCruzPhoto from "@/assets/people/wilson-cruz-photo.webp";
 import wilsonCruzPolaroid from "@/assets/people/wilson-cruz-polaroid.webp";
 import shirinNeshatPhoto from "@/assets/people/shirin-neshat-photo.webp";
 import shirinNeshatPolaroid from "@/assets/people/shirin-neshat-polaroid.webp";
+import tamraDavisPhoto from "@/assets/people/tamra-davis-photo.webp";
+import tamraDavisPolaroid from "@/assets/people/tamra-davis-polaroid.webp";
+import jeffreyWrightPhoto from "@/assets/people/jeffrey-wright-photo.webp";
+import jeffreyWrightPolaroid from "@/assets/people/jeffrey-wright-polaroid.webp";
 
 export type PersonPortrait = {
   photo: string;
@@ -3650,4 +3654,6 @@ export const PERSON_PORTRAITS: Record<string, PersonPortrait> = {
   "tim-burton": { photo: timBurtonPhoto, polaroid: timBurtonPolaroid, focus: "30%", credit: "Illustration made with Gemini, not a photo" },
   "wilson-cruz": { photo: wilsonCruzPhoto, polaroid: wilsonCruzPolaroid, focus: "30%", credit: "Illustration made with Gemini, not a photo" },
   "shirin-neshat": { photo: shirinNeshatPhoto, polaroid: shirinNeshatPolaroid, focus: "30%", credit: "Illustration made with Gemini, not a photo" },
+  "tamra-davis": { photo: tamraDavisPhoto, polaroid: tamraDavisPolaroid, focus: "30%", credit: "Illustration made with Gemini, not a photo" },
+  "jeffrey-wright": { photo: jeffreyWrightPhoto, polaroid: jeffreyWrightPolaroid, focus: "30%", credit: "Illustration made with Gemini, not a photo" },
 };
