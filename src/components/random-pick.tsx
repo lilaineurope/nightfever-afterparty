@@ -157,7 +157,13 @@ export function RandomPickBox({ className = "" }: { className?: string }) {
 
   const spinning = state === "spinning";
   return (
-    <section ref={box} aria-labelledby="random-night-heading" className={className}>
+    // data-nosnippet: the box changes on every visit and is the same on every page, so it never goes into a Google snippet.
+    <section
+      ref={box}
+      aria-labelledby="random-night-heading"
+      className={className}
+      data-nosnippet=""
+    >
       {/* Back in the black box with the pink shadow (Lisa, 5 Dec 2026: "random night out should be in a black box again draw
           a pink line around items", then "make the pink box always the same size and fit the items in as much as possible"):
           every pick in an identical pink-edged box, its own object as big as it fits. No intro, no story line, no labels. */}
@@ -171,9 +177,9 @@ export function RandomPickBox({ className = "" }: { className?: string }) {
             if (!p)
               return (
                 <li key={key} className="rn-frame">
-                  <span className="rn-wait" aria-label={q}>
-                    ?
-                  </span>
+                  {/* The "?" is drawn by CSS (.rn-wait::before), so the page text Google reads has no row of "?"s
+                      before the first night is drawn (SEO fix 4, 21 Dec 2026). */}
+                  <span className="rn-wait" aria-label={q} />
                 </li>
               );
             const pick = asPick(p);

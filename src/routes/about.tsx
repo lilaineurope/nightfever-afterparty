@@ -113,6 +113,42 @@ function AboutPage() {
         </div>
       </section>
 
+      {/* How this site is made (SEO fix 3, Lisa 21 Dec 2026, "All five top fixes"): how the pages are made, how facts are
+          checked and how to report a mistake, in plain words. Every page's footer links here (#how-this-site-is-made). */}
+      <section id="how-this-site-is-made" className="scroll-mt-20 px-6 pb-8">
+        <div className="mx-auto max-w-3xl rounded-3xl border border-gold/20 bg-card p-8 sm:p-12">
+          <h2 className="text-2xl font-bold tracking-tight text-cream">How this site is made</h2>
+          <p className="mt-4 leading-relaxed text-muted-foreground">
+            <strong className="text-cream">From my listening notes.</strong> I listen to every episode and write down each
+            name, club, book, film and song the guests bring up, with the minute they say it. That is why the quotes and
+            mentions on the pages carry a time code: press it and you hear the moment on the show.
+          </p>
+          <p className="mt-4 leading-relaxed text-muted-foreground">
+            <strong className="text-cream">Facts are checked, not guessed.</strong> Dates, places and life stories come from
+            sources I can point to: the guests' own words on the show, their books and interviews, encyclopedias, archives and
+            the press of the time. Claude, the AI I build the site with, helps me look things up and write the pages; I decide
+            what goes on them. If no source shows something, it does not go on the page. Nobody is called deceased without a
+            source that says so.
+          </p>
+          <p className="mt-4 leading-relaxed text-muted-foreground">
+            <strong className="text-cream">Pictures.</strong> Photos are free to use, used with the owner's permission or
+            credited to the seller who shows them. Many of the polaroid portraits are made for this site with an AI image tool.
+          </p>
+          <p className="mt-4 leading-relaxed text-muted-foreground">
+            <strong className="text-cream">Spot a mistake?</strong> Every page ends with a suggestion box - write what is
+            wrong and I will fix it. You can also{" "}
+            <Link to="/contact" className={TEXT_LINK}>
+              write to me
+            </Link>{" "}
+            or{" "}
+            <a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer" className={TEXT_LINK}>
+              find me on Instagram
+            </a>
+            .
+          </p>
+        </div>
+      </section>
+
       {/* Fan page note */}
       <section className="px-6 pb-16">
         <div className="mx-auto max-w-3xl rounded-3xl border border-gold/20 bg-card p-8 sm:p-12">

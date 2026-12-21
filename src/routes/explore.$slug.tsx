@@ -9,7 +9,7 @@ import { CardSections, connectionBlocks, SceneTimeline } from "@/components/card
 import { WorkFilm } from "@/components/work-film";
 import { OnTour } from "@/components/on-tour";
 import { OpenToday } from "@/components/open-today";
-import { abs, cardDescription, fitDescription, jsonLd, pageDescription, pageHead, siteTitle, SITE, SITE_NAME } from "@/lib/seo";
+import { abs, cardDescription, fitDescription, jsonLd, pageDescription, pageHead, siteTitle, SITE, SITE_NAME, PAGE_AUTHOR } from "@/lib/seo";
 import { EntityText } from "../components/entity-text";
 import { LpCover, MailCover } from "@/components/media-covers";
 import { postKind } from "@/lib/object-print";
@@ -209,6 +209,7 @@ export const Route = createFileRoute("/explore/$slug")({
           description,
           ...(image !== "/og/explore.jpg" ? { image: abs(image) } : {}),
           isPartOf: { "@type": "WebSite", name: SITE_NAME, url: SITE },
+          author: PAGE_AUTHOR,
           about: thing,
         }),
       ],

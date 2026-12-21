@@ -2679,6 +2679,7 @@ a.jbx-idle { text-decoration: none; }
 .rn-frame.k-fly > a { width: 76%; }
 .rn-frame .nf-35-nm { font-size: 17px; }
 .rn-frame .rn-wait { aspect-ratio: auto; height: 100%; }
+.rn-wait::before { content: "?"; } /* drawn by CSS, not page text (SEO fix 4, 21 Dec 2026) */
 .rn-box .nf-35 { box-shadow: 0 0 0 1px #3d3a36; }
 .rn-spin .rn-frame > a { animation: rn-blur .18s linear infinite; }
 @media (prefers-reduced-motion: reduce) { .rn-spin .rn-frame > a { animation: none; opacity: .6; } }

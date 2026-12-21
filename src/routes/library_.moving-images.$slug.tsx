@@ -669,9 +669,12 @@ function ScreenPage() {
         </nav>
 
         {/* Front page rows (Lisa picked C, 24 Nov 2026: "too much white space around the boxes"): the title across the top,
-            the Jukebox and the team box level beside it, the cast across, then the guests' words and the moments. */}
+            then the guests' words (21 Dec 2026), the Jukebox and the team box level beside it, the cast across. */}
         <div className="scr-c">
           <Head v={v} wide />
+          {/* What the guests said comes right under the title (SEO fix 5, Lisa 21 Dec 2026, "All five top fixes"): the guests'
+              own words are what only this site has, so they lead and the film facts follow. */}
+          <Said v={v} />
           <div className="scr-c-row">
             <BigJukebox v={v} />
             <section className="art-box scr-box" aria-labelledby="scr-involved">
@@ -695,7 +698,6 @@ function ScreenPage() {
             </section>
           )}
           <WhereToWatch v={v} />
-          <Said v={v} className="scr-said-row" />
         </div>
 
         <More v={v} />
