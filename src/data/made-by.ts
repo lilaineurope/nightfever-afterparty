@@ -733,6 +733,13 @@ for (const [who, work, role, year] of RUN_STORY_19DEC) (MADE_BY[work] ??= []).pu
 (MADE_BY["INXS"] ??= []).push(m("Michael Hutchence", "Lead singer; wrote most of the songs with Andrew Farriss", 1977));
 (MADE_BY["Kick"] ??= []).push(m("Michael Hutchence", "Sang it; INXS's sixth album", 1987));
 
+// In memoriam roll-out catch-up, run 4: work of Joan Rivers, Diana Mitford and Gala Dalí on cards that already exist.
+// Wikipedia (Joan Rivers: Fashion Police on E!, 2010-2014; Diana Mitford: The Duchess of Windsor, 1980; Gala Dalí: Dalí
+// bought her the castle of Púbol in 1968, and she is buried there).
+(MADE_BY["Fashion Police"] ??= []).push(m("Joan Rivers", "Hosted it on E!, to 2014", 2010));
+(MADE_BY["The Duchess of Windsor (Diana Mosley)"] ??= []).push(m("Diana Mitford", "Wrote it, about her friend Wallis Simpson", 1980));
+(MADE_BY["Púbol"] ??= []).push(place("Gala Dalí", "Her castle: Dalí bought it for her, and she is buried there", 1968));
+
 // Living people baseline, run 15 Dec 2026 (daily patch): the work these pages tell, as tiles in their work box. Sources:
 // Wikipedia (Kate Moss: Corinne Day's "The 3rd Summer of Love" for The Face, 1990, at 16; Calvin Klein from 1992, first with
 // Mark Wahlberg; 30 British Vogue covers. Tracey Norman (Tracey Africa): Irving Penn for Vogue Italia, 1975; the Clairol Born
@@ -1057,6 +1064,42 @@ export type OtherWork = {
 };
 
 export const OTHER_WORKS: Record<string, OtherWork[]> = {
+  // In memoriam roll-out catch-up, run 4 (Lisa 19 Dec 2026; SEO pace 20 Dec: a work page only with a real story): the work of
+  // Joan Rivers, Quentin Crisp, Diana Mitford, Gala Dalí and Fred Rothbell-Mista. Facts: Wikipedia (Joan Rivers, Rabbit Test
+  // (film), Quentin Crisp, Englishman in New York, Diana Mitford, Gala Dalí) and EV Grieve (5 Mar 2013: the Apocalypse Lounge
+  // on East 3rd Street, 2004-2007). Paintings of Gala are still under copyright, so designed covers.
+  "Joan Rivers": [
+    { title: "Rabbit Test", kind: "Film", role: "Wrote and directed it; Billy Crystal's first film", year: 1978, card: "Film" },
+    { title: "What Becomes a Semi-Legend Most?", kind: "Music", role: "Her comedy album: a Grammy nomination", year: 1983 },
+    { title: "Enter Talking", kind: "Book", role: "Wrote it, her memoir", year: 1986 },
+    { title: "The Late Show Starring Joan Rivers", kind: "TV", role: "Hosted it on Fox", year: 1986 },
+    { title: "Joan Rivers: A Piece of Work", kind: "Film", role: "About her; opened at Sundance", year: 2010 },
+    { title: "Diary of a Mad Diva", kind: "Book", role: "Wrote it; the audiobook won a Grammy after her death", year: 2014 },
+  ],
+  "Quentin Crisp": [
+    { title: "An Evening with Quentin Crisp", kind: "Play", role: "The one-man show, from London to New York", year: 1978 },
+    { title: "How to Become a Virgin", kind: "Book", role: "Wrote it, about the fame The Naked Civil Servant brought", year: 1981 },
+    { title: "Sting – 'Englishman in New York'", kind: "Music", role: "Sting wrote it about Quentin, who is in the video", year: 1987, card: "Music" },
+    { title: "Resident Alien", kind: "Film", role: "Quentin's New York, with Quentin as Quentin", year: 1990 },
+    { title: "Alternative Christmas Message", kind: "TV", role: "Gave Channel 4's first one", year: 1993 },
+    { title: "Resident Alien: The New York Diaries", kind: "Book", role: "Wrote it: the diaries of 1990–94", year: 1996 },
+  ],
+  "Diana Mitford": [
+    { title: "A Life of Contrasts", kind: "Book", role: "Wrote it, her autobiography", year: 1977 },
+    { title: "Loved Ones", kind: "Book", role: "Wrote it: pen portraits of family and friends, Evelyn Waugh among them", year: 1985 },
+    { title: "Evening Standard book reviews", kind: "Column", role: "Its lead book reviewer, in her eighties" },
+    { title: "The Pursuit of Laughter", kind: "Book", role: "Her letters, articles and reviews, collected", year: 2008 },
+  ],
+  "Gala Dalí": [
+    { title: "Gala Éluard", kind: "Art", role: "Max Ernst painted her", year: 1924 },
+    { title: "Portrait of Galarina", kind: "Art", role: "Dalí painted her", year: 1945 },
+    { title: "The Madonna of Port Lligat", kind: "Art", role: "Dalí painted her as the Madonna", year: 1949 },
+    { title: "Galatea of the Spheres", kind: "Art", role: "Dalí painted her face as spheres", year: 1952 },
+  ],
+  "Fred Rothbell-Mista": [
+    { title: "Rocco Primavera and the New Jersey Nightingales", kind: "Music", role: "Sang as Rocco Primavera, with Tish & Snooky" },
+    { title: "Apocalypse Lounge", kind: "Place", role: "Opened it, on East 3rd Street", year: 2004 },
+  ],
   // Story-name pages batch 9, 21 Dec 2026: work their pages name that has no page yet. Facts: Wikipedia (Tamra Davis; Jeffrey
   // Wright). Tiles only, no new work pages (SEO pace, Lisa 20 Dec 2026: a work page needs real text of its own). Designed covers.
   "Tamra Davis": [
