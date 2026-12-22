@@ -123,6 +123,7 @@ export const MEMORIAM: Record<string, Memoriam> = {
       { id: "6dYWe1c3OyU", title: "Gloria Gaynor - I Will Survive (the 1979 video, filmed on Xenon's dance floor)" },
       { id: "fcZMEuytALY", title: "Régine's discotheque, New York" },
     ],
+    playlist: "https://www.youtube.com/playlist?list=PLd67fLFlUa14",
     workVideos: { Xenon: "RNQjstPreJ4" },
     // SEO fix 1 (Lisa, 21 Dec 2026, "All five top fixes"; search pages 22 Dec 2026, peppo vanini 49 impressions in a week, no
     // click): a two-line answer first, then dated facts with one outside source each. His death: Avenue Magazine (Zachary
@@ -2112,6 +2113,7 @@ export const MEMORIAM: Record<string, Memoriam> = {
       { id: "W4bsQ6nsEZ8", title: "Angels in America (HBO, 2003), trailer" },
       { id: "oXHj4AYxpvw", title: "Bully. Coward. Victim. The Story of Roy Cohn (HBO), trailer" },
     ],
+    playlist: "https://www.youtube.com/playlist?list=PLYrThhBXpxzA",
     workVideos: {
       "Army–McCarthy hearings": "svUyYzzv6VI",
       "Angels in America": "W4bsQ6nsEZ8",
@@ -2153,6 +2155,7 @@ export const MEMORIAM: Record<string, Memoriam> = {
       { id: "okYdnldx3rc", title: "The Misfits (1961), trailer" },
       { id: "mqsikkkyy_s", title: "Happy Birthday, Mr. President (1962)" },
     ],
+    playlist: "https://www.youtube.com/playlist?list=PLb982EKQ_zHU",
     workVideos: {
       "Some Like It Hot": "UgjzHp4TVtk",
       "Gentlemen Prefer Blondes": "H69qXOHVS04",
@@ -2192,6 +2195,7 @@ export const MEMORIAM: Record<string, Memoriam> = {
       { id: "ZH96BsL1R3U", title: "Dirty Blvd. (1989)" },
       { id: "uyZJww8GD14", title: "With John Cale on Sunday Night (1989)" },
     ],
+    playlist: "https://www.youtube.com/playlist?list=PLbyt360bJhGc",
     workVideos: {
       "Transformer": "9wxI4KK9ZYo",
       "New York – Lou Reed": "ZH96BsL1R3U",
@@ -2226,6 +2230,7 @@ export const MEMORIAM: Record<string, Memoriam> = {
       { id: "PTULqzrhBWA", title: "Original Sin (INXS, 1983)" },
       { id: "8nCdnuolfgo", title: "Dogs in Space (1986), trailer" },
     ],
+    playlist: "https://www.youtube.com/playlist?list=PLY7ty-56LSXI",
     workVideos: {
       "Kick": "AIBv2GEnXlc",
       "INXS": "PTULqzrhBWA",
@@ -2294,6 +2299,7 @@ export const MEMORIAM: Record<string, Memoriam> = {
       { id: "lzkbouKG830", title: "Diana Mosley interviewed on Good Afternoon (Thames Television)" },
       { id: "us_3hoWfrfQ", title: "Diana Mosley on Wallis Simpson (1980)" },
     ],
+    playlist: "https://www.youtube.com/playlist?list=PLKY1pXOSav6I",
     workVideos: {
       "The Duchess of Windsor (Diana Mosley)": "us_3hoWfrfQ",
     },
@@ -2330,6 +2336,7 @@ export const MEMORIAM: Record<string, Memoriam> = {
       { id: "tEDp8M3gSQk", title: "Rabbit Test (1978), trailer" },
       { id: "eM4zqYR_lKg", title: "Joan Rivers: A Piece of Work (2010), trailer" },
     ],
+    playlist: "https://www.youtube.com/playlist?list=PLOTq_ov0irDg",
     workVideos: {
       "Rabbit Test": "tEDp8M3gSQk",
       "The Late Show Starring Joan Rivers": "MckrtLdSIxs",
@@ -2369,6 +2376,7 @@ export const MEMORIAM: Record<string, Memoriam> = {
       { id: "d27gTrPPAyk", title: "Sting, Englishman in New York (1987)" },
       { id: "auaDgrLzUW0", title: "Resident Alien (1990), excerpts" },
     ],
+    playlist: "https://www.youtube.com/playlist?list=PLRSrjjTuJng8",
     workVideos: {
       "Sting – 'Englishman in New York'": "d27gTrPPAyk",
       "Resident Alien": "auaDgrLzUW0",
@@ -2431,6 +2439,7 @@ export const MEMORIAM: Record<string, Memoriam> = {
       { id: "klkUiEQ4bb0", title: "The strangest love story in the history of art: Gala and Dalí" },
       { id: "lfJjj7pHvQc", title: "Púbol, Gala Dalí's castle" },
     ],
+    playlist: "https://www.youtube.com/playlist?list=PLLKwa2PhzgxA",
     workVideos: {
       "Púbol": "lfJjj7pHvQc",
     },
@@ -5585,6 +5594,7 @@ export const MEMORIAM: Record<string, Memoriam> = {
       { id: "PxnsT6cYDYk", title: "The Foreigner (1978), by Amos Poe" },
       { id: "oXuFKiHX4DA", title: "Amos Poe picks film posters at Posteritati, for MUBI" },
     ],
+    playlist: "https://www.youtube.com/playlist?list=PLQb5kjenfWME",
     workVideos: { "The Blank Generation": "opXVzfgaI8s", "The Foreigner (1978 film)": "PxnsT6cYDYk" },
   },
   // Anne Klein - Wikipedia "Anne Klein (fashion designer)" (read 14 Dec 2026). Named in our Donna Karan story.
@@ -5686,6 +5696,7 @@ export const MEMORIAM: Record<string, Memoriam> = {
       { id: "8_aIhkKlrwk", title: "All That Jazz (1979) - trailer" },
       { id: "DVefT5RYM4A", title: "Bob Fosse on Liza Minnelli, Gwen Verdon and more, with Eileen Prose" },
     ],
+    playlist: "https://www.youtube.com/playlist?list=PLQgl0E6bIONQ",
     workVideos: { "All That Jazz": "8_aIhkKlrwk" },
   },
   // Bob Marley - Wikipedia "Bob Marley" (read 14 Dec 2026); the 1973 Max's shows from our Max's Kansas City Jukebox (source
@@ -5841,6 +5852,7 @@ export const MEMORIAM: Record<string, Memoriam> = {
       { id: "KND8JCBtkbY", title: "The Hustler (1961) - trailer" },
       { id: "IzMpOvKxXdM", title: "Smokey and the Bandit (1977) - trailer" },
     ],
+    playlist: "https://www.youtube.com/playlist?list=PLNaDLveNp2xE",
     workVideos: { "The Hustler (1961 film)": "KND8JCBtkbY", "Smokey and the Bandit": "IzMpOvKxXdM" },
   },
   // Story-name pages batch 4 (daily run 16 Dec 2026). Only Jean Stein is named on the show (Cat Marnell, S03E09); the quote is
@@ -5948,6 +5960,7 @@ export const MEMORIAM: Record<string, Memoriam> = {
       { id: "Pxu85kiqkg0", title: "Kathy Acker at the ICA, London, 1986" },
       { id: "rZAPH7DdxJA", title: "Kathy Acker reads Eat Your Heart Out, San Francisco, 1977 (the Poetry Center)" },
     ],
+    playlist: "https://www.youtube.com/playlist?list=PLB0JQUoMpQX8",
   },
   // Story-name pages batch 5 (daily run 17 Dec 2026). No guest names any of them on the show (all 63 transcripts searched;
   // the "Michael Todd room" the guests talk about is the Palladium room, its own page), so no quote walls.
@@ -6131,6 +6144,7 @@ export const MEMORIAM: Record<string, Memoriam> = {
       { id: "avXG_euFZkA", title: "Television - Marquee Moon, live at CBGB, 18 February 1976" },
       { id: "gDP968V68z0", title: "Tom Verlaine's first interview, BBC, 1977" },
     ],
+    playlist: "https://www.youtube.com/playlist?list=PLfklqInLzsFY",
     workVideos: { "Television – Marquee Moon": "avXG_euFZkA" },
   },
   // Tony Smith - Red Bull Music Academy, "Tony Smith interview" (2019) and DJ History, "Tony Smith walked barefoot through
@@ -6199,6 +6213,7 @@ export const MEMORIAM: Record<string, Memoriam> = {
       { id: "0H7Kqhc5KVQ", title: "Expedition, the WilliWear film of Spring 1986 (Cooper Hewitt)" },
       { id: "Q-fv-pKT4F0", title: "Willi Smith and Nam June Paik, by Paul Tschinkel" },
     ],
+    playlist: "https://www.youtube.com/playlist?list=PLIJpvhKd_OYQ",
     workVideos: { "Expedition (WilliWear film)": "0H7Kqhc5KVQ" },
   },
   // Ed Koch - historic tie-in page (runbook: outside figures). Wikipedia "Ed Koch" (read 19 Dec 2026). Named in our Henry
@@ -12339,6 +12354,7 @@ export const MEMORIAM: Record<string, Memoriam> = {
       { id: "q2_YHVli7bU", title: "Desi Arnaz - Babalu, a 1947 record" },
       { id: "lW0WHc8ZJwo", title: "I Love Lucy - Lucy and Ethel order 700 pounds of beef" },
     ],
+    playlist: "https://www.youtube.com/playlist?list=PLP-RBURXyxVw",
     workVideos: { "Desi Arnaz – Babalu": "q2_YHVli7bU" },
   },
   // Thomas Lamb - historic tie-in page (runbook: outside figures). Wikipedia "Thomas W. Lamb" (read 20 Dec 2026). Named in our
@@ -12392,6 +12408,7 @@ export const MEMORIAM: Record<string, Memoriam> = {
       { id: "hqVsmaZ8AJs", title: "Ileana Sonnabend: An Italian Portrait (Peggy Guggenheim Collection)" },
       { id: "wiUoeL8pTjk", title: "Inside Sonnabend Gallery in the 1970s (Christie's)" },
     ],
+    playlist: "https://www.youtube.com/playlist?list=PLbslXQbDQSQU",
     workVideos: { "Ileana Sonnabend: An Italian Portrait": "hqVsmaZ8AJs" },
   },
   // Bruno Bischofberger - Wikipedia "Bruno Bischofberger" (read 20 Dec 2026); death: Artforum and ArtReview obituaries
@@ -12445,6 +12462,7 @@ export const MEMORIAM: Record<string, Memoriam> = {
       { id: "HAGHz27Flcg", title: "Vito Acconci: Where We Are Now (MoMA Artist Stories)" },
       { id: "B7Bs4hv6Pbg", title: "Vito Acconci, 1988 (Media Burn Archive)" },
     ],
+    playlist: "https://www.youtube.com/playlist?list=PLO7SNydE6jaE",
   },
   // Dennis Oppenheim - Wikipedia "Dennis Oppenheim" (read 20 Dec 2026). Named in our Diego Cortez story (his studio
   // assistant). Video oEmbed-checked 20 Dec 2026.
