@@ -7561,4 +7561,741 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
       { episode: "s02e06", who: "Michael Schmidt", time: "00:54:40", context: "Squeezebox", quote: "Debbie Harry, Marc Almond, Joan Jett, come and play with the queens. And so the club grew in notoriety very quickly." },
     ],
   },
+  // John Malkovich - people pages sweep, living quick pass (Lisa, 21 Dec 2026: "All the way"). Facts from Wikipedia "John Gavin Malkovich" (read 22 Dec 2026) and the episodes;
+  // quotes from the episode transcripts. Roll-out (works, videos) to follow.
+  "john-malkovich": {
+    first: "John",
+    story:
+      "The American actor from the Chicago stage, known for clever, strange and often chilly characters. Susan Seidelman cast him in Making Mr. Right (1987) as both the android and the scientist who built it, and Ann Magnuson played opposite him. James St. James watched it again before Ann's episode and found it funny, well written and very 80s.",
+    timeline: [
+      ["1953", "Born in Christopher, Illinois, on 9 December"],
+      ["1976", "Joins the Steppenwolf Theatre Company in Chicago"],
+      ["1984", "Places in the Heart brings his first Oscar nomination"],
+      ["1987", "Plays the android Ulysses and his maker in Susan Seidelman's Making Mr. Right, with Ann Magnuson"],
+      ["1988", "Dangerous Liaisons"],
+      ["1999", "Being John Malkovich"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [
+      { episode: "s04e09", who: "Susan Seidelman", time: "00:52:49", context: "Casting Making Mr. Right", quote: "I thought of him as a dramatic actor ... But I knew he was really smart." },
+      { episode: "s04e10", who: "James St. James", time: "00:55:12", context: "Watching Making Mr. Right again", quote: "John Malkovich is adorable, but the fashions are so 80s." },
+    ],
+  },
+  // Lil' Kim - people pages sweep, living quick pass (Lisa, 21 Dec 2026: "All the way"). Facts from Wikipedia "Kimberly Denise Jones" (read 22 Dec 2026) and the episodes;
+  // quotes from the episode transcripts. Roll-out (works, videos) to follow.
+  "lil-kim": {
+    first: "Kim",
+    story:
+      "Kimberly Jones, the Brooklyn rapper known as Lil' Kim and the Queen Bee, one of the best-selling women in rap. Peter Gatien remembers her among the stars who played the Tunnel's Sunday hip-hop night, and Michelle Visage remembers her as a guest on The RuPaul Show.",
+    timeline: [
+      ["1974", "Born in New York City on 11 July"],
+      ["1995", "Raps with Junior M.A.F.I.A."],
+      ["1996", "First album, Hard Core"],
+      ["1990s", "Plays the Tunnel's Sunday hip-hop night"],
+      ["1996–98", "A guest on The RuPaul Show"],
+      ["2001", "Lady Marmalade wins a Grammy"],
+    ],
+    liftedUp: [],
+    rooms: ["The Tunnel"],
+    said: [
+      { episode: "s01e04", who: "Peter Gatien", time: "00:53:43", context: "The Tunnel's Sunday nights", quote: "That night lasted for eight, nine years. And everybody from Nas, Lil Kim." },
+      { episode: "s02e01", who: "Michelle Visage", time: "00:46:57", context: "Guests on The RuPaul Show", quote: "Lil Kim was there, like, little freaking Kim. It was like, oh my God, so many people." },
+    ],
+  },
+  // Siouxsie Sioux - people pages sweep, living quick pass (Lisa, 21 Dec 2026: "All the way"). Facts from Wikipedia "Susan Janet Ballion" (read 22 Dec 2026) and the episodes;
+  // quotes from the episode transcripts. Roll-out (works, videos) to follow.
+  "siouxsie-sioux": {
+    first: "Siouxsie",
+    story:
+      "Susan Ballion, the London singer known as Siouxsie Sioux, who fronted Siouxsie and the Banshees from the first punk summer to 1996. Jayne County met her on the London punk circuit and says Siouxsie was a big supporter when she began to transition. Desi Santiago's older brother had pictures of her on his wall.",
+    timeline: [
+      ["1957", "Born in Southwark, London, on 27 May"],
+      ["1976", "Siouxsie and the Banshees play their first show at the 100 Club Punk Special"],
+      ["1978", "Hong Kong Garden"],
+      ["1970s", "Backs Jayne County when she begins to transition in London"],
+      ["1988", "Peek-a-Boo"],
+      ["1991", "Kiss Them for Me reaches the US top 25"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [
+      { episode: "s02e02", who: "Jayne County", time: "00:51:08", context: "Transitioning in London", quote: "When I began to transition and wear makeup out in public as a woman and dressing more feminine ... Siouxsie was a big supporter." },
+    ],
+  },
+  // Basil Twist - people pages sweep, living quick pass (Lisa, 21 Dec 2026: "All the way"). Facts from Wikipedia "Basil Twist" (read 22 Dec 2026) and the episodes;
+  // quotes from the episode transcripts. Roll-out (works, videos) to follow.
+  "basil-twist": {
+    first: "Basil",
+    story:
+      "The San Francisco-born puppeteer, a third-generation puppet maker, who works in New York. He is known for Symphonie Fantastique, a puppet show that happens in a tank of water, and he made Arias with a Twist with Joey Arias. Joey says he was a fan for years and always hoped to be in one of Basil's shows.",
+    timeline: [
+      ["1969", "Born in San Francisco on 28 June"],
+      ["1990s", "Trains at the puppetry school in Charleville-Mézières, France"],
+      ["1998", "Symphonie Fantastique, in a tank of water"],
+      ["2008", "Arias with a Twist, with Joey Arias"],
+      ["2010", "Puppets for The Pee-wee Herman Show and The Addams Family on Broadway"],
+      ["2015", "MacArthur Fellowship"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [
+      { episode: "s01e10", who: "Joey Arias", time: "01:02:56", context: "Before Arias with a Twist", quote: "I was a big fan of Basil's art ... I used to always see his shows and be thinking, oh my god, I'd love to be in one of his shows one day." },
+    ],
+  },
+  // David Azarch - people pages sweep, living quick pass (Lisa, 21 Dec 2026: "All the way"). Facts from the episodes;
+  // quotes from the episode transcripts. Roll-out (works, videos) to follow.
+  "david-azarch": {
+    first: "David",
+    story:
+      "The first DJ at the Mudd Club. Richard Boch remembers him in the booth on the night Steve Mass threw Anita Sarko in to DJ half the night, and says that whatever other early DJs came through, David is the one people call the original.",
+    timeline: [
+      ["1978", "The Mudd Club opens on White Street, with David as its first DJ"],
+      ["Late 1970s", "Shares the booth with Anita Sarko on her first night"],
+    ],
+    liftedUp: [],
+    rooms: ["Mudd Club"],
+    said: [
+      { episode: "s02e11", who: "Richard Boch", time: "00:34:49", context: "The Mudd Club DJs", quote: "There were other early DJs like Howie Pyro and people like that. But David's always considered the original DJ." },
+    ],
+  },
+  // Jon Bon Jovi - people pages sweep, living quick pass (Lisa, 21 Dec 2026: "All the way"). Facts from Wikipedia "John Francis Bongiovi Jr." (read 22 Dec 2026) and the episodes;
+  // quotes from the episode transcripts. Roll-out (works, videos) to follow.
+  "jon-bon-jovi": {
+    first: "Jon",
+    story:
+      "John Bongiovi, the New Jersey singer who founded Bon Jovi in 1983. Michael Schmidt says Cher introduced them and then he was making clothes for one rock band after another. When Jon was asked to do a Bon Jovi clothing line, Michael says, he thought it was a silly idea at first.",
+    timeline: [
+      ["1962", "Born in Perth Amboy, New Jersey, on 2 March"],
+      ["1983", "Founds Bon Jovi"],
+      ["1986", "Slippery When Wet"],
+      ["1980s", "Wears Michael Schmidt's pieces after Cher introduces them"],
+      ["2018", "Bon Jovi enter the Rock and Roll Hall of Fame"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [
+      { episode: "s02e06", who: "Michael Schmidt", time: "00:26:20", context: "From Cher to the rock bands", quote: "Cher introduced me to Bon Jovi and I started doing all these rock bands. Well, John got asked to do a line of clothing, which had never been done before." },
+    ],
+  },
+  // Juan Aviance - people pages sweep, living quick pass (Lisa, 21 Dec 2026: "All the way"). Facts from Wikipedia "Mother Juan Aviance" (read 22 Dec 2026) and the episodes;
+  // quotes from the episode transcripts. Roll-out (works, videos) to follow.
+  "juan-aviance": {
+    first: "Juan",
+    story:
+      "Mother Juan Aviance, who founded the House of Aviance in 1989, one of the ballroom houses still going in New York. Kevin Aviance met him at a Sunday night party in Washington, D.C., where they did runway back and forth. Juan asked him to join a house, told him what a house was, and gave him the name Aviance.",
+    timeline: [
+      ["1963", "Born in Charleston, South Carolina, and grows up in Boston"],
+      ["1989", "Founds the House of Aviance"],
+      ["1990s", "Brings Kevin into the house and gives him the name Aviance"],
+    ],
+    liftedUp: [],
+    rooms: ["House of Aviance"],
+    said: [
+      { episode: "s03e03", who: "Kevin Aviance", time: "00:08:01", context: "Joining the House of Aviance", quote: "So Juan discovered me, basically." },
+    ],
+  },
+  // Richard O'Brien - people pages sweep, living quick pass (Lisa, 21 Dec 2026: "All the way"). Facts from Wikipedia "Richard O'Brien" (read 22 Dec 2026) and the episodes;
+  // quotes from the episode transcripts. Roll-out (works, videos) to follow.
+  "richard-o-brien": {
+    first: "Richard",
+    story:
+      "The English-born writer and actor who wrote The Rocky Horror Show and played Riff Raff in the 1975 film. Nell Campbell was there from the first rehearsals in a small attic theatre in London, and she says the idea and the songs were all his.",
+    timeline: [
+      ["1942", "Born in Cheltenham, England, on 25 March"],
+      ["1973", "The Rocky Horror Show opens at the Royal Court's Theatre Upstairs"],
+      ["1975", "Riff Raff in The Rocky Horror Picture Show, with Nell Campbell as Columbia"],
+      ["1981", "Shock Treatment"],
+      ["1990", "Hosts The Crystal Maze on British TV"],
+    ],
+    liftedUp: [],
+    rooms: ["London"],
+    said: [
+      { episode: "s05e01", who: "Nell Campbell", time: "00:11:13", context: "Rocky Horror's start", quote: "Richard O'Brien wrote those songs, and it was his idea, and it was all brilliant." },
+    ],
+  },
+  // Rupert Everett - people pages sweep, living quick pass (Lisa, 21 Dec 2026: "All the way"). Facts from Wikipedia "Rupert James Hector Everett" (read 22 Dec 2026) and the episodes;
+  // quotes from the episode transcripts. Roll-out (works, videos) to follow.
+  "rupert-everett": {
+    first: "Rupert",
+    story:
+      "The English actor who first made his name in Another Country and later starred in My Best Friend's Wedding and An Ideal Husband. Mickey Boardman's first big interview for Paper was with Rupert, about a book he had written, on the roof of the Peninsula Hotel.",
+    timeline: [
+      ["1959", "Born in Norfolk, England, on 29 May"],
+      ["1984", "Another Country, the film"],
+      ["1990s", "Mickey Boardman's first big Paper interview"],
+      ["1997", "My Best Friend's Wedding"],
+      ["1999", "An Ideal Husband"],
+      ["2018", "Writes, directs and stars in a film about Oscar Wilde's last years"],
+    ],
+    liftedUp: [],
+    rooms: ["Paper"],
+    said: [
+      { episode: "s04e02", who: "Mickey Boardman", time: "00:24:09", context: "His first big Paper story", quote: "I met Rupert Everett on the roof of the Peninsula Hotel." },
+    ],
+  },
+  // Susan's grandmother - people pages sweep, living quick pass (Lisa, 21 Dec 2026: "All the way"). Facts from the episodes;
+  // quotes from the episode transcripts. Roll-out (works, videos) to follow.
+  "susan-s-grandmother": {
+    story:
+      "Susan Seidelman's grandmother, a strong-willed lady. In her will she left Susan $12,000 for a wedding or furniture for a married apartment. When the engagement ended, Susan decided her grandmother would be proud if the money went to a film instead, and it became the seed money for Smithereens.",
+    timeline: [
+      ["1970s", "Leaves Susan $12,000 in her will"],
+      ["1982", "The money helps start Smithereens"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [
+      { episode: "s04e09", who: "Susan Seidelman", time: "00:14:25", context: "The money for Smithereens", quote: "Her will had left me $12,000 to go towards either my wedding or furniture for my married apartment. And I thought, you know what? There's not gonna be a wedding." },
+    ],
+  },
+  // Suzette Charles - people pages sweep, living quick pass (Lisa, 21 Dec 2026: "All the way"). Facts from Wikipedia "Suzette Charles" (read 22 Dec 2026) and the episodes;
+  // quotes from the episode transcripts. Roll-out (works, videos) to follow.
+  "suzette-charles": {
+    first: "Suzette",
+    story:
+      "The singer and actress who was Miss New Jersey and became Miss America 1984 when Vanessa Williams resigned. James St. James remembers RuPaul spotting her walking into a packed club Quick and making a beeline for her, and says that was when he knew Ru was about to hit the big time.",
+    timeline: [
+      ["1963", "Born on 2 March"],
+      ["1983", "First runner-up at Miss America as Miss New Jersey"],
+      ["1984", "Becomes Miss America 1984"],
+      ["1990s", "RuPaul spots her across the room at Quick"],
+    ],
+    liftedUp: [],
+    rooms: ["Quick"],
+    said: [
+      { episode: "s06e06", who: "James St. James", time: "00:54:33", context: "RuPaul at Quick", quote: "If he knew Suzette Charles from across the room then there was no stopping RuPaul." },
+    ],
+  },
+  // Victoria Bartlett (Sticky Vicky) - people pages sweep, living quick pass (Lisa, 21 Dec 2026: "All the way"). Facts from the episodes;
+  // quotes from the episode transcripts. Roll-out (works, videos) to follow.
+  "victoria-bartlett": {
+    first: "Victoria",
+    story:
+      "Victoria Bartlett, known on the club scene as Sticky Vicky, a stylist from the Tunnel years. Zaldy says she and Joshua Jordan were the ones who told him he should model, pushed him towards French Glamour and told Steven Klein he had to meet him.",
+    timeline: [
+      ["1990s", "Sticky Vicky on the club kid scene"],
+      ["1990s", "With Joshua Jordan, gets Zaldy into modelling and to Steven Klein"],
+    ],
+    liftedUp: [],
+    rooms: ["The Tunnel"],
+    said: [
+      { episode: "s04e04", who: "James St. James", time: "00:37:29", context: "How Zaldy started modelling", quote: "Vicky Victoria Bartlett, who was Sticky Vicky back in the day. Yes. And they were the ones who got you towards French Glamour." },
+      { episode: "s04e04", who: "Zaldy", time: "00:38:12", context: "Becoming a model", quote: "They again, you know, were like, oh, you should be a model." },
+    ],
+  },
+  // Charles Busch - people pages sweep, living quick pass (Lisa, 21 Dec 2026: "All the way"). Facts from Wikipedia "Charles Louis Busch" (read 22 Dec 2026) and the episodes;
+  // quotes from the episode transcripts. Roll-out (works, videos) to follow.
+  "charles-busch": {
+    first: "Charles",
+    story:
+      "The New York actor and playwright who writes camp plays and stars in them, usually in drag. In his first week in New York, James St. James saw Charles in Theodora, She-Bitch of Byzantium at the Limbo Lounge. His Vampire Lesbians of Sodom ran for five years off-Broadway, and The Tale of the Allergist's Wife was a Broadway hit.",
+    timeline: [
+      ["1954", "Born in New York City on 23 August"],
+      ["1984", "Theodora, She-Bitch of Byzantium at the Limbo Lounge"],
+      ["1985", "Vampire Lesbians of Sodom opens off-Broadway"],
+      ["1987", "Psycho Beach Party"],
+      ["2000", "The Tale of the Allergist's Wife on Broadway"],
+      ["2003", "Die Mommie Die!"],
+    ],
+    liftedUp: [],
+    rooms: ["Limbo Lounge"],
+    said: [
+      { episode: "s04e10", who: "James St. James", time: "00:48:40", context: "James's first week in New York", quote: "My first week I saw Theodora, She-Bitch of Byzantium, Charles Busch was at Limbo. And then John Sex was at Limbo too." },
+    ],
+  },
+  // David DePino - people pages sweep, living quick pass (Lisa, 21 Dec 2026: "All the way"). Facts from the episodes;
+  // quotes from the episode transcripts. Roll-out (works, videos) to follow.
+  "david-depino": {
+    first: "David",
+    story:
+      "The New York DJ from the Paradise Garage years. Screamin' Rachael Cain remembers him spinning there alongside Larry Levan when Chicago house first came to New York, Luis Camacho remembers him at Tracks, and James St. James names him with Frankie Knuckles, Larry Levan and David Morales.",
+    timeline: [
+      ["1980s", "DJs at the Paradise Garage era with Larry Levan"],
+      ["1980s", "DJs at Tracks"],
+    ],
+    liftedUp: [],
+    rooms: ["Paradise Garage", "Tracks"],
+    said: [
+      { episode: "s03e08", who: "James St. James", time: "00:53:35", context: "DJs before the celebrity DJ", quote: "You had Larry Levan, you had Dave DePino and Dave Morales." },
+    ],
+  },
+  // Alice Cooper - people pages sweep, living quick pass (Lisa, 21 Dec 2026: "All the way"). Facts from Wikipedia "Alice Cooper" (read 22 Dec 2026) and the episodes;
+  // quotes from the episode transcripts. Roll-out (works, videos) to follow.
+  "alice-cooper": {
+    first: "Alice",
+    story:
+      "Vincent Furnier from Detroit, the singer known as Alice Cooper and the godfather of shock rock, with stage shows full of props and illusions. Bebe Buell saw rock and theatre come together in his shows and remembers him insisting that Iggy Pop get his cut stitched up after a show.",
+    timeline: [
+      ["1948", "Born in Detroit on 4 February"],
+      ["1971", "Love It to Death"],
+      ["1972", "School's Out"],
+      ["1975", "Welcome to My Nightmare"],
+      ["2011", "The Alice Cooper band enter the Rock and Roll Hall of Fame"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [
+      { episode: "s04e03", who: "Bebe Buell", time: "00:32:39", context: "Iggy cut on stage", quote: "It was Nite Bob and Alice Cooper that sort of insisted that he go get stitched up. And he did." },
+    ],
+  },
+  // Barry Manilow - people pages sweep, living quick pass (Lisa, 21 Dec 2026: "All the way"). Facts from Wikipedia "Barry Manilow" (read 22 Dec 2026) and the episodes;
+  // quotes from the episode transcripts. Roll-out (works, videos) to follow.
+  "barry-manilow": {
+    first: "Barry",
+    story:
+      "The Brooklyn-born singer and songwriter of Mandy and I Write the Songs. Before the hits he was Bette Midler's piano player at the Continental Baths. Man Parrish wandered in one night as a teenager and saw Bette and her then-unknown pianist, and Susan Seidelman knew someone who saw them there too.",
+    timeline: [
+      ["1943", "Born in New York City on 17 June"],
+      ["Early 1970s", "Bette Midler's piano player at the Continental Baths"],
+      ["1974", "Mandy"],
+      ["1975", "I Write the Songs"],
+    ],
+    liftedUp: [],
+    rooms: ["Continental Baths"],
+    said: [
+      { episode: "s03e04", who: "James St. James", time: "00:08:10", context: "Man Parrish's night at the Baths", quote: "She introduces herself as Bette Midler and her unknown piano player, Barry Manilow." },
+      { episode: "s02e01", who: "Fenton Bailey", time: "00:07:31", context: "Who started at the Continental Baths", quote: "And Barry Manilow and everybody got their start." },
+    ],
+  },
+  // Fab 5 Freddy - people pages sweep, living quick pass (Lisa, 21 Dec 2026: "All the way"). Facts from Wikipedia "Fred Brathwaite" (read 22 Dec 2026) and the episodes;
+  // quotes from the episode transcripts. Roll-out (works, videos) to follow.
+  "fab-5-freddy": {
+    first: "Freddy",
+    story:
+      "Fred Brathwaite from Brooklyn, the graffiti artist, filmmaker and hip-hop pioneer known as Fab 5 Freddy. He was the bridge between the uptown rap scene and downtown art, came out of Club 57, and was at the Mudd Club when it started playing early hip-hop. Debbie Harry put his name in Blondie's Rapture.",
+    timeline: [
+      ["1959", "Born in New York City on 31 August"],
+      ["1970s", "Paints trains with the Fabulous 5 graffiti crew"],
+      ["1981", "Named in Blondie's Rapture"],
+      ["1983", "Makes and acts in Wild Style"],
+      ["1988", "First host of Yo! MTV Raps"],
+    ],
+    liftedUp: [],
+    rooms: ["Club 57", "Mudd Club"],
+    said: [
+      { episode: "s01e10", who: "James St. James", time: "00:27:56", context: "Who came out of Club 57", quote: "KDK, John Sex, um, you know, Fab Five Freddy, Basquiat." },
+      { episode: "s02e11", who: "Richard Boch", time: "01:04:02", context: "Hip-hop at the Mudd Club", quote: "And the Mudd Club also pioneered a lot of the early hip-hop stuff and rap stuff." },
+    ],
+  },
+  // Jeremy Scott - people pages sweep, living quick pass (Lisa, 21 Dec 2026: "All the way"). Facts from Wikipedia "Jeremy Scott" (read 22 Dec 2026) and the episodes;
+  // quotes from the episode transcripts. Roll-out (works, videos) to follow.
+  "jeremy-scott": {
+    first: "Jeremy",
+    story:
+      "The fashion designer from Kansas City, Missouri, who started his own label in Paris in 1997 and ran Moschino for ten years. Jenny Talia met him when he was a student at Pratt and walked in his shows. For his line's 20th anniversary he wrote that she was his first muse. Michael Schmidt has made pieces with him for the Met Gala.",
+    timeline: [
+      ["1975", "Born in Kansas City, Missouri, on 8 August"],
+      ["1990s", "Meets Jenny Talia at Pratt, where she walks in his shows"],
+      ["1997", "Launches his label in Paris"],
+      ["2013", "Creative director of Moschino, until 2023"],
+    ],
+    liftedUp: [],
+    rooms: ["Pratt Institute"],
+    said: [
+      { episode: "s02e07", who: "Jenny Talia", time: "00:28:57", context: "Meeting at Pratt", quote: "We met when he was at Pratt. And I guess I might have been 19 or 20." },
+      { episode: "s02e07", who: "Jenny Talia", time: "00:29:29", context: "His first muse", quote: "He did write this kind of homage to our friendship, and that I was his first muse." },
+    ],
+  },
+  // John Kelly - people pages sweep, living quick pass (Lisa, 21 Dec 2026: "All the way"). Facts from Wikipedia "John Kelly" (read 22 Dec 2026) and the episodes;
+  // quotes from the episode transcripts. Roll-out (works, videos) to follow.
+  "john-kelly": {
+    first: "John",
+    story:
+      "The performance artist, singer and visual artist who started out in the East Village clubs of the 1980s: the Mudd Club, the Limbo Lounge, the Pyramid and Club 57. Fenton Bailey remembers every Pyramid show, and John Kelly's among them. His work has won Bessie and Obie awards and played at Lincoln Center and BAM.",
+    timeline: [
+      ["1959", "Born"],
+      ["1980s", "Performs at the Pyramid, the Mudd Club, the Limbo Lounge and Club 57"],
+      ["1980s", "Meets Trey Speegle's bag of Vogue make-up in the Pyramid dressing room"],
+      ["2000s", "Wins Bessie and Obie awards"],
+    ],
+    liftedUp: [],
+    rooms: ["Pyramid Club", "Club 57"],
+    said: [
+      { episode: "s02e09", who: "Fenton Bailey", time: "00:16:28", context: "The Pyramid's performers", quote: "Dean Johnson, Ethyl Eichelberger, John Kelly, Sister Dimension, Happy Face. So many of those people just, I remember every single show." },
+    ],
+  },
+  // Lady Fag - people pages sweep, living quick pass (Lisa, 21 Dec 2026: "All the way"). Facts from the episodes;
+  // quotes from the episode transcripts. Roll-out (works, videos) to follow.
+  "lady-fag": {
+    first: "Lady Fag",
+    story:
+      "The New York party promoter Lady Fag, who keeps the club tradition going with nights at Le Bain and in Brooklyn. Connie Fleming works with her at the Standard's Le Bain, Fenton Bailey says her parties keep nightlife alive, and Domonique Echeverria calls her and Susanne Bartsch mothers of the scene who helped raise money for her.",
+    timeline: [
+      ["2010s", "Works with Connie Fleming at Le Bain"],
+      ["2010s", "Throws parties in Williamsburg and Bushwick"],
+    ],
+    liftedUp: [],
+    rooms: ["Le Bain"],
+    said: [
+      { episode: "s03e07", who: "Domonique Echeverria", time: "00:26:22", context: "Raising money for Domonique", quote: "Lady Fag helped a lot, Susanne Bartsch helped a lot. They are mothers of the scene." },
+      { episode: "s06e06", who: "Fenton Bailey", time: "01:01:01", context: "Nightlife today", quote: "You've got Ladyfag doing her things and all that, which is fantastic because it keeps the tradition alive." },
+    ],
+  },
+  // Nicki Minaj - people pages sweep, living quick pass (Lisa, 21 Dec 2026: "All the way"). Facts from Wikipedia "Onika Tanya Maraj-Petty" (read 22 Dec 2026) and the episodes;
+  // quotes from the episode transcripts. Roll-out (works, videos) to follow.
+  "nicki-minaj": {
+    first: "Nicki",
+    story:
+      "Onika Maraj, the Trinidad-born rapper known as Nicki Minaj, often called the Queen of Rap. Mickey Boardman says her Break the Internet shoot for Paper lasted 24 hours, with three characters in every setup, and calls her a genius. Tish & Snooky list her among Manic Panic's famous customers.",
+    timeline: [
+      ["1982", "Born in Port of Spain, Trinidad and Tobago, on 8 December"],
+      ["2010", "Pink Friday"],
+      ["2010s", "Her Break the Internet shoot for Paper takes 24 hours"],
+    ],
+    liftedUp: [],
+    rooms: ["Paper", "Manic Panic"],
+    said: [
+      { episode: "s04e02", who: "Mickey Boardman", time: "00:50:51", context: "The Paper shoot", quote: "She's a total genius in many ways, but she's intense." },
+    ],
+  },
+  // Yoko Ono - people pages sweep, living quick pass (Lisa, 21 Dec 2026: "All the way"). Facts from Wikipedia "Yoko Ono" (read 22 Dec 2026) and the episodes;
+  // quotes from the episode transcripts. Roll-out (works, videos) to follow.
+  "yoko-ono": {
+    first: "Yoko",
+    story:
+      "The Tokyo-born artist, musician and peace activist, part of Fluxus in the 1960s and married to John Lennon. She spoke at Andy Warhol's memorial in 1987. Brad Gooch says Keith Haring made his last big work, the Last Judgment triptych that now hangs in a New York cathedral, in her house.",
+    timeline: [
+      ["1933", "Born in Tokyo on 18 February"],
+      ["1964", "Cut Piece"],
+      ["1969", "Marries John Lennon"],
+      ["1980", "Double Fantasy, with John"],
+      ["1987", "Speaks at Andy Warhol's memorial"],
+      ["1990", "Keith Haring makes his last big work in her house"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [
+      { episode: "s05e05", who: "Brad Gooch", time: "01:10:49", context: "Keith Haring's last work", quote: "In Yoko Ono's house, he does his last major work, which is this triptych of the Last Judgment that you can see at the Cathedral St. John the Divine." },
+    ],
+  },
+  // Belinda Carlisle - people pages sweep, living quick pass (Lisa, 21 Dec 2026: "All the way"). Facts from Wikipedia "Belinda Jo Carlisle" (read 22 Dec 2026) and the episodes;
+  // quotes from the episode transcripts. Roll-out (works, videos) to follow.
+  "belinda-carlisle": {
+    first: "Belinda",
+    story:
+      "The Los Angeles singer who fronted the Go-Go's and then had solo hits like Heaven Is a Place on Earth. Richard Boch was no fan when the Go-Go's played the Mudd Club, but two years later he shared a cab with Belinda from the Peppermint Lounge, and these days he follows her on Instagram. Jodie Harsh saw her at G-A-Y in London.",
+    timeline: [
+      ["1958", "Born in Los Angeles on 17 August"],
+      ["1978", "The Go-Go's start"],
+      ["1981", "Beauty and the Beat"],
+      ["1987", "Heaven Is a Place on Earth"],
+      ["2000s", "Sings at G-A-Y on a Saturday night"],
+    ],
+    liftedUp: [],
+    rooms: ["Mudd Club", "Peppermint Lounge"],
+    said: [
+      { episode: "s02e11", who: "Richard Boch", time: "00:27:36", context: "The Go-Go's at the Mudd Club", quote: "I've softened to the Go-Go's over the years and I actually follow Belinda on Instagram and I get a kick out of her Instagram." },
+    ],
+  },
+  // Brandon Voss - people pages sweep, living quick pass (Lisa, 21 Dec 2026: "All the way"). Facts from the episodes;
+  // quotes from the episode transcripts. Roll-out (works, videos) to follow.
+  "brandon-voss": {
+    first: "Brandon",
+    story:
+      "The New York party promoter who books the Drag Race queens and runs club nights all over the world. James St. James and Fenton Bailey suggest him for Daphne Guinness's live shows, and Kevin Aviance says Brandon's team works with him without trying to make him one of the girls.",
+    timeline: [
+      ["2010s", "Runs club nights around the world with the Drag Race queens"],
+      ["2020s", "Works with Kevin Aviance"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [
+      { episode: "s04e01", who: "Fenton Bailey", time: "00:03:56", context: "A promoter for Daphne's shows", quote: "He does clubs all over the world and he does all the Drag Race girls." },
+      { episode: "s03e03", who: "Kevin Aviance", time: "00:46:53", context: "Working with Brandon", quote: "It's perfect, you know. They're not trying to make me another, you know, they're not trying to make me one of the girls." },
+    ],
+  },
+  // Candace Bushnell - people pages sweep, living quick pass (Lisa, 21 Dec 2026: "All the way"). Facts from Wikipedia "Candace Bushnell" (read 22 Dec 2026) and the episodes;
+  // quotes from the episode transcripts. Roll-out (works, videos) to follow.
+  "candace-bushnell": {
+    first: "Candace",
+    story:
+      "The writer whose column in The New York Observer became the book Sex and the City, and then the HBO series and films. Susan Seidelman had read her pieces before directing the show's first episode, and Michael Musto calls Cookie Mueller a downtown Candace Bushnell.",
+    timeline: [
+      ["1958", "Born in Glastonbury, Connecticut, on 1 December"],
+      ["1994", "Starts the Sex and the City column in The New York Observer"],
+      ["1996", "Sex and the City, the book"],
+      ["1998", "The HBO series starts, with Susan Seidelman directing the first episode"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [
+      { episode: "s04e09", who: "Susan Seidelman", time: "01:02:37", context: "Before the series", quote: "I kind of had heard of Candace Bushnell because of the articles that she was writing." },
+      { episode: "s01e02", who: "Michael Musto", time: "00:42:19", context: "Cookie Mueller", quote: "I adored Cookie Mueller, who was another sort of diarist. She was like a downtown Candace Bushnell." },
+    ],
+  },
+  // Catherine Guinness - people pages sweep, living quick pass (Lisa, 21 Dec 2026: "All the way"). Facts from Wikipedia "Catherine Ingrid Guinness" (read 22 Dec 2026) and the episodes;
+  // quotes from the episode transcripts. Roll-out (works, videos) to follow.
+  "catherine-guinness": {
+    first: "Catherine",
+    story:
+      "The English writer and socialite who worked for Andy Warhol at the Factory as an editor of Interview. She is Daphne Guinness's half-sister and a granddaughter of Diana Mitford. When Daphne came to New York she lived with Catherine and, as she puts it, inherited her friends, Fred Hughes and Andy Warhol among them.",
+    timeline: [
+      ["1952", "Born on 1 June"],
+      ["1970s", "Works at the Factory as an editor of Interview"],
+      ["1970s", "Goes to New Jersey with Fran Lebowitz to get Interview printed"],
+      ["1980s", "Daphne Guinness lives with her in New York"],
+    ],
+    liftedUp: [],
+    rooms: ["Interview Magazine", "The Factory"],
+    said: [
+      { episode: "s04e01", who: "Daphne Guinness", time: "00:30:38", context: "Moving to New York", quote: "What I did was I inherited Catherine's friends, sort of people like Fred Hughes and Andy Warhol." },
+      { episode: "s04e01", who: "Daphne Guinness", time: "00:30:46", context: "Getting Interview printed", quote: "She was the person that went out to print Interview with Fran Lebowitz." },
+    ],
+  },
+  // Dany Johnson - people pages sweep, living quick pass (Lisa, 21 Dec 2026: "All the way"). Facts from the episodes;
+  // quotes from the episode transcripts. Roll-out (works, videos) to follow.
+  "dany-johnson": {
+    first: "Dany",
+    story:
+      "The New York DJ who started Channel 69, the Wednesday night party at the Pyramid, with Linda Simpson in 1990, when the club had gone quiet. April Palmieri says Dany also put Wendy Wild's own life story online as a blog that is still out there.",
+    timeline: [
+      ["1990", "Starts Channel 69 on Wednesdays at the Pyramid with Linda Simpson"],
+      ["1990s", "Puts Wendy Wild's life story online"],
+    ],
+    liftedUp: [],
+    rooms: ["Pyramid Club", "Channel 69"],
+    said: [
+      { episode: "s02e09", who: "Linda Simpson", time: "00:24:18", context: "Starting Channel 69", quote: "Me and a DJ named Dany Johnson decided, went in and said, oh, we'll do a Wednesday night party." },
+      { episode: "s05e08", who: "April Palmieri", time: "00:12:09", context: "Wendy Wild's story", quote: "Wendy wrote her biography ... and then Dany put it together like it was a blog post and it's really cool and it's still out there." },
+    ],
+  },
+  // Dita Von Teese - people pages sweep, living quick pass (Lisa, 21 Dec 2026: "All the way"). Facts from Wikipedia "Heather Renée Sweet" (read 22 Dec 2026) and the episodes;
+  // quotes from the episode transcripts. Roll-out (works, videos) to follow.
+  "dita-von-teese": {
+    first: "Dita",
+    story:
+      "The Michigan-born burlesque star known as Dita Von Teese and the Queen of Burlesque. Michael Schmidt made her a 3D-printed gown when 3D printing was new, and says Albert Sanchez's photographs of Dita in it made the technology look sexy.",
+    timeline: [
+      ["1972", "Born in Rochester, Michigan, on 28 September"],
+      ["1990s", "Starts performing burlesque"],
+      ["2010s", "Wears Michael Schmidt's 3D-printed gown"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [
+      { episode: "s02e06", who: "Michael Schmidt", time: "01:00:25", context: "The 3D-printed dress", quote: "I want to make this technology sexy, you know. So Dita by this point was a good friend of mine." },
+      { episode: "s02e06", who: "Michael Schmidt", time: "01:01:53", context: "The photographs", quote: "Quite a sensation, largely because of the photographs that Albert Sanchez took of the dress, of Dita in the dress." },
+    ],
+  },
+  // Elton John - people pages sweep, living quick pass (Lisa, 21 Dec 2026: "All the way"). Facts from Wikipedia "Sir Elton Hercules John" (read 22 Dec 2026) and the episodes;
+  // quotes from the episode transcripts. Roll-out (works, videos) to follow.
+  "elton-john": {
+    first: "Elton",
+    story:
+      "Sir Elton John, the English singer, pianist and songwriter, one of the best-selling artists of all time. He closed Glastonbury in 2023, the night Miss Guy played just before him with Blondie, and he was one of Miss Guy's childhood favourites.",
+    timeline: [
+      ["1947", "Born Reginald Dwight in Pinner, England, on 25 March"],
+      ["1970", "Your Song"],
+      ["1973", "Goodbye Yellow Brick Road"],
+      ["1995", "Oscar for The Lion King's Can You Feel the Love Tonight"],
+      ["2023", "Headlines Glastonbury, with Blondie and Miss Guy on before him"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [
+      { episode: "s03e10", who: "Miss Guy", time: "00:02:32", context: "Glastonbury with Blondie", quote: "Glastonbury was um pretty amazing. And she went on, you know, right before Elton John." },
+    ],
+  },
+  // Jean-Paul Goude - people pages sweep, living quick pass (Lisa, 21 Dec 2026: "All the way"). Facts from Wikipedia "Jean-Paul Goude" (read 22 Dec 2026) and the episodes;
+  // quotes from the episode transcripts. Roll-out (works, videos) to follow.
+  "jean-paul-goude": {
+    first: "Jean-Paul",
+    story:
+      "The French graphic designer, photographer and art director who made the famous pictures of Grace Jones and was art director of Esquire in New York in the 1970s. His champagne picture was the starting point for Paper's Break the Internet cover with Kim Kardashian, Mickey Boardman says.",
+    timeline: [
+      ["1938", "Born in Montreuil, France, on 8 December"],
+      ["1970s", "Art director at Esquire in New York"],
+      ["1985", "Island Life, his Grace Jones cover"],
+      ["1989", "Stages the Bicentennial parade in Paris"],
+      ["2014", "Shoots Kim Kardashian for Paper's Break the Internet issue"],
+    ],
+    liftedUp: [],
+    rooms: ["Paper"],
+    said: [
+      { episode: "s04e02", who: "James St. James", time: "00:44:19", context: "Break the Internet", quote: "Tell us how it happened with Kim Kardashian. She had been doing the Jean-Paul Goude Grace Jones image." },
+    ],
+  },
+  // Kestutis Nakas - people pages sweep, living quick pass (Lisa, 21 Dec 2026: "All the way"). Facts from the episodes;
+  // quotes from the episode transcripts. Roll-out (works, videos) to follow.
+  "kestutis-nakas": {
+    first: "Kestutis",
+    story:
+      "The theatre maker Ann Magnuson met at CBGB or Max's when he was a young NYU theatre student. A few years later she acted in his Titus Andronicus at the Pyramid. He is one of the authors of the new book on the Pyramid Club, and April Palmieri names him among its makers.",
+    timeline: [
+      ["1970s", "Meets Ann Magnuson as an NYU theatre student"],
+      ["1980s", "Stages Titus Andronicus at the Pyramid, with Ann in the cast"],
+      ["2020s", "Co-writes the book on the Pyramid Club"],
+    ],
+    liftedUp: [],
+    rooms: ["Pyramid Club", "CBGB", "Max's Kansas City"],
+    said: [
+      { episode: "s04e10", who: "Ann Magnuson", time: "00:23:16", context: "Meeting Kestutis", quote: "He was a young theater student at NYU. So he and I immediately hit it off, and I ended up being in his production of Titus Andronicus at the Pyramid." },
+    ],
+  },
+  // Raven O - people pages sweep, living quick pass (Lisa, 21 Dec 2026: "All the way"). Facts from the episodes;
+  // quotes from the episode transcripts. Roll-out (works, videos) to follow.
+  "raven-o": {
+    first: "Raven",
+    story:
+      "The New York performer who was in the first line-up at Bar d'O with Joey Arias and Edwige, and one of the Boy Bar beauties James St. James remembers.",
+    timeline: [
+      ["1980s", "One of the Boy Bar beauties"],
+      ["1990s", "In the original Bar d'O line-up with Joey Arias and Edwige"],
+    ],
+    liftedUp: [],
+    rooms: ["Bar d'O", "Boy Bar"],
+    said: [
+      { episode: "s01e10", who: "Joey Arias", time: "00:49:45", context: "The first Bar d'O shows", quote: "The original was like Edwige, Raven, and myself." },
+      { episode: "s02e05", who: "James St. James", time: "00:15:21", context: "Boy Bar beauties", quote: "There was Cody. There was Princess Diandra. There was Pau de Soie. There was Jasmine Allspice ... Raven O." },
+    ],
+  },
+  // TS Madison - people pages sweep, living quick pass (Lisa, 21 Dec 2026: "All the way"). Facts from Wikipedia "Madison Hinton" (read 22 Dec 2026) and the episodes;
+  // quotes from the episode transcripts. Roll-out (works, videos) to follow.
+  "ts-madison": {
+    first: "Madison",
+    story:
+      "Ts Madison from Miami, the entertainer and actress who was the first Black trans woman to star in and produce her own reality show. She acted in Zola and Bros, judges RuPaul's Drag Race, and is heard on Beyoncé's Renaissance. James St. James wants Connie Fleming on her show, and Kevin Aviance says Beyoncé really gets her.",
+    timeline: [
+      ["2010s", "The Ts Madison Experience"],
+      ["2021", "Zola"],
+      ["2022", "Heard on Beyoncé's Renaissance, with Kevin Aviance and Big Freedia"],
+      ["2023", "A judge on RuPaul's Drag Race"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [
+      { episode: "s02e05", who: "James St. James", time: "00:38:25", context: "Connie and Ts Madison", quote: "You need to be on her show. I'm going to hook you guys up ... She was also a tipping point." },
+      { episode: "s03e03", who: "Kevin Aviance", time: "00:45:12", context: "Beyoncé's Renaissance", quote: "She really appreciates T.S. Madison, Big Freedia, she really, she got it. She gets the black queer scene." },
+    ],
+  },
+  // Alaska Thunderfuck - people pages sweep, living quick pass (Lisa, 21 Dec 2026: "All the way"). Facts from Wikipedia "Justin Andrew Honard" (read 22 Dec 2026) and the episodes;
+  // quotes from the episode transcripts. Roll-out (works, videos) to follow.
+  "alaska-thunderfuck": {
+    first: "Alaska",
+    story:
+      "The drag queen and singer from Erie, Pennsylvania, runner-up on season five of RuPaul's Drag Race and winner of All Stars 2. Richie Rich says she was a key link when the 'hi, hi' greeting he started with Brooke and Theron spread through Drag Race.",
+    timeline: [
+      ["1985", "Born in Erie, Pennsylvania, on 6 March"],
+      ["2013", "Runner-up on season five of RuPaul's Drag Race"],
+      ["2016", "Wins All Stars 2"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [
+      { episode: "s04e08", who: "Richie Rich", time: "00:04:08", context: "Where 'hi, hi' came from", quote: "There was a key link with Alaska when Alaska was on Drag Race." },
+      { episode: "s04e08", who: "James St. James", time: "00:28:35", context: "Hi, hi", quote: "And then you brought it to Ru and Michelle and all the queens and Alaska." },
+    ],
+  },
+  // Alec Mapa - people pages sweep, living quick pass (Lisa, 21 Dec 2026: "All the way"). Facts from Wikipedia "Alec Mapa" (read 22 Dec 2026) and the episodes;
+  // quotes from the episode transcripts. Roll-out (works, videos) to follow.
+  "alec-mapa": {
+    first: "Alec",
+    story:
+      "The San Francisco-born actor and comedian, who got his break replacing B. D. Wong in M. Butterfly on Broadway and later played Suzuki St. Pierre on Ugly Betty. Lisa Edelstein knew him from the NYU dorms and remembers him as an amazing performer.",
+    timeline: [
+      ["1965", "Born in San Francisco on 10 July"],
+      ["1980s", "Lisa Edelstein's dorm friend at NYU"],
+      ["1980s", "Song Liling in M. Butterfly on Broadway"],
+      ["2006", "Suzuki St. Pierre on Ugly Betty"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [
+      { episode: "s01e03", who: "Lisa Edelstein", time: "00:14:50", context: "NYU friends", quote: "I remember Alec because Alec was an amazing performer." },
+    ],
+  },
+  // Brian Thomson - people pages sweep, living quick pass (Lisa, 21 Dec 2026: "All the way"). Facts from Wikipedia "Brian Thomson" (read 22 Dec 2026) and the episodes;
+  // quotes from the episode transcripts. Roll-out (works, videos) to follow.
+  "brian-thomson": {
+    first: "Brian",
+    story:
+      "The Australian set designer who worked with director Jim Sharman for decades. Nell Campbell says his budget for the first Rocky Horror Show was £500, and that had to cover the lights, the stage and the seats. With Richard Hartley he also wrote Do the Swim, the song Nell Campbell put out on A&M.",
+    timeline: [
+      ["1946", "Born in Australia"],
+      ["1973", "Designs The Rocky Horror Show on a £500 budget"],
+      ["1975", "Designs The Rocky Horror Picture Show"],
+      ["1970s", "Writes Do the Swim for Nell Campbell, with Richard Hartley"],
+      ["1996", "Tony Award for The King and I on Broadway"],
+    ],
+    liftedUp: [],
+    rooms: ["London"],
+    said: [
+      { episode: "s05e01", who: "Nell Campbell", time: "00:10:28", context: "Rocky Horror's budget", quote: "Brian Thomson, the brilliant set designer ... His budget was £500 and that £500 had to cover the lighting, the stage, the seating." },
+    ],
+  },
+  // Delta Work - people pages sweep, living quick pass (Lisa, 21 Dec 2026: "All the way"). Facts from Wikipedia "Gabriel A. Villarreal" (read 22 Dec 2026) and the episodes;
+  // quotes from the episode transcripts. Roll-out (works, videos) to follow.
+  "delta-work": {
+    first: "Delta",
+    story:
+      "The Los Angeles drag performer and hairstylist who was on season three of RuPaul's Drag Race and later won an Emmy for RuPaul's hair. Raja met her at a RuPaul look-alike contest at Ripples in Long Beach, back when Delta did Natalie Merchant drag. The two later hosted a podcast together.",
+    timeline: [
+      ["1976", "Born in Los Angeles County on 23 January"],
+      ["1990s", "Meets Raja at a RuPaul contest at Ripples"],
+      ["2011", "Season three of RuPaul's Drag Race"],
+      ["2018", "Emmy for her work as RuPaul's hairstylist"],
+    ],
+    liftedUp: [],
+    rooms: ["Ripples"],
+    said: [
+      { episode: "s06e04", who: "Raja", time: "00:50:14", context: "Meeting Delta", quote: "I met Delta actually at a RuPaul contest." },
+    ],
+  },
+  // Gerard Malanga - people pages sweep, living quick pass (Lisa, 21 Dec 2026: "All the way"). Facts from Wikipedia "Gerard Joseph Malanga" (read 22 Dec 2026) and the episodes;
+  // quotes from the episode transcripts. Roll-out (works, videos) to follow.
+  "gerard-malanga": {
+    first: "Gerard",
+    story:
+      "The poet, photographer and filmmaker who worked with Andy Warhol at the Factory from 1963 to 1970, called Warhol's most important associate. Dustin Pittman, who had just spoken to him the day of his episode, says Gerard did most of the silkscreens and passed on Factory stories about Viva.",
+    timeline: [
+      ["1943", "Born in New York City on 20 March"],
+      ["1963", "Starts at the Factory as Warhol's silkscreen assistant"],
+      ["1966", "Dances with the Velvet Underground in the Exploding Plastic Inevitable"],
+      ["1969", "Helps start Interview"],
+    ],
+    liftedUp: [],
+    rooms: ["The Factory", "Interview Magazine"],
+    said: [
+      { episode: "s04e05", who: "Dustin Pittman", time: "00:41:07", context: "A Factory story", quote: "Gerard did tell me a story about Viva, because, you know, Viva did a lot of films with Andy, and Andy would never pay them." },
+    ],
+  },
+  // Harvey Fierstein - people pages sweep, living quick pass (Lisa, 21 Dec 2026: "All the way"). Facts from Wikipedia "Harvey Forbes Fierstein" (read 22 Dec 2026) and the episodes;
+  // quotes from the episode transcripts. Roll-out (works, videos) to follow.
+  "harvey-fierstein": {
+    first: "Harvey",
+    story:
+      "The New York actor and playwright with the famous gravelly voice, who won Tonys for his Torch Song plays, for La Cage aux Folles and for Hairspray. His first stage role was in Andy Warhol's Pork, where, Jayne County says, he played the Jackie Curtis character.",
+    timeline: [
+      ["1952", "Born in New York City on 6 June"],
+      ["1971", "First role, in Andy Warhol's Pork at La MaMa"],
+      ["1983", "Two Tonys for his Torch Song plays"],
+      ["1984", "Tony for the book of La Cage aux Folles"],
+      ["2003", "Tony for Edna Turnblad in Hairspray"],
+    ],
+    liftedUp: [],
+    rooms: ["La MaMa"],
+    said: [
+      { episode: "s02e02", who: "Jayne County", time: "00:27:19", context: "The cast of Pork", quote: "Harvey Fierstein played a Jackie Curtis character." },
+    ],
+  },
+  // Holland Taylor - people pages sweep, living quick pass (Lisa, 21 Dec 2026: "All the way"). Facts from Wikipedia "Holland Taylor" (read 22 Dec 2026) and the episodes;
+  // quotes from the episode transcripts. Roll-out (works, videos) to follow.
+  "holland-taylor": {
+    first: "Holland",
+    story:
+      "The American actress who won an Emmy for The Practice and played Evelyn Harper on Two and a Half Men. William Norwich calls her his best friend and 'the sister of my invention', and it was through Holland that he met Liz Smith.",
+    timeline: [
+      ["1943", "Born in Pennsylvania on 14 January"],
+      ["1980s", "Introduces William Norwich to Liz Smith"],
+      ["1999", "Emmy for The Practice"],
+      ["2003", "Two and a Half Men"],
+      ["2013", "Writes and stars in Ann on Broadway"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [
+      { episode: "s06e08", who: "William Norwich", time: "00:11:49", context: "Meeting Liz Smith", quote: "Liz Smith, who I had met through my friend, the actress Holland Taylor ... I call her the sister of my invention." },
+    ],
+  },
 };
