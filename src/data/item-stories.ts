@@ -45,6 +45,38 @@ export type ItemStory = {
 // afterparty guests ... and to all future episodes"): scripts/item-stories-auto.py writes item-stories-auto.json from the
 // work's Wikipedia page and Wikidata credits. A story written here by hand always wins.
 const HAND: Record<string, ItemStory> = {
+  // In memoriam roll-out catch-up, run 4 (Lisa 19 Dec 2026; a work page only with a real story, SEO 20 Dec): works of Joan
+  // Rivers and Quentin Crisp. Facts from Wikipedia (each work's own article and the person's); videos checked embeddable
+  // (YouTube oEmbed) on 22 Dec 2026.
+  "rabbit-test": {
+    intro: "Joan Rivers's only film as a director, a 1978 comedy she wrote with Jay Redack, produced by her husband Edgar Rosenberg and released by AVCO Embassy. Billy Crystal, in his first film, plays Lionel Carpenter, a shy New York night-school teacher who is told by a fortune-teller that he is the world's first pregnant man; the film ends with a birth staged like the Nativity. Rivers filled it with comedians and friends: Paul Lynde as a doctor, Roddy McDowall in two parts, Doris Roberts as Lionel's mother, Imogene Coca, Charlotte Rae, Billy Barty and George Gobel as the President. Michael Keaton, also in his first film, plays a sailor without a line. It cost under a million dollars and opened in six cities in February 1978. The critics were hard on it (Roger Ebert gave it one star of four), but it took several times its cost at the box office, and Rivers never directed another film.",
+    film: { id: "tEDp8M3gSQk", title: "Joan Rivers: Rabbit Test Trailer", channel: "TheSemiLegend" },
+    reviews: [],
+    facts: [
+      { label: "Out", value: "February 1978" },
+      { label: "Directed by", value: "Joan Rivers" },
+      { label: "Written by", value: "Joan Rivers and Jay Redack" },
+      { label: "Produced by", value: "Edgar Rosenberg" },
+    ],
+    inIt: [{ name: "Billy Crystal", note: "Lionel Carpenter" }, { name: "Roddy McDowall" }, { name: "Paul Lynde" }, { name: "Doris Roberts" }],
+    since: [],
+    sources: ["Wikipedia: Rabbit Test (film)", "Wikipedia: Joan Rivers", "Our Library publications (no reviews or mentions yet)"],
+  },
+  "sting-englishman-in-new-york": {
+    intro: "Sting's song about Quentin Crisp, from his second solo album ...Nothing Like the Sun (October 1987), out as a single on A&M in February 1988. Sting met Quentin not long after Quentin had moved from London to a small room in Manhattan, and the Englishman of the title is Quentin. Quentin told him that once the naturalisation papers came through, a crime would no longer mean being deported, so it should be something \"glamorous, non-violent, with a dash of style\"; Sting put the story in the album's liner notes. Branford Marsalis plays the soprano saxophone, Manu Katché the drums and Mino Cinélu percussion, and Sting produced it with Neil Dorfsman. David Fincher shot the black-and-white video in New York, with Quentin in it for a moment. In 1988 the song was a top 40 hit in France, the Netherlands, Spain and Belgium; Ben Liebrand's remix took it to number 15 in Britain in 1990.",
+    film: { id: "d27gTrPPAyk", title: "Sting - Englishman In New York", channel: "StingVEVO" },
+    reviews: [],
+    facts: [
+      { label: "Out", value: "1987, on ...Nothing Like the Sun; single February 1988" },
+      { label: "Written by", value: "Sting" },
+      { label: "Produced by", value: "Sting and Neil Dorfsman" },
+      { label: "Video", value: "David Fincher" },
+    ],
+    inItLabel: "Sung by",
+    inIt: [{ name: "Sting" }, { name: "Quentin Crisp", note: "the Englishman, in the video" }],
+    since: [],
+    sources: ["Wikipedia: Englishman in New York", "Wikipedia: Quentin Crisp", "Our Library publications (no reviews or mentions yet)"],
+  },
   // In memoriam roll-out catch-up, run 3 (Lisa 19 Dec 2026; a work page only with a real story, SEO 20 Dec): works of
   // In memoriam batch 3. Facts from Wikipedia (each work's own article and the person's); videos checked embeddable
   // (YouTube oEmbed) on 21 Dec 2026.

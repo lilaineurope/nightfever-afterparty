@@ -208,6 +208,7 @@ import blondAmbition from "@/assets/place-pictures/blond-ambition-world-tour.web
 import wigstock from "@/assets/place-pictures/wigstock.webp";
 import areaInvite from "@/assets/club-heads/area-ticket.webp";
 import s54Pass from "@/assets/club-heads/studio-54-pass.webp";
+import pubol from "@/assets/place-pictures/pu-bol.webp";
 
 export type PlacePicture = {
   src: string;
@@ -1457,5 +1458,12 @@ export const PLACE_PICTURES: Record<string, PlacePicture> = {
     src: s54Pass,
     pos: "center",
     credit: "Studio 54 admission pass - Gallery 98",
+  },
+  // Gala Dalí's castle (In memoriam roll-out catch-up, run 4, 22 Dec 2026).
+  "pu-bol": {
+    src: pubol,
+    pos: "center 55%",
+    credit: "Photo: 1997, CC BY-SA 3.0 (Wikimedia Commons), cropped",
+    href: "https://commons.wikimedia.org/wiki/File:P%C3%BAbol_Baix_Empord%C3%A0_Catalunya_(cropped).JPG",
   },
 };

@@ -2235,6 +2235,13 @@ export const MEMORIAM: Record<string, Memoriam> = {
       { episode: "s04e01", who: "Daphne Guinness", time: "00:21:12", context: "Daphne on her childhood", quote: "My grandmother was probably the only person, I mean, she was sort of the voice of reason in my bizarre life that I was leading, because there were so many children and cousins and whatever, but I was rather a sort of latchkey kid from a young age." },
       { episode: "s04e01", who: "James St. James", time: "00:20:58", context: "James holds up her book", quote: "It's funny. I see your face in hers. I have her book right here, the one she wrote." },
     ],
+    videos: [
+      { id: "lzkbouKG830", title: "Diana Mosley interviewed on Good Afternoon (Thames Television)" },
+      { id: "us_3hoWfrfQ", title: "Diana Mosley on Wallis Simpson (1980)" },
+    ],
+    workVideos: {
+      "The Duchess of Windsor (Diana Mosley)": "us_3hoWfrfQ",
+    },
   },
   "joan-rivers": {
     born: "1933",
@@ -2262,7 +2269,17 @@ export const MEMORIAM: Record<string, Memoriam> = {
       { episode: "s04e08", who: "Richie Rich", time: "00:27:09", context: "Richie's first talk show", quote: "Michael thrust me onto the Joan Rivers show. Like, of course, I know who she is. And he's like, you're gonna emcee a fashion show with all the club kids." },
       { episode: "s02e10", who: "Brian Belovitch", time: "00:11:33", context: "Brian on the Bon Soir", quote: "The Bon Soir was a tiny little club on 8th Street. You would go down the stairs and there was a little postage-size dance floor and a little stage. It was in the basement. And Barbra Streisand, Woody Allen, Joan Rivers, all got their start there." },
     ],
-    videos: [{ id: "srtES-HebG0", title: "Joan Rivers returns to The Tonight Show" }],
+    videos: [
+      { id: "srtES-HebG0", title: "Joan Rivers returns to The Tonight Show" },
+      { id: "MckrtLdSIxs", title: "The Late Show Starring Joan Rivers, the first night (1986)" },
+      { id: "tEDp8M3gSQk", title: "Rabbit Test (1978), trailer" },
+      { id: "eM4zqYR_lKg", title: "Joan Rivers: A Piece of Work (2010), trailer" },
+    ],
+    workVideos: {
+      "Rabbit Test": "tEDp8M3gSQk",
+      "The Late Show Starring Joan Rivers": "MckrtLdSIxs",
+      "Joan Rivers: A Piece of Work": "eM4zqYR_lKg",
+    },
   },
   "quentin-crisp": {
     born: "1908",
@@ -2294,7 +2311,13 @@ export const MEMORIAM: Record<string, Memoriam> = {
     videos: [
       { id: "34GW5edcyy4", title: "Quentin Crisp interviewed on Good Afternoon (1975)" },
       { id: "SaXPFuIXpk4", title: "Quentin Crisp on Letterman, 1982–83" },
+      { id: "d27gTrPPAyk", title: "Sting, Englishman in New York (1987)" },
+      { id: "auaDgrLzUW0", title: "Resident Alien (1990), excerpts" },
     ],
+    workVideos: {
+      "Sting – 'Englishman in New York'": "d27gTrPPAyk",
+      "Resident Alien": "auaDgrLzUW0",
+    },
   },
   "fred-rothbell-mista": {
     born: "?",
@@ -2351,7 +2374,11 @@ export const MEMORIAM: Record<string, Memoriam> = {
     videos: [
       { id: "FaQ6ZlGR11U", title: "Salvador and Gala Dalí interviewed" },
       { id: "klkUiEQ4bb0", title: "The strangest love story in the history of art: Gala and Dalí" },
+      { id: "lfJjj7pHvQc", title: "Púbol, Gala Dalí's castle" },
     ],
+    workVideos: {
+      "Púbol": "lfJjj7pHvQc",
+    },
   },
   // In memoriam round 2, batch 4 (15 Dec 2026, daily run). A–Z pages turned into In memoriam pages, keeping what was on
   // them. Facts: Wikipedia, read 15 Dec 2026; Gabriel Trupin: San Francisco Chronicle, 23 Jun 2016, and IMDb.
