@@ -5760,6 +5760,7 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
       { id: "r2Ofz1PcicE", title: "Wilson Cruz on the My So-Called Life scene that healed him (BUILD Series)" },
       { id: "xKnokkCEqnU", title: "Wilson Cruz, Star Trek: Discovery's gay Latino pioneer (LatiNation)" },
     ],
+    playlist: "https://www.youtube.com/playlist?list=PLYt0xHnoljw8",
     workVideos: { "My So-Called Life": "r2Ofz1PcicE", "Star Trek: Discovery": "xKnokkCEqnU" },
   },
   // Nicola Bateman - Tate, "Nicola Bowery Rainbird on Leigh Bowery" (talk, 27 Jun 2025, read 19 Dec 2026); Minty and the birth
@@ -5782,6 +5783,7 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
       { id: "r9GBO7i-6GI", title: "Minty - That's Nice (video)", kind: "Music video" },
       { id: "yFsRAvbKuHw", title: "Leigh Bowery and Minty on Naked City" },
     ],
+    playlist: "https://www.youtube.com/playlist?list=PLHosBqO6MUCk",
     workVideos: { Minty: "r9GBO7i-6GI" },
   },
   // Michael Chow - Wikipedia "Michael Chow (restaurateur)" and "Mr Chow" (read 19 Dec 2026). Alive. Videos oEmbed-checked 19 Dec
@@ -5806,6 +5808,7 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
       { id: "rPH2pxLx8IQ", title: "AKA Mr. Chow - official trailer (HBO)" },
       { id: "roA5Kn2cmxI", title: "A Feast for the Senses: the art of Michael Chow (RADII)" },
     ],
+    playlist: "https://www.youtube.com/playlist?list=PLTOLa6xqMI6A",
     workVideos: { "AKA Mr. Chow": "rPH2pxLx8IQ" },
   },
   // Story names without a page, batch 8 (20 Dec 2026), full roll-out at creation (Lisa, 19 Dec 2026). Zwi Wasserstein -
@@ -5846,6 +5849,7 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
       { id: "da2-E5VWYpM", title: "Lisane Basquiat and Jeanine Heriveaux present Jean-Michel Basquiat: King Pleasure (Rizzoli Bookstore)" },
       { id: "eLuySKwDvhM", title: "Jean-Michel Basquiat (2026) - official trailer (Netflix)" },
     ],
+    playlist: "https://www.youtube.com/playlist?list=PLH3Y3jx5q7V8",
     workVideos: { "Jean-Michel Basquiat (2026 film)": "eLuySKwDvhM", "Jean-Michel Basquiat: King Pleasure": "da2-E5VWYpM" },
   },
   // Jeanine Heriveaux - as Lisane Basquiat above. Alive. Named in our Jean-Michel Basquiat story.
@@ -5867,6 +5871,7 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
       { id: "da2-E5VWYpM", title: "Lisane Basquiat and Jeanine Heriveaux present Jean-Michel Basquiat: King Pleasure (Rizzoli Bookstore)" },
       { id: "eLuySKwDvhM", title: "Jean-Michel Basquiat (2026) - official trailer (Netflix)" },
     ],
+    playlist: "https://www.youtube.com/playlist?list=PLH3Y3jx5q7V8",
     workVideos: { "Jean-Michel Basquiat (2026 film)": "eLuySKwDvhM", "Jean-Michel Basquiat: King Pleasure": "da2-E5VWYpM" },
   },
   // Shirin Neshat - Wikipedia "Shirin Neshat" (read 20 Dec 2026); the 1995 show from our Annina Nosei page. Alive. Videos
@@ -5893,6 +5898,7 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
       { id: "M43QgkbOEv8", title: "Shirin Neshat - Dreams Are Where Our Fears Live (Tate)" },
       { id: "VPhd78ZCMB4", title: "Land of Dreams - official trailer (Vertical)" },
     ],
+    playlist: "https://www.youtube.com/playlist?list=PLHKlfb5zmb6o",
     workVideos: { "Land of Dreams": "VPhd78ZCMB4" },
   },
   // Story names without a page, batch 9 (21 Dec 2026, SEO pace: 5 rows, real content only), full roll-out at creation.
@@ -5922,6 +5928,7 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
       { id: "V2Q40rXJuMU", title: "Billy Madison (1995) - trailer" },
       { id: "No7hCqynSm0", title: "Tamra Davis on Billy Madison, 25 years later (Yahoo Entertainment)" },
     ],
+    playlist: "https://www.youtube.com/playlist?list=PLLT0nuN3Bqjo",
     workVideos: { "Jean-Michel Basquiat: The Radiant Child": "9Om2d2CxaQw", "Sonic Youth – Kool Thing": "SDTSUwIZdMk", "Billy Madison": "V2Q40rXJuMU" },
   },
   // Jeffrey Wright - Wikipedia "Jeffrey Wright" (read 21 Dec 2026). Alive. Videos oEmbed-checked 21 Dec 2026. Named in our
@@ -5949,6 +5956,7 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
       { id: "W4bsQ6nsEZ8", title: "Angels in America - 'I Am a Messenger' trailer (HBO)" },
       { id: "i0MbLCpYJPA", title: "American Fiction - official trailer (Amazon MGM Studios)" },
     ],
+    playlist: "https://www.youtube.com/playlist?list=PLMAzapqXqd2c",
     workVideos: { "Basquiat (1996 film)": "GsWZyvtX5tU", "Angels in America": "W4bsQ6nsEZ8", "American Fiction": "i0MbLCpYJPA" },
   },
   // Sister Dimension (Alan Mace) - people pages sweep, living quick pass (Lisa, 21 Dec 2026: "All the way"). Facts from the episodes;
