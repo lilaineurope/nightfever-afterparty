@@ -397,6 +397,8 @@ import roxyLeslieInside1991 from "@/assets/club-tickets/roxy-robbie-leslie-1991-
 import roxyNomad1991 from "@/assets/club-tickets/roxy-nomad-1991-inside.webp";
 import roxyVh12000 from "@/assets/club-tickets/roxy-vh1-fashion-awards-after-party-2000.webp";
 import rzAdventuresBack from "@/assets/club-tickets/red-zone-adventures-back-1989.webp";
+import sfPrideFront from "@/assets/club-tickets/sound-factory-pride-weekend-1994-front.webp";
+import sfPrideBack from "@/assets/club-tickets/sound-factory-pride-weekend-1994-back.webp";
 import rzAdventuresFront from "@/assets/club-tickets/red-zone-adventures-front-1989.webp";
 import c57Mar1980 from "@/assets/club-tickets/club-57-march-calendar-1980.webp";
 import c57May1980 from "@/assets/club-tickets/club-57-may-calendar-1980.webp";
@@ -4345,6 +4347,26 @@ export const MORE_PIECES: Record<string, ClubTicket[]> = {
       alt: "Front of the Adventures in Red Zone poster: a hand-drawn board-game map of the club with the 26 parties in its rooms, the main bar, a spinner and cut-out playing pieces",
       credit: "Adventures in Red Zone, board-game map of the club, poster (front), 1989 - Boo-Hooray",
       href: "https://www.boo-hooray.com/pages/books/7296/adventures-in-red-zone",
+    },
+  ],
+  // Sound Factory (daily build-out 21 Dec 2026, Lisa "yes, follow your selection"): Gallery 98's Gay Pride Weekend poster,
+  // 1994, both sides (a private name-and-phone stamp on the back is blurred in our copy). The Keith Haring card stays the ticket.
+  "sound-factory": [
+    {
+      src: sfPrideFront,
+      w: 800,
+      h: 1191,
+      alt: "Celebrating Life... Not Just a Lifestyle, Gay Pride Weekend at Sound Factory: Hans Fahrmeyer's photo of two men in black and white, pink hand lettering - Gwen Dickey on Saturday 25 June, Sabrina Johnston and the Coming Out Crew on Sunday 26 June 1994, music by Junior Vasquez, 530 West 27th St.",
+      credit: "Celebrating Life... Gay Pride Weekend at Sound Factory, photo Hans Fahrmeyer, folded poster (front), 1994 - Gallery 98",
+      href: "https://gallery98.org/2025/sound-factory-gay-pride-weekend-music-by-junior-vasquez-double-sided-folded-poster-1994/",
+    },
+    {
+      src: sfPrideBack,
+      w: 799,
+      h: 1200,
+      alt: "The back of the Gay Pride Weekend poster: SOUND FACTORY in big pink stencil letters, over and over, on cream paper",
+      credit: "Gay Pride Weekend at Sound Factory, folded poster (back), 1994 - Gallery 98",
+      href: "https://gallery98.org/2025/sound-factory-gay-pride-weekend-music-by-junior-vasquez-double-sided-folded-poster-1994/",
     },
   ],
   // Club 57 (daily build-out 20 Dec 2026, Lisa "use all"): Gallery 98's Club 57 pieces, the monthly calendars first. Left out:

@@ -923,6 +923,8 @@ const nl: ClubNight = {
     { id: "LX7kD4Y3Z7o", title: "Follow the Sound: Nell's" },
     { id: "BDTHZIBy52E", title: "John Brown at Nell's" },
     { id: "F79MotBjPzI", title: "John Brown at Nell's Monday performance" },
+    // Daily build-out 21 Dec 2026 (Lisa "yes, follow your selection"): Ira Schneider's tape of a performance night at Nell's.
+    { id: "HAaLDd61kPQ", title: "Sir James and Maria at Nell's - a performance night on 14th Street, filmed by Ira Schneider" },
   ],
   sources: [
     { key: "A", label: "Red Bull Music Academy - Nightclubbing: Nell's (2019)", href: "https://daily.redbullmusicacademy.com/2019/04/nightclubbing-nells-nyc" },
@@ -1153,6 +1155,12 @@ const sf: ClubNight = {
     { id: "L6FkLEC2Luc", title: "Junior Vasquez live at the Sound Factory, 15 March 1992" },
     { id: "eYPpQw39lFc", title: "Junior Vasquez - Sound Factory, 5 January 1992" },
     { id: "dI4V_bUnBoQ", title: "Sounds of the NY Underground - Junior Vasquez at the Sound Factory (taped 1994)" },
+  ],
+  // Filmed at 530 West 27th Street (daily build-out 21 Dec 2026, Lisa "yes, follow your selection"). Left out: "Marlon at
+  // Sound Factory 1994" (no description - could be the Sound Factory Bar) and a later documentary.
+  stageClips: [
+    { id: "Nxo1TXQUIio", title: "War Ball 1990 at the Sound Factory: Jose 'Stiffy' Revlon vogues at David Ian Xtravaganza's ball", who: ["David Ian Xtravaganza"] },
+    { id: "qWKFpfPfzfc", title: "The House of Onyx walks the runway at the Sound Factory, 1993" },
   ],
   sources: [
     { key: "A", label: "Wikipedia: Junior Vasquez (So Get Up, his theme at the club)", href: "https://en.wikipedia.org/wiki/Junior_Vasquez" },
