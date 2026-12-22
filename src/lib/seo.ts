@@ -64,10 +64,6 @@ export function publishedDay(date: string): string | undefined {
 
 export const jsonLd = (data: unknown) => ({ type: "application/ld+json", children: JSON.stringify(data) });
 
-/** Who writes the pages, in the page data too (SEO fix 3, Lisa 21 Dec 2026): the visible "By Lisa Lang" line in the footer and
- *  "How this site is made" on /about say the same. */
-export const PAGE_AUTHOR = { "@type": "Person", name: "Lisa Lang", url: `${SITE}/about` } as const;
-
 /** Page data for a Library item page (SEO check, 8 Dec 2026: the 945 film/TV, poster, designer and shop pages had none,
  *  while every A–Z card has it): a WebPage about the thing, as on the cards. */
 export function libraryPageLd(path: string, title: string, description: string, about: Record<string, unknown>) {
@@ -78,7 +74,6 @@ export function libraryPageLd(path: string, title: string, description: string, 
     url: abs(path),
     description,
     isPartOf: { "@type": "WebSite", name: SITE_NAME, url: SITE },
-    author: PAGE_AUTHOR,
     about,
   });
 }
@@ -562,7 +557,6 @@ export function episodeHead(id: string, references: number) {
         // The real day (afterpartyLive), never the ordering date, which runs ahead of the calendar (clean-up, 28 Nov 2026).
         ...(publishedDay(ep.afterpartyLive) ? { datePublished: publishedDay(ep.afterpartyLive) } : {}),
         isPartOf: { "@type": "WebSite", name: SITE_NAME, url: SITE },
-        author: PAGE_AUTHOR,
         about: episode,
         mainEntity: episode,
       }),

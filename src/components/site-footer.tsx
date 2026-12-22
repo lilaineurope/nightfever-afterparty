@@ -7,7 +7,6 @@ import { ListenBox } from "@/components/listen-box";
 import { NewsletterBox } from "@/components/newsletter-box";
 import { PageSuggestionBox } from "@/components/page-suggestion-box";
 import { RandomPickBox } from "@/components/random-pick";
-import { TellMe } from "@/components/tell-me";
 import { TEXT_LINK } from "@/lib/styles";
 
 const LINK =
@@ -23,25 +22,15 @@ const LINK =
 export function SiteFooter() {
   return (
     <footer className="border-t border-border px-6 py-14">
-      {/* The parts that are the same on every page stay out of Google's snippets (SEO fix 4, 21 Dec 2026). */}
-      <div data-nosnippet="">
-        <RandomPickBox className="mx-auto mb-14 max-w-6xl" />
-        <PageSuggestionBox className="mx-auto mb-14 max-w-6xl" />
-      </div>
+      <RandomPickBox className="mx-auto mb-14 max-w-6xl" />
+      <PageSuggestionBox className="mx-auto mb-14 max-w-6xl" />
       <div className="mx-auto grid max-w-6xl items-start gap-12 md:grid-cols-[1fr_auto]">
         <div className="space-y-4 text-left">
           <ListenBox className="mb-10 max-w-[560px]" />
-          <div data-nosnippet="">
-            <NewsletterBox className="mb-10 max-w-[560px]" />
-          </div>
+          <NewsletterBox className="mb-10 max-w-[560px]" />
           <p className="text-sm text-muted-foreground">
             My fan page for{" "}
-            <a
-              href={NIGHT_FEVER_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className={TEXT_LINK}
-            >
+            <a href={NIGHT_FEVER_URL} target="_blank" rel="noopener noreferrer" className={TEXT_LINK}>
               <em>Night Fever</em>
             </a>{" "}
             by{" "}
@@ -53,50 +42,15 @@ export function SiteFooter() {
               Meet the guests
             </Link>
           </p>
-          {/* Who made the page and how (SEO fix 3, Lisa 21 Dec 2026, "All five top fixes"): Google's helpful-content questions ask
-              "who created the content" and "how", so every page says it in plain sight, not only in the metadata. */}
-          <p className="max-w-xl text-sm text-muted-foreground">
-            By{" "}
-            <Link to="/about" className={TEXT_LINK}>
-              Lisa Lang
-            </Link>
-            , from my own listening notes on{" "}
-            <a
-              href={NIGHT_FEVER_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className={TEXT_LINK}
-            >
-              <em>Night Fever</em>
-            </a>
-            , with the episode and time code for what the guests say.{" "}
-            <Link
-              to="/about"
-              hash="how-this-site-is-made"
-              className={`whitespace-nowrap ${TEXT_LINK}`}
-            >
-              How this site is made
-            </Link>
-            {" · "}
-            <TellMe>Spot a mistake? Tell me</TellMe>
-          </p>
           <nav aria-label="Footer">
             <p className="text-sm text-muted-foreground">
-              <Link to="/about" className={LINK}>
-                About
-              </Link>
+              <Link to="/about" className={LINK}>About</Link>
               {" · "}
-              <Link to="/contact" className={LINK}>
-                Contact
-              </Link>
+              <Link to="/contact" className={LINK}>Contact</Link>
               {" · "}
-              <Link to="/under-the-hood" className={LINK}>
-                Under the hood
-              </Link>
+              <Link to="/under-the-hood" className={LINK}>Under the hood</Link>
               {" · "}
-              <Link to="/guestbook" className={LINK}>
-                Guestbook
-              </Link>
+              <Link to="/guestbook" className={LINK}>Guestbook</Link>
             </p>
           </nav>
           <p className="max-w-xl text-xs text-muted-foreground/60">
@@ -106,9 +60,7 @@ export function SiteFooter() {
             <LegalNote align="left" />
           </p>
         </div>
-        <div data-nosnippet="" className="mx-auto w-full max-w-[400px] md:mx-0">
-          <TipBox className="w-full" />
-        </div>
+        <TipBox className="mx-auto w-full max-w-[400px] md:mx-0" />
       </div>
     </footer>
   );

@@ -283,8 +283,7 @@ export function MemoriamNote({ m, name, polaroid, official }: { m: Memoriam; nam
         leave a note as a seperate box for all in memorian pages"), version A "Guestbook page" with the official site box beside it
         (Lisa, 13 Dec 2026: "version a", "apply to all in memorian and thereafter"). The official site is an outside link on purpose
         (MEMORIAM_OFFICIAL, like the memorial link); without one the box asks visitors to tell us about one. */}
-    {/* No site known: no empty box beside the note (SEO fix 4, 21 Dec 2026), so the note takes the whole row. */}
-    <section aria-label={`Leave a note for ${first}`} className={`grid gap-7${official ? " md:grid-cols-[2fr_1fr]" : ""}`}>
+    <section aria-label={`Leave a note for ${first}`} className="grid gap-7 md:grid-cols-[2fr_1fr]">
       <div className="flex flex-wrap items-start gap-6 border-2 border-[#111] bg-[#fbf8f1] p-6 shadow-[6px_7px_0_#111]">
         {polaroid && <img src={polaroid} alt="" width={720} height={893} loading="lazy" className="block h-auto w-[150px] flex-none max-sm:w-[120px]" />}
         <div className="min-w-[220px] flex-1">
