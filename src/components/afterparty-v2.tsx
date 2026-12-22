@@ -1397,6 +1397,7 @@ function LibraryJukebox({ v }: { v: Ap2View }) {
   const [all, setAll] = useState(false);
   const hasLib = v.inside.length + v.library.length > 0;
   useIso(() => {
+    let lastH = 0;
     const fit = () => {
       const L = libRef.current;
       const J = jbRef.current;
@@ -1407,32 +1408,56 @@ function LibraryJukebox({ v }: { v: Ap2View }) {
         return;
       }
       const base = Math.min(7, rows.length);
+      L?.style.removeProperty("--lt-min");
+      L?.style.removeProperty("--lt-zoom");
       if (!L || window.innerWidth <= 860) {
         rows.forEach((r, i) => (r.hidden = i >= base));
         setN(base);
         return;
       }
-      // Desktop: add clips in episode order until the Jukebox ends level with the end of the Library.
+      // Short Library (Lisa 22 Dec 2026, "level on all pages"): when the Library ends above the Jukebox even with
+      // one clip, its covers grow (fewer to a row, down to 3) until the Library reaches the Jukebox's end. Measured
+      // with any opened "said" box folded away, so opening a cover never changes the cover size.
+      rows.forEach((r, i) => (r.hidden = i >= 1));
+      const jbMin = J.getBoundingClientRect().bottom;
+      const said = [...L.querySelectorAll<HTMLElement>(".ap2-said-row")];
+      said.forEach((d) => (d.style.display = "none"));
+      const grid = L.querySelector<HTMLElement>(".ap2-tiles");
+      if (grid && L.getBoundingClientRect().bottom < jbMin - 24) {
+        const gap = 10;
+        const W = grid.clientWidth;
+        const cols0 = getComputedStyle(grid).gridTemplateColumns.split(" ").filter(Boolean).length;
+        const tile = (c: number) => (W - (c - 1) * gap) / c;
+        const w0 = tile(cols0);
+        for (let c = cols0 - 1; c >= 3; c--) {
+          L.style.setProperty("--lt-min", `${Math.floor(tile(c)) - 1}px`);
+          L.style.setProperty("--lt-zoom", `${tile(c) / w0}`);
+          if (L.getBoundingClientRect().bottom >= jbMin - 24) break;
+        }
+      }
+      said.forEach((d) => (d.style.display = ""));
+      // Desktop: add clips in episode order until the Jukebox ends level with the end of the Library (at least one).
       const end = L.getBoundingClientRect().bottom;
       rows.forEach((r) => (r.hidden = true));
       let k = 0;
       for (; k < rows.length; k++) {
         rows[k]!.hidden = false;
-        if (J.getBoundingClientRect().bottom > end + 1 && k >= 3) {
+        if (J.getBoundingClientRect().bottom > end + 1 && k >= 1) {
           rows[k]!.hidden = true;
           break;
         }
       }
       setN(k);
+      lastH = L.offsetHeight;
     };
     fit();
     window.addEventListener("resize", fit);
     document.fonts?.ready.then(fit);
     // Lisa 22 Dec 2026 (Dianne Brill): the Jukebox has to follow the Library whenever the Library changes height
     // after the first fit - a cover opened or closed (its "said" box), late pictures or fonts - not only on a window
-    // resize. Only the Library is watched: the fit changes the Jukebox, never the Library, so it can't loop.
+    // resize. Only the Library is watched; the fit sets the cover size the same way every time and records the
+    // Library's height, so its own change never starts another fit.
     let frame = 0;
-    let lastH = libRef.current?.offsetHeight ?? 0;
     const ro =
       typeof ResizeObserver === "undefined" || !libRef.current
         ? null
