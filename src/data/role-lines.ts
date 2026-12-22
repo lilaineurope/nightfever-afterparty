@@ -301,7 +301,8 @@ export const SEARCH_DESCRIPTIONS: Record<string, string> = {
   // 204 impressions in a week, no click yet (Search Console 29 Nov-5 Dec): say when, where and with whom.
   // Search pages, 9 Dec 2026 (270 impressions, 1 click, 1-7 Dec): his marriage to Victoria Tennant too, the other thing
   // people know his name from (Wikipedia "Victoria Tennant", citing Contemporary Theatre, Film and Television, 2008).
-  "peppo-vanini": "Xenon's co-owner, who opened it with Howard Stein in June 1978 in Henry Miller's Theatre; married to Victoria Tennant, 1969–1976.",
+  // Search pages, 22 Dec 2026 (49 impressions, no click, 14-20 Dec): the answer first - who he was and that he died in 2012.
+  "peppo-vanini": "Swiss restaurateur who opened Xenon with Howard Stein in June 1978 in Henry Miller's Theatre; married to Victoria Tennant, 1969–1976; died 2012.",
   // Her line was cut mid-sentence with "…".
   "jennifer-rubell": "Steve Rubell's niece and Lincoln Palsgrove IV's high-school best friend - with her he went straight in at the Palladium in 1985.",
   // Search pages, 8 Dec 2026 (no click yet in a week): Pat Ast's line ran to 176 characters and Google cut it.
