@@ -1428,7 +1428,27 @@ function LibraryJukebox({ v }: { v: Ap2View }) {
     fit();
     window.addEventListener("resize", fit);
     document.fonts?.ready.then(fit);
-    return () => window.removeEventListener("resize", fit);
+    // Lisa 22 Dec 2026 (Dianne Brill): the Jukebox has to follow the Library whenever the Library changes height
+    // after the first fit - a cover opened or closed (its "said" box), late pictures or fonts - not only on a window
+    // resize. Only the Library is watched: the fit changes the Jukebox, never the Library, so it can't loop.
+    let frame = 0;
+    let lastH = libRef.current?.offsetHeight ?? 0;
+    const ro =
+      typeof ResizeObserver === "undefined" || !libRef.current
+        ? null
+        : new ResizeObserver(() => {
+            const h = libRef.current?.offsetHeight ?? 0;
+            if (h === lastH) return;
+            lastH = h;
+            cancelAnimationFrame(frame);
+            frame = requestAnimationFrame(fit);
+          });
+    if (ro && libRef.current) ro.observe(libRef.current);
+    return () => {
+      window.removeEventListener("resize", fit);
+      ro?.disconnect();
+      cancelAnimationFrame(frame);
+    };
   }, [v.clips.length, v.inside.length, v.library.length, all]);
   // Baseline v3 (Lisa 4 Dec 2026): the xerox cut-out stands on the pink band, right-aligned, as big as
   // the sleeve allows: whole head and both shoulders, never cropped. Its see-through corners may pass
