@@ -15,33 +15,33 @@
 const CARDS = `
  1845-masquerade-law a-night-at-studio-54 absolut-vodka ace-hotel-new-york acid-house adam-ant
  adele adidas aerosmith afrika-bambaataa-planet-rock alan-rish alanis-morissette
- alexa alexis-del-lago alice-cooper amazon america
+ alexa alexis-del-lago amazon america
  american-mafia anderson-cooper angela-janklow animal
  annie-sprinkle anthony-haden-guest armani art-basel-miami-beach asbury-park
  aspen assassination-of-lord-moyne athens-georgia australia avenue-c baaits-two-spirit-powwow
  baby-jane-holzer backstreet bad-brains bailey bainbridge-island banksy
- barry-manilow bartschland basil-twist battery-park bbc beatles
- bebe-s-21st-birthday-with-mick-jagger-and-john-lennon belinda-carlisle bernadette-peters bernard-zette-s-theme-characters beverly
+ bartschland battery-park bbc beatles
+ bebe-s-21st-birthday-with-mick-jagger-and-john-lennon bernadette-peters bernard-zette-s-theme-characters beverly
  beverly-johnson big-freedia blond-ambition-world-tour bob-dylan
  bob-gruen bodacious-ta-ta-s boob bootsy-collins brains
- brandon-voss brenda-vaccaro bret-easton-ellis brian-eno brian-mcnally brian-rabin
- brian-thomson bridgehampton broad brooke brooklyn-academy-of-music brooklyn-federal-court
+ brenda-vaccaro bret-easton-ellis brian-eno brian-mcnally brian-rabin
+ bridgehampton broad brooke brooklyn-academy-of-music brooklyn-federal-court
  bruce-weber buena-park cairo calvin-klein-inc canada
- candace-bushnell capitol-records cardi-b
- cathedral-of-st-john-the-divine catherine-guinness catholic-church cats-the-jellicle-ball
- channel-4 charles-busch chicks-on-speed chris-stein cindy-crawford
+ capitol-records cardi-b
+ cathedral-of-st-john-the-divine catholic-church cats-the-jellicle-ball
+ channel-4 chicks-on-speed chris-stein cindy-crawford
  cirque-du-soleil clancy claridge-s cleveland clipse club-57-pop-versus-mudd-club-black
  club-a club-heaven club-kid-nightlife-awards club-kids-on-phil-donahue cnn cockettes
  conde-nast cornwall-ontario cortlandt-alley country-club covergirl
  crosby-street cross curtis-sharp-jr dallas damned dan-aykroyd
- daniel-auster daniel-lismore danny-tenaglia dany-johnson darren-star david-bowie-on-saturday-night-live
- david-byrne david-depino david-guetta david-ilku david-morales david-shore
+ daniel-auster daniel-lismore danny-tenaglia darren-star david-bowie-on-saturday-night-live
+ david-byrne david-guetta david-ilku david-morales david-shore
  death-of-michael-alig debbie-gibson delano desi-s-older-brother detroit
  devo diane-von-fu-rstenberg disappearance-of-angel-melendez disco-truck
- disney dita-von-teese dixon-place dj-dmitry dolph-lundgren
+ disney dixon-place dj-dmitry dolph-lundgren
  don-johnson drag-explosion-slideshow drag-trapeze-show-at-gg-s-barnum-room drew-barrymore drug-enforcement-administration edith-o-hara
- el-sombrero electroclash-festival elements-of-vogue elks-lodge elton-john elvis-costello
- empire-diner erik-estrada experimental-theatre-wing fab-5-freddy fashion-week fbi
+ el-sombrero electroclash-festival elements-of-vogue elks-lodge elvis-costello
+ empire-diner erik-estrada experimental-theatre-wing fashion-week fbi
  fenton-s-on-camera-look floyd folies-berge-re fox
  france funkmaster-flex gabriel gargoyles gay-and-lesbian-youth-of-new-york
  george-kranz givenchy glitter-rock god-s-love-we-deliver goth graffiti
@@ -53,15 +53,15 @@ const CARDS = `
  hugh-laurie ice-capades illinois industrial-music international-best-dressed-list
  ireland it-twins italy jamaica james-s-on-camera-look james-s-pizza-slice-outfit
  jane-fonda jane-hotel janet jennifer
- jenny-holzer jenny-s-black-patent-gimp-mask jeremy-scott jerry-hall jesse-saunders
+ jenny-holzer jenny-s-black-patent-gimp-mask jerry-hall jesse-saunders
  jewel-box-revue jimmy-harry jimmy-james joanne
  jodie-foster john-argento john-boy john-cale john-cameron-mitchell
- john-kelly john-malkovich john-sex-s-unicorn-hairdo-with-the-circus-unicorn john-travolta johnny-rotten julian-schnabel
+ john-sex-s-unicorn-hairdo-with-the-circus-unicorn john-travolta johnny-rotten julian-schnabel
  juliette-lewis junior-league justin-strauss kansas-city katy-perry keith-haring-s-memorial-at-st-john-the-divine
- keith-haring-s-rolling-stone-interview keith-haring-shoes-in-making-mr-right kembra-pfahler kenny-gets-sober kestutis-nakas
+ keith-haring-s-rolling-stone-interview keith-haring-shoes-in-making-mr-right kembra-pfahler kenny-gets-sober
  kevin-aviance-din-da-da kevin-jz-prodigy kiss kitty-meow knott-s-berry-farm kris-jenner
- kylie-minogue lacma ladies-and-gentlemen ladies-auxiliary-of-the-lower-east-side lady-fag
- le-sept lene-lovich les-ballets-trockadero lexington-avenue lil-kim
+ kylie-minogue lacma ladies-and-gentlemen ladies-auxiliary-of-the-lower-east-side
+ le-sept lene-lovich les-ballets-trockadero lexington-avenue
  little-nell-do-the-swim liverpool logo-tv lollapalooza
  london-punk lotto louvre lower-east-side-girls-club mac-cosmetics
  macaulay-culkin macdougal-street madison madonna-burning-up madonna-s-wedding mainman
@@ -73,7 +73,7 @@ const CARDS = `
  mistress-formika monica-lewinsky monique montreal morticia-addams
  moschino mtv-video-music-awards museum-at-fit nasa
  nashville nellie-olesons nelly-hot-in-herre netflix new-jersey-nightingales new-orleans
- new-romantic new-york-city-police-department nicki-minaj nicole-kidman night-fever-s01e01-dianne-brill nina-hagen
+ new-romantic new-york-city-police-department nicole-kidman night-fever-s01e01-dianne-brill nina-hagen
  no-wave now-explosion numbers nyc-dance-music oasis occupy-wall-street
  ohio olympics ontario orange-county outlaw-parties
  oxford oz paige-powell pamela-anderson pan-am paramount-hotel
@@ -81,7 +81,7 @@ const CARDS = `
  peanuts perry-farrell pet-shop-boys peter-staley pharrell-williams
  philippines phoenix pittsburgh planet-fred-from-jupiter playboy-mansion plexiglass-bar-over-topographic-maps
  pretenders psychedelic-furs punk pussy-riot-protests
- q-tip quaaludes r-couri-hay raven raven-o raves
+ q-tip quaaludes r-couri-hay raven raves
  rca-records red-hot-chili-peppers reno republican-party revlon
  rhode-island-school-of-design richard-grant richard-hartley rick-astley rick-wakeman ringling-bros-and-barnum-and-bailey-circus
  ripples rizzoli robert-cliville-s robert-de-niro robert-freeze-riggs robin-byrd
@@ -90,7 +90,7 @@ const CARDS = `
  rupaul-s-dragcon s-express sa-o-paulo saginaw-michigan sally-randall-look san-diego
  sandra-bernhard santa-fe schiaparelli scotto sean-combs
  seattle sebastian seth-green sexual-offences-act-1967 sheila-e
- silver-hill-hospital simon-doonan simon-le-bon siouxsie-sioux slim-menswear-inspired-trousers soho-london
+ silver-hill-hospital simon-doonan simon-le-bon slim-menswear-inspired-trousers soho-london
  soho-playhouse solar-eclipse-of-8-april-2024 south-street-seaport southern-california space
  spain spyros-niarchos st-patrick-s-day-party-with-patrick-mcmullan standard starbooty staten-island
  stephen-burrows steps steve-cohen steven-klein stray-cats strippergram
@@ -98,12 +98,12 @@ const CARDS = `
  tama-janowitz tampa-florida taylor-swift tenth-avenue terri-nunn
  texas theatre-of-the-ridiculous tiktok tom-daley
  tom-scully tommy-boy-records tracks-dc trade
- trax-records trinity-school ts-madison turtle-conservancy twitter two-tons-o-fun
+ trax-records trinity-school turtle-conservancy twitter two-tons-o-fun
  u2 united-kingdom universal-mother university-of-pennsylvania upper-west-side v2-records
  valerie-steele vanessa-paradis versace vietnam-war-protests voluptuous-horror-of-karen-black
  walt-disney-world warhol-s-montauk-estate warren-beatty west-end west-hollywood white-party
  white-trash wilhelmina-models williamsburg-bridge-outlaw-party winter-music-conference woodstock woody-allen
- world-of-wonder-founded world-war-ii wow-presents-plus xtravaganza-ball yippies yoko-ono
+ world-of-wonder-founded world-war-ii wow-presents-plus xtravaganza-ball yippies
  yonkers zumanity
 `;
 
