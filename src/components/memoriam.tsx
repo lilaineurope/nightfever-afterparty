@@ -118,6 +118,8 @@ export function MemoriamSections({ m, name, faces, side, polaroid, official, wor
                 ) : (
                   <li key={i} className="text-sm">
                     <span className="font-semibold text-foreground">{row.t![0]}</span> · <span className="text-card-foreground/80"><EntityText text={row.t![1]} self={name} story /></span>
+                    {/* SEO fix 1 (Lisa, 21 Dec 2026): where the fact comes from, plain text, never a link - as on person pages. */}
+                    {row.t![3] && <span className="block text-xs text-muted-foreground">Source: {row.t![3]}</span>}
                   </li>
                 ))}
               </LevelList>

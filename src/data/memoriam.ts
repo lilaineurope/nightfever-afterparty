@@ -47,7 +47,9 @@ export type Memoriam = {
   aka?: string;
   first?: string; // name used in "<first>'s story" when the first name isn't what people call them (Angel Melendez)
   story: string;
-  timeline: [string, string][];
+  /** [year, line] - or [year, line, undefined, source] where a fact names where it comes from, printed small under the line
+   *  (SEO fix 1, Lisa 21 Dec 2026: "dated facts with one outside source each"; Peppo Vanini kept his from his person page). */
+  timeline: ([string, string] | [string, string, undefined, string])[];
   liftedUp: string[]; // people they gave a start
   rooms: string[]; // clubs, nights, places
   said: MemoriamQuote[];
@@ -105,6 +107,59 @@ export type Memoriam = {
 };
 
 export const MEMORIAM: Record<string, Memoriam> = {
+  // Peppo Vanini (coordinator 22 Dec 2026, under Lisa's standing rule that every In memoriam page gets the full roll-out):
+  // moved here from person-profiles.ts once PR #584 put him in died.ts. He died in 2012 (Avenue Magazine, 4 Dec 2023; The
+  // Eastern Terraces, 4 May 2017: complications of Parkinson's disease); no reliable source gives the day or the place
+  // (Wikiobits contradicts itself), and none gives his birth year. The timeline keeps its sources (SEO fix 1, 21 Dec 2026).
+  "peppo-vanini": {
+    born: "",
+    died: "2012",
+    diedLine: "Died in 2012, after complications of Parkinson's disease",
+    first: "Peppo",
+    // On film (Lisa, 27 Nov 2026: "all"): his YouTube playlist PLd67fLFlUa14 is private for now - add playlist once it's public.
+    videos: [
+      { id: "RNQjstPreJ4", title: "Xenon's opening night, June 1978 - the club Peppo opened with Howard Stein" },
+      { id: "nYEaDPuNOIo", title: "Xenon in 1979" },
+      { id: "6dYWe1c3OyU", title: "Gloria Gaynor - I Will Survive (the 1979 video, filmed on Xenon's dance floor)" },
+      { id: "fcZMEuytALY", title: "Régine's discotheque, New York" },
+    ],
+    workVideos: { Xenon: "RNQjstPreJ4" },
+    // SEO fix 1 (Lisa, 21 Dec 2026, "All five top fixes"; search pages 22 Dec 2026, peppo vanini 49 impressions in a week, no
+    // click): a two-line answer first, then dated facts with one outside source each. His death: Avenue Magazine (Zachary
+    // Weiss, "The Man Who Taught JFK Jr. About Disco", 4 Dec 2023: "Swiss restaurateur ... who died in 2012") and The Eastern
+    // Terraces ("Great Clubs You Wish You'd Been To Part One: Xenon NYC", 4 May 2017: died in 2012 after complications of
+    // Parkinson's disease). Read 22 Dec 2026. Left out under the unproven-claims rule: an accusation first published in 2018,
+    // six years after his death (Avenue Magazine names it); it was never tested in court.
+    story:
+      "Peppo Vanini was the Swiss restaurateur and club man who opened Xenon, the one disco that could keep up with Studio 54, with Howard Stein in June 1978. He died in 2012. Before New York he had run some of Europe's best clubs, Régine's among them, and from 1969 to 1976 he was married to the actress Victoria Tennant. He met Howard Stein at Studio 54, and they turned the old Henry Miller's Theatre on West 43rd Street - by then a porn cinema - into Xenon: element 54, a wink at Studio. Silver walls, rays of light from a giant X over the dance floor, cannons that shot coloured feathers, the first go-go boxes for anyone who wanted to dance on one, and the fashion crowd where Studio had Hollywood. On Night Fever, Christina Visca remembers FIT students let in free on Thursdays, Nikki Haskell her Christmas party there, and Nora Burns reads her 1980 diary - night after night at Xenon, and a P.S. that ends at Peppo's window.",
+    timeline: [
+      ["1969–1976", "Married to the actress Victoria Tennant", undefined, "Wikipedia, Victoria Tennant (citing Contemporary Theatre, Film and Television, 2008)"],
+      ["Before 1978", "Runs clubs in Europe, Régine's among them", undefined, "Wikipedia, Xenon (nightclub)"],
+      ["Studio 54 days", "Meets Howard Stein at Studio 54, and they plan a club of their own", undefined, "The Bowery Boys, \"Xenon and the strange journey of a Broadway theater\", 16 Jul 2010"],
+      ["Jun 1978", "Opens Xenon with Howard Stein at 124 West 43rd Street, in the old Henry Miller's Theatre (1918), lately the Avon-on-the-Hudson porn cinema", undefined, "Wikipedia, Stephen Sondheim Theatre"],
+      ["Oct 1978", "Everybody Hates Punk night at Xenon - costume a must"],
+      ["1979", "Gloria Gaynor films the I Will Survive video on Xenon's dance floor", undefined, "Wikipedia, Xenon (nightclub)"],
+      ["1980", "Nora Burns's diary: the Kennedy party, five dollars and a limo to Magique, and the P.S. about Peppo's window"],
+      ["1980", "New York magazine has Howard Stein at the door with his wife Tawn Christian, \"weeding out the detested middle class from the very rich and the colorful poor\"", undefined, "New York magazine, 1980, quoted in Avenue Magazine, 4 Dec 2023"],
+      ["Early 80s", "Free for FIT students on Thursdays; Nikki Haskell's Christmas party"],
+      ["Jan 1983", "Cornelia Guest sings and dances at Xenon until 3 am, at the after-party of the Gold and Silver Ball", undefined, "Avenue Magazine, 4 Dec 2023"],
+      ["1984", "Xenon closes; in August 1985 the theatre reopens as the rock club Shout", undefined, "Wikipedia, Stephen Sondheim Theatre"],
+      ["8 Dec 1987", "The theatre's front becomes a New York City landmark", undefined, "Wikipedia, Stephen Sondheim Theatre"],
+      ["15 Sep 2010", "The new theatre built behind that front is renamed the Stephen Sondheim Theatre", undefined, "Wikipedia, Stephen Sondheim Theatre"],
+      ["2012", "Peppo Vanini dies", undefined, "Avenue Magazine, 4 Dec 2023; The Eastern Terraces, 4 May 2017"],
+    ],
+    liftedUp: [],
+    rooms: ["Xenon", "Studio 54", "Régine's"],
+    // Lisa, 27 Nov 2026: "more context in quote" / "for quotes give them more context" - the diary passages in full, from
+    // src/data/diaries.ts, and a line on what was being talked about. Max 2 per guest.
+    said: [
+      { episode: "s06e05", who: "Nora Burns", time: "00:08:49", context: "The last entry Nora reads from her 1980 diary, the year the scene already felt over", quote: "We all went to Xenon and Danceteria. Every place was sort of dull. No place has the energy it used to... P.S., Earl is dead. Davey told me last night he fell off the roof of the Navarro trying to climb into Peppo's window - that was the owner of Xenon. I feel sad about it. I wish I'd been nicer or seen him more or something." },
+      { episode: "s06e02", who: "Christina Visca", time: "00:10:33", context: "Christina, a 19-year-old FIT student, on how she got into Peppo's club", quote: "When I came to FIT, I started going out right away. And I often mentioned this, Xenon was very smart. On Thursday nights, they would let FIT students in for free, which was a genius idea. We were fashioned out, we got in for free, so when the regular patrons came in, it was filled with good-looking people." },
+      { episode: "s02e04", who: "Nikki Haskell", time: "00:47:38", context: "James asks about the other clubs of the time - Xenon, Hurrah - and Nikki remembers her parties there", quote: "We gave a party at Xenon. It was the first time anybody had ever given a party because of all the newspapers and everything... And I gave a very famous party - I don't know if you might have been on one of the tapes - the Xenon Christmas party." },
+      { episode: "s06e05", who: "Nora Burns", time: "00:06:14", context: "Nora's diary, 2 May 1980, read on air", quote: "I took $5 and went to Xenon, and then got into a limo with... Brenda Vaccaro... and some other actors, and we went to Magique. Wednesday night was Bond's, Xenon, Magique, Xenon and Bond's again, all with different people. It seems like I don't live in sunshine hours." },
+    ],
+    also: { heading: "The Xenon crowd", names: ["Howard Stein", "Nikki Haskell", "Christina Visca", "Nora Burns", "Nora Burns's diaries (1980)", "Andy Warhol", "Brooke Shields", "Halston"] },
+  },
   // Lisa, 28 Nov 2026 on the House of Xtravaganza page: "all the extravaganzas need a polaroid and a page". Facts: Wikipedia.
   "venus-xtravaganza": {
     born: "1965",
