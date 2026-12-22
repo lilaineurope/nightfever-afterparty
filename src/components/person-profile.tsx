@@ -75,7 +75,7 @@ export function PersonProfileSections({ m, name, faces, more = [], saidOnTop = f
                     <span className="font-semibold text-card-foreground"><EntityText text={row.ev.title} self={name} story /></span>
                     <span className="block text-card-foreground/70"><EntityText text={row.ev.text} self={name} story /></span>
                   </li>
-                ) : (() => { const [y, t, url] = row.t!; return (
+                ) : (() => { const [y, t, url, src] = row.t!; return (
                   <li key={i} className="text-sm">
                     <span className="font-semibold text-foreground">{y}</span> ·{" "}
                     {url ? (
@@ -85,6 +85,8 @@ export function PersonProfileSections({ m, name, faces, more = [], saidOnTop = f
                     ) : (
                       <span className="text-card-foreground/80">{withTellMe(t, (x) => <EntityText text={x} self={name} story />, `A photo of ${first}`)}</span>
                     )}
+                    {/* SEO fix 1 (Lisa, 21 Dec 2026): where the fact comes from, plain text, never a link. */}
+                    {src && <span className="block text-xs text-muted-foreground">Source: {src}</span>}
                   </li>
                 ); })())}
               </LevelList>

@@ -318,6 +318,8 @@ export const DIED: ReadonlySet<string> = new Set([
   "paul-mcgregor",
   "paul-morrissey",
   "paul-reubens",
+  // Search pages 22 Dec 2026: died 2012 (Avenue Magazine, 4 Dec 2023; The Eastern Terraces, 4 May 2017).
+  "peppo-vanini",
   "pete-burns",
   "peter-allen",
   "phil-donahue",

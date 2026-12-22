@@ -51,9 +51,11 @@ export type PersonProfile = {
   first?: string;
   /** One or two sentences, also the page description. */
   story: string;
-  /** [year, line] - or [year, line, url] when Lisa asks for that line to open where it can be watched (Cornelia Guest's
+  /** [year, line, url, source] (SEO fix 1, Lisa 21 Dec 2026: "dated facts with one outside source each"): the 4th
+   *  element names where the fact comes from, printed small under the line as plain text - never a link (outside-links rule).
+   *  [year, line] - or [year, line, url] when Lisa asks for that line to open where it can be watched (Cornelia Guest's
    *  Nikki Haskell Show episode on Prime Video, Lisa 24 Nov 2026). Not a "Read more": the line itself is the link. */
-  timeline: ([string, string] | [string, string, string])[];
+  timeline: ([string, string] | [string, string, string] | [string, string, string | undefined, string])[];
   liftedUp: string[]; // people they gave a start
   rooms: string[]; // magazines, clubs, nights, places
   said: MemoriamQuote[];
@@ -4183,17 +4185,29 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
       { id: "fcZMEuytALY", title: "Régine's discotheque, New York", at: ["Régine's"] },
     ],
     workVideos: { Xenon: "RNQjstPreJ4" },
+    // SEO fix 1 (Lisa, 21 Dec 2026, "All five top fixes"; search pages 22 Dec 2026, peppo vanini 49 impressions in a week, no
+    // click): a two-line answer first, then dated facts with one outside source each. His death: Avenue Magazine (Zachary
+    // Weiss, "The Man Who Taught JFK Jr. About Disco", 4 Dec 2023: "Swiss restaurateur ... who died in 2012") and The Eastern
+    // Terraces ("Great Clubs You Wish You'd Been To Part One: Xenon NYC", 4 May 2017: died in 2012 after complications of
+    // Parkinson's disease). Read 22 Dec 2026. Left out under the unproven-claims rule: an accusation first published in 2018,
+    // six years after his death (Avenue Magazine names it); it was never tested in court.
     story:
-      "Co-owner of Xenon, the one disco that could keep up with Studio 54. Peppo had run some of Europe's best clubs, Régine's among them, was married to the actress Victoria Tennant from 1969 to 1976, and met Howard Stein at Studio 54. In June 1978 they opened Xenon in the old Henry Miller's Theatre on West 43rd Street - xenon is element 54, a wink at Studio. Silver walls, rays of light from a giant X over the dance floor, the first go-go boxes for anyone who wanted to dance on one, and the fashion crowd where Studio had Hollywood. On Night Fever, Christina Visca remembers FIT students let in free on Thursdays, Nikki Haskell her Christmas party there, and Nora Burns reads her 1980 diary - night after night at Xenon, and a P.S. that ends at Peppo's window.",
+      "Peppo Vanini was the Swiss restaurateur and club man who opened Xenon, the one disco that could keep up with Studio 54, with Howard Stein in June 1978. He died in 2012. Before New York he had run some of Europe's best clubs, Régine's among them, and from 1969 to 1976 he was married to the actress Victoria Tennant. He met Howard Stein at Studio 54, and they turned the old Henry Miller's Theatre on West 43rd Street - by then a porn cinema - into Xenon: element 54, a wink at Studio. Silver walls, rays of light from a giant X over the dance floor, cannons that shot coloured feathers, the first go-go boxes for anyone who wanted to dance on one, and the fashion crowd where Studio had Hollywood. On Night Fever, Christina Visca remembers FIT students let in free on Thursdays, Nikki Haskell her Christmas party there, and Nora Burns reads her 1980 diary - night after night at Xenon, and a P.S. that ends at Peppo's window.",
     timeline: [
-      ["1969–1976", "Married to the actress Victoria Tennant"],
-      ["Before 1978", "Runs clubs in Europe, Régine's among them"],
-      ["Studio 54 days", "Meets Howard Stein at Studio 54"],
-      ["Jun 1978", "Opens Xenon with Howard Stein in the former Henry Miller's Theatre"],
+      ["1969–1976", "Married to the actress Victoria Tennant", undefined, "Wikipedia, Victoria Tennant (citing Contemporary Theatre, Film and Television, 2008)"],
+      ["Before 1978", "Runs clubs in Europe, Régine's among them", undefined, "Wikipedia, Xenon (nightclub)"],
+      ["Studio 54 days", "Meets Howard Stein at Studio 54, and they plan a club of their own", undefined, "The Bowery Boys, \"Xenon and the strange journey of a Broadway theater\", 16 Jul 2010"],
+      ["Jun 1978", "Opens Xenon with Howard Stein at 124 West 43rd Street, in the old Henry Miller's Theatre (1918), lately the Avon-on-the-Hudson porn cinema", undefined, "Wikipedia, Stephen Sondheim Theatre"],
       ["Oct 1978", "Everybody Hates Punk night at Xenon - costume a must"],
+      ["1979", "Gloria Gaynor films the I Will Survive video on Xenon's dance floor", undefined, "Wikipedia, Xenon (nightclub)"],
       ["1980", "Nora Burns's diary: the Kennedy party, five dollars and a limo to Magique, and the P.S. about Peppo's window"],
+      ["1980", "New York magazine has Howard Stein at the door with his wife Tawn Christian, \"weeding out the detested middle class from the very rich and the colorful poor\"", undefined, "New York magazine, 1980, quoted in Avenue Magazine, 4 Dec 2023"],
       ["Early 80s", "Free for FIT students on Thursdays; Nikki Haskell's Christmas party"],
-      ["1984", "Xenon closes; the building is now the Stephen Sondheim Theatre"],
+      ["Jan 1983", "Cornelia Guest sings and dances at Xenon until 3 am, at the after-party of the Gold and Silver Ball", undefined, "Avenue Magazine, 4 Dec 2023"],
+      ["1984", "Xenon closes; in August 1985 the theatre reopens as the rock club Shout", undefined, "Wikipedia, Stephen Sondheim Theatre"],
+      ["8 Dec 1987", "The theatre's front becomes a New York City landmark", undefined, "Wikipedia, Stephen Sondheim Theatre"],
+      ["15 Sep 2010", "The new theatre built behind that front is renamed the Stephen Sondheim Theatre", undefined, "Wikipedia, Stephen Sondheim Theatre"],
+      ["2012", "Peppo Vanini dies", undefined, "Avenue Magazine, 4 Dec 2023; The Eastern Terraces, 4 May 2017"],
     ],
     liftedUp: [],
     rooms: ["Xenon", "Studio 54", "Régine's"],
