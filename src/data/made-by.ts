@@ -740,6 +740,14 @@ for (const [who, work, role, year] of RUN_STORY_19DEC) (MADE_BY[work] ??= []).pu
 (MADE_BY["The Duchess of Windsor (Diana Mosley)"] ??= []).push(m("Diana Mitford", "Wrote it, about her friend Wallis Simpson", 1980));
 (MADE_BY["Púbol"] ??= []).push(place("Gala Dalí", "Her castle: Dalí bought it for her, and she is buried there", 1968));
 
+// In memoriam roll-out catch-up, run 5: work of Brigid Berlin and Gabriel Trupin on cards that already exist. Wikipedia
+// (Brigid Berlin: Pork, 1971, from her taped phone calls with Warhol; Gabriel Trupin: Blond Ambition dancer, in Truth or Dare,
+// 1991; Strike a Pose, 2016, about the tour's dancers).
+(MADE_BY["Pork"] ??= []).push(m("Brigid Berlin", "Her phone calls with Andy became the play", 1971));
+(MADE_BY["Blond Ambition World Tour"] ??= []).push(m("Gabriel Trupin", "Danced on the tour", 1990));
+(MADE_BY["Truth or Dare"] ??= []).push(m("Gabriel Trupin", "Danced in it, on Madonna's tour", 1991));
+(MADE_BY["Strike a Pose"] ??= []).push(m("Gabriel Trupin", "About the tour's dancers, made after his death", 2016));
+
 // Living people baseline, run 15 Dec 2026 (daily patch): the work these pages tell, as tiles in their work box. Sources:
 // Wikipedia (Kate Moss: Corinne Day's "The 3rd Summer of Love" for The Face, 1990, at 16; Calvin Klein from 1992, first with
 // Mark Wahlberg; 30 British Vogue covers. Tracey Norman (Tracey Africa): Irving Penn for Vogue Italia, 1975; the Clairol Born
@@ -1064,6 +1072,34 @@ export type OtherWork = {
 };
 
 export const OTHER_WORKS: Record<string, OtherWork[]> = {
+  // In memoriam roll-out catch-up, run 5 (23 Dec 2026; SEO pace: a work page only with a real story): the work of Tina Turner,
+  // Brigid Berlin, Ethel Merman and Jayne Mansfield. Facts: Wikipedia (Tina Turner, Private Dancer, River Deep – Mountain High,
+  // Tina (2021 film), Tina: The Tina Turner Musical; Brigid Berlin; Ethel Merman, The Ethel Merman Disco Album, Call Me Madam;
+  // Jayne Mansfield, Will Success Spoil Rock Hunter?, The Wayward Bus). Designed covers: no free picture of the real ones.
+  "Tina Turner": [
+    { title: "River Deep – Mountain High", kind: "Music", role: "Sang it with Ike, produced by Phil Spector", year: 1966 },
+    { title: "Private Dancer", kind: "Music", role: "Her comeback album, on Capitol", year: 1984, card: "Music" },
+    { title: "I, Tina", kind: "Book", role: "Her autobiography, written with Kurt Loder", year: 1986 },
+    { title: "Tina: The Tina Turner Musical", kind: "Play", role: "About her; opened in London's West End", year: 2018 },
+    { title: "TINA – the HBO documentary", kind: "Film", role: "About her, by Dan Lindsay and T. J. Martin", year: 2021 },
+  ],
+  "Brigid Berlin": [
+    { title: "Chelsea Girls", kind: "Film", role: "In Andy Warhol's film, as the Duchess", year: 1966 },
+    { title: "Pie in the Sky: The Brigid Berlin Story", kind: "Film", role: "About her, by Vincent Fremont and Shelly Dunn Fremont", year: 2000 },
+    { title: "Brigid Berlin: Polaroids", kind: "Book", role: "Her Polaroids of the Factory years, collected", year: 2015 },
+  ],
+  "Ethel Merman": [
+    { title: "Anything Goes", kind: "Play", role: "Played Reno Sweeney on Broadway", year: 1934 },
+    { title: "Annie Get Your Gun", kind: "Play", role: "Played Annie Oakley on Broadway", year: 1946 },
+    { title: "Call Me Madam", kind: "Play", role: "Played Sally Adams: a Tony Award, and the 1953 film", year: 1950 },
+    { title: "Gypsy: A Musical Fable", kind: "Play", role: "Created Rose on Broadway", year: 1959 },
+    { title: "The Ethel Merman Disco Album", kind: "Music", role: "Her disco album, at 71", year: 1979, card: "Music" },
+  ],
+  "Jayne Mansfield": [
+    { title: "Will Success Spoil Rock Hunter?", kind: "Film", role: "Played Rita Marlowe, first on Broadway", year: 1957 },
+    { title: "The Wayward Bus", kind: "Film", role: "Golden Globe, New Star of the Year", year: 1957 },
+    { title: "Shakespeare, Tchaikovsky & Me", kind: "Music", role: "Read love poems over Tchaikovsky", year: 1964 },
+  ],
   // In memoriam roll-out catch-up, run 4 (Lisa 19 Dec 2026; SEO pace 20 Dec: a work page only with a real story): the work of
   // Joan Rivers, Quentin Crisp, Diana Mitford, Gala Dalí and Fred Rothbell-Mista. Facts: Wikipedia (Joan Rivers, Rabbit Test
   // (film), Quentin Crisp, Englishman in New York, Diana Mitford, Gala Dalí) and EV Grieve (5 Mar 2013: the Apocalypse Lounge

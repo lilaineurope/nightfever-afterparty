@@ -45,6 +45,35 @@ export type ItemStory = {
 // afterparty guests ... and to all future episodes"): scripts/item-stories-auto.py writes item-stories-auto.json from the
 // work's Wikipedia page and Wikidata credits. A story written here by hand always wins.
 const HAND: Record<string, ItemStory> = {
+  // In memoriam roll-out catch-up, run 5 (23 Dec 2026): work pages with a story of their own (SEO pace, Lisa 20 Dec 2026).
+  "private-dancer": {
+    intro: "Tina Turner's fifth solo album, released by Capitol Records on 29 May 1984, eight years after she left Ike Turner. Capitol's A&R man John Carter signed her in 1983 against opposition inside the label, and the record was made in England with four production teams, among them Rupert Hine and Martyn Ware of Heaven 17. It left the rhythm and blues of the Ike years for pop and rock. Mark Knopfler wrote the title song, which has a guitar solo by Jeff Beck; Ware produced her cover of Al Green's Let's Stay Together; and Terry Britten produced What's Love Got to Do with It, which went to number one in America and won Record of the Year, Song of the Year and Best Female Pop Vocal at the 1985 Grammys. The album made her a solo star at 44 and is still her best-selling record in North America. In 2020 the Library of Congress put it in the National Recording Registry.",
+    film: { id: "d4QnalIHlVc", title: "Tina Turner - Private Dancer (Official Video)", channel: "Tina Turner" },
+    reviews: [],
+    facts: [
+      { label: "Out", value: "29 May 1984" },
+      { label: "Label", value: "Capitol Records" },
+      { label: "Produced by", value: "John Carter, Rupert Hine, Martyn Ware, Terry Britten and others" },
+      { label: "Singles", value: "Let's Stay Together, What's Love Got to Do with It, Better Be Good to Me, Private Dancer" },
+    ],
+    inIt: [{ name: "Tina Turner" }, { name: "Mark Knopfler", note: "wrote the title song" }, { name: "Jeff Beck", note: "guitar solo" }],
+    since: [],
+    sources: ["Wikipedia: Private Dancer", "Wikipedia: Tina Turner", "Our Library publications (no reviews or mentions yet)"],
+  },
+  "ethel-merman-disco-album": {
+    intro: "Ethel Merman's 1979 album for A&M Records, made when she was 71 and twenty years after Gypsy, her last big Broadway hit. She recorded fourteen songs from her own shows and the songbook she had made famous, each in a single take and sung exactly the way she always sang them; the arranger Peter Matz added the disco band afterwards. Seven made the record: There's No Business Like Show Business, Everything's Coming Up Roses, I Get a Kick Out of You, Something for the Boys, Some People, Alexander's Ragtime Band and I Got Rhythm. The Globe and Mail panned the beat as one the trendsetters had already left behind, and AllMusic later called it good for one laugh. But the laugh lasted. The record became a camp classic, the vinyl a collector's item, and in 2002 Fynsworth Alley put it out on CD with one bonus track, They Say It's Wonderful.",
+    film: { id: "oCGwPtw-bug", title: "Ethel Merman : There's No Business Like Show Business (Disco)", channel: "amstepheninlondon" },
+    reviews: [],
+    facts: [
+      { label: "Out", value: "1979" },
+      { label: "Label", value: "A&M Records" },
+      { label: "Arranged by", value: "Peter Matz" },
+      { label: "On CD", value: "Fynsworth Alley, 2002" },
+    ],
+    inIt: [{ name: "Ethel Merman" }, { name: "Peter Matz", note: "arranger" }],
+    since: [],
+    sources: ["Wikipedia: The Ethel Merman Disco Album", "Wikipedia: Ethel Merman", "Our Library publications (no reviews or mentions yet)"],
+  },
   // In memoriam roll-out catch-up, run 4 (Lisa 19 Dec 2026; a work page only with a real story, SEO 20 Dec): works of Joan
   // Rivers and Quentin Crisp. Facts from Wikipedia (each work's own article and the person's); videos checked embeddable
   // (YouTube oEmbed) on 22 Dec 2026.
