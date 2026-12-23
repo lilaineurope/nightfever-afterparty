@@ -444,7 +444,10 @@ function Who({ v, toTimeline }: { v: Ap2View; toTimeline: () => void }) {
                 ) : (
                   <b>{m.when}</b>
                 )}{" "}
-                · {m.text} <T ep={v.id} t={m.time} />
+                · {m.text} {m.time && <T ep={v.id} t={m.time} />}
+                {/* A dated fact carries its one outside source, plain text and never a link (SEO fix 1, Lisa 21 Dec
+                    2026; outside-links rule). */}
+                {m.source && <span className="ap2-small"> · Source: {m.source}</span>}
               </li>
             ))}
           </LevelList>
@@ -942,7 +945,8 @@ function momentsOf(
   };
   for (const r of v.refs)
     if (r.name === n.name || (n.slug && r.slug === n.slug)) add(r.time, r.context);
-  for (const st of v.story) if (names(st.text)) add(st.time, st.text);
+  // Outside-sourced facts are not moments of the episode.
+  for (const st of v.story) if (!st.source && names(st.text)) add(st.time, st.text);
   for (const t of v.timeline)
     if (t.time && (!t.episode || t.episode === v.id) && (names(t.text) || names(t.quote)))
       add(t.time, t.quote ? `“${t.quote}”` : t.text);

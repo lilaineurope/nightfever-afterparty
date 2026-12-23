@@ -12,15 +12,15 @@ export type Ap2TimeIn = {
   when: string;
   /** Sort year when `when` has none ("Now" -> 2021). */
   sort?: number;
-  /** g = the guest, h = a host, o = another Night Fever guest. */
-  who: "g" | "h" | "o";
+  /** g = the guest, h = a host, o = another Night Fever guest, d = a date from an outside source. */
+  who: "g" | "h" | "o" | "d";
   speaker?: string;
   episode?: string;
   time: string;
   text: string;
   quote?: string;
   /** Where a date comes from ("our Library"), shown after the line. */
-  source?: string;
+  source?: string | undefined;
 };
 
 export type Ap2Content = {
@@ -37,7 +37,9 @@ export type Ap2Content = {
   wear?: string[];
   guestQuotes: Ap2QuoteIn[];
   hostQuotes?: Ap2QuoteIn[];
-  story: { when: string; text: string; time: string }[];
+  /** `source`: where a dated fact comes from (an outside source, named in plain text - SEO fix 1, Lisa 21 Dec 2026);
+   *  `time` may be left out for a fact the episode doesn't talk about. */
+  story: { when: string; text: string; time?: string; source?: string }[];
   /** Ticket lines under a club's name ("SHE DANCED ON THE BAR"). */
   clubLines?: Record<string, string>;
   /** Guest-only: this many club tickets + 4 show before "more" (default 6 + 4 = 10); the rest open in place. */
@@ -5430,12 +5432,14 @@ export const AP2_CONTENT: Record<string, Ap2Content> = {
   },
   s04e06: {
     pronoun: "her",
+    // SEO fix 1 (Lisa, 21 Dec 2026, deepened 23 Dec): the first two sentences answer "who is Lauren Ezersky" (phones show
+    // just these two), then her story; dated facts in the story carry one outside source each.
     intro: [
-      "Lauren Ezersky grew up in Yonkers, a girl who dressed wild, loved fashion and never fit in anywhere.",
-      "She was at Studio 54 on opening night and sold gold jewelry up and down Seventh Avenue in the Garment District.",
-      "She came on Behind the Velvet Ropes as a guest, took over its fashion slot and ended up hosting and producing some 198 episodes.",
-      "For Paper she wrote Lunch with Lauren, and she interviewed Alexander McQueen in bed and Karl Lagerfeld twice.",
-      "In the AFTERPARTY she tells James, Fenton and Randy why in New York your coat is your car.",
+      "Lauren Ezersky is the New York fashion journalist who hosted and produced Behind the Velvet Ropes, the cable fashion show that ran until 2012, and wrote the Lunch with Lauren interview column for Paper.",
+      "On Night Fever (season 4, episode 6, August 2024) she tells James, Fenton and Randy about interviewing Alexander McQueen in bed, opening night at Studio 54 and why in New York your coat is your car.",
+      "She grew up in Yonkers, a girl who dressed wild, loved fashion and never fit in anywhere, and sold gold jewelry up and down Seventh Avenue in the Garment District.",
+      "She came on Behind the Velvet Ropes as a guest, took over its fashion slot and ended up making some 198 episodes herself, she says, and she interviewed Karl Lagerfeld twice.",
+      "About 60 episodes are on YouTube, and the show now streams on WOW Presents Plus.",
     ],
     quoteOn: "on style",
     wear: ["satin black", "gold chain"],
@@ -5448,8 +5452,24 @@ export const AP2_CONTENT: Record<string, Ap2Content> = {
           "you gotta love Lauren for many reasons, but she just went up and said, hey, you look interesting, who are you? I'm Lauren, I should be friends with you.",
         on: "meeting Lynn Yaeger",
       },
+      {
+        who: "Mickey Boardman",
+        episode: "s04e02",
+        time: "00:35:15",
+        quote:
+          "Back in the day in Fashion Week, they used to have a very glamorous bus, and Lynn was sitting with Lauren Ezersky.",
+        on: "the Fashion Week bus",
+      },
     ],
     hostQuotes: [
+      // James in Mickey Boardman's episode (S4 E2), about Lauren: first, so the host limit keeps it.
+      {
+        who: "James St. James",
+        episode: "s04e02",
+        time: "00:36:29",
+        quote: "Of course, we have to have both Lauren and Lynn on the show",
+        on: "booking Lauren",
+      },
       {
         who: "Fenton Bailey",
         time: "00:02:31",
@@ -5499,18 +5519,49 @@ export const AP2_CONTENT: Record<string, Ap2Content> = {
         time: "00:17:18",
       },
       {
+        when: "1984",
+        text: "Behind the Velvet Ropes starts on Manhattan public-access TV as Earl Crittenden's nightlife show",
+        time: "00:24:54",
+        source: "Marcia Stevens Sherrill, Stylemakers: Inside Fashion (Monacelli Press, 2002)",
+      },
+      {
         when: "Behind the Velvet Ropes",
         text: "Takes over the fashion slot, then produces: 198 episodes",
         time: "00:24:17",
       },
+      {
+        when: "Early 1990s",
+        text: "Host and executive producer of Behind the Velvet Ropes",
+        source: "Marcia Stevens Sherrill, Stylemakers: Inside Fashion (Monacelli Press, 2002)",
+      },
       { when: "Paper", text: "Lunch with Lauren, starting with Donna Karan", time: "00:07:19" },
+      {
+        when: "1999",
+        text: "The Style Network, part of E!, picks up Behind the Velvet Ropes",
+        source: "Marcia Stevens Sherrill, Stylemakers: Inside Fashion (Monacelli Press, 2002)",
+      },
+      {
+        when: "2002",
+        text: "New York magazine profiles her: in Japan, fans chant her name at the shows",
+        source: "Amy Larocca, “Style Channeler”, New York magazine, 12 Sep 2002",
+      },
       { when: "The Mercer", text: "Interviews Alexander McQueen in bed", time: "00:03:45" },
       {
         when: "Karl Lagerfeld",
         text: "They hit it off; a second interview at a Visionaire party",
         time: "00:05:41",
       },
+      {
+        when: "2012",
+        text: "Behind the Velvet Ropes ends its run on the Style Network",
+        source: "Collaborative Magazine, Hudson, 21 Mar 2019",
+      },
       { when: "Now", text: "60 episodes on YouTube; a coat is your car", time: "00:02:42" },
+      {
+        when: "Now",
+        text: "Behind the Velvet Ropes streams on WOW Presents Plus",
+        source: "WOW Presents Plus, checked 13 Dec 2026",
+      },
     ],
   },
   s04e07: {
