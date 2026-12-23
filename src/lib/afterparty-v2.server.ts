@@ -569,7 +569,14 @@ export async function afterpartyV2(id: string): Promise<Ap2View | null> {
     [];
   const fromStory: Ap2TimeIn[] = content.story
     .filter((m) => yearOf(m.when))
-    .map((m) => ({ when: m.when, who: "g", time: m.time, text: m.text }));
+    // A dated fact from an outside source is not the guest's own word: it gets the "With a date we know" chip.
+    .map((m) => ({
+      when: m.when,
+      who: m.source ? ("d" as const) : ("g" as const),
+      time: m.time ?? "",
+      text: m.text,
+      source: m.source,
+    }));
   for (const r of [...fromStory, ...(content.timeline ?? []), ...drafted]) {
     const y = r.sort ?? yearOf(r.when) ?? 9999;
     rows.push({
@@ -587,9 +594,13 @@ export async function afterpartyV2(id: string): Promise<Ap2View | null> {
       source: r.source,
     });
   }
+  // A year that already has a fact with an outside source (SEO fix 1) doesn't repeat our own line for it.
+  const sourcedYears = new Set(
+    content.story.filter((m) => m.source).map((m) => yearOf(m.when) ?? 0),
+  );
   for (const r of about?.rows ?? []) {
     const y = yearOf(r.when);
-    if (!y) continue;
+    if (!y || sourcedYears.has(y)) continue;
     rows.push({
       era: eraOf(y),
       sort: y + 0.5,
