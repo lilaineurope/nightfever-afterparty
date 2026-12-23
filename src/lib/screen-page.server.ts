@@ -21,6 +21,7 @@ import { ITEM_STORIES } from "@/data/item-stories";
 import { coverFor } from "@/data/library-covers";
 import { MADE_BY } from "@/data/made-by";
 import { cardPath } from "@/lib/card-link";
+import { NO_PAGE } from "@/data/no-page";
 import { polaroidThumb } from "@/lib/polaroids";
 import { PERSON_PORTRAITS } from "@/data/person-portraits";
 import { smallPic } from "@/lib/small-pic";
@@ -141,7 +142,8 @@ function person(name: string, as?: string): Person {
   const own = !ep && e ? smallPic(PERSON_PORTRAITS[e.slug]?.polaroid) : undefined;
   return {
     name: e?.name ?? name,
-    href: e ? cardPath(e.slug) : undefined,
+    // A name with no page of its own (NO_PAGE, Adolf Hitler on Zelig) keeps its polaroid but no link (clean-up, 23 Dec 2026).
+    href: e && !NO_PAGE.has(e.slug) ? cardPath(e.slug) : undefined,
     polaroid: ep ? polaroidThumb(ep, 240) : own,
     framed: own ? true : undefined,
     asHref: asPage(as),

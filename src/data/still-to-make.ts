@@ -376,7 +376,7 @@ export const FILMS_TO_MAKE: StillToMake[] = [
     time: "00:21:26",
     made: "not yet",
     status: "Not made yet as a sitcom - the club does appear in Pearl Martin's documentary Playing With Dolls (2023).",
-    source: { label: "The Gilded Grape", card: "the-gilded-grape" },
+    source: { label: "The Gilded Grape", card: "gilded-grape" },
   },
   {
     title: "Lucy Hicks Anderson, the documentary",

@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { Link } from "@tanstack/react-router";
+import { cardTo } from "@/lib/card-link";
 import { FilmFrame, LpCover } from "@/components/media-covers";
 import type { PersonWork, WorkKind } from "@/lib/works";
 import { WORK_PLAY } from "@/components/profile-videos";
@@ -133,7 +134,7 @@ export function TheirWork({ works, first, id = "their-work", play, groupsFirst, 
           <ul className="lib-grid their-work-grid">
             {list.map((w) => (
               <li key={w.slug ?? w.name} className="lib-item" data-play={playOf(play, w) ? "1" : undefined}>
-                <Link to="/explore/$slug" params={{ slug: w.slug! }} className="lib-hit">
+                <Link {...cardTo(w.slug!)} className="lib-hit">
                   <Cover w={w} />
                 </Link>
                 <PlayWork name={w.name} vid={playOf(play, w)} />
