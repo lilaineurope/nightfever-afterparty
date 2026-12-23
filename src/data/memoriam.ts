@@ -2473,7 +2473,20 @@ export const MEMORIAM: Record<string, Memoriam> = {
       { episode: "s02e06", who: "Michael Schmidt", time: "00:30:36", context: "Michael on the Herb Ritts picture she signed for him", quote: "She signed it. She said, Michael, a great body deserves a great dress. Love Tina. And she's so right." },
       { episode: "s02e06", who: "Michael Schmidt", time: "00:29:37", context: "The crystal dress she didn't want at first", quote: "We told Tina about it and she said, oh, no, I don't want to do that. I've done a million of those. So Herb took me aside and he said, listen, just do it. I will pay for it. I believe in you." },
     ],
-    videos: [{ id: "VthniDxdNNM", title: "From the archives: Tina Turner on a life of suffering and triumph" }],
+    videos: [
+      { id: "VthniDxdNNM", title: "From the archives: Tina Turner on a life of suffering and triumph" },
+      { id: "d4QnalIHlVc", title: "Private Dancer (1984)" },
+      { id: "uj0wPrN_Y_4", title: "Ike & Tina Turner, River Deep – Mountain High (1966)" },
+      { id: "oGpFcHTxjZs", title: "What's Love Got to Do with It (1984)" },
+      { id: "w9IkVtLvflU", title: "TINA (HBO, 2021), trailer" },
+      { id: "XTGAUceXotA", title: "Tina – The Tina Turner Musical, West End trailer" },
+    ],
+    workVideos: {
+      "Private Dancer": "d4QnalIHlVc",
+      "River Deep – Mountain High": "uj0wPrN_Y_4",
+      "TINA – the HBO documentary": "w9IkVtLvflU",
+      "Tina: The Tina Turner Musical": "XTGAUceXotA",
+    },
   },
   "brigid-berlin": {
     born: "1939",
@@ -2503,7 +2516,13 @@ export const MEMORIAM: Record<string, Memoriam> = {
     videos: [
       { id: "sM7irUBlP3s", title: "Brigid Berlin | Artifacts" },
       { id: "_d7KNUnJF4o", title: "Pie in the Sky: The Brigid Berlin Story (trailer)" },
+      { id: "4sKGmIKctVA", title: "Brigid Berlin on her Polaroids (Strand Book Store)" },
+      { id: "i17g3wPDfa4", title: "Bob Colacello, Brigid Berlin and Vincent Fremont on Andy Warhol (Strand Book Store)" },
     ],
+    workVideos: {
+      "Pie in the Sky: The Brigid Berlin Story": "_d7KNUnJF4o",
+      "Brigid Berlin: Polaroids": "4sKGmIKctVA",
+    },
   },
   "gabriel-trupin": {
     born: "1969",
@@ -2529,7 +2548,15 @@ export const MEMORIAM: Record<string, Memoriam> = {
       { episode: "s01e08", who: "Luis Xtravaganza Camacho", time: "00:48:11", context: "Luis on Gabriel's mother", quote: "Even his mom today was like, as much as I hate that moment for my son, I now acknowledge that that moment was a really important moment. And I only hope that Gabriel saw that and realized that before he passed." },
       { episode: "s01e08", who: "James St. James", time: "00:45:51", context: "James on what the kiss meant in pop culture", quote: "It was one of the first times you saw two men just kissing and having fun." },
     ],
-    videos: [{ id: "Dvn20lamOzM", title: "Lawsuit against Madonna by dancers for Truth or Dare (Entertainment Tonight, January 1992)" }],
+    videos: [
+      { id: "MuIFqNu9mgQ", title: "Strike a Pose (2016), trailer" },
+      { id: "jI4IkU7VMKM", title: "Madonna: Truth or Dare (1991), trailer" },
+      { id: "Dvn20lamOzM", title: "Lawsuit against Madonna by dancers for Truth or Dare (Entertainment Tonight, January 1992)" },
+    ],
+    workVideos: {
+      "Strike a Pose": "MuIFqNu9mgQ",
+      "Truth or Dare": "jI4IkU7VMKM",
+    },
   },
   "ethel-merman": {
     born: "1908",
@@ -2555,7 +2582,19 @@ export const MEMORIAM: Record<string, Memoriam> = {
       { episode: "s02e11", who: "Richard Boch", time: "00:11:00", context: "Not a regular, Richard adds", quote: "But yes, Ethel Merman made appearances at the Ballroom to see different shows or different revues, whatever was happening there." },
       { episode: "s02e11", who: "James St. James", time: "00:08:58", context: "James on Richard's first job", quote: "I can't believe I'm two degrees of separation from someone who saw Ethel Merman." },
     ],
-    videos: [{ id: "TFLM1z4v1pI", title: "Ethel Merman: There's No Business Like Show Business (The Ed Sullivan Show)" }],
+    videos: [
+      { id: "TFLM1z4v1pI", title: "Ethel Merman: There's No Business Like Show Business (The Ed Sullivan Show)" },
+      { id: "oCGwPtw-bug", title: "There's No Business Like Show Business, from The Ethel Merman Disco Album (1979)" },
+      { id: "whmTaCmjcU8", title: "Everything's Coming Up Roses, from Gypsy (1960)" },
+      { id: "K0OYC61K-o8", title: "An Annie Get Your Gun medley (The Ed Sullivan Show)" },
+      { id: "5D1LhV7GTmQ", title: "Call Me Madam (1953), trailer" },
+    ],
+    workVideos: {
+      "The Ethel Merman Disco Album": "oCGwPtw-bug",
+      "Gypsy: A Musical Fable": "whmTaCmjcU8",
+      "Annie Get Your Gun": "K0OYC61K-o8",
+      "Call Me Madam": "5D1LhV7GTmQ",
+    },
   },
   "jayne-mansfield": {
     born: "1933",
@@ -2582,7 +2621,18 @@ export const MEMORIAM: Record<string, Memoriam> = {
       { episode: "s06e03", who: "Chi Chi Valenti", time: "00:17:29", context: "Chi Chi on Keni Valenti and the young Amanda Lepore", quote: "I remember that Keni was obsessed by Jayne Mansfield, and he saw in Amanda the seeds of what she would later become." },
       { episode: "s04e10", who: "Ann Magnuson", time: "00:36:09", context: "Ann on Tom Scully's film nights at Club 57", quote: "That moved into Jayne Mansfield movies and Russ Meyer and also the Monster Movie Club, which was every Tuesday." },
     ],
-    videos: [{ id: "O7RmQbzhfcI", title: "Jayne Mansfield interview clip, 1960" }],
+    videos: [
+      { id: "O7RmQbzhfcI", title: "Jayne Mansfield interview clip, 1960" },
+      { id: "6iSFyixvNps", title: "Will Success Spoil Rock Hunter? (1957), trailer" },
+      { id: "mW2YW6yV5nU", title: "The Wayward Bus (1957), trailer" },
+      { id: "uce9xJS8Q_Q", title: "Jayne Mansfield plays Malagueña (The Ed Sullivan Show)" },
+      { id: "-7j7LkPR5Yc", title: "Shakespeare, Tchaikovsky & Me (1964)" },
+    ],
+    workVideos: {
+      "Will Success Spoil Rock Hunter?": "6iSFyixvNps",
+      "The Wayward Bus": "mW2YW6yV5nU",
+      "Shakespeare, Tchaikovsky & Me": "-7j7LkPR5Yc",
+    },
   },
   "anthony-perkins": {
     born: "1932",
