@@ -514,7 +514,7 @@ function EntityPage() {
           {pubHead && !facts && !pubHead.press && pubHead.dropped.length > 0 && (
             <dl className="card-facts">
               <dt>On the show</dt>
-              <dd>{(() => { const m = pubHead.dropped.reduce((n, d) => n + d.mentions, 0); return `${m} mention${m === 1 ? "" : "s"} in ${pubHead.dropped.length} Afterpart${pubHead.dropped.length === 1 ? "y" : "ies"}`; })()}</dd>
+              <dd>{(() => { const m = pubHead.dropped.reduce((n, d) => n + d.mentions, 0); return `${m} mention${m === 1 ? "" : "s"} in ${pubHead.dropped.length} AFTERPART${pubHead.dropped.length === 1 ? "Y" : "IES"}`; })()}</dd>
             </dl>
           )}
           {item && !facts && item.press && (
@@ -528,7 +528,7 @@ function EntityPage() {
               {item.press.ran && (<><dt>Ran</dt><dd>{item.press.ran}</dd></>)}
               {item.press.publisher && (<><dt>Published by</dt><dd>{item.press.publisher}</dd></>)}
               <dt>On the show</dt>
-              <dd>{(() => { const m = item.dropped.reduce((n, d) => n + d.mentions, 0); return `${m} mention${m === 1 ? "" : "s"} in ${item.dropped.length} Afterpart${item.dropped.length === 1 ? "y" : "ies"}`; })()}</dd>
+              <dd>{(() => { const m = item.dropped.reduce((n, d) => n + d.mentions, 0); return `${m} mention${m === 1 ? "" : "s"} in ${item.dropped.length} AFTERPART${item.dropped.length === 1 ? "Y" : "IES"}`; })()}</dd>
             </dl>
           )}
           {g && <p className="timeline-tag card-tag"><EntityText text={g.tagline} /></p>}

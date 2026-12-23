@@ -43,7 +43,12 @@ export const Route = createFileRoute("/library_/art/$slug")({
         ? siteTitle(pieceTitles(pieceWithClub(v.piece, v.name)))
         : siteTitle([`${v.name} – ${v.kind.toLowerCase()}`, ...pieceTitles(v.name)]);
     // A hand-written description where the piece's name was all the page could say (search pages, 15 Dec 2026).
-    const description = ART_DESCRIPTIONS[v.page] ?? fitDescription(clubPiece ? forWhatWithClub(v.forWhat, v.name) : v.forWhat, [
+    // A club piece's date joins its line when the line has no year, so a club's yearly cards don't share one description
+    // (clean-up, 23 Dec 2026: three Danceteria "No Entiendes" cards read the same).
+    const what = clubPiece ? forWhatWithClub(v.forWhat, v.name) : v.forWhat;
+    const year = v.date?.match(/\b(?:19|20)\d\d\b/)?.[0];
+    const dated = year && !what.includes(year) ? `${what.replace(/\.$/, "")}, ${v.date}.` : what;
+    const description = ART_DESCRIPTIONS[v.page] ?? fitDescription(dated, [
       " Who made it, everyone credited on it and what the Night Fever guests said about it.",
       " Who made it and what the Night Fever guests said about it.",
       " What the Night Fever guests said about it.",

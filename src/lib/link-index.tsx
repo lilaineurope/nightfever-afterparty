@@ -1,5 +1,6 @@
 import { createContext, useContext, type ReactNode } from "react";
 import type { episodePath } from "@/data/episodes";
+import { cardPath } from "@/lib/card-link";
 
 // How a name becomes a link to its card, without every page loading the whole A–Z (page weight, 16 Nov 2026).
 // Most pages load the A–Z data anyway: src/data/entities.ts and src/lib/name-links.ts register the full lookups here when
@@ -75,5 +76,6 @@ export function linkTo(card: LinkCard) {
   return { to: card.to as ReturnType<typeof episodePath> } as const;
 }
 
-/** Link props for a slug (a card that isn't known still links to /explore/<slug>, like cardTo). */
-export const linkToSlug = (links: Links, slug: string) => linkTo(links.cardForSlug(slug) ?? { slug, name: slug, to: `/explore/${slug}` });
+/** Link props for a slug. A card the page didn't record still links to its one page, like cardTo: a guest's AFTERPARTY, a
+ *  film's Moving Images page, else /explore/<slug> (clean-up, 23 Dec 2026: 32 such links went through a 301). */
+export const linkToSlug = (links: Links, slug: string) => linkTo(links.cardForSlug(slug) ?? { slug, name: slug, to: cardPath(slug) });

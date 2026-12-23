@@ -3,6 +3,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { afterpartyOf, entities, entityBySlug, guestOfEpisode, inSitemap } from "./entities";
 import { episodes, episodePath } from "./episodes";
+import { isScreenEntity } from "./screen-kinds";
 import { cardPath, cardTo } from "../lib/card-link";
 
 test("every AFTERPARTY has its guest's card, and the guest's links go to the episode page", () => {
@@ -18,6 +19,8 @@ test("every AFTERPARTY has its guest's card, and the guest's links go to the epi
 test("guests without an AFTERPARTY and everyone else keep their A–Z card", () => {
   for (const e of entities) {
     if (afterpartyOf(e)) continue;
+    // A film or show links to its one page, its Moving Images page (20 Dec 2026; links straight there since 23 Dec 2026).
+    if (isScreenEntity(e)) continue;
     assert.equal(cardPath(e.slug), `/explore/${e.slug}`);
   }
   assert.equal(cardPath("andy-warhol"), "/explore/andy-warhol");

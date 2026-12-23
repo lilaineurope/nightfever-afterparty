@@ -1,5 +1,6 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import type { CSSProperties, ReactNode } from "react";
+import { cardTo } from "@/lib/card-link";
 import { SiteFooter } from "@/components/site-footer";
 import { CoverFace } from "@/components/cover-face";
 import { Cover } from "@/components/their-work";
@@ -86,6 +87,13 @@ function TileLinkTo({
   className: string;
   children: ReactNode;
 }) {
+  // An A–Z tile goes to the card's one page: a guest's AFTERPARTY, a film's Moving Images page (clean-up, 23 Dec 2026).
+  if (link.to === "/explore/$slug")
+    return (
+      <Link {...cardTo(link.slug)} className={className}>
+        {children}
+      </Link>
+    );
   return (
     <Link to={link.to} params={{ slug: link.slug }} className={className}>
       {children}
@@ -305,11 +313,7 @@ function GuestLibrary() {
                     <li key={t.name + t.time}>
                       <p className="font-[family-name:var(--font-flyer)] text-lg uppercase leading-tight text-cream">
                         {t.card ? (
-                          <Link
-                            to="/explore/$slug"
-                            params={{ slug: t.card }}
-                            className="transition-colors hover:text-pink"
-                          >
+                          <Link {...cardTo(t.card)} className="transition-colors hover:text-pink">
                             {t.name}
                           </Link>
                         ) : (

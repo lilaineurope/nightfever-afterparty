@@ -3,6 +3,7 @@ import { LevelMore, useLevelFit } from "@/components/level-columns";
 import { Link } from "@tanstack/react-router";
 import { EntityLink } from "@/components/entity-link";
 import { linkToSlug, useLinks } from "@/lib/link-index";
+import { NO_PAGE } from "@/data/no-page";
 import { TicketPhoto } from "@/components/club-ticket";
 import { StreetSign } from "@/components/street-sign";
 
@@ -147,21 +148,28 @@ export function SlugPile({
     <>
       {pics.length > 0 && (
         <div className="mt-4 flex flex-wrap gap-x-3 gap-y-4">
-          {pics.map((x, i) => (
-            <Link
-              key={x.slug}
-              {...linkToSlug(links, x.slug)}
-              className={`group w-[84px] text-center ${uniform ? "flex flex-col" : "block"}`}
-            >
-              {faces?.[x.name]?.src ? (
-                <Face face={faces![x.name]!} i={i} uniform={uniform}>
-                  <span className={NAME}>{x.name}</span>
-                </Face>
-              ) : (
-                <Blank name={x.name} i={i} kind={faces?.[x.name]?.kind ?? kind} uniform={uniform} />
-              )}
-            </Link>
-          ))}
+          {pics.map((x, i) => {
+            const box = faces?.[x.name]?.src ? (
+              <Face face={faces![x.name]!} i={i} uniform={uniform}>
+                <span className={NAME}>{x.name}</span>
+              </Face>
+            ) : (
+              <Blank name={x.name} i={i} kind={faces?.[x.name]?.kind ?? kind} uniform={uniform} />
+            );
+            const cls = `group w-[84px] text-center ${uniform ? "flex flex-col" : "block"}`;
+            // A name with no page of its own (NO_PAGE) shows its box without a link - a link there was a 404 (clean-up, 23 Dec 2026).
+            if (NO_PAGE.has(x.slug))
+              return (
+                <span key={x.slug} className={cls}>
+                  {box}
+                </span>
+              );
+            return (
+              <Link key={x.slug} {...linkToSlug(links, x.slug)} className={cls}>
+                {box}
+              </Link>
+            );
+          })}
         </div>
       )}
       {rest.length > 0 && (
