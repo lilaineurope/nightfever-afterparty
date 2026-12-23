@@ -1,0 +1,28 @@
+{
+  "club": "Save the Robots",
+  "slug": "robots",
+  "checked": "2026-12-23",
+  "clips": [
+    {
+      "n": 1,
+      "id": "NDV0A2HE_ew",
+      "title": "SAVE the ROBOTs AFTERHOURS MARCH 1993 DJ KEOKI",
+      "channel": "scottotv",
+      "year": 1993,
+      "uploaded": "2009-08-20",
+      "length": "3:39",
+      "start": 0,
+      "oembed": 200,
+      "why_this_venue": "Uploader (DJ Scotto) says he filmed it inside the club on a Thursday night in March 1993, with DJ Keoki and Astro Erle; the club was still open on Avenue B then."
+    }
+  ],
+  "left_out": [
+    {"id": "ZnMtvuvM_i0", "title": "Dean and The Weenies", "channel": "nanju73", "reason": "Live band clip, but nothing in the title or description names the venue: not verified as Robots"},
+    {"id": "GyuPX7ZVq3s", "title": "Professor Betrand Presents: Save The Robots", "channel": "LOOSIES TELEVISION", "reason": "2024 talk about the club, not footage filmed there"},
+    {"id": "aFu46PJ3cXI", "title": "HAGATHA - Dean Johnson ...", "channel": "batmanbill1", "reason": "Filmed at The World, 1987, not Robots"},
+    {"id": "Qejs8oscbWA", "title": "Save the Robots", "channel": "Ted Kirby", "reason": "Dublin street video of a robot costume, unrelated"},
+    {"id": "-", "title": "Mondo New York (1988) Robots scene", "channel": "-", "reason": "No standalone clip of the Robots scene found; only trailers and reviews"},
+    {"id": "-", "title": "Nelson Sullivan at Robots", "channel": "-", "reason": "No Nelson Sullivan upload found that is filmed at Robots (Kinolibrary uploads excluded anyway)"},
+    {"id": "-", "title": "Save the Robots (band/songs)", "channel": "Save The Robots - Topic, Disco Biscuits, Mayday", "reason": "Songs and raves with the same name, not the club"}
+  ]
+}
