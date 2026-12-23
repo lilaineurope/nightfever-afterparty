@@ -20,7 +20,7 @@ export type Ap2TimeIn = {
   text: string;
   quote?: string;
   /** Where a date comes from ("our Library"), shown after the line. */
-  source?: string;
+  source?: string | undefined;
 };
 
 export type Ap2Content = {
