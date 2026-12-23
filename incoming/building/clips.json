@@ -1,9 +1,52 @@
 {
   "club": "The Building",
   "slug": "building",
-  "checked": "2026-12-23",
-  "clips": [],
+  "checked": "2026-12-23 (wider search 23 Dec evening)",
+  "clips": [
+    {
+      "n": "B1",
+      "id": "gAIxb2uouVs",
+      "title": "JOURNEY THROUGH NYC 1990's NIGHTLIFE",
+      "channel": "scottotv",
+      "year": "1991 (Building part); montage made 2012",
+      "uploaded": "2012-07-20",
+      "length": "4:25",
+      "start": null,
+      "start_note": "Montage. Uploader lists the clubs in order: Red Zone 1990, BUILDING NIGHTCLUB 1991, Disco 2000 Limelight 1991, Studio 54 rave 1992, ... The Building part is the second block, roughly 0:20-1:30, but the cuts are mixed with the Red Zone tape and nothing on screen marks it, so no exact start time",
+      "oembed": 200,
+      "why_this_venue": "Uploader's description (Scott Osman, scotto.tv, own footage 1989-2012) names 'BUILDING NIGHTCLUB 1991' as the second clip. Skimmed 0:08-1:30: dark dance floors, lasers, crowd at a railing; no sign or caption naming the club"
+    }
+  ],
   "left_out": [
-    {"id": "-", "title": "-", "channel": "-", "reason": "Searched The Building 1989 / 26th Street / Con Ed, Kid Capri, Clark Kent, Red Alert, Keoki, De La Soul and A Tribe Called Quest 'live at the Building': no upload found that is filmed at the club; results were other clubs, 'in the building' phrases and news"}
+    {
+      "id": "9Nv3wNhGvsY",
+      "title": "Summer of 1991 House Party by P. Diddy and Jessica Rosenblum",
+      "channel": "TheBeeShine",
+      "reason": "2022 interview excerpt, talk; venue not named"
+    },
+    {
+      "id": "HhDRFU9apR0",
+      "title": "A Tribe Called Quest live in NYC 1990",
+      "channel": "1heartsman",
+      "reason": "Venue not named"
+    },
+    {
+      "id": "iAnc4-zPP-o",
+      "title": "VINTAGE! A TRIBE CALLED QUEST LIVE 90!",
+      "channel": "D-Dub",
+      "reason": "Description says a club in Brooklyn, not The Building"
+    },
+    {
+      "id": "Andacr6JWls",
+      "title": "New Years Eve 1989 with the Club Kids",
+      "channel": "5ninthavenueproject",
+      "reason": "Venue not named"
+    },
+    {
+      "id": "-",
+      "title": "Kid Capri / Clark Kent / Red Alert / Jessica Rosenblum / Puff Daddy / De La Soul / Keoki Groove Thing / Kenny Kenny / Lincoln Palsgrove searches",
+      "channel": "-",
+      "reason": "Nothing filmed at The Building: other clubs (Horizon, Taj, Tramps), TV shows, or unrelated"
+    }
   ]
 }

@@ -1,10 +1,10 @@
 {
   "club": "Save the Robots",
   "slug": "robots",
-  "checked": "2026-12-23",
+  "checked": "2026-12-23 (wider search 23 Dec evening)",
   "clips": [
     {
-      "n": 1,
+      "n": "C1",
       "id": "NDV0A2HE_ew",
       "title": "SAVE the ROBOTs AFTERHOURS MARCH 1993 DJ KEOKI",
       "channel": "scottotv",
@@ -17,12 +17,92 @@
     }
   ],
   "left_out": [
-    {"id": "ZnMtvuvM_i0", "title": "Dean and The Weenies", "channel": "nanju73", "reason": "Live band clip, but nothing in the title or description names the venue: not verified as Robots"},
-    {"id": "GyuPX7ZVq3s", "title": "Professor Betrand Presents: Save The Robots", "channel": "LOOSIES TELEVISION", "reason": "2024 talk about the club, not footage filmed there"},
-    {"id": "aFu46PJ3cXI", "title": "HAGATHA - Dean Johnson ...", "channel": "batmanbill1", "reason": "Filmed at The World, 1987, not Robots"},
-    {"id": "Qejs8oscbWA", "title": "Save the Robots", "channel": "Ted Kirby", "reason": "Dublin street video of a robot costume, unrelated"},
-    {"id": "-", "title": "Mondo New York (1988) Robots scene", "channel": "-", "reason": "No standalone clip of the Robots scene found; only trailers and reviews"},
-    {"id": "-", "title": "Nelson Sullivan at Robots", "channel": "-", "reason": "No Nelson Sullivan upload found that is filmed at Robots (Kinolibrary uploads excluded anyway)"},
-    {"id": "-", "title": "Save the Robots (band/songs)", "channel": "Save The Robots - Topic, Disco Biscuits, Mayday", "reason": "Songs and raves with the same name, not the club"}
+    {
+      "id": "ZnMtvuvM_i0",
+      "title": "Dean and The Weenies",
+      "channel": "nanju73",
+      "reason": "Live band clip, but nothing in the title or description names the venue: not verified as Robots"
+    },
+    {
+      "id": "aFu46PJ3cXI",
+      "title": "HAGATHA - Dean Johnson ...",
+      "channel": "batmanbill1",
+      "reason": "Filmed at The World, 1987, not Robots"
+    },
+    {
+      "id": "Qejs8oscbWA",
+      "title": "Save the Robots",
+      "channel": "Ted Kirby",
+      "reason": "Dublin street video of a robot costume, unrelated"
+    },
+    {
+      "id": "nA4A88u_nPc",
+      "title": "11 Mondo New York (1988) Dean and the Weenies-Fuck you",
+      "channel": "Radio Entropy",
+      "reason": "Soundtrack audio upload; no Robots scene found in any Mondo New York upload (only trailers, reviews, single songs), so no start time to give"
+    },
+    {
+      "id": "QwwI-n4YSgc",
+      "title": "THE NEW RABOTNIK [94] SAVE THE ROBOTS in VOODOO + GANGSTERS MAUL",
+      "channel": "Kees Klein",
+      "reason": "Save the Robots here is the Dutch band of Rabotnik TV (Amsterdam), not the club"
+    },
+    {
+      "id": "n-e0gnwKPGY",
+      "title": "save the robots.wmv",
+      "channel": "Martine P",
+      "reason": "Amsterdam 1986 (the Dutch band), not the club"
+    },
+    {
+      "id": "6bGJLILYUbQ",
+      "title": "THE NEW RABOTNIK [111] ... 1988",
+      "channel": "Kees Klein",
+      "reason": "Dutch band's videoclip trip, not the club"
+    },
+    {
+      "id": "jSnTcHTinN0",
+      "title": "Save the Robots - New York Robot Performance Art",
+      "channel": "martinsrenko",
+      "reason": "Survival Research Labs show at Shea Stadium 1987; also oEmbed 401 (no embed)"
+    },
+    {
+      "id": "KtDrInrKw7M",
+      "title": "The Club Kids - Afterhours",
+      "channel": "5ninthavenueproject",
+      "reason": "Nelson Sullivan, outside Bentley's, not Robots"
+    },
+    {
+      "id": "IrZ_YKFtoxM",
+      "title": "Club Kid, Astro Erle",
+      "channel": "Retro Room",
+      "reason": "Profile/talk, no Robots footage named"
+    },
+    {
+      "id": "-",
+      "title": "Craig Ferguson / Michael Musto / Lady Bunny / Joey Arias / Tina Sparkles / Jackie Christie / Vahap Avsar / James White searches",
+      "channel": "-",
+      "reason": "No result filmed at Robots (Tina Sparkle hits are a Welsh drag act and Strictly Ballroom; no Craig Ferguson Robots story found, so nothing to list as talk)"
+    },
+    {
+      "id": "-",
+      "title": "scottotv channel",
+      "channel": "scottotv",
+      "reason": "Channel search for robots gives only NDV0A2HE_ew"
+    },
+    {
+      "id": "-",
+      "title": "Nelson Sullivan (5ninthavenueproject) robots / avenue b / after hours",
+      "channel": "5ninthavenueproject",
+      "reason": "Pyramid, Wigstock, Tunnel, Bentley's, Avenue A - nothing at Robots"
+    }
+  ],
+  "talk": [
+    {
+      "id": "GyuPX7ZVq3s",
+      "title": "Professor Betrand Presents: Save The Robots",
+      "channel": "LOOSIES TELEVISION",
+      "year": 2024,
+      "note": "talk about the club, not footage"
+    }
   ]
 }
