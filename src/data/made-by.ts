@@ -203,7 +203,7 @@ export const MADE_BY: Record<string, Maker[]> = {
   "Mean Streets": [m("Martin Scorsese", "Directed it", 1973), m("Robert De Niro", "Starred in it", 1973)],
   "Mermaids": [m("Cher", "Starred in it", 1990)],
   "Miami Rhapsody": [m("Patricia Field", "Costumes", 1995), m("Sarah Jessica Parker", "Starred in it", 1995)],
-  "Midnight Cowboy": [m("Pat Ast", "In it", 1969), m("Viva", "In it", 1969)],
+  "Midnight Cowboy": [m("Pat Ast", "In it", 1969), m("Viva", "In it", 1969), m("Ingrid Superstar", "An extra in the Factory party scene", 1969)],
   "Midnight Express": [m("Alan Parker", "Directed it", 1978)],
   "Missing": [m("Costa-Gavras", "Directed it", 1982), m("Jack Lemmon", "Starred in it", 1982), m("Sissy Spacek", "Starred in it", 1982)],
   "Moby Doc": [m("Moby", "Made it", 2021)],
@@ -1072,6 +1072,20 @@ export type OtherWork = {
 };
 
 export const OTHER_WORKS: Record<string, OtherWork[]> = {
+  // Ingrid Superstar's page (Lisa, 23 Dec 2026, decision card: "Build it and add her films"): her Warhol films and her
+  // own writing. Facts: Wikipedia "Ingrid Superstar", "Bike Boy", "I, a Man", "Four Stars (1967 film)" and "San Diego Surf (film)",
+  // read 23 Dec 2026. Designed covers: no free picture of the real posters. Chelsea Girls shares Brigid Berlin's tile.
+  "Ingrid Superstar": [
+    { title: "Hedy", kind: "Film", role: "A shopgirl in Warhol's film, poisoned by Mario Montez", year: 1966 },
+    { title: "Movie Party at the Factory: A Trip & Half", kind: "Book", role: "Her unpublished account of a film night at the Factory, 26 March", year: 1966 },
+    { title: "Chelsea Girls", kind: "Film", role: "In six of the twelve reels of Warhol's film", year: 1966 },
+    { title: "Exploding Plastic Inevitable", kind: "Event", role: "On stage with the Velvet Underground and Nico", year: 1966 },
+    { title: "Since", kind: "Film", role: "Played Lady Bird Johnson, with Ondine as the President", year: 1966 },
+    { title: "Four Stars (****)", kind: "Film", role: "Her reel with Ondine, in Warhol's 25-hour film", year: 1967 },
+    { title: "I, a Man", kind: "Film", role: "In Warhol's film, with Tom Baker", year: 1967 },
+    { title: "Bike Boy", kind: "Film", role: "One of the older women, with Viva", year: 1967 },
+    { title: "San Diego Surf", kind: "Film", role: "Played the daughter of Taylor Mead and Viva; first shown in 2012", year: 1968 },
+  ],
   // In memoriam roll-out catch-up, run 5 (23 Dec 2026; SEO pace: a work page only with a real story): the work of Tina Turner,
   // Brigid Berlin, Ethel Merman and Jayne Mansfield. Facts: Wikipedia (Tina Turner, Private Dancer, River Deep – Mountain High,
   // Tina (2021 film), Tina: The Tina Turner Musical; Brigid Berlin; Ethel Merman, The Ethel Merman Disco Album, Call Me Madam;

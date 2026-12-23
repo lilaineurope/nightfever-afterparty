@@ -8860,4 +8860,40 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
       { episode: "s03e08", who: "Larry Tee", time: "01:06:10", context: "Icons International", quote: "Me and Morgan now have a project called Icons, where it's Icons International, and we will take it to some different cities." },
     ],
   },
+  // Ingrid Superstar - people pages sweep, living rules (Lisa, 23 Dec 2026, decision card: "Build it and add her films").
+  // She went missing in December 1986 and has never been found; no source says she died, so no In memoriam label (Lisa's
+  // rule, 15 Dec 2026). Facts from Wikipedia "Ingrid Superstar" (read 23 Dec 2026) and warholstars.org; quotes from the
+  // S04E05 transcript. Left out under the living rules: the drug, nudity and Ultra Violet stories and the police's guesses.
+  // Videos oEmbed-checked 23 Dec 2026. Her films are in made-by.ts (OTHER_WORKS "Ingrid Superstar").
+  "ingrid-superstar": {
+    first: "Ingrid",
+    story:
+      "Ingrid Von Scheven, the New Jersey secretary who became Andy Warhol's Ingrid Superstar. Chuck Wein brought her to the Factory in 1965; she was in six of the twelve reels of Warhol's split-screen film of 1966, went on stage with the Velvet Underground and read her poems in the clubs. Dustin Pittman says she bumped into him at Bethesda Fountain and dragged him down to the Factory, where he and Andy hit it off. She went missing in Kingston, New York, in December 1986 and has never been found.",
+    timeline: [
+      ["1945", "Born Ingrid Von Scheven in Haledon, New Jersey, on 11 November", undefined, "Wikipedia: Ingrid Superstar"],
+      ["1963", "Finishes Ramapo Regional High School; works as a secretary and goes out to the Peppermint Lounge", undefined, "Wikipedia: Ingrid Superstar"],
+      ["1965", "Chuck Wein brings her to the Factory in the fall; by the end of the year she is Ingrid Superstar", undefined, "Steven Watson, Factory Made (2003)"],
+      ["1966", "Hedy, then six of the twelve reels of the split-screen film at the Hotel Chelsea; on stage with the Velvet Underground in the Exploding Plastic Inevitable", undefined, "Callie Angell, The Films of Andy Warhol, via Wikipedia"],
+      ["1966", "Plays the First Lady to Ondine's President Johnson in Since", undefined, "Callie Angell, The Films of Andy Warhol, via Wikipedia"],
+      ["1967", "Four Stars, I, a Man, The Loves of Ondine and Bike Boy", undefined, "Callie Angell, The Films of Andy Warhol, via Wikipedia"],
+      ["1968", "Films a surf movie in California with Warhol; an extra in the Factory party scene of Midnight Cowboy", undefined, "Wikipedia: Ingrid Superstar"],
+      ["1969", "Reads her poems at St. Mark's Church in-the-Bowery in March", undefined, "Earl Wilson, It Happened Last Night, March 1969"],
+      ["1977", "In a revue at Anzalone's in High Falls, New York, in May", undefined, "The Daily Freeman, 16 May 1977"],
+      ["1980", "Warhol's POPism calls her \"a riot\"", undefined, "Andy Warhol, POPism: The Warhol Sixties"],
+      ["1986", "Goes out for cigarettes and a newspaper in Kingston, New York, on 7 December, and is never found", undefined, "Wikipedia: Ingrid Superstar"],
+      ["2012", "The surf movie is shown for the first time, 44 years on", undefined, "Beaver County Times, 13 September 2012"],
+    ],
+    liftedUp: ["Dustin Pittman"],
+    rooms: ["The Factory", "Bethesda Fountain", "Peppermint Lounge", "St. Mark's Church in-the-Bowery", "Gramercy Park"],
+    also: { heading: "At the Factory with", names: ["Andy Warhol", "Edie Sedgwick", "Gerard Malanga", "Paul Morrissey", "Nico", "Brigid Berlin", "Candy Darling"] },
+    said: [
+      { episode: "s04e05", who: "James St. James", time: "00:19:15", context: "The superstar nobody writes about", quote: "Ingrid is one of those people who doesn't quite get as much press as the other superstars." },
+      { episode: "s04e05", who: "Dustin Pittman", time: "00:19:46", context: "Off to the Factory", quote: "She said you're fabulous. ... She dragged my arm, grabbed my arm, dragged my arm, and we went down to 33 Union Square and factory then. And Andy was there. And Andy and I just hit it off." },
+    ],
+    videos: [
+      { id: "Kb5B8DvqtYI", title: "Andy Warhol's Missing Star, Ingrid Superstar", by: "Retro Room" },
+      { id: "7ScDVSld4f4", title: "Ingrid Superstar's Warhol screen test, set to Opal's Northern Line", by: "desertshore" },
+      { id: "NlhvVPrviPA", title: "Britta Phillips - Ingrid Superstar (from Luck or Magic, 2016)", by: "Britta Phillips - Topic" },
+    ],
+  },
 };
