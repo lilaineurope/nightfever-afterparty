@@ -13,29 +13,29 @@
 // same PR, so Google can index it again. Re-measure about once a month (runbook: project files seo-trim-dec2026/).
 
 const CARDS = `
- 1845-masquerade-law a-night-at-studio-54 absolut-vodka ace-hotel-new-york acid-house adam-ant
- adele adidas aerosmith afrika-bambaataa-planet-rock alan-rish alanis-morissette
+ 1845-masquerade-law a-night-at-studio-54 absolut-vodka ace-hotel-new-york acid-house
+ adele adidas aerosmith afrika-bambaataa-planet-rock alanis-morissette
  alexa alexis-del-lago amazon america
  american-mafia anderson-cooper angela-janklow animal
  annie-sprinkle anthony-haden-guest armani art-basel-miami-beach asbury-park
  aspen assassination-of-lord-moyne athens-georgia australia avenue-c baaits-two-spirit-powwow
  baby-jane-holzer backstreet bad-brains bailey bainbridge-island banksy
  bartschland battery-park bbc beatles
- bebe-s-21st-birthday-with-mick-jagger-and-john-lennon bernadette-peters bernard-zette-s-theme-characters beverly
- beverly-johnson big-freedia blond-ambition-world-tour bob-dylan
+ bebe-s-21st-birthday-with-mick-jagger-and-john-lennon bernard-zette-s-theme-characters beverly
+ big-freedia blond-ambition-world-tour bob-dylan
  bob-gruen bodacious-ta-ta-s boob bootsy-collins brains
- brenda-vaccaro bret-easton-ellis brian-eno brian-mcnally brian-rabin
+ brenda-vaccaro bret-easton-ellis brian-mcnally brian-rabin
  bridgehampton broad brooke brooklyn-academy-of-music brooklyn-federal-court
  bruce-weber buena-park cairo calvin-klein-inc canada
  capitol-records cardi-b
  cathedral-of-st-john-the-divine catholic-church cats-the-jellicle-ball
- channel-4 chicks-on-speed chris-stein cindy-crawford
+ channel-4 chicks-on-speed
  cirque-du-soleil clancy claridge-s cleveland clipse club-57-pop-versus-mudd-club-black
  club-a club-heaven club-kid-nightlife-awards club-kids-on-phil-donahue cnn cockettes
  conde-nast cornwall-ontario cortlandt-alley country-club covergirl
  crosby-street cross curtis-sharp-jr dallas damned dan-aykroyd
- daniel-auster daniel-lismore danny-tenaglia darren-star david-bowie-on-saturday-night-live
- david-byrne david-guetta david-ilku david-morales david-shore
+ daniel-auster daniel-lismore darren-star david-bowie-on-saturday-night-live
+ david-guetta david-ilku david-shore
  death-of-michael-alig debbie-gibson delano desi-s-older-brother detroit
  devo diane-von-fu-rstenberg disappearance-of-angel-melendez disco-truck
  disney dixon-place dj-dmitry dolph-lundgren
@@ -52,12 +52,12 @@ const CARDS = `
  house-of-labeija house-of-omni house-of-pancakes houston-street howard-johnson-s hudson-street
  hugh-laurie ice-capades illinois industrial-music international-best-dressed-list
  ireland it-twins italy jamaica james-s-on-camera-look james-s-pizza-slice-outfit
- jane-fonda jane-hotel janet jennifer
+ jane-hotel janet jennifer
  jenny-holzer jenny-s-black-patent-gimp-mask jerry-hall jesse-saunders
  jewel-box-revue jimmy-harry jimmy-james joanne
- jodie-foster john-argento john-boy john-cale john-cameron-mitchell
+ jodie-foster john-boy john-cale john-cameron-mitchell
  john-sex-s-unicorn-hairdo-with-the-circus-unicorn john-travolta johnny-rotten julian-schnabel
- juliette-lewis junior-league justin-strauss kansas-city katy-perry keith-haring-s-memorial-at-st-john-the-divine
+ junior-league kansas-city katy-perry keith-haring-s-memorial-at-st-john-the-divine
  keith-haring-s-rolling-stone-interview keith-haring-shoes-in-making-mr-right kembra-pfahler kenny-gets-sober
  kevin-aviance-din-da-da kevin-jz-prodigy kiss kitty-meow knott-s-berry-farm kris-jenner
  kylie-minogue lacma ladies-and-gentlemen ladies-auxiliary-of-the-lower-east-side
@@ -70,7 +70,7 @@ const CARDS = `
  martin-scorsese mary-boone maryland maureen-s-90th-birthday-at-claridge-s
  may-pang mcdonald-s mel-ottenberg michael-and-keoki-s-30th-street-apartment michael-economy
  michael-milken middle-east miss-guy-as-sharon-tate-s-ghost mission-of-burma missy-elliott
- mistress-formika monica-lewinsky monique montreal morticia-addams
+ monica-lewinsky monique montreal morticia-addams
  moschino mtv-video-music-awards museum-at-fit nasa
  nashville nellie-olesons nelly-hot-in-herre netflix new-jersey-nightingales new-orleans
  new-romantic new-york-city-police-department nicole-kidman night-fever-s01e01-dianne-brill nina-hagen
@@ -95,7 +95,7 @@ const CARDS = `
  spain spyros-niarchos st-patrick-s-day-party-with-patrick-mcmullan standard starbooty staten-island
  stephen-burrows steps steve-cohen steven-klein stray-cats strippergram
  sunset-strip susan-martin susan-sarandon suzygate switzerland t-rex
- tama-janowitz tampa-florida taylor-swift tenth-avenue terri-nunn
+ tampa-florida taylor-swift tenth-avenue terri-nunn
  texas theatre-of-the-ridiculous tiktok tom-daley
  tom-scully tommy-boy-records tracks-dc trade
  trax-records trinity-school turtle-conservancy twitter two-tons-o-fun

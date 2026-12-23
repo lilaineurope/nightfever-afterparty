@@ -8306,4 +8306,558 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
       { episode: "s06e08", who: "William Norwich", time: "00:11:49", context: "Meeting Liz Smith", quote: "Liz Smith, who I had met through my friend, the actress Holland Taylor ... I call her the sister of my invention." },
     ],
   },
+  // Joan Collins - people pages sweep, living quick pass (Lisa, 21 Dec 2026: "All the way"). Facts from Wikipedia "Dame Joan Henrietta Collins" (read 23 Dec 2026) and the episodes;
+  // quotes from the episode transcripts. Roll-out (works, videos) to follow.
+  "joan-collins": {
+    first: "Joan",
+    story:
+      "Dame Joan Collins, the London-born actress best known as Alexis Carrington in Dynasty. When Nikki Haskell was a Beverly Hills teenager in the early 1960s, Joan and Bob Hope judged the twist contest Nikki won, and she has been one of Nikki's closest friends ever since.",
+    timeline: [
+      ["1933", "Born in London on 23 May"],
+      ["Early 1960s", "Judges the twist contest Nikki Haskell wins, with Bob Hope"],
+      ["1981", "Joins Dynasty as Alexis Carrington"],
+      ["1983", "Golden Globe for Dynasty"],
+      ["2015", "Made a Dame"],
+    ],
+    liftedUp: [],
+    rooms: ["Beverly Hills"],
+    said: [
+      { episode: "s02e04", who: "James St. James", time: "00:01:39", context: "Nikki's twist contest", quote: "When you were in high school, you were in a competition that was judged by Bob Hope and Joan Collins, and that you won." },
+      { episode: "s02e04", who: "James St. James", time: "00:41:36", context: "Nikki's circle", quote: "So many of the people who have been by your side through thick and thin, forever and ever and ever. You think of Joan Collins." },
+    ],
+  },
+  // Justin Strauss - people pages sweep, living quick pass (Lisa, 21 Dec 2026: "All the way"). Facts from the episodes;
+  // quotes from the episode transcripts. Roll-out (works, videos) to follow.
+  "justin-strauss": {
+    first: "Justin",
+    story:
+      "The New York DJ who started at the Mudd Club in 1979, before Anita Sarko and Johnny Dynell. Richard Boch says the Ritz poached him to be its DJ when it opened in May 1980.",
+    timeline: [
+      ["1979", "Starts DJing at the Mudd Club"],
+      ["1980", "Leaves to be the DJ at the Ritz when it opens in May"],
+    ],
+    liftedUp: [],
+    rooms: ["Mudd Club", "Ritz"],
+    said: [
+      { episode: "s02e11", who: "Richard Boch", time: "00:37:48", context: "The Mudd Club DJs", quote: "We also had another DJ who started earlier than that in '79, a guy named Justin Strauss." },
+      { episode: "s02e11", who: "Richard Boch", time: "00:38:08", context: "Off to the Ritz", quote: "Who went on to be the DJ of record at the Ritz when the Ritz opened." },
+    ],
+  },
+  // Kate Harwood - people pages sweep, living quick pass (Lisa, 21 Dec 2026: "All the way"). Facts from the episodes;
+  // quotes from the episode transcripts. Roll-out (works, videos) to follow.
+  "kate-harwood": {
+    first: "Kate",
+    story:
+      "One of New York's great door girls. Lincoln Palsgrove IV puts her in his top five: she did the door at the Pyramid, the Copacabana, Susanne Bartsch's parties and the club under Indochine, and she had no fear dressing down a group of eight guys. James St. James remembers a tough door to get past.",
+    timeline: [
+      ["1980s", "Works the door at the Pyramid"],
+      ["1990s", "Does the door at the Copacabana and at Susanne Bartsch's parties"],
+      ["1990s", "Works the door at the club under Indochine"],
+    ],
+    liftedUp: [],
+    rooms: ["Pyramid Club", "Copacabana"],
+    said: [
+      { episode: "s06e06", who: "Lincoln Palsgrove IV", time: "00:03:55", context: "The great door girls", quote: "Kate was great. I mean, Kate did like Pyramid. She did Copacabana. She did like Susanne's parties for a while." },
+      { episode: "s06e06", who: "James St. James", time: "00:04:10", context: "Kate on the door", quote: "You talk about a fierce door bitch. The look was there. The attitude was there." },
+    ],
+  },
+  // Kim Jones - people pages sweep, living quick pass (Lisa, 21 Dec 2026: "All the way"). Facts from Wikipedia "Kim Niklas Jones" (read 23 Dec 2026) and the episodes;
+  // quotes from the episode transcripts. Roll-out (works, videos) to follow.
+  "kim-jones": {
+    first: "Kim",
+    story:
+      "The London fashion designer who went on to run menswear at Louis Vuitton and then Dior Men. In the early 2000s he was one of the designers out at Nag Nag Nag with Jodie Harsh every Wednesday, dressing her up and lending her vintage Westwood.",
+    timeline: [
+      ["1973", "Born in London on 11 September"],
+      ["2002", "Graduates from Central Saint Martins"],
+      ["2000s", "Out at Nag Nag Nag every Wednesday with Jodie Harsh"],
+      ["2011", "Menswear at Louis Vuitton"],
+      ["2018", "Artistic director of Dior Men"],
+    ],
+    liftedUp: [],
+    rooms: ["Nag Nag Nag", "London"],
+    said: [
+      { episode: "s05e02", who: "Jodie Harsh", time: "00:17:24", context: "Wednesdays at Nag Nag Nag", quote: "He was just going out to Nag Nag Nag with us every every Wednesday ... and they were dressing me up and, you know, Kim would lend me some vintage Westwood." },
+    ],
+  },
+  // Linda Evans - people pages sweep, living quick pass (Lisa, 21 Dec 2026: "All the way"). Facts from Wikipedia "Linda Evans" (read 23 Dec 2026) and the episodes;
+  // quotes from the episode transcripts. Roll-out (works, videos) to follow.
+  "linda-evans": {
+    first: "Linda",
+    story:
+      "The actress who played Krystle Carrington in Dynasty and Audra Barkley in The Big Valley. James St. James remembers turning round on the dance floor at a party and seeing her with the same blow-dried blonde haircut and the same Fabrice beaded dress as him.",
+    timeline: [
+      ["1942", "Born in Hartford, Connecticut, on 18 November"],
+      ["1965", "The Big Valley, until 1969"],
+      ["1981", "Krystle Carrington in Dynasty, until 1989"],
+      ["1980s", "Wears the same Fabrice dress as James St. James at a party"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [
+      { episode: "s03e06", who: "James St. James", time: "00:30:22", context: "The same dress", quote: "I turned around and I saw Linda Evans, Krystle Carrington from Dynasty. And we had the same haircut and we were both wearing Fabrice beaded dresses." },
+      { episode: "s03e06", who: "Eric Goode", time: "00:30:57", context: "Remembering James's look", quote: "I do remember your blonde hair reminiscent of Linda Evans blow-dried blonde hair." },
+    ],
+  },
+  // Marshall Jefferson - people pages sweep, living quick pass (Lisa, 21 Dec 2026: "All the way"). Facts from Wikipedia "Marshall Julius Jefferson" (read 23 Dec 2026) and the episodes;
+  // quotes from the episode transcripts. Roll-out (works, videos) to follow.
+  "marshall-jefferson": {
+    first: "Marshall",
+    story:
+      "The Chicago house music pioneer behind Move Your Body, the house music anthem. Screamin' Rachael Cain worked with him, and they once performed together at The World on the night Prince came to watch.",
+    timeline: [
+      ["1959", "Born in Chicago on 19 September"],
+      ["1986", "Move Your Body"],
+      ["1980s", "Performs with Screamin' Rachael Cain at The World"],
+    ],
+    liftedUp: [],
+    rooms: ["The World", "Chicago"],
+    said: [
+      { episode: "s05e09", who: "Screamin' Rachael Cain", time: "00:21:38", context: "A night at The World", quote: "One time Marshall Jefferson performed there with me and Prince came to the World." },
+    ],
+  },
+  // Paul Bricker - people pages sweep, living quick pass (Lisa, 21 Dec 2026: "All the way"). Facts from the episodes;
+  // quotes from the episode transcripts. Roll-out (works, videos) to follow.
+  "paul-bricker": {
+    first: "Paul",
+    story:
+      "Brian Belovitch's best friend from Rhode Island. When Paul finished beauty school he decided they would go to New York and become famous, and Brian went along. Paul was a designer too: he made Tish the Saint Laurent fantasy look with big puffy sleeves, and his picture hangs over Brian's shoulder in the episode.",
+    timeline: [
+      ["1970s", "Finishes beauty school in Rhode Island"],
+      ["1970s", "Moves to New York with Brian Belovitch"],
+      ["1980s", "Makes Tish a Saint Laurent fantasy look"],
+    ],
+    liftedUp: [],
+    rooms: ["Rhode Island"],
+    said: [
+      { episode: "s02e10", who: "Brian Belovitch", time: "00:15:47", context: "Leaving Rhode Island", quote: "My best friend at the time, Paul Bricker, you know, he finished beauty school and then he thought ... we're going to go to New York and we're gonna, you know, we're gonna become famous." },
+      { episode: "s02e10", who: "Brian Belovitch", time: "00:34:42", context: "The Saint Laurent look", quote: "Paul had made me this amazing, he was also a designer and he made me this like Saint Laurent knockoff of the fantasy look." },
+    ],
+  },
+  // Sean Lennon - people pages sweep, living quick pass (Lisa, 21 Dec 2026: "All the way"). Facts from Wikipedia "Sean Tarō Ono Lennon" (read 23 Dec 2026) and the episodes;
+  // quotes from the episode transcripts. Roll-out (works, videos) to follow.
+  "sean-lennon": {
+    first: "Sean",
+    story:
+      "The musician son of John Lennon and Yoko Ono. Richie Rich remembers spotting him at the back of the line one night and helping him into the club, asking why a Lennon was waiting at the back.",
+    timeline: [
+      ["1975", "Born in New York City on 9 October"],
+      ["1998", "First album, Into the Sun"],
+      ["1990s", "Richie Rich gets him in from the back of the line"],
+      ["2015", "The Claypool Lennon Delirium"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [
+      { episode: "s04e08", who: "Richie Rich", time: "00:39:06", context: "At the back of the line", quote: "We helped Sean get into the club one night. He was in the back of the line." },
+      { episode: "s04e08", who: "Richie Rich", time: "00:39:12", context: "Getting Sean in", quote: "I'm like, you're Lennon, why you in the back of the line?" },
+    ],
+  },
+  // Steve Aoki - people pages sweep, living quick pass (Lisa, 21 Dec 2026: "All the way"). Facts from Wikipedia "Steven Hiroyuki Aoki" (read 23 Dec 2026) and the episodes;
+  // quotes from the episode transcripts. Roll-out (works, videos) to follow.
+  "steve-aoki": {
+    first: "Steve",
+    story:
+      "The Miami-born DJ and producer who started the label Dim Mak and became one of the top-earning DJs in the world. Larry Tee says his song Licky, with Princess Superstar, went gold on Steve's first compilation, and James St. James names him in the era of the millionaire DJ.",
+    timeline: [
+      ["1977", "Born in Miami on 30 November"],
+      ["1996", "Starts Dim Mak Records"],
+      ["2000s", "Puts Larry Tee's Licky on his first compilation"],
+      ["2012", "The top-grossing dance act on tour in North America"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [
+      { episode: "s03e08", who: "Larry Tee", time: "00:54:34", context: "Licky", quote: "My own hits like Licky with Princess Superstar ... It went gold on the Steve Aoki collection, his first collection." },
+    ],
+  },
+  // Susan Berman - people pages sweep, living quick pass (Lisa, 21 Dec 2026: "All the way"). Facts from the episodes;
+  // quotes from the episode transcripts. Roll-out (works, videos) to follow.
+  "susan-berman": {
+    first: "Susan",
+    story:
+      "The actress who played Wren, the pushy downtown dreamer at the centre of Susan Seidelman's first film Smithereens. James St. James had watched a video of her saying the part let her be something other than the sex symbol, the mother or the ingenue. She went to Cannes with Susan when the film was picked for competition.",
+    timeline: [
+      ["1982", "Plays Wren in Smithereens"],
+      ["1982", "Goes to Cannes with Susan Seidelman"],
+    ],
+    liftedUp: [],
+    rooms: ["Cannes"],
+    said: [
+      { episode: "s04e09", who: "James St. James", time: "00:07:11", context: "Playing Wren", quote: "Susan Berman, who is the actress who plays the main character, Wren. And she's talking about this same thing, saying that, you know, you are either the sex symbol, you're the mother, or the ingenue." },
+    ],
+  },
+  // Suz (Columbia Pictures Music) - people pages sweep, living quick pass (Lisa, 21 Dec 2026: "All the way"). Facts from the episodes;
+  // quotes from the episode transcripts. Roll-out (works, videos) to follow.
+  "suz": {
+    first: "Suz",
+    story:
+      "The Brit at Columbia Pictures Music who looked after the Fabulous Pop Tarts when they got their publishing deal there. Screamin' Rachael Cain says Suz helped her a lot in her first New York days, and the hosts remember her leopard, her sunglasses and her nails.",
+    timeline: [
+      ["1980s", "At Columbia Pictures Music, looks after the Pop Tarts' publishing"],
+      ["1980s", "Helps Screamin' Rachael Cain in her first New York days"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [
+      { episode: "s05e09", who: "Screamin' Rachael Cain", time: "00:08:13", context: "Her first New York days", quote: "She was one of the people in the very beginning that helped me out a lot." },
+    ],
+  },
+  // Todd Tomorrow (Lulu) - people pages sweep, living quick pass (Lisa, 21 Dec 2026: "All the way"). Facts from the episodes;
+  // quotes from the episode transcripts. Roll-out (works, videos) to follow.
+  "todd-tomorrow": {
+    first: "Todd",
+    story:
+      "Todd Tomorrow, also known as Lulu, a Broadway costume designer whose shows include Miss Saigon. Kenneth Hash gives him the credit for the club kid looks Kenny was known for, the French fries dress and the slice of pizza, starting with a McDonald's bed sheet Todd found.",
+    timeline: [
+      ["1990s", "Makes Lil' Kenny's French fries dress and pizza slice"],
+      ["1990s", "Broadway costumes, Miss Saigon among them"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [
+      { episode: "s06e10", who: "Kenneth Hash", time: "00:07:24", context: "The French fries dress", quote: "I have to give credit to Lulu or Todd Tomorrow. Todd Tomorrow was fun." },
+      { episode: "s06e10", who: "Kenneth Hash", time: "00:07:41", context: "Who Todd was", quote: "The costume designer on Broadway for Miss Saigon and a whole bunch of other things and amazing. And he found a McDonald's bed sheet." },
+    ],
+  },
+  // Trevor Horn - people pages sweep, living quick pass (Lisa, 21 Dec 2026: "All the way"). Facts from Wikipedia "Trevor Charles Horn" (read 23 Dec 2026) and the episodes;
+  // quotes from the episode transcripts. Roll-out (works, videos) to follow.
+  "trevor-horn": {
+    first: "Trevor",
+    story:
+      "The English record producer called the man who invented the eighties, from the Buggles to Frankie Goes to Hollywood. He produced Malcolm McLaren's Duck Rock. Nick Egan says Malcolm had no demo, so he handed Trevor a Honduran merengue 78 and said that was it, and Trevor went with it.",
+    timeline: [
+      ["1949", "Born in County Durham, England, on 15 July"],
+      ["1979", "Video Killed the Radio Star with the Buggles"],
+      ["1983", "Produces Duck Rock with Malcolm McLaren"],
+      ["1983", "Starts ZTT Records, and Frankie Goes to Hollywood's Relax"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [
+      { episode: "s05e04", who: "Nick Egan", time: "00:24:55", context: "Making Duck Rock", quote: "Trevor Horn asked him if he had a demo of stuff, and Malcolm didn't. Malcolm just gave him this Honduran merengue kind of 78 RPM piece of vinyl and said, That's the demo." },
+    ],
+  },
+  // Victor Weaver - people pages sweep, living quick pass (Lisa, 21 Dec 2026: "All the way"). Facts from the episodes;
+  // quotes from the episode transcripts. Roll-out (works, videos) to follow.
+  "victor-weaver": {
+    first: "Victor",
+    story:
+      "Fenton Bailey's and Trey Speegle's friend, who took over the magazine Straight to Hell from its founder Boyd McDonald. In the Pyramid years, when Bobby Bradley and Brian Butterick ran the club, Victor and Trey ran nights there together for almost a year.",
+    timeline: [
+      ["1980s", "Takes over Straight to Hell from Boyd McDonald"],
+      ["1980s", "Runs nights at the Pyramid with Trey Speegle"],
+    ],
+    liftedUp: [],
+    rooms: ["Pyramid Club"],
+    said: [
+      { episode: "s04e07", who: "Trey Speegle", time: "00:17:47", context: "Friends at the Pyramid", quote: "My friend, our friend actually, Fenton, was Victor Weaver, and he had taken over Straight to Hell magazine from Boyd McDonald." },
+    ],
+  },
+  // Adam Ant - people pages sweep, living quick pass (Lisa, 21 Dec 2026: "All the way"). Facts from Wikipedia "Stuart Leslie Goddard" (read 23 Dec 2026) and the episodes;
+  // quotes from the episode transcripts. Roll-out (works, videos) to follow.
+  "adam-ant": {
+    first: "Adam",
+    story:
+      "Stuart Goddard, the London singer known as Adam Ant, who led Adam and the Ants and then went solo, with ten UK top ten hits in four years. Jayne County knew him from the film Jubilee and toured with the Ants before they were famous, and James St. James sneaked downstairs as a boy to watch them on late-night TV.",
+    timeline: [
+      ["1954", "Born in London on 3 November"],
+      ["1977", "Starts Adam and the Ants"],
+      ["1978", "In Derek Jarman's Jubilee, with Jayne County"],
+      ["1980", "Kings of the Wild Frontier"],
+      ["1981", "Stand and Deliver, a UK No. 1"],
+    ],
+    liftedUp: [],
+    rooms: ["London"],
+    said: [
+      { episode: "s03e10", who: "James St. James", time: "00:16:07", context: "Seeing the Ants on TV", quote: "I remember seeing Adam and the Ants when they were on the late late show ... there are these ant people and they do ant music." },
+      { episode: "s02e02", who: "Jayne County", time: "00:50:56", context: "From Jubilee", quote: "I knew Adam from when I did Jubilee, the movie Jubilee." },
+    ],
+  },
+  // Alan Rish - people pages sweep, living quick pass (Lisa, 21 Dec 2026: "All the way"). Facts from the episodes;
+  // quotes from the episode transcripts. Roll-out (works, videos) to follow.
+  "alan-rish": {
+    first: "Alan",
+    story:
+      "A face of 1980s New York nights. He worked on Nikki Haskell's TV show with Cornelia Guest and the DuPont twins, he was at the party after Andy Warhol's memorial, and Dean Johnson's song about James St. James asks who that boy is with Alan Rish.",
+    timeline: [
+      ["1980s", "Works on The Nikki Haskell Show"],
+      ["1980s", "Named in Dean Johnson's song about James St. James"],
+      ["1987", "At the party after Andy Warhol's memorial"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [
+      { episode: "s02e04", who: "James St. James", time: "00:55:22", context: "Nikki's show", quote: "So many of the people who worked on your show ... is Alan Rish, is the DuPont Twins, is Cornelia Guest." },
+      { episode: "s01e02", who: "James St. James", time: "00:13:20", context: "Dean Johnson's song", quote: "Who is that boy with Alan Rish? Here comes Andy." },
+    ],
+  },
+  // Brian Eno - people pages sweep, living quick pass (Lisa, 21 Dec 2026: "All the way"). Facts from Wikipedia "Brian Eno" (read 23 Dec 2026) and the episodes;
+  // quotes from the episode transcripts. Roll-out (works, videos) to follow.
+  "brian-eno": {
+    first: "Brian",
+    story:
+      "The English musician, producer and artist known for ambient music, for Roxy Music and for producing Bowie, Talking Heads and U2. Richard Boch says Brian was Steve Mass's roommate when the Mudd Club opened. He produced the No New York record with DNA, the band Johnny Dynell had been in.",
+    timeline: [
+      ["1948", "Born in Suffolk, England, on 15 May"],
+      ["1971", "Joins Roxy Music"],
+      ["1978", "Produces No New York, with DNA"],
+      ["1978", "Steve Mass's roommate when the Mudd Club opens"],
+      ["1980", "Remain in Light, with Talking Heads"],
+    ],
+    liftedUp: [],
+    rooms: ["Mudd Club"],
+    said: [
+      { episode: "s02e11", who: "Richard Boch", time: "00:56:17", context: "The Mudd Club crowd", quote: "You know, Robert Rauschenberg coming there. We had Brian Eno, Steve Mass's roommate at the time the Mudd Club opened." },
+    ],
+  },
+  // Cindy Crawford - people pages sweep, living quick pass (Lisa, 21 Dec 2026: "All the way"). Facts from Wikipedia "Cynthia Ann Crawford" (read 23 Dec 2026) and the episodes;
+  // quotes from the episode transcripts. Roll-out (works, videos) to follow.
+  "cindy-crawford": {
+    first: "Cindy",
+    story:
+      "The Illinois-born model, one of the great supermodels of the 1980s and 1990s, and the host of MTV's House of Style. Susanne Bartsch put her on the celebrity judging panel at the Love Ball, alongside Jean-Paul Gaultier and Iman.",
+    timeline: [
+      ["1966", "Born in DeKalb, Illinois, on 20 February"],
+      ["1989", "A judge at Susanne Bartsch's Love Ball"],
+      ["1989", "Starts hosting House of Style on MTV"],
+      ["1990", "On the British Vogue cover of the five supermodels"],
+    ],
+    liftedUp: [],
+    rooms: ["Love Ball"],
+    said: [
+      { episode: "s02e03", who: "Susanne Bartsch", time: "00:42:37", context: "The Love Ball judges", quote: "The panel of judges was all celebs, Cindy Crawford, Jean-Paul Gaultier, Iman, all these big people, celebs." },
+    ],
+  },
+  // Danny Tenaglia - people pages sweep, living quick pass (Lisa, 21 Dec 2026: "All the way"). Facts from Wikipedia "Daniel Tenaglia" (read 23 Dec 2026) and the episodes;
+  // quotes from the episode transcripts. Roll-out (works, videos) to follow.
+  "danny-tenaglia": {
+    first: "Danny",
+    story:
+      "The Brooklyn DJ and producer behind the Be Yourself parties. Connie Fleming was doing the door for Danny at Be Yourself, in the old Area space, when 9/11 happened. Lincoln Palsgrove IV remembers him coming up with Junior Vasquez, and Screamin' Rachael Cain remembers him DJing at the Building.",
+    timeline: [
+      ["1961", "Born in Brooklyn on 7 March"],
+      ["1980s", "DJs at the Building"],
+      ["2001", "Be Yourself in the old Area space, with Connie Fleming on the door"],
+    ],
+    liftedUp: [],
+    rooms: ["The Building", "Area"],
+    said: [
+      { episode: "s02e05", who: "Connie Fleming", time: "00:55:37", context: "When 9/11 happened", quote: "I was doing a door for Danny Tenaglia at Be Yourself in the old Area space." },
+      { episode: "s06e06", who: "Lincoln Palsgrove IV", time: "00:56:18", context: "The new DJs", quote: "You kind of had Junior Vasquez coming up, you had Danny Tenaglia coming up." },
+    ],
+  },
+  // Jane Fonda - people pages sweep, living quick pass (Lisa, 21 Dec 2026: "All the way"). Facts from Wikipedia "Jane Seymour Fonda" (read 23 Dec 2026) and the episodes;
+  // quotes from the episode transcripts. Roll-out (works, videos) to follow.
+  "jane-fonda": {
+    first: "Jane",
+    story:
+      "The actress and activist who won Oscars for Klute and Coming Home. Connie Fleming says the legend at Boy Bar was that Jane came to Paul McGregor's salon upstairs, before it was Boy Bar, to get her Klute haircut. Cherry Vanilla remembers her at Max's.",
+    timeline: [
+      ["1937", "Born in New York City on 21 December"],
+      ["1968", "Barbarella"],
+      ["1971", "Klute, and the haircut from Paul McGregor's salon"],
+      ["1979", "Coming Home wins her a second Oscar"],
+      ["2015", "Grace and Frankie"],
+    ],
+    liftedUp: [],
+    rooms: ["Boy Bar", "Max's Kansas City"],
+    said: [
+      { episode: "s02e05", who: "Connie Fleming", time: "00:11:00", context: "Before Boy Bar", quote: "Paul McGregor had the salon upstairs. Which legend has it when Jane Fonda was doing Klute, she went there to go and get the Klute cut." },
+    ],
+  },
+  // John Argento - people pages sweep, living quick pass (Lisa, 21 Dec 2026: "All the way"). Facts from the episodes;
+  // quotes from the episode transcripts. Roll-out (works, videos) to follow.
+  "john-argento": {
+    first: "John",
+    story:
+      "A partner and investor in the second Danceteria, the one that was legal and lasted. Rudolf Piper says John gave him access to money he didn't have the first time. Dianne Brill remembers him buying the old missile shell they filled with Danceteria memorabilia and buried as a time capsule.",
+    timeline: [
+      ["1982", "Partner in the second Danceteria, on 21st Street"],
+      ["1980s", "Buys the shell for the Danceteria time capsule"],
+    ],
+    liftedUp: [],
+    rooms: ["Danceteria"],
+    said: [
+      { episode: "s01e07", who: "Rudolf Piper", time: "00:25:26", context: "The second Danceteria", quote: "It lasted much longer ... And also, I had an access to capital through John Argento." },
+    ],
+  },
+  // Juliette Lewis - people pages sweep, living quick pass (Lisa, 21 Dec 2026: "All the way"). Facts from Wikipedia "Juliette Lake Lewis" (read 23 Dec 2026) and the episodes;
+  // quotes from the episode transcripts. Roll-out (works, videos) to follow.
+  "juliette-lewis": {
+    first: "Juliette",
+    story:
+      "The Los Angeles actress and singer from Cape Fear and Natural Born Killers, who later fronted Juliette and the Licks. James St. James remembers her among the celebrities who came to Squeezebox, and Tish & Snooky list her among Manic Panic's famous customers.",
+    timeline: [
+      ["1973", "Born in Los Angeles on 21 June"],
+      ["1991", "Cape Fear brings an Oscar nomination"],
+      ["1994", "Natural Born Killers"],
+      ["1990s", "Comes to Squeezebox"],
+      ["2003", "Starts Juliette and the Licks"],
+    ],
+    liftedUp: [],
+    rooms: ["Squeezebox", "Manic Panic"],
+    said: [
+      { episode: "s03e10", who: "James St. James", time: "00:40:25", context: "Squeezebox regulars", quote: "I always remember seeing John Waters. Drew Barrymore, Juliette Lewis." },
+    ],
+  },
+  // Mistress Formika - people pages sweep, living quick pass (Lisa, 21 Dec 2026: "All the way"). Facts from the episodes;
+  // quotes from the episode transcripts. Roll-out (works, videos) to follow.
+  "mistress-formika": {
+    first: "Mistress Formika",
+    story:
+      "The hostess of Squeezebox, the rock and roll drag night of the 1990s. Michael Schmidt did one of his rare drag numbers, as Heidi Hole, on her birthday, and James St. James counts her in the Squeezebox family that took Bebe Buell in.",
+    timeline: [
+      ["1990s", "Hosts Squeezebox"],
+      ["1990s", "Michael Schmidt performs as Heidi Hole on her birthday"],
+    ],
+    liftedUp: [],
+    rooms: ["Squeezebox"],
+    said: [
+      { episode: "s04e03", who: "James St. James", time: "01:08:27", context: "The Squeezebox family", quote: "Gorgeous Miss Guy and Michael Schmidt and everybody at Squeezebox ... Mistress Formika ... They're all just family for you." },
+    ],
+  },
+  // Tama Janowitz - people pages sweep, living quick pass (Lisa, 21 Dec 2026: "All the way"). Facts from Wikipedia "Tama Janowitz" (read 23 Dec 2026) and the episodes;
+  // quotes from the episode transcripts. Roll-out (works, videos) to follow.
+  "tama-janowitz": {
+    first: "Tama",
+    story:
+      "The novelist whose stories Slaves of New York (1986) made her one of the brat pack writers, and became a Merchant Ivory film. Like Dianne Brill and Sally Randall, she did David Letterman's show in the 1980s, and James St. James remembers Letterman's jokey way with her.",
+    timeline: [
+      ["1986", "Slaves of New York"],
+      ["1980s", "On Late Night with David Letterman"],
+      ["1989", "Slaves of New York, the film"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [
+      { episode: "s01e01", who: "James St. James", time: "00:41:01", context: "On Letterman", quote: "Did the same thing with, I remember, with Tama and with Sandra Bernhard. He always had that sort of like jokey relationship with women." },
+      { episode: "s06e07", who: "Sally Randall", time: "00:35:38", context: "Letterman calls", quote: "I got a call from the Letterman Show inviting me on. It was after Diane had done her stint with them. Because I remember there was Diane and Tama." },
+    ],
+  },
+  // Bernadette Peters - people pages sweep, living quick pass (Lisa, 21 Dec 2026: "All the way"). Facts from Wikipedia "Bernadette Peters" (read 23 Dec 2026) and the episodes;
+  // quotes from the episode transcripts. Roll-out (works, videos) to follow.
+  "bernadette-peters": {
+    first: "Bernadette",
+    story:
+      "The Broadway star of Sunday in the Park with George, Into the Woods and Annie Get Your Gun. James St. James loves the news footage of her running into Thierry Mugler at the Love Ball, and Michelle Visage remembers her as a guest on The RuPaul Show.",
+    timeline: [
+      ["1948", "Born in New York City on 28 February"],
+      ["1984", "Sunday in the Park with George"],
+      ["1986", "Tony for Song and Dance"],
+      ["1989", "At the Love Ball"],
+      ["1999", "Tony for Annie Get Your Gun"],
+    ],
+    liftedUp: [],
+    rooms: ["Love Ball"],
+    said: [
+      { episode: "s02e03", who: "James St. James", time: "00:43:28", context: "The Love Ball", quote: "To see the news footage of Bernadette Peters running into Thierry Mugler." },
+    ],
+  },
+  // Beverly Johnson - people pages sweep, living quick pass (Lisa, 21 Dec 2026: "All the way"). Facts from Wikipedia "Beverly Ann Johnson" (read 23 Dec 2026) and the episodes;
+  // quotes from the episode transcripts. Roll-out (works, videos) to follow.
+  "beverly-johnson": {
+    first: "Beverly",
+    story:
+      "The model who in 1974 became the first Black woman on the cover of American Vogue. She is one of Nikki Haskell's closest friends, and James St. James names her in Nikki's circle of friends through thick and thin.",
+    timeline: [
+      ["1952", "Born in Buffalo, New York, on 13 October"],
+      ["1974", "First Black model on the cover of American Vogue"],
+      ["2012", "Stars in her own reality series on OWN"],
+    ],
+    liftedUp: [],
+    rooms: ["Vogue"],
+    said: [
+      { episode: "s02e04", who: "James St. James", time: "00:41:36", context: "Nikki's circle", quote: "So many of the people who have been by your side through thick and thin ... Robert Evans, Beverly Johnson." },
+    ],
+  },
+  // Chris Stein - people pages sweep, living quick pass (Lisa, 21 Dec 2026: "All the way"). Facts from Wikipedia "Christopher Stein" (read 23 Dec 2026) and the episodes;
+  // quotes from the episode transcripts. Roll-out (works, videos) to follow.
+  "chris-stein": {
+    first: "Chris",
+    story:
+      "The Brooklyn guitarist and photographer who started Blondie with Debbie Harry. Tish & Snooky say Chris and Debbie came to see them, came backstage after and invited them to rehearsal, and then they were in the band. Miss Guy remembers him and Debbie wearing the same paper fan-club jacket.",
+    timeline: [
+      ["1950", "Born in Brooklyn on 5 January"],
+      ["1974", "Starts Blondie with Debbie Harry"],
+      ["1970s", "Brings Tish & Snooky into Blondie as backing singers"],
+      ["1983", "The Wild Style soundtrack"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [
+      { episode: "s05e10", who: "Tish & Snooky", time: "00:09:42", context: "Joining Blondie", quote: "Chris and Debbie came and saw us and came backstage after and invited us to their rehearsal. And then we were in the band." },
+    ],
+  },
+  // David Byrne - people pages sweep, living quick pass (Lisa, 21 Dec 2026: "All the way"). Facts from Wikipedia "David Byrne" (read 23 Dec 2026) and the episodes;
+  // quotes from the episode transcripts. Roll-out (works, videos) to follow.
+  "david-byrne": {
+    first: "David",
+    story:
+      "The Scottish-born singer and songwriter who started Talking Heads. He was a Mudd Club regular, with his photo on the club's wall, and Ann Magnuson says he is an extra in Making Mr. Right.",
+    timeline: [
+      ["1952", "Born in Dumbarton, Scotland, on 14 May"],
+      ["1975", "Talking Heads start at CBGB"],
+      ["1979", "A Mudd Club regular"],
+      ["1984", "Stop Making Sense"],
+      ["1987", "An extra in Making Mr. Right"],
+    ],
+    liftedUp: [],
+    rooms: ["Mudd Club", "CBGB"],
+    said: [
+      { episode: "s02e11", who: "Richard Boch", time: "00:14:54", context: "The Mudd Club wall", quote: "On the wall, there were photos ... of some of the regulars who we know, people like Howie Pyro, David Byrne, Marcia Resnick." },
+      { episode: "s04e10", who: "Ann Magnuson", time: "00:55:46", context: "Making Mr. Right", quote: "And David Byrne is an extra in that." },
+    ],
+  },
+  // David Morales - people pages sweep, living quick pass (Lisa, 21 Dec 2026: "All the way"). Facts from Wikipedia "David Morales" (read 23 Dec 2026) and the episodes;
+  // quotes from the episode transcripts. Roll-out (works, videos) to follow.
+  "david-morales": {
+    first: "David",
+    story:
+      "The New York DJ, producer and remixer, a resident at the Red Zone and a Grammy winner for his remixes. Larry Tee names him with Frankie Knuckles among the DJs who went on to make millions, and Screamin' Rachael Cain remembers him at the IDRC record pool when she moved in next door.",
+    timeline: [
+      ["1961", "Born in New York City on 21 August"],
+      ["1980s", "At the IDRC record pool on Ninth Avenue"],
+      ["1989", "Resident DJ at the Red Zone"],
+      ["1998", "Grammy for Remixer of the Year"],
+    ],
+    liftedUp: [],
+    rooms: ["Red Zone"],
+    said: [
+      { episode: "s03e08", who: "Larry Tee", time: "00:29:32", context: "The DJs who made it", quote: "I thought since all the DJs went on to make $2 million, I had missed the boat somehow with Frankie Knuckles and David Morales and all that." },
+    ],
+  },
+  // Maggie McCormick - people pages sweep, living quick pass (Lisa, 21 Dec 2026: "All the way"). Facts from the episodes;
+  // quotes from the episode transcripts. Roll-out (works, videos) to follow.
+  "maggie-mccormick": {
+    first: "Maggie",
+    story:
+      "The Paper staffer who interviewed Mickey Boardman for his internship. Fenton Bailey remembers her as a human dynamo, and her motto was 'look busy'. She quit the same week Mickey failed his Parsons class, so he took over her phones.",
+    timeline: [
+      ["1990s", "Interviews Mickey Boardman for his Paper internship"],
+      ["1990s", "Leaves, and Mickey takes over her phones"],
+    ],
+    liftedUp: [],
+    rooms: ["Paper"],
+    said: [
+      { episode: "s04e02", who: "Fenton Bailey", time: "00:18:37", context: "Remembering Maggie", quote: "I absolutely do, yes, human dynamo." },
+      { episode: "s04e02", who: "Mickey Boardman", time: "00:18:41", context: "Maggie's rule", quote: "Maggie's whole thing was like, you know, look busy." },
+    ],
+  },
+  // Morgan Wood - people pages sweep, living quick pass (Lisa, 21 Dec 2026: "All the way"). Facts from the episodes;
+  // quotes from the episode transcripts. Roll-out (works, videos) to follow.
+  "morgan-wood": {
+    first: "Morgan",
+    story:
+      "The Berlin drag star and stand-up comic who is Larry Tee's partner in Icons International, a festival stage they take to different cities.",
+    timeline: [
+      ["2010s", "A drag and stand-up star in Berlin"],
+      ["2020s", "Starts Icons International with Larry Tee"],
+    ],
+    liftedUp: [],
+    rooms: ["Berlin"],
+    said: [
+      { episode: "s03e08", who: "Larry Tee", time: "01:06:10", context: "Icons International", quote: "Me and Morgan now have a project called Icons, where it's Icons International, and we will take it to some different cities." },
+    ],
+  },
 };
