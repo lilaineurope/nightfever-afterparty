@@ -45,6 +45,34 @@ export type ItemStory = {
 // afterparty guests ... and to all future episodes"): scripts/item-stories-auto.py writes item-stories-auto.json from the
 // work's Wikipedia page and Wikidata credits. A story written here by hand always wins.
 const HAND: Record<string, ItemStory> = {
+  "a-tour-of-the-white-house-with-mrs-john-f-kennedy": {
+    intro: "The television special in which Jacqueline Kennedy, first lady for a year, showed Americans the White House she had restored. CBS and NBC broadcast it together on Valentine's Day, 14 February 1962, and ABC four days later. CBS News correspondent Charles Collingwood walked through the rooms with her while she told the story of the furniture, the paintings and the people who had lent or given them; her own notes asked for the donors' names to be in the script. Perry Wolff produced it and Franklin J. Schaffner, later the director of Planet of the Apes and Patton, directed it, with Alfredo Antonini as music director. Her parts were taped in one eight-hour session. More than eighty million people watched, it was sold to some fifty countries, and it was the first televised tour of the White House by a first lady. Schaffner won the Directors Guild award for it, and she and Schaffner were given an Emmy Trustees Award: she is the only first lady to have won one. A book of the tour, written with Wolff, came out from Doubleday the same year.",
+    film: { id: "9a09VxtwWIw", title: "From the archives: Jacqueline Kennedy gives first televised tour of the White House", channel: "CBS News" },
+    reviews: [],
+    facts: [
+      { label: "First shown", value: "14 February 1962, CBS and NBC; ABC on 18 February" },
+      { label: "Directed by", value: "Franklin J. Schaffner" },
+      { label: "Produced by", value: "Perry Wolff" },
+      { label: "Viewers", value: "More than 80 million" },
+    ],
+    inIt: [{ name: "Jacqueline Kennedy Onassis" }, { name: "Charles Collingwood", note: "CBS News" }],
+    since: [],
+    sources: ["Wikipedia: A Tour of the White House with Mrs. John F. Kennedy", "Wikipedia: Jacqueline Kennedy Onassis", "Our Library publications (no reviews or mentions yet)"],
+  },
+  "pearl-janis-joplin": {
+    intro: "Janis Joplin's second solo album and the last she worked on, released by Columbia Records on 11 January 1971, three months after her death. It is her only record with the Full Tilt Boogie Band, the group she toured with in 1970, including the Festival Express train tour across Canada, and it was made at Sunset Sound in Los Angeles with Paul A. Rothchild, the Doors' producer, who called her a producer's dream. She chose and arranged all nine songs she sings on: Kris Kristofferson and Fred Foster's Me and Bobby McGee, on which she plays acoustic guitar; Trust Me, which Bobby Womack wrote for her; Howard Tate's Get It While You Can; and her own Move Over and Mercedes Benz, the a cappella song she recorded at her last session on 1 October 1970. Buried Alive in the Blues stayed an instrumental, because she had not yet sung on it. Barry Feinstein took the cover photograph. Pearl was number one on the Billboard 200 for nine weeks, Me and Bobby McGee became a number one single, and in 2010 the album went into the Grammy Hall of Fame.",
+    film: { id: "5Cg-j0X09Ag", title: "Janis Joplin - Me and Bobby McGee (Official Music Video)", channel: "Janis Joplin" },
+    reviews: [],
+    facts: [
+      { label: "Out", value: "11 January 1971" },
+      { label: "Label", value: "Columbia Records" },
+      { label: "Produced by", value: "Paul A. Rothchild" },
+      { label: "Band", value: "Full Tilt Boogie" },
+    ],
+    inIt: [{ name: "Janis Joplin" }, { name: "Kris Kristofferson", note: "wrote Me and Bobby McGee" }, { name: "Bobby Womack", note: "wrote Trust Me" }],
+    since: [],
+    sources: ["Wikipedia: Pearl (Janis Joplin album)", "Wikipedia: Janis Joplin", "Our Library publications (no reviews or mentions yet)"],
+  },
   // In memoriam roll-out catch-up, run 5 (23 Dec 2026): work pages with a story of their own (SEO pace, Lisa 20 Dec 2026).
   "private-dancer": {
     intro: "Tina Turner's fifth solo album, released by Capitol Records on 29 May 1984, eight years after she left Ike Turner. Capitol's A&R man John Carter signed her in 1983 against opposition inside the label, and the record was made in England with four production teams, among them Rupert Hine and Martyn Ware of Heaven 17. It left the rhythm and blues of the Ike years for pop and rock. Mark Knopfler wrote the title song, which has a guitar solo by Jeff Beck; Ware produced her cover of Al Green's Let's Stay Together; and Terry Britten produced What's Love Got to Do with It, which went to number one in America and won Record of the Year, Song of the Year and Best Female Pop Vocal at the 1985 Grammys. The album made her a solo star at 44 and is still her best-selling record in North America. In 2020 the Library of Congress put it in the National Recording Registry.",

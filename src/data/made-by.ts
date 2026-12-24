@@ -740,6 +740,11 @@ for (const [who, work, role, year] of RUN_STORY_19DEC) (MADE_BY[work] ??= []).pu
 (MADE_BY["The Duchess of Windsor (Diana Mosley)"] ??= []).push(m("Diana Mitford", "Wrote it, about her friend Wallis Simpson", 1980));
 (MADE_BY["Púbol"] ??= []).push(place("Gala Dalí", "Her castle: Dalí bought it for her, and she is buried there", 1968));
 
+// In memoriam roll-out catch-up, run 6: work of Billie Holiday and Janis Joplin on cards that already exist. Wikipedia
+// (Lady Sings the Blues, 1972, from her autobiography; Monterey Pop, 1968, with Big Brother's Ball and Chain).
+(MADE_BY["Lady Sings the Blues"] ??= []).push(m("Billie Holiday", "About her, from her autobiography", 1972));
+(MADE_BY["Monterey Pop"] ??= []).push(m("Janis Joplin", "Sang Ball and Chain in it, with Big Brother", 1968));
+
 // In memoriam roll-out catch-up, run 5: work of Brigid Berlin and Gabriel Trupin on cards that already exist. Wikipedia
 // (Brigid Berlin: Pork, 1971, from her taped phone calls with Warhol; Gabriel Trupin: Blond Ambition dancer, in Truth or Dare,
 // 1991; Strike a Pose, 2016, about the tour's dancers).
@@ -1072,6 +1077,43 @@ export type OtherWork = {
 };
 
 export const OTHER_WORKS: Record<string, OtherWork[]> = {
+  // In memoriam roll-out catch-up, run 6 (24 Dec 2026; SEO pace: a work page only with a real story): the work of Anthony
+  // Perkins, Billie Holiday, Jackie Kennedy Onassis, Janis Joplin and Karl Lagerfeld. Facts: Wikipedia (Anthony Perkins;
+  // Billie Holiday; A Tour of the White House with Mrs. John F. Kennedy; Jacqueline Kennedy Onassis: Viking, Doubleday,
+  // Moonwalk; Janis Joplin; Pearl (Janis Joplin album); Karl Lagerfeld: Fendi, H&M, Lagerfeld Confidential,
+  // The Little Black Jacket, A Line of Beauty). Designed covers where there is no free picture of the real one.
+  "Anthony Perkins": [
+    { title: "Friendly Persuasion", kind: "Film", role: "His first big film role: an Oscar nomination", year: 1956 },
+    { title: "Look Homeward, Angel", kind: "Play", role: "On Broadway: a Tony nomination", year: 1957 },
+    { title: "Psycho", kind: "Film", role: "Played Norman Bates for Alfred Hitchcock", year: 1960 },
+    { title: "Goodbye Again", kind: "Film", role: "Best Actor at Cannes, with Ingrid Bergman", year: 1961 },
+    { title: "The Trial", kind: "Film", role: "Played Josef K. for Orson Welles", year: 1962 },
+    { title: "Psycho III", kind: "Film", role: "Directed it, and played Norman again", year: 1986 },
+  ],
+  "Billie Holiday": [
+    { title: "Strange Fruit", kind: "Music", role: "Recorded it for Commodore", year: 1939 },
+    { title: "God Bless the Child", kind: "Music", role: "Wrote it with Arthur Herzog Jr.", year: 1941 },
+    { title: "Lady Sings the Blues – the autobiography", kind: "Book", role: "Her autobiography, written with William Dufty", year: 1956 },
+    { title: "The Sound of Jazz", kind: "TV", role: "Sang Fine and Mellow with Lester Young, on CBS", year: 1957 },
+  ],
+  "Jacqueline Kennedy Onassis": [
+    { title: "A Tour of the White House with Mrs. John F. Kennedy", kind: "TV", role: "Showed the restored White House on television: an Emmy Trustees Award", year: 1962, card: "TV" },
+    { title: "Moonwalk", kind: "Book", role: "Edited it at Doubleday: Michael Jackson's memoir", year: 1988 },
+    { title: "Jackie (2016)", kind: "Film", role: "About her, with Natalie Portman, by Pablo Larraín", year: 2016 },
+  ],
+  "Janis Joplin": [
+    { title: "Cheap Thrills", kind: "Music", role: "Sang it with Big Brother and the Holding Company", year: 1968 },
+    { title: "I Got Dem Ol' Kozmic Blues Again Mama!", kind: "Music", role: "Her first solo album", year: 1969 },
+    { title: "Pearl – Janis Joplin", kind: "Music", role: "Her last album: number one for nine weeks", year: 1971, card: "Music" },
+    { title: "Janis: Little Girl Blue", kind: "Film", role: "About her, by Amy Berg", year: 2015 },
+  ],
+  "Karl Lagerfeld": [
+    { title: "Fendi", kind: "Fashion", role: "Designed for Fendi from 1965 until his death", year: 1965 },
+    { title: "Karl Lagerfeld for H&M", kind: "Fashion", role: "The first designer collection H&M ever made", year: 2004 },
+    { title: "Lagerfeld Confidential", kind: "Film", role: "About him, by Rodolphe Marconi", year: 2007 },
+    { title: "The Little Black Jacket", kind: "Book", role: "Photographed it: 113 portraits in Chanel's jacket", year: 2012 },
+    { title: "Karl Lagerfeld: A Line of Beauty", kind: "Event", role: "About him: the Met's Costume Institute show", year: 2023 },
+  ],
   // Ingrid Superstar's page (Lisa, 23 Dec 2026, decision card: "Build it and add her films"): her Warhol films and her
   // own writing. Facts: Wikipedia "Ingrid Superstar", "Bike Boy", "I, a Man", "Four Stars (1967 film)" and "San Diego Surf (film)",
   // read 23 Dec 2026. Designed covers: no free picture of the real posters. Chelsea Girls shares Brigid Berlin's tile.

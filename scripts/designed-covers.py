@@ -5,7 +5,8 @@
 #
 #   python3 scripts/designed-covers.py covers.json
 #
-# covers.json: [{"file": "work-<slug>.webp", "title": "...", "line": "CD · The Velvet Mafia · 1998", "shape": "square" | "poster"}]
+# covers.json: [{"file": "work-<slug>.webp", "title": "...", "line": "CD · The Velvet Mafia · 1998", "shape": "square" | "poster",
+#                 "y": 0.6, "size": 0.1}]   (y and size optional: where the title tape sits, and its largest letter size)
 # Writes src/assets/library/<file>. Fonts: Archivo Black and Special Elite from node_modules/@fontsource.
 import json
 import math
@@ -66,13 +67,14 @@ def cover(item: dict, out: str) -> None:
     halftone(d, w, h, sum(map(ord, item["title"])))
     # Title on black tape across the middle - straight (Lisa, 4 Dec 2026: nothing tilted on any page).
     pad = int(w * 0.07)
-    f, lines = fit(d, item["title"].upper().split(), FLYER, w - 2 * pad - 40, int(w * 0.15), 4)
+    # "size" and "y" (optional): a smaller title set lower, for a record whose tile lays its typed label over the top.
+    f, lines = fit(d, item["title"].upper().split(), FLYER, w - 2 * pad - 40, int(w * item.get("size", 0.15)), 4)
     lh = int(f.size * 1.08)
     tape = Image.new("RGBA", (w - 2 * pad, lh * len(lines) + 40), INK + (255,))
     td = ImageDraw.Draw(tape)
     for i, line in enumerate(lines):
         td.text((20, 14 + i * lh), line, font=f, fill=PAPER)
-    im.paste(tape, (pad, int(h * 0.44) - tape.height // 2), tape)
+    im.paste(tape, (pad, int(h * item.get("y", 0.44)) - tape.height // 2), tape)
     # What it is, typed on a paper strip near the bottom.
     tf = ImageFont.truetype(TYPE, int(w * 0.042))
     line = item["line"]

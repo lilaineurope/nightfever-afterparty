@@ -2481,6 +2481,7 @@ export const MEMORIAM: Record<string, Memoriam> = {
       { id: "w9IkVtLvflU", title: "TINA (HBO, 2021), trailer" },
       { id: "XTGAUceXotA", title: "Tina – The Tina Turner Musical, West End trailer" },
     ],
+    playlist: "https://www.youtube.com/playlist?list=PLLTMHlX7CHSc",
     workVideos: {
       "Private Dancer": "d4QnalIHlVc",
       "River Deep – Mountain High": "uj0wPrN_Y_4",
@@ -2519,6 +2520,7 @@ export const MEMORIAM: Record<string, Memoriam> = {
       { id: "4sKGmIKctVA", title: "Brigid Berlin on her Polaroids (Strand Book Store)" },
       { id: "i17g3wPDfa4", title: "Bob Colacello, Brigid Berlin and Vincent Fremont on Andy Warhol (Strand Book Store)" },
     ],
+    playlist: "https://www.youtube.com/playlist?list=PLNy0-mIxwTfI",
     workVideos: {
       "Pie in the Sky: The Brigid Berlin Story": "_d7KNUnJF4o",
       "Brigid Berlin: Polaroids": "4sKGmIKctVA",
@@ -2553,6 +2555,7 @@ export const MEMORIAM: Record<string, Memoriam> = {
       { id: "jI4IkU7VMKM", title: "Madonna: Truth or Dare (1991), trailer" },
       { id: "Dvn20lamOzM", title: "Lawsuit against Madonna by dancers for Truth or Dare (Entertainment Tonight, January 1992)" },
     ],
+    playlist: "https://www.youtube.com/playlist?list=PLIS81SUSV8l0",
     workVideos: {
       "Strike a Pose": "MuIFqNu9mgQ",
       "Truth or Dare": "jI4IkU7VMKM",
@@ -2589,6 +2592,7 @@ export const MEMORIAM: Record<string, Memoriam> = {
       { id: "K0OYC61K-o8", title: "An Annie Get Your Gun medley (The Ed Sullivan Show)" },
       { id: "5D1LhV7GTmQ", title: "Call Me Madam (1953), trailer" },
     ],
+    playlist: "https://www.youtube.com/playlist?list=PLDVvmjYwi770",
     workVideos: {
       "The Ethel Merman Disco Album": "oCGwPtw-bug",
       "Gypsy: A Musical Fable": "whmTaCmjcU8",
@@ -2628,6 +2632,7 @@ export const MEMORIAM: Record<string, Memoriam> = {
       { id: "uce9xJS8Q_Q", title: "Jayne Mansfield plays Malagueña (The Ed Sullivan Show)" },
       { id: "-7j7LkPR5Yc", title: "Shakespeare, Tchaikovsky & Me (1964)" },
     ],
+    playlist: "https://www.youtube.com/playlist?list=PLdpf4VB7X4xs",
     workVideos: {
       "Will Success Spoil Rock Hunter?": "6iSFyixvNps",
       "The Wayward Bus": "mW2YW6yV5nU",
@@ -2657,7 +2662,20 @@ export const MEMORIAM: Record<string, Memoriam> = {
       { episode: "s05e06", who: "Christopher Makos", time: "00:19:35", context: "Makos on moving from the literary crowd to the art crowd", quote: "There's a big transition there too, because I dated Tony Perkins, the actor, for like four or five years. And that's when I first came to New York." },
       { episode: "s05e06", who: "Christopher Makos", time: "00:20:07", context: "What those years gave him", quote: "That's how I had this wonderful education about life, 'cause that's when I really started traveling to Paris, 'cause he was a movie star." },
     ],
-    videos: [{ id: "NCeVBIEPZDQ", title: "Anthony Perkins on playing Norman Bates in Psycho (The Tonight Show)" }],
+    videos: [
+      { id: "NCeVBIEPZDQ", title: "Anthony Perkins on playing Norman Bates in Psycho (The Tonight Show)" },
+      { id: "gZvExs15jMM", title: "Friendly Persuasion (1956), trailer" },
+      { id: "BwVKSGu8wEA", title: "Psycho (1960), trailer" },
+      { id: "pRIYpLDjcjg", title: "Goodbye Again (1961), trailer" },
+      { id: "ae3-01zSQOs", title: "The Trial (1962), trailer" },
+    ],
+    playlist: "https://www.youtube.com/playlist?list=PLYzwnRcTXues",
+    workVideos: {
+      "Friendly Persuasion": "gZvExs15jMM",
+      "Psycho": "BwVKSGu8wEA",
+      "Goodbye Again": "pRIYpLDjcjg",
+      "The Trial": "ae3-01zSQOs",
+    },
   },
   "billie-holiday": {
     born: "1915",
@@ -2683,7 +2701,16 @@ export const MEMORIAM: Record<string, Memoriam> = {
       { episode: "s01e10", who: "Joey Arias", time: "00:42:46", context: "James asks how Joey knew Billie was inside him", quote: "That voice, I want that voice. I want that sound. So I used to listen to the way she carried on." },
       { episode: "s01e10", who: "Joey Arias", time: "00:42:57", context: "Joey's first years in New York", quote: "It was very private. That was when I was a kid, and I come to New York and I remember somebody said to Andy, Andy, you should hear Joey sing like Billie Holiday." },
     ],
-    videos: [{ id: "88x5vdh8nQY", title: "Rare Billie Holiday interview, part 1" }],
+    videos: [
+      { id: "88x5vdh8nQY", title: "Rare Billie Holiday interview, part 1" },
+      { id: "mp349H8G0XQ", title: "God Bless the Child (1941)" },
+      { id: "rQyM7FFwAwE", title: "Fine and Mellow, with Lester Young, on The Sound of Jazz (CBS, 1957)" },
+    ],
+    playlist: "https://www.youtube.com/playlist?list=PLOBUzQjFPxQA",
+    workVideos: {
+      "God Bless the Child": "mp349H8G0XQ",
+      "The Sound of Jazz": "rQyM7FFwAwE",
+    },
   },
   "jacqueline-kennedy-onassis": {
     born: "1929",
@@ -2712,7 +2739,13 @@ export const MEMORIAM: Record<string, Memoriam> = {
     videos: [
       { id: "NS9ZfsjjN6I", title: "Jackie Kennedy interview (24 March 1961)" },
       { id: "Iabms-SJZlU", title: "Biography: Jacqueline Kennedy Onassis" },
+      { id: "9a09VxtwWIw", title: "A Tour of the White House with Mrs. John F. Kennedy (CBS, 1962)" },
+      { id: "ro3EiPhbjTA", title: "At a news conference to save Grand Central Terminal (30 January 1975)" },
     ],
+    playlist: "https://www.youtube.com/playlist?list=PLKI16oV93j74",
+    workVideos: {
+      "A Tour of the White House with Mrs. John F. Kennedy": "9a09VxtwWIw",
+    },
   },
   "janis-joplin": {
     born: "1943",
@@ -2741,7 +2774,15 @@ export const MEMORIAM: Record<string, Memoriam> = {
     videos: [
       { id: "SCngPse1iiI", title: "Big Brother & The Holding Company, Janis Joplin: Piece of My Heart" },
       { id: "bdrw59bILVE", title: "Dreaming Walls: Inside the Chelsea Hotel, Janis Joplin's apartment" },
+      { id: "gCB2eDF3jBM", title: "Ball and Chain, live at Monterey Pop (1967)" },
+      { id: "5Cg-j0X09Ag", title: "Me and Bobby McGee, from Pearl (1971)" },
+      { id: "V71B5fFSg1E", title: "On her high school reunion (The Dick Cavett Show, 1970)" },
     ],
+    playlist: "https://www.youtube.com/playlist?list=PLRsL2646611c",
+    workVideos: {
+      "Monterey Pop": "gCB2eDF3jBM",
+      "Pearl – Janis Joplin": "5Cg-j0X09Ag",
+    },
   },
   "karl-lagerfeld": {
     born: "1933",
@@ -2768,7 +2809,17 @@ export const MEMORIAM: Record<string, Memoriam> = {
       { episode: "s04e06", who: "Lauren Ezersky", time: "00:42:31", context: "James asks if he was hard to talk to", quote: "I had an interview with him for Paper Magazine, and when he got in there, there was this energy and you can just tell, don't ask stupid questions. But then we just kind of hit it off. He was just like a naturally nice person." },
       { episode: "s06e06", who: "Lincoln Palsgrove IV", time: "01:08:04", context: "Lincoln on Tuesday nights at Beige", quote: "It would always be a mix of people. I remember meeting Karl Lagerfeld there and thinking like, what's he doing here? And it just was a really fun night." },
     ],
-    videos: [{ id: "wjVCBewCOgg", title: "The Big Interview: Karl Lagerfeld" }],
+    videos: [
+      { id: "wjVCBewCOgg", title: "The Big Interview: Karl Lagerfeld" },
+      { id: "N1ZKSo7-Df0", title: "His first Chanel show, spring 1983 (Videofashion)" },
+      { id: "APhpAM2qKOg", title: "Lagerfeld Confidential (2007), trailer" },
+      { id: "61SVhw_bDj4", title: "Karl Lagerfeld: A Line of Beauty, a tour with Andrew Bolton (The Met, 2023)" },
+    ],
+    playlist: "https://www.youtube.com/playlist?list=PLBUXmRJZCSTc",
+    workVideos: {
+      "Lagerfeld Confidential": "APhpAM2qKOg",
+      "Karl Lagerfeld: A Line of Beauty": "61SVhw_bDj4",
+    },
   },
   // Batch 2-5 (18 Dec 2026). Facts: Wikipedia (Lou Maletta, Carrie Donovan, Eartha Kitt, Elizabeth Taylor, Eugenia Sheppard,
   // Gladys Bentley, Martin Burgoyne, Tennessee Williams, Bettie Page); Lou Maletta also Gay City News + Queerty obituaries
