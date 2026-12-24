@@ -1195,9 +1195,9 @@ const lbd: ClubNight = {
   slug: "les-bains-douches",
   club: "Les Bains Douches",
   // Lisa, 27 Nov 2026: "create a sounded like this box on club page for it, create spotify and youtube playlist". Playlists built
-  // PRIVATE on Lisa's accounts (27 Nov 2026) - uncomment once she makes them public (then set YouTube Voting).
+  // PRIVATE on Lisa's accounts (27 Nov 2026). YouTube one public 24 Dec 2026; Spotify: uncomment once it is public.
   // playlistId: "73QOEnuWB8AbyXZsM4RAlk",
-  // youtubePlaylist: "https://www.youtube.com/playlist?list=PLLUN6ZnKowd4",
+  youtubePlaylist: "https://www.youtube.com/playlist?list=PLLUN6ZnKowd4", // public since 24 Dec 2026, voting Everyone
   note:
     "The Paris club in the old Bains Guerbois (1978-2010): Joy Division's set of 18 December 1979 and James Chance & the Contortions' Live aux Bains Douches, both recorded there; Depeche Mode's first concert in France (29 September 1981); the bands its stage is remembered for; Philippe Krootchey's Talking Heads and B-52's nights; Gloria Gaynor at the Page Six dinner James tells about; and David Guetta, a house DJ there, Rudolf Piper says. Not one exact night.",
   footage: [
@@ -1277,9 +1277,9 @@ const xn: ClubNight = {
 const rg: ClubNight = {
   slug: "re-gine-s",
   club: "Régine's",
-  // Playlists built PRIVATE on Lisa's accounts (28 Nov 2026) - uncomment once she makes them public (then set YouTube Voting).
+  // Playlists built PRIVATE on Lisa's accounts (28 Nov 2026). YouTube one public 24 Dec 2026; Spotify: uncomment once it is public.
   // playlistId: "1paI1Tw6LvzG0Nbuentnxe",
-  // youtubePlaylist: "https://www.youtube.com/playlist?list=PLHeCWrqjXZ-8",
+  youtubePlaylist: "https://www.youtube.com/playlist?list=PLHeCWrqjXZ-8", // public since 24 Dec 2026, voting Everyone
   // Lisa, 28 Nov 2026: "create a whole a nights sounds like this in regine and add it to the clubs page". Songs found on the Mac
   // in Record World's Régine's DJ charts (1979), Billboard and MR PORTER; Spotify and YouTube ids checked there, never guessed.
   // The playlist descriptions link /spotify/regines and /jukebox?club=regines - "regines" is an alias (CLUB_NIGHT_ALIASES).
