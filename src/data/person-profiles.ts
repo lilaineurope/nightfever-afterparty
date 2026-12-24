@@ -8902,4 +8902,728 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
       { id: "NlhvVPrviPA", title: "Britta Phillips - Ingrid Superstar (from Luck or Magic, 2016)", by: "Britta Phillips - Topic" },
     ],
   },
+  // Debbie Gibson - people pages sweep, living quick pass (Lisa, 21 Dec 2026: "All the way"). Facts from Wikipedia "Debbie Gibson" (read 24 Dec 2026) and the episodes;
+  // quotes from the episode transcripts. Roll-out (works, videos) to follow.
+  "debbie-gibson": {
+    first: "Debbie",
+    story:
+      "The New York singer who wrote and produced her own pop hits as a teenager: Foolish Beat made her the youngest woman to write, produce and sing a Billboard number one. Before the fame she played Club 1018 on a double bill with Rick Astley; James went in a scuba suit on the hottest night of the year and never saw her set.",
+    timeline: [
+      ["1970", "Born in New York City on 31 August"],
+      ["1987", "Out of the Blue, her first album, written and largely produced by her at 16"],
+      ["1988", "Foolish Beat goes to number one"],
+      ["1989", "Electric Youth and Lost in Your Eyes, another number one"],
+    ],
+    liftedUp: [],
+    rooms: ["Club 1018"],
+    said: [
+      { episode: "s06e06", who: "James St. James", time: "00:47:52", context: "The double bill at 1018", quote: "I went to the 1018 and Debbie Gibson and Rick Astley were on a double bill and it was before they were famous. And I passed out because I was so hot and I never got to see Debbie perform." },
+      { episode: "s06e02", who: "Christina Visca", time: "00:51:52", context: "1018 in its day", quote: "I saw Debbie Gibson and Rick Astley perform there. There was a music seminar there. I mean, that was a major, that was a great club." },
+    ],
+  },
+  // Dolph Lundgren - people pages sweep, living quick pass (Lisa, 21 Dec 2026: "All the way"). Facts from Wikipedia "Dolph Lundgren" (read 24 Dec 2026) and the episodes;
+  // quotes from the episode transcripts. Roll-out (works, videos) to follow.
+  "dolph-lundgren": {
+    first: "Dolph",
+    story:
+      "The Swedish actor who played the Soviet boxer Ivan Drago in Rocky IV. When he and Grace Jones were a couple they held court in the upstairs library at the Limelight, and Michael Musto remembers that you could simply walk up and talk to them: no handlers.",
+    timeline: [
+      ["1957", "Born Hans Lundgren in Stockholm on 3 November"],
+      ["1985", "Ivan Drago in Rocky IV"],
+      ["2018", "Plays Drago again in Creed II"],
+    ],
+    liftedUp: [],
+    rooms: ["Limelight"],
+    also: { heading: "With", names: ["Grace Jones"] },
+    said: [
+      { episode: "s01e02", who: "Michael Musto", time: "01:02:02", context: "The Limelight library", quote: "Dolph Lundgren and Grace Jones, when they were a couple, they would hang out in the library and you could just talk to these people. They didn't have handlers." },
+    ],
+  },
+  // Jenny Holzer - people pages sweep, living quick pass (Lisa, 21 Dec 2026: "All the way"). Facts from Wikipedia "Jenny Holzer" (read 24 Dec 2026) and the episodes;
+  // quotes from the episode transcripts. Roll-out (works, videos) to follow.
+  "jenny-holzer": {
+    first: "Jenny",
+    story:
+      "The American artist of words in public: her Truisms went up on New York walls as posters from 1977, then on the Times Square Spectacolor board. James finds her on the list of Club 57's art shows; in Brad Gooch's book she is getting museum shows while Keith Haring is still 'in the gift shop'.",
+    timeline: [
+      ["1950", "Born in Gallipolis, Ohio, on 29 July"],
+      ["1977", "Truisms, posted on the walls of New York, to 1979"],
+      ["1982", "Her texts on the Times Square Spectacolor board"],
+      ["1990", "Wins the Leone d'Oro at the Venice Biennale"],
+    ],
+    liftedUp: [],
+    rooms: ["Club 57", "Times Square"],
+    said: [
+      { episode: "s04e10", who: "James St. James", time: "00:42:04", context: "Club 57's art shows", quote: "Because I see there were art shows by Nan Goldin, Marcus Leatherdale, Jenny Holzer, Barbara Kruger." },
+      { episode: "s05e05", who: "James St. James", time: "01:04:48", context: "Museums for some", quote: "I remember there's a quote in here in your book about that Jenny Holzer and all these people are getting museum shows, and he's just in the gift shop." },
+    ],
+  },
+  // Jimmy James - people pages sweep, living quick pass (Lisa, 21 Dec 2026: "All the way"). Facts from the episodes;
+  // quotes from the episode transcripts. Roll-out (works, videos) to follow.
+  "jimmy-james": {
+    first: "Jimmy",
+    story:
+      "The singer and impersonator known for his Marilyn Monroe. Chi Chi Valenti remembers him getting up at the very first Night of a Thousand Stevies to sing Stevie Nicks's rarely heard Silent Night; Raja met him at Peanuts in Los Angeles.",
+    timeline: [
+      ["1990s", "Sings Stevie's Silent Night at the first Night of a Thousand Stevies"],
+      ["1990s", "Raja meets him at Peanuts in Los Angeles"],
+    ],
+    liftedUp: [],
+    rooms: ["Peanuts", "Night of a Thousand Stevies"],
+    said: [
+      { episode: "s06e03", who: "Chi Chi Valenti", time: "00:58:29", context: "The first Stevies", quote: "Because also Jimmy James came up and did something, sang Stevie's Silent Night, which is brilliant. I mean, that is rarely performed." },
+      { episode: "s06e04", who: "Raja", time: "00:39:19", context: "Met at Peanuts", quote: "I met Jimmy James there. Oh, yeah. I also idolized through reality TV. Was seeing Jimmy James as Marilyn Monroe." },
+    ],
+  },
+  // John Cale - people pages sweep, living quick pass (Lisa, 21 Dec 2026: "All the way"). Facts from Wikipedia "John Cale" (read 24 Dec 2026) and the episodes;
+  // quotes from the episode transcripts. Roll-out (works, videos) to follow.
+  "john-cale": {
+    first: "John",
+    story:
+      "The Welsh musician and composer who founded the Velvet Underground with Lou Reed and played viola and bass on their first two albums. Bebe Buell remembers him at Andy's table in the back room at Max's Kansas City; Jenny Talia says he came over to her family's house when she was growing up.",
+    timeline: [
+      ["1942", "Born in Garnant, Wales, on 9 March"],
+      ["1965", "Founds the Velvet Underground with Lou Reed"],
+      ["1967", "The Velvet Underground & Nico"],
+      ["1968", "Leaves the band after White Light/White Heat"],
+    ],
+    liftedUp: [],
+    rooms: ["Max's Kansas City"],
+    also: { heading: "Played with", names: ["Velvet Underground", "Andy Warhol"] },
+    said: [
+      { episode: "s04e03", who: "Bebe Buell", time: "00:16:12", context: "Andy's table at Max's", quote: "Yes, John Cale, beautiful Patti D'Arbanville." },
+      { episode: "s02e07", who: "Jenny Talia", time: "00:13:52", context: "At home", quote: "I mean, John Cale had come over to our house." },
+    ],
+  },
+  // John Cameron Mitchell - people pages sweep, living quick pass (Lisa, 21 Dec 2026: "All the way"). Facts from Wikipedia "John Cameron Mitchell" (read 24 Dec 2026) and the episodes;
+  // quotes from the episode transcripts. Roll-out (works, videos) to follow.
+  "john-cameron-mitchell": {
+    first: "John",
+    story:
+      "The actor and director who wrote and starred in Hedwig and the Angry Inch. Michael Schmidt tells how John kept asking to try out his character in front of a real audience at Squeezebox, until Michael finally said yes, once: the whole show was already there, and Mike Potter, Michael's go-go dancer, went on to do Hedwig's hair.",
+    timeline: [
+      ["1963", "Born in El Paso, Texas, on 21 April"],
+      ["1990s", "Workshops Hedwig on the Squeezebox stage"],
+      ["1998", "Hedwig and the Angry Inch opens off-Broadway"],
+      ["2001", "Directs and stars in the film of Hedwig"],
+    ],
+    liftedUp: [],
+    rooms: ["Squeezebox"],
+    also: { heading: "Made", names: ["Hedwig and the Angry Inch"] },
+    said: [
+      { episode: "s02e06", who: "Michael Schmidt", time: "00:55:43", context: "Just once", quote: "And he kept asking, kept asking. And I finally said, okay, we'll do it once." },
+      { episode: "s02e06", who: "Michael Schmidt", time: "00:56:15", context: "Hedwig at Squeezebox", quote: "Anyway, so one night they workshopped Hedwig and the Angry Inch, and it was all the same songs, it was all the same. It was fully fleshed out." },
+    ],
+  },
+  // Julian Schnabel - people pages sweep, living quick pass (Lisa, 21 Dec 2026: "All the way"). Facts from Wikipedia "Julian Schnabel" (read 24 Dec 2026) and the episodes;
+  // quotes from the episode transcripts. Roll-out (works, videos) to follow.
+  "julian-schnabel": {
+    first: "Julian",
+    story:
+      "The New York painter of the broken-plate paintings, later the director of Before Night Falls and The Diving Bell and the Butterfly. He came to the Mudd Club with Ross Bleckner's crowd and the Mary Boone stable, and he is in Area's famous art-night invitation photo with Warhol, Hockney, Mapplethorpe and Keith Haring.",
+    timeline: [
+      ["1951", "Born in New York City on 26 October"],
+      ["1979", "First show at Mary Boone's gallery"],
+      ["1996", "Directs his first film, Basquiat"],
+      ["2007", "Best director at Cannes for The Diving Bell and the Butterfly"],
+    ],
+    liftedUp: [],
+    rooms: ["Mudd Club", "Area"],
+    also: { heading: "Shown by", names: ["Mary Boone", "Ross Bleckner"] },
+    said: [
+      { episode: "s03e06", who: "James St. James", time: "00:18:33", context: "Area's art invitation", quote: "Julian Schnabel, Robert Mapplethorpe, Andy Warhol, David Hockney, Greer Lankton, Keith Haring. You had everybody. In the art scene in one photo." },
+      { episode: "s02e11", who: "James St. James", time: "00:23:52", context: "Ross's crowd", quote: "I imagine with Ross, that's where you get Julian Schnabel and you get a lot of the other artists of the period coming. The whole Mary Boone stable would come there." },
+    ],
+  },
+  // Kembra Pfahler - people pages sweep, living quick pass (Lisa, 21 Dec 2026: "All the way"). Facts from Wikipedia "Kembra Pfahler" (read 24 Dec 2026) and the episodes;
+  // quotes from the episode transcripts. Roll-out (works, videos) to follow.
+  "kembra-pfahler": {
+    first: "Kembra",
+    story:
+      "The artist and singer who leads the Voluptuous Horror of Karen Black, the shock-rock band of body paint and glam. Desi Santiago says Boob played with them a lot; Randy, hearing her name, wants her on the show.",
+    timeline: [
+      ["1961", "Born in Hermosa Beach, California, on 4 August"],
+      ["1990s", "The Voluptuous Horror of Karen Black play downtown with Boob"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    also: { heading: "Played with", names: ["The Voluptuous Horror of Karen Black", "Boob"] },
+    said: [
+      { episode: "s06e09", who: "Desi Santiago", time: "00:48:04", context: "On the bill", quote: "We would perform with like Kembra and like the Voluptuous Horror of Karen Black a lot." },
+      { episode: "s03e10", who: "Randy Barbato", time: "00:43:45", context: "Get her on the show", quote: "Oh, Kembra, we've got to get Kembra on the show." },
+    ],
+  },
+  // Kris Jenner - people pages sweep, living quick pass (Lisa, 21 Dec 2026: "All the way"). Facts from Wikipedia "Kris Jenner" (read 24 Dec 2026) and the episodes;
+  // quotes from the episode transcripts. Roll-out (works, videos) to follow.
+  "kris-jenner": {
+    first: "Kris",
+    story:
+      "The mother and manager behind Keeping Up with the Kardashians, which ran from 2007 to 2021. Lauren Ezersky gives Mama Kardashian the credit for her daughters' careers.",
+    timeline: [
+      ["1955", "Born in San Diego on 5 November"],
+      ["2007", "Keeping Up with the Kardashians starts, with her as executive producer"],
+      ["2021", "The show ends after 20 seasons"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    also: { heading: "Family", names: ["Kim Kardashian", "Keeping Up with the Kardashians"] },
+    said: [
+      { episode: "s04e06", who: "Lauren Ezersky", time: "00:39:05", context: "Mama Kardashian", quote: "Mama Kardashian is like help them listen they'd be working in a mall if it wasn't for Mama Kardashian." },
+    ],
+  },
+  // Kylie Minogue - people pages sweep, living quick pass (Lisa, 21 Dec 2026: "All the way"). Facts from Wikipedia "Kylie Minogue" (read 24 Dec 2026) and the episodes;
+  // quotes from the episode transcripts. Roll-out (works, videos) to follow.
+  "kylie-minogue": {
+    first: "Kylie",
+    story:
+      "The Australian pop singer, the highest-selling Australian-born woman of all time. She is on James's list of the artists Nick Egan made videos for, and Jodie Harsh remembers her among the pop stars who did G-A-Y at the Astoria.",
+    timeline: [
+      ["1968", "Born in Melbourne on 28 May"],
+      ["1987", "Her first hit, Locomotion, in Australia"],
+      ["2001", "Can't Get You Out of My Head"],
+      ["2024", "Her second Grammy, for Padam Padam"],
+    ],
+    liftedUp: [],
+    rooms: ["G-A-Y"],
+    also: { heading: "Worked with", names: ["Nick Egan"] },
+    said: [
+      { episode: "s05e04", who: "James St. James", time: "00:00:29", context: "Nick's videos", quote: "He's a director of music videos for Duran Duran, Oasis, INXS, Alanis Morissette, You Oughta Know. And Kylie." },
+      { episode: "s05e02", who: "Jodie Harsh", time: "00:03:18", context: "G-A-Y", quote: "Kylie did it." },
+    ],
+  },
+  // Macaulay Culkin - people pages sweep, living quick pass (Lisa, 21 Dec 2026: "All the way"). Facts from Wikipedia "Macaulay Culkin" (read 24 Dec 2026) and the episodes;
+  // quotes from the episode transcripts. Roll-out (works, videos) to follow.
+  "macaulay-culkin": {
+    first: "Macaulay",
+    story:
+      "The child star of Home Alone, who grew up to play Michael Alig in Party Monster, the 2003 film of James's book. Cat Marnell had the paperback with Macaulay on the cover; Jodie Harsh remembers him in the VIP at the premiere party.",
+    timeline: [
+      ["1980", "Born in New York City on 26 August"],
+      ["1990", "Home Alone"],
+      ["2003", "Plays Michael Alig in Party Monster"],
+      ["2023", "A star on the Hollywood Walk of Fame"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    also: { heading: "Played", names: ["Michael Alig", "Party Monster"] },
+    said: [
+      { episode: "s03e09", who: "Cat Marnell", time: "00:26:24", context: "The paperback", quote: "And then I had it in paperback as the Macaulay Culkin cover." },
+      { episode: "s05e02", who: "James St. James", time: "00:13:40", context: "The premiere party", quote: "And Macaulay sits." },
+    ],
+  },
+  // Marc Berkley - people pages sweep, living quick pass (Lisa, 21 Dec 2026: "All the way"). Facts from the episodes;
+  // quotes from the episode transcripts. Roll-out (works, videos) to follow.
+  "marc-berkley": {
+    first: "Marc",
+    story:
+      "The promoter of New York's big gay nights in the Gatien years. Peter Gatien says Marc ran the more traditional gay nights at the Limelight and later Bump, the Sunday night at Club USA; Christina Visca worked his Sundays.",
+    timeline: [
+      ["1990s", "Runs the gay nights at the Limelight"],
+      ["1990s", "Bump, Sundays at Club USA"],
+    ],
+    liftedUp: [],
+    rooms: ["Limelight", "Club USA"],
+    said: [
+      { episode: "s01e04", who: "Peter Gatien", time: "00:30:55", context: "The gay nights", quote: "And then we have more traditional gay nights with Marc Berkley." },
+      { episode: "s06e02", who: "Christina Visca", time: "00:36:31", context: "Sundays at USA", quote: "And then I worked Sunday for Marc Berkley for the gay night that he did, Bump, remember that?" },
+    ],
+  },
+  // Mark Wahlberg - people pages sweep, living quick pass (Lisa, 21 Dec 2026: "All the way"). Facts from Wikipedia "Mark Wahlberg" (read 24 Dec 2026) and the episodes;
+  // quotes from the episode transcripts. Roll-out (works, videos) to follow.
+  "mark-wahlberg": {
+    first: "Mark",
+    story:
+      "The Boston actor and producer who started out as the rapper Marky Mark. Richie Rich looked after him at the Tunnel's Fridays while he and Leonardo DiCaprio were shooting The Basketball Diaries; Amanda Lepore says he was once lined up to play her husband in a David LaChapelle film of her life.",
+    timeline: [
+      ["1971", "Born in Boston on 5 June"],
+      ["1991", "Good Vibrations, as Marky Mark and the Funky Bunch"],
+      ["1995", "The Basketball Diaries"],
+      ["1997", "Boogie Nights"],
+    ],
+    liftedUp: [],
+    rooms: ["Tunnel"],
+    also: { heading: "Worked with", names: ["Leonardo DiCaprio", "Basketball Diaries"] },
+    said: [
+      { episode: "s04e08", who: "Richie Rich", time: "00:42:51", context: "Fridays at the Tunnel", quote: "Tunnel on Fridays was great at that point because that's when Leonardo DiCaprio and Marky Mark and Juliette Lewis were doing a movie, Basketball Diaries. We were taking care of that." },
+      { episode: "s05e03", who: "Amanda Lepore", time: "01:05:23", context: "The film that wasn't", quote: "David LaChapelle was going to do it at one time. I think Mark Wahlberg, you know, Marky Mark was supposed to play my husband." },
+    ],
+  },
+  // Mary Boone - people pages sweep, living quick pass (Lisa, 21 Dec 2026: "All the way"). Facts from Wikipedia "Mary Boone" (read 24 Dec 2026) and the episodes;
+  // quotes from the episode transcripts. Roll-out (works, videos) to follow.
+  "mary-boone": {
+    first: "Mary",
+    story:
+      "The art dealer whose SoHo gallery made Julian Schnabel and David Salle famous in the 1980s; New York magazine called her the new queen of the art scene. Her opening was a stop on James and Musto's evening circuit, and her stable of artists hung out at the Mudd Club and One University Place.",
+    timeline: [
+      ["1952", "Born in Erie, Pennsylvania"],
+      ["1977", "Opens the Mary Boone Gallery in SoHo"],
+      ["1982", "On the cover of New York magazine"],
+    ],
+    liftedUp: [],
+    rooms: ["Mudd Club", "One University Place"],
+    also: { heading: "Showed", names: ["Julian Schnabel"] },
+    said: [
+      { episode: "s01e02", who: "James St. James", time: "00:49:50", context: "The evening circuit", quote: "You would go to a gallery opening, the Fun Gallery, you'd go to Mary Boone, you'd go to Leo Castelli or something like that." },
+      { episode: "s02e11", who: "Richard Boch", time: "00:54:12", context: "At One U", quote: "Mary Boone's stable of artists. Everybody hung out at One U." },
+    ],
+  },
+  // Mel Ottenberg - people pages sweep, living quick pass (Lisa, 21 Dec 2026: "All the way"). Facts from Wikipedia "Mel Ottenberg" (read 24 Dec 2026) and the episodes;
+  // quotes from the episode transcripts. Roll-out (works, videos) to follow.
+  "mel-ottenberg": {
+    first: "Mel",
+    story:
+      "The stylist who dressed Rihanna from 2011 to 2019 and became editor-in-chief of Interview Magazine in 2021. Mickey Boardman ran into him at Alexis Bittar's fake Park Avenue party; James saw him in one of its Instagram videos.",
+    timeline: [
+      ["1976", "Born on 25 April; grows up in Washington, D.C."],
+      ["2011", "Becomes Rihanna's stylist, to 2019"],
+      ["2018", "Creative director of Interview Magazine"],
+      ["2021", "Editor-in-chief of Interview Magazine"],
+    ],
+    liftedUp: [],
+    rooms: ["Interview Magazine"],
+    also: { heading: "Dressed", names: ["Rihanna"] },
+    said: [
+      { episode: "s04e02", who: "Mickey Boardman", time: "00:03:14", context: "The fake party", quote: "Mel Ottenberg and Dara from Interview." },
+      { episode: "s04e02", who: "James St. James", time: "00:03:48", context: "On Instagram", quote: "Oh, I saw it because Mel was in one of the Instagram things." },
+    ],
+  },
+  // Monica Lewinsky - people pages sweep, living quick pass (Lisa, 21 Dec 2026: "All the way"). Facts from Wikipedia "Monica Lewinsky" (read 24 Dec 2026) and the episodes;
+  // quotes from the episode transcripts. Roll-out (works, videos) to follow.
+  "monica-lewinsky": {
+    first: "Monica",
+    story:
+      "The activist who became known around the world at 24, in the 1998 Washington scandal around her White House internship. Since 2014 she has spoken out against public shaming and online bullying. James says Traci Lords reminds him of her: someone who has been through the worst and come out the other side wise.",
+    timeline: [
+      ["1973", "Born in San Francisco on 23 July"],
+      ["1995", "White House intern, to 1997"],
+      ["2014", "Her Vanity Fair essay; starts speaking out against online shaming"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [
+      { episode: "s01e09", who: "James St. James", time: "00:54:56", context: "Out the other side", quote: "She reminds me a little bit of Monica Lewinsky in that she is someone who has experienced the worst that humanity can throw at you and she's come out on the other side such a wise woman." },
+      { episode: "s04e08", who: "James St. James", time: "00:26:29", context: "The neighbour", quote: "I remember Carlin living in that building that Monica Lewinsky lived in. We would always see Monica going in and out of the door." },
+    ],
+  },
+  // Nicole Kidman - people pages sweep, living quick pass (Lisa, 21 Dec 2026: "All the way"). Facts from Wikipedia "Nicole Kidman" (read 24 Dec 2026) and the episodes;
+  // quotes from the episode transcripts. Roll-out (works, videos) to follow.
+  "nicole-kidman": {
+    first: "Nicole",
+    story:
+      "The Australian actress who broke through in Dead Calm with Billy Zane and won an Oscar for The Hours. Ask Jodie Harsh who should play her in the film of her life: Nicole Kidman, obviously.",
+    timeline: [
+      ["1967", "Born in Honolulu on 20 June"],
+      ["1989", "Dead Calm, with Sam Neill and Billy Zane"],
+      ["2003", "The Academy Award for The Hours"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    also: { heading: "Starred with", names: ["Billy Zane", "Dead Calm"] },
+    said: [
+      { episode: "s05e02", who: "Jodie Harsh", time: "00:54:54", context: "Who plays Jodie", quote: "Oh, Nicole Kidman, obviously." },
+      { episode: "s05e04", who: "James St. James", time: "00:50:43", context: "Billy Zane's film", quote: "Oh, um, with Nicole Kidman. Dead Calm." },
+    ],
+  },
+  // Nina Hagen - people pages sweep, living quick pass (Lisa, 21 Dec 2026: "All the way"). Facts from Wikipedia "Nina Hagen" (read 24 Dec 2026) and the episodes;
+  // quotes from the episode transcripts. Roll-out (works, videos) to follow.
+  "nina-hagen": {
+    first: "Nina",
+    story:
+      "The East Berlin-born singer they call the godmother of German punk. At a New Year show at the Tunnel she signed Jenny Talia's bald head in Arabic, and Jenny still can't believe she never had it tattooed; James remembers a famous picture of her in the Bad Boy T-shirt.",
+    timeline: [
+      ["1955", "Born in East Berlin on 11 March"],
+      ["1976", "Leaves East Germany for the West"],
+      ["1978", "Nina Hagen Band, her first album"],
+      ["1982", "NunSexMonkRock"],
+    ],
+    liftedUp: [],
+    rooms: ["Tunnel"],
+    said: [
+      { episode: "s02e07", who: "Jenny Talia", time: "00:16:57", context: "New Year at the Tunnel", quote: "She signed my head in Arabic. And the why I never got that tattooed right after she did it is beyond me. But I was just like, wow, Nina Hagen is signing my head in Arabic." },
+      { episode: "s04e07", who: "James St. James", time: "00:27:37", context: "The Bad Boy T-shirt", quote: "I do remember those fabulous Bad Boy t-shirts that everyone had on. Yeah, there's a great picture of Nina Hagen." },
+    ],
+  },
+  // Pamela Anderson - people pages sweep, living quick pass (Lisa, 21 Dec 2026: "All the way"). Facts from Wikipedia "Pamela Anderson" (read 24 Dec 2026) and the episodes;
+  // quotes from the episode transcripts. Roll-out (works, videos) to follow.
+  "pamela-anderson": {
+    first: "Pamela",
+    story:
+      "The Canadian actress of Home Improvement and Baywatch, and a muse of Heatherette, Richie Rich and Traver Rains's label, working with Amanda Lepore, Paris and David LaChapelle. Raja did her make-up.",
+    timeline: [
+      ["1967", "Born in Ladysmith, British Columbia, on 1 July"],
+      ["1991", "Home Improvement"],
+      ["1992", "C. J. Parker in Baywatch"],
+      ["2023", "Her memoir, Love, Pamela"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    also: { heading: "Worked with", names: ["Heatherette", "Richie Rich", "Raja"] },
+    said: [
+      { episode: "s04e08", who: "James St. James", time: "00:45:57", context: "The Heatherette team", quote: "And then there was, you know, it became a team with Amanda and Paris and Pamela Anderson and everybody just sort of all working together." },
+    ],
+  },
+  // Patti D'Arbanville - people pages sweep, living quick pass (Lisa, 21 Dec 2026: "All the way"). Facts from Wikipedia "Patti D'Arbanville" (read 24 Dec 2026) and the episodes;
+  // quotes from the episode transcripts. Roll-out (works, videos) to follow.
+  "patti-d-arbanville": {
+    first: "Patti",
+    story:
+      "The New York actress of Warhol's Flesh and L'Amour, and the Lady D'Arbanville of Cat Stevens's song. Bebe Buell remembers her at Andy's table in the back room at Max's Kansas City: the most beautiful girl, so tiny Bebe asked if she could put her in her pocket and take her home.",
+    timeline: [
+      ["1951", "Born in New York City on 25 May"],
+      ["1968", "In Warhol's Flesh"],
+      ["1970", "Cat Stevens's Lady D'Arbanville"],
+      ["1973", "In Warhol's L'Amour"],
+    ],
+    liftedUp: [],
+    rooms: ["Max's Kansas City"],
+    also: { heading: "At the table with", names: ["Andy Warhol", "John Cale"] },
+    said: [
+      { episode: "s04e03", who: "Bebe Buell", time: "00:16:12", context: "At Andy's table", quote: "Beautiful Patti D'Arbanville. Oh my God, was she the most beautiful girl you've ever seen. And she was like a tiny little girl. So you can put her in your pocket, you know." },
+    ],
+  },
+  // Perry Farrell - people pages sweep, living quick pass (Lisa, 21 Dec 2026: "All the way"). Facts from Wikipedia "Perry Farrell" (read 24 Dec 2026) and the episodes;
+  // quotes from the episode transcripts. Roll-out (works, videos) to follow.
+  "perry-farrell": {
+    first: "Perry",
+    story:
+      "The singer of Jane's Addiction and the founder of Lollapalooza. After Lollapalooza he started the ENIT festival and, Moby says, rounded up the odd electronic dance acts: Keoki, Moby and Traci Lords on the decks.",
+    timeline: [
+      ["1959", "Born Peretz Bernstein in New York City on 29 March"],
+      ["1985", "Fronts Jane's Addiction in Los Angeles"],
+      ["1991", "Founds Lollapalooza"],
+    ],
+    liftedUp: [],
+    rooms: ["Lollapalooza", "ENIT Festival"],
+    also: { heading: "On the bill", names: ["Moby", "DJ Keoki", "Traci Lords"] },
+    said: [
+      { episode: "s01e09", who: "Moby", time: "00:55:38", context: "The ENIT festival", quote: "Perry Farrell started this other festival called the ENIT Festival, and he rounded up all of these odd electronic music dance people like Keoki, myself." },
+    ],
+  },
+  // Pharrell Williams - people pages sweep, living quick pass (Lisa, 21 Dec 2026: "All the way"). Facts from Wikipedia "Pharrell Williams" (read 24 Dec 2026) and the episodes;
+  // quotes from the episode transcripts. Roll-out (works, videos) to follow.
+  "pharrell-williams": {
+    first: "Pharrell",
+    story:
+      "The producer, singer and designer, one half of the Neptunes and men's creative director at Louis Vuitton from 2023. Nick Egan says the big buffalo hat Pharrell made his own came straight from the Rock Steady Crew in Malcolm McLaren's Buffalo Gals video, the look Nick and Vivienne Westwood worked on.",
+    timeline: [
+      ["1973", "Born in Virginia Beach on 5 April"],
+      ["1992", "Starts the Neptunes with Chad Hugo"],
+      ["2013", "Happy"],
+      ["2023", "Men's creative director at Louis Vuitton"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    also: { heading: "The look from", names: ["Buffalo Gals"] },
+    said: [
+      { episode: "s05e04", who: "Nick Egan", time: "00:24:46", context: "The buffalo hat", quote: "And that was exactly what Pharrell took that look." },
+    ],
+  },
+  // Sandra Bernhard - people pages sweep, living quick pass (Lisa, 21 Dec 2026: "All the way"). Facts from Wikipedia "Sandra Bernhard" (read 24 Dec 2026) and the episodes;
+  // quotes from the episode transcripts. Roll-out (works, videos) to follow.
+  "sandra-bernhard": {
+    first: "Sandra",
+    story:
+      "The comedian, actress and singer of The King of Comedy and Without You I'm Nothing. James remembers her joking matches with Letterman; she turns up in Nora Burns's Candied Camera mockumentary telling how the show changed her life.",
+    timeline: [
+      ["1955", "Born in Flint, Michigan, on 6 June"],
+      ["1982", "Masha in Scorsese's The King of Comedy"],
+      ["1988", "Without You I'm Nothing off-Broadway; a film in 1990"],
+      ["1991", "Joins Roseanne, to 1997"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    also: { heading: "On", names: ["Late Night with David Letterman", "Candied Camera"] },
+    said: [
+      { episode: "s01e01", who: "James St. James", time: "00:41:01", context: "Letterman", quote: "I remember with Tama and with Sandra Bernhard he always had that sort of like jokey relationship with women who maybe he was a little threatened by." },
+      { episode: "s06e05", who: "Nora Burns", time: "00:47:52", context: "The mockumentary", quote: "We had all these people like Sandra Bernhard and Marc Jacobs talking about how it changed their lives." },
+    ],
+  },
+  // Seth Green - people pages sweep, living quick pass (Lisa, 21 Dec 2026: "All the way"). Facts from Wikipedia "Seth Green" (read 24 Dec 2026) and the episodes;
+  // quotes from the episode transcripts. Roll-out (works, videos) to follow.
+  "seth-green": {
+    first: "Seth",
+    story:
+      "The actor and creator of Robot Chicken, who played James in Party Monster, the 2003 film of James's book. Fenton and Randy confess that James's sequin rainbow graffiti jacket was altered to fit him, and Seth Green is tiny.",
+    timeline: [
+      ["1974", "Born in Philadelphia on 8 February"],
+      ["1997", "Scott Evil in Austin Powers"],
+      ["2003", "Plays James St. James in Party Monster"],
+      ["2005", "Starts Robot Chicken"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    also: { heading: "Played", names: ["Party Monster"] },
+    said: [
+      { episode: "s06e07", who: "Fenton Bailey", time: "01:03:11", context: "James's jacket", quote: "For Seth Green and Seth Green is tiny. And we had it altered and by the time they were finished it was about the size of a handkerchief or something." },
+    ],
+  },
+  // Simon Doonan - people pages sweep, living quick pass (Lisa, 21 Dec 2026: "All the way"). Facts from Wikipedia "Simon Doonan" (read 24 Dec 2026) and the episodes;
+  // quotes from the episode transcripts. Roll-out (works, videos) to follow.
+  "simon-doonan": {
+    first: "Simon",
+    story:
+      "The British-born window dresser and writer, creative director of Barneys New York. When Susanne Bartsch had the idea for the Love Ball, he was the first person she called, the next morning, with Annie Flanders.",
+    timeline: [
+      ["1952", "Born in Reading, England"],
+      ["1986", "Joins Barneys as window dresser; his windows become a sight of the city"],
+      ["1989", "Helps launch the Love Ball with Susanne Bartsch"],
+    ],
+    liftedUp: [],
+    rooms: ["Love Ball", "Barneys New York"],
+    also: { heading: "With", names: ["Susanne Bartsch", "Annie Flanders"] },
+    said: [
+      { episode: "s02e03", who: "Susanne Bartsch", time: "00:38:57", context: "The first call", quote: "I called Simon Doonan the next morning and he never heard of the house ball. It's like love, the whole idea." },
+    ],
+  },
+  // Simon Le Bon - people pages sweep, living quick pass (Lisa, 21 Dec 2026: "All the way"). Facts from Wikipedia "Simon Le Bon" (read 24 Dec 2026) and the episodes;
+  // quotes from the episode transcripts. Roll-out (works, videos) to follow.
+  "simon-le-bon": {
+    first: "Simon",
+    story:
+      "The singer and lyricist of Duran Duran since 1980. Nick Egan, who made Duran Duran's sleeves and videos, says he is still really close to Simon and Nick.",
+    timeline: [
+      ["1958", "Born in Bushey, England, on 27 October"],
+      ["1980", "Joins Duran Duran"],
+      ["2024", "Made an MBE"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    also: { heading: "In", names: ["Duran Duran"] },
+    said: [
+      { episode: "s05e04", who: "Nick Egan", time: "00:59:58", context: "Still close", quote: "I'm really close to Simon and Nick." },
+    ],
+  },
+  // Steven Klein - people pages sweep, living quick pass (Lisa, 21 Dec 2026: "All the way"). Facts from Wikipedia "Steven Klein" (read 24 Dec 2026) and the episodes;
+  // quotes from the episode transcripts. Roll-out (works, videos) to follow.
+  "steven-klein": {
+    first: "Steven",
+    story:
+      "The New York fashion photographer known for his work with Madonna. Zaldy says Sticky Vicky told Steven Klein to photograph him, and that Mathu Andersen bridged fashion and drag by doing make-up for Meisel and Klein; Richie Rich's Kabuki became one of the biggest make-up artists in the world with him.",
+    timeline: [
+      ["1965", "Born in Cranston, Rhode Island, on 30 April"],
+      ["1990s", "Mathu Andersen does make-up on his shoots"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    also: { heading: "Worked with", names: ["Madonna", "Mathu Andersen", "Zaldy"] },
+    said: [
+      { episode: "s04e04", who: "Zaldy", time: "00:28:52", context: "Fashion meets drag", quote: "Matthew was working with Steven Meisel, Steven Klein, you know, like that was what was also happening in fashion: this drag makeup." },
+      { episode: "s04e08", who: "Richie Rich", time: "00:25:41", context: "Kabuki", quote: "Now he's one of the biggest makeup artists in the world with Steven Klein." },
+    ],
+  },
+  // Vanessa Paradis - people pages sweep, living quick pass (Lisa, 21 Dec 2026: "All the way"). Facts from Wikipedia "Vanessa Paradis" (read 24 Dec 2026) and the episodes;
+  // quotes from the episode transcripts. Roll-out (works, videos) to follow.
+  "vanessa-paradis": {
+    first: "Vanessa",
+    story:
+      "The French singer, model and actress who had Joe le taxi at 14. When Paper's managing editor asked a young Mickey Boardman to write about her, he was obsessed with her and still talked her out of it.",
+    timeline: [
+      ["1972", "Born in Saint-Maur-des-Fossés on 22 December"],
+      ["1987", "Joe le taxi"],
+      ["1990", "César for Most Promising Actress, for Noce Blanche"],
+    ],
+    liftedUp: [],
+    rooms: ["Paper"],
+    said: [
+      { episode: "s04e02", who: "Mickey Boardman", time: "00:22:35", context: "The story he didn't write", quote: "We're doing this story on Vanessa Paradis and I need someone to write about her and I was obsessed with Vanessa Paradis at the time." },
+    ],
+  },
+  // Afrojack - people pages sweep, living quick pass (Lisa, 21 Dec 2026: "All the way"). Facts from Wikipedia "Afrojack" (read 24 Dec 2026) and the episodes;
+  // quotes from the episode transcripts. Roll-out (works, videos) to follow.
+  "afrojack": {
+    first: "Afrojack",
+    story:
+      "The Dutch DJ and producer, one of the big-room stars of the 2010s. Larry Tee had hits with him: Bounce, with Princess Superstar, came back as Bounce Little Kitty with Afrojack.",
+    timeline: [
+      ["1987", "Born Nick van de Wall in Spijkenisse on 9 September"],
+      ["2007", "Founds Wall Recordings"],
+      ["2011", "Grammy for his remix of Revolver"],
+      ["2014", "Forget the World, his first album"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    also: { heading: "Worked with", names: ["Larry Tee", "Princess Superstar"] },
+    said: [
+      { episode: "s03e08", who: "Larry Tee", time: "01:00:45", context: "Hits in Europe", quote: "I was DJing mostly in Europe because I'd had all these hits with Princess Superstar and Afrojack and all that." },
+    ],
+  },
+  // Ali MacGraw - people pages sweep, living quick pass (Lisa, 21 Dec 2026: "All the way"). Facts from Wikipedia "Ali MacGraw" (read 24 Dec 2026) and the episodes;
+  // quotes from the episode transcripts. Roll-out (works, videos) to follow.
+  "ali-macgraw": {
+    first: "Ali",
+    story:
+      "The American actress of Goodbye, Columbus, Love Story and The Getaway. In her Max's Kansas City days Cherry Vanilla dressed a lot like her, preppy from the advertising jobs, and people took Cherry for a rich girl.",
+    timeline: [
+      ["1939", "Born on 1 April"],
+      ["1969", "Goodbye, Columbus, which wins her a Golden Globe"],
+      ["1970", "Love Story"],
+      ["1972", "The Getaway"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    said: [
+      { episode: "s03e05", who: "Cherry Vanilla", time: "00:26:35", context: "The look", quote: "I used to actually dress a lot like sort of Ali MacGraw in those days. I was kind of preppy because of the advertising jobs, I guess." },
+      { episode: "s03e05", who: "Cherry Vanilla", time: "00:41:15", context: "The rich girl", quote: "That Ali MacGraw thing that I had going in those days a lot of people thought I was a very rich girl." },
+    ],
+  },
+  // Anderson Cooper - people pages sweep, living quick pass (Lisa, 21 Dec 2026: "All the way"). Facts from Wikipedia "Anderson Cooper" (read 24 Dec 2026) and the episodes;
+  // quotes from the episode transcripts. Roll-out (works, videos) to follow.
+  "anderson-cooper": {
+    first: "Anderson",
+    story:
+      "The CNN anchor of Anderson Cooper 360. Michael Musto put him on the cover of Out's The Glass Closet story with Jodie Foster, as people living gay lives who wouldn't say it on the record; he came out in 2012.",
+    timeline: [
+      ["1967", "Born in New York City on 3 June"],
+      ["2003", "Anderson Cooper 360 starts on CNN"],
+      ["2012", "Comes out publicly"],
+    ],
+    liftedUp: [],
+    rooms: ["Out"],
+    said: [
+      { episode: "s01e02", who: "Michael Musto", time: "00:25:54", context: "The Glass Closet", quote: "I couldn't believe it took so long for Anderson to do it. And of course, now he's the hero." },
+    ],
+  },
+  // Anthony Hopkins - people pages sweep, living quick pass (Lisa, 21 Dec 2026: "All the way"). Facts from Wikipedia "Anthony Hopkins" (read 24 Dec 2026) and the episodes;
+  // quotes from the episode transcripts. Roll-out (works, videos) to follow.
+  "anthony-hopkins": {
+    first: "Anthony",
+    story:
+      "The Welsh actor of The Silence of the Lambs. Ann Magnuson fell for him in high school, watching the BBC's War and Peace on PBS, and her first trip to New York came with tickets to see him in Equus.",
+    timeline: [
+      ["1937", "Born in Port Talbot, Wales, on 31 December"],
+      ["1974", "Equus on Broadway"],
+      ["1992", "The Academy Award for The Silence of the Lambs"],
+      ["2021", "His second Oscar, for The Father"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    also: { heading: "In", names: ["Equus", "War and Peace", "The Silence of the Lambs"] },
+    said: [
+      { episode: "s04e10", who: "Ann Magnuson", time: "00:09:27", context: "Equus", quote: "I'd gotten tickets to see Equus with Anthony Hopkins, because I got obsessed with Anthony Hopkins when I was in high school." },
+    ],
+  },
+  // Billy Zane - people pages sweep, living quick pass (Lisa, 21 Dec 2026: "All the way"). Facts from Wikipedia "Billy Zane" (read 24 Dec 2026) and the episodes;
+  // quotes from the episode transcripts. Roll-out (works, videos) to follow.
+  "billy-zane": {
+    first: "Billy",
+    story:
+      "The Chicago actor of Dead Calm and Titanic. A friend of Nick Egan's, he came back from London with the message that John Taylor was looking for Nick to do a Duran Duran album cover.",
+    timeline: [
+      ["1966", "Born in Chicago on 24 February"],
+      ["1989", "Dead Calm"],
+      ["1997", "Cal Hockley in Titanic"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    also: { heading: "Worked with", names: ["Nick Egan", "Dead Calm", "Titanic"] },
+    said: [
+      { episode: "s05e04", who: "Nick Egan", time: "00:50:46", context: "The message", quote: "He says, I've just been in London. John Taylor's looking for you because he wants you to do an album cover." },
+    ],
+  },
+  // Bimini Bon Boulash - people pages sweep, living quick pass (Lisa, 21 Dec 2026: "All the way"). Facts from Wikipedia "Bimini Bon Boulash" (read 24 Dec 2026) and the episodes;
+  // quotes from the episode transcripts. Roll-out (works, videos) to follow.
+  "bimini-bon-boulash": {
+    first: "Bimini",
+    story:
+      "The East London drag queen, author and singer, runner-up on the second series of RuPaul's Drag Race UK. Larry Tee remembers the first time Bimini came to his London club, with Smiley Virus.",
+    timeline: [
+      ["1993", "Born in Great Yarmouth on 12 May"],
+      ["2021", "Runner-up on RuPaul's Drag Race UK"],
+    ],
+    liftedUp: [],
+    rooms: ["London"],
+    also: { heading: "On", names: ["RuPaul's Drag Race UK", "Larry Tee"] },
+    said: [
+      { episode: "s03e08", who: "Larry Tee", time: "01:01:57", context: "The first time", quote: "And Bimini, I remember the first time Bimini came to the club with Smiley Virus." },
+    ],
+  },
+  // Christina Downing - people pages sweep, living quick pass (Lisa, 21 Dec 2026: "All the way"). Facts from the episodes;
+  // quotes from the episode transcripts. Roll-out (works, videos) to follow.
+  "christina-downing": {
+    first: "Christina",
+    story:
+      "One of Area's own downtown superstars. On the night Marilyn, Boy George's best friend, played the club, she and Bernard Zette came as two Marilyns joined together, one Marilyn Monroe and one Marilyn the drag queen. Eric Goode says he owes people like her and Bernard.",
+    timeline: [
+      ["1980s", "Performs at Area"],
+    ],
+    liftedUp: [],
+    rooms: ["Area"],
+    also: { heading: "With", names: ["Bernard Zette", "Eric Goode"] },
+    said: [
+      { episode: "s03e06", who: "James St. James", time: "00:24:05", context: "Area's superstars", quote: "Area made its own superstars, its own downtown superstars. And there was Christina Downing and Bernard Zette." },
+      { episode: "s03e06", who: "Eric Goode", time: "00:26:23", context: "What Eric owes", quote: "And I owe people like Bernard and Christina Downing." },
+    ],
+  },
+  // Christopher Amazing - people pages sweep, living quick pass (Lisa, 21 Dec 2026: "All the way"). Facts from the episodes;
+  // quotes from the episode transcripts. Roll-out (works, videos) to follow.
+  "christopher-amazing": {
+    first: "Christopher",
+    story:
+      "A New York club kid. Christopher Comp and Pebbles had their first New York place with him, on the block with the Hells Angels, and James lived with him too before they moved in: 'we could do a whole episode about Christopher'.",
+    timeline: [
+      ["1990s", "Christopher Comp and Pebbles share his place on the Hells Angels' block"],
+      ["1990s", "Lives with James St. James"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    also: { heading: "Lived with", names: ["Christopher Comp", "Pebbles"] },
+    said: [
+      { episode: "s05e07a", who: "James St. James", time: "00:06:46", context: "Amazing", quote: "We could do a whole episode about Christopher. But he really is amazing. He really is." },
+      { episode: "s05e07a", who: "Christopher Comp", time: "00:11:27", context: "Losing the place", quote: "We lost our place with Christopher Amazing, was on the block with the Hell's Angels." },
+    ],
+  },
+  // Christy Turlington - people pages sweep, living quick pass (Lisa, 21 Dec 2026: "All the way"). Facts from Wikipedia "Christy Turlington" (read 24 Dec 2026) and the episodes;
+  // quotes from the episode transcripts. Roll-out (works, videos) to follow.
+  "christy-turlington": {
+    first: "Christy",
+    story:
+      "The supermodel of the late 1980s and 1990s, later the founder of the maternal-health charity Every Mother Counts. Larry Tee says she, Linda and Naomi came to Love Machine every week as a cluster and stood under the same light in the basement.",
+    timeline: [
+      ["1969", "Born in Walnut Creek, California, on 2 January"],
+      ["1989", "Face of Calvin Klein's Eternity"],
+      ["2010", "Founds Every Mother Counts"],
+    ],
+    liftedUp: [],
+    rooms: ["Love Machine"],
+    also: { heading: "With", names: ["Linda Evangelista", "Naomi Campbell"] },
+    said: [
+      { episode: "s03e08", who: "Larry Tee", time: "00:24:57", context: "The supermodel cluster", quote: "I call it a supermodel cluster with Linda, Christy, and Naomi every week, and they would stand under this light in the basement." },
+    ],
+  },
+  // Daniel Roseberry - people pages sweep, living quick pass (Lisa, 21 Dec 2026: "All the way"). Facts from Wikipedia "Daniel Roseberry" (read 24 Dec 2026) and the episodes;
+  // quotes from the episode transcripts. Roll-out (works, videos) to follow.
+  "daniel-roseberry": {
+    first: "Daniel",
+    story:
+      "The designer from Plano, Texas, creative director of the Paris couture house Schiaparelli. Lauren Ezersky wears him, calls his clothes amazing, and says he is the designer she would most love to interview now.",
+    timeline: [
+      ["1985", "Born in Plano, Texas, on 5 September"],
+      ["2019", "Creative director of Schiaparelli"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    also: { heading: "Designs for", names: ["Schiaparelli"] },
+    said: [
+      { episode: "s04e06", who: "Lauren Ezersky", time: "00:01:24", context: "What Lauren wears", quote: "I'm really into Schiaparelli now. This guy, Daniel Roseberry, does amazing, amazing clothing." },
+      { episode: "s04e06", who: "Lauren Ezersky", time: "00:05:49", context: "The interview she wants", quote: "I'd love now to interview Daniel Roseberry for Schiaparelli." },
+    ],
+  },
+  // Dotson Rader - people pages sweep, living quick pass (Lisa, 21 Dec 2026: "All the way"). Facts from Wikipedia "Dotson Rader" (read 24 Dec 2026) and the episodes;
+  // quotes from the episode transcripts. Roll-out (works, videos) to follow.
+  "dotson-rader": {
+    first: "Dotson",
+    story:
+      "The American writer and playwright, friend of Tennessee Williams and author of Cry of the Heart about him. When Christopher Makos first came to New York, Dotson was one of the literary friends who took him around.",
+    timeline: [
+      ["1941", "Born in Evanston, Illinois, on 25 July"],
+      ["1985", "Tennessee: Cry of the Heart, about his friendship with Williams"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    also: { heading: "Friend of", names: ["Tennessee Williams"] },
+    said: [
+      { episode: "s05e06", who: "Christopher Makos", time: "00:10:10", context: "First in New York", quote: "When I first came to New York, I met like Dotson Rader, I met Tennessee Williams, Gore Vidal, and I was kind of in the literary circle." },
+      { episode: "s05e06", who: "Christopher Makos", time: "00:13:37", context: "A good friend", quote: "So my life continued on in New York City with my good friend Dotson Rader." },
+    ],
+  },
 };

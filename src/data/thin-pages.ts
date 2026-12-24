@@ -16,7 +16,7 @@ const CARDS = `
  1845-masquerade-law a-night-at-studio-54 absolut-vodka ace-hotel-new-york acid-house
  adele adidas aerosmith afrika-bambaataa-planet-rock alanis-morissette
  alexa alexis-del-lago amazon america
- american-mafia anderson-cooper angela-janklow animal
+ american-mafia angela-janklow animal
  annie-sprinkle anthony-haden-guest armani art-basel-miami-beach asbury-park
  aspen assassination-of-lord-moyne athens-georgia australia avenue-c baaits-two-spirit-powwow
  baby-jane-holzer backstreet bad-brains bailey bainbridge-island banksy
@@ -36,9 +36,9 @@ const CARDS = `
  crosby-street cross curtis-sharp-jr dallas damned dan-aykroyd
  daniel-auster daniel-lismore darren-star david-bowie-on-saturday-night-live
  david-guetta david-ilku david-shore
- death-of-michael-alig debbie-gibson delano desi-s-older-brother detroit
+ death-of-michael-alig delano desi-s-older-brother detroit
  devo diane-von-fu-rstenberg disappearance-of-angel-melendez disco-truck
- disney dixon-place dj-dmitry dolph-lundgren
+ disney dixon-place dj-dmitry
  don-johnson drag-explosion-slideshow drag-trapeze-show-at-gg-s-barnum-room drew-barrymore drug-enforcement-administration edith-o-hara
  el-sombrero electroclash-festival elements-of-vogue elks-lodge elvis-costello
  empire-diner erik-estrada experimental-theatre-wing fashion-week fbi
@@ -53,32 +53,32 @@ const CARDS = `
  hugh-laurie ice-capades illinois industrial-music international-best-dressed-list
  ireland it-twins italy jamaica james-s-on-camera-look james-s-pizza-slice-outfit
  jane-hotel janet jennifer
- jenny-holzer jenny-s-black-patent-gimp-mask jerry-hall jesse-saunders
- jewel-box-revue jimmy-harry jimmy-james joanne
- jodie-foster john-boy john-cale john-cameron-mitchell
- john-sex-s-unicorn-hairdo-with-the-circus-unicorn john-travolta johnny-rotten julian-schnabel
+ jenny-s-black-patent-gimp-mask jerry-hall jesse-saunders
+ jewel-box-revue jimmy-harry joanne
+ jodie-foster john-boy
+ john-sex-s-unicorn-hairdo-with-the-circus-unicorn john-travolta johnny-rotten
  junior-league kansas-city katy-perry keith-haring-s-memorial-at-st-john-the-divine
- keith-haring-s-rolling-stone-interview keith-haring-shoes-in-making-mr-right kembra-pfahler kenny-gets-sober
- kevin-aviance-din-da-da kevin-jz-prodigy kiss kitty-meow knott-s-berry-farm kris-jenner
- kylie-minogue lacma ladies-and-gentlemen ladies-auxiliary-of-the-lower-east-side
+ keith-haring-s-rolling-stone-interview keith-haring-shoes-in-making-mr-right kenny-gets-sober
+ kevin-aviance-din-da-da kevin-jz-prodigy kiss kitty-meow knott-s-berry-farm
+ lacma ladies-and-gentlemen ladies-auxiliary-of-the-lower-east-side
  le-sept lene-lovich les-ballets-trockadero lexington-avenue
  little-nell-do-the-swim liverpool logo-tv lollapalooza
  london-punk lotto louvre lower-east-side-girls-club mac-cosmetics
- macaulay-culkin macdougal-street madison madonna-burning-up madonna-s-wedding mainman
- making-mr-right-s-80s-fashions man-parrish-hip-hop-be-bop manchester manhattan-public-access-cable marc-berkley
+ macdougal-street madison madonna-burning-up madonna-s-wedding mainman
+ making-mr-right-s-80s-fashions man-parrish-hip-hop-be-bop manchester manhattan-public-access-cable
  margot-robbie mariah-carey marilyn-manson marisa-berenson maritime-hotel martha-plimpton
- martin-scorsese mary-boone maryland maureen-s-90th-birthday-at-claridge-s
- may-pang mcdonald-s mel-ottenberg michael-and-keoki-s-30th-street-apartment michael-economy
+ martin-scorsese maryland maureen-s-90th-birthday-at-claridge-s
+ may-pang mcdonald-s michael-and-keoki-s-30th-street-apartment michael-economy
  michael-milken middle-east miss-guy-as-sharon-tate-s-ghost mission-of-burma missy-elliott
- monica-lewinsky monique montreal morticia-addams
+ monique montreal morticia-addams
  moschino mtv-video-music-awards museum-at-fit nasa
  nashville nellie-olesons nelly-hot-in-herre netflix new-jersey-nightingales new-orleans
- new-romantic new-york-city-police-department nicole-kidman night-fever-s01e01-dianne-brill nina-hagen
+ new-romantic new-york-city-police-department night-fever-s01e01-dianne-brill
  no-wave now-explosion numbers nyc-dance-music oasis occupy-wall-street
  ohio olympics ontario orange-county outlaw-parties
- oxford oz paige-powell pamela-anderson pan-am paramount-hotel
- park pasadena pat-cleveland patti-d-arbanville paulina-porizkova peaches
- peanuts perry-farrell pet-shop-boys peter-staley pharrell-williams
+ oxford oz paige-powell pan-am paramount-hotel
+ park pasadena pat-cleveland paulina-porizkova peaches
+ peanuts pet-shop-boys peter-staley
  philippines phoenix pittsburgh planet-fred-from-jupiter playboy-mansion plexiglass-bar-over-topographic-maps
  pretenders psychedelic-furs punk pussy-riot-protests
  q-tip quaaludes r-couri-hay raven raves
@@ -88,19 +88,19 @@ const CARDS = `
  robin-s-show-me-love rockabilly rockefeller-center rome room-service
  roundhouse rubin-hall rufus-wainwright run-dmc rupaul-born-naked rupaul-can-i-get-an-amen
  rupaul-s-dragcon s-express sa-o-paulo saginaw-michigan sally-randall-look san-diego
- sandra-bernhard santa-fe schiaparelli scotto sean-combs
- seattle sebastian seth-green sexual-offences-act-1967 sheila-e
- silver-hill-hospital simon-doonan simon-le-bon slim-menswear-inspired-trousers soho-london
+ santa-fe schiaparelli scotto sean-combs
+ seattle sebastian sexual-offences-act-1967 sheila-e
+ silver-hill-hospital slim-menswear-inspired-trousers soho-london
  soho-playhouse solar-eclipse-of-8-april-2024 south-street-seaport southern-california space
  spain spyros-niarchos st-patrick-s-day-party-with-patrick-mcmullan standard starbooty staten-island
- stephen-burrows steps steve-cohen steven-klein stray-cats strippergram
+ stephen-burrows steps steve-cohen stray-cats strippergram
  sunset-strip susan-martin susan-sarandon suzygate switzerland t-rex
  tampa-florida taylor-swift tenth-avenue terri-nunn
  texas theatre-of-the-ridiculous tiktok tom-daley
  tom-scully tommy-boy-records tracks-dc trade
  trax-records trinity-school turtle-conservancy twitter two-tons-o-fun
  u2 united-kingdom universal-mother university-of-pennsylvania upper-west-side v2-records
- valerie-steele vanessa-paradis versace vietnam-war-protests voluptuous-horror-of-karen-black
+ valerie-steele versace vietnam-war-protests voluptuous-horror-of-karen-black
  walt-disney-world warhol-s-montauk-estate warren-beatty west-end west-hollywood white-party
  white-trash wilhelmina-models williamsburg-bridge-outlaw-party winter-music-conference woodstock woody-allen
  world-of-wonder-founded world-war-ii wow-presents-plus xtravaganza-ball yippies
