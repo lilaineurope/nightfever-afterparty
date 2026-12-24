@@ -3039,8 +3039,9 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
   "patti-smith": {
     // Tour dates: Bandsintown + own site/news, 13 Dec 2026; checked again 17 Dec 2026 (Songkick + news): Live at Chelsea London
     // 13 June, Roskilde (Patti Smith Quartet, 26 June-3 July, day not out yet), Open'er 1 July (ebilet.pl); Stockholm = the opening
-    // night of Gasometer. Not added (one source only): Lincoln Center 24 Jan, Pohoda. Kept up to date by the weekly tour check
-    // (/mnt/project-files/tours/RUNBOOK.md, Lisa 13 Dec 2026).
+    // night of Gasometer; checked again 24 Dec 2026: Azkena Rock is her Friday 18 June (gasteizhoy.com day programme, JamBase), Pohoda
+    // (Trenčín, 7-10 July) now on the festival line-up (GoOut, Songkick, JamBase), day not out yet. Not added (one source only):
+    // Lincoln Center 24 Jan. Kept up to date by the weekly tour check (/mnt/project-files/tours/RUNBOOK.md, Lisa 13 Dec 2026).
     tour: {
       who: "Patti",
       name: "Live 2027",
@@ -3053,10 +3054,11 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
         ["2027-03-17", "Stockholm, Sweden", "Gasometer"],
         ["2027-06-11", "Dublin, Ireland", "IMMA"],
         ["2027-06-13", "London, UK", "Royal Hospital Chelsea (Live at Chelsea)"],
-        ["2027-06-17", "Gasteiz / Vitoria, Spain", "Recinto Mendizabala"],
+        ["2027-06-18", "Gasteiz / Vitoria, Spain", "Azkena Rock Festival, Recinto Mendizabala"],
         ["2027-06-26", "Roskilde, Denmark", "Roskilde Festival (26 June-3 July, day to be announced)"],
         ["2027-07-01", "Gdynia, Poland", "Open'er Festival 2027"],
         ["2027-07-06", "Berlin, Germany", "Zitadelle Spandau"],
+        ["2027-07-07", "Trenčín, Slovakia", "Pohoda Festival (7-10 July, day to be announced)"],
       ],
     },
     story:
@@ -4039,15 +4041,17 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
   },
   "gloria-gaynor": {
     // Tour dates: gloriagaynor.com/tour + Bandsintown, 13 Dec 2026; checked again 17 Dec 2026 on gloriagaynor.com/tour (cruise,
-    // Peru, Mexico and Spain added; her site names the Spanish date "Manresa" but the Sons del Món festival is in Roses). Kept up to
-    // date by the weekly tour check (/mnt/project-files/tours/RUNBOOK.md, Lisa 13 Dec 2026).
+    // Peru, Mexico and Spain added; her site names the Spanish date "Manresa" but the Sons del Món festival is in Roses); checked
+    // again 24 Dec 2026 on gloriagaynor.com/tour (The Ritz Theatre, Elizabeth NJ, 21 March added). Kept up to date by the weekly
+    // tour check (/mnt/project-files/tours/RUNBOOK.md, Lisa 13 Dec 2026).
     tour: {
       name: "Live 2027",
-      note: "A disco cruise from Fort Lauderdale in February 2027, Dublin's 3Arena in April, Lima in May, three Mexican cities in June, then Bologna and Spain's Sons del Món festival in July.",
+      note: "A disco cruise from Fort Lauderdale in February 2027, a night in her home state of New Jersey in March, Dublin's 3Arena in April, Lima in May, three Mexican cities in June, then Bologna and Spain's Sons del Món festival in July.",
       tickets: "https://www.gloriagaynor.com/tour",
       site: "https://www.gloriagaynor.com/",
       dates: [
         ["2027-02-21", "Fort Lauderdale, FL", "The Ultimate Disco Cruise"],
+        ["2027-03-21", "Elizabeth, NJ", "The Ritz Theatre"],
         ["2027-04-11", "Dublin, Ireland", "3Arena"],
         ["2027-05-15", "Lima, Peru", "Círculo Militar del Perú - Sede Salaverry"],
         ["2027-06-09", "Mexico City, Mexico", "El Foro"],
@@ -4092,12 +4096,13 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
   },
   "todd-rundgren": {
     // Tour dates: Bandsintown artist page + own site/news, 13 Dec 2026; checked again 17 Dec 2026: five New Zealand dates
-    // (aucklandnz.com, JamBase) and the '70s Rock & Romance Cruise (Ultimate Classic Rock, 10 Nov 2026) added. Not added (one
-    // source only): a second Bensalem night 28 Mar, a Portugal date 28 June. Kept up to date by the weekly tour check
+    // (aucklandnz.com, JamBase) and the '70s Rock & Romance Cruise (Ultimate Classic Rock, 10 Nov 2026) added; checked again
+    // 24 Dec 2026: Portugal 28 June = opening night of Festival Jardins do Marquês, Oeiras, opening for Toto (Time Out Lisboa +
+    // Songkick). Not added (one source only): a second Bensalem night 28 Mar. Kept up to date by the weekly tour check
     // (/mnt/project-files/tours/RUNBOOK.md, Lisa 13 Dec 2026).
     tour: {
       name: "Damned If I Do Tour",
-      note: "New Zealand over New Year, a spring 2027 run across the US, then UK and Irish arenas in June 2027 with Toto.",
+      note: "New Zealand over New Year, a spring 2027 run across the US, then UK and Irish arenas in June 2027 with Toto and his first show in Portugal.",
       tickets: "https://www.tr-i.com/",
       site: "https://www.tr-i.com/",
       dates: [
@@ -4133,6 +4138,7 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
         ["2027-06-22", "Birmingham, UK", "bp pulse LIVE"],
         ["2027-06-24", "Cardiff, UK", "Utilita Arena Cardiff"],
         ["2027-06-25", "London, UK", "OVO Arena Wembley"],
+        ["2027-06-28", "Oeiras, Portugal", "Festival Jardins do Marquês (with Toto)"],
       ],
     },
     first: "Todd",
