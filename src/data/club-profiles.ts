@@ -995,10 +995,12 @@ export const CLUB_PROFILES: Record<string, ClubProfile> = {
       ["1983", "Save the Robots opens illegally in a storefront and basement at 25 Avenue B"],
       ["Mid-1984", "Closed for fire safety violations"],
       ["Jan 1986", "Reopens with a social club licence; vodka, soda and juice only, 4 to 8 a.m."],
+      ["Jul 1986", "Swingin' Wednesdays: James White's Sardonic Sincopators play at midnight"],
       ["Late 80s", "The end of every night - the World, then Robots"],
+      ["Mar 1993", "DJ Keoki and Astro Erle play the Thursday after-hours"],
       ["1993", "The last year of Robots"],
     ],
-    stage: ["Dean Johnson", "Lady Bunny", "Club Kids", "Michelle Visage", "Jenny Talia", "Richie Rich", "James St. James", "Michelangelo Signorile"],
+    stage: ["Dean Johnson", "Lady Bunny", "DJ Keoki", "Club Kids", "Michelle Visage", "Jenny Talia", "Richie Rich", "James St. James", "Michelangelo Signorile"],
     rooms: ["The World", "Pyramid Club", "Red Zone", "Limelight", "The Tunnel"],
     said: [
       { episode: "s02e01", who: "Michelle Visage", time: "00:28:41", quote: "I was at the World every weekend... We'd go to the World and then we'd go to Robots." },
@@ -1195,12 +1197,13 @@ export const CLUB_PROFILES: Record<string, ClubProfile> = {
   building: {
     opened: "1989",
     closed: "1991",
-    address: "a former Con Ed substation",
+    address: "a former Con Ed substation on 26th Street",
     story:
       "A big club in an old Con Ed electrical substation: raw industrial space, and a glass cube above the dance floor as the VIP room, where you could look out over the crowd. It mixed hip-hop - Q-Tip, Fab 5 Freddy, Naomi Campbell came through - with the Club Kids: Keoki's Groove Thing, Kenny Kenny and Lincoln Palsgrove IV on the door, Amanda Lepore go-go dancing on the stairs. Jenny Talia was turned away at the door, came back redone, and found her tribe inside.",
     timeline: [
       ["1989", "The Building opens in a former Con Ed substation"],
       ["1989", "Keoki's Groove Thing; Waltpaper's first club job"],
+      ["1989-91", "Hip-hop Thursdays to Saturdays: Kid Capri, Clark Kent and Red Alert on the decks"],
       ["1989", "Jenny Talia is turned away by Kenny Kenny, comes back, and finds her tribe in the glass cube"],
       ["1991", "The Building closes after about two years"],
     ],

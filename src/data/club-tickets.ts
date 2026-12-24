@@ -400,6 +400,11 @@ import rzAdventuresBack from "@/assets/club-tickets/red-zone-adventures-back-198
 import sfPrideFront from "@/assets/club-tickets/sound-factory-pride-weekend-1994-front.webp";
 import sfPrideBack from "@/assets/club-tickets/sound-factory-pride-weekend-1994-back.webp";
 import rzAdventuresFront from "@/assets/club-tickets/red-zone-adventures-front-1989.webp";
+import robotsSatFront from "@/assets/club-tickets/robots-afterhours-saturdays-front.webp";
+import robotsSatBack from "@/assets/club-tickets/robots-afterhours-saturdays-back.webp";
+import robotsMember from "@/assets/club-tickets/robots-membership-card-coraggio-1983.webp";
+import robotsWhiteFront from "@/assets/club-tickets/robots-sardonic-sincopators-1986-front.webp";
+import robotsWhiteBack from "@/assets/club-tickets/robots-sardonic-sincopators-1986-back.webp";
 import c57Mar1980 from "@/assets/club-tickets/club-57-march-calendar-1980.webp";
 import c57May1980 from "@/assets/club-tickets/club-57-may-calendar-1980.webp";
 import c57Jun1980 from "@/assets/club-tickets/club-57-june-calendar-1980.webp";
@@ -4351,6 +4356,50 @@ export const MORE_PIECES: Record<string, ClubTicket[]> = {
   ],
   // Sound Factory (daily build-out 21 Dec 2026, Lisa "yes, follow your selection"): Gallery 98's Gay Pride Weekend poster,
   // 1994, both sides (a private name-and-phone stamp on the back is blurred in our copy). The Keith Haring card stays the ticket.
+  // Save the Robots (daily build-out 23 Dec 2026, Lisa "push", suggested picks): Gallery 98's three pieces of the club's own,
+  // both sides where there are two. The AfterHours Saturdays front is also the club's ticket. No free photo of the club exists.
+  robots: [
+    {
+      src: robotsSatFront,
+      w: 800,
+      h: 989,
+      alt: "Save the Robots AfterHours Saturdays card: a sepia robot face with its hands over big SAVE THE ROBOTS letters",
+      credit: "Save the Robots, AfterHours Saturdays card (front), design ktelj, undated - Gallery 98",
+      href: "https://gallery98.org/2023/afterhours-saturdays-card-save-the-robots-nightclub-nd/",
+    },
+    {
+      src: robotsSatBack,
+      w: 800,
+      h: 989,
+      alt: "The back of the AfterHours Saturdays card: 3 a.m. to noon, hosted by Tina Sparkles, DJs Marcus, Syunji, Chris and Jackie Christie, video by Vahap Avsar, 25 Ave. B at 2nd St.",
+      credit: "Save the Robots, AfterHours Saturdays card (back), undated - Gallery 98",
+      href: "https://gallery98.org/2023/afterhours-saturdays-card-save-the-robots-nightclub-nd/",
+    },
+    {
+      src: robotsMember,
+      w: 800,
+      h: 404,
+      alt: "Save the Robots membership card, typed: a humanoid inducted into the lower east side artists commune at 25 Ave. B, with Linus Coraggio's name written in",
+      credit: "Save the Robots membership card for Linus Coraggio, 1983/84 - Gallery 98",
+      href: "https://gallery98.org/2023/save-the-robots-membership-card-for-linus-coraggio-1983-84/",
+    },
+    {
+      src: robotsWhiteFront,
+      w: 527,
+      h: 800,
+      alt: "Invitation for James White's Sardonic Sincopators: Don't Miss... July 9, 12 a.m., with drawings of a saxophone, a drum and cymbals",
+      credit: "James White's Sardonic Sincopators at Save the Robots, invitation (front), 1986 - Gallery 98",
+      href: "https://gallery98.org/2010/james-whites-sardonic-sincopators/",
+    },
+    {
+      src: robotsWhiteBack,
+      w: 527,
+      h: 800,
+      alt: "The back of the invitation: the Save the Robots microphone logo and Swingin' Wednesdays, with a drawing of the band",
+      credit: "James White's Sardonic Sincopators at Save the Robots, invitation (back), 1986 - Gallery 98",
+      href: "https://gallery98.org/2010/james-whites-sardonic-sincopators/",
+    },
+  ],
   "sound-factory": [
     {
       src: sfPrideFront,
