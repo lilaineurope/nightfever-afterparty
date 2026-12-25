@@ -1247,10 +1247,11 @@ export const CLUB_PROFILES: Record<string, ClubProfile> = {
       ["Nov 1976", "Arthur Weinstein and partners open Hurrah at 36 West 62nd Street"],
       ["Apr 1978", "Divine opens in Tom Eyen's The Neon Woman at Hurrah"],
       ["Dec 1978", "Sid Vicious fights Todd Smith there and lands on Rikers Island"],
+      ["1980", "Merrill Aldighieri becomes the club's video jockey and films the bands on its stage with the house camera"],
       ["1980", "David Bowie films his Fashion video at Hurrah"],
       ["Early 1981", "Hurrah closes"],
     ],
-    stage: ["Arthur Weinstein", "Jim Fouratt", "Ruth Polsky", "Haoui Montaug", "Anita Sarko", "Divine", "David Bowie", "Michael Musto", "Nikki Haskell", "William Norwich", "Chi Chi Valenti & Johnny Dynell", "Lauren Ezersky"],
+    stage: ["Arthur Weinstein", "Jim Fouratt", "Ruth Polsky", "Haoui Montaug", "Anita Sarko", "Divine", "David Bowie", "Klaus Nomi", "Suicide", "The Psychedelic Furs", "Bauhaus", "Mission of Burma", "Dexys Midnight Runners", "Michael Musto", "Nikki Haskell", "William Norwich", "Chi Chi Valenti & Johnny Dynell", "Lauren Ezersky"],
     rooms: ["Studio 54", "Danceteria", "Mudd Club", "Peppermint Lounge", "The World"],
     said: [
       { episode: "s01e02", who: "Michael Musto", time: "00:09:56", quote: "We debuted at Hurrah, this uptown nightclub, and we were doing great." },

@@ -49,11 +49,19 @@ import cbBoxStage from "@/assets/club-boxes/cbgb-stage.webp";
 import cbBoxSound from "@/assets/club-boxes/cbgb-sound.webp";
 import cbBoxLibrary from "@/assets/club-boxes/cbgb-library.webp";
 import cbBoxMap from "@/assets/club-boxes/cbgb-map.webp";
+import xnBoxSaid from "@/assets/club-boxes/xenon-said.webp";
+import xnBoxNights from "@/assets/club-boxes/xenon-nights.webp";
 
 /** The boxes of a club page, in the Palladium baseline order. */
 export type ClubBox = "said" | "film" | "nights" | "list" | "stage" | "sound" | "library" | "map";
 
 export const CLUB_BOX_BGS: Record<string, Partial<Record<ClubBox, string>>> = {
+  // Xenon (daily build-out 25 Dec 2026): only two free pictures of the building - its front today and the 1918 theatre room
+  // that became the dance floor - so only two boxes get one.
+  xenon: {
+    said: xnBoxSaid,
+    nights: xnBoxNights,
+  },
   cbgb: {
     said: cbBoxSaid,
     film: cbBoxFilm,
@@ -118,6 +126,8 @@ export const CLUB_BOX_BGS: Record<string, Partial<Record<ClubBox, string>>> = {
 
 /** Who took each background photo, shown in small type under the boxes. */
 export const CLUB_BOX_CREDITS: Record<string, string> = {
+  xenon:
+    "Box pictures: the front of the old Henry Miller's Theatre, 124 West 43rd Street, Epicgenius, 2021 (CC BY-SA 4.0); the theatre's auditorium, the room that became Xenon's dance floor, Architectural Record, August 1918 (public domain) - via Wikimedia Commons.",
   cbgb:
     "Box pictures: the long room and bar and the sticker wall, thenails, c. 2005 (CC BY 2.0); the crowd at Against Me!, Matt Kleinschmidt, 2005 (CC BY 2.0); Mike Marubio of Libertyville on drums, edenpictures, 1985 (CC BY 2.0); the door at night, Chad Davis, 2005 (CC BY-SA 2.0) - via Flickr; the empty stage, Tabea Huth, 2005 (CC BY-SA 3.0); the band names on the shutter the day after closing, Romanontheprowl, 2006 (CC BY-SA 3.0); Drunk Tank on stage, BennoBlimpie, 1992 (CC BY-SA 4.0) - via Wikimedia Commons.",
   area:
