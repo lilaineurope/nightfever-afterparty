@@ -1084,6 +1084,13 @@ export type OtherWork = {
 };
 
 export const OTHER_WORKS: Record<string, OtherWork[]> = {
+  // Sharon Needles's page (Lisa, 25 Dec 2026: "Full Sharon oage"): her three albums. Facts: Wikipedia "Sharon Needles" and
+  // "PG-13 (album)", read 25 Dec 2026. Hail Satan! is her song card (works.ts matches it); Drag Race is in MADE_BY.
+  "Sharon Needles": [
+    { title: "PG-13", kind: "Music", role: "Her first album, with Hail Satan! featuring Jayne County", year: 2013 },
+    { title: "Taxidermy", kind: "Music", role: "Her second album, out on Halloween, with Dracula", year: 2015 },
+    { title: "Battle Axe", kind: "Music", role: "Her third album", year: 2017 },
+  ],
   // In memoriam roll-out catch-up, run 7 (25 Dec 2026; SEO pace: a work page only with a real story): the work of Lou
   // Maletta, Carrie Donovan, Eartha Kitt, Elizabeth Taylor and Eugenia Sheppard. Facts: Wikipedia (Lou Maletta; Gay Cable
   // Network; Carrie Donovan; Eartha Kitt; Elizabeth Taylor; Eugenia Sheppard). Designed covers where there is no free picture.

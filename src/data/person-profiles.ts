@@ -10141,4 +10141,37 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
       { episode: "s01e08", who: "James St. James", time: "00:45:51", context: "The kiss", quote: "It was one of the first times you saw two men just going at it and kissing and just having fun." },
     ],
   },
+  // Sharon Needles - full living page (Lisa, 25 Dec 2026: "Full Sharon oage"). Facts from Wikipedia "Sharon Needles" and
+  // "PG-13 (album)" (read 25 Dec 2026) and the episode; quotes from the S02E02 transcript. Living rules: no unproven claims,
+  // so the 2021 allegations are left out. Videos: her own YouTube channel (oEmbed 200 = embeddable, checked 25 Dec 2026).
+  "sharon-needles": {
+    first: "Sharon",
+    story:
+      "The drag performer and singer from Pittsburgh who won the fourth season of RuPaul's Drag Race in 2012 with a horror-punk look all of her own, and Pittsburgh's council named 12 June 2012 Sharon Needles Day. Her first album, PG-13, ends with Hail Satan!, sung with Jayne County: James was there in Los Angeles when the two recorded it.",
+    timeline: [
+      ["1981", "Born in Newton, Iowa, on 28 November"],
+      ["2004", "Moves to Pittsburgh and starts performing as Sharon Needles"],
+      ["2012", "Crowned America's Next Drag Superstar on season 4 of RuPaul's Drag Race"],
+      ["2012", "Pittsburgh declares 12 June Sharon Needles Day"],
+      ["2013", "PG-13, her first album, with Hail Satan! featuring Jayne County"],
+      ["2015", "Taxidermy, her second album, out on Halloween"],
+      ["2017", "Battle Axe, her third album"],
+    ],
+    liftedUp: [],
+    rooms: ["Pittsburgh", "Los Angeles"],
+    also: { heading: "Sang with", names: ["Jayne County"] },
+    said: [
+      { episode: "s02e02", who: "James St. James", time: "00:01:32", context: "In the studio", quote: "The last time I saw you, Jane, was here in Los Angeles and you were recording with Sharon Needles. Remember that?" },
+      { episode: "s02e02", who: "Jayne County", time: "00:01:54", context: "The song", quote: "Hail Satan. That old song." },
+    ],
+    videos: [
+      { id: "6mg_FDFekvE", title: "Sharon Needles - Call Me On The Ouija Board", kind: "Music video", by: "Sharon Needles" },
+      { id: "ekISczT_d60", title: "Sharon Needles - Hail Satan! (feat. Jayne County)", kind: "Music video", by: "QUEENS Music Collection" },
+      { id: "IB3cuPQ_bV0", title: "Sharon Needles - Dracula", kind: "Music video", by: "Sharon Needles" },
+      { id: "bU_LBrAlemE", title: "Sharon Needles - Battle Axe", kind: "Music video", by: "Sharon Needles" },
+      { id: "lo5ERI5nPbM", title: "Sharon Needles - Andy Warhol Is Dead", kind: "Music video", by: "Sharon Needles" },
+    ],
+    workVideos: { "PG-13": "6mg_FDFekvE", "Taxidermy": "IB3cuPQ_bV0", "Battle Axe": "bU_LBrAlemE" },
+    workFirst: ["Music"],
+  },
 };
