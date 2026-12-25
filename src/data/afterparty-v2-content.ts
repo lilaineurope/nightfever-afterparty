@@ -1564,7 +1564,7 @@ export const AP2_CONTENT: Record<string, Ap2Content> = {
       "She brought London's young designers to the Roxy, opened a store on Thompson Street and moved into the Chelsea, where she still lives.",
       "Her nights at Savage, Bentley's and the Copacabana brought drag, house music and the club kids together.",
       "When AIDS took half her address book she started the Love Ball, and the Museum at FIT later showed 128 of her looks.",
-      "In the AFTERPARTY Fenton calls her the Energizer Bunny of the night.",
+      "At the end of the episode Fenton says she has kept going, going, going like the Energizer Bunny.",
     ],
     quoteOn: "on life at the Chelsea",
     wear: ["sequin black", "pearl brows", "turquoise pendant", "sheer black mesh", "nude lip"],
