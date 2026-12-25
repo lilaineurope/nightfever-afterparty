@@ -4333,5 +4333,20 @@
   "kind": "book",
   "file": "work-the-eugenia-sheppard-award.webp",
   "credit": "Cover designed by the AFTERPARTY - no picture of the real one found"
+ },
+ "PG-13": {
+  "kind": "book",
+  "file": "work-sharon-needles-pg-13.webp",
+  "credit": "Sleeve via Deezer (Sharon Needles, PG-13, 2013)"
+ },
+ "Taxidermy": {
+  "kind": "book",
+  "file": "work-sharon-needles-taxidermy.webp",
+  "credit": "Sleeve via Wikipedia (Sharon Needles, Taxidermy, 2015)"
+ },
+ "Battle Axe": {
+  "kind": "book",
+  "file": "work-sharon-needles-battle-axe.webp",
+  "credit": "Sleeve via Wikipedia (Sharon Needles, Battle Axe, 2017)"
  }
 }
