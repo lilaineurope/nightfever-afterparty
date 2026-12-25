@@ -933,8 +933,9 @@ export const CLUB_HEADS: Record<string, ClubHead> = {
       },
     ],
     intro: [
-      "Hilly Kristal opened it on the Bowery for country, bluegrass and blues - hence the letters on the awning, CBGB & OMFUG.",
-      "Within months it was the stage of the first punk wave: Television, the Ramones, Patti Smith, Blondie, Talking Heads.",
+      // Search pages, 25 Dec 2026: the two-line answer first ("what does cbgb stand for", "cbgbs new york").
+      "CBGB was a music club at 315 Bowery in New York, open from 10 December 1973 to 15 October 2006; CBGB & OMFUG, the letters on its awning, stand for Country, BlueGrass, Blues and Other Music For Uplifting Gourmandizers.",
+      "Hilly Kristal opened it for that music, but within months it was the stage of the first punk wave: Television, the Ramones, Patti Smith, Blondie, Talking Heads.",
     ],
     quote: {
       who: "Tish & Snooky",
