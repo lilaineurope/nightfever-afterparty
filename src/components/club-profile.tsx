@@ -46,9 +46,11 @@ export function ClubProfileSections({ c, name, slug, night, storyInHead, wall, s
       {/* Balanced columns (baseline, Lisa 14 Dec 2026): beside On the list, a longer story keeps at least 3 lines and
           folds the rest behind "+ N more". */}
       <LevelList as="ol" className="mt-4 space-y-3 border-l-2 border-pink/50 pl-5" moreClass="level-more mt-2" minRows={3}>
-        {c.timeline.map(([y, t], i) => (
+        {c.timeline.map(([y, t, src], i) => (
           <li key={i} className="text-sm">
             <span className="font-semibold">{y}</span> · <span className="text-[#333]"><EntityText text={t} self={name} story /></span>
+            {/* SEO fix 1 (Lisa, 21 Dec 2026): where the fact comes from, plain text, never a link. */}
+            {src && <span className="block text-xs text-[#555]">Source: {src}</span>}
           </li>
         ))}
       </LevelList>

@@ -142,7 +142,8 @@ export type ClubProfile = {
   city?: string;
   country?: string;
   story: string;
-  timeline: [string, string][];
+  /** [when, what, source?] - SEO fix 1 (Lisa, 21 Dec 2026): a dated fact names its outside source, shown "Source: ...". */
+  timeline: [string, string, string?][];
   stage: string[]; // bands and people of its stage (A–Z names)
   rooms: string[]; // the clubs around it (A–Z names)
   said: MemoriamQuote[];
@@ -232,27 +233,45 @@ export const CLUB_PROFILES: Record<string, ClubProfile> = {
     aka: "CBGB & OMFUG",
     story:
       "Hilly Kristal opened it on the Bowery for country, bluegrass and blues - hence the letters on the awning, CBGB & OMFUG, \"Other Music For Uplifting Gourmandizers\". Within months it was the stage of the first punk wave. For the guests it was the rock club of downtown: the place to see a band before the night moved on to the Mudd Club.",
+    // Search pages, 25 Dec 2026 (SEO fix 1, Search Console 17-23 Dec: /explore/cbgb the most seen page, "cbgbs new york",
+    // "cbgb", "cbgb music", "what does cbgb stand for"): every dated row names one outside source. Facts: Wikipedia "CBGB",
+    // "Ramones", "Talking Heads", "Hilly Kristal" and the sources they cite (checked 25 Dec 2026).
     timeline: [
-      ["Dec 1973", "Hilly Kristal opens CBGB & OMFUG at 315 Bowery"],
-      ["1974", "Television starts playing in the spring; the Ramones and Blondie (still called Angel and the Snake) arrive in August"],
-      ["1975", "The Patti Smith Group plays its first CBGB shows"],
-      ["1976", "Live at CBGB's, the first record of the scene, comes out"],
-      ["1977", "The Damned play, the first British punk band in America"],
-      ["1980s", "Sunday hardcore matinees take over the afternoons"],
-      ["15 Oct 2006", "CBGB closes with a Patti Smith set"],
+      ["10 Dec 1973", "Hilly Kristal and Karen Kristal open CBGB & OMFUG at 315 Bowery, on the ground floor of the old Palace Lodging House - Country, BlueGrass, Blues and Other Music For Uplifting Gourmandizers; Karen draws the logo", "Wikipedia, CBGB (citing Q magazine, 2002, and amNewYork, 5 Jun 2014)"],
+      ["Spring 1974", "Richard Hell and Tom Verlaine talk Hilly into a Sunday-night slot for Television - the booking that starts CBGB's punk era", "Daniel Kane, Contemporary Literature, vol. 52, 2011"],
+      ["14 Apr 1974", "Patti Smith and Lenny Kaye are in the audience at Television's third gig", "Wikipedia, CBGB"],
+      ["16 Aug 1974", "The Ramones play CBGB for the first time; Angel and the Snake, soon renamed Blondie, arrive the same month", "Wikipedia, Ramones and CBGB"],
+      ["14 Feb 1975", "The Patti Smith Group plays its first CBGB show", "Wikipedia, CBGB"],
+      ["5 Jun 1975", "Talking Heads play their first gig, opening for the Ramones", "Rock and Roll Hall of Fame (via Wikipedia, Talking Heads)"],
+      ["1975-76", "Pat Ivers and Metropolis Video film shows on its stage; from 1977 she and Emily Armstrong go on as GoNightclubbing, and the tapes are now at NYU's Fales Library", "NYU Fales Library, Nightclubbing Archive (MSS 305) finding aid"],
+      ["1976", "Atlantic releases Live at CBGB's, an album of the bands of its stage - Mink DeVille, the Shirts and more", "AllMusic, Live at CBGB's (Atlantic, 1976)"],
+      ["Apr 1977", "The Damned play, the first British punk band in America", "HuffPost, Binky Philips, 2 Nov 2010"],
+      ["1980s", "Sunday hardcore matinees take over the afternoons", "Wikipedia, CBGB"],
+      ["Aug 2005", "A judge rules that CBGB does not owe its landlord, the Bowery Residents' Committee, $90,000 in back rent", "MTV News, Chris Harris, 10 Aug 2005"],
+      ["Jul 2006", "Hilly Kristal and the landlord agree that CBGB will leave the Bowery", "Billboard, 6 Jul 2006"],
+      ["15 Oct 2006", "CBGB closes with Patti Smith: three and a half hours on stage, live on Sirius radio, ending with Elegie", "Yahoo Music, Oct 2006 (via Wikipedia, CBGB); CNN, 16 Oct 2006"],
+      ["28 Aug 2007", "Hilly Kristal dies, aged 75", "Wikipedia, Hilly Kristal"],
+      ["Apr 2008", "John Varvatos opens a clothes shop in the old club room at 315 Bowery", "Racked, Apr 2008; The Washington Post, 2 Nov 2007"],
+      ["20 Feb 2013", "315 Bowery joins the National Register of Historic Places, as part of the Bowery Historic District", "National Park Service, National Register registration form, The Bowery Historic District"],
+      ["11 Oct 2013", "The film CBGB comes out, with Alan Rickman as Hilly Kristal", "Variety, Scott Foundas, 15 Oct 2013"],
+      ["Dec 2016", "The awning that hung over the door when it closed sells at auction for $30,000", "Rolling Stone, Jon Blistein, 14 Dec 2016"],
     ],
     stage: ["Hilly Kristal", "Television", "Patti Smith", "Ramones", "Blondie", "Talking Heads", "Debbie Harry", "Richard Hell", "James Chance and the Contortions", "The Sic F*cks", "Jayne County", "Tish & Snooky", "Lance Loud"],
     rooms: ["Max's Kansas City", "Club 82", "Mudd Club"],
     said: [
       { episode: "s02e11", who: "Richard Boch", time: "00:07:42", quote: "I had been coming into the city to go to shows at CBGB, to see Television and Talking Heads and Ramones and Patti Smith." },
       { episode: "s05e10", who: "Tish & Snooky", time: "00:35:04", quote: "We were hanging out at Max's first... then CBGB. CBGB became the real haunt of almost everyone." },
-      { episode: "s02e11", who: "Richard Boch", time: "00:12:26", quote: "CBGB's really was a place to go to see a band, as Max's was." },
+      { episode: "s01e10", who: "Joey Arias", time: "00:15:55", context: "His first week in New York", quote: "The first week I met Debbie Harry. Blondie wasn't even signed yet. They were doing this thing at CBGB's for a German TV show. And we're sitting there, and the Ramones and people gave me this look like, who was I? Because I was new to New York." },
       { episode: "s04e10", who: "Ann Magnuson", time: "00:07:27", quote: "Went straight to CBGB's. It was too crowded, so we couldn't get in." },
-      { episode: "s04e10", who: "Ann Magnuson", time: "00:20:36", quote: "I got to New York and through this boyfriend I had, Peter Smith, I met a whole group of people, and he was quite the night crawler. And we went to Max's Kansas City and CBGB all the time." },
+      { episode: "s03e05", who: "Cherry Vanilla", time: "01:06:14", context: "Was everybody at CBGB's in it together?", quote: "It wasn't as political and it wasn't as serious, and it was a pose and we knew it... I remember Debbie Harry, for instance. She's the only one who had a car, so she carried people's amps for them in her car." },
       { episode: "s06e03", who: "Johnny Dynell", time: "00:31:18", quote: "Alan Vega from Suicide was like, no, you got to be in a band, everyone's in a band. I didn't play any instruments or anything like that. He took me to a pawn shop, I bought a bass, and I was in a punk band and I was playing at CBGBs and Max's." },
+      { episode: "s05e08", who: "April Palmieri", time: "00:20:31", context: "The B-52s on their first tour", quote: "They go, we gotta see this band, we gotta see the B-52s. And they were all at CBGB... A dozen people in the house. And it was amazing." },
+      { episode: "s03e10", who: "Miss Guy", time: "00:44:17", context: "Debbie Harry and the Toilet Boys", quote: "She came to see us at CB's, opening for somebody... We were done playing and it was packed. And she said to me, I'm gonna sneak out, I just came to see you guys. And I was like, oh my gosh, she really likes it." },
+      { episode: "s05e08", who: "James St. James", time: "00:37:25", quote: "Blondie was sort of interesting, 'cause they were able to play Studio 54 and CBGBs. They could straddle both worlds in a way that a lot of people couldn't." },
+      { episode: "s02e11", who: "Richard Boch", time: "00:12:26", quote: "CBGB's really was a place to go to see a band, as Max's was." },
+      { episode: "s04e10", who: "Ann Magnuson", time: "00:20:36", quote: "I got to New York and through this boyfriend I had, Peter Smith, I met a whole group of people, and he was quite the night crawler. And we went to Max's Kansas City and CBGB all the time." },
       { episode: "s05e10", who: "Tish & Snooky", time: "00:36:13", quote: "On Bleecker, right down the block from CBGB, it was this Yippie building, Yippie headquarters. It was totally hippies and Yippies, and there were signs on the wall saying, well, you could crash here for three days..." },
       { episode: "s03e01", who: "Patricia Field", time: "00:13:35", context: "Was she a CBGB girl?", quote: "CBGB's, I don't think so. I wasn't aesthetically in that zone, rock and roll. I was more fashion, jazz." },
-      { episode: "s05e08", who: "April Palmieri", time: "00:20:31", context: "The B-52s on their first tour", quote: "They go, we gotta see this band, we gotta see the B-52s. And they were all at CBGB... A dozen people in the house. And it was amazing." },
       { episode: "s04e10", who: "Ann Magnuson", time: "00:24:10", quote: "Tony Pastor's vaudeville house had just been down the street from CBGB... And he says, well, I want to do this vaudeville show with punk rock acts. And I said, that's great. Let me be part of it. Let me be the director." },
       { episode: "s02e11", who: "Richard Boch", time: "00:31:34", quote: "William S. Burroughs had been playing out at CBGBs, like he's a band - doing shows at CBGBs, doing readings." },
     ],
