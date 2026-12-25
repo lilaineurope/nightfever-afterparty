@@ -28,7 +28,7 @@ export const episodeQuotes: Record<string, EpisodeQuote> = {
   s04e04: { quote: "Glitter is still a valid option. Glitter looks amazingly expensive in the lights.", time: "00:09:56" }, // Zaldy
   s02e01: { quote: "Dorothy clicked her heels three times and ended up in Kansas. I clicked my heels three times and ended up on Christopher Street.", time: "00:11:50" }, // Michelle Visage
   s01e06: { quote: "Punk gave me my skeleton and the club kids gave me my flesh.", time: "00:09:20" }, // Waltpaper
-  s02e05: { quote: "I remember taking the D train over the Williamsburg Bridge, and the city would be all lit up like a Versace dress.", time: "00:03:51" }, // Connie Fleming
+  s02e05: { quote: "I remember taking the D train, and the D train would go over the Williamsburg Bridge, and the city would be all lit up like a Versace dress.", time: "00:03:51" }, // Connie Fleming
   s05e01: { quote: "I'm up for it. Always up. Always say yes to everything, gentlemen.", time: "00:29:10" }, // Nell Campbell
   s03e10: { quote: "For me, music magazines were my lifesaver my whole life. I would save my allowance to buy every new rock magazine.", time: "00:14:41" }, // Miss Guy
   s01e08: { quote: "We didn't know that our stone that we threw into the lake would ripple out so far. It was a gift.", time: "00:42:20" }, // Luis "Xtravaganza" Camacho

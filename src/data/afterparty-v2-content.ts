@@ -1564,7 +1564,7 @@ export const AP2_CONTENT: Record<string, Ap2Content> = {
       "She brought London's young designers to the Roxy, opened a store on Thompson Street and moved into the Chelsea, where she still lives.",
       "Her nights at Savage, Bentley's and the Copacabana brought drag, house music and the club kids together.",
       "When AIDS took half her address book she started the Love Ball, and the Museum at FIT later showed 128 of her looks.",
-      "In the AFTERPARTY Fenton calls her the Energizer Bunny of the night.",
+      "At the end of the episode Fenton says she has kept going, going, going like the Energizer Bunny.",
     ],
     quoteOn: "on life at the Chelsea",
     wear: ["sequin black", "pearl brows", "turquoise pendant", "sheer black mesh", "nude lip"],
@@ -1820,7 +1820,7 @@ export const AP2_CONTENT: Record<string, Ap2Content> = {
     intro: [
       "Connie Fleming was born in Jamaica and grew up in Brooklyn, where the city was right within reach and so far away.",
       "At 17 she found her tribe at Boy Bar, first as a fawn and then on its stage, with International Chrysis as her mentor.",
-      "Steven Meisel spotted her at the Patricia Field ball, and she walked for Thierry Mugler in Mr. Pearl's red cowgirl look.",
+      "Steven Meisel spotted her at the Patricia Field ball, and she walked for Thierry Mugler in the red cowgirl look first meant for Naomi Campbell, fitted at Mr. Pearl's.",
       "She became New York's toughest door, from the Limelight to Be Yourself and Le Bain.",
       "In the AFTERPARTY she and James go back through his diaries of their nights at Area, the Limelight and Robots.",
     ],
@@ -1915,7 +1915,7 @@ export const AP2_CONTENT: Record<string, Ap2Content> = {
       },
       {
         when: "Mugler",
-        text: "Stomps the runway in Mr. Pearl's red bugle-bead cowgirl look",
+        text: "Stomps the runway in Mugler's red bugle-bead cowgirl look, fitted at Mr. Pearl's",
         time: "00:30:04",
       },
       {
