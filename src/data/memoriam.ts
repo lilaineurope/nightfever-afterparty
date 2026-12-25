@@ -1211,21 +1211,31 @@ export const MEMORIAM: Record<string, Memoriam> = {
     born: "1952",
     died: "1991",
     diedLine: "Died 7 June 1991 in New York, aged 39",
+    // SEO fix 1 (Lisa, 21 Dec 2026, "All five top fixes"; search pages 24 Dec 2026: "haoui montaug" fell from 229 impressions
+    // at position 5.3 (6-13 Dec) to 2 a week after the core update): a two-line answer first, then dated facts with one
+    // outside source each. Interview Magazine oral history (Christopher Blackmon, 21 Aug 2024): his sister Carrie Goteiner
+    // (East Flatbush, Boston University, England in the 70s, back on the Bowery in 1981), Daniel Minahan (Bonds), Ernie Glam
+    // (May 1984), Cathy Underhill (I Don't Know), Eric Goode (Palladium door with Sally Randall), photo caption Oct 1986.
+    // NYT obituary 12 Jun 1991 + NYT T Magazine 17 Apr 2018 + Billboard 30 May 1992 read through the Wikipedia article's
+    // references (24 Dec 2026). Left out on purpose (care rules): how he died; the page keeps the date and his age.
     story:
-      "The doorman everyone wanted to know, at Hurrah, the Mudd Club, Danceteria, Studio 54 and Palladium. His roving cabaret No Entiendes gave early stages to Madonna and the Beastie Boys. It began as a show called I Don't Know at the Peppermint Lounge, came back as No Entiendes at Danceteria, and later played the Palladium with the DJ Anita Sarko as his co-host.",
+      "Haoui Montaug (1952–1991) was the New York doorman everyone wanted to know, at Hurrah, the Mudd Club, Danceteria, Studio 54 and Palladium, and the host of No Entiendes, the roving cabaret that gave early stages to Madonna and the Beastie Boys. He died in June 1991, aged 39. He grew up in East Flatbush, studied early childhood education at Boston University, lived in England for a while in the 1970s and moved onto the Bowery in 1981. The cabaret began as a show called I Don't Know at the Peppermint Lounge, came back as No Entiendes at Danceteria, and later played the Palladium with the DJ Anita Sarko as his co-host. He wrote for Details, Paper and I.D., and when he died he was panel director of the New Music Seminar. On Night Fever, James St. James puts him at number one of the great door people, Trey Speegle remembers him as his first New York boyfriend, and Sally Randall as one of her closest friends.",
     timeline: [
-      ["1952", "Born in East Flatbush, Brooklyn"],
-      ["1980s", "On the door at Hurrah, the Mudd Club and Danceteria"],
-      // Search pages, 21 Dec 2026 (Bing: three searches for his "No Entiendes" cabaret at positions 3-6). Interview Magazine,
-      // "At Night Was When We Lived" (Underhill: I Don't Know at the Peppermint Lounge, relaunched at Danceteria; photo
-      // caption: Haoui and Anita Sarko on stage at No Entiendes, Palladium, October 1986); Wikipedia "Everybody" (first sung live 18 Dec 1982).
-      ["1980s", "Hosts I Don't Know at the Peppermint Lounge, the forerunner of No Entiendes"],
-      ["1980s", "Relaunches the cabaret as No Entiendes at Danceteria"],
-      ["1982", "On 18 December Madonna sings Everybody live for the first time, at No Entiendes at Danceteria"],
-      ["1986", "No Entiendes at the Palladium, on stage with Anita Sarko"],
-      ["1980s", "Doorman at Studio 54 and Palladium, later the Paradise Garage and the Tunnel"],
-      ["1980s", "Writes for Details and Paper, and turns up in Downtown 81 and Krush Groove"],
-      ["1991", "Panel director of the New Music Seminar. Dies in June, aged 39"],
+      ["6 Mar 1952", "Born in East Flatbush, Brooklyn", undefined, "The New York Times, T Magazine, \"Those We Lost to the AIDS Epidemic\", 17 Apr 2018; Interview Magazine, 21 Aug 2024"],
+      ["1970s", "Studies early childhood education at Boston University, then travels through Europe and lives in England for a while", undefined, "Interview Magazine, \"At Night Was When We Lived\", Christopher Blackmon, 21 Aug 2024 (his sister Carrie Goteiner)"],
+      ["1981", "Back in New York, moves onto the Bowery and works the VIP door at Bonds International Casino in Times Square", undefined, "Interview Magazine, 21 Aug 2024 (Carrie Goteiner, Daniel Minahan)"],
+      ["1980s", "On the door at Hurrah, the Mudd Club and Danceteria", undefined, "The New York Times, \"Haoui Montaug; Disco Doorman, 39\", 12 Jun 1991 (via Wikipedia)"],
+      // Search pages, 21 Dec 2026 (Bing: three searches for his "No Entiendes" cabaret at positions 3-6).
+      ["1980s", "Hosts I Don't Know at the Peppermint Lounge, the forerunner of No Entiendes", undefined, "Interview Magazine, 21 Aug 2024 (Cathy Underhill)"],
+      ["1980s", "Relaunches the cabaret as No Entiendes at Danceteria", undefined, "Interview Magazine, 21 Aug 2024 (Cathy Underhill)"],
+      ["18 Dec 1982", "Madonna sings Everybody live for the first time, at No Entiendes at Danceteria", undefined, "Wikipedia, Everybody (Madonna song), citing Katz and Kott (2018)"],
+      ["May 1984", "Ernie Glam, just moved to New York, meets him at Danceteria", undefined, "Interview Magazine, 21 Aug 2024 (Ernie Glam)"],
+      ["1985", "On the door of the new Palladium with Sally Randall", undefined, "Interview Magazine, 21 Aug 2024 (Eric Goode)"],
+      ["Oct 1986", "No Entiendes at the Palladium, on stage with Anita Sarko", undefined, "Interview Magazine, 21 Aug 2024 (photo caption)"],
+      ["1980s", "Turns up in the films Downtown 81, Krush Groove (1985) and Cookie (1989), and writes for Details, Paper and I.D.", undefined, "The New York Times, \"Haoui Montaug; Disco Doorman, 39\", 12 Jun 1991 (via Wikipedia)"],
+      ["Late 1980s", "On the door at the Paradise Garage and the Tunnel", undefined, "Billboard, Thom Duffy, 30 May 1992 (via Wikipedia)"],
+      ["7 Jun 1991", "Dies in New York, aged 39, panel director of the New Music Seminar", undefined, "The New York Times, \"Haoui Montaug; Disco Doorman, 39\", 12 Jun 1991 (via Wikipedia)"],
+      ["1992", "The New Music Seminar starts the Haoui Montaug New Music Awards in his honour", undefined, "Billboard, Thom Duffy, 30 May 1992 (via Wikipedia)"],
     ],
     liftedUp: ["Madonna", "Beastie Boys", "Michael Schmidt"],
     rooms: ["Hurrah", "Mudd Club", "Danceteria", "No Entiendes", "Studio 54", "Palladium", "Paradise Garage", "Tunnel"],
@@ -1237,7 +1247,12 @@ export const MEMORIAM: Record<string, Memoriam> = {
       { episode: "s06e01", who: "James St. James", time: "00:20:13", context: "James's dream dinner party", quote: "It would be Divine, Martha Graham, Andy Warhol, Philip Glass and Haoui Montaug. How did I even know who Haoui Montaug was?" },
       // Lisa, 27 Nov 2026 ("all" - fuller quotes for the top-searched pages), from the episode transcripts on her Mac.
       { episode: "s06e07", who: "Sally Randall", time: "00:12:52", context: "James asks Sally about working the Palladium door with Haoui", quote: "I adored it. As for working with him, he ended up becoming one of my closest friends. He was very inspirational too, and could be a real Jewish mother. He had his Jewish mother moments, especially when Jorge and I would come up with some ridiculous idea, like we come up with the celebrity cookbook, and how he just laughed and he was like, seriously, do you know how to do it?" },
-      { episode: "s06e06", who: "Lincoln Palsgrove IV", time: "00:15:20", context: "James has just named Haoui his number one door person; here he asks Lincoln if Haoui eased his way into clubs like Palladium", quote: "For sure, for sure. I think once Haoui recognized that I was friends with Jennifer, that made it a shoo-in." },
+      { episode: "s06e06", who: "Lincoln Palsgrove IV", time: "00:15:20", context: "James asks Lincoln if Haoui eased his way into clubs like Palladium", quote: "For sure, for sure. I think once Haoui recognized that I was friends with Jennifer, that made it a shoo-in." },
+      // Search pages, 24 Dec 2026 (SEO fix 1: more of the guests' own time-coded words), from the episode transcripts.
+      // S4E7 00:07:55 is Trey answering (the transcript labels the turn Randy, as at 00:06:56).
+      { episode: "s06e06", who: "Lincoln Palsgrove IV", time: "00:02:37", context: "James names Haoui number one on his list of the greatest door people", quote: "Palladium. He was scary, but he was fabulous." },
+      { episode: "s04e07", who: "Trey Speegle", time: "00:07:55", context: "Randy asks how Trey met his first New York boyfriend", quote: "He was like a super charming person. He was such a charming, interesting person." },
+      { episode: "s06e07", who: "Sally Randall", time: "00:27:34", context: "Who played whom in Sally's Jesus Christ Superstar", quote: "Well, Haoui was Pontius Pilate. Michael was Simon Zealotes. Dean Johnson was Herod." },
     ],
     // "On film" (daily search pages, 28 Nov 2026).
     videos: [
