@@ -107,6 +107,8 @@ import pyrSlideFrontFeb2011 from "@/assets/club-slides/pyramid-club-front-feb-20
 import mcSlideBuildingMar2008 from "@/assets/club-slides/mudd-club-77-white-street-mar-2008.webp";
 import mcSlidePlaqueMar2008 from "@/assets/club-slides/mudd-club-creative-time-plaque-mar-2008.webp";
 import mcSlideCornerJul2012 from "@/assets/club-slides/mudd-club-corner-jul-2012.webp";
+import xnSlideFacade2021 from "@/assets/club-slides/xenon-henry-millers-facade-2021.webp";
+import xnSlideAuditorium1918 from "@/assets/club-slides/xenon-henry-millers-auditorium-1918.webp";
 // La Palace de Beauté (13 Dec 2026): no free photo from inside the club exists - the building, 860 Broadway, over the years.
 import palSlideNov2026 from "@/assets/club-slides/la-palace-de-beaute-860-broadway-nov-2026.webp";
 import palSlideStreet2017 from "@/assets/club-slides/la-palace-de-beaute-street-level-oct-2017.webp";
@@ -1212,6 +1214,23 @@ export const CLUB_SLIDESHOWS: Record<string, ClubSlide[]> = {
       caption: "The club's old corner, 77 White Street, 2012",
       credit: "Wickkey, CC BY-SA 3.0",
       href: "https://commons.wikimedia.org/wiki/File:Facciata_del_Mudd_Club_@_NYC.jpg",
+    },
+  ],
+  // Xenon (daily build-out 25 Dec 2026): no free photo from the club's years; the building before and after.
+  xenon: [
+    {
+      src: xnSlideAuditorium1918,
+      alt: "The empty auditorium of Henry Miller's Theatre in 1918: rows of seats, boxes and the stage",
+      caption: "Henry Miller's Theatre in 1918 - the room that became Xenon's dance floor sixty years later",
+      credit: "Architectural Record, August 1918, public domain",
+      href: "https://commons.wikimedia.org/wiki/File:AR-1918-08_p24.jpg",
+    },
+    {
+      src: xnSlideFacade2021,
+      alt: "The red brick front of the old Henry Miller's Theatre on West 43rd Street, now the Stephen Sondheim Theatre",
+      caption: "124 West 43rd Street, where Xenon was, 2021 - now the Stephen Sondheim Theatre",
+      credit: "Epicgenius, CC BY-SA 4.0",
+      href: "https://commons.wikimedia.org/wiki/File:W_43_St_Sep_2021_01.jpg",
     },
   ],
 };

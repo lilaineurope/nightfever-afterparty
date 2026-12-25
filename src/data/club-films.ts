@@ -9,6 +9,55 @@ export type ClubFilms = {
 };
 
 export const CLUB_FILMS: Record<string, ClubFilms> = {
+  // Hurrah (daily build-out 25 Dec 2026, Lisa "yes" to the suggested picks): Merrill Aldighieri was Hurrah's own video
+  // jockey in 1980-81 and filmed the bands with the house camera; her tapes are on her channel VJ#1. The rest are fans' and
+  // bands' uploads of shows at Hurrah. Held back: a second copy of the Cure show and six uploads that may be sound only.
+  hurrah: {
+    footage: [
+      { id: "kXUsvpcChP4", title: "Hurrah highlights - Merrill Aldighieri, the club's video jockey, 1980-81" },
+      { id: "5TrP7L62awM", title: "Hurrah - entrance study, Merrill Aldighieri" },
+      { id: "jPmEqAdOpmQ", title: "Nelson George: follow the sound - 36 West 62nd Street, aka Hurrah" },
+    ],
+    group: {
+      heading: "Filmed at Hurrah",
+      sub: "tapes from the club's stage",
+      note: "Bands on Hurrah's stage, 1978-81, most of them filmed by Merrill Aldighieri, the club's own video jockey: New Order, the Cure, Gang of Four, Suicide, the Go-Go's, Klaus Nomi and more.",
+      clips: [
+        { id: "ATojIEeyLUc", title: "Klaus Nomi - Keys of Life, Hurrah 1979", who: ["Klaus Nomi"] },
+        { id: "DNgQ9OTG61E", title: "Klaus Nomi - Samson and Delilah aria, live at Hurrah 1979", who: ["Klaus Nomi"] },
+        { id: "7S1LijhiJs4", title: "New Order - Dreams Never End, live at Hurrah, Sept 1980 - Merrill Aldighieri" },
+        { id: "hRHUZ0Fxv6Q", title: "The Cure - live at Hurrah, 15 April 1980 (pro-shot, Charles Libin and Paul Cameron)" },
+        { id: "sJw0PPvWW_w", title: "Gang of Four - live at Hurrah - Merrill Aldighieri" },
+        { id: "BtUS_wcrafc", title: "Psychedelic Furs - live at Hurrah - Merrill Aldighieri", who: ["The Psychedelic Furs"] },
+        { id: "zaJ8_HMbumI", title: "Bauhaus - live at Hurrah (excerpt) - Merrill Aldighieri", who: ["Bauhaus"] },
+        { id: "5muUpJKBoFc", title: "Suicide (Alan Vega, Martin Rev) - Ghost Rider, live at Hurrah - Merrill Aldighieri", who: ["Suicide"] },
+        { id: "4vCckRlT40Y", title: "Bush Tetras - live at Hurrah, 30 Jan 1981 - Merrill Aldighieri" },
+        { id: "S57KVof5wiU", title: "The Go-Go's - How Much More, live at Hurrah, 3 Oct 1980 - Merrill Aldighieri" },
+        { id: "E9LGdE_NBlA", title: "Defunkt - Make Them Dance, live at Hurrah, 7 Feb 1981 - Merrill Aldighieri" },
+        { id: "HcdfOiJBp7o", title: "Dexys Midnight Runners - live at Hurrah - Merrill Aldighieri", who: ["Dexys Midnight Runners"] },
+        { id: "YXsuuPzcXeE", title: "Mission of Burma - live at Hurrah - Merrill Aldighieri", who: ["Mission of Burma"] },
+        { id: "UaWDGoMxgP0", title: "Liquid Liquid - live at Hurrah 1980 - Merrill Aldighieri" },
+        { id: "qbWM4T1EWyU", title: "The Raybeats with George Scott - live at Hurrah - Merrill Aldighieri" },
+        { id: "IHCEb1jluvM", title: "The Fleshtones - live at Hurrah 1980 - Merrill Aldighieri" },
+        { id: "a9KbdTW7upw", title: "The Feelies - Forces at Work, live at Hurrah - Merrill Aldighieri" },
+        { id: "zJsj6vIO-qY", title: "Sun Ra - live at Hurrah - Merrill Aldighieri" },
+        { id: "el-JKt34WTM", title: "A Certain Ratio - live at Hurrah - Merrill Aldighieri" },
+        { id: "Bi26s4ajIIQ", title: "XEX - live at Hurrah - Merrill Aldighieri" },
+        { id: "ZI_PqyDs3Rk", title: "The Dance - She Likes to Beat, live at Hurrah - Merrill Aldighieri" },
+        { id: "8QVaPuWzI6I", title: "The Bongos - live at Hurrah - Merrill Aldighieri" },
+        { id: "fz4bRTB40XQ", title: "Minny Pops - live at Hurrah 1980 - Merrill Aldighieri" },
+        { id: "zYuYIfiTVCE", title: "Yellow Magic Orchestra - complete Hurrah show 1979" },
+        { id: "bWdgd8R9Ohc", title: "Young Marble Giants - live at Hurrah (full set)" },
+        { id: "U4LHT3HOyGk", title: "The Flashcubes - Hurrah, 19 Feb 1980" },
+        { id: "2XaPwVqroJ8", title: "Tina Peel - Hurrah 1978" },
+      ],
+    },
+  },
+  // Xenon (daily build-out 25 Dec 2026, with Hurrah): Nelson George's walk past the old Henry Miller's Theatre. The club's
+  // night (club-nights.ts) already holds the opening-night and 1979 tapes; this joins them under On film.
+  xenon: {
+    footage: [{ id: "guFHSBcSPd8", title: "Nelson George: follow the sound - Xenon and the Diplomat hotel" }],
+  },
   // Red Zone (daily build-out 20 Dec 2026, Lisa "use all"): the one tape found from inside the club, Nelson Sullivan's
   // night there with James St. James as a clown. The same tape sits in La Palace de Beauté's group box, from the group's set.
   "red-zone": {

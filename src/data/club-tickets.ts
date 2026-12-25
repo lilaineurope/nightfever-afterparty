@@ -399,6 +399,14 @@ import roxyVh12000 from "@/assets/club-tickets/roxy-vh1-fashion-awards-after-par
 import rzAdventuresBack from "@/assets/club-tickets/red-zone-adventures-back-1989.webp";
 import sfPrideFront from "@/assets/club-tickets/sound-factory-pride-weekend-1994-front.webp";
 import sfPrideBack from "@/assets/club-tickets/sound-factory-pride-weekend-1994-back.webp";
+import hurrahCardBack from "@/assets/club-tickets/hurrah-complimentary-card-back.webp";
+import hurrahEightEyedSpy from "@/assets/club-tickets/hurrah-eight-eyed-spy-1980.webp";
+import hurrahLastMen from "@/assets/club-tickets/hurrah-last-men-1978.webp";
+import xenonCardBack from "@/assets/club-tickets/xenon-membership-card-back.webp";
+import xenonItalianEvening from "@/assets/club-tickets/xenon-italian-evening-1980.webp";
+import xenonLeatherLace from "@/assets/club-tickets/xenon-leather-and-lace-1983.webp";
+import xenonFiorucciInside from "@/assets/club-tickets/xenon-fiorucci-1982-inside.webp";
+import xenonFiorucciBack from "@/assets/club-tickets/xenon-fiorucci-1982-back.webp";
 import rzAdventuresFront from "@/assets/club-tickets/red-zone-adventures-front-1989.webp";
 import robotsSatFront from "@/assets/club-tickets/robots-afterhours-saturdays-front.webp";
 import robotsSatBack from "@/assets/club-tickets/robots-afterhours-saturdays-back.webp";
@@ -4398,6 +4406,80 @@ export const MORE_PIECES: Record<string, ClubTicket[]> = {
       alt: "The back of the invitation: the Save the Robots microphone logo and Swingin' Wednesdays, with a drawing of the band",
       credit: "James White's Sardonic Sincopators at Save the Robots, invitation (back), 1986 - Gallery 98",
       href: "https://gallery98.org/2010/james-whites-sardonic-sincopators/",
+    },
+  ],
+  // Hurrah (daily build-out 25 Dec 2026, Lisa "yes" to the suggested picks): the other side of the entry card that is the
+  // club's ticket, Lydia Lunch's Eight Eyed Spy flyer for its Hurrah date and the Last Men poster (a dealer photo, credited).
+  // No free photo of the club, its door or a night there exists; Harvey Wang's 1980 building photo would need his OK.
+  hurrah: [
+    {
+      src: hurrahCardBack,
+      w: 800,
+      h: 806,
+      alt: "The back of the Hurrah entry card: Hurrah, 36 West 62nd Street, New York - Complimentary Card, Admit One Free - Guests: Regular Charge",
+      credit: "Hurrah complimentary entry card (back), c. 1980 - Gallery 98",
+      href: "https://gallery98.org/2019/hurrah-complimentary-entry-card-c-1980s/",
+    },
+    {
+      src: hurrahEightEyedSpy,
+      w: 604,
+      h: 800,
+      alt: "Flyer for Lydia Lunch's band Eight Eyed Spy: the five of them in black, with TR3: 3/6-7 and HURRAH'S: 3/26 written along the top",
+      credit: "Eight Eyed Spy flyer for TR3 and Hurrah, 1980, band photo Michael Halsband - Gallery 98",
+      href: "https://gallery98.org/2010/invitation-lydia-lunchs-eight-eyed-spy-show-c-1980s/",
+    },
+    {
+      src: hurrahLastMen,
+      w: 800,
+      h: 1112,
+      alt: "Hurrah poster in red script: Last Men, four photos of the band, Tuesday July 11 and Tuesday July 18, 10 PM, 36 West 62 Street",
+      credit: "Hurrah poster for Last Men, July 1978 - photo: Poster Museum (dealer listing)",
+      href: "https://postermuseum.com/products/h111722",
+    },
+  ],
+  // Xenon (daily build-out 25 Dec 2026, with Hurrah, Lisa "yes" to the suggested picks): Gallery 98's cards of the club's own
+  // not yet on the page - the back of the membership card, the 1980 earthquake benefit, Leather & Lace Night, and the inside
+  // and back of Fiorucci's Natural Feeling card (its front is a header piece). NIGHT magazine's Xenon issue left out (not the club's).
+  xenon: [
+    {
+      src: xenonCardBack,
+      w: 800,
+      h: 495,
+      alt: "The back of the Xenon membership card: Please admit the bearer of this card as a guest of Xenon, with lines for guest, date and signature",
+      credit: "Xenon membership card (back), c. 1980s - Gallery 98",
+      href: "https://gallery98.org/2019/xenon-membership-card-c-1980s/",
+    },
+    {
+      src: xenonItalianEvening,
+      w: 800,
+      h: 994,
+      alt: "Folded card for The Italian Evening at Xenon, a benefit for the victims of the 1980 earthquake in Italy: a black and white photo of two women in the rubble",
+      credit: "The Italian Evening, earthquake benefit card for Xenon, 1980 - Gallery 98",
+      href: "https://gallery98.org/2020/xenon-italian-earthquake-fundraiser-folded-card-1980/",
+    },
+    {
+      src: xenonLeatherLace,
+      w: 800,
+      h: 1169,
+      alt: "Typed invitation: Sensation welcomes the coming of fall with Leather & Lace Night at Xenon, 124 West 43rd St, Saturday evening, Nov. 5th, 10 p.m. - dress: hot leather",
+      credit: "Leather & Lace Night invitation, Xenon, 5 Nov 1983 - Gallery 98",
+      href: "https://gallery98.org/2023/leather-lace-night-invitation-card-xenon-1983/",
+    },
+    {
+      src: xenonFiorucciInside,
+      w: 800,
+      h: 607,
+      alt: "Inside Fiorucci's Natural Feeling in Summer card: a woman in a swimsuit, Celebrate that natural feeling at Xenon, Loredana Bertè live in concert with Platinum Hook",
+      credit: "Fiorucci, Natural Feeling in Summer card (inside), design Philip Monaghan, 1982 - Gallery 98",
+      href: "https://gallery98.org/2023/fiorucci-natural-feeling-in-summer-design-by-philip-monaghan-folded-card-xenon-1982/",
+    },
+    {
+      src: xenonFiorucciBack,
+      w: 800,
+      h: 1195,
+      alt: "The back of the Fiorucci card: rows of small drawn faces on yellow",
+      credit: "Fiorucci, Natural Feeling in Summer card (back), design Philip Monaghan, 1982 - Gallery 98",
+      href: "https://gallery98.org/2023/fiorucci-natural-feeling-in-summer-design-by-philip-monaghan-folded-card-xenon-1982/",
     },
   ],
   "sound-factory": [
