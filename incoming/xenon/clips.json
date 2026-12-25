@@ -1,0 +1,68 @@
+{
+  "club": "Xenon",
+  "checked": "2026-12-25 (oEmbed 200 for both; titles + descriptions read, not watched)",
+  "clips": [
+    {
+      "id": "xc01",
+      "youtube_id": "nYEaDPuNOIo",
+      "title": "1979 NYC XENON DISCO CLUB - DIVERSITY. PARTY SCENE. TRANS. GAY. STRAIGHT.",
+      "channel": "Historic Films Stock Footage Archive",
+      "upload_date": "2025-02-14",
+      "venue_evidence": "Title says 1979 NYC Xenon disco club; stock-footage archive (dated reels). Description only gives licensing contact.",
+      "embeddable": true,
+      "suggested_start_seconds": 0,
+      "who_on_stage": "crowd / dancers (not named)",
+      "flags": [
+        "stock footage: likely watermark/timecode; licensing via Historic Films for anything beyond the embed",
+        "not watched - check it is inside Xenon"
+      ]
+    },
+    {
+      "id": "xc02",
+      "youtube_id": "RNQjstPreJ4",
+      "title": "Xenon Nightclub New York Opening Party June 1978",
+      "channel": "The Fluid Druid",
+      "upload_date": "2023-11-25",
+      "venue_evidence": "Title: Xenon opening party June 1978; description quotes the NYT report of the opening night.",
+      "embeddable": true,
+      "suggested_start_seconds": 0,
+      "who_on_stage": "opening-night guests (not named in description)",
+      "flags": [
+        "41:42 long; uploader is not the rights holder (assumption)",
+        "not watched - may be a mix over stills; check before use"
+      ]
+    }
+  ],
+  "left_out": [
+    {
+      "youtube_id": "AJmDmAshlPs",
+      "title": "XENON NIGHTCLUB NYC",
+      "channel": "Loft Music",
+      "reason": "music channel, no description: probably a mix over photos - not verified as footage"
+    },
+    {
+      "youtube_id": "uaMv25e3ZXw",
+      "title": "Rare: 1979 'A NIGHT AT XENON' - Mixtape",
+      "channel": "RETRO NOISE LAB",
+      "reason": "mixtape, not footage"
+    },
+    {
+      "youtube_id": "hDXh6aei1Hc",
+      "title": "XENON nightclub.",
+      "channel": "Rory Farrell",
+      "reason": "a modern nightclub design presentation, not the NYC club"
+    },
+    {
+      "youtube_id": "6fSxJbbDs1A",
+      "title": "XENON LEGENDARY 80s clip serata",
+      "channel": "Simone cartaginese",
+      "reason": "Italian Xenon club, not NYC"
+    },
+    {
+      "youtube_id": "qblpVExSUuQ",
+      "title": "Top stylist says he was raped by Xenon nightclub owner",
+      "channel": "DailyMailTV",
+      "reason": "news item about an allegation - not for the page"
+    }
+  ]
+}

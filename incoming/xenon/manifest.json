@@ -1,0 +1,197 @@
+{
+  "club": "Xenon",
+  "slug": "xenon",
+  "checked": "2026-12-25",
+  "items": [
+    {
+      "id": "x01",
+      "file": "x01-membership-card-front.jpg",
+      "title": "XENON membership card, front (green, outline logo)",
+      "date": "c. 1980s",
+      "maker": "unknown (Xenon)",
+      "source_url": "https://gallery98.org/2019/xenon-membership-card-c-1980s/",
+      "licence": "Gallery 98 catalogue photo; not PD/CC",
+      "credit": "Gallery 98 (gallery98.org), original piece; link to https://gallery98.org/2019/xenon-membership-card-c-1980s/",
+      "suggested_use": "ticket",
+      "flags": [
+        "probably already on site as the ticket (src/assets/club-tickets/xenon.webp) - check",
+        "credit + link to Gallery 98"
+      ],
+      "size": "800x495",
+      "archive_original": "Clubs/Tickets and posters archive/Xenon/Daily build-out (25 Dec 2026)/xenon-g98-X1-membership-card-front.jpg"
+    },
+    {
+      "id": "x02",
+      "file": "x02-membership-card-back.jpg",
+      "title": "XENON membership card, back: 'Please admit the bearer of this card as a guest of Xenon'",
+      "date": "c. 1980s",
+      "maker": "unknown (Xenon)",
+      "source_url": "https://gallery98.org/2019/xenon-membership-card-c-1980s/",
+      "licence": "Gallery 98 catalogue photo; not PD/CC",
+      "credit": "Gallery 98 (gallery98.org), original piece; link to https://gallery98.org/2019/xenon-membership-card-c-1980s/",
+      "suggested_use": "posters wall",
+      "flags": [
+        "NEW: back of the card",
+        "credit + link to Gallery 98"
+      ],
+      "size": "800x495",
+      "archive_original": "Clubs/Tickets and posters archive/Xenon/Daily build-out (25 Dec 2026)/xenon-g98-X2-membership-card-back.jpg"
+    },
+    {
+      "id": "x03",
+      "file": "x03-everybody-hates-punk-poster-1978.jpg",
+      "title": "'Everybody Hates Punk' party poster, Tad Shaffer at Xenon, Sun 29 Oct 1978",
+      "date": "29 Oct 1978",
+      "maker": "Tad Shaffer (party presenter)",
+      "source_url": "https://gallery98.org/2019/xenon-everybody-hates-punk-tad-shaffer-poster-1978/",
+      "licence": "Gallery 98 catalogue photo; not PD/CC",
+      "credit": "Gallery 98 (gallery98.org), original piece; link to https://gallery98.org/2019/xenon-everybody-hates-punk-tad-shaffer-poster-1978/",
+      "suggested_use": "night tile Everybody Hates Punk (29 Oct 1978)",
+      "flags": [
+        "already in the site Library (art/xenon-everybody-hates-punk...)",
+        "reprints a Sid Vicious / Nancy Spungen news cutting (Spungen killed 12 Oct 1978) - sensitive",
+        "credit + link to Gallery 98"
+      ],
+      "size": "1133x1600",
+      "archive_original": "Clubs/Tickets and posters archive/Xenon/Daily build-out (25 Dec 2026)/xenon-g98-X3-everybody-hates-punk-poster-1978.jpg"
+    },
+    {
+      "id": "x04",
+      "file": "x04-italian-earthquake-benefit-card-1980.jpg",
+      "title": "'The Italian Evening' benefit for the 1980 Italian earthquake victims at Xenon, folded card",
+      "date": "1980 (Nov/Dec, after the 23 Nov 1980 Irpinia quake - assumption)",
+      "maker": "unknown; Leo Castelli honorary chairman (per Gallery 98)",
+      "source_url": "https://gallery98.org/2020/xenon-italian-earthquake-fundraiser-folded-card-1980/",
+      "licence": "Gallery 98 catalogue photo; not PD/CC",
+      "credit": "Gallery 98 (gallery98.org), original piece; link to https://gallery98.org/2020/xenon-italian-earthquake-fundraiser-folded-card-1980/",
+      "suggested_use": "night tile The Italian Evening (earthquake benefit, 1980)",
+      "flags": [
+        "image is the photo side (rubble); the Xenon text is inside - only one image on Gallery 98",
+        "credit + link to Gallery 98"
+      ],
+      "size": "1236x1536",
+      "archive_original": "Clubs/Tickets and posters archive/Xenon/Daily build-out (25 Dec 2026)/xenon-g98-X4-italian-earthquake-fundraiser-card-1980.jpg"
+    },
+    {
+      "id": "x05",
+      "file": "x05-night-magazine-xenon-special-nov-1978.jpg",
+      "title": "NIGHT Magazine Vol. 1 #3, 'Xenon Special', Nov 1978 (Stallone, Muhammad Ali on cover)",
+      "date": "Nov 1978",
+      "maker": "Anton Perich (publisher/photographer)",
+      "source_url": "https://gallery98.org/2021/night-magazine-anton-perich-volume-1-issue-3-1978/",
+      "licence": "Gallery 98 catalogue photo; not PD/CC; cover photos Anton Perich",
+      "credit": "Gallery 98 (gallery98.org), original piece; link to https://gallery98.org/2021/night-magazine-anton-perich-volume-1-issue-3-1978/; cover photos Anton Perich",
+      "suggested_use": "night photo",
+      "flags": [
+        "made by NIGHT magazine, not by the club - a Xenon issue",
+        "credit Anton Perich + Gallery 98"
+      ],
+      "size": "1161x1600",
+      "archive_original": "Clubs/Tickets and posters archive/Xenon/Daily build-out (25 Dec 2026)/xenon-g98-X5-night-magazine-xenon-special-1978.jpg"
+    },
+    {
+      "id": "x06",
+      "file": "x06-leather-and-lace-night-card-1983.jpg",
+      "title": "'Sensation' Leather & Lace Night at Xenon, Sat 5 Nov (1983) invitation",
+      "date": "5 Nov 1983",
+      "maker": "Sensation (promoter)",
+      "source_url": "https://gallery98.org/2023/leather-lace-night-invitation-card-xenon-1983/",
+      "licence": "Gallery 98 catalogue photo; not PD/CC",
+      "credit": "Gallery 98 (gallery98.org), original piece; link to https://gallery98.org/2023/leather-lace-night-invitation-card-xenon-1983/",
+      "suggested_use": "night tile Leather & Lace Night (5 Nov 1983)",
+      "flags": [
+        "text-only card",
+        "credit + link to Gallery 98"
+      ],
+      "size": "800x1169",
+      "archive_original": "Clubs/Tickets and posters archive/Xenon/Daily build-out (25 Dec 2026)/xenon-g98-X6-leather-and-lace-night-card-1983.jpg"
+    },
+    {
+      "id": "x07",
+      "file": "x07-fiorucci-natural-feeling-card-1982-front.jpg",
+      "title": "Fiorucci 'Natural Feeling in Summer' card, front (design Philip Monaghan)",
+      "date": "1982",
+      "maker": "Philip Monaghan for Fiorucci",
+      "source_url": "https://gallery98.org/2023/fiorucci-natural-feeling-in-summer-design-by-philip-monaghan-folded-card-xenon-1982/",
+      "licence": "Gallery 98 catalogue photo; not PD/CC",
+      "credit": "Gallery 98 (gallery98.org), original piece; link to https://gallery98.org/2023/fiorucci-natural-feeling-in-summer-design-by-philip-monaghan-folded-card-xenon-1982/; design Philip Monaghan for Fiorucci",
+      "suggested_use": "posters wall",
+      "flags": [
+        "already on site (club-heads/xenon-fiorucci-1982)",
+        "front does not name Xenon - the inside does",
+        "credit Philip Monaghan + Gallery 98"
+      ],
+      "size": "800x1240",
+      "archive_original": "Clubs/Tickets and posters archive/Xenon/Daily build-out (25 Dec 2026)/xenon-g98-X7-fiorucci-natural-feeling-card-1982-front.jpg"
+    },
+    {
+      "id": "x08",
+      "file": "x08-fiorucci-natural-feeling-card-1982-inside.jpg",
+      "title": "Fiorucci 'Natural Feeling in Summer' card, inside: party at Xenon, Loredana Berte live with Platinum Hook, host Leonardo Pastore, $15",
+      "date": "Tue 23 Mar 1982, 10:30 PM",
+      "maker": "Philip Monaghan for Fiorucci",
+      "source_url": "https://gallery98.org/2023/fiorucci-natural-feeling-in-summer-design-by-philip-monaghan-folded-card-xenon-1982/",
+      "licence": "Gallery 98 catalogue photo; not PD/CC",
+      "credit": "Gallery 98 (gallery98.org), original piece; link to https://gallery98.org/2023/fiorucci-natural-feeling-in-summer-design-by-philip-monaghan-folded-card-xenon-1982/; design Philip Monaghan for Fiorucci",
+      "suggested_use": "night tile Fiorucci Natural Feeling party (1982)",
+      "flags": [
+        "NEW: inside spread naming Xenon",
+        "bare legs / swimwear photo (mild)",
+        "credit Philip Monaghan + Gallery 98"
+      ],
+      "size": "800x607",
+      "archive_original": "Clubs/Tickets and posters archive/Xenon/Daily build-out (25 Dec 2026)/xenon-g98-X8-fiorucci-natural-feeling-card-1982-inside.jpg"
+    },
+    {
+      "id": "x09",
+      "file": "x09-fiorucci-natural-feeling-card-1982-back.jpg",
+      "title": "Fiorucci 'Natural Feeling in Summer' card, back (yellow face pattern)",
+      "date": "1982",
+      "maker": "Philip Monaghan for Fiorucci",
+      "source_url": "https://gallery98.org/2023/fiorucci-natural-feeling-in-summer-design-by-philip-monaghan-folded-card-xenon-1982/",
+      "licence": "Gallery 98 catalogue photo; not PD/CC",
+      "credit": "Gallery 98 (gallery98.org), original piece; link to https://gallery98.org/2023/fiorucci-natural-feeling-in-summer-design-by-philip-monaghan-folded-card-xenon-1982/; design Philip Monaghan for Fiorucci",
+      "suggested_use": "background of the Nights box",
+      "flags": [
+        "NEW",
+        "pattern only, does not name Xenon (part of the Xenon card)",
+        "credit Philip Monaghan + Gallery 98"
+      ],
+      "size": "800x1195",
+      "archive_original": "Clubs/Tickets and posters archive/Xenon/Daily build-out (25 Dec 2026)/xenon-g98-X9-fiorucci-natural-feeling-card-1982-back.jpg"
+    },
+    {
+      "id": "x10",
+      "file": "x10-henry-millers-theatre-facade-2021.jpg",
+      "title": "Henry Miller's Theatre facade, 124 West 43rd Street (now Stephen Sondheim Theatre) - the Xenon building",
+      "date": "14 Sep 2021",
+      "maker": "Epicgenius",
+      "source_url": "https://commons.wikimedia.org/wiki/File:W_43_St_Sep_2021_01.jpg",
+      "licence": "CC BY-SA 4.0",
+      "credit": "Epicgenius, CC BY-SA 4.0, via Wikimedia Commons",
+      "suggested_use": "background of the club header box",
+      "flags": [
+        "building today, not 1978-84",
+        "share-alike: credit 'Epicgenius, CC BY-SA 4.0, via Wikimedia Commons'"
+      ],
+      "size": "1600x1067",
+      "archive_original": "Clubs/Tickets and posters archive/Xenon/Daily build-out (25 Dec 2026)/xenon-commons-X10-henry-millers-theatre-facade-2021.jpg"
+    },
+    {
+      "id": "x11",
+      "file": "x11-henry-millers-theatre-auditorium-1918.jpg",
+      "title": "Auditorium of Henry Miller's Theatre, Architectural Record Aug 1918 (the room that became Xenon's dance floor)",
+      "date": "Aug 1918",
+      "maker": "unknown (Architectural Record)",
+      "source_url": "https://commons.wikimedia.org/wiki/File:AR-1918-08_p24.jpg",
+      "licence": "Public domain",
+      "credit": "Architectural Record, August 1918 (public domain), via Wikimedia Commons",
+      "suggested_use": "slideshow",
+      "flags": [
+        "1918, sixty years before Xenon - show as 'the building'"
+      ],
+      "size": "1600x945",
+      "archive_original": "Clubs/Tickets and posters archive/Xenon/Daily build-out (25 Dec 2026)/xenon-commons-X11-henry-millers-theatre-auditorium-1918.jpg"
+    }
+  ]
+}
