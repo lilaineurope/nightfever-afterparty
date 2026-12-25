@@ -45,6 +45,34 @@ export type ItemStory = {
 // afterparty guests ... and to all future episodes"): scripts/item-stories-auto.py writes item-stories-auto.json from the
 // work's Wikipedia page and Wikidata credits. A story written here by hand always wins.
 const HAND: Record<string, ItemStory> = {
+  "gay-cable-network": {
+    intro: "One of the first cable channels made openly for a gay and lesbian audience. Lou Maletta started it in New York in 1982, after a show of his on Manhattan Cable's Channel J, and it went out on Manhattan Cable channel 35. Seeing what AIDS did to a friend pushed him to build a real network, and it grew into news and current affairs about gay politics and the epidemic. Pride and Progress began in 1985 and is still on the air as Gay USA. GCN reporters worked the floor of every Democratic and Republican convention from 1984 to 2000, interviewing candidates and delegates, and filmed the marches on Washington of 1987 and 1993. Between the news there were talk shows like Be Our Guest and Stonewall Place After Dark, Dyke TV, drag, and music videos by gay artists from America and abroad. Its documentary Out in the 90's won a special award at the first GLAAD Media Awards in 1990. The network wound down when Maletta retired around 2001, and in 2009 New York University's Fales Library took its 6,100 tapes to keep.",
+    film: { id: "yZ0XKmEX-Sc", title: "NYC Pride Parade Coverage (1986)", channel: "gcncincinnati" },
+    reviews: [],
+    facts: [
+      { label: "Started", value: "1982, New York" },
+      { label: "Created by", value: "Lou Maletta" },
+      { label: "On", value: "Manhattan Cable Television, channel 35" },
+      { label: "Archive", value: "6,100 tapes, Fales Library, New York University (2009)" },
+    ],
+    inIt: [{ name: "Lou Maletta", note: "founder" }, { name: "Ann Northrop", note: "Gay USA" }],
+    since: [],
+    sources: ["Wikipedia: Gay Cable Network", "Wikipedia: Lou Maletta", "Our Library publications (no reviews or mentions yet)"],
+  },
+  "where-is-my-man": {
+    intro: "Eartha Kitt's disco single of 1983, later on her 1984 album I Love Men. It was written by the comedy writer Bruce Vilanch with the producers Fred Zarr and Jacques Morali, the man behind the Village People. She sings it low and slow and purrs the way she did as Catwoman on Batman, while the lyrics list what her next lover owes her, from a trip to Saint-Tropez to shopping at Tiffany's. No American label would take it at first, until the producers' lawyers brought it to Streetwise Records in New York, which put it out late in 1983 for the dance floors and the clubs. It was her first record released in America since she had spoken out against the Vietnam War at a White House lunch in 1968 and moved to Paris. The single went to number seven on Billboard's dance chart and stayed fourteen weeks, gave her a first British hit since 1955, topped the chart in Greece and became her biggest seller in thirty years and her first gold record.",
+    film: { id: "atZS2PNi0pU", title: "Where is my Man", channel: "earthakitt" },
+    reviews: [],
+    facts: [
+      { label: "Out", value: "1983, Streetwise Records (US)" },
+      { label: "Written by", value: "Bruce Vilanch, Fred Zarr and Jacques Morali" },
+      { label: "Album", value: "I Love Men (1984)" },
+      { label: "Charts", value: "Billboard dance No. 7; UK No. 36; Greece No. 1" },
+    ],
+    inIt: [{ name: "Eartha Kitt" }, { name: "Jacques Morali", note: "co-wrote it" }, { name: "Bruce Vilanch", note: "co-wrote it" }],
+    since: [],
+    sources: ["Wikipedia: Where Is My Man", "Wikipedia: Eartha Kitt", "Our Library publications (no reviews or mentions yet)"],
+  },
   "a-tour-of-the-white-house-with-mrs-john-f-kennedy": {
     intro: "The television special in which Jacqueline Kennedy, first lady for a year, showed Americans the White House she had restored. CBS and NBC broadcast it together on Valentine's Day, 14 February 1962, and ABC four days later. CBS News correspondent Charles Collingwood walked through the rooms with her while she told the story of the furniture, the paintings and the people who had lent or given them; her own notes asked for the donors' names to be in the script. Perry Wolff produced it and Franklin J. Schaffner, later the director of Planet of the Apes and Patton, directed it, with Alfredo Antonini as music director. Her parts were taped in one eight-hour session. More than eighty million people watched, it was sold to some fifty countries, and it was the first televised tour of the White House by a first lady. Schaffner won the Directors Guild award for it, and she and Schaffner were given an Emmy Trustees Award: she is the only first lady to have won one. A book of the tour, written with Wolff, came out from Doubleday the same year.",
     film: { id: "9a09VxtwWIw", title: "From the archives: Jacqueline Kennedy gives first televised tour of the White House", channel: "CBS News" },

@@ -2846,7 +2846,15 @@ export const MEMORIAM: Record<string, Memoriam> = {
       { episode: "s06e05", who: "Nora Burns", time: "00:44:05", context: "Nora on how she got her public-access show", quote: "I was friends with Lou Maletta. He was this amazing leather queen. He walked around New York in leather chaps and a harness just all the time. And then he just started recording everything. He would be at gay pride parades and ACT UP meetings and all that." },
       { episode: "s06e05", who: "Nora Burns", time: "00:47:02", context: "Nora on what happened to the tapes", quote: "When Lou died, because he'd been recording all this amazing stuff in New York, the Fales Library at NYU got his archives. And I just assumed my show was gone, because every week I'd just put it in, I would never even watch it." },
     ],
-    videos: [{ id: "8h0bGyfVxyQ", title: "Lou Maletta, national producer, Gay Cable Network (25 December 1985)" }],
+    videos: [
+      { id: "8h0bGyfVxyQ", title: "Lou Maletta, national producer, Gay Cable Network (25 December 1985)" },
+      { id: "T8Ie7EJwPQI", title: "Interview with Lou Maletta, the gay television pioneer (Jeffrey Schwarz)" },
+      { id: "yZ0XKmEX-Sc", title: "The New York Pride March on the Gay Cable Network (1986)" },
+    ],
+    playlist: "https://www.youtube.com/playlist?list=PLYENAjchdzKk",
+    workVideos: {
+      "Gay Cable Network": "yZ0XKmEX-Sc",
+    },
   },
   "carrie-donovan": {
     born: "1928",
@@ -2872,7 +2880,14 @@ export const MEMORIAM: Record<string, Memoriam> = {
       { episode: "s04e05", who: "Dustin Pittman", time: "00:44:07", context: "Dustin on working with her at The New York Times", quote: "Carrie and I were so tight. I remember one time Carrie and I were at a fashion show, and I'm not gonna mention a designer, but the fashion show was atrocious." },
       { episode: "s04e05", who: "Dustin Pittman", time: "00:44:12", context: "What she would say backstage", quote: "So Carrie said, look, I'm gonna walk backstage, I'm gonna go to this designer and I'm gonna say I love the red dress. That's how you do it." },
     ],
-    videos: [{ id: "CH9DNxomXPQ", title: "Old Navy commercial with Morgan Fairchild, Joan Collins and Carrie Donovan (1998)" }],
+    videos: [
+      { id: "CH9DNxomXPQ", title: "Old Navy commercial with Morgan Fairchild, Joan Collins and Carrie Donovan (1998)" },
+      { id: "xNxeDLqMgPg", title: "Old Navy Performance Fleece commercial with Carrie Donovan (1997)" },
+    ],
+    playlist: "https://www.youtube.com/playlist?list=PLQgvc4Lu8-Sc",
+    workVideos: {
+      "Old Navy commercials": "xNxeDLqMgPg",
+    },
   },
   "eartha-kitt": {
     born: "1927",
@@ -2901,7 +2916,18 @@ export const MEMORIAM: Record<string, Memoriam> = {
       { id: "NWCo5ex40IQ", title: "Eartha Kitt: C'est si bon" },
       { id: "HTCFi4l3nkY", title: "Eartha Kitt: Santa Baby" },
       { id: "KjX7pUM_qs0", title: "Eartha Kitt on Wogan (1986)" },
+      { id: "EOmuhIobVmU", title: "Monotonous, from New Faces (1954)" },
+      { id: "atZS2PNi0pU", title: "Where Is My Man (1983)" },
+      { id: "JX6btxoFhI8", title: "The Emperor's New Groove (2000), trailer" },
     ],
+    playlist: "https://www.youtube.com/playlist?list=PLSAA5fLx2gDg",
+    workVideos: {
+      "New Faces of 1952": "EOmuhIobVmU",
+      "C'est si bon": "NWCo5ex40IQ",
+      "Santa Baby": "HTCFi4l3nkY",
+      "Where Is My Man": "atZS2PNi0pU",
+      "The Emperor's New Groove": "JX6btxoFhI8",
+    },
   },
   "elizabeth-taylor": {
     born: "1932",
@@ -2930,7 +2956,24 @@ export const MEMORIAM: Record<string, Memoriam> = {
       { episode: "s02e10", who: "Brian Belovitch", time: "00:51:12", context: "Brian on telling his own story in his documentary", quote: "If Elizabeth Taylor can talk about all her ex-husbands, why couldn't I? You know, that's my thinking." },
       { episode: "s04e05", who: "Dustin Pittman", time: "00:06:12", context: "Dustin on the days before phones", quote: "In the early days there was no iPhones, there was nothing like that. So you could sit down with Liza, you could sit down with Halston, you could sit down with First Lady Betty Ford or Liz Taylor and just have a conversation." },
     ],
-    videos: [{ id: "mA5fPA97VJI", title: "Elizabeth Taylor and Richard Burton on 60 Minutes, introduced by Mike Wallace" }],
+    videos: [
+      { id: "mA5fPA97VJI", title: "Elizabeth Taylor and Richard Burton on 60 Minutes, introduced by Mike Wallace" },
+      { id: "jlYYnTDFlHM", title: "National Velvet (1944), trailer" },
+      { id: "SGvJZLJi9sU", title: "Cat on a Hot Tin Roof (1958), trailer" },
+      { id: "nFFGphgtI0A", title: "Cleopatra (1963), 50th anniversary trailer" },
+      { id: "ppeMfoKdbAY", title: "Who's Afraid of Virginia Woolf? (1966), trailer" },
+      { id: "4xyPNIdPgV0", title: "White Diamonds commercial" },
+      { id: "vrsHv9eCCk0", title: "Elizabeth Taylor on HIV/AIDS (The Elizabeth Taylor AIDS Foundation)" },
+    ],
+    playlist: "https://www.youtube.com/playlist?list=PLIfrtKIan9so",
+    workVideos: {
+      "National Velvet": "jlYYnTDFlHM",
+      "Cat on a Hot Tin Roof": "SGvJZLJi9sU",
+      "Cleopatra": "nFFGphgtI0A",
+      "Who's Afraid of Virginia Woolf?": "ppeMfoKdbAY",
+      "White Diamonds": "4xyPNIdPgV0",
+      "The Elizabeth Taylor AIDS Foundation": "vrsHv9eCCk0",
+    },
   },
   "eugenia-sheppard": {
     born: "1899",
@@ -2954,6 +2997,12 @@ export const MEMORIAM: Record<string, Memoriam> = {
       { episode: "s06e08", who: "William Norwich", time: "00:07:58", context: "William on how her kind of column began", quote: "Eugenia Sheppard, after World War II, and her best friend John Fairchild went off to Paris, France to cover the New Look. And they decided that the people who made the clothing were more interesting than the people who bought it." },
       { episode: "s06e08", who: "William Norwich", time: "00:08:43", context: "William on becoming her assistant", quote: "Ms. Sheppard went on and on and on and died in her mid-80s, at her desk practically. She had a series of assistants. And when I was in grad school in fiction and poetry at Columbia, her assistant was taking a break, and I replaced the assistant." },
     ],
+    videos: [
+      { id: "X2s9moOyzrA", title: "Hamish Bowles receives the CFDA's award in honor of Eugenia Sheppard (2024)" },
+    ],
+    workVideos: {
+      "The Eugenia Sheppard Award": "X2s9moOyzrA",
+    },
   },
   "gladys-bentley": {
     born: "1907",

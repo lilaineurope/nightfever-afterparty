@@ -745,6 +745,13 @@ for (const [who, work, role, year] of RUN_STORY_19DEC) (MADE_BY[work] ??= []).pu
 (MADE_BY["Lady Sings the Blues"] ??= []).push(m("Billie Holiday", "About her, from her autobiography", 1972));
 (MADE_BY["Monterey Pop"] ??= []).push(m("Janis Joplin", "Sang Ball and Chain in it, with Big Brother", 1968));
 
+// In memoriam roll-out catch-up, run 7: work of Lou Maletta and Carrie Donovan on cards that already exist. Wikipedia (Gay
+// Cable Network: Gay USA began in 1985 as Pride and Progress; Carrie Donovan: The New York Times Magazine from 1955, Vogue
+// under Diana Vreeland, then back to the Times Magazine in 1977; no Harper's Bazaar tile: its card has no picture).
+(MADE_BY["Gay USA"] ??= []).push(m("Lou Maletta", "Started on his Gay Cable Network, as Pride and Progress", 1985));
+(MADE_BY["The New York Times Magazine"] ??= []).push(m("Carrie Donovan", "Style editor, from 1955 and again from 1977", 1955));
+(MADE_BY["Vogue magazine"] ??= []).push(m("Carrie Donovan", "An editor under Diana Vreeland"));
+
 // In memoriam roll-out catch-up, run 5: work of Brigid Berlin and Gabriel Trupin on cards that already exist. Wikipedia
 // (Brigid Berlin: Pork, 1971, from her taped phone calls with Warhol; Gabriel Trupin: Blond Ambition dancer, in Truth or Dare,
 // 1991; Strike a Pose, 2016, about the tour's dancers).
@@ -1077,6 +1084,42 @@ export type OtherWork = {
 };
 
 export const OTHER_WORKS: Record<string, OtherWork[]> = {
+  // In memoriam roll-out catch-up, run 7 (25 Dec 2026; SEO pace: a work page only with a real story): the work of Lou
+  // Maletta, Carrie Donovan, Eartha Kitt, Elizabeth Taylor and Eugenia Sheppard. Facts: Wikipedia (Lou Maletta; Gay Cable
+  // Network; Carrie Donovan; Eartha Kitt; Elizabeth Taylor; Eugenia Sheppard). Designed covers where there is no free picture.
+  "Lou Maletta": [
+    { title: "Gay Cable Network", kind: "TV", role: "Founded it, on Manhattan Cable", year: 1982, card: "TV" },
+    { title: "GCN at the party conventions", kind: "TV", role: "Filmed the Democratic and Republican conventions, 1984 to 2000", year: 1984 },
+    { title: "Out in the 90's", kind: "TV", role: "On his network: a GLAAD Media Award", year: 1990 },
+  ],
+  "Carrie Donovan": [
+    { title: "Old Navy commercials", kind: "TV", role: "The face of them in her big black glasses: \"Fabulous!\"" },
+  ],
+  "Eartha Kitt": [
+    { title: "New Faces of 1952", kind: "Play", role: "On Broadway, then in the 1954 film", year: 1952 },
+    { title: "C'est si bon", kind: "Music", role: "Recorded it", year: 1953 },
+    { title: "Santa Baby", kind: "Music", role: "Recorded it", year: 1953 },
+    { title: "Thursday's Child", kind: "Book", role: "Her autobiography; Bowie named a song after it", year: 1956 },
+    { title: "Batman – the TV series", kind: "TV", role: "Played Catwoman in its third season", year: 1967 },
+    { title: "Timbuktu!", kind: "Play", role: "On Broadway: a Tony nomination", year: 1978 },
+    { title: "Where Is My Man", kind: "Music", role: "Her disco single: her first gold record", year: 1983, card: "Music" },
+    { title: "The Emperor's New Groove", kind: "Film", role: "The voice of Yzma", year: 2000 },
+  ],
+  "Elizabeth Taylor": [
+    { title: "National Velvet", kind: "Film", role: "Starred in it, at twelve", year: 1944 },
+    { title: "Cat on a Hot Tin Roof", kind: "Film", role: "Played Maggie, from Tennessee Williams's play", year: 1958 },
+    { title: "Cleopatra", kind: "Film", role: "Played Cleopatra, with Richard Burton", year: 1963 },
+    { title: "Who's Afraid of Virginia Woolf?", kind: "Film", role: "Her second Oscar, with Richard Burton", year: 1966 },
+    { title: "amfAR", kind: "Event", role: "Co-founded the American Foundation for AIDS Research", year: 1985 },
+    { title: "White Diamonds", kind: "Fashion", role: "Her perfume, with Elizabeth Arden", year: 1991 },
+    { title: "The Elizabeth Taylor AIDS Foundation", kind: "Event", role: "Founded it", year: 1991 },
+  ],
+  "Eugenia Sheppard": [
+    { title: "Inside Fashion", kind: "Column", role: "Her syndicated column, in some 80 papers" },
+    { title: "Crystal Clear", kind: "Book", role: "A fashion-world novel, written with Earl Blackwell", year: 1978 },
+    { title: "Skyrocket", kind: "Book", role: "Their second novel, with Earl Blackwell", year: 1980 },
+    { title: "The Eugenia Sheppard Award", kind: "Event", role: "The CFDA's journalism award, named for her", year: 1987 },
+  ],
   // In memoriam roll-out catch-up, run 6 (24 Dec 2026; SEO pace: a work page only with a real story): the work of Anthony
   // Perkins, Billie Holiday, Jackie Kennedy Onassis, Janis Joplin and Karl Lagerfeld. Facts: Wikipedia (Anthony Perkins;
   // Billie Holiday; A Tour of the White House with Mrs. John F. Kennedy; Jacqueline Kennedy Onassis: Viking, Doubleday,
