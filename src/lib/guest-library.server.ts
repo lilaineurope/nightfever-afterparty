@@ -144,8 +144,7 @@ export function guestLibraryData(slug: string): GuestLibraryView | null {
     }
     if (isFashionItem(it)) {
       const f = it.fashion;
-      if ((f.kind === "designer" || f.kind === "shop") && it.slug === slug)
-        return f.kind === "shop" ? "Their shop" : f.tag;
+      if (f.kind === "shop" && it.slug === slug) return "Their shop";
       if (
         f.maker?.slug === slug ||
         (f.kind !== "look" && episode && f.polaroidEpisode === episode && !f.maker?.slug)
@@ -178,6 +177,9 @@ export function guestLibraryData(slug: string): GuestLibraryView | null {
     const dropped: GuestTile[] = [];
     const seen = new Set<string>();
     cat.items.forEach((it) => {
+      // A guest who is also a designer is not a tile in their own Library (Lisa, 25 Dec 2026, Waltpaper): what they made
+      // goes in "<first>'s looks" on their AFTERPARTY (src/data/guest-looks.ts). Their labels and shops keep their tiles.
+      if (isFashionItem(it) && it.fashion.kind === "designer" && it.slug === slug) return;
       const link = linkOf(it);
       const key = `${link.to}:${link.slug}`;
       if (seen.has(key)) return;
