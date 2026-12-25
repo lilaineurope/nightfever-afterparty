@@ -39,6 +39,23 @@ export const CLUB_FILMS: Record<string, ClubFilms> = {
       ],
     },
   },
+  // Save the Robots (daily build-out 23 Dec 2026, Lisa "push"): the one tape found from inside, DJ Scotto's Thursday night
+  // there in March 1993. Mondo New York's Robots scene and Nelson Sullivan at Robots are not on YouTube.
+  robots: {
+    group: {
+      heading: "Filmed at Robots",
+      sub: "tape from inside the club",
+      note: "A Thursday after-hours at Save the Robots in March 1993, filmed by DJ Scotto: DJ Keoki and Astro Erle on Avenue B.",
+      clips: [{ id: "NDV0A2HE_ew", title: "Save the Robots after-hours, March 1993, DJ Keoki - filmed by DJ Scotto", who: ["DJ Keoki"] }],
+    },
+  },
+  // The Building (daily build-out 23 Dec 2026, Lisa "push"): DJ Scotto's own tapes cut together; his notes put the Building,
+  // 1991, second, after Red Zone (about 0:20 to 1:30). Nothing on screen names the club, so it is On film only.
+  building: {
+    footage: [
+      { id: "gAIxb2uouVs", title: "The Building, 1991, in DJ Scotto's 1990s nightlife tapes (after Red Zone)", start: 20 },
+    ],
+  },
   // Roxy (daily build-out 17 Dec 2026, Lisa "yes to your picks", 19 Dec): the one tape found from inside the rink in its
   // hip-hop years, Kool Lady Blue's Friday nights.
   roxy: {
