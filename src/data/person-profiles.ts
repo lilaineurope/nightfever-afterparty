@@ -9626,4 +9626,519 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
       { episode: "s05e06", who: "Christopher Makos", time: "00:13:37", context: "A good friend", quote: "So my life continued on in New York City with my good friend Dotson Rader." },
     ],
   },
+  // Goldie Hawn - people pages sweep, living quick pass (Lisa, 21 Dec 2026: "All the way"). Facts from Wikipedia "Goldie Hawn" (read 25 Dec 2026) and the episodes;
+  // quotes from the episode transcripts. Roll-out (works, videos) to follow.
+  "goldie-hawn": {
+    first: "Goldie",
+    story:
+      "The American actress who rose to fame on Laugh-In and won an Oscar for Cactus Flower. Miss Guy remembers the night she came to Squeezebox at the same time as Tura Satana, and how he went over to say hello because his mother would never have forgiven him otherwise.",
+    timeline: [
+      ["1945", "Born in Washington, D.C., on 21 November"],
+      ["1968", "Rowan & Martin's Laugh-In, to 1970"],
+      ["1969", "Cactus Flower wins her the Oscar for Best Supporting Actress"],
+      ["1980", "Private Benjamin, an Oscar nomination for Best Actress"],
+    ],
+    liftedUp: [],
+    rooms: ["Squeezebox"],
+    also: { heading: "At Squeezebox with", names: ["Tura Satana", "Miss Guy"] },
+    said: [
+      { episode: "s03e10", who: "James St. James", time: "00:41:04", context: "Same room", quote: "Goldie Han came and Tora Satana. It was like Goldie Han and Tora Satana in the same room." },
+      { episode: "s03e10", who: "Miss Guy", time: "00:41:11", context: "Hello for Mom", quote: "I said, I just have to say, you know, me and my mom have always been big fans. I'm the DJ, and I had to come over and Meet you because my mom would kill me if she knew that you were at my party and I didn't say hello and meet you. So she was very sweet." },
+    ],
+  },
+  // Henny Garfunkel - people pages sweep, living quick pass (Lisa, 21 Dec 2026: "All the way"). Facts from Wikipedia "Henny Garfunkel" (read 25 Dec 2026) and the episodes;
+  // quotes from the episode transcripts. Roll-out (works, videos) to follow.
+  "henny-garfunkel": {
+    first: "Henny",
+    story:
+      "The New York street and portrait photographer, known for her pictures of actors and directors at Cannes, Toronto and Sundance. In the 1970s she shared a loft on Franklin and Church with Johnny Dynell: she came back from the opening of Studio 54 raving about it, and Johnny was having none of it.",
+    timeline: [
+      ["1947", "Born on 17 April"],
+      ["1977", "At the opening of Studio 54, sharing a loft with Johnny Dynell"],
+      ["1993", "Starts photographing at the big film festivals"],
+    ],
+    liftedUp: [],
+    rooms: ["Studio 54", "Mudd Club"],
+    also: { heading: "Lived with", names: ["Johnny Dynell"] },
+    said: [
+      { episode: "s06e03", who: "Johnny Dynell", time: "00:14:09", context: "The Studio 54 opening", quote: "In this loft on Franklin in Church. She went to the opening of Studio 54 and she came back the next day. She goes, Oh, it's great. This place is so great. You would love it and everything like that." },
+    ],
+  },
+  // Jeanne Beker - people pages sweep, living quick pass (Lisa, 21 Dec 2026: "All the way"). Facts from Wikipedia "Jeanne Beker" (read 25 Dec 2026) and the episodes;
+  // quotes from the episode transcripts. Roll-out (works, videos) to follow.
+  "jeanne-beker": {
+    first: "Jeanne",
+    story:
+      "The Canadian television host and fashion editor, for years the face of Canada's long-running weekly fashion show on TV. Lauren Ezersky names her among the few who went backstage and interviewed designers, and says she should still be on TV.",
+    timeline: [
+      ["1952", "Born in Toronto on 19 March"],
+      ["1985", "Starts hosting her weekly fashion show on Canadian TV, to 2012"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    also: { heading: "With", names: ["Lauren Ezersky", "Elsa Klensch"] },
+    said: [
+      { episode: "s04e06", who: "Lauren Ezersky", time: "00:08:40", context: "Backstage TV", quote: "I love Jeannie. She was fabulous. She's great. And she's doing other things, but she should be on TV." },
+    ],
+  },
+  // Jennifer Holliday - people pages sweep, living quick pass (Lisa, 21 Dec 2026: "All the way"). Facts from Wikipedia "Jennifer Holliday" (read 25 Dec 2026) and the episodes;
+  // quotes from the episode transcripts. Roll-out (works, videos) to follow.
+  "jennifer-holliday": {
+    first: "Jennifer",
+    story:
+      "The American singer and actress, Broadway's original Effie in Dreamgirls. Her And I Am Telling You I'm Not Going won her a Grammy; when Michelle Visage auditioned for the girl group Seduction, the song she chose to land the job was Jennifer's I Am Love.",
+    timeline: [
+      ["1960", "Born on 19 October"],
+      ["1981", "Effie White in Dreamgirls on Broadway"],
+      ["1983", "Grammy for And I Am Telling You I'm Not Going"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    also: { heading: "Sung by", names: ["Michelle Visage"] },
+    said: [
+      { episode: "s02e01", who: "Michelle Visage", time: "00:44:01", context: "The audition song", quote: "I Am Love by Jennifer Holiday." },
+    ],
+  },
+  // Jessica (Diane B) - people pages sweep, living quick pass (Lisa, 21 Dec 2026: "All the way"). Facts from the episodes;
+  // quotes from the episode transcripts. Roll-out (works, videos) to follow.
+  "jessica": {
+    first: "Jessica",
+    story:
+      "Michael Schmidt's friend who worked at Diane B in SoHo. She asked if her boss might put his chain-mail dress in the window, and that is how the dress came to be seen by Cher.",
+    timeline: [
+      ["1980s", "Works at Diane B in SoHo"],
+      ["1980s", "Gets Michael's chain-mail dress into the shop window"],
+    ],
+    liftedUp: [],
+    rooms: ["SoHo"],
+    also: { heading: "Friend of", names: ["Michael Schmidt", "Cher"] },
+    said: [
+      { episode: "s02e06", who: "Michael Schmidt", time: "00:19:42", context: "The dress in the window", quote: "So my friend Jessica worked in Diane B, and she said, Oh, I think my boss would be interested in having this dress in the window. Would you mind? And I said, sure." },
+    ],
+  },
+  // Kathy Hilton - people pages sweep, living quick pass (Lisa, 21 Dec 2026: "All the way"). Facts from Wikipedia "Kathy Hilton" (read 25 Dec 2026) and the episodes;
+  // quotes from the episode transcripts. Roll-out (works, videos) to follow.
+  "kathy-hilton": {
+    first: "Kathy",
+    story:
+      "The New York-born socialite, designer and TV personality, mother of Paris Hilton and Nicky Hilton and later a face on The Real Housewives of Beverly Hills. Nikki Haskell threw her 21st birthday party at Studio 54, and remembers her pushing her first baby around in a buggy.",
+    timeline: [
+      ["1959", "Born in New York City on 13 March"],
+      ["1980", "Her 21st birthday party at Studio 54, given by Nikki Haskell"],
+      ["2011", "On The Real Housewives of Beverly Hills"],
+    ],
+    liftedUp: [],
+    rooms: ["Studio 54"],
+    also: { heading: "Family", names: ["Paris Hilton"] },
+    said: [
+      { episode: "s02e04", who: "Nikki Haskell", time: "00:42:07", context: "The 21st", quote: "I was there when Kathy was pushing Paris around in a baby buggy. I gave Kathy Holton a 21st birthday party at Studio 54." },
+    ],
+  },
+  // Kenya - people pages sweep, living quick pass (Lisa, 21 Dec 2026: "All the way"). Facts from the episodes;
+  // quotes from the episode transcripts. Roll-out (works, videos) to follow.
+  "kenya": {
+    first: "Kenya",
+    story:
+      "Richie Rich's best friend as a teenager in California. She did his make-up in a Burger King bathroom, called him 'Biscuit', and took him to the under-21 club One Step Beyond, his first taste of a night out dressed up.",
+    timeline: [
+      ["1980s", "Does Richie's make-up and takes him to One Step Beyond"],
+    ],
+    liftedUp: [],
+    rooms: ["California"],
+    also: { heading: "Best friend of", names: ["Richie Rich"] },
+    said: [
+      { episode: "s04e08", who: "Richie Rich", time: "00:06:56", context: "Burger King", quote: "I'd sneak out of my house, and my friend Kenya would like do my makeup at the Burger King bathroom. I don't know why she chose Burger King." },
+      { episode: "s04e08", who: "Richie Rich", time: "00:10:18", context: "One Step Beyond", quote: "So she would do my makeup and everything and boom, glitter, glitter, glitter. And we'd go to one step beyond." },
+    ],
+  },
+  // Kim Cattrall - people pages sweep, living quick pass (Lisa, 21 Dec 2026: "All the way"). Facts from Wikipedia "Kim Cattrall" (read 25 Dec 2026) and the episodes;
+  // quotes from the episode transcripts. Roll-out (works, videos) to follow.
+  "kim-cattrall": {
+    first: "Kim",
+    story:
+      "The British-Canadian actress who played Samantha Jones in Sex and the City. Before that she was on Susan Seidelman's list of actresses for the Susan role in Desperately Seeking Susan, the part that went to Madonna.",
+    timeline: [
+      ["1956", "Born in Liverpool on 21 August"],
+      ["1984", "On the list for Susan in Desperately Seeking Susan"],
+      ["1998", "Samantha Jones in Sex and the City, to 2004"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    also: { heading: "In the running with", names: ["Desperately Seeking Susan", "Madonna"] },
+    said: [
+      { episode: "s04e09", who: "James St. James", time: "00:29:40", context: "The list for Susan", quote: "Jason Lee, Jamie Lee Curtis, Kim Cattrall, Kelly MacGillis, Melanie Griffith." },
+    ],
+  },
+  // Kitty Meow - people pages sweep, living quick pass (Lisa, 21 Dec 2026: "All the way"). Facts from the episodes;
+  // quotes from the episode transcripts. Roll-out (works, videos) to follow.
+  "kitty-meow": {
+    first: "Kitty",
+    story:
+      "The drag star of South Beach. Kevin Aviance met her when he first got to Miami: she was only 16 or 17 and already a fabulous queen, the two were rivals at first, and today Kevin calls her the queen of South Beach.",
+    timeline: [
+      ["1990s", "A teenage drag star in South Beach when Kevin Aviance arrives"],
+    ],
+    liftedUp: [],
+    rooms: ["Miami"],
+    also: { heading: "With", names: ["Kevin Aviance"] },
+    said: [
+      { episode: "s03e03", who: "Kevin Aviance", time: "00:13:29", context: "The great diva", quote: "I was going to say the great diva Kitty Meow, who I remember. She was a child in those days, literally 16 or 17 years old in just the most fabulous drag queen. And now is the queen of South Beach." },
+      { episode: "s03e03", who: "Kevin Aviance", time: "00:13:50", context: "Rivals", quote: "So Kitty and I, we were rivals when I first got there." },
+    ],
+  },
+  // Kristian Hoffman - people pages sweep, living quick pass (Lisa, 21 Dec 2026: "All the way"). Facts from Wikipedia "Kristian Hoffman" (read 25 Dec 2026) and the episodes;
+  // quotes from the episode transcripts. Roll-out (works, videos) to follow.
+  "kristian-hoffman": {
+    first: "Kristian",
+    story:
+      "The American musician, Klaus Nomi's first musical director and writer of many of his best-known songs. Ann Magnuson knew him first as Lance Loud's friend from Santa Barbara, seen with him in An American Family when they went to New York and stayed at the Hotel Chelsea.",
+    timeline: [
+      ["1952", "Born on 10 July"],
+      ["1970s", "Plays with Lance Loud in the Mumps"],
+      ["1970s", "Musical director for Klaus Nomi"],
+    ],
+    liftedUp: [],
+    rooms: ["Hotel Chelsea"],
+    also: { heading: "With", names: ["Lance Loud", "Klaus Nomi", "An American Family"] },
+    said: [
+      { episode: "s04e10", who: "Ann Magnuson", time: "00:13:10", context: "Lance's friend", quote: "So Lance seemed like a kindred spirit, as well as his friend Christian Hoffman. And they went to New York from Santa Barbara." },
+    ],
+  },
+  // Linda Clifford - people pages sweep, living quick pass (Lisa, 21 Dec 2026: "All the way"). Facts from Wikipedia "Linda Clifford" (read 25 Dec 2026) and the episodes;
+  // quotes from the episode transcripts. Roll-out (works, videos) to follow.
+  "linda-clifford": {
+    first: "Linda",
+    story:
+      "The New York disco and R&B singer of Runaway Love and Red Light. For the past ten years or so she has toured with Martha Wash as one of the First Ladies of Disco.",
+    timeline: [
+      ["1948", "Born in New York City on 14 June"],
+      ["1978", "Runaway Love, number 3 on the R&B chart"],
+      ["2010s", "Tours with Martha Wash as one of the First Ladies of Disco"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    also: { heading: "On tour with", names: ["Martha Wash"] },
+    said: [
+      { episode: "s03e02", who: "Martha Wash", time: "00:44:17", context: "The First Ladies", quote: "The ladies who are with me now are Norma Jean Wright and Linda. When we originally started, it was Evelyn and Linda and myself." },
+    ],
+  },
+  // Little Louie Vega - people pages sweep, living quick pass (Lisa, 21 Dec 2026: "All the way"). Facts from Wikipedia "Little Louie Vega" (read 25 Dec 2026) and the episodes;
+  // quotes from the episode transcripts. Roll-out (works, videos) to follow.
+  "little-louie-vega": {
+    first: "Louie",
+    story:
+      "The Bronx-born DJ and producer, one half of Masters at Work. Screamin' Rachael Cain names him with Jellybean Benitez and Keoki among the New Yorkers who took up the new house music coming out of Chicago.",
+    timeline: [
+      ["1965", "Born in the Bronx on 12 June"],
+      ["1980s", "Takes up house music in New York"],
+      ["1990", "Masters at Work, with Kenny 'Dope' Gonzalez"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    also: { heading: "With", names: ["John 'Jellybean' Benitez", "DJ Keoki"] },
+    said: [
+      { episode: "s05e09", who: "Screamin' Rachael Cain", time: "00:11:14", context: "New York takes up house", quote: "You know other New Yorkers like Jellybean Benitez, Little Louis Vega, of course, you know, Keoki and so many others got very interested in it." },
+    ],
+  },
+  // Lynn Robinson - people pages sweep, living quick pass (Lisa, 21 Dec 2026: "All the way"). Facts from the episodes;
+  // quotes from the episode transcripts. Roll-out (works, videos) to follow.
+  "lynn-robinson": {
+    first: "Lynn",
+    story:
+      "Anita Sarko's friend who moved up from Atlanta with her. Richard Boch remembers letting the two of them into the Mudd Club, and says Lynn tells her own version of how Anita got the DJ job.",
+    timeline: [
+      ["1979", "Moves from Atlanta to New York with Anita Sarko"],
+    ],
+    liftedUp: [],
+    rooms: ["Mudd Club", "Atlanta"],
+    also: { heading: "With", names: ["Anita Sarko"] },
+    said: [
+      { episode: "s02e11", who: "Richard Boch", time: "00:33:03", context: "From Atlanta", quote: "So she came to the mud club with another woman. They moved here from Atlanta together, a woman named Lynn, Lynn Robinson." },
+      { episode: "s02e11", who: "Richard Boch", time: "00:33:37", context: "The door", quote: "They were not the kind of person who'd come to the door when it would be crowded that you would avoid. You know, they had a hip look about them." },
+    ],
+  },
+  // Marie Osmond - people pages sweep, living quick pass (Lisa, 21 Dec 2026: "All the way"). Facts from Wikipedia "Marie Osmond" (read 25 Dec 2026) and the episodes;
+  // quotes from the episode transcripts. Roll-out (works, videos) to follow.
+  "marie-osmond": {
+    first: "Marie",
+    story:
+      "The American singer and TV star of Paper Roses and the Donny & Marie show. To Mickey Boardman, meeting her in Las Vegas meant more than meeting Adele or Mariah: she was famous in the days of three TV channels, the kind of fame the club kids have to him.",
+    timeline: [
+      ["1959", "Born in Ogden, Utah, on 13 October"],
+      ["1973", "Paper Roses, a country number one at 14"],
+      ["1976", "The Donny & Marie show, to 1979"],
+    ],
+    liftedUp: [],
+    rooms: ["Las Vegas"],
+    said: [
+      { episode: "s04e02", who: "Mickey Boardman", time: "00:39:37", context: "Three channels", quote: "I met Adele, great. I met Mariah, we've shot her between, great. But to meet Marie Osment, you know what I mean? Like, when I was a kid to watch the Donnie and Marie show and that was when there were three channels." },
+      { episode: "s04e02", who: "Mickey Boardman", time: "01:01:36", context: "Like the club kids", quote: "Well, to me, it's like Marie Osman. It's like they were superstars. James and Michael and Walt and Desi." },
+    ],
+  },
+  // May Pang - people pages sweep, living quick pass (Lisa, 21 Dec 2026: "All the way"). Facts from Wikipedia "May Pang" (read 25 Dec 2026) and the episodes;
+  // quotes from the episode transcripts. Roll-out (works, videos) to follow.
+  "may-pang": {
+    first: "May",
+    story:
+      "The New York-born music executive who worked for John Lennon and Yoko Ono, and was with Lennon during his 'Lost Weekend' of 1973 to 1975. Bebe Buell remembers arriving at their penthouse, where John took a Polaroid of every guest at the top of the stairs, and is glad May kept them all.",
+    timeline: [
+      ["1950", "Born in New York City on 24 October"],
+      ["1973", "With John Lennon, to 1975"],
+      ["1983", "Her memoir Loving John"],
+      ["2008", "Instamatic Karma, her photographs of Lennon"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    also: { heading: "With", names: ["John Lennon", "Bebe Buell"] },
+    said: [
+      { episode: "s04e03", who: "Bebe Buell", time: "00:56:22", context: "The Polaroids", quote: "So that Polaroid, if Mick and I are arriving, is all over the internet, if you ever wanted to look at it. But taken by John Lennon, can you imagine? Thank God, thank God, May Payne kept all that stuff." },
+    ],
+  },
+  // Michael Stipe - people pages sweep, living quick pass (Lisa, 21 Dec 2026: "All the way"). Facts from Wikipedia "Michael Stipe" (read 25 Dec 2026) and the episodes;
+  // quotes from the episode transcripts. Roll-out (works, videos) to follow.
+  "michael-stipe": {
+    first: "Michael",
+    story:
+      "The singer and lyricist of R.E.M. Larry Tee remembers him in Atlanta, when Larry was 18 and played keyboards in a new wave band: Michael, always a good talent scout, spotted him, and they shared a love of indie rock.",
+    timeline: [
+      ["1960", "Born in Decatur, Georgia, on 4 January"],
+      ["1980", "R.E.M. starts in Athens, Georgia"],
+    ],
+    liftedUp: [],
+    rooms: ["Atlanta"],
+    also: { heading: "With", names: ["Larry Tee"] },
+    said: [
+      { episode: "s03e08", who: "Larry Tee", time: "00:09:10", context: "The Fans", quote: "So, you know, I was the young 18-year-old cutie with a skinny new wave tie playing the organ, the keyboards for the fans. And Michael Stipe, you know, always being a good talent scout that he is, he spotted me and we just had a mutual interest in indie rock." },
+    ],
+  },
+  // Mike Albo - people pages sweep, living quick pass (Lisa, 21 Dec 2026: "All the way"). Facts from Wikipedia "Mike Albo" (read 25 Dec 2026) and the episodes;
+  // quotes from the episode transcripts. Roll-out (works, videos) to follow.
+  "mike-albo": {
+    first: "Mike",
+    story:
+      "The American writer, comedian and performer who satirises celebrity and shopping culture. He is one of Nora Burns's partners in the comedy group Unitard, and in her sketch Retro Retouch he zaps the two old-timers back to the 70s they can't stop talking about.",
+    timeline: [
+      ["1969", "Born on 22 May"],
+      ["2000", "Unitard with Nora Burns and David Ilku"],
+      ["2020s", "Unitard's 25th anniversary show at Joe's Pub"],
+    ],
+    liftedUp: [],
+    rooms: ["Joe's Pub"],
+    also: { heading: "With", names: ["Nora Burns"] },
+    said: [
+      { episode: "s06e05", who: "Nora Burns", time: "00:54:47", context: "New boys", quote: "So that's when I started working with David Gilkew and Mike Albo in New York." },
+      { episode: "s06e05", who: "Nora Burns", time: "00:57:31", context: "Retro Retouch", quote: "I did write a sketch for for unitard called retro retouch where it's like you know mike comes out And he's like, do you have those friends who were, you know, around in the 70s and 80s and can't stop talking about it?" },
+    ],
+  },
+  // Patti Wilson - people pages sweep, living quick pass (Lisa, 21 Dec 2026: "All the way"). Facts from the episodes;
+  // quotes from the episode transcripts. Roll-out (works, videos) to follow.
+  "patti-wilson": {
+    first: "Patti",
+    story:
+      "The fashion stylist, one of the biggest in the world in Richie Rich's words. For Heatherette's first show she brought in the supermodels, and it was Patti who called Naomi Campbell to walk.",
+    timeline: [
+      ["2000s", "Casts the supermodels for Heatherette's first show"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    also: { heading: "With", names: ["Heatherette", "Naomi Campbell", "Richie Rich"] },
+    said: [
+      { episode: "s04e08", who: "Richie Rich", time: "00:48:29", context: "The first show", quote: "Paris, I put her on my first fashion show and and it was like all Patty Wilson got like all supermodels." },
+      { episode: "s04e08", who: "Richie Rich", time: "00:48:50", context: "Naomi", quote: "And then she showed up. Boom. Patty Wilson called her." },
+    ],
+  },
+  // Paul Cavaco - people pages sweep, living quick pass (Lisa, 21 Dec 2026: "All the way"). Facts from the episodes;
+  // quotes from the episode transcripts. Roll-out (works, videos) to follow.
+  "paul-cavaco": {
+    first: "Paul",
+    story:
+      "The New York fashion stylist. With Kezia Keeble he did the fashion pages of the SoHo Weekly News, among the first to publish Bruce Weber's pictures; they came down to Texas to meet the teenage art director Trey Speegle, and Paul later called Trey about a job at GQ. He didn't get it, but it got him to New York.",
+    timeline: [
+      ["1970s", "Fashion pages of the SoHo Weekly News with Kezia Keeble"],
+      ["1970s", "Calls Trey Speegle to New York for a GQ interview"],
+    ],
+    liftedUp: [],
+    rooms: ["SoHo Weekly News"],
+    also: { heading: "With", names: ["Trey Speegle", "Kezia Keeble"] },
+    said: [
+      { episode: "s04e07", who: "Trey Speegle", time: "00:05:39", context: "SoHo Weekly News", quote: "Her husband at the time was Paul Cavaco, and they did Soho Weekly News, and they were the first really to kind of publish Bruce Weber." },
+      { episode: "s04e07", who: "Trey Speegle", time: "00:06:07", context: "The GQ call", quote: "So, not that long after that, Paul called me and said there was a job at GQ and you should come and interview. And I didn't get the job, but it got me to New York." },
+    ],
+  },
+  // Paul Gobel - people pages sweep, living quick pass (Lisa, 21 Dec 2026: "All the way"). Facts from the episodes;
+  // quotes from the episode transcripts. Roll-out (works, videos) to follow.
+  "paul-gobel": {
+    first: "Paul",
+    story:
+      "Boy George's make-up artist. At a SoHo party called Nickel Bag he found James in a state, lifted his head and did his face in three minutes; James says he has never looked more beautiful.",
+    timeline: [
+      ["1980s", "Boy George's make-up artist"],
+    ],
+    liftedUp: [],
+    rooms: ["SoHo"],
+    also: { heading: "Make-up for", names: ["Boy George"] },
+    said: [
+      { episode: "s01e03", who: "James St. James", time: "00:11:28", context: "Three minutes", quote: "And he picked up my head and he said, oh, darling, no, no, no. And he took out his makeup and he went boom, boom, boom, boom like that. And I have never been more beautiful in my life." },
+      { episode: "s01e03", who: "Lisa Edelstein", time: "00:11:26", context: "Remembered", quote: "Oh, yes. I remember Paul. I remember Paul." },
+    ],
+  },
+  // Penny Arcade - people pages sweep, living quick pass (Lisa, 21 Dec 2026: "All the way"). Facts from Wikipedia "Penny Arcade" (read 25 Dec 2026) and the episodes;
+  // quotes from the episode transcripts. Roll-out (works, videos) to follow.
+  "penny-arcade": {
+    first: "Penny",
+    story:
+      "The New York performance artist, actress and playwright, a voice of the downtown underground; in 2026 she was named a Guggenheim Fellow. Jayne County calls her a good friend from the days of Jackie Curtis, when they all went up to a party as the freaks the hosts wanted.",
+    timeline: [
+      ["1950", "Born Susana Ventura in New Britain, Connecticut, on 15 July"],
+      ["1970s", "With Jayne County and Jackie Curtis in the downtown theatre crowd"],
+      ["2026", "Named a Guggenheim Fellow"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    also: { heading: "Friend of", names: ["Jayne County", "Jackie Curtis"] },
+    said: [
+      { episode: "s02e02", who: "Jayne County", time: "00:02:42", context: "The party", quote: "And it was me and Jackie Curtis and Rita Redd and Patty Smith. And, uh, Robert Maplethorpe. Robert Maplethorpe. Yeah. And Penny Arcade was there, a good friend of ours." },
+    ],
+  },
+  // Peter Smith (Ann's boyfriend) - people pages sweep, living quick pass (Lisa, 21 Dec 2026: "All the way"). Facts from the episodes;
+  // quotes from the episode transcripts. Roll-out (works, videos) to follow.
+  "peter-smith": {
+    first: "Peter",
+    story:
+      "Ann Magnuson's boyfriend in her first New York days, a night crawler who took her to Max's Kansas City and CBGB all the time. One night at Max's in February 1978 he pointed out a fascinating character at the other end of the bar, and they went straight up to him.",
+    timeline: [
+      ["1978", "Takes Ann Magnuson to Max's and CBGB"],
+    ],
+    liftedUp: [],
+    rooms: ["Max's Kansas City", "CBGB"],
+    also: { heading: "With", names: ["Ann Magnuson"] },
+    said: [
+      { episode: "s04e10", who: "Ann Magnuson", time: "00:20:36", context: "The night crawler", quote: "Yeah, well, I got to New York and through this boyfriend I had Peter Smith, I met a whole group of people and he was quite the night crawler. And we went to MAX's Kansas City and CBGB all the time." },
+      { episode: "s04e10", who: "Ann Magnuson", time: "00:21:13", context: "Check that guy out", quote: "Peter says, check that guy out. And we went right up to him. Peter was very good about that." },
+    ],
+  },
+  // Philip Monaghan - people pages sweep, living quick pass (Lisa, 21 Dec 2026: "All the way"). Facts from Wikipedia "Philip Monaghan" (read 25 Dec 2026) and the episodes;
+  // quotes from the episode transcripts. Roll-out (works, videos) to follow.
+  "philip-monaghan": {
+    first: "Philip",
+    story:
+      "The New York artist and art director, part of the 1980s East Village fashion and art scene. He was art director at Fiorucci when Trey Speegle met him at the Peppermint Lounge, watching Ming perform, and Trey moved in with him and Roberta Wagner on 61st and Lexington.",
+    timeline: [
+      ["1954", "Born on 27 September"],
+      ["1980s", "Art director at Fiorucci"],
+      ["1980s", "Meets Trey Speegle at the Peppermint Lounge"],
+      ["2007", "Turns to fine art full time"],
+    ],
+    liftedUp: [],
+    rooms: ["Fiorucci", "Peppermint Lounge"],
+    also: { heading: "With", names: ["Trey Speegle", "Roberta Wagner"] },
+    said: [
+      { episode: "s04e07", who: "Trey Speegle", time: "00:06:07", context: "Fiorucci", quote: "And then, you know, sort of fast forward, I met this guy, Philip Monaghan. He was the art director at Fioruchi." },
+      { episode: "s04e07", who: "Trey Speegle", time: "00:09:39", context: "How they met", quote: "But anyway, so I was seeing Ming perform and I saw this guy and who was Philip Monaghan, and that's actually how we met there." },
+    ],
+  },
+  // Prince Carl Philip of Sweden - people pages sweep, living quick pass (Lisa, 21 Dec 2026: "All the way"). Facts from Wikipedia "Prince Carl Philip of Sweden" (read 25 Dec 2026) and the episodes;
+  // quotes from the episode transcripts. Roll-out (works, videos) to follow.
+  "prince-carl-philip-of-sweden": {
+    first: "Carl Philip",
+    story:
+      "The Swedish prince, only son of King Carl XVI Gustaf and Queen Silvia. Mickey Boardman calls him the most dashing man he has ever seen, and follows the whole Swedish royal family on Instagram.",
+    timeline: [
+      ["1979", "Born at Stockholm Palace on 13 May"],
+    ],
+    liftedUp: [],
+        rooms: [],
+    also: { heading: "A fan", names: ["Mickey Boardman"] },
+    said: [
+      { episode: "s04e02", who: "Mickey Boardman", time: "01:09:23", context: "Most dashing", quote: "That Prince Karl Philippe is just the most dashing man I have ever seen on the planet. I literally, I follow him on Instagram. I follow all the Swedish royal family on Instagram." },
+    ],
+  },
+  // Raul Rodriguez - people pages sweep, living quick pass (Lisa, 21 Dec 2026: "All the way"). Facts from the episodes;
+  // quotes from the episode transcripts. Roll-out (works, videos) to follow.
+  "raul-rodriguez": {
+    first: "Raul",
+    story:
+      "The mail boy at Man Parrish's first record label, which ran out of a cleared-out broom closet. Raul listened to Man's tapes, said 'this is cool', and took him to the Funhouse to put some funk in him.",
+    timeline: [
+      ["1982", "Takes Man Parrish to the Funhouse"],
+    ],
+    liftedUp: [],
+    rooms: ["Funhouse"],
+    also: { heading: "With", names: ["Man Parrish"] },
+    said: [
+      { episode: "s03e04", who: "Man Parrish", time: "00:15:25", context: "The broom closet label", quote: "And this was the mailboy Raul Rodriguez he sent them to my law and said go listen to what this guy has I played a bunch of concepts and he said oh this is cool this is cool this is cool." },
+      { episode: "s03e04", who: "Man Parrish", time: "00:16:05", context: "The Funhouse", quote: "Yeah, yeah. So, well, he said, you know, you're a white boy. I got to put the funk in you. He took me to the fun house." },
+    ],
+  },
+  // Rihanna - people pages sweep, living quick pass (Lisa, 21 Dec 2026: "All the way"). Facts from Wikipedia "Rihanna" (read 25 Dec 2026) and the episodes;
+  // quotes from the episode transcripts. Roll-out (works, videos) to follow.
+  "rihanna": {
+    first: "Rihanna",
+    story:
+      "The Barbadian singer, businesswoman and actress, one of the best-selling artists of all time. Michael Schmidt made her mesh Daisy Dukes for a Rolling Stone cover: he photographed a pair of thrift-shop denim shorts and printed the pictures onto metal mesh.",
+    timeline: [
+      ["1988", "Born in Saint Michael, Barbados, on 20 February"],
+      ["2007", "Umbrella"],
+      ["2017", "Launches Fenty Beauty"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    also: { heading: "Dressed by", names: ["Michael Schmidt"] },
+    said: [
+      { episode: "s02e06", who: "James St. James", time: "00:40:33", context: "The Daisy Dukes", quote: "Let's say the mesh Daisy Duke shorts that you did for Rihanna on the cover of Rolling Stone." },
+      { episode: "s02e06", who: "Michael Schmidt", time: "00:41:35", context: "How he did it", quote: "So I took a pair of thrift shop denim shorts, I took them apart, photographed all of the pieces, and then we developed a technique for feeding the mesh through a printer." },
+    ],
+  },
+  // Roberta Wagner - people pages sweep, living quick pass (Lisa, 21 Dec 2026: "All the way"). Facts from the episodes;
+  // quotes from the episode transcripts. Roll-out (works, videos) to follow.
+  "roberta-wagner": {
+    first: "Roberta",
+    story:
+      "A buyer at Bloomingdale's who shared the flat on 61st and Lexington with Philip Monaghan and Trey Speegle. Her best friend at Vogue gave Trey his interview, and he started at Vogue at 21.",
+    timeline: [
+      ["1980s", "Buyer at Bloomingdale's"],
+      ["1980s", "Trey Speegle moves in; her friend gets him into Vogue"],
+    ],
+    liftedUp: [],
+    rooms: ["Bloomingdale's"],
+    also: { heading: "Lived with", names: ["Philip Monaghan", "Trey Speegle"] },
+    said: [
+      { episode: "s04e07", who: "Trey Speegle", time: "00:06:24", context: "The roommate", quote: "And uh his roommate was Roberta Wagner, who was a buyer at Bloomingdales." },
+      { episode: "s04e07", who: "Trey Speegle", time: "00:06:36", context: "Into Vogue", quote: "So Roberta Wagner's best friend was at Vogue. I interviewed her, I got the job, I started at Vogue at 21." },
+    ],
+  },
+  // Romeo (hairdresser) - people pages sweep, living quick pass (Lisa, 21 Dec 2026: "All the way"). Facts from the episodes;
+  // quotes from the episode transcripts. Roll-out (works, videos) to follow.
+  "romeo": {
+    first: "Romeo",
+    story:
+      "The hairdresser with a salon on Thompson Street. When Susanne Bartsch opened her first little shop there, Romeo painted it bright baby blue and helped her glue on crumpled tissue paper: all made with laughs, by hand.",
+    timeline: [
+      ["1981", "Helps Susanne Bartsch decorate her first shop on Thompson Street"],
+    ],
+    liftedUp: [],
+    rooms: ["Thompson Street"],
+    also: { heading: "With", names: ["Susanne Bartsch"] },
+    said: [
+      { episode: "s02e03", who: "Susanne Bartsch", time: "00:19:25", context: "The baby-blue shop", quote: "He painted it like a really nice bright blue, a bright baby blue. And then we put this tissue paper. It was his technique with glue. Looked incredible. So it was all made with laughs, handmade." },
+    ],
+  },
+  // Salim "Slam" Gauwloos - people pages sweep, living quick pass (Lisa, 21 Dec 2026: "All the way"). Facts from the episodes;
+  // quotes from the episode transcripts. Roll-out (works, videos) to follow.
+  "salim-slam-gauwloos": {
+    first: "Slam",
+    story:
+      "The Belgian-born dancer on Madonna's Blond Ambition tour of 1990, seen in the film Truth or Dare and again in Strike a Pose, the 2016 documentary about the tour's dancers. James calls his kiss with Gabriel Trupin in Truth or Dare one of the first times pop culture showed two men kissing just for fun.",
+    timeline: [
+      ["1990", "Dances on Madonna's Blond Ambition tour"],
+      ["1991", "In Truth or Dare"],
+      ["2016", "Strike a Pose, the documentary about the dancers"],
+    ],
+    liftedUp: [],
+    rooms: [],
+    also: { heading: "With", names: ["Luis Xtravaganza Camacho", "Gabriel Trupin", "Madonna", "Truth or Dare"] },
+    said: [
+      { episode: "s01e08", who: "James St. James", time: "00:45:51", context: "The kiss", quote: "It was one of the first times you saw two men just going at it and kissing and just having fun." },
+    ],
+  },
 };
