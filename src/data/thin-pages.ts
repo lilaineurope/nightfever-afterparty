@@ -59,7 +59,7 @@ const CARDS = `
  john-sex-s-unicorn-hairdo-with-the-circus-unicorn john-travolta johnny-rotten
  junior-league kansas-city katy-perry keith-haring-s-memorial-at-st-john-the-divine
  keith-haring-s-rolling-stone-interview keith-haring-shoes-in-making-mr-right kenny-gets-sober
- kevin-aviance-din-da-da kevin-jz-prodigy kiss kitty-meow knott-s-berry-farm
+ kevin-aviance-din-da-da kevin-jz-prodigy kiss knott-s-berry-farm
  lacma ladies-and-gentlemen ladies-auxiliary-of-the-lower-east-side
  le-sept lene-lovich les-ballets-trockadero lexington-avenue
  little-nell-do-the-swim liverpool logo-tv lollapalooza
@@ -68,7 +68,7 @@ const CARDS = `
  making-mr-right-s-80s-fashions man-parrish-hip-hop-be-bop manchester manhattan-public-access-cable
  margot-robbie mariah-carey marilyn-manson marisa-berenson maritime-hotel martha-plimpton
  martin-scorsese maryland maureen-s-90th-birthday-at-claridge-s
- may-pang mcdonald-s michael-and-keoki-s-30th-street-apartment michael-economy
+ mcdonald-s michael-and-keoki-s-30th-street-apartment michael-economy
  michael-milken middle-east miss-guy-as-sharon-tate-s-ghost mission-of-burma missy-elliott
  monique montreal morticia-addams
  moschino mtv-video-music-awards museum-at-fit nasa
