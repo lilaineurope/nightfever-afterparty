@@ -164,8 +164,9 @@ export const CLUB_HEADS: Record<string, ClubHead> = {
     },
     pieces: [],
     intro: [
-      "Steve Rubell and Ian Schrager turned an old opera house and CBS television studio into the disco of the age: the velvet rope, the man in the moon with his spoon, a bridge that moved out over the dance floor.",
-      "Getting in was the story - the guests tried every trick, from homemade outfits to ducking behind other people's limousines.",
+      // Search pages, 26 Dec 2026: the two-line answer first ("54 studio new york", "what year did studio 54 close").
+      "Studio 54 was a disco at 254 West 54th Street in New York, opened by Steve Rubell and Ian Schrager on 26 April 1977. It closed in early 1980, after they went to prison for tax evasion and it lost its liquor licence, reopened under Mark Fleischman in September 1981 and closed again in April 1986; today the room is a Broadway theatre.",
+      "The velvet rope, the man in the moon with his spoon, a bridge that moved out over the dance floor: getting in was the story, and the guests tried every trick, from homemade outfits to ducking behind other people's limousines.",
     ],
     quote: {
       who: "Martha Wash",

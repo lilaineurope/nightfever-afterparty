@@ -331,6 +331,9 @@ export const SEARCH_DESCRIPTIONS: Record<string, string> = {
   // Search pages, 18 Dec 2026: "cbgb-omfug" new (10 impressions, no click, Search Console 10-16 Dec) - the full name on the
   // awning was only in the page's schema, not in what Google shows.
   // Search pages, 25 Dec 2026: "what does cbgb stand for" (new, Search Console 17-23 Dec) - the answer in the snippet.
+  // Search pages, 26 Dec 2026: "54 studio new york" (2 weeks running) and "what year did studio 54 close" - the answer in
+  // the snippet, from the club page's own timeline.
+  "studio-54": "Rubell and Schrager's disco at 254 West 54th Street, opened 26 April 1977, closed 1980; reopened 1981 to 1986. Now a Broadway theatre.",
   cbgb: "the Ramones and Blondie's punk club, 315 Bowery (1973–2006); CBGB & OMFUG = Country, BlueGrass, Blues and Other Music For Uplifting Gourmandizers.",
   // Search pages, 11 Dec 2026: the line was "Started as a Paper intern - Mickey calls him the grandson to Kim's mum." (S4E2
   // 00:44:53). Who he became, from his own page's timeline (Break the Internet, Paper, Nov 2014) and Wikipedia (MAC, 2019).

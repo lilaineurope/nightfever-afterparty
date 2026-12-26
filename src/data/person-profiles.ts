@@ -1691,11 +1691,11 @@ export const PERSON_PROFILES: Record<string, PersonProfile> = {
   },
   "bianca-jagger": {
     story:
-      "Studio 54's queen, who rode in on a white horse and later became a human rights campaigner. The guests remember her at Andy's table, coming down to the Mudd Club, and talking about her garden in Nicaragua.",
+      "Studio 54's queen, photographed there on a white horse, who later became a human rights campaigner. The guests remember her at Andy's table, coming down to the Mudd Club, and talking about her garden in Nicaragua.",
     timeline: [
       ["1945", "Born 2 May in Managua, Nicaragua"],
       ["1971", "Marries Mick Jagger in Saint-Tropez"],
-      ["1977", "Rides a white horse into Studio 54 on her 32nd birthday"],
+      ["1977", "Photographed on a white horse at Studio 54 on her birthday; she did not ride it in, she says, \"I just got on it\""],
       ["1978", "Divorce from Mick Jagger"],
       ["Late 70s", "Part of the Studio 54 crowd that starts coming down to the Mudd Club"],
       ["70s", "Andy Warhol brings Jayne County, in three wigs, over to her table"],
