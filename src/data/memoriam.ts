@@ -3052,6 +3052,7 @@ export const MEMORIAM: Record<string, Memoriam> = {
       { id: "Yrv8gWkuxO0", title: "Washboards Get Together, with the Washboard Serenaders (1930)" },
       { id: "jS_VpAWsQjA", title: "Meet Gladys Bentley (American Masters, PBS)" },
     ],
+    playlist: "https://www.youtube.com/playlist?list=PLdgcqZDnO6Eo",
     workVideos: {
       "Worried Blues": "cA17aCJsKdQ",
       "How Long, How Long Blues": "1R7Mp6xcIa4",
@@ -3091,6 +3092,7 @@ export const MEMORIAM: Record<string, Memoriam> = {
       { id: "W_eteXgf7qs", title: "Madonna, Live to Tell, on the Celebration Tour, with his photo" },
       { id: "KX79HlZW0rk", title: "Madonna, In This Life (1992)" },
     ],
+    playlist: "https://www.youtube.com/playlist?list=PLZGx4LYIXxoc",
     workVideos: {
       "Madonna – 'Burning Up'": "pufec0Hps00",
       "It's Alright – NV": "dxqyKuJYr1A",
@@ -3131,6 +3133,7 @@ export const MEMORIAM: Record<string, Memoriam> = {
       { id: "xMRhojy1EUc", title: "The Rose Tattoo (1955 film), trailer" },
       { id: "edTOpGBylNI", title: "The Night of the Iguana (1964 film), trailer" },
     ],
+    playlist: "https://www.youtube.com/playlist?list=PLNWW3XlHoe1s",
     workVideos: {
       "The Glass Menagerie": "K0YN2aJ7NjI",
       "A Streetcar Named Desire": "qA4uJdyWU3I",
@@ -3191,6 +3194,7 @@ export const MEMORIAM: Record<string, Memoriam> = {
       { id: "j0Ynlp7sxZs", title: "Bettie Page TV interview: her life in her own words" },
       { id: "V8ZJsDgIM7g", title: "Bettie Page Reveals All (2012), trailer" },
     ],
+    playlist: "https://www.youtube.com/playlist?list=PLTuzfwWffFCc",
     workVideos: {
       "Bettie Page Reveals All": "V8ZJsDgIM7g",
     },
