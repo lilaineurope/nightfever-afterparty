@@ -4,6 +4,8 @@ import { cardTo } from "@/lib/card-link";
 import { SiteFooter } from "@/components/site-footer";
 import { CoverFace } from "@/components/cover-face";
 import { Cover } from "@/components/their-work";
+import { LooksBox } from "@/components/looks-box";
+import { LinkDataProvider } from "@/lib/link-index";
 import stacks from "@/assets/library-stacks.webp";
 import stacksPhone from "@/assets/library-stacks-phone.webp";
 import { episodePath } from "@/data/episodes";
@@ -169,7 +171,7 @@ function CategoryShelf({ c, name }: { c: GuestCategory; name: string }) {
 
 function GuestLibrary() {
   const v = Route.useLoaderData();
-  const { slug, name, episode, polaroid, made, categories, ideas, tips } = v;
+  const { slug, name, episode, polaroid, made, categories, ideas, tips, looks } = v;
   // What they made, then what they are inside (Lisa, 28 Nov 2026: "made by raja should be raja inside").
   const byThem = made.filter((m) => madeIt(m.work));
   const inside = made.filter((m) => !madeIt(m.work));
@@ -180,6 +182,7 @@ function GuestLibrary() {
   const summary = [
     { id: "shelf-made", label: `Made by ${name}`, n: byThem.length },
     ...(inside.length ? [{ id: "shelf-inside", label: `${name} inside`, n: inside.length }] : []),
+    ...(looks ? [{ id: "looks", label: `${looks.first}'s looks`, n: looks.items.length }] : []),
     ...categories.map((c) => ({
       id: `shelf-${c.key}`,
       label: c.label,
@@ -286,6 +289,15 @@ function GuestLibrary() {
               ))}
             </ul>
           </section>
+        )}
+        {/* "<first>'s looks" (Lisa, 26 Dec 2026, Ernie Glam: "add all the pictures to a look for the library side"): the same
+            box as on their AFTERPARTY. */}
+        {looks && (
+          <div id="looks" className="mt-12 scroll-mt-24">
+            <LinkDataProvider value={looks.links}>
+              <LooksBox looks={looks.items} first={looks.first} self={name} />
+            </LinkDataProvider>
+          </div>
         )}
         {categories.map((c) => (
           <CategoryShelf key={c.key} c={c} name={name} />

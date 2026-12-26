@@ -22,6 +22,7 @@ import { PERSON_PORTRAITS } from "@/data/person-portraits";
 import { coverDesign, type CoverDesign } from "@/lib/cover-design";
 import { polaroidThumb } from "@/lib/polaroids";
 import { libraryOf, type PersonWork } from "@/lib/works";
+import { guestLooks, type GuestLooksView } from "@/lib/guest-looks.server";
 import type { StillToMake } from "@/data/still-to-make";
 import type { InterviewTip } from "@/data/interview-next";
 
@@ -66,6 +67,8 @@ export type GuestLibraryView = {
   categories: GuestCategory[];
   ideas: (StillToMake & { kind: "Book" | "Film" })[];
   tips: (InterviewTip & { card?: string | undefined })[];
+  /** "<first>'s looks" in the guest's own photos (Lisa, 26 Dec 2026, Ernie Glam), with the name links its texts need. */
+  looks?: GuestLooksView | undefined;
 };
 
 type RawWork = { team?: { role: string; people: { name: string; as?: string }[] }[] };
@@ -277,5 +280,6 @@ export function guestLibraryData(slug: string): GuestLibraryView | null {
     categories,
     ideas,
     tips: tips.map((t) => ({ ...t, card: entityFor(t.name)?.slug })),
+    looks: guestLooks(slug, name),
   };
 }

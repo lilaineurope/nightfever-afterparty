@@ -114,6 +114,7 @@ export function Polaroid({
   onPhoto,
   open,
   foot,
+  credit,
 }: {
   ep: Episode;
   stats?: EpisodeStats;
@@ -127,6 +128,8 @@ export function Polaroid({
   open?: boolean;
   /** A line written under the name in the compact version. */
   foot?: ReactNode;
+  /** Picture credit in the white strip, when the polaroid is a real photo (the guest's own page). */
+  credit?: string | undefined;
 }) {
   const photo = polaroidThumb(ep.id, compact ? 240 : 512);
   const line = guestLine(ep.id);
@@ -193,6 +196,7 @@ export function Polaroid({
         references · <span className="bg-highlight px-1 text-cream">{stats?.mentions ?? 0}</span>{" "}
         mentions
       </span>
+      {credit && <span className="mt-2 block text-[11px] text-cream/75">{credit}</span>}
     </div>
   );
 }

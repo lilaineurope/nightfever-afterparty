@@ -20,7 +20,8 @@
 html:has(.ap2) nav[aria-label="Breadcrumb"] {
   display: none;
 }
-.ap2 button {
+/* Not inside "<first>'s looks" (#looks, LooksBox): its buttons are the slide show's and the look cards' own (26 Dec 2026). */
+.ap2 button:where(:not(#looks *)) {
   font: inherit;
   color: inherit;
   background: none;
