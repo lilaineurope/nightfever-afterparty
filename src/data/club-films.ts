@@ -58,6 +58,29 @@ export const CLUB_FILMS: Record<string, ClubFilms> = {
   xenon: {
     footage: [{ id: "guFHSBcSPd8", title: "Nelson George: follow the sound - Xenon and the Diplomat hotel" }],
   },
+  // Mars (daily build-out 26 Dec 2026, Lisa "publish" on the suggested picks): Nelson Sullivan lived round the corner at
+  // 5 Ninth Avenue and taped Mars in 1988-89; DJ Duke put up his own tapes of his residency. Lahoma's last bingo game is
+  // already on the page from her own entry. Held back: a TV news piece (three clubs), an unnamed New Year's Eve tape, the
+  // Radio Mars and Larry Levan mixes (sound only).
+  mars: {
+    footage: [
+      { id: "ur4liGxcqCI", title: "Glimpses of Mars after the John Sex show - Nelson Sullivan goes floor by floor" },
+      { id: "kZWFoMf9jSM", title: "New Year's Eve in Mars, 1988 - the uploader's tape of the opening night" },
+    ],
+    group: {
+      heading: "Filmed at Mars",
+      sub: "tapes from the club's floors",
+      note: "Nights at Mars in 1988-90: Nelson Sullivan's tapes of Chip Duckett's parties, RuPaul, John Sex and Lady Bunny, and DJ Duke's own tapes of his residency.",
+      clips: [
+        { id: "7qhJ5VeUs_s", title: "The Boy in the Cake at Mars - Chip Duckett's party, 1989 - Nelson Sullivan", who: ["Chip Duckett"] },
+        { id: "wuUs2gBSx7g", title: "A Night at Mars in 1989: RuPaul's nightclub show, his first live costume change on stage - Nelson Sullivan", who: ["RuPaul"] },
+        { id: "fqKUBFFeCj8", title: "John Sex performs at Mars, his hair made into a crown, one of his last club shows - Nelson Sullivan", who: ["John Sex"] },
+        { id: "6HHcnmtPXs8", title: "Lady Bunny's Quick Trip to Mars, for a short set at a Chip Duckett party - Nelson Sullivan", who: ["Lady Bunny"] },
+        { id: "kLTzH4spXRQ", title: "DJ Duke live at Club Mars, his residency 1989-90 (vol. 1)", who: ["DJ Duke"] },
+        { id: "AkMzs6EKNKE", title: "DJ Duke live at Club Mars, January 1990 (vol. 2, raw tape)", who: ["DJ Duke"] },
+      ],
+    },
+  },
   // Red Zone (daily build-out 20 Dec 2026, Lisa "use all"): the one tape found from inside the club, Nelson Sullivan's
   // night there with James St. James as a clown. The same tape sits in La Palace de Beauté's group box, from the group's set.
   "red-zone": {

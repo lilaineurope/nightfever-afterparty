@@ -109,6 +109,8 @@ import mcSlidePlaqueMar2008 from "@/assets/club-slides/mudd-club-creative-time-p
 import mcSlideCornerJul2012 from "@/assets/club-slides/mudd-club-corner-jul-2012.webp";
 import xnSlideFacade2021 from "@/assets/club-slides/xenon-henry-millers-facade-2021.webp";
 import xnSlideAuditorium1918 from "@/assets/club-slides/xenon-henry-millers-auditorium-1918.webp";
+import mkSlideFacade2010 from "@/assets/club-slides/mk-204-fifth-avenue-facade-2010.webp";
+import mkSlideWindow2018 from "@/assets/club-slides/mk-204-fifth-avenue-arched-window-2018.webp";
 // La Palace de Beauté (13 Dec 2026): no free photo from inside the club exists - the building, 860 Broadway, over the years.
 import palSlideNov2026 from "@/assets/club-slides/la-palace-de-beaute-860-broadway-nov-2026.webp";
 import palSlideStreet2017 from "@/assets/club-slides/la-palace-de-beaute-street-level-oct-2017.webp";
@@ -1231,6 +1233,23 @@ export const CLUB_SLIDESHOWS: Record<string, ClubSlide[]> = {
       caption: "124 West 43rd Street, where Xenon was, 2021 - now the Stephen Sondheim Theatre",
       credit: "Epicgenius, CC BY-SA 4.0",
       href: "https://commons.wikimedia.org/wiki/File:W_43_St_Sep_2021_01.jpg",
+    },
+  ],
+  // MK (daily build-out 26 Dec 2026): no free photo from the club's years; the old bank building at 204 Fifth Avenue today.
+  mk: [
+    {
+      src: mkSlideFacade2010,
+      alt: "The pale stone front of 204 Fifth Avenue, a tall arched window over the door, a small figure statue standing on the roof",
+      caption: "204 Fifth Avenue, the old bank where MK was, 2010",
+      credit: "Beyond My Ken, CC BY-SA 4.0",
+      href: "https://commons.wikimedia.org/wiki/File:Pentagram_204_Fifth_Ave_with_Gormley.jpg",
+    },
+    {
+      src: mkSlideWindow2018,
+      alt: "Black and white: the big arched window inside 204 Fifth Avenue, trees of Madison Square Park behind it",
+      caption: "Inside 204 Fifth Avenue: the arched window over Madison Square Park, 2018",
+      credit: "Ru-Shin Shieh, CC BY-SA 4.0",
+      href: "https://commons.wikimedia.org/wiki/File:204_Fifth_Avenue.jpg",
     },
   ],
 };

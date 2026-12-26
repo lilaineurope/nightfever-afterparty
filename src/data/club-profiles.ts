@@ -857,6 +857,7 @@ export const CLUB_PROFILES: Record<string, ClubProfile> = {
       ["Mar 1988", "Eric Goode and Serge Becker open MK in an old bank at 204 Fifth Avenue"],
       ["1988-89", "Dinner upstairs, dancing in the vault; Lincoln Palsgrove IV works there"],
       ["May 1989", "Keith Haring's last birthday party is at MK"],
+      ["Jun 1990", "Still open: a book party for Jeanette Friedman's Rock Hudson: The Story of a Giant"],
       ["1990", "MK closes"],
     ],
     stage: ["Eric Goode", "Serge Becker", "Andy Warhol", "Fred Hughes", "Keith Haring", "Jean-Michel Basquiat", "Lincoln Palsgrove IV", "Bret Easton Ellis", "Jay McInerney", "Trey Speegle"],
@@ -980,16 +981,17 @@ export const CLUB_PROFILES: Record<string, ClubProfile> = {
   mars: {
     opened: "1988",
     closed: "c. 1990",
-    address: "the Meatpacking District",
+    address: "13th Street & Tenth Avenue",
     story:
       "Rudolf Piper's five-floor club in a Meatpacking District warehouse by the river, just as hip-hop was taking over the city: Rudolf didn't like the music but knew the trend would go far. It banned Club Kids, hired an unknown Moby off a demo tape, had Chip Duckett's Sunday gay night and a basement where Willi Ninja would turn up. Rudolf also saw how the dealers took it over - a packet dropped onto the roof from next door - and calls it the beginning of what later happened at the Limelight.",
     timeline: [
       ["1988", "Rudolf Piper opens Mars on five floors of a Meatpacking District warehouse"],
       ["1988", "Moby drops off a demo tape and a DJ resume; the booker Yuki calls him back"],
       ["1988-89", "Willi Ninja vogues in the basement; Chip Duckett's Sunday nights"],
+      ["Jun 1989", "The New Festival throws a party for Derek Jarman on the fourth floor, with Larry Levan on the first"],
       ["c. 1990", "Mars closes; for Rudolf it marks the end of his New York years"],
     ],
-    stage: ["Rudolf Piper", "Moby", "Willi Ninja", "Chip Duckett", "Lady Bunny", "Mark Kamins", "Jenny Talia"],
+    stage: ["Rudolf Piper", "Moby", "Willi Ninja", "Chip Duckett", "Lady Bunny", "RuPaul", "John Sex", "Larry Levan", "DJ Duke", "Mark Kamins", "Jenny Talia"],
     rooms: ["Danceteria", "Palladium", "Limelight", "The Tunnel", "Quick", "Sound Factory"],
     said: [
       { episode: "s01e09", who: "Moby", time: "00:18:03", quote: "There's this new club opening called Mars and they're hiring. So I made a demo tape with house music on one side and hip-hop on the other, and I actually wrote out a resume of my DJ experience... and she laughed at me, understandably." },

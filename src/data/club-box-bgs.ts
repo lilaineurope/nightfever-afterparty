@@ -51,6 +51,8 @@ import cbBoxLibrary from "@/assets/club-boxes/cbgb-library.webp";
 import cbBoxMap from "@/assets/club-boxes/cbgb-map.webp";
 import xnBoxSaid from "@/assets/club-boxes/xenon-said.webp";
 import xnBoxNights from "@/assets/club-boxes/xenon-nights.webp";
+import mkBoxSaid from "@/assets/club-boxes/mk-said.webp";
+import mkBoxStage from "@/assets/club-boxes/mk-stage.webp";
 
 /** The boxes of a club page, in the Palladium baseline order. */
 export type ClubBox = "said" | "film" | "nights" | "list" | "stage" | "sound" | "library" | "map";
@@ -61,6 +63,11 @@ export const CLUB_BOX_BGS: Record<string, Partial<Record<ClubBox, string>>> = {
   xenon: {
     said: xnBoxSaid,
     nights: xnBoxNights,
+  },
+  // MK (daily build-out 26 Dec 2026): the building today, inside and out - no free photo from the club's years.
+  mk: {
+    said: mkBoxSaid,
+    stage: mkBoxStage,
   },
   cbgb: {
     said: cbBoxSaid,
@@ -126,6 +133,7 @@ export const CLUB_BOX_BGS: Record<string, Partial<Record<ClubBox, string>>> = {
 
 /** Who took each background photo, shown in small type under the boxes. */
 export const CLUB_BOX_CREDITS: Record<string, string> = {
+  mk: "Box pictures: the arched window inside 204 Fifth Avenue, Ru-Shin Shieh, 2018, and the building's front, Beyond My Ken, 2010 (both CC BY-SA 4.0) - via Wikimedia Commons.",
   xenon:
     "Box pictures: the front of the old Henry Miller's Theatre, 124 West 43rd Street, Epicgenius, 2021 (CC BY-SA 4.0); the theatre's auditorium, the room that became Xenon's dance floor, Architectural Record, August 1918 (public domain) - via Wikimedia Commons.",
   cbgb:
