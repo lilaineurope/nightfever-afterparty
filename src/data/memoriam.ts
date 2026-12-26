@@ -3044,7 +3044,21 @@ export const MEMORIAM: Record<string, Memoriam> = {
       { episode: "s04e11", who: "Elyssa Maxx Goodman", time: "00:59:29", context: "Elyssa on who Gladys was", quote: "She was not a male impersonator and she was not a drag king. She was a person who wore gender non-conforming clothes on stage, and that created more space for people who were also gender non-conforming, either on stage or off, to exist as themselves. And she was wildly popular." },
       { episode: "s04e11", who: "Elyssa Maxx Goodman", time: "01:00:01", context: "Why she still matters", quote: "There are recordings of her and you can listen to some of them on YouTube, and they're beautiful. She had a beautiful voice. Langston Hughes wrote about her also in his autobiography, of the phenomenon of seeing her." },
     ],
-    videos: [{ id: "j-LTJNasTMc", title: "Gladys Bentley on You Bet Your Life (1958)" }],
+    videos: [
+      { id: "j-LTJNasTMc", title: "Gladys Bentley on You Bet Your Life (1958)" },
+      { id: "cA17aCJsKdQ", title: "Worried Blues, with J. C. Johnson (Okeh, 1928)" },
+      { id: "1R7Mp6xcIa4", title: "How Long, How Long Blues (1928)" },
+      { id: "Dyktg6G-0xg", title: "Wild Geese Blues, with Eddie Lang on guitar (Okeh, 1928)" },
+      { id: "Yrv8gWkuxO0", title: "Washboards Get Together, with the Washboard Serenaders (1930)" },
+      { id: "jS_VpAWsQjA", title: "Meet Gladys Bentley (American Masters, PBS)" },
+    ],
+    workVideos: {
+      "Worried Blues": "cA17aCJsKdQ",
+      "How Long, How Long Blues": "1R7Mp6xcIa4",
+      "Wild Geese Blues": "Dyktg6G-0xg",
+      "Washboards Get Together": "Yrv8gWkuxO0",
+      "You Bet Your Life": "j-LTJNasTMc",
+    },
   },
   "martin-burgoyne": {
     born: "1963",
@@ -3070,6 +3084,20 @@ export const MEMORIAM: Record<string, Memoriam> = {
       { episode: "s04e07", who: "Trey Speegle", time: "00:32:41", context: "James says Andy would rather have hung out with Martin; Trey agrees", quote: "And did. He went with Keith, and Martin went to Madonna's wedding. And I remember in the Pyramid dressing room, when we were having a benefit for Martin when he was very sick, Keith had these pictures from Madonna's wedding." },
       { episode: "s06e05", who: "James St. James", time: "00:14:26", context: "James on the boys of Area", quote: "There were a bunch of boys in Area who were just unbelievably beautiful. They were the beauties. It was Martin Burgoyne." },
     ],
+    videos: [
+      { id: "pufec0Hps00", title: "Madonna, Burning Up (1983): he drew the cover" },
+      { id: "dxqyKuJYr1A", title: "NV, It's Alright (1983)" },
+      { id: "9PqEnlrlJv4", title: "Jellybean, The Mexican (1984)" },
+      { id: "W_eteXgf7qs", title: "Madonna, Live to Tell, on the Celebration Tour, with his photo" },
+      { id: "KX79HlZW0rk", title: "Madonna, In This Life (1992)" },
+    ],
+    workVideos: {
+      "Madonna – 'Burning Up'": "pufec0Hps00",
+      "It's Alright – NV": "dxqyKuJYr1A",
+      "The Mexican – Jellybean": "9PqEnlrlJv4",
+      "Live to Tell – Madonna": "W_eteXgf7qs",
+      "In This Life – Madonna": "KX79HlZW0rk",
+    },
   },
   "tennessee-williams": {
     born: "1911",
@@ -3094,7 +3122,21 @@ export const MEMORIAM: Record<string, Memoriam> = {
       { episode: "s05e06", who: "Christopher Makos", time: "00:11:00", context: "Makos on travelling with him", quote: "He asked me to go to San Francisco on a trip with him, to take care of him, like to carry his typewriter. We get to San Francisco, I'm taking care of his typewriter, we're in a rental car, and I realize we don't have the typewriter. I left the typewriter in the bus." },
       { episode: "s05e06", who: "Christopher Makos", time: "00:11:52", context: "Makos on how he wrote", quote: "He would incorporate it into his writings. Sort of the way Taylor Swift takes every relationship and turns it into a song, Tennessee Williams would take things and turn it into a character." },
     ],
-    videos: [{ id: "p74dfCILTvw", title: "Tennessee Williams interview (1981)" }],
+    videos: [
+      { id: "p74dfCILTvw", title: "Tennessee Williams interview (1981)" },
+      { id: "CGQlQFCRqnk", title: "Tennessee Williams on his life as a writer (The Dick Cavett Show)" },
+      { id: "JW_xv4COTOk", title: "Ship's Reporter interview (1950)" },
+      { id: "K0YN2aJ7NjI", title: "The Glass Menagerie (1950 film), trailer" },
+      { id: "qA4uJdyWU3I", title: "A Streetcar Named Desire (1951 film), trailer" },
+      { id: "xMRhojy1EUc", title: "The Rose Tattoo (1955 film), trailer" },
+      { id: "edTOpGBylNI", title: "The Night of the Iguana (1964 film), trailer" },
+    ],
+    workVideos: {
+      "The Glass Menagerie": "K0YN2aJ7NjI",
+      "A Streetcar Named Desire": "qA4uJdyWU3I",
+      "The Rose Tattoo": "xMRhojy1EUc",
+      "The Night of the Iguana": "edTOpGBylNI",
+    },
   },
   "jeffrey-strouth": {
     born: "",
@@ -3116,7 +3158,12 @@ export const MEMORIAM: Record<string, Memoriam> = {
       { episode: "s03e06", who: "Eric Goode", time: "00:28:04", context: "Eric on his Area roles", quote: "He was John Travolta for the disco theme on the dance floor, and he was a fabulous caterpillar. He was just the best caterpillar." },
       { episode: "s03e06", who: "Eric Goode", time: "00:28:58", context: "Eric on American Fabulous", quote: "He's another incredible talent, and later was the subject of a film called American Fabulous that Reno Dakota directed. I miss people like Jeffrey Strouth and Bernard Zette. Very different people, but both so important to the success of Area." },
     ],
-    videos: [{ id: "l4wJSOLgiyU", title: "American Fabulous: opening titles" }],
+    videos: [
+      { id: "l4wJSOLgiyU", title: "American Fabulous: opening titles" },
+    ],
+    workVideos: {
+      "American Fabulous": "l4wJSOLgiyU",
+    },
   },
   "bettie-page": {
     born: "1923",
@@ -3140,7 +3187,13 @@ export const MEMORIAM: Record<string, Memoriam> = {
       { episode: "s01e10", who: "Joey Arias", time: "00:48:33", context: "Joey on the wig at Bar d'O", quote: "I threw on the Bettie Page wig 'cause I had a real short haircut. And then people kept saying, wow, you look like Bettie Page. So then I started doing more Bettie Page, and then I wound up being in Bettie Page's book and meeting Bettie Page in LA, before she passed away." },
       { episode: "s01e10", who: "Joey Arias", time: "00:49:09", context: "What she told him", quote: "I can't believe you like to dress up like me. She was so sweet, this little old lady. But she looked like Bettie Page, you know, with my hair." },
     ],
-    videos: [{ id: "j0Ynlp7sxZs", title: "Bettie Page TV interview: her life in her own words" }],
+    videos: [
+      { id: "j0Ynlp7sxZs", title: "Bettie Page TV interview: her life in her own words" },
+      { id: "V8ZJsDgIM7g", title: "Bettie Page Reveals All (2012), trailer" },
+    ],
+    workVideos: {
+      "Bettie Page Reveals All": "V8ZJsDgIM7g",
+    },
   },
   // Batch 3 (6 Nov 2026). Facts: Wikipedia; Dean Johnson also NYU Fales finding aid MSS.335; James Revson: NYT obituary 12 Jul 1991.
   "steve-rubell": {

@@ -45,6 +45,22 @@ export type ItemStory = {
 // afterparty guests ... and to all future episodes"): scripts/item-stories-auto.py writes item-stories-auto.json from the
 // work's Wikipedia page and Wikidata credits. A story written here by hand always wins.
 const HAND: Record<string, ItemStory> = {
+  "american-fabulous": {
+    intro: "Reno Dakota's film of Jeffrey Strouth telling his own life story, one long monologue from the back seat of a 1957 Cadillac in Columbus, Ohio. Dakota was one of Area's art directors, and Jeffrey was one of the club's living works of art: John Travolta on the dance floor for the Disco theme and, as Eric Goode says on the show, the best caterpillar. In the film he talks for 105 minutes with hardly a pause: about a hard childhood with a father who drank and did Elvis, about his drag queen friends, about hitchhiking to Hollywood with a campy boyfriend, a tiny dog and a bird in a cage, and at one point he does an impression of William Burroughs. He finds the comedy in even the worst of his memories. Jeffrey died of AIDS in 1992, aged 33, and the film came out after his death. The critic Jonathan Rosenbaum called it an epic American story that shows more of the country's life than most ordinary features, and on Night Fever Eric Goode names Jeffrey with Bernard Zette as people Area could not have done without.",
+    film: { id: "l4wJSOLgiyU", title: "Opening Titles - American Fabulous", channel: "rendak09" },
+    reviews: [],
+    facts: [
+      { label: "Directed by", value: "Reno Dakota" },
+      { label: "With", value: "Jeffrey Strouth, telling his own story" },
+      { label: "Out", value: "1992" },
+      { label: "Length", value: "105 minutes" },
+    ],
+    inIt: [{ name: "Jeffrey Strouth", note: "tells his story" }, { name: "Reno Dakota", note: "director" }],
+    since: [
+      { when: "On the show", what: "Eric Goode: Jeffrey was another incredible talent, and later the subject of American Fabulous, which Reno Dakota directed.", source: "S03E06", episode: "s03e06", time: "00:28:58" },
+    ],
+    sources: ["Encyclopedia.com: American Fabulous (VideoHound)", "Jonathan Rosenbaum, review (1993)", "Austin Chronicle review", "Our Library publications (no reviews or mentions yet)"],
+  },
   "gay-cable-network": {
     intro: "One of the first cable channels made openly for a gay and lesbian audience. Lou Maletta started it in New York in 1982, after a show of his on Manhattan Cable's Channel J, and it went out on Manhattan Cable channel 35. Seeing what AIDS did to a friend pushed him to build a real network, and it grew into news and current affairs about gay politics and the epidemic. Pride and Progress began in 1985 and is still on the air as Gay USA. GCN reporters worked the floor of every Democratic and Republican convention from 1984 to 2000, interviewing candidates and delegates, and filmed the marches on Washington of 1987 and 1993. Between the news there were talk shows like Be Our Guest and Stonewall Place After Dark, Dyke TV, drag, and music videos by gay artists from America and abroad. Its documentary Out in the 90's won a special award at the first GLAAD Media Awards in 1990. The network wound down when Maletta retired around 2001, and in 2009 New York University's Fales Library took its 6,100 tapes to keep.",
     film: { id: "yZ0XKmEX-Sc", title: "NYC Pride Parade Coverage (1986)", channel: "gcncincinnati" },
