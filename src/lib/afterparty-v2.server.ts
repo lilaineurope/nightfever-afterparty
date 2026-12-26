@@ -4,6 +4,8 @@
 // Timeline rows) comes from src/data/afterparty-v2-content.ts. Behind the hidden switch in src/lib/afterparty-v2.ts.
 import { PERSON_OFFICIAL } from "@/data/person-official";
 import { CHARACTERS } from "@/data/characters";
+import { GUEST_LOOKS } from "@/data/guest-looks";
+import { musicPicture } from "@/data/music-media";
 import { NO_PAGE } from "@/data/no-page";
 import { dropNotes } from "@/lib/seo";
 import { isBroadPlace } from "@/lib/place-kind";
@@ -675,6 +677,17 @@ export async function afterpartyV2(id: string): Promise<Ap2View | null> {
     events,
     inside,
     library,
+    // "<first>'s looks" for a guest who is also a designer (Lisa, 25 Dec 2026): real photos only; a look whose picture
+    // file is missing keeps its typed card.
+    looks: (GUEST_LOOKS[guest.slug]?.looks ?? []).map((l) => {
+      if (!l.picture) return l;
+      const src = musicPicture(l.picture.file);
+      if (!src) {
+        const { picture: _gone, ...rest } = l;
+        return rest;
+      }
+      return { ...l, picture: { ...l.picture, src } };
+    }),
     hasLibraryPage: !!gl,
     slug: guest.slug,
     official: PERSON_OFFICIAL[guest.slug] ?? null,

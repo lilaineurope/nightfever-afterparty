@@ -34,6 +34,7 @@ import { FilmFrame, LpCover, MailCover } from "@/components/media-covers";
 import { OfficialSiteBox, livingAsk } from "@/components/official-site";
 import { LevelList, useLevelFit } from "@/components/level-columns";
 import { StreetSign } from "@/components/street-sign";
+import { LooksBox } from "@/components/looks-box";
 
 type Tab = "who" | "timeline" | "timestamp";
 
@@ -672,6 +673,14 @@ function Who({ v, toTimeline }: { v: Ap2View; toTimeline: () => void }) {
               )}
             </div>
           )}
+        </section>
+      )}
+
+      {/* "<first>'s looks" (Lisa, 25 Dec 2026, Waltpaper): a guest who is also a designer shows what they made here, with
+          real photos only - not as a "Designer" tile of themselves in their own Library. Hidden until the first look. */}
+      {v.looks.length > 0 && (
+        <section className="ap2-sec" id="looks">
+          <LooksBox looks={v.looks} first={F} self={v.name} />
         </section>
       )}
 
