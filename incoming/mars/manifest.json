@@ -1,0 +1,27 @@
+{
+  "club": "Mars",
+  "slug": "mars",
+  "checked": "2026-12-26",
+  "items": [
+    {
+      "n": "m01",
+      "file": "m01-derek-jarman-party-card-june-1989.jpg",
+      "title": "Party in honor of Derek Jarman, The New Festival with Marc Berkeley's Kool Komrads, 4th floor of Mars (13 St & 10 Ave), Fri 9 June 1989; '1st Floor DJ: Larry Levan'",
+      "date": "9 Jun 1989",
+      "maker": "The New Festival / Marc Berkeley's Kool Komrads (xerox invitation)",
+      "source_url": "https://gallery98.org/2010/derek-jarman/",
+      "licence": "Gallery 98 catalogue photo; not PD/CC",
+      "credit": "Gallery 98 (gallery98.org), original piece; link to https://gallery98.org/2010/derek-jarman/",
+      "suggested_use": "ticket / posters wall",
+      "flags": [
+        "already in the archive (row 605, Mars/mars-g98-001-derek-jarman.jpg) but not on the site yet - no gallery98 link in src",
+        "card prints a photo portrait of Derek Jarman (photographer not named)",
+        "confirms Larry Levan DJed the 1st floor at Mars",
+        "credit + link to Gallery 98"
+      ],
+      "size": "722x1600",
+      "archive_original": "Clubs/Tickets and posters archive/Mars/Daily build-out (26 Dec 2026)/mars-g98-M1-derek-jarman-party-card-1989.jpg"
+    }
+  ],
+  "note": "No free photo of the Mars building (28 Tenth Ave / W 13th St) found on Commons, Flickr or LoC; Gallery 98 has only the Jarman card."
+}
