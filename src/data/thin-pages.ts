@@ -113,7 +113,7 @@ const LIBRARY = `
  art/junior-vasquez-if-madonna-calls art/junior-vasquez-x art/kinky-boots
  art/minty-useless-man art/paresis-hall-drawing-inside-columbia-hall-the-evening-world-9-june-1894 art/rupaul-and-michelle-visage-hard-candy-christmas
  art/this-is-it-tour moving-images/a-view-to-a-kill moving-images/aka-mr-chow
- moving-images/amarcord moving-images/american-fabulous moving-images/andy-warhol-s-tv
+ moving-images/amarcord moving-images/andy-warhol-s-tv
  moving-images/beetlejuice moving-images/behind-the-candelabra moving-images/bianca-s-rolodex-of-hate
  moving-images/boob-documentary moving-images/brill-of-it-all moving-images/burroughs-the-movie
  moving-images/calvin-klein-documentary moving-images/cbs-evening-news moving-images/club-mtv

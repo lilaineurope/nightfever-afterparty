@@ -752,6 +752,9 @@ for (const [who, work, role, year] of RUN_STORY_19DEC) (MADE_BY[work] ??= []).pu
 (MADE_BY["The New York Times Magazine"] ??= []).push(m("Carrie Donovan", "Style editor, from 1955 and again from 1977", 1955));
 (MADE_BY["Vogue magazine"] ??= []).push(m("Carrie Donovan", "An editor under Diana Vreeland"));
 
+// In memoriam roll-out catch-up, run 8: Martin Burgoyne drew the sleeve of Madonna's Burning Up (Wikipedia, Martin Burgoyne).
+(MADE_BY["Madonna – 'Burning Up'"] ??= []).push(m("Martin Burgoyne", "Drew the cover", 1983));
+
 // In memoriam roll-out catch-up, run 5: work of Brigid Berlin and Gabriel Trupin on cards that already exist. Wikipedia
 // (Brigid Berlin: Pork, 1971, from her taped phone calls with Warhol; Gabriel Trupin: Blond Ambition dancer, in Truth or Dare,
 // 1991; Strike a Pose, 2016, about the tour's dancers).
@@ -1084,6 +1087,44 @@ export type OtherWork = {
 };
 
 export const OTHER_WORKS: Record<string, OtherWork[]> = {
+  // In memoriam roll-out catch-up, run 8 (26 Dec 2026; SEO pace: a work page only with a real story): the work of Gladys
+  // Bentley, Martin Burgoyne, Tennessee Williams and Bettie Page. Facts: Wikipedia (Gladys Bentley, its discography; Martin
+  // Burgoyne, its credits; Tennessee Williams; Bettie Page), read 26 Dec 2026. Jeffrey Strouth's American Fabulous is in
+  // MADE_BY. Designed covers where there is no free picture. Titles carry the artist where a bare title is too common.
+  "Gladys Bentley": [
+    { title: "Worried Blues", kind: "Music", role: "Her first Okeh record, with J. C. Johnson on piano", year: 1928 },
+    { title: "How Long, How Long Blues", kind: "Music", role: "Recorded it for Okeh", year: 1928 },
+    { title: "Wild Geese Blues", kind: "Music", role: "Recorded it with Eddie Lang on guitar", year: 1928 },
+    { title: "Washboards Get Together", kind: "Music", role: "Scat-sang it with the Washboard Serenaders, for Victor", year: 1930 },
+    { title: "You Bet Your Life", kind: "TV", role: "Sang Them There Eyes for Groucho Marx", year: 1958 },
+    { title: "Twilight for Gladys Bentley", kind: "Music", role: "About her: Shirlette Ammons's album", year: 2016 },
+  ],
+  "Martin Burgoyne": [
+    { title: "It's Alright – NV", kind: "Music", role: "Art concept for the Sire single", year: 1983 },
+    { title: "Wotupski!?! – Jellybean", kind: "Music", role: "Designed the record", year: 1984 },
+    { title: "The Mexican – Jellybean", kind: "Music", role: "Designed the single", year: 1984 },
+    { title: "Hand to Mouth – General Public", kind: "Music", role: "Drew the cover", year: 1986 },
+    { title: "Live to Tell – Madonna", kind: "Music", role: "Madonna dedicated it to him at Madison Square Garden in 1987", year: 1986 },
+    { title: "In This Life – Madonna", kind: "Music", role: "About him, on her album Erotica", year: 1992 },
+  ],
+  "Tennessee Williams": [
+    { title: "The Glass Menagerie", kind: "Play", role: "Wrote it: his first hit, on Broadway in 1945", year: 1944 },
+    { title: "A Streetcar Named Desire", kind: "Play", role: "Wrote it: his first Pulitzer Prize", year: 1947 },
+    { title: "The Rose Tattoo", kind: "Play", role: "Wrote it: a Tony for best play", year: 1951 },
+    { title: "Cat on a Hot Tin Roof – the play", kind: "Play", role: "Wrote it: his second Pulitzer Prize", year: 1955 },
+    { title: "Sweet Bird of Youth", kind: "Play", role: "Wrote it", year: 1959 },
+    { title: "The Night of the Iguana", kind: "Play", role: "Wrote it", year: 1961 },
+    { title: "Small Craft Warnings", kind: "Play", role: "Wrote it; Candy Darling was in the cast", year: 1972 },
+    { title: "Memoirs – Tennessee Williams", kind: "Book", role: "His memoir", year: 1975 },
+  ],
+  "Bettie Page": [
+    { title: "The Jackie Gleason Show", kind: "TV", role: "On it, after acting classes at the Herbert Berghof Studio" },
+    { title: "Time Is a Thief", kind: "Play", role: "Acted in it, Off-Broadway" },
+    { title: "The Rocketeer", kind: "Book", role: "Dave Stevens drew the hero's girlfriend after her", year: 1982 },
+    { title: "Bettie Page: The Life of a Pin-Up Legend", kind: "Book", role: "About her, by Karen Essex and James L. Swanson", year: 1996 },
+    { title: "The Notorious Bettie Page", kind: "Film", role: "About her, with Gretchen Mol", year: 2005 },
+    { title: "Bettie Page Reveals All", kind: "Film", role: "Mark Mori's documentary, in her own voice", year: 2012 },
+  ],
   // Sharon Needles's page (Lisa, 25 Dec 2026: "Full Sharon oage"): her three albums. Facts: Wikipedia "Sharon Needles" and
   // "PG-13 (album)", read 25 Dec 2026. Hail Satan! is her song card (works.ts matches it); Drag Race is in MADE_BY.
   "Sharon Needles": [
