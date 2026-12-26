@@ -982,7 +982,7 @@ export const CLUB_PROFILES: Record<string, ClubProfile> = {
   mars: {
     opened: "1988",
     closed: "c. 1990",
-    address: "the Meatpacking District",
+    address: "13th Street & Tenth Avenue",
     story:
       "Rudolf Piper's five-floor club in a Meatpacking District warehouse by the river, just as hip-hop was taking over the city: Rudolf didn't like the music but knew the trend would go far. It banned Club Kids, hired an unknown Moby off a demo tape, had Chip Duckett's Sunday gay night and a basement where Willi Ninja would turn up. Rudolf also saw how the dealers took it over - a packet dropped onto the roof from next door - and calls it the beginning of what later happened at the Limelight.",
     timeline: [

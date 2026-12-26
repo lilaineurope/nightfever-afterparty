@@ -87,7 +87,7 @@ export function PosterWall({
     <div>
       <p className={h}>{more ? "More posters" : "The posters"}</p>
       <p className="mt-2 font-sans text-sm text-[#6b6460]">
-        {posters.length} {more ? "more " : ""}flyers, posters and invitations from{" "}
+        {posters.length} {more ? "more " : ""}{posters.length === 1 ? "flyer, poster or invitation" : "flyers, posters and invitations"} from{" "}
         {/^the /i.test(name) ? name : `the ${name}`} · click one to see it big
       </p>
       <div className={`poster-wall mt-6 grid grid-cols-2 gap-5 [grid-auto-flow:dense] sm:grid-cols-3 ${narrow ? "" : "md:grid-cols-4 lg:grid-cols-6"}`}>
