@@ -15,16 +15,16 @@
 const CARDS = `
  1845-masquerade-law a-night-at-studio-54 absolut-vodka ace-hotel-new-york acid-house
  adele adidas aerosmith afrika-bambaataa-planet-rock alanis-morissette
- alexa alexis-del-lago amazon america
- american-mafia angela-janklow animal
- annie-sprinkle anthony-haden-guest armani art-basel-miami-beach asbury-park
+ alexa amazon america
+ american-mafia animal
+ annie-sprinkle armani art-basel-miami-beach asbury-park
  aspen assassination-of-lord-moyne athens-georgia australia avenue-c baaits-two-spirit-powwow
- baby-jane-holzer backstreet bad-brains bailey bainbridge-island banksy
+ backstreet bad-brains bailey bainbridge-island banksy
  bartschland battery-park bbc beatles
  bebe-s-21st-birthday-with-mick-jagger-and-john-lennon bernard-zette-s-theme-characters beverly
  big-freedia blond-ambition-world-tour bob-dylan
- bob-gruen bodacious-ta-ta-s boob bootsy-collins brains
- brenda-vaccaro bret-easton-ellis brian-mcnally brian-rabin
+ bodacious-ta-ta-s boob bootsy-collins brains
+ brenda-vaccaro brian-mcnally brian-rabin
  bridgehampton broad brooke brooklyn-academy-of-music brooklyn-federal-court
  bruce-weber buena-park cairo calvin-klein-inc canada
  capitol-records cardi-b
@@ -33,19 +33,19 @@ const CARDS = `
  cirque-du-soleil clancy claridge-s cleveland clipse club-57-pop-versus-mudd-club-black
  club-a club-heaven club-kid-nightlife-awards club-kids-on-phil-donahue cnn cockettes
  conde-nast cornwall-ontario cortlandt-alley country-club covergirl
- crosby-street cross curtis-sharp-jr dallas damned dan-aykroyd
- daniel-auster daniel-lismore darren-star david-bowie-on-saturday-night-live
- david-guetta david-ilku david-shore
+ crosby-street cross curtis-sharp-jr dallas damned
+ daniel-auster david-bowie-on-saturday-night-live
+ david-ilku david-shore
  death-of-michael-alig delano desi-s-older-brother detroit
- devo diane-von-fu-rstenberg disappearance-of-angel-melendez disco-truck
+ devo disappearance-of-angel-melendez disco-truck
  disney dixon-place dj-dmitry
- don-johnson drag-explosion-slideshow drag-trapeze-show-at-gg-s-barnum-room drew-barrymore drug-enforcement-administration edith-o-hara
+ don-johnson drag-explosion-slideshow drag-trapeze-show-at-gg-s-barnum-room drug-enforcement-administration edith-o-hara
  el-sombrero electroclash-festival elements-of-vogue elks-lodge elvis-costello
- empire-diner erik-estrada experimental-theatre-wing fashion-week fbi
+ empire-diner experimental-theatre-wing fashion-week fbi
  fenton-s-on-camera-look floyd folies-berge-re fox
  france funkmaster-flex gabriel gargoyles gay-and-lesbian-youth-of-new-york
  george-kranz givenchy glitter-rock god-s-love-we-deliver goth graffiti
- greenwich-avenue grunge guns-n-roses gwen-stefani haight-ashbury hamptons
+ greenwich-avenue grunge guns-n-roses haight-ashbury hamptons
  harvard-university havana-cuba hawaii hbo heart-of-glass-blondie
  hells-angels heritage-usa heroin-chic hollywood-bowl honey-dijon
  horatio-street house-music house-of-aviance house-of-dupree house-of-field-ball house-of-field-grand-street-ball
@@ -53,35 +53,35 @@ const CARDS = `
  hugh-laurie ice-capades illinois industrial-music international-best-dressed-list
  ireland it-twins italy jamaica james-s-on-camera-look james-s-pizza-slice-outfit
  jane-hotel janet jennifer
- jenny-s-black-patent-gimp-mask jerry-hall jesse-saunders
+ jenny-s-black-patent-gimp-mask jesse-saunders
  jewel-box-revue jimmy-harry joanne
  jodie-foster john-boy
- john-sex-s-unicorn-hairdo-with-the-circus-unicorn john-travolta johnny-rotten
- junior-league kansas-city katy-perry keith-haring-s-memorial-at-st-john-the-divine
+ john-sex-s-unicorn-hairdo-with-the-circus-unicorn
+ junior-league kansas-city keith-haring-s-memorial-at-st-john-the-divine
  keith-haring-s-rolling-stone-interview keith-haring-shoes-in-making-mr-right kenny-gets-sober
  kevin-aviance-din-da-da kevin-jz-prodigy kiss knott-s-berry-farm
  lacma ladies-and-gentlemen ladies-auxiliary-of-the-lower-east-side
- le-sept lene-lovich les-ballets-trockadero lexington-avenue
+ le-sept les-ballets-trockadero lexington-avenue
  little-nell-do-the-swim liverpool logo-tv lollapalooza
  london-punk lotto louvre lower-east-side-girls-club mac-cosmetics
  macdougal-street madison madonna-burning-up madonna-s-wedding mainman
  making-mr-right-s-80s-fashions man-parrish-hip-hop-be-bop manchester manhattan-public-access-cable
- margot-robbie mariah-carey marilyn-manson marisa-berenson maritime-hotel martha-plimpton
- martin-scorsese maryland maureen-s-90th-birthday-at-claridge-s
- mcdonald-s michael-and-keoki-s-30th-street-apartment michael-economy
- michael-milken middle-east miss-guy-as-sharon-tate-s-ghost mission-of-burma missy-elliott
+ margot-robbie mariah-carey marilyn-manson maritime-hotel martha-plimpton
+ maryland maureen-s-90th-birthday-at-claridge-s
+ mcdonald-s michael-and-keoki-s-30th-street-apartment
+ michael-milken middle-east miss-guy-as-sharon-tate-s-ghost mission-of-burma
  monique montreal morticia-addams
  moschino mtv-video-music-awards museum-at-fit nasa
  nashville nellie-olesons nelly-hot-in-herre netflix new-jersey-nightingales new-orleans
  new-romantic new-york-city-police-department night-fever-s01e01-dianne-brill
  no-wave now-explosion numbers nyc-dance-music oasis occupy-wall-street
  ohio olympics ontario orange-county outlaw-parties
- oxford oz paige-powell pan-am paramount-hotel
- park pasadena pat-cleveland paulina-porizkova peaches
+ oxford oz pan-am paramount-hotel
+ park pasadena paulina-porizkova peaches
  peanuts pet-shop-boys peter-staley
  philippines phoenix pittsburgh planet-fred-from-jupiter playboy-mansion plexiglass-bar-over-topographic-maps
  pretenders psychedelic-furs punk pussy-riot-protests
- q-tip quaaludes r-couri-hay raven raves
+ q-tip quaaludes raven raves
  rca-records red-hot-chili-peppers reno republican-party revlon
  rhode-island-school-of-design richard-grant richard-hartley rick-astley rick-wakeman ringling-bros-and-barnum-and-bailey-circus
  ripples rizzoli robert-cliville-s robert-de-niro robert-freeze-riggs robin-byrd
@@ -97,10 +97,10 @@ const CARDS = `
  sunset-strip susan-martin susan-sarandon suzygate switzerland t-rex
  tampa-florida taylor-swift tenth-avenue terri-nunn
  texas theatre-of-the-ridiculous tiktok tom-daley
- tom-scully tommy-boy-records tracks-dc trade
+ tommy-boy-records tracks-dc trade
  trax-records trinity-school turtle-conservancy twitter two-tons-o-fun
  u2 united-kingdom universal-mother university-of-pennsylvania upper-west-side v2-records
- valerie-steele versace vietnam-war-protests voluptuous-horror-of-karen-black
+ versace vietnam-war-protests voluptuous-horror-of-karen-black
  walt-disney-world warhol-s-montauk-estate warren-beatty west-end west-hollywood white-party
  white-trash wilhelmina-models williamsburg-bridge-outlaw-party winter-music-conference woodstock woody-allen
  world-of-wonder-founded world-war-ii wow-presents-plus xtravaganza-ball yippies
