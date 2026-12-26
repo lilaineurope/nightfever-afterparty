@@ -402,6 +402,10 @@ import sfPrideBack from "@/assets/club-tickets/sound-factory-pride-weekend-1994-
 import hurrahCardBack from "@/assets/club-tickets/hurrah-complimentary-card-back.webp";
 import hurrahEightEyedSpy from "@/assets/club-tickets/hurrah-eight-eyed-spy-1980.webp";
 import hurrahLastMen from "@/assets/club-tickets/hurrah-last-men-1978.webp";
+import marsJarman from "@/assets/club-tickets/mars-derek-jarman-party-1989.webp";
+import mkHannahText from "@/assets/club-tickets/mk-duncan-hannah-birthday-1989-text.webp";
+import mkHannahPicture from "@/assets/club-tickets/mk-duncan-hannah-birthday-1989-picture.webp";
+import mkRockHudson from "@/assets/club-tickets/mk-rock-hudson-book-party-1990.webp";
 import xenonCardBack from "@/assets/club-tickets/xenon-membership-card-back.webp";
 import xenonItalianEvening from "@/assets/club-tickets/xenon-italian-evening-1980.webp";
 import xenonLeatherLace from "@/assets/club-tickets/xenon-leather-and-lace-1983.webp";
@@ -4480,6 +4484,47 @@ export const MORE_PIECES: Record<string, ClubTicket[]> = {
       alt: "The back of the Fiorucci card: rows of small drawn faces on yellow",
       credit: "Fiorucci, Natural Feeling in Summer card (back), design Philip Monaghan, 1982 - Gallery 98",
       href: "https://gallery98.org/2023/fiorucci-natural-feeling-in-summer-design-by-philip-monaghan-folded-card-xenon-1982/",
+    },
+  ],
+  // Mars (daily build-out 26 Dec 2026, Lisa "publish"): the one piece of the club's own Gallery 98 has - the New Festival's
+  // party for Derek Jarman on the 4th floor, 9 June 1989, with Larry Levan on the 1st floor. No free photo of the building found.
+  mars: [
+    {
+      src: marsJarman,
+      w: 361,
+      h: 800,
+      alt: "Xerox invitation on green: a photo of Derek Jarman, The New Festival invites you to a party in honor of Derek Jarman, Friday June 9, 1989, 4th floor of Mars, 13 St & 10 Ave - 1st floor DJ: Larry Levan",
+      credit: "Party in honor of Derek Jarman, Mars, 9 June 1989 - Gallery 98",
+      href: "https://gallery98.org/2010/derek-jarman/",
+    },
+  ],
+  // MK (daily build-out 26 Dec 2026, Lisa "publish"): Gallery 98's two M.K. cards - Duncan Hannah's birthday invitation, both
+  // sides, and the text side of the Rock Hudson book party card (its other side, a studio portrait of Hudson, left out:
+  // photographer unknown and it doesn't name the club).
+  mk: [
+    {
+      src: mkHannahText,
+      w: 572,
+      h: 800,
+      alt: "Invitation: You are invited to celebrate the birthday of Duncan Hannah, Monday, August 21, 10:00 PM at M.K., 204 Fifth Avenue, 3rd floor - complimentary admission with this invitation, dinner from 8:00 PM",
+      credit: "Duncan Hannah's birthday invitation, M.K., 21 August 1989 - Gallery 98",
+      href: "https://gallery98.org/2026/duncan-hannah-invitation-to-birthday-party-m-k-card-1989/",
+    },
+    {
+      src: mkHannahPicture,
+      w: 575,
+      h: 800,
+      alt: "The picture side of the same invitation: Duncan Hannah's sepia painting of a village street with a boy walking past tall gabled houses",
+      credit: "Duncan Hannah's birthday invitation (picture side), painting by Duncan Hannah, 1989 - Gallery 98",
+      href: "https://gallery98.org/2026/duncan-hannah-invitation-to-birthday-party-m-k-card-1989/",
+    },
+    {
+      src: mkRockHudson,
+      w: 524,
+      h: 800,
+      alt: "Card: John Simone and Michael Cohen invite you to celebrate the release of Jeanette Friedman's hot book Rock Hudson: The Story of a Giant, Wednesday, June 6, 1990, M.K., 204 Fifth Avenue - complimentary for 2, all night long",
+      credit: "Book party for Jeanette Friedman's Rock Hudson: The Story of a Giant, M.K., 6 June 1990 - Gallery 98",
+      href: "https://gallery98.org/2018/m-k-jeanette-friedman-rock-hudson-the-story-of-a-giant-card-1990/",
     },
   ],
   "sound-factory": [
