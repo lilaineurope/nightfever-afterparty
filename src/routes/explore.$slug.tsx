@@ -283,7 +283,9 @@ function EntityPage() {
   // that little pink play button to the work box item"): "<first> on film" stands beside the work box, the tiles' ▶ play in it.
   // A club with no Jukebox night can still have its own videos (src/data/club-films.ts, La Palace de Beauté 13 Dec 2026).
   const ownFilms = CLUB_FILMS[e.slug];
-  const clubFilms = withFilmedHere([...(e.night?.footage ?? []), ...(ownFilms?.footage ?? [])], e.filmedHere);
+  // A tape the club's own group box already plays (Lahoma's bingo night at Mars, 26 Dec 2026) is not shown twice under On film.
+  const inGroup = new Set((ownFilms?.group?.clips ?? []).map((c) => c.id));
+  const clubFilms = withFilmedHere([...(e.night?.footage ?? []), ...(ownFilms?.footage ?? [])], (e.filmedHere ?? []).filter((v) => !inGroup.has(v.id)));
   // In memoriam pages: their work next to On film, right under the story box (Lisa, 13 Dec 2026, Marlene Dietrich first,
   // then "combine 'xxx work' of people with a video box next to it, like we did with marlene. apply to all").
   const memWorkFilm = !!mem?.videos?.length && e.works.length > 0;
