@@ -557,7 +557,7 @@ export const AP2_CONTENT_S6: Record<string, Ap2Content> = {
     pronoun: "her",
     intro: [
       "Sally Randall was born in New York, came back on her own at 16 and won a full scholarship to the School of Visual Arts, where Kenny Scharf and Keith Haring were students too.",
-      "Her teacher Edit deAk took her to her first club, she danced on the rickety balcony at Pizza a Go Go and was a Mudd Club girl.",
+      "Her teacher Edit deAk took her to her first club, and she danced on the rickety balcony at Pizza a Go Go. She went to the Mudd Club too, but Danceteria and Area were more her clubs, and she moved between many different crowds.",
       "From the riot on opening night she presided over the Palladium door with Haoui Montaug, in long wigs, Napoleon hats and outfits La Copia held back for her.",
       "She was one of downtown's 80s It girls: she taped Oprah with James, turned down David Letterman and staged a lip-sync Jesus Christ Superstar at Danceteria.",
       "In the AFTERPARTY James reads her the Sally bits from his diaries, and she tells him, Fenton and Randy that the outfits were a defense.",
@@ -634,7 +634,7 @@ export const AP2_CONTENT_S6: Record<string, Ap2Content> = {
         text: "Her art-criticism teacher takes her to her first club",
         time: "00:17:54",
       },
-      { when: "Mudd Club", text: "A Mudd Club girl", time: "00:17:43" },
+      { when: "Mudd Club", text: "Goes there and does events", time: "00:17:43" },
       {
         when: "Pizza a Go Go",
         text: "Her first club job, dancing on the balcony with Dean Johnson",
