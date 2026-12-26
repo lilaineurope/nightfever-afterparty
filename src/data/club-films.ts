@@ -9,6 +9,29 @@ export type ClubFilms = {
 };
 
 export const CLUB_FILMS: Record<string, ClubFilms> = {
+  // Mars (daily build-out 26 Dec 2026, Lisa "publish"): Nelson Sullivan lived round the corner at 5 Ninth Avenue and filmed
+  // Mars' gay nights in 1988-89 - RuPaul, Lahoma's bingo, Lady Bunny, John Sex and Chip Duckett's boy in a cake. DJ Duke's
+  // own tapes of his residency, a TV news visit and a New Year's Eve clip join them. Held back: three "Larry Levan live at
+  // Club Mars 1989" uploads (sound only - Larry Levan's night there is on the Derek Jarman card).
+  mars: {
+    footage: [{ id: "ur4liGxcqCI", title: "Glimpses of Mars after the John Sex show, floor by floor - Nelson Sullivan" }],
+    group: {
+      heading: "Filmed at Mars",
+      sub: "tapes from inside the club",
+      note: "Nights at Mars, 1988-90, most of them filmed by Nelson Sullivan: RuPaul's show, Lahoma van Zandt's last bingo game, Lady Bunny, John Sex and Chip Duckett's boy in a cake, plus DJ Duke in the booth.",
+      clips: [
+        { id: "wuUs2gBSx7g", title: "A night at Mars in 1989: RuPaul's nightclub show - Nelson Sullivan", who: ["RuPaul"] },
+        { id: "U2DOn0j5l64", title: "A night at Mars in 1989: Lahoma's last bingo game - Nelson Sullivan", who: ["Lahoma Van Zandt"] },
+        { id: "fqKUBFFeCj8", title: "John Sex performs at Mars, one of his last club shows - Nelson Sullivan", who: ["John Sex"] },
+        { id: "6HHcnmtPXs8", title: "Lady Bunny's quick trip to Mars, for a Chip Duckett night - Nelson Sullivan", who: ["Lady Bunny", "Chip Duckett"] },
+        { id: "7qhJ5VeUs_s", title: "The boy in the cake at Mars, Chip Duckett's party, 1989 - Nelson Sullivan", who: ["Chip Duckett"] },
+        { id: "ukFz9eU8mO4", title: "Club kids at Mars, Love Machine and Lotto - a TV news visit" },
+        { id: "kZWFoMf9jSM", title: "New Year's Eve at Mars, 31 December 1988" },
+        { id: "kLTzH4spXRQ", title: "DJ Duke live at Mars, his residency, 1989-90" },
+        { id: "AkMzs6EKNKE", title: "DJ Duke live at Mars, January 1990 (raw tape)" },
+      ],
+    },
+  },
   // Hurrah (daily build-out 25 Dec 2026, Lisa "yes" to the suggested picks): Merrill Aldighieri was Hurrah's own video
   // jockey in 1980-81 and filmed the bands with the house camera; her tapes are on her channel VJ#1. The rest are fans' and
   // bands' uploads of shows at Hurrah. Held back: a second copy of the Cure show and six uploads that may be sound only.
