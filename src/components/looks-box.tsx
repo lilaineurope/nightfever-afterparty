@@ -39,6 +39,7 @@ export function LooksBox({ looks, first, self, instagram }: { looks: MemoriamLoo
     setOpen(open === i ? null : i);
   };
   const cur = open === null ? null : looks[open];
+  const whole = looks.some((l) => l.picture?.whole);
   return (
     <section aria-labelledby="their-looks" className="border-2 border-[#111] bg-[#fbf8f1] p-6 shadow-[6px_7px_0_#111] max-sm:p-4">
       <h2 id="their-looks" className={`${h} text-center`}>{first}'s looks</h2>
@@ -48,17 +49,20 @@ export function LooksBox({ looks, first, self, instagram }: { looks: MemoriamLoo
         requestAnimationFrame(() => document.getElementById(`look-card-${i}`)?.scrollIntoView({ behavior: "smooth", block: "center" }));
       }} />
       <ol className={`mt-6 grid grid-cols-2 gap-4 sm:grid-cols-3 ${wide === 5 ? "lg:grid-cols-5" : "lg:grid-cols-4"}`}>
-        {looks.map((l, i) => (
+        {looks.map((l, i) => {
+          // The photo fills the card behind the words, or stands whole above them (`whole`: photos we may not crop).
+          const behind = Boolean(l.picture?.src && !l.picture.whole);
+          return (
           <li key={l.name} className="contents">
             <button
               id={`look-card-${i}`}
               type="button"
               onClick={() => pick(i)}
               aria-expanded={open === i}
-              className={`group relative flex flex-col overflow-hidden ${l.picture?.src ? "min-h-[13rem]" : ""} border-2 border-[#111] bg-white text-left shadow-[4px_5px_0_#111] transition-transform hover:-translate-y-0.5 ${open === i ? "outline outline-4 outline-pink" : ""}`}
+              className={`group relative flex flex-col overflow-hidden ${behind ? "min-h-[13rem]" : ""} border-2 border-[#111] bg-white text-left shadow-[4px_5px_0_#111] transition-transform hover:-translate-y-0.5 ${open === i ? "outline outline-4 outline-pink" : ""}`}
             >
               {/* The real photo of the look behind its card (Lisa, 13 Dec 2026), darkened at the bottom so the words read. */}
-              {l.picture?.src && (
+              {behind && l.picture && (
                 <>
                   <img
                     src={l.picture.src}
@@ -70,15 +74,27 @@ export function LooksBox({ looks, first, self, instagram }: { looks: MemoriamLoo
                   <span aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/35 to-black/10" />
                 </>
               )}
-              <span className="relative block h-2 bg-pink" aria-hidden="true" />
-              <span className="relative flex flex-1 flex-col p-3">
-                <span className={`flex items-baseline justify-between gap-2 font-[family-name:var(--font-mono-body)] text-[10px] uppercase tracking-[0.18em] ${l.picture?.src ? "text-white/85" : "text-[#6b6460]"}`}>
-                  <span>Look {String(i + 1).padStart(2, "0")}</span>
-                  {l.video && <span className="text-pink">▶<span className="max-sm:hidden"> on film</span></span>}
+              <span className="relative block h-2 flex-none bg-pink" aria-hidden="true" />
+              {l.picture?.src && !behind && (
+                <span className="relative block aspect-[3/4] w-full flex-none border-b-2 border-[#111] bg-[#1c1c1c]">
+                  <img src={l.picture.src} alt={l.picture.alt} loading="lazy" className="absolute inset-0 h-full w-full object-contain" />
                 </span>
-                <span className={`mt-1 font-[family-name:var(--font-flyer)] text-2xl leading-none ${l.picture?.src ? "text-white" : "text-[#111]"}`}>{l.year}</span>
-                <span className={`block text-[14px] font-semibold leading-snug group-hover:text-pink ${l.picture?.src ? "mt-auto pt-2 text-white" : "mt-2 text-[#111]"}`}>{l.name}</span>
-                {l.made && <span className={`block pt-2 text-[11px] leading-snug ${l.picture?.src ? "text-white/80" : "mt-auto text-[#6b6460]"}`}>{l.made}</span>}
+              )}
+              {/* Beside whole photos, a look we only have on film gets a black screen of the same size. */}
+              {whole && l.video && !l.picture?.src && (
+                <span aria-hidden="true" className="flex aspect-[3/4] w-full flex-none flex-col items-center justify-center gap-3 border-b-2 border-[#111] bg-[#111] text-[#f5f1ea]">
+                  <span className="flex h-14 w-14 items-center justify-center border-2 border-[#f5f1ea] bg-pink pl-1 text-xl">▶</span>
+                  <span className="font-[family-name:var(--font-mono-body)] text-[10px] uppercase tracking-[0.18em]">See it on film</span>
+                </span>
+              )}
+              <span className="relative flex flex-1 flex-col p-3">
+                <span className={`flex items-baseline justify-between gap-2 font-[family-name:var(--font-mono-body)] text-[10px] uppercase tracking-[0.18em] ${behind ? "text-white/85" : "text-[#6b6460]"}`}>
+                  <span>Look {String(i + 1).padStart(2, "0")}</span>
+                  {l.video && !(whole && !l.picture?.src) && <span className="text-pink">▶<span className="max-sm:hidden"> on film</span></span>}
+                </span>
+                <span className={`mt-1 font-[family-name:var(--font-flyer)] text-2xl leading-none ${behind ? "text-white" : "text-[#111]"}`}>{l.year}</span>
+                <span className={`block text-[14px] font-semibold leading-snug group-hover:text-pink ${behind ? "mt-auto pt-2 text-white" : "mt-2 text-[#111]"}`}>{l.name}</span>
+                {l.made && <span className={`block pt-2 text-[11px] leading-snug ${behind ? "text-white/80" : "mt-auto text-[#6b6460]"}`}>{l.made}</span>}
               </span>
             </button>
             {i === rowEnd && open !== null && cur && (
@@ -138,7 +154,8 @@ export function LooksBox({ looks, first, self, instagram }: { looks: MemoriamLoo
               </div>
             )}
           </li>
-        ))}
+          );
+        })}
       </ol>
     </section>
   );
@@ -246,7 +263,7 @@ function LookSlides({ looks, first, instagram, onOpen }: { looks: MemoriamLook[]
         {shown.map((q, j) =>
           q.kind === "look" ? (
             <button key={q.src} type="button" onClick={() => { setAuto(false); setAt(j); }} aria-label={`Picture ${j + 1}: ${q.l.name}`} aria-current={j === at} className={j === at ? "on" : ""}>
-              <img src={q.src} alt="" loading="lazy" decoding="async" style={{ objectPosition: q.l.picture!.focus ?? "center 25%" }} />
+              <img src={q.src} alt="" loading="lazy" decoding="async" style={q.l.picture!.whole ? { objectFit: "contain" } : { objectPosition: q.l.picture!.focus ?? "center 25%" }} />
             </button>
           ) : (
             <button key={q.p.id} type="button" onClick={() => { setAuto(false); setAt(j); }} aria-label={`Instagram post ${j + 1}: ${q.p.label}`} aria-current={j === at} className={`look-slides-thumb-ig ${j === at ? "on" : ""}`}>
