@@ -123,13 +123,14 @@ export const PIECES: Piece[] = (() => {
         out.push({ id: `p${out.length}`, label: x.label, slot: x.slot, full: x.full, hex: x.hex, palette, look: l.name, episode: "", time: "", who, from: `${first}'s looks · ${l.year}`, book: slug, tags: [slug], text: `${l.name} ${l.text} ${l.made ?? ""} ${x.label}` });
     }
   // A guest who is also a designer (Lisa, 25 Dec 2026, Waltpaper): the looks they MADE (src/data/guest-looks.ts) go under
-  // Lookbooks and Designer only - no guest tag, so Guests & hosts keeps just what they wore on the show.
+  // Lookbooks and Designer only - no guest tag, so Guests & hosts keeps just what they wore. `worn` looks
+  // (Ernie Glam, 26 Dec 2026) are the guest's own outfits: tagged with the guest, no maker named.
   for (const [slug, g] of Object.entries(GUEST_LOOKS))
     for (const l of g.looks) {
       const who = entities.find((e) => e.slug === slug)?.name ?? slug;
       const palette = (l.pieces ?? []).flatMap((x) => (x.hex ? [x.hex] : []));
       for (const x of l.pieces ?? [])
-        out.push({ id: `p${out.length}`, label: x.label, slot: x.slot, full: x.full, hex: x.hex, palette, look: l.name, episode: "", time: "", who, from: `${g.first}'s looks · ${l.year}`, book: slug, tags: [], text: `${l.name} ${l.text} ${l.made ?? who} ${x.label}` });
+        out.push({ id: `p${out.length}`, label: x.label, slot: x.slot, full: x.full, hex: x.hex, palette, look: l.name, episode: "", time: "", who, from: `${g.first}'s looks · ${l.year}`, book: slug, tags: g.worn ? [slug] : [], text: `${l.name} ${l.text} ${l.made ?? (g.worn ? "" : who)} ${x.label}` });
     }
   return out;
 })();

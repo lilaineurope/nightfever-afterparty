@@ -131,6 +131,11 @@ export const episodePortraits: Record<string, string> = {
   s06e04: rajaPortrait,
 };
 
+// Polaroids made from the guest's own photo instead of a drawn portrait: the credit under it on their AFTERPARTY page.
+export const polaroidCredits: Partial<Record<string, string>> = {
+  s01e05: "Photo courtesy of Ernie Glam. I reached out to Ernie and got permission to show it here.",
+};
+
 // WebP copies of the polaroids (scripts/polaroid-thumbs.py): 1024px for the episode page header (SEO check 16 Nov 2026),
 // 512px for the polaroid boxes, 240px for the tiny ones. The 1024px JPEGs are the masters - so pages stay light on phones.
 const FULL_POLAROIDS = import.meta.glob("../assets/polaroid-*.jpg", { eager: true, import: "default" }) as Record<string, string>;

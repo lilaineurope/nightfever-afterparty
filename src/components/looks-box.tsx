@@ -17,12 +17,13 @@ const h = "text-xs font-semibold uppercase tracking-[0.2em] text-pink";
 export function LooksBox({ looks, first, self, instagram }: { looks: MemoriamLook[]; first: string; self: string; instagram?: { account: string; by?: string | undefined; posts: InstagramPost[] } | undefined }) {
   const [open, setOpen] = useState<number | null>(null);
   const [playing, setPlaying] = useState(false);
-  // How many cards stand in a row (the grid below: 2, sm 3, lg 4), so an opened look shows under the END of its row.
-  const [cols, setCols] = useState(4);
+  // How many cards stand in a row (the grid below: 2, sm 3, lg 4 - or 5 for exactly five looks, so none stands alone), so an opened look shows under the END of its row.
+  const wide = looks.length === 5 ? 5 : 4;
+  const [cols, setCols] = useState(wide);
   useEffect(() => {
     const lg = window.matchMedia("(min-width: 1024px)");
     const sm = window.matchMedia("(min-width: 640px)");
-    const set = () => setCols(lg.matches ? 4 : sm.matches ? 3 : 2);
+    const set = () => setCols(lg.matches ? wide : sm.matches ? 3 : 2);
     set();
     lg.addEventListener("change", set);
     sm.addEventListener("change", set);
@@ -30,7 +31,7 @@ export function LooksBox({ looks, first, self, instagram }: { looks: MemoriamLoo
       lg.removeEventListener("change", set);
       sm.removeEventListener("change", set);
     };
-  }, []);
+  }, [wide]);
   if (looks.length === 0) return null;
   const rowEnd = open === null ? -1 : Math.min(looks.length - 1, Math.floor(open / cols) * cols + cols - 1);
   const pick = (i: number) => {
@@ -46,7 +47,7 @@ export function LooksBox({ looks, first, self, instagram }: { looks: MemoriamLoo
         setOpen(i);
         requestAnimationFrame(() => document.getElementById(`look-card-${i}`)?.scrollIntoView({ behavior: "smooth", block: "center" }));
       }} />
-      <ol className="mt-6 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
+      <ol className={`mt-6 grid grid-cols-2 gap-4 sm:grid-cols-3 ${wide === 5 ? "lg:grid-cols-5" : "lg:grid-cols-4"}`}>
         {looks.map((l, i) => (
           <li key={l.name} className="contents">
             <button

@@ -1,5 +1,5 @@
 import type { OfficialSite } from "@/data/memoriam-official";
-import type { MemoriamLook } from "@/data/memoriam";
+import type { GuestLooksView } from "@/lib/guest-looks.server";
 // The AFTERPARTY guest page redesign (frozen baseline spec v1, 1 Dec 2026 - REDESIGN/Lock baseline): three tabs
 // "Who is <first>" | "Timeline" | "Timestamp" under a polaroid header. Built once as a template (step 2 of the rollout),
 // first behind ?redesign; since Lisa's "publish" (4 Dec 2026) it IS the page for every episode in REDESIGN_EPISODES
@@ -270,8 +270,9 @@ export type Ap2View = {
   eventsFit: number;
   inside: Ap2Tile[];
   library: Ap2Tile[];
-  /** "<first>'s looks": what a guest who is also a designer made, real photos only (src/data/guest-looks.ts). */
-  looks: MemoriamLook[];
+  /** "<first>'s looks": what a guest who is also a designer made, or what they wore in their own photos - real photos only
+   *  (src/data/guest-looks.ts). */
+  looks?: GuestLooksView | undefined;
   hasLibraryPage: boolean;
   slug: string;
   /** The guest's own website for the box beside "Who is <first>" (Lisa, 13 Dec 2026, option B); null = the "Know a site?" box. */
